@@ -1,6 +1,6 @@
 """Build every debate markdown numbered 009 and up into the site, and wire it into every index."""
 import glob, json, os, re, subprocess, sys, html
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_debate import build
 
 SITE = sys.argv[1]

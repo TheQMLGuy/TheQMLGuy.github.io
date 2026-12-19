@@ -83,6 +83,24 @@ CSS = r"""
   .spec__ends{display:flex; justify-content:space-between; font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); margin-top:10px;}
   .spec__pt{position:absolute; top:0; transform:translateX(-50%); text-align:center; font-size:12.5px; line-height:1.2; color:var(--ink); width:110px;}
   .spec__pt::after{content:""; display:block; width:12px; height:12px; border-radius:50%; background:var(--paper); border:2.5px solid var(--ink); margin:5px auto 0;}
+  /* argue: one camp's speech */
+  .argue{margin:26px 0; max-width:92%; border:1.5px solid var(--ink); background:var(--paper); position:relative; padding:16px 18px 14px;}
+  .argue.right{margin-left:auto; border-color:var(--accent-2);}
+  .argue.left{border-color:var(--accent);}
+  .argue.mid{margin-left:auto; margin-right:auto; border-style:dashed; border-color:var(--dim);}
+  .argue__who{display:flex; justify-content:space-between; gap:10px; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; margin-bottom:6px;}
+  .argue.left .argue__who{color:var(--accent);} .argue.right .argue__who{color:var(--accent-2);} .argue.mid .argue__who{color:var(--dim);}
+  .argue__who em{font-style:normal; color:var(--dim); letter-spacing:.08em;}
+  .argue__claim{font-family:var(--display); font-weight:600; font-size:clamp(21px,2.6vw,27px); line-height:1.18; letter-spacing:-.01em; color:var(--ink); margin:0 0 10px;}
+  .argue ul{list-style:none; margin:0; padding:0;}
+  .argue li{position:relative; padding:4px 0 4px 20px; font-size:15.5px; line-height:1.5;}
+  .argue li::before{content:"\203A"; position:absolute; left:2px; top:2px; font-family:var(--display); font-weight:900; color:var(--accent);}
+  .argue.right li::before{color:var(--accent-2);}
+  .argue__tail{position:absolute; bottom:-11px; left:28px; width:18px; height:18px; background:var(--paper); border-right:1.5px solid var(--accent); border-bottom:1.5px solid var(--accent); transform:rotate(45deg);}
+  .argue.right .argue__tail{left:auto; right:28px; border-color:var(--accent-2);}
+  .argue.mid .argue__tail{display:none;}
+  .round{display:flex; align-items:center; gap:14px; margin:46px 0 6px; font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--dim);}
+  .round::before,.round::after{content:""; flex:1; height:1px; background:var(--rule-strong);}
   @media (max-width:640px){ .lane{grid-template-columns:1fr;} .bar{grid-template-columns:1fr; gap:4px;} .flow__arrow{transform:none;} .spec__pt{width:80px; font-size:11px;} }
 """
 
@@ -224,7 +242,21 @@ def spectrum(lines, inline):
     pts = ''.join(f'<div class="spec__pt" style="left:{float(p.strip())}%">{inline(n.strip())}</div>' for n, _, p in (l.rpartition('|') for l in body))
     return frame(meta.get('title', 'Spectrum'), f'<div class="spec"><div class="spec__axis">{pts}</div><div class="spec__ends"><span>{inline(ends[0])}</span><span>{inline(ends[-1])}</span></div></div>', meta.get('caption'), inline)
 
-BLOCKS = dict(flow=flow, lanes=lanes, matrix=matrix, bars=bars, stats=stats, versus=versus, timeline=timeline, decide=decide, spectrum=spectrum)
+def argue(lines, inline):
+    meta = {}; pts = []
+    for l in lines:
+        m = re.match(r'(side|camp|claim|target):\s*(.*)', l)
+        if m: meta[m.group(1)] = m.group(2).strip()
+        elif l.startswith('+ '): pts.append(l[2:])
+    side = meta.get('side', 'left')
+    tgt = f'<em>{"&rarr; " + inline(meta["target"])}</em>' if meta.get('target') else ''
+    ul = '<ul>' + ''.join(f'<li>{inline(p)}</li>' for p in pts) + '</ul>' if pts else ''
+    return f'  <div class="argue {side}"><div class="argue__who"><span>{inline(meta.get("camp", ""))}</span>{tgt}</div><p class="argue__claim">{inline(meta.get("claim", ""))}</p>{ul}<span class="argue__tail"></span></div>'
+
+def round_(lines, inline):
+    return f'  <div class="round">{inline(" ".join(l.strip() for l in lines if l.strip()))}</div>'
+
+BLOCKS = dict(argue=argue, round=round_, flow=flow, lanes=lanes, matrix=matrix, bars=bars, stats=stats, versus=versus, timeline=timeline, decide=decide, spectrum=spectrum)
 
 def points(text, inline):
     """Nested '- ' lists (2-space indent) into the hierarchical point style."""

@@ -142,6 +142,89 @@
   .wow{border:1px solid var(--rule-strong); border-left:3px solid var(--accent); background:var(--paper-2); padding:15px 20px 13px; margin:30px 0 34px; font-size:.97em; line-height:1.62;}
   .wow__label{display:block; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin-bottom:6px;}
   .wow p{margin:0;}
+
+  /* ---- visual blocks ---- */
+  .vis{margin:30px 0 30px; border:1px solid var(--rule-strong); background:var(--paper-2); padding:20px 20px 16px; position:relative;}
+  .vis__label{position:absolute; top:-11px; left:18px; background:var(--paper); padding:0 10px; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--accent);}
+  .vis__cap{font-family:var(--mono); font-size:11px; color:var(--dim); letter-spacing:.03em; line-height:1.5; margin:12px 0 0;}
+  .pts{list-style:none; margin:6px 0 26px; padding:0;}
+  .pts li{position:relative; padding:5px 0 5px 22px; line-height:1.55;}
+  .pts > li::before{content:""; position:absolute; left:2px; top:15px; width:8px; height:8px; background:var(--accent); border-radius:1px; transform:rotate(45deg);}
+  .pts > li > b:first-child{color:var(--ink);}
+  .pts ul{list-style:none; margin:4px 0 2px; padding:0 0 0 2px; border-left:1px solid var(--rule-strong);}
+  .pts ul li{padding:3px 0 3px 18px; font-size:.93em; color:var(--text);}
+  .pts ul li::before{content:""; position:absolute; left:0; top:15px; width:10px; height:1px; background:var(--rule-strong);}
+  .pts ul ul li{font-size:.95em; color:var(--dim);}
+  /* flow */
+  .flow{display:flex; flex-wrap:wrap; align-items:stretch; gap:8px 0;}
+  .flow__step{display:flex; align-items:center;}
+  .flow__box{border:1.5px solid var(--ink); background:var(--paper); padding:8px 12px; font-family:var(--mono); font-size:12.5px; line-height:1.35; color:var(--ink); max-width:170px; text-align:center;}
+  .flow__box small{display:block; font-family:var(--serif); font-size:12.5px; color:var(--dim); font-style:italic; margin-top:3px;}
+  .flow__box.hi{border-color:var(--accent); color:var(--accent); background:var(--accent-soft);}
+  .flow__arrow{font-family:var(--mono); color:var(--accent); padding:0 8px; font-size:18px;}
+  /* lanes */
+  .lanes{display:grid; gap:8px;}
+  .lane{display:grid; grid-template-columns:150px 1fr; border:1px solid var(--rule); background:var(--paper);}
+  .lane__name{font-family:var(--display); font-weight:600; font-size:17px; color:var(--paper); background:var(--ink); padding:12px 14px; display:flex; align-items:center;}
+  .lane:nth-child(2) .lane__name{background:var(--accent);} .lane:nth-child(3) .lane__name{background:var(--accent-2);} .lane:nth-child(4) .lane__name{background:var(--dim);}
+  .lane__body{padding:10px 12px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
+  .chip{font-family:var(--mono); font-size:12px; border:1px solid var(--rule-strong); border-radius:2px; padding:3px 8px; color:var(--text); background:var(--paper-2);}
+  .lane__note{width:100%; font-size:14.5px; color:var(--dim); font-style:italic; margin-top:2px;}
+  /* matrix */
+  .matrix{width:100%; border-collapse:collapse; font-size:14.5px;}
+  .matrix th{font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); text-align:center; padding:8px 6px; border-bottom:1.5px solid var(--rule-strong); vertical-align:bottom;}
+  .matrix th:first-child{text-align:left;}
+  .matrix td{padding:9px 6px; border-bottom:1px solid var(--rule); text-align:center;}
+  .matrix td:first-child{text-align:left; color:var(--ink); font-weight:500;}
+  .dots{display:inline-flex; gap:3px;} .dots i{width:10px; height:10px; border-radius:50%; border:1.5px solid var(--accent); display:inline-block;} .dots i.on{background:var(--accent);}
+  .dots.best i.on{background:var(--accent-2); border-color:var(--accent-2);} .dots.best i{border-color:var(--accent-2);}
+  .na{color:var(--dim); font-family:var(--mono);}
+  .matrix .note{display:block; font-size:11.5px; color:var(--dim); font-style:italic; line-height:1.3; margin-top:3px;}
+  /* bars */
+  .bars{display:grid; gap:10px;}
+  .bar{display:grid; grid-template-columns:minmax(120px,34%) 1fr; gap:12px; align-items:center;}
+  .bar__label{font-size:14.5px; color:var(--ink); line-height:1.3;}
+  .bar__label small{display:block; color:var(--dim); font-style:italic; font-size:12.5px;}
+  .bar__track{background:var(--accent-soft); height:24px; position:relative;}
+  .bar__fill{background:var(--accent); height:100%; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; min-width:fit-content;}
+  .bar__fill.alt{background:var(--accent-2);}
+  .bar__fill span{font-family:var(--mono); font-size:11.5px; color:var(--paper); font-weight:600; padding-left:6px; white-space:nowrap;}
+  /* stats */
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px;}
+  .stat{border-top:3px solid var(--accent); padding-top:8px;}
+  .stat b{display:block; font-family:var(--display); font-weight:900; font-size:clamp(30px,4vw,42px); line-height:1; color:var(--accent); letter-spacing:-.02em;}
+  .stat span{display:block; font-size:14px; line-height:1.35; color:var(--text); margin-top:6px;}
+  /* versus */
+  .versus{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px;}
+  .side{border:1px solid var(--rule-strong); background:var(--paper); padding:14px 16px;}
+  .side h4{margin:0 0 8px; font-family:var(--display); font-weight:600; font-size:19px; color:var(--ink);}
+  .side:nth-child(1) h4{color:var(--accent);} .side:nth-child(2) h4{color:var(--accent-2);}
+  .side ul{margin:0; padding:0; list-style:none;} .side li{position:relative; padding:4px 0 4px 18px; font-size:15px; line-height:1.45;}
+  .side li::before{content:"+"; position:absolute; left:0; top:4px; font-family:var(--mono); color:var(--accent-2); font-weight:600;}
+  .side li.con::before{content:"\2212"; color:var(--accent);}
+  /* timeline */
+  .tl{position:relative; padding-left:22px; border-left:2px solid var(--accent);}
+  .tl__item{position:relative; padding:0 0 14px;}
+  .tl__item::before{content:""; position:absolute; left:-29px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--paper); border:2px solid var(--accent);}
+  .tl__date{font-family:var(--mono); font-size:11.5px; font-weight:600; letter-spacing:.08em; color:var(--accent); text-transform:uppercase;}
+  .tl__text{font-size:15.5px; line-height:1.45;}
+  /* decision tree */
+  .decide{font-size:15px;}
+  .decide .q{display:inline-block; border:1.5px solid var(--ink); background:var(--paper); padding:7px 12px; font-family:var(--display); font-weight:600; color:var(--ink); line-height:1.3;}
+  .decide ul{list-style:none; margin:0; padding:0 0 0 26px; position:relative;}
+  .decide li{position:relative; padding:10px 0 0 20px;}
+  .decide li::before{content:""; position:absolute; left:0; top:0; bottom:0; border-left:1.5px solid var(--rule-strong);}
+  .decide li:last-child::before{bottom:auto; height:24px;}
+  .decide li::after{content:""; position:absolute; left:0; top:24px; width:16px; border-top:1.5px solid var(--rule-strong);}
+  .decide .a{font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); margin-right:8px;}
+  .decide .r{display:inline-block; background:var(--accent); color:var(--paper); padding:5px 10px; font-family:var(--mono); font-size:12.5px; font-weight:600;}
+  /* spectrum */
+  .spec{position:relative; padding:34px 0 10px;}
+  .spec__axis{height:4px; background:linear-gradient(90deg,var(--accent-2),var(--accent)); position:relative;}
+  .spec__ends{display:flex; justify-content:space-between; font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); margin-top:10px;}
+  .spec__pt{position:absolute; top:0; transform:translateX(-50%); text-align:center; font-size:12.5px; line-height:1.2; color:var(--ink); width:110px;}
+  .spec__pt::after{content:""; display:block; width:12px; height:12px; border-radius:50%; background:var(--paper); border:2.5px solid var(--ink); margin:5px auto 0;}
+  @media (max-width:640px){ .lane{grid-template-columns:1fr;} .bar{grid-template-columns:1fr; gap:4px;} .flow__arrow{transform:none;} .spec__pt{width:80px; font-size:11px;} }
 </style>
 </head>
 <body>
@@ -169,7 +252,7 @@
     <p class="deck">One changes the weights, one changes the prompt, and one is a protocol. The real question is where the knowledge should live.</p>
     <div class="metaline">
       <span>Status: <b>Open</b></span>
-      <span>Draft <b>0.1</b></span>
+      <span>Draft <b>0.2</b></span>
       <span>Opened <b>19 Dec 2026</b></span>
       <span>Editor <b>Divyansh Tripathi</b></span>
       <span class="stamp">Draft &middot; Not settled</span>
@@ -179,85 +262,96 @@
 
 <main>
 <article>
-  <h2><span class="num">00</span>Framing: three answers to the question of where the knowledge lives</h2>
-  <p class="lead lead--drop">The question is usually asked as a menu, as if a team building on a language model picks one of three techniques. Two of the three are techniques and the third is a protocol, and the comparison only becomes useful once that is fixed.</p>
-  <p>Fine-tuning changes the <strong>weights</strong>. Whatever it teaches is stored in the parameters, it is available on every call without being sent, and it can only be changed by training again.</p>
-  <p>Retrieval-augmented generation changes the <strong>prompt</strong>. The model is untouched; at query time a search system finds passages and they are placed in the context window, so the knowledge lives in an index outside the model and arrives per request.</p>
-  <p>The Model Context Protocol changes the <strong>plumbing</strong>. It is a standard for how a model's host application discovers and calls outside tools and reads outside data, so it decides how capability outside the model is reached. It does not decide what is retrieved or how it is ranked. A RAG pipeline can be exposed through MCP as a search tool, and so can a database, a calendar or a code interpreter.</p>
-  <p>So the real axis is where a piece of knowledge or capability lives: in the weights, in the context, or behind a tool the model calls. There is also a fourth contender the menu leaves out. Context windows of hundreds of thousands to millions of tokens, together with prompt caching, mean a modest knowledge base can simply be pasted into every request, and any honest version of this debate has to say when that beats all three.</p>
-  <h2><span class="num">01</span>What each one is, precisely</h2>
-  <p><strong>Fine-tuning</strong> continues training a pretrained model on new examples. Supervised fine-tuning shows it input and output pairs; preference methods such as RLHF and DPO show it which of two outputs is better. Full fine-tuning updates every weight. Parameter-efficient methods update a small number: LoRA, from Hu and colleagues in 2021, freezes the model and learns a low-rank correction to selected weight matrices, often well under one percent of the parameter count, and QLoRA, from Dettmers and colleagues in 2023, does the same on a model quantised to four bits, which put fine-tuning of a 65-billion-parameter model on a single 48 GB GPU. The output is a new set of weights, or a small adapter that sits beside the old ones.</p>
-  <p><strong>RAG</strong> was named by Lewis and colleagues in 2020, who joined a dense retriever to a sequence-to-sequence generator and trained them together. The version almost everyone runs now drops the joint training and keeps the pipeline: split documents into chunks, embed each chunk, store the vectors in an index, and at query time embed the question, fetch the nearest chunks, often rerank them with a stronger model, and place the survivors in the prompt with an instruction to answer from them. Each stage is a design decision. Chunk size, the embedding model, whether keyword search such as BM25 runs beside the vector search, how many chunks are kept and in what order are each worth measurable accuracy.</p>
-  <p><strong>MCP</strong> was announced by Anthropic on 25 November 2024 as an open standard. A host application, such as a chat app or a coding agent, runs one client per server; each server exposes <strong>tools</strong> the model can call, <strong>resources</strong> the application can read, and <strong>prompts</strong> a user can pick, all over JSON-RPC 2.0. OpenAI adopted it in March 2025 and Google DeepMind soon after. In December 2025 Anthropic donated it to the Agentic AI Foundation, a fund under the Linux Foundation co-founded with Block and OpenAI. The specification has been revised in dated versions: OAuth-based authorisation and the Streamable HTTP transport in March 2025, structured tool output and elicitation in June 2025, and, in the version dated 28 July 2026, a stateless core with no session handshake, a formal extensions framework for Tasks and MCP Apps, and Sampling, Roots and Logging deprecated with a twelve-month window.</p>
-  <p>The economic argument for MCP is the integration count. Without a standard, every model application needs its own connector to every data source, so m applications and n sources cost m times n integrations. With one protocol the cost becomes m plus n, which is the same argument that made the Language Server Protocol win in code editors, and MCP borrowed much of that design.</p>
+  <h2><span class="num">00</span>Framing: where does the knowledge live?</h2>
+  <figure class="vis"><span class="vis__label">Three places a model can get what it needs</span>
+<div class="lanes"><div class="lane"><div class="lane__name">In the weights</div><div class="lane__body"><span class="chip">fine-tuning</span><span class="chip">LoRA</span><span class="chip">instruction tuning</span><span class="chip">distillation</span><span class="lane__note">Learned once, free on every call, changed only by training again.</span></div></div><div class="lane"><div class="lane__name">In the context</div><div class="lane__body"><span class="chip">RAG</span><span class="chip">long context</span><span class="chip">prompt caching</span><span class="lane__note">Sent with each request, changed by editing a document.</span></div></div><div class="lane"><div class="lane__name">Behind a tool</div><div class="lane__body"><span class="chip">MCP servers</span><span class="chip">APIs</span><span class="chip">search</span><span class="chip">code execution</span><span class="lane__note">Fetched or done at the moment it is needed.</span></div></div></div>
+  <p class="vis__cap">The question as asked compares two techniques and a protocol. The useful comparison is between these three places.</p></figure>
+  <ul class="pts"><li><b>Fine-tuning changes the weights</b><ul><li>Whatever it teaches is stored in the parameters</li><li>To change it, you train again</li></ul></li><li><b>RAG changes the prompt</b><ul><li>The model is untouched; a search finds passages and pastes them in</li><li>The knowledge lives in an index outside the model</li></ul></li><li><b>MCP changes the plumbing</b><ul><li>A standard for how an app connects a model to tools and data</li><li>It can carry RAG: a search index can be one MCP tool among many</li></ul></li><li><b>A fourth contender the question leaves out</b><ul><li>Long context plus prompt caching: paste the whole knowledge base into every request</li></ul></li></ul>
+  <h2><span class="num">01</span>What each one is</h2>
+  <figure class="vis"><span class="vis__label">Fine-tuning</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Pretrained model</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Your examples<small>input and output pairs</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box"><em>Training</em><small>full, or LoRA on a small adapter</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">New weights</div></div></div>
+  </figure>
+  <figure class="vis"><span class="vis__label">RAG at query time</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Question</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Embed</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Search the index<small>vectors, often plus keywords</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Rerank</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box hi">Paste top chunks into the prompt</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Answer with citations</div></div></div>
+  </figure>
+  <figure class="vis"><span class="vis__label">MCP</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Host app<small>Claude, ChatGPT, an IDE</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">One client per server</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box"><em>MCP server</em><small>tools, resources, prompts</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Your data or service</div></div></div>
+  </figure>
+  <ul class="pts"><li><b>Fine-tuning</b><ul><li>Supervised: shows input and output pairs; preference methods (RLHF, DPO) show which of two answers is better</li><li>LoRA (2021) trains a small low-rank add-on, often under 1% of the weights</li><li>QLoRA (2023) does it on a 4-bit model: a 65B model fine-tuned on one 48 GB GPU</li></ul></li><li><b>RAG</b><ul><li>Named by Lewis and colleagues in 2020</li><li>Every stage is a design choice: chunk size, embedding model, keyword search beside vectors, how many chunks, in what order</li></ul></li><li><b>MCP</b><ul><li>Announced by Anthropic, 25 November 2024; JSON-RPC 2.0 underneath</li><li>Servers expose <strong>tools</strong> (the model calls them), <strong>resources</strong> (the app reads them) and <strong>prompts</strong> (the user picks them)</li></ul></li></ul>
+  <figure class="vis"><span class="vis__label">MCP so far</span>
+<div class="tl"><div class="tl__item"><div class="tl__date">Nov 2024</div><div class="tl__text">Anthropic announces MCP as an open standard</div></div><div class="tl__item"><div class="tl__date">Mar 2025</div><div class="tl__text">OpenAI adopts it; spec adds OAuth sign-in and the Streamable HTTP transport</div></div><div class="tl__item"><div class="tl__date">Jun 2025</div><div class="tl__text">Structured tool output and elicitation (the server can ask the user a question)</div></div><div class="tl__item"><div class="tl__date">Dec 2025</div><div class="tl__text">Donated to the Agentic AI Foundation under the Linux Foundation, co-founded with Block and OpenAI</div></div><div class="tl__item"><div class="tl__date">Jan 2026</div><div class="tl__text">MCP Apps, the first official extension: tools that return interactive UI</div></div><div class="tl__item"><div class="tl__date">Jul 2026</div><div class="tl__text">Spec 2026-07-28: stateless core, no session handshake, extensions framework; Sampling, Roots and Logging deprecated</div></div></div>
+  </figure>
+  <figure class="vis"><span class="vis__label">Why a shared protocol matters</span>
+<div class="bars"><div class="bar"><div class="bar__label">Without a standard</div><div class="bar__track"><div class="bar__fill" style="width:100.0%"><span>10 × 20 = 200 connectors</span></div></div></div><div class="bar"><div class="bar__label">With MCP</div><div class="bar__track"><div class="bar__fill alt" style="width:15.0%"><span>10 + 20 = 30 implementations</span></div></div></div></div>
+  <p class="vis__cap">10 apps and 20 data sources. Without a standard each pair needs its own connector; with one, each side implements the protocol once.</p></figure>
   <h2><span class="num">02</span>The case for fine-tuning</h2>
-  <p>The strongest case for fine-tuning is about behaviour, and on behaviour nothing else competes. A model that must always answer in a house format, use a domain's register, follow a long rubric, refuse a particular class of request or call tools in a particular way can be told so in every prompt, but the instruction costs tokens on every call and is followed imperfectly. Trained in, it costs nothing at inference and is followed far more reliably. Instruction tuning, the step that turned base language models into assistants, is itself fine-tuning, and so is everything that makes a model good at calling tools, which is why the MCP side of this debate quietly depends on it.</p>
-  <p>The second argument is cost and speed per call. A small model fine-tuned on a narrow task can match a large general model on that task, at a fraction of the price and latency, because the knowledge of what the task looks like no longer has to be carried in a long prompt. Distilling a large model's outputs into a small one is fine-tuning, and it is how many production systems get their margins.</p>
-  <p>The third argument is privacy of deployment. A fine-tuned open model can run entirely on a team's own hardware with no retrieval index and no outside calls, which matters where data cannot leave a building.</p>
-  <div class="wow"><span class="wow__label">Tangent</span><p>QLoRA's headline was fitting the fine-tuning of a 65-billion-parameter model on one 48 GB GPU, by training a small adapter on top of weights stored in four bits.</p></div>
+  <figure class="vis"><span class="vis__label">What fine-tuning buys</span>
+<div class="stats"><div class="stat"><b>0 tokens</b><span>of instructions sent per call once a behaviour is trained in</span></div><div class="stat"><b>1 GPU</b><span>QLoRA fine-tuned a 65B model on a single 48 GB card</span></div><div class="stat"><b>Small model</b><span>can match a big general one on one narrow task, at a fraction of the cost</span></div></div>
+  </figure>
+  <ul class="pts"><li><b>Behaviour, which nothing else matches</b><ul><li>House format, tone, a long rubric, what to refuse, how to call tools</li><li>In a prompt it costs tokens every call and is followed imperfectly; trained in, it is free and reliable</li><li>Instruction tuning, the step that made chat models, is fine-tuning</li></ul></li><li><b>Cost and speed per call</b><ul><li>Shorter prompts; a small distilled model can replace a large one on a narrow task</li></ul></li><li><b>Runs anywhere</b><ul><li>A fine-tuned open model can run on your own hardware with no index and no outside calls</li></ul></li></ul>
+  <div class="wow"><span class="wow__label">Tangent</span><p>the models that call MCP tools well are good at it because they were fine-tuned to call tools. The protocol side of this debate quietly depends on the fine-tuning side.</p></div>
   <h2><span class="num">03</span>The case for RAG</h2>
-  <p>The case for RAG starts where fine-tuning is weakest, which is facts.</p>
-  <p>The best direct test is Ovadia and colleagues, in 2023, who compared unsupervised fine-tuning against RAG for injecting knowledge into a model, on both facts the model had seen in pretraining and facts it had not. RAG won consistently in both cases, and fine-tuning struggled to teach genuinely new facts at all. Their one partial remedy was exposing the model to many paraphrases of each fact, which matches Allen-Zhu and Li's finding, in their 2023 study of knowledge storage, that a fact is only extractable later if it appeared in varied forms during training. A single document read once teaches a model very little.</p>
-  <p>Gekhman and colleagues, at EMNLP 2024, found something worse. Fine-tuning examples that introduce facts the model did not already know are learned much more slowly than examples consistent with what it knows, and once they are learned, the model's tendency to hallucinate rises roughly linearly with them. Their reading is that fine-tuning mostly teaches a model to use knowledge it already has, so feeding it new facts that way teaches it to answer confidently beyond what it knows.</p>
-  <p>The structural arguments are just as strong. Retrieved knowledge can be updated by changing a document, and deleted by removing one, which matters for legal deletion requests and for anything that changes weekly. Retrieval can respect permissions per user, because the index can filter by who is asking, whereas weights cannot forget for one user and remember for another. And a retrieved answer can cite its passage, which is the only cheap way to let a person check the model.</p>
+  <figure class="vis"><span class="vis__label">Teaching a model new facts</span>
+<div class="versus"><div class="side"><h4>Fine-tuning on the facts</h4><ul><li class="con">New facts are learned slowly and barely stick (Ovadia 2023)</li><li class="con">A fact read once in one wording is hard to recall later (Allen-Zhu and Li 2023)</li><li class="con">Learning unknown facts raises hallucination, roughly linearly (Gekhman, EMNLP 2024)</li><li class="con">To forget one fact, retrain</li></ul></div><div class="side"><h4>Retrieving the facts</h4><ul><li class="">Beat fine-tuning for knowledge injection, on old and new facts (Ovadia 2023)</li><li class="">Update by editing a document; delete by removing one</li><li class="">Filter by who is asking, so permissions hold per user</li><li class="">Every answer can cite its passage</li></ul></div></div>
+  </figure>
+  <ul class="pts"><li><b>The strongest evidence</b><ul><li>Ovadia and colleagues (2023) compared the two head-on for injecting knowledge: RAG won consistently</li><li>Gekhman and colleagues (2024): fine-tuning mostly teaches a model to use what it already knows<ul><li>Feeding it new facts that way teaches it to answer confidently beyond what it knows</li></ul></li></ul></li><li><b>The structural arguments</b><ul><li>Freshness: re-index tonight, correct tomorrow</li><li>Deletion and permissions: weights cannot forget for one user and remember for another</li><li>Citations: the cheapest way to let a person check the model</li></ul></li></ul>
   <h2><span class="num">04</span>The case for MCP and tools</h2>
-  <p>The case for tools is that some knowledge should never be stored at all, in weights or in an index. Today's calendar, a stock level, the current state of a repository or the result of running a query are only correct at the moment they are read, so the right design is for the model to ask for them when it needs them. Tools also do what neither of the other two can do at all, which is act: send the message, file the ticket, run the test.</p>
-  <p>This is an old idea with a new standard. Toolformer, in 2023, taught a model to decide when to call an API; ReAct, in 2022, interleaved reasoning with actions; Gorilla, in 2023, fine-tuned a model specifically to write correct API calls. MCP's contribution is to make the connection portable, so that a server written once works in every host that speaks the protocol, and adoption followed: by mid-2026 more than ten thousand servers were reported in production use.</p>
-  <p>There is also a sense in which tools subsume RAG. Classical RAG retrieves once, before the model starts, using the user's words as the query. An agent with a search tool can decide what to search for, read the results, notice what is missing and search again, which is retrieval with the model in the loop. Many coding agents rely on this kind of search over files, and it is a real challenge to the fixed pipeline.</p>
+  <figure class="vis"><span class="vis__label">How long a fact stays true</span>
+<div class="spec"><div class="spec__axis"><div class="spec__pt" style="left:5.0%">Grammar, coding style</div><div class="spec__pt" style="left:40.0%">A company handbook</div><div class="spec__pt" style="left:60.0%">Product docs</div><div class="spec__pt" style="left:82.0%">Today's calendar</div><div class="spec__pt" style="left:96.0%">Stock level, test result</div></div><div class="spec__ends"><span>Never changes</span><span>True only right now</span></div></div>
+  <p class="vis__cap">The further right, the worse it is to store the fact anywhere. Read it through a tool when it is needed.</p></figure>
+  <ul class="pts"><li><b>Some knowledge should never be stored</b><ul><li>Calendars, stock levels, a repo's current state are correct only when read</li></ul></li><li><b>Tools act</b><ul><li>Send the message, file the ticket, run the test: neither weights nor context can do that</li></ul></li><li><b>Old idea, new standard</b><ul><li>Toolformer (2023) taught a model when to call an API; ReAct (2022) interleaved reasoning with actions</li><li>MCP's addition is portability: write a server once, use it in every host</li><li>By mid-2026, more than 10,000 servers were reported in production</li></ul></li><li><b>Tools can absorb RAG</b><ul><li>Classic RAG retrieves once, with the user's words as the query</li><li>An agent with a search tool chooses what to search, reads, notices gaps and searches again</li></ul></li></ul>
   <h2><span class="num">05</span>The fourth contender: long context and prompt caching</h2>
-  <p>If the knowledge base is small enough, the cheapest system has no retriever and no training at all. Anthropic's own retrieval guidance, from September 2024, says that a knowledge base under about 200,000 tokens, roughly 500 pages, can be placed whole in the prompt, and that prompt caching makes this practical, with latency cut by more than half and cost by up to 90% on the cached part. Caching works because the model's attention state for an unchanged prefix, the KV cache from Debate 004, can be stored and reused across requests instead of being recomputed.</p>
-  <p>The limits are real. Liu and colleagues, in <em>Lost in the middle</em> (2023), found that models use information at the start and end of a long context much better than information in the middle. RULER, from Hsieh and colleagues in 2024, found that the effective context of many models, the length at which they still pass harder tasks than needle retrieval, is far shorter than the advertised window. And cost still scales with every token sent, cached or not.</p>
-  <p>The comparison has been run directly. Li and colleagues, in 2024, found that long-context models given the whole document beat RAG on average when resources allow, while RAG is far cheaper, and proposed Self-Route, which lets the model decide per question whether retrieved chunks are enough or the full context is needed. That cut cost substantially while keeping most of the long-context accuracy, and it is a good template for the whole debate: the answer is a routing decision, made per query.</p>
-  <div class="wow"><span class="wow__label">Tangent</span><p>prompt caching is the KV cache from Debate 004 kept between requests. A cached prefix costs a tenth of the normal input price on some APIs, because the expensive part, the attention state, was already computed.</p></div>
+  <figure class="vis"><span class="vis__label">Should you build a retriever at all?</span>
+<div class="decide"><span class="q">Is your knowledge base under about 200,000 tokens (about 500 pages)?</span><ul><li><span class="a">Yes</span><span class="q">Does it change rarely?</span><ul><li><span class="a">Yes</span><span class="r">Put it all in the prompt and cache it</span></li><li><span class="a">No</span><span class="r">Retrieve, or re-cache on each change</span></li></ul></li><li><span class="a">No</span><span class="r">Retrieve (RAG or a search tool)</span></li></ul></div>
+  <p class="vis__cap">The 200,000-token rule of thumb is from Anthropic's contextual retrieval guidance, September 2024.</p></figure>
+  <figure class="vis"><span class="vis__label">Why caching changes the maths</span>
+<div class="stats"><div class="stat"><b>up to 90%</b><span>lower cost on the cached part of a prompt</span></div><div class="stat"><b>over 2x</b><span>lower latency for long cached prompts</span></div></div>
+  <p class="vis__cap">Anthropic, September 2024. A cached prefix reuses the attention state, the KV cache from Debate 004, instead of recomputing it.</p></figure>
+  <ul class="pts"><li><b>The limits</b><ul><li><b>Lost in the middle</b> (Liu, 2023): models use the start and end of a long context much better than the middle</li><li><b>RULER</b> (Hsieh, 2024): the length a model really handles on hard tasks is often far shorter than its advertised window</li><li>Every token is still paid for on every call, cached or not</li></ul></li><li><b>The direct comparison</b><ul><li>Li and colleagues (2024): long context beat RAG on average when budget allows; RAG was far cheaper</li><li>Their Self-Route lets the model decide per question whether retrieved chunks are enough<ul><li>Most of the long-context accuracy at a fraction of the cost</li></ul></li></ul></li></ul>
   <h2><span class="num">06</span>Where each one fails</h2>
-  <p>Each approach has a characteristic failure, and choosing well is mostly a matter of knowing which failure a system can tolerate.</p>
-  <p>Fine-tuning forgets and overreaches. Training on a narrow task degrades unrelated abilities, a pattern called catastrophic forgetting; Biderman and colleagues, in 2024, found that LoRA learns less than full fine-tuning and also forgets less, which is a trade-off rather than a fix. Facts learned by fine-tuning also generalise poorly: the reversal curse, from Berglund and colleagues in 2023, showed that a model trained on "A is B" often cannot answer "who is B". And on top of the hallucination effect above, every update means retraining and re-evaluating.</p>
-  <p>RAG fails at retrieval more often than at generation. If the right chunk is not fetched, the model either answers from memory or says nothing useful, and chunking routinely strips the context that made a passage findable. Anthropic's contextual retrieval work measured this: prepending a short, model-written description of where each chunk sits in its document, and running BM25 beside the embeddings, cut the top-20 retrieval failure rate by 49%, and adding a reranker took the cut to 67%. Questions that need the whole corpus, such as what the main themes across all documents are, defeat nearest-neighbour retrieval entirely, which is the problem GraphRAG, from Edge and colleagues in 2024, was built for.</p>
-  <p>MCP fails at scale and at trust. Every connected tool's definition traditionally sits in the context window, so a host with many servers can spend tens of thousands of tokens before reading the request. Anthropic measured a set of servers costing about 77,000 tokens of definitions, cut to about 8,700 by letting the model search for tools on demand, which also raised accuracy on MCP evaluations for its models; separately, letting the model write code that calls tools, instead of calling them one at a time, cut one workflow from 150,000 tokens to 2,000. The trust problem is harder. A tool's output is text the model reads, so a web page, an email or a malicious tool description can carry instructions, which is indirect prompt injection, described by Greshake and colleagues in 2023. Researchers showed tool poisoning against MCP specifically in April 2025. Simon Willison's lethal trifecta, from June 2025, names the dangerous combination: private data, untrusted content and a way to send data out, all in one agent. MCP standardises the connection and leaves this problem with whoever composes the tools.</p>
+  <figure class="vis"><span class="vis__label">Fixing retrieval, measured</span>
+<div class="bars"><div class="bar"><div class="bar__label">Plain embeddings</div><div class="bar__track"><div class="bar__fill" style="width:100.0%"><span>5.7%</span></div></div></div><div class="bar"><div class="bar__label">Contextual embeddings</div><div class="bar__track"><div class="bar__fill" style="width:64.9%"><span>3.7% (−35%)</span></div></div></div><div class="bar"><div class="bar__label">+ contextual keyword search (BM25)</div><div class="bar__track"><div class="bar__fill" style="width:50.9%"><span>2.9% (−49%)</span></div></div></div><div class="bar"><div class="bar__label">+ a reranker</div><div class="bar__track"><div class="bar__fill alt" style="width:33.3%"><span>1.9% (−67%)</span></div></div></div></div>
+  <p class="vis__cap">Top-20 retrieval failure rate in Anthropic's contextual retrieval tests (September 2024). Most RAG failures are retrieval failures.</p></figure>
+  <figure class="vis"><span class="vis__label">Too many tools, measured</span>
+<div class="bars"><div class="bar"><div class="bar__label">Tool definitions loaded up front</div><div class="bar__track"><div class="bar__fill" style="width:100.0%"><span>about 77K tokens</span></div></div></div><div class="bar"><div class="bar__label">Tools searched on demand</div><div class="bar__track"><div class="bar__fill alt" style="width:11.3%"><span>about 8.7K tokens</span></div></div></div></div>
+  <p class="vis__cap">Anthropic engineering posts, November 2025. Tool definitions and intermediate results fill the context window before the model reads the request.</p></figure>
+  <figure class="vis"><span class="vis__label">And one workflow</span>
+<div class="stats"><div class="stat"><b>150K → 2K</b><span>tokens, when the model writes code that calls tools instead of calling them one by one (−98.7%)</span></div></div>
+  </figure>
+  <ul class="pts"><li><b>Fine-tuning</b><ul><li>Forgets: training on a narrow task degrades others; LoRA learns less and forgets less (Biderman, 2024)</li><li>Learns facts one way only: trained on "A is B", it often cannot answer "who is B" (the reversal curse, 2023)</li><li>Every change means retraining and re-testing</li></ul></li><li><b>RAG</b><ul><li>The right chunk is not fetched, so the model guesses or gives up</li><li>Chunking strips the context that made a passage findable</li><li>Whole-corpus questions ("what are the main themes?") defeat nearest-neighbour search; GraphRAG (2024) targets these</li></ul></li><li><b>MCP and tools</b><ul><li>Context cost: tool definitions and results crowd the window (fixes above)</li><li>Trust: tool output is text the model reads, so a web page or email can carry instructions (indirect prompt injection, 2023)<ul><li>Tool poisoning against MCP specifically was shown in April 2025</li><li>The <strong>lethal trifecta</strong> (Willison, June 2025): private data + untrusted content + a way to send data out, in one agent</li></ul></li><li>The protocol standardises the connection; safety is left to whoever combines the tools</li></ul></li></ul>
   <h2><span class="num">07</span>How they combine, and how to choose</h2>
-  <p>In practice the three are layers rather than rivals, and the strongest systems use all of them.</p>
-  <p>RAFT, from Zhang and colleagues in 2024, fine-tunes a model specifically to answer from retrieved documents that include distractors, so the training teaches the reading skill while retrieval supplies the facts. That division of labour, behaviour in the weights and facts in the context, is the most defensible general rule the literature supports. A model fine-tuned for reliable tool calling makes MCP work better. A RAG index served through an MCP search tool lets an agent retrieve iteratively. And prompt caching makes a large fixed instruction block, or a small knowledge base, cheap enough to send every time.</p>
-  <div class="tablewrap">
-    <table>
-      <thead><tr><th>Need</th><th>Fine-tuning</th><th>RAG</th><th>Tools via MCP</th><th>Long context + cache</th></tr></thead>
-      <tbody>
-        <tr><td class="prop">Teach a format, style or policy</td><td>best</td><td>weak</td><td>no</td><td>fair, costs tokens</td></tr>
-        <tr><td class="prop">Add facts the model has never seen</td><td>poor, can raise hallucination</td><td>best</td><td>good</td><td>good if small</td></tr>
-        <tr><td class="prop">Facts that change daily</td><td>poor</td><td>good</td><td>best</td><td>good if small</td></tr>
-        <tr><td class="prop">Cite the source</td><td>no</td><td>best</td><td>good</td><td>good</td></tr>
-        <tr><td class="prop">Per-user permissions</td><td>no</td><td>good</td><td>best</td><td>per request</td></tr>
-        <tr><td class="prop">Take actions</td><td>no</td><td>no</td><td>best</td><td>no</td></tr>
-        <tr><td class="prop">Cost per call</td><td>lowest</td><td>low to medium</td><td>depends on tool use</td><td>high, cut by caching</td></tr>
-        <tr><td class="prop">Effort to update</td><td>retrain</td><td>re-index</td><td>change the server</td><td>edit the prompt</td></tr>
-        <tr><td class="prop">Whole-corpus questions</td><td>no</td><td>weak</td><td>depends</td><td>best if it fits</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p>Two questions settle most real cases. First, is the gap in behaviour or in knowledge: behaviour points to fine-tuning or to a better prompt, knowledge points away from it. Second, how fast does the knowledge change, and does it fit in a window: small and stable means long context with caching, large or changing means retrieval, and live or actionable means a tool.</p>
-  <p>None of this can be decided without measurement. Retrieval needs its own evaluation, recall of the right passage, separately from the answer; RAGAS, from Es and colleagues in 2023, proposed reference-free scores for faithfulness to the retrieved context and relevance of the answer, and those are the numbers that show which layer is failing.</p>
+  <figure class="vis"><span class="vis__label">Which approach fits which need</span>
+<div style="overflow-x:auto"><table class="matrix"><thead><tr><th>Need</th><th>Fine-tuning</th><th>RAG</th><th>Tools via MCP</th><th>Long context + cache</th></tr></thead><tbody><tr><td>Teach a format, style or policy</td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="na">&mdash;</span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="note">costs tokens each call</span></td></tr><tr><td>Add facts the model has never seen</td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span><span class="note">can raise hallucination</span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="note">if small</span></td></tr><tr><td>Facts that change daily</td><td><span class="na">&mdash;</span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="note">if small</span></td></tr><tr><td>Cite the source</td><td><span class="na">&mdash;</span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td></tr><tr><td>Per-user permissions</td><td><span class="na">&mdash;</span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td></tr><tr><td>Take actions</td><td><span class="na">&mdash;</span></td><td><span class="na">&mdash;</span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="na">&mdash;</span></td></tr><tr><td>Cheap per call</td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span><span class="note">less with caching</span></td></tr><tr><td>Easy to update</td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span><span class="note">retrain</span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="note">re-index</span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="note">change the server</span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="note">edit the prompt</span></td></tr><tr><td>Questions about the whole corpus</td><td><span class="na">&mdash;</span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="note">if it fits</span></td></tr></tbody></table></div>
+  <p class="vis__cap">Filled dots: how well it fits. Green marks the best fit in the row.</p></figure>
+  <figure class="vis"><span class="vis__label">The two questions that settle most cases</span>
+<div class="decide"><span class="q">Is the gap in behaviour or in knowledge?</span><ul><li><span class="a">Behaviour</span><span class="r">Fine-tune, or first try a better prompt</span></li><li><span class="a">Knowledge</span><span class="q">How fast does it change, and how big is it?</span><ul><li><span class="a">Small and stable</span><span class="r">Long context + cache</span></li><li><span class="a">Large or changing</span><span class="r">RAG</span></li><li><span class="a">Live, or the model must act</span><span class="r">A tool via MCP</span></li></ul></li></ul></div>
+  </figure>
+  <figure class="vis"><span class="vis__label">The layered system most teams end up with</span>
+<div class="flow"><div class="flow__step"><div class="flow__box"><em>Weights</em><small>fine-tuned for format and tool use</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box"><em>Context</em><small>cached instructions + retrieved passages</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box"><em>Tools</em><small>MCP servers for live data and actions</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Answer</div></div></div>
+  </figure>
+  <ul class="pts"><li><b>They are layers, not rivals</b><ul><li>RAFT (2024): fine-tune a model to answer from retrieved documents with distractors<ul><li>Behaviour in the weights, facts in the context: the most defensible general rule</li></ul></li><li>A model fine-tuned for tool calling makes MCP work better</li><li>A RAG index served as an MCP search tool lets an agent retrieve again and again</li></ul></li><li><b>Measure each layer separately</b><ul><li>Retrieval: was the right passage fetched?</li><li>Generation: did the answer stay faithful to it? RAGAS (2023) scores both without reference answers</li></ul></li></ul>
   <h2><span class="num">08</span>What the evidence, read together, suggests</h2>
   <p>This is a reading, not a verdict. The editor decides what stands.</p>
-  <p>The comparison as asked is a category error, because MCP is a connection standard and the other two are ways of getting knowledge to a model. Once corrected, the evidence is unusually consistent. Fine-tuning is the right tool for behaviour and the wrong one for facts, and the hallucination result makes the wrong use actively harmful. Retrieval is the right tool for facts that are large, changing, private or need citing, and it fails mostly at the retrieval step, which is where effort pays. Tools are the right answer for anything live or anything that acts, and MCP's open problems are context cost, which is being engineered down quickly, and security, which is not solved and may not be solvable inside the protocol. Long context with caching quietly wins whenever the knowledge is small and stable, and routing between it and retrieval per query beats either alone.</p>
-  <p>The deeper pattern matches Debate 008's closing point that capability is moving outside the weights. Each year more of what a deployed model knows arrives through its context and its tools, and the weights increasingly hold the skill of using them.</p>
+  <ul class="pts"><li><b>The question as asked is a category error</b><ul><li>MCP connects; fine-tuning and RAG supply knowledge</li></ul></li><li><b>Fine-tuning: right for behaviour, wrong for facts</b><ul><li>The hallucination result makes the wrong use actively harmful</li></ul></li><li><b>RAG: right for facts that are large, changing, private or need citing</b><ul><li>It fails mostly at the retrieval step, which is where effort pays</li></ul></li><li><b>Tools: right for anything live or anything that acts</b><ul><li>MCP's open problems: context cost (falling fast) and security (not solved, maybe not solvable inside the protocol)</li></ul></li><li><b>Long context + caching quietly wins when the knowledge is small and stable</b><ul><li>Routing per question between it and retrieval beats either alone</li></ul></li><li><b>The pattern from Debate 008 continues</b><ul><li>More of what a deployed model knows arrives through its context and tools; the weights hold the skill of using them</li></ul></li></ul>
 
   <div class="cross">
     <span class="framing__label">Cross-debate notes</span>
     <ul>
-      <li><strong>Debate 004</strong> is the cost side of section 5. Prompt caching is the KV cache kept across requests instead of within one, and the reason long context is expensive is the memory-bandwidth problem that chapter is about.</li>
-      <li><strong>Debate 007</strong> supplies RAG's engine. Retrieval is nearest-neighbour search over contextual embeddings, and the anisotropy problems that chapter describes are part of why hybrid keyword and vector search beats vectors alone.</li>
-      <li><strong>Debate 008</strong> ended on capability moving outside the weights through retrieval and tool use. This chapter is that claim in engineering form.</li>
+      <li><strong>Debate 004</strong> is the cost side of section 5. Prompt caching is the KV cache kept across requests, and long context is expensive for the memory-bandwidth reason that chapter explains.</li>
+      <li><strong>Debate 007</strong> supplies RAG's engine. Retrieval is nearest-neighbour search over contextual embeddings, and the geometry problems that chapter describes are part of why keyword search beside vectors helps.</li>
+      <li><strong>Debate 008</strong> ended on capability moving outside the weights through retrieval and tools. This chapter is that claim in engineering form.</li>
     </ul>
   </div>
 
   <h2><span class="num">09</span>Open forks &mdash; your call</h2>
   <p>Nothing below is decided. Each is a fork with a real trade-off, surfaced rather than guessed.</p>
   <ul class="forks">
-    <li><span class="fid">F1</span><span class="q">Is the chapter a decision guide or a technical comparison?</span> The table is the decision guide; the sections are the comparison. They want different lengths and a decision guide would drop most of the history.</li>
-    <li><span class="fid">F2</span><span class="q">Should long context get its own chapter?</span> It is the contender the question left out, the effective-context results contradict the marketing, and it ties directly to the KV cache in Debate 004.</li>
-    <li><span class="fid">F3</span><span class="q">Do we run an experiment?</span> The cheapest useful one: a few hundred new facts, then compare LoRA fine-tuning, plain RAG, contextual RAG and the whole set in a cached prompt, measuring accuracy and hallucination on held-out questions. It would reproduce Ovadia and Gekhman at small scale.</li>
-    <li><span class="fid">F4</span><span class="q">How deep on MCP's specification?</span> The protocol changed substantially in July 2026 and keeps changing. The chapter can treat it as a stable idea or track the versions, which dates quickly.</li>
-    <li><span class="fid">F5</span><span class="q">How much of the security material?</span> Prompt injection and tool poisoning are arguably the most important open problem in this whole area, and also a separate field.</li>
-    <li><span class="fid">F6</span><span class="q">Does agentic search count as RAG?</span> If a model that searches iteratively through tools is still retrieval-augmented, the RAG section should absorb it; if not, it is a fourth position.</li>
+    <li><span class="fid">F1</span><span class="q">Is the chapter a decision guide or a technical comparison?</span> The matrix and the decision tree are the guide; the sections are the comparison.</li>
+    <li><span class="fid">F2</span><span class="q">Should long context get its own chapter?</span> It is the contender the question left out, and it ties straight to the KV cache in Debate 004.</li>
+    <li><span class="fid">F3</span><span class="q">Do we run an experiment?</span> A few hundred new facts: LoRA fine-tuning vs plain RAG vs contextual RAG vs the whole set in a cached prompt, measuring accuracy and hallucination on held-out questions.</li>
+    <li><span class="fid">F4</span><span class="q">How deep on MCP's specification?</span> It changed a lot in July 2026 and keeps changing. Treat it as a stable idea, or track versions that date quickly?</li>
+    <li><span class="fid">F5</span><span class="q">How much of the security material?</span> Prompt injection and tool poisoning are arguably the biggest open problem here, and a field of their own.</li>
+    <li><span class="fid">F6</span><span class="q">Does agentic search count as RAG?</span> If a model that searches again and again through tools is still retrieval-augmented, RAG absorbs it; if not, it is a fifth position.</li>
     <li><span class="fid">F7</span><span class="q">Deliverable shape.</span> Same as before?</li>
   </ul>
 
@@ -272,7 +366,6 @@
         <li>Dettmers et al. <em>QLoRA.</em> arXiv:2305.14314.</li>
         <li>Rafailov et al. <em>Direct preference optimization.</em> NeurIPS 2023. arXiv:2305.18290.</li>
         <li>Biderman et al. <em>LoRA learns less and forgets less.</em> arXiv:2405.09673.</li>
-        <li>Gekhman et al. <em>Fine-tuning on new knowledge and hallucination.</em> arXiv:2405.05904.</li>
       </ul>
     </div>
 
@@ -280,10 +373,9 @@
       <h3>Retrieval</h3>
       <ul>
         <li>Lewis et al. <em>RAG.</em> arXiv:2005.11401.</li>
-        <li>Karpukhin et al. <em>Dense passage retrieval for open-domain question answering.</em> EMNLP 2020. arXiv:2004.04906.</li>
-        <li>Asai et al. <em>Self-RAG: learning to retrieve, generate, and critique through self-reflection.</em> ICLR 2024. arXiv:2310.11511.</li>
+        <li>Karpukhin et al. <em>Dense passage retrieval.</em> EMNLP 2020. arXiv:2004.04906.</li>
+        <li>Asai et al. <em>Self-RAG.</em> ICLR 2024. arXiv:2310.11511.</li>
         <li>Edge et al. <em>GraphRAG.</em> arXiv:2404.16130.</li>
-        <li>Anthropic. <em>Introducing contextual retrieval.</em> 2024.</li>
       </ul>
     </div>
 
@@ -291,7 +383,7 @@
       <h3>Knowledge in the weights</h3>
       <ul>
         <li>Ovadia et al. <em>Fine-tuning or retrieval?</em> arXiv:2312.05934.</li>
-        <li>Allen-Zhu, Li. <em>Physics of language models, part 3.1.</em> arXiv:2309.14316.</li>
+        <li>Gekhman et al. <em>Fine-tuning on new knowledge and hallucination.</em> arXiv:2405.05904.</li>
         <li>Berglund et al. <em>The reversal curse.</em> arXiv:2309.12288.</li>
       </ul>
     </div>
@@ -301,7 +393,7 @@
       <ul>
         <li>Liu et al. <em>Lost in the middle.</em> arXiv:2307.03172.</li>
         <li>Hsieh et al. <em>RULER.</em> arXiv:2404.06654.</li>
-        <li>Li et al. <em>RAG or long-context LLMs? (Self-Route).</em> arXiv:2407.16833.</li>
+        <li>Li et al. <em>Self-Route.</em> arXiv:2407.16833.</li>
       </ul>
     </div>
 
@@ -311,8 +403,7 @@
         <li>Schick et al. <em>Toolformer.</em> arXiv:2302.04761.</li>
         <li>Yao et al. <em>ReAct.</em> arXiv:2210.03629.</li>
         <li>Patil et al. <em>Gorilla.</em> arXiv:2305.15334.</li>
-        <li>The MCP specification and its changelog, modelcontextprotocol.io.</li>
-        <li>Anthropic. <em>Code execution with MCP</em> and <em>Introducing advanced tool use.</em> 2025.</li>
+        <li>The MCP specification and changelog, modelcontextprotocol.io.</li>
       </ul>
     </div>
 
@@ -327,7 +418,7 @@
     <div class="rabbit__group">
       <h3>Code</h3>
       <ul>
-        <li>Hugging Face <code>peft</code> for LoRA and QLoRA; any vector store with BM25 beside it for hybrid retrieval; the official MCP SDKs for Python and TypeScript.</li>
+        <li>Hugging Face <code>peft</code> for LoRA and QLoRA; any vector store with BM25 beside it; the official MCP SDKs for Python and TypeScript.</li>
       </ul>
     </div>
   </section>
@@ -335,7 +426,7 @@
 </main>
 
 <footer>
-  <span>artificial intelligence exploration &middot; Issue 009 &middot; Draft 0.1</span>
+  <span>artificial intelligence exploration &middot; Issue 009 &middot; Draft 0.2</span>
   <span>Direction set by the editor &middot; <a href="https://github.com/TheQMLGuy/theqmlguy.github.io/tree/main/artificial-intelligence-exploration">source on GitHub</a></span>
 </footer>
 

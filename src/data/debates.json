@@ -68,7 +68,7 @@
     "file": "debate-009-fine-tuning-vs-rag-vs-mcp.html",
     "title": "Fine-tuning vs RAG vs MCP",
     "deck": "One changes the weights, one changes the prompt, and one is a protocol. The real question is where the knowledge should live.",
-    "draft": "0.1",
+    "draft": "0.2",
     "category": "AI engineering"
   }
 ]

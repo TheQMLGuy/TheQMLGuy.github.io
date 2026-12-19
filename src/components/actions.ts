@@ -14,5 +14,10 @@ export const actions: AvatarAction[] = [
     href: '/knowledge-base',
     line: 'Everything I think, written down by hand.',
   },
+  {
+    label: 'Read the AI debates',
+    href: '/artificial-intelligence-exploration/',
+    line: 'Machine learning questions, argued from both sides.',
+  },
   // TODO(you): add the avatar's other actions here.
 ];

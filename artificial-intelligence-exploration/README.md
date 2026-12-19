@@ -46,5 +46,5 @@ the editor says so; every artifact carries a status line and a draft number.
 ## Files
 
 - `debates/` — the artifacts themselves (the source text).
-- `docs/` — the published site (GitHub Pages): an index page and one page per debate.
+- `public/artificial-intelligence-exploration/` (at the site root) — the published pages: an index page and one page per debate, served at theqmlguy.github.io/artificial-intelligence-exploration/.
 - `STEERING.md` — the decision log; what the editor has decided and what is still open.

@@ -9,13 +9,25 @@ export async function getStaticPaths() {
 }
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const meta = [entry.data.date.toISOString().slice(0, 10), ...entry.data.tags].join(' · ');
+const section = entry.id.includes('/')
+  ? entry.id.split('/')[0].split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ')
+  : 'Notes';
+const date = entry.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 ---
-<Base title={`${entry.data.title} · Knowledge Base`} description={entry.data.summary}>
-  <article class="prose">
-    <a href={url('knowledge-base')}>← Knowledge Base</a>
-    <h1>{entry.data.title}</h1>
-    <p class="muted">{meta}</p>
-    <Content />
-  </article>
+<Base title={`${entry.data.title} · Knowledge Base`} description={entry.data.summary} section="kb">
+  <main>
+    <section class="hero">
+      <div class="kicker">{section}</div>
+      <h1>{entry.data.title}</h1>
+      {entry.data.summary && <p class="deck">{entry.data.summary}</p>}
+      <div class="metaline">
+        <span>Written <b>{date}</b></span>
+        {entry.data.tags.map((t) => <span>{t}</span>)}
+        <span><a href={url('knowledge-base/')}>&larr; Knowledge Base</a></span>
+      </div>
+    </section>
+    <article class="prose">
+      <Content />
+    </article>
+  </main>
 </Base>

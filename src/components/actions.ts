@@ -5,19 +5,22 @@ export interface AvatarAction {
   href: string;
   /** What the avatar says when the visitor hovers or focuses this action. */
   line: string;
+  /** True for plain HTML pages outside the Astro router: a normal page load, no portal. */
+  reload?: boolean;
 }
 
 // The avatar's actions, in the order it offers them.
 export const actions: AvatarAction[] = [
   {
     label: 'Enter the Knowledge Base',
-    href: '/knowledge-base',
+    href: '/knowledge-base/',
     line: 'Everything I think, written down by hand.',
   },
   {
     label: 'Read the AI debates',
-    href: '/artificial-intelligence-exploration/',
-    line: 'Machine learning questions, argued from both sides.',
+    href: '/knowledge-base/debates/',
+    line: 'Simple questions in AI, argued from every side.',
+    reload: true,
   },
   // TODO(you): add the avatar's other actions here.
 ];

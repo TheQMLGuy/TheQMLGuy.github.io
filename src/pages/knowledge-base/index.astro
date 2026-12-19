@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/url';
+import debates from '../../data/debates.json';
 
 const entries = (await getCollection('kb', (e) => !e.data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -15,27 +16,49 @@ for (const e of entries) {
   const key = sectionOf(e.id);
   sections.set(key, [...(sections.get(key) ?? []), e]);
 }
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 ---
-<Base title="Knowledge Base · TheQMLGuy">
-  <main class="prose">
-    <a href={url()} data-portal={url()}>← back to the avatar</a>
-    <h1>Knowledge Base</h1>
-    {entries.length === 0 ? (
-      <p class="muted">Nothing here yet. The first entry is being written.</p>
-    ) : (
-      [...sections].map(([key, list]) => (
-        <section>
-          <h2>{titleOf(key)}</h2>
-          <ul>
-            {list.map((e) => (
-              <li>
-                <a href={url(`knowledge-base/${e.id}`)}>{e.data.title}</a>
-                {e.data.summary && <span class="muted"> · {e.data.summary}</span>}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))
-    )}
+<Base title="Knowledge Base · TheQMLGuy" section="kb">
+  <main>
+    <section class="hero">
+      <div class="kicker">Knowledge Base</div>
+      <h1>Everything I think<span>.</span></h1>
+      <p class="deck">Mental models I write by hand, and debates on the simple questions in AI that are never quite settled.</p>
+    </section>
+
+    {[...sections].map(([key, list]) => (
+      <section class="list">
+        <div class="kicker">{titleOf(key)}</div>
+        {list.map((e) => (
+          <a class="entry" href={url(`knowledge-base/${e.id}`)}>
+            <div class="entry__title">{e.data.title}</div>
+            {e.data.summary && <p class="entry__deck">{e.data.summary}</p>}
+            <div class="entry__meta">
+              <span>{fmt(e.data.date)}</span>
+              {e.data.tags.map((t) => <span>{t}</span>)}
+              <span class="go">Read &rarr;</span>
+            </div>
+          </a>
+        ))}
+      </section>
+    ))}
+
+    <section class="list" id="debates">
+      <div class="kicker">AI debates</div>
+      <p class="entry__deck">Written by AI, directed by me. Each one frames the question, gives every side its strongest case, and ends with the forks I still have to decide. <a href={url('knowledge-base/debates/')} data-astro-reload>About the debates</a>.</p>
+      {[...debates].reverse().map((d) => (
+        <a class="entry" href={url(`knowledge-base/debates/${d.file}`)} data-astro-reload>
+          <div class="entry__num">{d.num}</div>
+          <div class="entry__title">{d.title}</div>
+          <p class="entry__deck">{d.deck}</p>
+          <div class="entry__meta">
+            <span class="st">Open</span>
+            <span>Draft {d.draft}</span>
+            <span>{d.category}</span>
+            <span class="go">Read &rarr;</span>
+          </div>
+        </a>
+      ))}
+    </section>
   </main>
 </Base>

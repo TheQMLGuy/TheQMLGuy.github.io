@@ -42,6 +42,7 @@ the editor says so; every artifact carries a status line and a draft number.
 | 006 | What are neural radiance fields? | open — draft 0.1 |
 | 007 | Static vs contextual embeddings | open — draft 0.1 |
 | 008 | What is deep learning? | open — draft 0.1 |
+| 009 | Fine-tuning vs RAG vs MCP | open — draft 0.1 |
 
 ## Files
 

@@ -1,39 +1,52 @@
 /*
-  PLACEHOLDER design tokens.
-  Replace this whole file with the tokens from the option you pick
-  out of the Claude Design exploration (see DESIGN_PROMPT.md).
-  Everything else in the site reads only these variables.
+  Design tokens: the "artificial intelligence exploration" editorial look,
+  used across the whole site. Paper and ink, Fraunces for display,
+  Newsreader for reading, IBM Plex Mono for labels.
+  Light is the default; [data-theme="dark"] on <html> switches.
 */
 :root {
-  --bg: #f4f2ee;
-  --surface: #ffffff;
-  --ink: #1a1a1a;
-  --ink-muted: #5c5c5c;
-  --accent: #1a1a1a;
-  --accent-2: #8a8a8a;
-  --portal: #1a1a1a;
-  --link: #1a1a1a;
-  --code-bg: #ebe8e2;
+  --paper: #f3efe6;
+  --paper-2: #faf7f0;
+  --ink: #221e18;
+  --text: #2b2620;
+  --dim: #6d6357;
+  --rule: rgba(34, 30, 24, .17);
+  --rule-strong: rgba(34, 30, 24, .4);
+  --accent: #9a3a24;
+  --accent-2: #395650;
+  --accent-soft: rgba(154, 58, 36, .08);
+  --mark: rgba(200, 168, 84, .28);
 
-  --font-display: Georgia, serif;
-  --font-body: Georgia, serif;
-  --font-mono: ui-monospace, Consolas, monospace;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --display: "Fraunces", Georgia, serif;
+  --mono: "IBM Plex Mono", "SF Mono", Consolas, monospace;
+  --maxw: 1200px;
+  --measure: 680px;
 
-  --measure: 68ch;
+  /* Older names the rest of the site still reads. */
+  --bg: var(--paper);
+  --surface: var(--paper-2);
+  --ink-muted: var(--dim);
+  --link: var(--accent);
+  --portal: var(--ink);
+  --code-bg: var(--accent-soft);
+  --font-display: var(--display);
+  --font-body: var(--serif);
+  --font-mono: var(--mono);
   --ease-portal: cubic-bezier(0.7, 0, 0.2, 1);
   --dur-portal: 900ms;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #121212;
-    --surface: #1c1c1c;
-    --ink: #ececec;
-    --ink-muted: #a0a0a0;
-    --accent: #ececec;
-    --accent-2: #6a6a6a;
-    --portal: #ececec;
-    --link: #ececec;
-    --code-bg: #222222;
-  }
+[data-theme="dark"] {
+  --paper: #15120e;
+  --paper-2: #1c1813;
+  --ink: #efe8db;
+  --text: #e5ddce;
+  --dim: #a99e8d;
+  --rule: rgba(239, 232, 219, .16);
+  --rule-strong: rgba(239, 232, 219, .34);
+  --accent: #e0906c;
+  --accent-2: #84aaa0;
+  --accent-soft: rgba(224, 144, 108, .1);
+  --mark: rgba(200, 168, 84, .22);
 }

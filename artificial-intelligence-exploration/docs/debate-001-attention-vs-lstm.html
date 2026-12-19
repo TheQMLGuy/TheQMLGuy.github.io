@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Debate 001 — Attention-Augmented RNNs vs. LSTMs for Time-Series Forecasting · artificial-intelligence-exploration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3efe6;
+    --paper-2:#faf7f0;
+    --ink:#221e18;
+    --text:#2b2620;
+    --dim:#6d6357;
+    --rule:rgba(34,30,24,.17);
+    --rule-strong:rgba(34,30,24,.4);
+    --accent:#9a3a24;
+    --accent-2:#395650;
+    --accent-soft:rgba(154,58,36,.08);
+    --mark:rgba(200,168,84,.28);
+    --serif:"Newsreader",Georgia,"Times New Roman",serif;
+    --display:"Fraunces",Georgia,serif;
+    --mono:"IBM Plex Mono","SF Mono",Consolas,monospace;
+    --maxw:1200px;
+    --measure:680px;
+  }
+  [data-theme="dark"]{
+    --paper:#15120e;
+    --paper-2:#1c1813;
+    --ink:#efe8db;
+    --text:#e5ddce;
+    --dim:#a99e8d;
+    --rule:rgba(239,232,219,.16);
+    --rule-strong:rgba(239,232,219,.34);
+    --accent:#e0906c;
+    --accent-2:#84aaa0;
+    --accent-soft:rgba(224,144,108,.1);
+    --mark:rgba(200,168,84,.22);
+  }
+
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background-color:var(--paper);
+    background-image:
+      radial-gradient(ellipse 90% 60% at 50% -10%, var(--accent-soft) 0%, transparent 60%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(120,100,70,.012) 3px, rgba(120,100,70,.012) 4px);
+    color:var(--text);
+    font-family:var(--serif);
+    font-size:19px;
+    line-height:1.72;
+    font-optical-sizing:auto;
+    -webkit-font-smoothing:antialiased;
+    overflow-wrap:break-word;
+  }
+  [data-theme="dark"] body{
+    background-image:
+      radial-gradient(ellipse 90% 60% at 50% -10%, var(--accent-soft) 0%, transparent 60%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(255,240,210,.008) 3px, rgba(255,240,210,.008) 4px);
+  }
+
+  /* ---------- masthead ---------- */
+  .masthead{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:22px 32px 0;
+  }
+  .masthead__row{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:20px;
+    padding-bottom:12px;
+    padding-right:58px;
+    border-bottom:2px solid var(--ink);
+  }
+  .masthead__brand{
+    font-family:var(--display);
+    font-weight:900;
+    font-size:24px;
+    letter-spacing:-.02em;
+    color:var(--ink);
+  }
+  .masthead__brand span{color:var(--accent);}
+  .masthead__tag{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--dim);
+    text-align:right;
+  }
+  .masthead__sub{
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--dim);
+    padding:8px 0 0;
+  }
+  .masthead__sub a{color:var(--dim);text-decoration:none;border-bottom:1px solid var(--rule);}
+  .masthead__sub a:hover{color:var(--accent);border-color:var(--accent);}
+
+  /* ---------- title block ---------- */
+  .lede{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:64px 32px 0;
+  }
+  .lede__inner{
+    max-width:900px;
+  }
+  .kicker{
+    font-family:var(--mono);
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:22px;
+  }
+  .kicker::before{
+    content:"";
+    width:34px;height:1px;background:var(--accent);
+    display:inline-block;
+  }
+  h1.title{
+    font-family:var(--display);
+    font-weight:900;
+    font-size:clamp(38px,6.4vw,74px);
+    line-height:1.02;
+    letter-spacing:-.025em;
+    color:var(--ink);
+    margin:0 0 24px;
+    text-wrap:balance;
+  }
+  .deck{
+    font-size:clamp(19px,2vw,23px);
+    line-height:1.5;
+    font-style:italic;
+    color:var(--dim);
+    max-width:44ch;
+    margin:0 0 34px;
+  }
+  .metaline{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 26px;
+    align-items:center;
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--dim);
+    border-top:1px solid var(--rule);
+    padding-top:16px;
+  }
+  .metaline b{color:var(--text);font-weight:500;}
+  .stamp{
+    margin-left:auto;
+    font-family:var(--mono);
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    border:1.5px solid var(--accent);
+    border-radius:3px;
+    padding:5px 11px;
+    transform:rotate(-2.2deg);
+    opacity:.92;
+    white-space:nowrap;
+  }
+
+  /* ---------- article ---------- */
+  main{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:56px 32px 40px;
+  }
+  article{
+    max-width:var(--measure);
+    margin:0 auto;
+    position:relative;
+  }
+  article p{margin:0 0 1.35em;}
+  .lead{
+    font-size:1.1em;
+    line-height:1.62;
+    color:var(--ink);
+  }
+  .lead--drop::first-letter{
+    float:left;
+    font-family:var(--display);
+    font-weight:900;
+    font-size:3.4em;
+    line-height:.8;
+    padding:6px 12px 0 0;
+    color:var(--accent);
+  }
+
+  h2{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(25px,3.1vw,33px);
+    line-height:1.12;
+    letter-spacing:-.015em;
+    color:var(--ink);
+    margin:64px 0 20px;
+    position:relative;
+    text-wrap:balance;
+  }
+  h2 .num{
+    position:absolute;
+    left:-3.6rem;
+    top:.15em;
+    font-family:var(--mono);
+    font-size:.62em;
+    font-weight:500;
+    color:var(--accent);
+    letter-spacing:0;
+  }
+  h3{
+    font-family:var(--mono);
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--accent-2);
+    margin:40px 0 12px;
+  }
+  strong{color:var(--ink);font-weight:600;}
+  em{font-style:italic;}
+  a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;}
+  a:hover{text-decoration-thickness:2px;}
+
+  /* editor margin note */
+  .ed{
+    display:block;
+    font-family:var(--mono);
+    font-size:12.5px;
+    line-height:1.55;
+    color:var(--accent);
+    font-style:normal;
+    border-left:2px solid var(--accent);
+    padding:2px 0 2px 14px;
+    margin:18px 0;
+  }
+
+  /* framing callout */
+  .framing{
+    border:1px solid var(--rule-strong);
+    background:var(--paper-2);
+    padding:26px 28px 22px;
+    margin:34px 0;
+    position:relative;
+  }
+  .framing__label{
+    position:absolute;
+    top:-11px;left:22px;
+    background:var(--paper);
+    padding:0 10px;
+    font-family:var(--mono);
+    font-size:10.5px;
+    font-weight:600;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--dim);
+  }
+  .framing p:last-child{margin-bottom:0;}
+
+  /* three camps */
+  .camps{
+    list-style:none;
+    margin:26px 0 34px;
+    padding:0;
+    counter-reset:camp;
+    border-top:1px solid var(--rule);
+  }
+  .camps li{
+    counter-increment:camp;
+    position:relative;
+    padding:18px 0 18px 58px;
+    border-bottom:1px solid var(--rule);
+    font-size:1.02em;
+  }
+  .camps li::before{
+    content:counter(camp,decimal-leading-zero);
+    position:absolute;
+    left:0;top:16px;
+    font-family:var(--display);
+    font-weight:900;
+    font-size:26px;
+    color:var(--accent);
+    line-height:1;
+  }
+  .camps b{display:block;font-family:var(--display);font-weight:600;font-size:1.06em;letter-spacing:-.01em;color:var(--ink);}
+  .camps small{color:var(--dim);font-style:italic;}
+
+  /* evidence table */
+  .evidence{
+    margin:34px calc(-1 * max(0px,(100vw - var(--measure))/2 - 32px)) 34px 0;
+  }
+  .tablewrap{
+    overflow-x:auto;
+    border:1px solid var(--rule-strong);
+    background:var(--paper-2);
+  }
+  table{
+    border-collapse:collapse;
+    width:100%;
+    min-width:640px;
+    font-size:15.5px;
+    line-height:1.5;
+  }
+  thead th{
+    font-family:var(--mono);
+    font-size:10.5px;
+    font-weight:600;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--dim);
+    text-align:left;
+    padding:13px 16px;
+    border-bottom:1.5px solid var(--rule-strong);
+    vertical-align:bottom;
+    background:transparent;
+  }
+  tbody td{
+    padding:13px 16px;
+    border-bottom:1px solid var(--rule);
+    vertical-align:top;
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:var(--accent-soft);}
+  td.study{font-weight:500;color:var(--ink);width:26%;}
+  td.study small{display:block;color:var(--dim);font-weight:400;font-size:12.5px;font-style:italic;margin-top:3px;}
+  td.setting{width:20%;color:var(--dim);font-size:14px;}
+  .tag{
+    display:inline-block;
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    padding:2px 7px;
+    border:1px solid currentColor;
+    border-radius:2px;
+    margin-top:4px;
+  }
+  .tag--lstm{color:var(--accent-2);}
+  .tag--attn{color:var(--accent);}
+  .tag--mix{color:var(--dim);}
+  .tcap{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--dim);
+    letter-spacing:.04em;
+    margin-top:10px;
+    line-height:1.5;
+  }
+
+  /* reading list */
+  .reading{
+    counter-reset:r;
+    list-style:none;
+    padding:0;
+    margin:24px 0 34px;
+  }
+  .reading li{
+    counter-increment:r;
+    position:relative;
+    padding:0 0 20px 46px;
+  }
+  .reading li::before{
+    content:counter(r);
+    position:absolute;left:0;top:1px;
+    width:28px;height:28px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);font-size:13px;font-weight:600;
+    color:var(--accent);
+    border:1px solid var(--accent);
+    border-radius:50%;
+  }
+
+  /* pull quote */
+  .pull{
+    margin:44px 0;
+    padding-left:26px;
+    border-left:3px solid var(--accent);
+  }
+  .pull p{
+    font-family:var(--display);
+    font-weight:400;
+    font-size:clamp(22px,2.6vw,28px);
+    line-height:1.28;
+    letter-spacing:-.01em;
+    color:var(--ink);
+    font-style:italic;
+    margin:0;
+  }
+
+  /* forks */
+  .forks{
+    list-style:none;
+    padding:0;
+    margin:26px 0 20px;
+  }
+  .forks li{
+    position:relative;
+    padding:16px 0 16px 34px;
+    border-top:1px solid var(--rule);
+  }
+  .forks li:last-child{border-bottom:1px solid var(--rule);}
+  .forks li::before{
+    content:"";
+    position:absolute;
+    left:0;top:20px;
+    width:14px;height:14px;
+    border:1.5px solid var(--accent);
+    border-radius:2px;
+  }
+  .forks .fid{
+    font-family:var(--mono);
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.1em;
+    color:var(--accent);
+    margin-right:8px;
+  }
+  .forks .q{color:var(--ink);font-weight:500;}
+  .forks .tr{
+    display:block;
+    margin-top:6px;
+    font-size:.9em;
+    color:var(--dim);
+    font-style:italic;
+  }
+
+  /* counter-case list */
+  .caveats{
+    list-style:none;
+    padding:0;
+    margin:18px 0 10px;
+  }
+  .caveats li{
+    position:relative;
+    padding:10px 0 10px 22px;
+    font-size:.98em;
+    border-top:1px solid var(--rule);
+    color:var(--text);
+  }
+  .caveats li:last-child{border-bottom:1px solid var(--rule);}
+  .caveats li::before{
+    content:"\2014";
+    position:absolute;
+    left:0;
+    top:10px;
+    color:var(--accent);
+  }
+
+  /* endnotes */
+  .endnotes{
+    margin-top:56px;
+    border-top:2px solid var(--ink);
+    padding-top:22px;
+  }
+  .endnotes h2{
+    font-size:15px;
+    margin:0 0 18px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    font-family:var(--mono);
+    font-weight:600;
+    color:var(--dim);
+  }
+  .endnotes ol{
+    list-style:none;
+    counter-reset:e;
+    padding:0;
+    margin:0;
+    font-size:15px;
+    line-height:1.55;
+  }
+  .endnotes li{
+    counter-increment:e;
+    position:relative;
+    padding:0 0 12px 34px;
+    color:var(--dim);
+  }
+  .endnotes li::before{
+    content:counter(e)".";
+    position:absolute;left:0;top:0;
+    font-family:var(--mono);font-size:12.5px;color:var(--accent);
+  }
+  .endnotes li em{color:var(--text);font-style:italic;}
+
+  .rabbit{margin-top:60px; border-top:2px solid var(--ink); padding-top:24px;}
+  .rabbit > h2{font-size:15px; margin:0 0 10px; letter-spacing:.16em; text-transform:uppercase; font-family:var(--mono); font-weight:600; color:var(--dim);}
+  .rabbit > p{font-size:15px; color:var(--dim); font-style:italic; margin-bottom:6px;}
+  .rabbit__group{margin:30px 0 6px;}
+  .rabbit__group h3{margin:0 0 12px;}
+  .rabbit ul{list-style:none; padding:0; margin:0; font-size:15px; line-height:1.55;}
+  .rabbit li{position:relative; padding:0 0 11px 22px; color:var(--dim);}
+  .rabbit li::before{content:"\2192"; position:absolute; left:0; top:0; color:var(--accent); font-size:13px;}
+  .rabbit li em{color:var(--text); font-style:italic;}
+
+  footer{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:34px 32px 70px;
+    border-top:1px solid var(--rule);
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:12px 28px;
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:.05em;
+    color:var(--dim);
+  }
+  footer a{color:var(--accent);}
+
+  /* theme toggle */
+  .toggle{
+    position:fixed;
+    top:16px;right:16px;
+    z-index:50;
+    background:var(--paper-2);
+    border:1px solid var(--rule-strong);
+    border-radius:50%;
+    width:38px;height:38px;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    color:var(--dim);
+    transition:color .15s ease, border-color .15s ease;
+  }
+  .toggle:hover{color:var(--accent);border-color:var(--accent);}
+  .toggle svg{width:18px;height:18px;}
+  [data-theme="light"] .toggle__moon{display:none;}
+  [data-theme="dark"] .toggle__sun{display:none;}
+
+  mark{
+    background:var(--mark);
+    color:inherit;
+    padding:0 3px;
+    border-radius:2px;
+  }
+
+  @media (max-width:640px){
+    .masthead__tag{display:none;}
+    .masthead__sub span:last-child{display:none;}
+  }
+  @media (max-width:900px){
+    body{font-size:18px;}
+    h1.title{font-size:clamp(34px,8.6vw,54px);}
+    .masthead,main,.lede,footer{padding-left:22px;padding-right:22px;}
+    h2 .num{position:static;display:block;margin-bottom:6px;font-size:.72em;}
+    .evidence{margin-right:0;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;}
+  }
+  ::selection{background:var(--accent);color:var(--paper);}
+  .wow{border:1px solid var(--rule-strong); border-left:3px solid var(--accent); background:var(--paper-2); padding:15px 20px 13px; margin:30px 0 34px; font-size:.97em; line-height:1.62;}
+  .wow__label{display:block; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin-bottom:6px;}
+  .wow p{margin:0;}
+</style>
+</head>
+<body>
+
+<button class="toggle" onclick="toggleTheme()" aria-label="Toggle light and dark theme">
+  <svg class="toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+  <svg class="toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+</button>
+
+<header class="masthead">
+  <div class="masthead__row">
+    <div class="masthead__brand">artificial intelligence exploration<span>.</span></div>
+    <div class="masthead__tag">Written by AI<br>Directed by a human</div>
+  </div>
+  <div class="masthead__sub">
+    <span><a href="index.html">All debates</a> &middot; Debate 001</span>
+    <span><a href="debate-002-activations.html">Next: Debate 002 &rarr;</a></span>
+  </div>
+</header>
+
+<div class="lede">
+  <div class="lede__inner">
+    <div class="kicker">Debate 001</div>
+    <h1 class="title">Attention-Augmented RNNs vs. LSTMs for Time-Series Forecasting</h1>
+    <p class="deck">Four ways of remembering the past. None of them may even be the variable that matters.</p>
+    <div class="metaline">
+      <span>Status: <b>Open</b></span>
+      <span>Draft <b>0.3</b></span>
+      <span>Opened <b>22 Oct 2026</b></span>
+      <span>Editor <b>Divyansh Tripathi</b></span>
+      <span class="stamp">Draft &middot; Not settled</span>
+    </div>
+  </div>
+</div>
+
+<main>
+<article>
+
+  <h2><span class="num">00</span>A framing problem, up front</h2>
+  <p class="lead lead--drop">The question as posed contains a category error, and untangling it changes what we are actually arguing about. An LSTM is an RNN, so &ldquo;RNN with attention vs LSTM&rdquo; cannot be a contest between two kinds of recurrence. Once that is cleared up, there are four distinct architectures on the table.</p>
+  <p>The first is plain gated recurrence, meaning an LSTM or a GRU: a sequence model with a memory cell and no attention. The second is recurrence with attention bolted on, an RNN or LSTM encoder plus an attention layer, or self-attention stacked on top of the recurrent stack. The third is attention with no recurrence at all, which is the Transformer, where attention replaces the recurrent state entirely. The fourth is what might be called modern recurrence: xLSTM and the linear-RNN family such as Mamba and RWKV, which keep the recurrent structure but adopt the associative memory that attention introduced.</p>
+  <p>So the real question has three parts. Does attention help a recurrent model on time series? If it does, at what point does it justify dropping recurrence altogether? And is there a third option, namely rebuilding recurrence with the ideas attention brought, which is what xLSTM is betting on? The title keeps the original wording for continuity, but everything below runs along this four-way axis.</p>
+  <p>Two premises in the question are also worth correcting before we start. The first is that recurrence and attention are exhaustive alternatives, which the xLSTM line shows they are not. The second is that the newer architecture must be the better one, which the protocol critiques in section 4 will complicate.</p>
+
+  <h2><span class="num">01</span>The case for plain recurrence (LSTM / GRU)</h2>
+  <p>A time series is an ordered sequence, and a recurrent state is built to consume it in order, one step at a time. Attention, by contrast, is permutation-invariant by construction. That property is a virtue for language and a liability for time series, where the position of a point carries much of the signal and has to be re-taught to attention through positional encodings. The recurrent model gets the ordering for free.</p>
+  <p>Plain recurrence also works on short windows and small datasets. An LSTM does not need a long context to be useful, and it tends to degrade gracefully when data is scarce. Where the series is noisy, non-stationary or strongly periodic, this is often exactly what you want, and the empirical record here is unusually consistent. Hewamalage, Bergmeir and Bandara trained more than 38,000 models across twelve forecasting problems and some 50,000 series, and found LSTM and CNN to be the strongest alternatives, with LSTM the most accurate. A later data-centric benchmark, published in <em>Forecasting</em> in 2024, found LSTM best under varying noise, frequency and sequence length, winning 38 of 40 configurations; Transformers were best only when the delay length varied, and even there not by a statistically significant margin. A study on electronics price prediction reached a similar conclusion, with a canonical LSTM proving more stable and robust than Informer, Reformer or the vanilla Transformer.</p>
+  <p>There is also a cost argument. Recurrence uses constant memory per step and is cheap when windows are short, whereas attention is quadratic in sequence length. As windows get shorter, the efficiency advantage moves toward recurrence.</p>
+
+  <div class="wow"><span class="wow__label">Tangent</span><p>The LSTM that most people cite is not the LSTM that most people use. Hochreiter and Schmidhuber's 1997 paper had only an input gate and an output gate. The forget gate arrived three years later, in 2000, in a paper whose title says it outright: <em>Learning to Forget</em>. The most-used gate in the architecture was a sequel.</p></div>
+
+  <h2><span class="num">02</span>The case for attention</h2>
+  <p>If the value that predicts time <em>t</em> is buried an arbitrary distance in the past, attention can look directly at it. A recurrent state has to carry that value through every intermediate step, which is where it tends to lose it. The data-centric benchmark mentioned above found Transformers best at generalising to delay lengths they had not seen, which is the one axis where they clearly led.</p>
+  <p>A 2022 comparative analysis of eight architectures across five benchmark datasets, covering finance, weather and sales, found the Transformer producing the lowest error most often and described it as the most versatile of the models tested. Attention, V-LSTM, CNN-LSTM and CV-LSTM were also near the top, although the differences among the leading models were often not statistically significant.</p>
+  <p>Attention can also improve on a plain LSTM directly. A 2018 study comparing LSTMs with attention mechanisms on five financial time series found that an LSTM with attention outperformed a plain LSTM on four of the five, though with higher variance and real sensitivity to hyperparameters. A 2025 study comparing LSTM-based encoder-decoders with Transformer baselines found the attention-augmented LSTMs competitive with or better than the Transformers when windows were short, and noted that the choice of attention scoring function materially affects accuracy. Attention added to recurrence, then, is a real but modest gain in the right regime.</p>
+
+  <h2><span class="num">03</span>The case for xLSTM</h2>
+  <p>xLSTM stands for Extended Long Short-Term Memory, and it was published at NeurIPS in 2024 by Beck, P&ouml;ppel, Spanring, Auer, Prudnikova, Kopp, Klambauer, Brandstetter and Hochreiter. It is the most serious attempt so far to answer the claim that recurrence lost to attention by rebuilding the recurrent architecture rather than conceding to attention. It keeps the LSTM memory cell and adds two things.</p>
+  <p>The first is exponential gating, with normalisation and stabilisation, which lets the model revise a stored value when a better match arrives. A sigmoid-gated LSTM finds this difficult. The second is a new memory structure. The sLSTM keeps a scalar memory with memory mixing and adds heads, while the mLSTM replaces the scalar cell with a matrix memory updated by a covariance rule. That matrix memory is, in effect, the same key-value associative retrieval that attention performs, but carried out recurrently. Stacked into residual blocks, the result is a modern recurrent model with linear compute and constant memory in sequence length, and no growing key-value cache.</p>
+  <p>The case for it, in its authors' terms, rests on four claims. First, it addresses the three limitations that drove people away from LSTMs. The paper is explicit that those limitations were the inability to revise storage decisions, the limited scalar storage capacity, and the lack of parallelisability caused by memory mixing, and it argues that exponential gating, matrix memory and the mLSTM's parallel training mode address them respectively. Second, it beats Transformers and state-space models on language modelling within the paper's controlled setting: on 15 billion tokens of SlimPajama at roughly 400 million parameters, the xLSTM variants achieved the best validation perplexity of the models compared, 13.43 and 13.48 against 14.25 for Llama and 13.70 for Mamba. On the PALOMA suite, xLSTM had lower perplexity than Mamba in 568 of 571 domains. Third, it makes a theoretical claim as well as an empirical one. Because sLSTM keeps memory mixing, it can solve state-tracking tasks such as parity that Transformers and state-space models are argued to be unable to solve, which is a stronger statement than winning a benchmark. Fourth, efficiency is the headline: xLSTM 7B, at 7 billion parameters trained on 2.3 trillion tokens, is reported as the fastest and most memory-efficient model among its 7B-scale comparisons, roughly 50 per cent faster at generation than Mamba, faster than Llama, with the highest prefill throughput and a constant memory footprint against a growing key-value cache.</p>
+  <p>On time series specifically, which is our subject, it is the strongest recurrent result so far. xLSTMTime beats DLinear consistently and edges PatchTST, doing best at long horizons. xLSTM-Mixer, published at NeurIPS in 2025, reports new state of the art on six of seven datasets and is the top purely supervised model on GIFT-Eval, at one to two orders of magnitude less memory than a strong mixer baseline. Its ablation is worth noting: replacing sLSTM with a plain LSTM or GRU makes performance drop, which suggests the cell itself is doing work.</p>
+  <p>The counter-case is real, and it should be kept in view. The original language-modelling comparison trained all models with the same learning rate for comparability, which critics argue contradicts peer-reviewed results for RNNs such as HGRN and amounts to tuning one model and not the others. An independent technical report re-ran seven parameter-matched architectures with the learning rate tuned per model and task pair. The authors' own follow-up is measured: xLSTM 7B lands mid-range on the Open LLM Leaderboard v2, behind Llama-3.1-8B, Qwen2.5-7B and Gemma-2-9B, so its win is speed rather than accuracy. Training at 7B was also unstable and needed targeted fixes including RMSNorm, soft-capping the gates and negative input-gate initialisation. The time-series gains, finally, are often small and dataset-specific: xLSTMTime underperforms PatchTST in some settings, and xLSTM-Mixer is weaker on Traffic and ETTh2. Part of the gain comes from the mixer scaffolding and normalisation rather than from the cell alone.</p>
+
+  <div class="wow"><span class="wow__label">Tangent</span><p>Sepp Hochreiter is the &ldquo;H&rdquo; in LSTM. In 2024, twenty-seven years after the original paper, he returned to modernise his own architecture, publishing xLSTM. It is rare in any field for an author to come back a quarter-century later to fix their own creation.</p></div>
+
+  <h2><span class="num">04</span>The skeptical middle: is any of this real?</h2>
+  <p>A well-known paper argues that the whole attention-versus-recurrence fight has been measured on a flawed benchmark. Zeng, Chen, Zhang and Xu, in a paper titled <em>Are Transformers Effective for Time Series Forecasting?</em> published at AAAI in 2023, showed that a one-layer linear model with decomposition, called DLinear or LTSF-Linear, beat every sophisticated Transformer on nine standard long-term forecasting benchmarks, often by 20 to 50 per cent. Their argument was that the Transformers' apparent advantage came from using direct multi-step forecasting while their baselines were iterative and therefore accumulated error, and not from attention capturing temporal structure. They also showed that Transformer error often fails to improve as the look-back window grows, which a model with real long-range capability should not do.</p>
+  <p>The rebuttal came from the Hugging Face Autoformer blog in 2023. It argued that DLinear's edge came from comparing univariate linear models against multivariate Transformers and from the linear model's inability to use covariates such as calendar features, which cannot distinguish a weekend from a weekday. With equal-sized models under the same protocol, the blog reported, Transformers win. Further skepticism came from a 2023 paper titled <em>Two Steps Forward and One Behind</em>, which reports that models including Transformer variants can lose to a naive persistence baseline in many cases.</p>
+  <p>The takeaway is that a large share of the reported gap between architectures is entangled with the evaluation protocol, meaning direct versus iterative forecasting, univariate versus multivariate, the availability of covariates, normalisation, and the look-back window, rather than with the sequence model itself.</p>
+
+  <div class="wow"><span class="wow__label">Tangent</span><p>The same group did both halves of this debate. Informer, Autoformer and DLinear all come out of the same institution, Tsinghua. The people who built the Transformer forecasters also wrote the paper arguing those forecasters do not work. That is not a contradiction so much as a lab correcting its own benchmark.</p></div>
+
+  <h2><span class="num">05</span>What the evidence, read together, suggests</h2>
+  <p>This is a reading, not a verdict. The editor decides what stands.</p>
+  <p>Architecture is rarely the first-order variable. Evaluation protocol, the data regime including length, noise, periodicity, horizon, data volume and covariates, and normalisation choices all move results more than the choice between attention and recurrence. Recurrence has the better prior for short, noisy, low-data and strongly ordered series, while attention has the better prior for long-range, variable-delay and covariate-rich problems, and only when there is enough data to fit its larger and harder-to-tune parameter space. Attention added to recurrence is a real but modest win in some settings such as finance and short-window forecasting, though it is sensitive to hyperparameters and does not always transfer from synthetic to real data, as a blood-glucose study found when an attention module helped on synthetic data but not on real patient data. Modern recurrence, meaning xLSTM, is the strongest current answer to the claim that recurrence is dead, absorbing attention's associative memory while keeping linear cost and currently leading the standard time-series benchmarks among recurrent models, but its margins are often small, its most-cited language-modelling result is contested on protocol grounds, and its wins are dataset-specific. Taken together, this is evidence that the axis is not settled, rather than evidence that recurrence has won. The strongest honest statement is that the answer is context-dependent.</p>
+
+  <div class="wow"><span class="wow__label">Tangent</span><p>The winning model of the M4 forecasting competition was N-BEATS, a pure MLP with no recurrence and no attention. The most prestigious competition in forecasting was won by the least fashionable architecture in the room.</p></div>
+
+  <h2><span class="num">06</span>Open forks &mdash; your call</h2>
+  <p>Nothing below is decided. Each is a fork with a real trade-off, surfaced rather than guessed.</p>
+  <ul class="forks">
+    <li><span class="fid">F1</span><span class="q">Scope of the axis.</span> Keep all four architectures, or narrow to just &ldquo;attention added to an LSTM, worth it or not?&rdquo;<span class="tr">The four-way version is more honest but sprawling; the two-way version is sharper but drops both the Transformer fight and the xLSTM fight, which is where most of the noise is.</span></li>
+    <li><span class="fid">F2</span><span class="q">Task scope.</span> Forecasting only, or also classification, anomaly detection and imputation?<span class="tr">Attention tends to look better once you leave pure forecasting.</span></li>
+    <li><span class="fid">F3</span><span class="q">Evidence standard.</span> Benchmark papers only, or include practitioner reports and the protocol critiques?<span class="tr">The DLinear rebuttal only exists at the level of protocol critique.</span></li>
+    <li><span class="fid">F4</span><span class="q">Do we run an experiment?</span> Keep this a reading-based essay, or add a small reproducible benchmark with one or two datasets and LSTM, LSTM-plus-attention and Transformer under a controlled protocol?<span class="tr">An experiment would settle the protocol question for our own use, but it is real work.</span></li>
+    <li><span class="fid">F5</span><span class="q">Deliverable shape.</span> One long essay, or a running state of the argument with a living evidence table?</li>
+    <li><span class="fid">F6</span><span class="q">Verdict policy.</span> Does a debate ever get marked <em>settled</em>, and if so by what standard: a majority of benchmark papers, a decisive experiment, or your judgment call?</li>
+    <li><span class="fid">F7</span><span class="q">Weight of xLSTM.</span> Is xLSTM evidence that recurrence is back, a genuine fourth camp that changes the verdict, or a well-researched special case whose wins are real but narrow?<span class="tr">Arguably the live question of the whole debate right now.</span></li>
+  </ul>
+
+  <div class="cross">
+    <span class="framing__label">Cross-debate notes</span>
+    <ul>
+      <li><strong>Debate 002 (activations)</strong> found that what makes a component work is the right inductive bias plus good conditioning, not merely being nonlinear.</li>
+      <li><strong>Debate 003 (CNN for time series)</strong> found that a component's power is a prior rather than a capability. The same reading applies here: an architecture is a prior over the data, and it wins when that prior is true.</li>
+    </ul>
+  </div>
+
+
+<section class="endnotes">
+    <h2>Sources</h2>
+    <ol>
+      <li>Beck et al. <em>xLSTM: Extended Long Short&#8209;Term Memory.</em> NeurIPS 2024. arXiv:2405.04517.</li>
+      <li>Beck et al. <em>xLSTM 7B: A Recurrent LLM for Fast and Efficient Inference.</em> ICML 2025. arXiv:2503.13427.</li>
+      <li>Alharthi, Mahmood. <em>xLSTMTime: Long&#8209;Term Time Series Forecasting with xLSTM.</em> AI (MDPI), 2024. arXiv:2407.10240.</li>
+      <li>Kraus et al. <em>xLSTM&#8209;Mixer: Multivariate Time Series Forecasting by Mixing via Scalar Memories.</em> NeurIPS 2025. arXiv:2410.16928.</li>
+      <li>Ludwig. <em>Competitiveness of xLSTM Variants across Formal Language Tasks</em> (independent technical report), 2026.</li>
+      <li>Zeng, Chen, Zhang, Xu. <em>Are Transformers Effective for Time Series Forecasting?</em> AAAI 2023. arXiv:2205.13504.</li>
+      <li>Hugging Face. <em>Yes, Transformers are Effective for Time Series Forecasting (+ Autoformer)</em>, 2023.</li>
+      <li>Hewamalage, Bergmeir, Bandara. <em>An Experimental Review on Deep Learning Architectures for Time Series Forecasting</em>, 2021. arXiv:2103.12057.</li>
+      <li><em>Data&#8209;Centric Benchmarking of Neural Network Architectures for the Univariate Time Series Forecasting Task.</em> Forecasting (MDPI), 2024.</li>
+      <li><em>A Comparative Analysis of State&#8209;of&#8209;the&#8209;Art Time Series Forecasting Algorithms.</em> IEEE CSCI, 2022.</li>
+      <li><em>A Comparison of LSTMs and Attention Mechanisms for Forecasting Financial Time Series</em>, 2018. arXiv:1812.07699.</li>
+      <li><em>A Comparative Study of LSTM Efficiency vs. Transformer Power for Localized Time Series Forecasting</em>, 2025.</li>
+      <li><em>LSTMs and Neural Attention Models for Blood Glucose Prediction.</em> PMC, 2021.</li>
+      <li><em>Two Steps Forward and One Behind: Rethinking Time Series Forecasting with Deep Learning</em>, 2023. arXiv:2304.04553.</li>
+    </ol>
+  </section>
+
+  <section class="rabbit">
+    <h2>Further down the rabbit hole</h2>
+    <p>Everything below is real, and grouped so you can go as deep as you want.</p>
+    <div class="rabbit__group">
+      <h3>Foundations</h3>
+      <ul>
+        <li>Hochreiter &amp; Schmidhuber. <em>Long Short-Term Memory.</em> Neural Computation, 1997.</li>
+        <li>Cho et al. <em>Learning Phrase Representations using RNN Encoder-Decoder (GRU).</em> EMNLP 2014. arXiv:1406.1078.</li>
+        <li>Bahdanau, Cho, Bengio. <em>Neural Machine Translation by Jointly Learning to Align and Translate.</em> ICLR 2015. arXiv:1409.0473.</li>
+        <li>Vaswani et al. <em>Attention Is All You Need.</em> NeurIPS 2017. arXiv:1706.03762.</li>
+        <li>Lim et al. <em>Temporal Fusion Transformers for Interpretable Multi-horizon Time Series Forecasting.</em> 2019. arXiv:1912.09363.</li>
+        <li>Salinas et al. <em>DeepAR: Probabilistic Forecasting with Autoregressive Recurrent Networks.</em> 2017. arXiv:1704.04110.</li>
+      </ul>
+    </div>
+    <div class="rabbit__group">
+      <h3>The forecasting debate</h3>
+      <ul>
+        <li>Zhou et al. <em>Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting.</em> AAAI 2021. arXiv:2012.07436.</li>
+        <li>Wu et al. <em>Autoformer: Decomposition Transformers with Auto-Correlation.</em> NeurIPS 2021. arXiv:2106.13008.</li>
+        <li>Zhou et al. <em>FEDformer: Frequency Enhanced Decomposed Transformer.</em> ICML 2022. arXiv:2201.12740.</li>
+        <li>Nie et al. <em>A Time Series is Worth 64 Words (PatchTST).</em> ICLR 2023. arXiv:2211.14730.</li>
+        <li>Zeng et al. <em>Are Transformers Effective for Time Series Forecasting?</em> AAAI 2023. arXiv:2205.13504. (DLinear.)</li>
+        <li>Oreshkin et al. <em>N-BEATS.</em> ICLR 2020. arXiv:1905.10437.</li>
+        <li>Challu et al. <em>N-HiTS.</em> AAAI 2023. arXiv:2201.12886.</li>
+      </ul>
+    </div>
+    <div class="rabbit__group">
+      <h3>Skeptical / contrarian</h3>
+      <ul>
+        <li>Hugging Face. <em>Yes, Transformers are Effective for Time Series Forecasting (+ Autoformer).</em> 2023. (Rebuttal to DLinear.)</li>
+        <li><em>Two Steps Forward and One Behind: Rethinking Time Series Forecasting with Deep Learning.</em> 2023. arXiv:2304.04553.</li>
+        <li>Elsayed et al. <em>Do We Really Need Deep Learning Models for Time Series Forecasting?</em> 2021. arXiv:2101.02118.</li>
+        <li>Makridakis et al. <em>The M4 Competition.</em> International Journal of Forecasting, 2020.</li>
+      </ul>
+    </div>
+    <div class="rabbit__group">
+      <h3>Modern recurrence (the xLSTM thread)</h3>
+      <ul>
+        <li>Beck et al. <em>xLSTM: Extended Long Short-Term Memory.</em> NeurIPS 2024. arXiv:2405.04517.</li>
+        <li>Beck et al. <em>xLSTM 7B.</em> ICML 2025. arXiv:2503.13427.</li>
+        <li>Alharthi &amp; Mahmood. <em>xLSTMTime.</em> AI (MDPI) 2024. arXiv:2407.10240.</li>
+        <li>Kraus et al. <em>xLSTM-Mixer.</em> NeurIPS 2025. arXiv:2410.16928.</li>
+        <li>Gu, Goel, R&eacute;. <em>S4.</em> ICLR 2022. arXiv:2111.00396.</li>
+        <li>Gu &amp; Dao. <em>Mamba.</em> 2023. arXiv:2312.00752.</li>
+        <li>Peng et al. <em>RWKV.</em> 2023. arXiv:2305.13048.</li>
+        <li>Katharopoulos et al. <em>Transformers are RNNs (Linear Attention).</em> ICML 2020. arXiv:2006.16236.</li>
+      </ul>
+    </div>
+    <div class="rabbit__group">
+      <h3>Surveys &amp; benchmarks</h3>
+      <ul>
+        <li>Hewamalage, Bergmeir, Bandara. <em>An Experimental Review on Deep Learning Architectures for Time Series Forecasting.</em> 2021. arXiv:2103.12057.</li>
+        <li>Benidis et al. <em>Deep Learning for Time Series Forecasting: Tutorial and Literature Survey.</em> ACM CSUR 2022. arXiv:2004.13408.</li>
+        <li>Lim &amp; Zohren. <em>Time-Series Forecasting with Deep Learning: A Survey.</em> 2021. arXiv:1909.00560.</li>
+        <li>Godahewa et al. <em>Monash Time Series Forecasting Archive.</em> 2021. arXiv:2105.06643.</li>
+        <li><em>GIFT-Eval: A Benchmark for General Time Series Forecasting Model Evaluation.</em> 2024.</li>
+      </ul>
+    </div>
+  </section>
+
+</article>
+</main>
+
+<footer>
+  <span>artificial intelligence exploration &middot; Issue 001 &middot; Draft 0.3</span>
+  <span>Direction set by the editor &middot; <a href="https://github.com/TheQMLGuy/artificial-intelligence-exploration">source on GitHub</a></span>
+</footer>
+
+<script>
+  function toggleTheme(){
+    var el=document.documentElement;
+    el.setAttribute('data-theme', el.getAttribute('data-theme')==='dark'?'light':'dark');
+  }
+</script>
+</body>
+</html>

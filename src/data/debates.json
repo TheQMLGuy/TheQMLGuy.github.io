@@ -1,0 +1,74 @@
+[
+  {
+    "num": "001",
+    "file": "debate-001-attention-vs-lstm.html",
+    "title": "Attention-Augmented RNNs vs. LSTMs for Time-Series Forecasting",
+    "deck": "Recurrence, attention, or something in between: which to use for a time series, and whether the choice is even the variable that matters.",
+    "draft": "0.3",
+    "category": "4 camps"
+  },
+  {
+    "num": "002",
+    "file": "debate-002-activations.html",
+    "title": "Why not x², eˣ, or log x? Is nonlinearity all we need, and why tanh?",
+    "deck": "Three obvious nonlinear functions — three different reasons they fail. None of them is “because it isn’t nonlinear.”",
+    "draft": "0.5",
+    "category": "Universal approximation"
+  },
+  {
+    "num": "003",
+    "file": "debate-003-cnn-time-series.html",
+    "title": "Can a CNN do time series? Why, and how well?",
+    "deck": "Yes, but the CNN that works on sequences is not the vision CNN, and it needs two specific modifications.",
+    "draft": "0.2",
+    "category": "Convolution"
+  },
+  {
+    "num": "004",
+    "file": "debate-004-llm-inference.html",
+    "title": "What is vLLM, the KV cache, and attention?",
+    "deck": "Three topics that are really one chain: the operation, the thing it forces, and the system built to feed it.",
+    "draft": "0.2",
+    "category": "LLM inference"
+  },
+  {
+    "num": "005",
+    "file": "debate-005-deep-belief-networks.html",
+    "title": "What are deep belief networks?",
+    "deck": "A model, a training algorithm and a moment in the field, all sharing one name, and only one of them still exists.",
+    "draft": "0.1",
+    "category": "Generative models"
+  },
+  {
+    "num": "006",
+    "file": "debate-006-neural-radiance-fields.html",
+    "title": "What are neural radiance fields?",
+    "deck": "A function from position and direction to colour and density, a renderer that turns it into pixels, and a training signal made of nothing but photographs.",
+    "draft": "0.1",
+    "category": "Novel view synthesis"
+  },
+  {
+    "num": "007",
+    "file": "debate-007-static-vs-contextual-embeddings.html",
+    "title": "Static vs contextual embeddings",
+    "deck": "One vector per word type, or one per occurrence: a question about the unit of representation that keeps getting argued as if it were about architecture.",
+    "draft": "0.1",
+    "category": "Representation"
+  },
+  {
+    "num": "008",
+    "file": "debate-008-what-is-deep-learning.html",
+    "title": "What is deep learning?",
+    "deck": "The definition takes a paragraph. Whether the depth is doing the work, or the scale, is the argument that is still open.",
+    "draft": "0.1",
+    "category": "Foundations"
+  },
+  {
+    "num": "009",
+    "file": "debate-009-fine-tuning-vs-rag-vs-mcp.html",
+    "title": "Fine-tuning vs RAG vs MCP",
+    "deck": "One changes the weights, one changes the prompt, and one is a protocol. The real question is where the knowledge should live.",
+    "draft": "0.1",
+    "category": "AI engineering"
+  }
+]

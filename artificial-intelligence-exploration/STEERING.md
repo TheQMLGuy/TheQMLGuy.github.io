@@ -35,8 +35,20 @@ Anything not yet decided stays **open** until the editor rules on it.
 | 2026-10-28 | Project renamed from `ml-debates` to `artificial intelligence exploration`. | Repository, site wordmark, running heads, README and the Brain entry renamed together; the old repository URL redirects. |
 | 2026-10-28 | Debate 007 opened (draft 0.1): static vs contextual embeddings. | The unit (word type against token), the mechanism (recurrent against transformer) and frozenness kept apart, because they are three different questions. Seven open forks. |
 | 2026-10-28 | Debate 008 opened (draft 0.1): what is deep learning? | The definition is one paragraph; the chapter is the causal argument between depth, scale and optimisation. Seven open forks. |
+| 2026-12-19 | Merged into the theqmlguy.github.io repo, with history; the debates now live inside the Knowledge Base at /knowledge-base/debates/. | Old addresses redirect. The site as a whole adopted this archive's design. |
+| 2026-12-19 | Debate 009 opened (draft 0.1): fine-tuning vs RAG vs MCP. | Editor's ask, "include everything that is relevant". Reframed as where the knowledge lives: weights, context or tools, with long context as the fourth contender. Seven open forks. |
 
 ## Open decisions (awaiting the editor)
+
+From Debate 009, Section 09:
+
+- [ ] **D9-F1** — Decision guide or technical comparison?
+- [ ] **D9-F2** — Does long context get its own chapter?
+- [ ] **D9-F3** — Run the knowledge-injection experiment (LoRA vs RAG vs cached prompt)?
+- [ ] **D9-F4** — How deep on MCP's specification versions?
+- [ ] **D9-F5** — How much of the security material?
+- [ ] **D9-F6** — Does agentic search count as RAG?
+- [ ] **D9-F7** — Deliverable shape?
 
 From Debate 008, Section 07:
 

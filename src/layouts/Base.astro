@@ -1,24 +1,74 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
-interface Props { title: string; description?: string }
-const { title, description = 'TheQMLGuy: a world, not a portfolio.' } = Astro.props;
+import { url } from '../lib/url';
+interface Props { title: string; description?: string; section?: 'home' | 'kb' }
+const { title, description = 'TheQMLGuy: a world, not a portfolio.', section } = Astro.props;
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script is:inline>
+      (function () {
+        var apply = function () {
+          var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', t);
+        };
+        apply();
+        document.addEventListener('astro:after-swap', apply);
+      })();
+    </script>
     <ClientRouter />
   </head>
   <body>
-    <slot />
+    <button class="toggle" type="button" aria-label="Toggle light and dark theme" data-theme-toggle>
+      <svg class="toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+
+    <div class="wrap">
+      <header class="masthead">
+        <div class="masthead__row">
+          <a class="masthead__brand" href={url()}>TheQMLGuy<span>.</span></a>
+          <div class="masthead__tag">Divyansh Tripathi<br>AI engineering</div>
+        </div>
+        <nav class="masthead__sub" aria-label="Site">
+          <span>
+            <a href={url()} aria-current={section === 'home' ? 'page' : undefined}>Home</a> &middot;
+            <a href={url('knowledge-base/')} aria-current={section === 'kb' ? 'page' : undefined}>Knowledge Base</a> &middot;
+            <a href={url('knowledge-base/debates/')} data-astro-reload>AI debates</a>
+          </span>
+          <span><a href="https://github.com/TheQMLGuy">GitHub</a></span>
+        </nav>
+      </header>
+
+      <slot />
+
+      <footer class="site">
+        <span>TheQMLGuy &middot; written by hand, debates written by AI and directed by me</span>
+        <span><a href="https://github.com/TheQMLGuy/theqmlguy.github.io">source on GitHub</a></span>
+      </footer>
+    </div>
+
     <div class="portal" id="portal" aria-hidden="true"></div>
     <script>
       import { wirePortals } from '../scripts/portal';
-      document.addEventListener('astro:page-load', wirePortals);
+      const wireToggle = () => {
+        document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+          const el = document.documentElement;
+          const next = el.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          el.setAttribute('data-theme', next);
+          localStorage.setItem('theme', next);
+        });
+      };
+      document.addEventListener('astro:page-load', () => { wirePortals(); wireToggle(); });
     </script>
   </body>
 </html>

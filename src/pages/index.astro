@@ -2,6 +2,13 @@
 import Base from '../layouts/Base.astro';
 import Avatar from '../components/Avatar.astro';
 ---
-<Base title="TheQMLGuy">
-  <main><Avatar /></main>
+<Base title="TheQMLGuy" section="home">
+  <main>
+    <section class="hero">
+      <div class="kicker">A world, not a portfolio</div>
+      <h1>TheQMLGuy<span>.</span></h1>
+      <p class="deck">I'm Divyansh. I build AI systems that do their reasoning in code before the model ever runs. Everything I think is written down here, by hand.</p>
+    </section>
+    <Avatar />
+  </main>
 </Base>

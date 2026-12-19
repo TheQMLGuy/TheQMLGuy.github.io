@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<script>(function(){var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Debate 018 &mdash; A big model at 4 bits or a small model at full size? &middot; artificial intelligence exploration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3efe6; --paper-2:#faf7f0; --ink:#221e18; --text:#2b2620; --dim:#6d6357;
+    --rule:rgba(34,30,24,.17); --rule-strong:rgba(34,30,24,.4);
+    --accent:#9a3a24; --accent-2:#395650; --accent-soft:rgba(154,58,36,.08); --mark:rgba(200,168,84,.28);
+    --serif:"Newsreader",Georgia,"Times New Roman",serif;
+    --display:"Fraunces",Georgia,serif;
+    --mono:"IBM Plex Mono","SF Mono",Consolas,monospace;
+    --maxw:1200px; --measure:680px;
+  }
+  [data-theme="dark"]{
+    --paper:#15120e; --paper-2:#1c1813; --ink:#efe8db; --text:#e5ddce; --dim:#a99e8d;
+    --rule:rgba(239,232,219,.16); --rule-strong:rgba(239,232,219,.34);
+    --accent:#e0906c; --accent-2:#84aaa0; --accent-soft:rgba(224,144,108,.1); --mark:rgba(200,168,84,.22);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background-color:var(--paper);
+    background-image:radial-gradient(ellipse 90% 60% at 50% -10%, var(--accent-soft) 0%, transparent 60%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(120,100,70,.012) 3px, rgba(120,100,70,.012) 4px);
+    color:var(--text); font-family:var(--serif); font-size:19px; line-height:1.72;
+    -webkit-font-smoothing:antialiased; overflow-wrap:break-word;
+  }
+  .masthead{max-width:var(--maxw); margin:0 auto; padding:22px 32px 0;}
+  .masthead__row{display:flex; align-items:baseline; justify-content:space-between; gap:20px; padding-bottom:12px; padding-right:58px; border-bottom:2px solid var(--ink);}
+  .masthead__brand{font-family:var(--display); font-weight:900; font-size:24px; letter-spacing:-.02em; color:var(--ink);}
+  .masthead__brand span{color:var(--accent);}
+  .masthead__tag{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); text-align:right;}
+  .masthead__sub{display:flex; justify-content:space-between; gap:16px; font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); padding:8px 0 0;}
+  .masthead__sub a{color:var(--dim); text-decoration:none; border-bottom:1px solid var(--rule);}
+  .masthead__sub a:hover{color:var(--accent); border-color:var(--accent);}
+
+  .lede{max-width:var(--maxw); margin:0 auto; padding:64px 32px 0;}
+  .lede__inner{max-width:900px;}
+  .kicker{font-family:var(--mono); font-size:12px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); display:flex; align-items:center; gap:12px; margin-bottom:22px;}
+  .kicker::before{content:""; width:34px; height:1px; background:var(--accent); display:inline-block;}
+  h1.title{font-family:var(--display); font-weight:900; font-size:clamp(34px,5.4vw,62px); line-height:1.03; letter-spacing:-.025em; color:var(--ink); margin:0 0 24px; text-wrap:balance;}
+  .deck{font-size:clamp(19px,2vw,23px); line-height:1.5; font-style:italic; color:var(--dim); max-width:48ch; margin:0 0 34px;}
+  .metaline{display:flex; flex-wrap:wrap; gap:10px 26px; align-items:center; font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--dim); border-top:1px solid var(--rule); padding-top:16px;}
+  .metaline b{color:var(--text); font-weight:500;}
+  .stamp{margin-left:auto; font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); border:1.5px solid var(--accent); border-radius:3px; padding:5px 11px; transform:rotate(-2.2deg); opacity:.92; white-space:nowrap;}
+
+  main{max-width:var(--maxw); margin:0 auto; padding:56px 32px 40px;}
+  article{max-width:var(--measure); margin:0 auto; position:relative;}
+  article p{margin:0 0 1.35em;}
+  .lead{font-size:1.1em; line-height:1.62; color:var(--ink);}
+  .lead--drop::first-letter{float:left; font-family:var(--display); font-weight:900; font-size:3.4em; line-height:.8; padding:6px 12px 0 0; color:var(--accent);}
+  h2{font-family:var(--display); font-weight:600; font-size:clamp(25px,3.1vw,33px); line-height:1.12; letter-spacing:-.015em; color:var(--ink); margin:64px 0 20px; position:relative; text-wrap:balance;}
+  h2 .num{position:absolute; left:-3.6rem; top:.15em; font-family:var(--mono); font-size:.62em; font-weight:500; color:var(--accent);}
+  h3{font-family:var(--mono); font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--accent-2); margin:40px 0 12px;}
+  strong{color:var(--ink); font-weight:600;}
+  a{color:var(--accent); text-decoration:underline; text-underline-offset:2px; text-decoration-thickness:1px;}
+
+  .framing{border:1px solid var(--rule-strong); background:var(--paper-2); padding:26px 28px 22px; margin:34px 0; position:relative;}
+  .framing__label{position:absolute; top:-11px; left:22px; background:var(--paper); padding:0 10px; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--dim);}
+  .framing p:last-child{margin-bottom:0;}
+  .framing ol{margin:10px 0 0; padding-left:1.4em;}
+  .framing li{margin-bottom:8px;}
+
+  .eq{font-family:var(--mono); font-size:15.5px; line-height:1.9; text-align:center; background:var(--paper-2); border:1px solid var(--rule); border-radius:2px; padding:18px 16px; margin:26px 0; overflow-x:auto; color:var(--ink);}
+  .eq--lead{border-left:3px solid var(--accent);}
+  code{font-family:var(--mono); font-size:.88em; background:var(--accent-soft); color:var(--accent); padding:1px 5px; border-radius:2px;}
+
+  .camps{list-style:none; margin:26px 0 34px; padding:0; counter-reset:camp; border-top:1px solid var(--rule);}
+  .camps li{counter-increment:camp; position:relative; padding:18px 0 18px 58px; border-bottom:1px solid var(--rule); font-size:1.02em;}
+  .camps li::before{content:counter(camp,decimal-leading-zero); position:absolute; left:0; top:16px; font-family:var(--display); font-weight:900; font-size:26px; color:var(--accent); line-height:1;}
+  .camps b{display:block; font-family:var(--display); font-weight:600; font-size:1.06em; letter-spacing:-.01em; color:var(--ink);}
+
+  .tablewrap{overflow-x:auto; border:1px solid var(--rule-strong); background:var(--paper-2); margin:30px 0;}
+  table{border-collapse:collapse; width:100%; min-width:520px; font-size:15px; line-height:1.45;}
+  thead th{font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); text-align:left; padding:12px 14px; border-bottom:1.5px solid var(--rule-strong); vertical-align:bottom;}
+  tbody td{padding:12px 14px; border-bottom:1px solid var(--rule); vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:var(--accent-soft);}
+  td.prop{font-weight:600; color:var(--ink); width:40%;}
+  td.c{text-align:center; font-family:var(--mono); font-size:13px;}
+  td.win{color:var(--accent-2); font-weight:600;}
+  .tcap{font-family:var(--mono); font-size:11px; color:var(--dim); letter-spacing:.04em; margin-top:-18px; margin-bottom:30px; line-height:1.5;}
+
+  .reading{counter-reset:r; list-style:none; padding:0; margin:24px 0 34px;}
+  .reading li{counter-increment:r; position:relative; padding:0 0 20px 46px;}
+  .reading li::before{content:counter(r); position:absolute; left:0; top:1px; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:13px; font-weight:600; color:var(--accent); border:1px solid var(--accent); border-radius:50%;}
+
+  .pull{margin:44px 0; padding-left:26px; border-left:3px solid var(--accent);}
+  .pull p{font-family:var(--display); font-weight:400; font-size:clamp(22px,2.6vw,28px); line-height:1.28; letter-spacing:-.01em; color:var(--ink); font-style:italic; margin:0;}
+
+  .forks{list-style:none; padding:0; margin:26px 0 20px;}
+  .forks li{position:relative; padding:16px 0 16px 34px; border-top:1px solid var(--rule);}
+  .forks li:last-child{border-bottom:1px solid var(--rule);}
+  .forks li::before{content:""; position:absolute; left:0; top:20px; width:14px; height:14px; border:1.5px solid var(--accent); border-radius:2px;}
+  .forks .fid{font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.1em; color:var(--accent); margin-right:8px;}
+  .forks .q{color:var(--ink); font-weight:500;}
+  .forks .tr{display:block; margin-top:6px; font-size:.9em; color:var(--dim); font-style:italic;}
+
+  .cross{border:1px solid var(--rule-strong); background:var(--paper-2); padding:24px 26px 8px; margin:40px 0; position:relative;}
+  .cross .framing__label{background:var(--paper);}
+  .cross ul{list-style:none; padding:0; margin:0;}
+  .cross li{position:relative; padding:8px 0 12px 22px; font-size:.98em; border-top:1px solid var(--rule);}
+  .cross li:first-child{border-top:none;}
+  .cross li::before{content:"\2014"; position:absolute; left:0; top:8px; color:var(--accent);}
+
+  .rabbit{margin-top:60px; border-top:2px solid var(--ink); padding-top:24px;}
+  .rabbit > h2{font-size:15px; margin:0 0 10px; letter-spacing:.16em; text-transform:uppercase; font-family:var(--mono); font-weight:600; color:var(--dim);}
+  .rabbit > p{font-size:15px; color:var(--dim); font-style:italic; margin-bottom:6px;}
+  .rabbit__group{margin:30px 0 6px;}
+  .rabbit__group h3{margin:0 0 12px;}
+  .rabbit ul{list-style:none; padding:0; margin:0; font-size:15px; line-height:1.55;}
+  .rabbit li{position:relative; padding:0 0 11px 22px; color:var(--dim);}
+  .rabbit li::before{content:"\2192"; position:absolute; left:0; top:0; color:var(--accent); font-size:13px;}
+  .rabbit li em{color:var(--text); font-style:italic;}
+
+  footer{max-width:var(--maxw); margin:0 auto; padding:34px 32px 70px; border-top:1px solid var(--rule); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 28px; font-family:var(--mono); font-size:11.5px; letter-spacing:.05em; color:var(--dim);}
+  footer a{color:var(--accent);}
+
+  .toggle{position:fixed; top:16px; right:16px; z-index:50; background:var(--paper-2); border:1px solid var(--rule-strong); border-radius:50%; width:38px; height:38px; display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--dim); transition:color .15s ease, border-color .15s ease;}
+  .toggle:hover{color:var(--accent); border-color:var(--accent);}
+  .toggle svg{width:18px; height:18px;}
+  [data-theme="light"] .toggle__moon{display:none;}
+  [data-theme="dark"] .toggle__sun{display:none;}
+  mark{background:var(--mark); color:inherit; padding:0 3px; border-radius:2px;}
+
+  @media (max-width:640px){ .masthead__tag{display:none;} .masthead__sub span:last-child{display:none;} }
+  @media (max-width:900px){
+    body{font-size:18px;}
+    h1.title{font-size:clamp(30px,8vw,48px);}
+    .masthead,main,.lede,footer{padding-left:22px; padding-right:22px;}
+    h2 .num{position:static; display:block; margin-bottom:6px; font-size:.72em;}
+    .tcap{margin-top:-10px;}
+  }
+  @media (prefers-reduced-motion:reduce){ *{animation:none!important; transition:none!important;} }
+  ::selection{background:var(--accent); color:var(--paper);}
+  .wow{border:1px solid var(--rule-strong); border-left:3px solid var(--accent); background:var(--paper-2); padding:15px 20px 13px; margin:30px 0 34px; font-size:.97em; line-height:1.62;}
+  .wow__label{display:block; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin-bottom:6px;}
+  .wow p{margin:0;}
+
+  /* ---- visual blocks ---- */
+  .vis{margin:30px 0 30px; border:1px solid var(--rule-strong); background:var(--paper-2); padding:20px 20px 16px; position:relative;}
+  .vis__label{position:absolute; top:-11px; left:18px; background:var(--paper); padding:0 10px; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--accent);}
+  .vis__cap{font-family:var(--mono); font-size:11px; color:var(--dim); letter-spacing:.03em; line-height:1.5; margin:12px 0 0;}
+  .pts{list-style:none; margin:6px 0 26px; padding:0;}
+  .pts li{position:relative; padding:5px 0 5px 22px; line-height:1.55;}
+  .pts > li::before{content:""; position:absolute; left:2px; top:15px; width:8px; height:8px; background:var(--accent); border-radius:1px; transform:rotate(45deg);}
+  .pts > li > b:first-child{color:var(--ink);}
+  .pts ul{list-style:none; margin:4px 0 2px; padding:0 0 0 2px; border-left:1px solid var(--rule-strong);}
+  .pts ul li{padding:3px 0 3px 18px; font-size:.93em; color:var(--text);}
+  .pts ul li::before{content:""; position:absolute; left:0; top:15px; width:10px; height:1px; background:var(--rule-strong);}
+  .pts ul ul li{font-size:.95em; color:var(--dim);}
+  /* flow */
+  .flow{display:flex; flex-wrap:wrap; align-items:stretch; gap:8px 0;}
+  .flow__step{display:flex; align-items:center;}
+  .flow__box{border:1.5px solid var(--ink); background:var(--paper); padding:8px 12px; font-family:var(--mono); font-size:12.5px; line-height:1.35; color:var(--ink); max-width:170px; text-align:center;}
+  .flow__box small{display:block; font-family:var(--serif); font-size:12.5px; color:var(--dim); font-style:italic; margin-top:3px;}
+  .flow__box.hi{border-color:var(--accent); color:var(--accent); background:var(--accent-soft);}
+  .flow__arrow{font-family:var(--mono); color:var(--accent); padding:0 8px; font-size:18px;}
+  /* lanes */
+  .lanes{display:grid; gap:8px;}
+  .lane{display:grid; grid-template-columns:150px 1fr; border:1px solid var(--rule); background:var(--paper);}
+  .lane__name{font-family:var(--display); font-weight:600; font-size:17px; color:var(--paper); background:var(--ink); padding:12px 14px; display:flex; align-items:center;}
+  .lane:nth-child(2) .lane__name{background:var(--accent);} .lane:nth-child(3) .lane__name{background:var(--accent-2);} .lane:nth-child(4) .lane__name{background:var(--dim);}
+  .lane__body{padding:10px 12px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
+  .chip{font-family:var(--mono); font-size:12px; border:1px solid var(--rule-strong); border-radius:2px; padding:3px 8px; color:var(--text); background:var(--paper-2);}
+  .lane__note{width:100%; font-size:14.5px; color:var(--dim); font-style:italic; margin-top:2px;}
+  /* matrix */
+  .matrix{width:100%; border-collapse:collapse; font-size:14.5px;}
+  .matrix th{font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); text-align:center; padding:8px 6px; border-bottom:1.5px solid var(--rule-strong); vertical-align:bottom;}
+  .matrix th:first-child{text-align:left;}
+  .matrix td{padding:9px 6px; border-bottom:1px solid var(--rule); text-align:center;}
+  .matrix td:first-child{text-align:left; color:var(--ink); font-weight:500;}
+  .dots{display:inline-flex; gap:3px;} .dots i{width:10px; height:10px; border-radius:50%; border:1.5px solid var(--accent); display:inline-block;} .dots i.on{background:var(--accent);}
+  .dots.best i.on{background:var(--accent-2); border-color:var(--accent-2);} .dots.best i{border-color:var(--accent-2);}
+  .na{color:var(--dim); font-family:var(--mono);}
+  .matrix .note{display:block; font-size:11.5px; color:var(--dim); font-style:italic; line-height:1.3; margin-top:3px;}
+  /* bars */
+  .bars{display:grid; gap:10px;}
+  .bar{display:grid; grid-template-columns:minmax(120px,34%) 1fr; gap:12px; align-items:center;}
+  .bar__label{font-size:14.5px; color:var(--ink); line-height:1.3;}
+  .bar__label small{display:block; color:var(--dim); font-style:italic; font-size:12.5px;}
+  .bar__track{background:var(--accent-soft); height:24px; position:relative;}
+  .bar__fill{background:var(--accent); height:100%; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; min-width:fit-content;}
+  .bar__fill.alt{background:var(--accent-2);}
+  .bar__fill span{font-family:var(--mono); font-size:11.5px; color:var(--paper); font-weight:600; padding-left:6px; white-space:nowrap;}
+  /* stats */
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px;}
+  .stat{border-top:3px solid var(--accent); padding-top:8px;}
+  .stat b{display:block; font-family:var(--display); font-weight:900; font-size:clamp(30px,4vw,42px); line-height:1; color:var(--accent); letter-spacing:-.02em;}
+  .stat span{display:block; font-size:14px; line-height:1.35; color:var(--text); margin-top:6px;}
+  /* versus */
+  .versus{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px;}
+  .side{border:1px solid var(--rule-strong); background:var(--paper); padding:14px 16px;}
+  .side h4{margin:0 0 8px; font-family:var(--display); font-weight:600; font-size:19px; color:var(--ink);}
+  .side:nth-child(1) h4{color:var(--accent);} .side:nth-child(2) h4{color:var(--accent-2);}
+  .side ul{margin:0; padding:0; list-style:none;} .side li{position:relative; padding:4px 0 4px 18px; font-size:15px; line-height:1.45;}
+  .side li::before{content:"+"; position:absolute; left:0; top:4px; font-family:var(--mono); color:var(--accent-2); font-weight:600;}
+  .side li.con::before{content:"\2212"; color:var(--accent);}
+  /* timeline */
+  .tl{position:relative; padding-left:22px; border-left:2px solid var(--accent);}
+  .tl__item{position:relative; padding:0 0 14px;}
+  .tl__item::before{content:""; position:absolute; left:-29px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--paper); border:2px solid var(--accent);}
+  .tl__date{font-family:var(--mono); font-size:11.5px; font-weight:600; letter-spacing:.08em; color:var(--accent); text-transform:uppercase;}
+  .tl__text{font-size:15.5px; line-height:1.45;}
+  /* decision tree */
+  .decide{font-size:15px;}
+  .decide .q{display:inline-block; border:1.5px solid var(--ink); background:var(--paper); padding:7px 12px; font-family:var(--display); font-weight:600; color:var(--ink); line-height:1.3;}
+  .decide ul{list-style:none; margin:0; padding:0 0 0 26px; position:relative;}
+  .decide li{position:relative; padding:10px 0 0 20px;}
+  .decide li::before{content:""; position:absolute; left:0; top:0; bottom:0; border-left:1.5px solid var(--rule-strong);}
+  .decide li:last-child::before{bottom:auto; height:24px;}
+  .decide li::after{content:""; position:absolute; left:0; top:24px; width:16px; border-top:1.5px solid var(--rule-strong);}
+  .decide .a{font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); margin-right:8px;}
+  .decide .r{display:inline-block; background:var(--accent); color:var(--paper); padding:5px 10px; font-family:var(--mono); font-size:12.5px; font-weight:600;}
+  /* spectrum */
+  .spec{position:relative; padding:34px 0 10px;}
+  .spec__axis{height:4px; background:linear-gradient(90deg,var(--accent-2),var(--accent)); position:relative;}
+  .spec__ends{display:flex; justify-content:space-between; font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); margin-top:10px;}
+  .spec__pt{position:absolute; top:0; transform:translateX(-50%); text-align:center; font-size:12.5px; line-height:1.2; color:var(--ink); width:110px;}
+  .spec__pt::after{content:""; display:block; width:12px; height:12px; border-radius:50%; background:var(--paper); border:2.5px solid var(--ink); margin:5px auto 0;}
+  /* argue: one camp's speech */
+  .argue{margin:26px 0; max-width:92%; border:1.5px solid var(--ink); background:var(--paper); position:relative; padding:16px 18px 14px;}
+  .argue.right{margin-left:auto; border-color:var(--accent-2);}
+  .argue.left{border-color:var(--accent);}
+  .argue.mid{margin-left:auto; margin-right:auto; border-style:dashed; border-color:var(--dim);}
+  .argue__who{display:flex; justify-content:space-between; gap:10px; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; margin-bottom:6px;}
+  .argue.left .argue__who{color:var(--accent);} .argue.right .argue__who{color:var(--accent-2);} .argue.mid .argue__who{color:var(--dim);}
+  .argue__who em{font-style:normal; color:var(--dim); letter-spacing:.08em;}
+  .argue__claim{font-family:var(--display); font-weight:600; font-size:clamp(21px,2.6vw,27px); line-height:1.18; letter-spacing:-.01em; color:var(--ink); margin:0 0 10px;}
+  .argue ul{list-style:none; margin:0; padding:0;}
+  .argue li{position:relative; padding:4px 0 4px 20px; font-size:15.5px; line-height:1.5;}
+  .argue li::before{content:"\203A"; position:absolute; left:2px; top:2px; font-family:var(--display); font-weight:900; color:var(--accent);}
+  .argue.right li::before{color:var(--accent-2);}
+  .argue__tail{position:absolute; bottom:-11px; left:28px; width:18px; height:18px; background:var(--paper); border-right:1.5px solid var(--accent); border-bottom:1.5px solid var(--accent); transform:rotate(45deg);}
+  .argue.right .argue__tail{left:auto; right:28px; border-color:var(--accent-2);}
+  .argue.mid .argue__tail{display:none;}
+  .round{display:flex; align-items:center; gap:14px; margin:46px 0 6px; font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--dim);}
+  .round::before,.round::after{content:""; flex:1; height:1px; background:var(--rule-strong);}
+  @media (max-width:640px){ .lane{grid-template-columns:1fr;} .bar{grid-template-columns:1fr; gap:4px;} .flow__arrow{transform:none;} .spec__pt{width:80px; font-size:11px;} }
+</style>
+</head>
+<body>
+
+<button class="toggle" onclick="toggleTheme()" aria-label="Toggle light and dark theme">
+  <svg class="toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+  <svg class="toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+</button>
+
+<header class="masthead">
+  <div class="masthead__row">
+    <div class="masthead__brand">artificial intelligence exploration<span>.</span></div>
+    <div class="masthead__tag">Written by AI<br>Directed by a human</div>
+  </div>
+  <div class="masthead__sub">
+    <span><a href="/">TheQMLGuy</a> &middot; <a href="/knowledge-base/">Knowledge Base</a> &middot; <a href="index.html">All debates</a> &middot; Debate 018</span>
+    <span><a href="debate-017-synthetic-vs-real-data.html">&larr; Debate 017</a> &middot; <a href="debate-019-agents-vs-workflows.html">Next: Debate 019 &rarr;</a></span>
+  </div>
+</header>
+
+<div class="lede">
+  <div class="lede__inner">
+    <div class="kicker">Debate 018</div>
+    <h1 class="title">A big model at 4 bits or a small model at full size?</h1>
+    <p class="deck">You have 16 GB of memory. You can fit an 8-billion-parameter model at full precision, or a 32-billion-parameter model squeezed to 4 bits. Same memory, very different brains. Pick one.</p>
+    <div class="metaline">
+      <span>Status: <b>Open</b></span>
+      <span>Draft <b>0.1</b></span>
+      <span>Opened <b>19 Dec 2026</b></span>
+      <span>Editor <b>Divyansh Tripathi</b></span>
+      <span class="stamp">Draft &middot; Not settled</span>
+    </div>
+  </div>
+</div>
+
+<main>
+<article>
+  <h2><span class="num">00</span>The motion: spend your memory on more parameters or more precision?</h2>
+  <figure class="vis"><span class="vis__label">The three camps</span>
+<div class="lanes"><div class="lane"><div class="lane__name">The Squeezers</div><div class="lane__body"><span class="chip">GPTQ</span><span class="chip">AWQ</span><span class="chip">4-bit</span><span class="chip">llama.cpp</span><span class="lane__note">"More parameters at fewer bits beats fewer parameters at more bits. Every time."</span></div></div><div class="lane"><div class="lane__name">The Purists</div><div class="lane__body"><span class="chip">16-bit small models</span><span class="chip">Phi</span><span class="chip">Gemma</span><span class="chip">Llama 8B</span><span class="lane__note">"A model you trained is the model you test. Compression is damage you can't see."</span></div></div><div class="lane"><div class="lane__name">The Natives</div><div class="lane__body"><span class="chip">BitNet b1.58</span><span class="chip">quantisation-aware training</span><span class="lane__note">"Stop compressing after the fact. Train the model low-bit from day one."</span></div></div></div>
+  <p class="vis__cap">Same memory budget, three answers. The first two fight over a bargain. The third says the bargain was badly made.</p></figure>
+  <ul class="pts"><li><b>The rule of the fight:</b> memory for weights = parameters × bits ÷ 8<ul><li>8 billion parameters × 16 bits ÷ 8 = 16 GB</li><li>32 billion parameters × 4 bits ÷ 8 = 16 GB</li></ul></li><li><b>What is at stake</b><ul><li>Every laptop, phone and single-GPU deployment makes this choice</li><li>The answer decides whether "bigger is better" survives contact with real hardware</li></ul></li></ul>
+  <h2><span class="num">01</span>The weapons each camp brings</h2>
+  <figure class="vis"><span class="vis__label">The Squeezers' weapon</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Big trained model<small>16-bit weights</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Small calibration set</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box"><em>Quantise</em><small>GPTQ or AWQ, 4 bits per weight</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Big model, quarter the memory</div></div></div>
+  </figure>
+  <figure class="vis"><span class="vis__label">The Purists' weapon</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Small model</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Train it on far more data than "optimal"</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box hi">Ship at 16 bits</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">No compression, no surprises</div></div></div>
+  </figure>
+  <figure class="vis"><span class="vis__label">The Natives' weapon</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Random init</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box"><em>Train with ternary weights</em><small>every weight is -1, 0 or 1</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">1.58 bits per weight, no compression step</div></div></div>
+  </figure>
+  <ul class="pts"><li><b>Bits per weight:</b> a 16-bit weight can take 65,536 values; a 4-bit weight can take 16<ul><li>Quantising maps each weight to the nearest of those 16 levels, in small blocks that each get their own scale</li></ul></li><li><b>GPTQ</b> (Frantar and colleagues, October 2022) and <strong>AWQ</strong> (Lin and colleagues, June 2023) are the two methods most local models use</li><li><b>BitNet b1.58</b> (Ma and colleagues, Microsoft, February 2024): log₂ of 3 is about 1.58, hence the name</li></ul>
+  <h2><span class="num">02</span>Round 1: opening statements</h2>
+  <div class="argue left"><div class="argue__who"><span>The Squeezers</span></div><p class="argue__claim">For any fixed memory budget, the bigger model at 4 bits wins. That was measured, not guessed.</p><ul><li>Dettmers and Zettlemoyer (2022) ran more than 35,000 experiments on models from 19 million to 176 billion parameters</li><li>Across BLOOM, OPT, Pythia and GPT-2, 4-bit precision was almost universally optimal for accuracy per bit</li><li>GPTQ quantised a 175B model to 3 or 4 bits in about four GPU hours, with negligible accuracy loss</li><li>It ran 3.25 times faster than 16-bit on an A100, and 4.5 times faster on an A6000</li></ul><span class="argue__tail"></span></div>
+  <div class="argue right"><div class="argue__who"><span>The Purists</span></div><p class="argue__claim">Small models stopped being small. A well-trained 8B model is a different animal from 2022's 8B.</p><ul><li>Chinchilla (2022) said train with about 20 tokens per parameter</li><li>Llama 3 8B was trained on over 15 trillion tokens: roughly 1,900 per parameter</li><li>Phi-3-mini (2024): 3.8B parameters, 3.3 trillion tokens, 69% on MMLU, small enough for a phone</li><li>A full-precision model behaves exactly as it did in testing. Nothing was rounded away.</li></ul><span class="argue__tail"></span></div>
+  <div class="argue left"><div class="argue__who"><span>The Natives</span></div><p class="argue__claim">Rounding a trained model is like shrinking a photo. Train at low resolution and nothing is lost.</p><ul><li>BitNet b1.58 matched a full-precision LLaMA-style model in perplexity from 3B parameters up</li><li>At 3B: 2.71 times faster and 3.55 times less GPU memory than the 16-bit LLaMA baseline</li><li>At 70B: 4.1 times faster</li><li>Multiplying by -1, 0 or 1 is just adding, subtracting or skipping</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">The rule of the fight, drawn out</span>
+<div class="bars"><div class="bar"><div class="bar__label">8B at 16 bits<small>8 × 16 ÷ 8</small></div><div class="bar__track"><div class="bar__fill" style="width:11.4%"><span>16 GB</span></div></div></div><div class="bar"><div class="bar__label">32B at 4 bits<small>32 × 4 ÷ 8</small></div><div class="bar__track"><div class="bar__fill alt" style="width:11.4%"><span>16 GB</span></div></div></div><div class="bar"><div class="bar__label">8B at 4 bits<small>8 × 4 ÷ 8</small></div><div class="bar__track"><div class="bar__fill" style="width:2.9%"><span>4 GB</span></div></div></div><div class="bar"><div class="bar__label">70B at 16 bits<small>70 × 16 ÷ 8</small></div><div class="bar__track"><div class="bar__fill" style="width:100.0%"><span>140 GB</span></div></div></div><div class="bar"><div class="bar__label">70B at 4 bits<small>70 × 4 ÷ 8</small></div><div class="bar__track"><div class="bar__fill alt" style="width:25.0%"><span>35 GB</span></div></div></div><div class="bar"><div class="bar__label">70B at 1.58 bits<small>70 × 1.58 ÷ 8</small></div><div class="bar__track"><div class="bar__fill alt" style="width:9.9%"><span>about 14 GB</span></div></div></div></div>
+  <p class="vis__cap">Weight memory in GB = parameters (billions) × bits ÷ 8. Weights only; the KV cache from Debate 004 comes on top.</p></figure>
+  <ul class="pts"><li><b>Read the top two bars together</b><ul><li>Same 16 GB: one buys 8 billion precise weights, the other 32 billion coarse ones</li></ul></li><li><b>Read the bottom three together</b><ul><li>A 70B model goes from a server rack to one consumer GPU without changing a parameter count</li></ul></li></ul>
+  <h2><span class="num">03</span>Round 2: the attacks</h2>
+  <div class="round">The Purists attack the Squeezers</div>
+  <div class="argue right"><div class="argue__who"><span>The Purists</span><em>&rarr; The Squeezers</em></div><p class="argue__claim">Your accuracy chart is lying to you. The answers changed; the average didn't.</p><ul><li>Dutta and colleagues (2024): quantised models can keep near-identical accuracy while many individual answers <strong>flip</strong> from right to wrong and wrong to right</li><li>The same quantised models did significantly worse on MT-Bench, an open-ended generation test</li><li>Marchisio and colleagues (2024): for Japanese, automatic benchmarks showed a 1.7% drop; human raters on real prompts saw 16.0%</li><li>Languages with non-Latin scripts and hard tasks like maths were hit hardest</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">What the benchmark said versus what people saw</span>
+<div class="bars"><div class="bar"><div class="bar__label">Automatic benchmarks</div><div class="bar__track"><div class="bar__fill" style="width:10.6%"><span>1.7% drop</span></div></div></div><div class="bar"><div class="bar__label">Human evaluators</div><div class="bar__track"><div class="bar__fill alt" style="width:100.0%"><span>16.0% drop</span></div></div></div></div>
+  <p class="vis__cap">Quantised multilingual models, Japanese. Marchisio and colleagues, 2024.</p></figure>
+  <div class="round">The Squeezers hit back at the Purists</div>
+  <div class="argue left"><div class="argue__who"><span>The Squeezers</span><em>&rarr; The Purists</em></div><p class="argue__claim">The outliers were the problem, and outliers have been handled.</p><ul><li>LLM.int8() (Dettmers and colleagues, 2022) found that around 6.7B parameters a few hidden dimensions start carrying huge values in every layer</li><li>Keep those under 0.1% of values in 16-bit and do the other 99.9% in 8-bit: memory halves, accuracy holds</li><li>AWQ (MLSys 2024 best paper) protects about 1% of salient weights and ran a 70B Llama 2 on mobile GPUs, over 3 times faster than 16-bit</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">The bargain, side by side</span>
+<div class="versus"><div class="side"><h4>32B at 4 bits</h4><ul><li class="">Four times the parameters</li><li class="">More knowledge stored, more depth</li><li class="">Faster per token than 32B at 16 bits</li><li class="con">Answers can flip silently</li><li class="con">Some languages and tasks degrade more</li></ul></div><div class="side"><h4>8B at 16 bits</h4><ul><li class="">Exactly the model that was tested</li><li class="">No calibration step, no outlier tricks</li><li class="">Simple to fine-tune further</li><li class="con">Fewer parameters to hold knowledge</li><li class="con">Same memory, smaller brain</li></ul></div></div>
+  </figure>
+  <div class="round">The Natives attack both</div>
+  <div class="argue mid"><div class="argue__who"><span>The Natives</span><em>&rarr; The Squeezers and the Purists</em></div><p class="argue__claim">You are both paying 16-bit training prices and then arguing about the receipt.</p><ul><li>Post-training quantisation tries to recover a model that was never trained to survive rounding</li><li>Training at 1.58 bits makes the rounding part of learning</li><li>Google's own Gemma 3 quantisation-aware training (April 2025) cut the quality drop of 4-bit quantisation by 54%</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">Gemma 3 weight memory, 16-bit versus quantisation-aware 4-bit</span>
+<div class="bars"><div class="bar"><div class="bar__label">27B at 16 bits</div><div class="bar__track"><div class="bar__fill" style="width:100.0%"><span>54 GB</span></div></div></div><div class="bar"><div class="bar__label">27B at 4 bits (QAT)</div><div class="bar__track"><div class="bar__fill alt" style="width:26.1%"><span>14.1 GB</span></div></div></div><div class="bar"><div class="bar__label">12B at 16 bits</div><div class="bar__track"><div class="bar__fill" style="width:44.4%"><span>24 GB</span></div></div></div><div class="bar"><div class="bar__label">12B at 4 bits (QAT)</div><div class="bar__track"><div class="bar__fill alt" style="width:12.2%"><span>6.6 GB</span></div></div></div></div>
+  <p class="vis__cap">Google Developers Blog, 18 April 2025. Weights only. The 27B at 4 bits fits a 24 GB RTX 3090.</p></figure>
+  <h2><span class="num">04</span>Round 3: rebuttals</h2>
+  <div class="argue left"><div class="argue__who"><span>The Squeezers</span></div><p class="argue__claim">The flips and the Japanese drop are reasons to quantise carefully, not to stay small.</p><ul><li>The k-bit scaling study varied block size and data type; small blocks and better data types were the levers that moved the curve</li><li>Across 3 to 8 bits, 4 was the sweet spot for accuracy per bit</li><li>The fix is to measure the quantised model on your own task, which you'd do for any model</li></ul><span class="argue__tail"></span></div>
+  <div class="argue right"><div class="argue__who"><span>The Purists</span></div><p class="argue__claim">A small model was never asked to survive rounding, and it never has to.</p><ul><li>Every quantisation paper reports its results on the benchmarks it chose</li><li>A 16-bit model you can fine-tune, merge and debug without a second toolchain</li><li>And small models can still be quantised later for a phone: Phi-3-mini runs on an iPhone at 4 bits in about 1.8 GB</li></ul><span class="argue__tail"></span></div>
+  <div class="argue left"><div class="argue__who"><span>The Natives</span></div><p class="argue__claim">The skeptics say ternary only works at small scale. The scale is growing.</p><ul><li>BitNet b1.58's gap to 16-bit shrank as models grew: it matched at 3B, and at 3.9B it beat the 3B baseline's perplexity</li><li>The 70B projection showed the speed advantage widening, to 4.1 times</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">The Natives' numbers, BitNet b1.58 against a 16-bit LLaMA of the same size</span>
+<div class="stats"><div class="stat"><b>1.58 bits</b><span>per weight: every weight is -1, 0 or 1</span></div><div class="stat"><b>3.55×</b><span>less GPU memory at 3B parameters</span></div><div class="stat"><b>2.71×</b><span>faster at 3B parameters</span></div><div class="stat"><b>4.1×</b><span>faster at 70B parameters</span></div></div>
+  </figure>
+  <div class="wow"><span class="wow__label">Tangent</span><p>the outlier features LLM.int8() found are enormous. In Tim Dettmers' example, most values sat between about -0.1 and -2, while one dimension read -67.</p></div>
+  <h2><span class="num">05</span>Round 4: the arguments that confuse everyone</h2>
+  <div class="argue mid"><div class="argue__who"><span>The precision scaling law</span></div><p class="argue__claim">The better you train a model, the worse it takes being squeezed. Past a point, more training data makes the quantised model worse.</p><ul><li>Kumar and colleagues (2024), fitted on more than 465 pretraining runs: damage from quantising after training grows as models see more data</li><li>So extra pretraining data can become actively harmful if you plan to quantise</li><li>They also found low-precision training behaves like having fewer effective parameters, and that training larger models at lower precision may be compute-optimal</li><li>The Purists' heavily trained small models are exactly the ones the Squeezers can't compress cleanly</li></ul><span class="argue__tail"></span></div>
+  <div class="argue mid"><div class="argue__who"><span>The undertrained-model result</span></div><p class="argue__claim">Quantisation looks free mostly on models that weren't trained very hard.</p><ul><li>Ouyang and colleagues (2024) studied more than 1,500 quantised checkpoints</li><li>Larger models, or models trained on fewer tokens, lost less to low-bit quantisation; small models trained on lots of data lost more</li><li>They project that for models trained on over 100 trillion tokens, low-bit quantisation "may not be desirable"</li><li>So the 2022 result that crowned 4 bits was measured on models trained far less than today's</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">Why the old verdict may not transfer: tokens seen per parameter</span>
+<div class="bars"><div class="bar"><div class="bar__label">Chinchilla optimum<small>Hoffmann et al., 2022</small></div><div class="bar__track"><div class="bar__fill" style="width:2.0%"><span>about 20</span></div></div></div><div class="bar"><div class="bar__label">Llama 2 7B<small>2T tokens ÷ 7B</small></div><div class="bar__track"><div class="bar__fill alt" style="width:15.3%"><span>about 290</span></div></div></div><div class="bar"><div class="bar__label">Llama 3 8B<small>15T tokens ÷ 8B</small></div><div class="bar__track"><div class="bar__fill alt" style="width:100.0%"><span>about 1,900</span></div></div></div></div>
+  <p class="vis__cap">Chinchilla rule of thumb versus two popular small models. Tokens ÷ parameters, rounded.</p></figure>
+  <div class="argue mid"><div class="argue__who"><span>The bandwidth twist</span></div><p class="argue__claim">On your laptop, speed is set by how many bytes you read, not how many sums you do.</p><ul><li>Generating one token at a time means reading every weight once per token</li><li>So the 32B model at 4 bits reads the same 16 GB per token as the 8B model at 16 bits, and runs at roughly the same speed</li><li>The Squeezers get a bigger brain for free on speed, and the Purists lose their "small is fast" argument</li><li>Unless the chip has fast low-bit maths, in which case the Natives win twice</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">Where the lines blurred</span>
+<div class="lanes"><div class="lane"><div class="lane__name">Training ↔ compression</div><div class="lane__body"><span class="chip">precision scaling laws</span><span class="lane__note">More training made models harder to squeeze.</span></div></div><div class="lane"><div class="lane__name">Big ↔ small</div><div class="lane__body"><span class="chip">undertrained models quantise better</span><span class="lane__note">The 4-bit verdict depends on how hard the model was trained.</span></div></div><div class="lane"><div class="lane__name">Speed ↔ size</div><div class="lane__body"><span class="chip">memory bandwidth</span><span class="lane__note">Equal bytes read means equal speed, whatever the parameter count.</span></div></div></div>
+  </figure>
+  <h2><span class="num">06</span>The scoreboard: every camp wins somewhere</h2>
+  <figure class="vis"><span class="vis__label">Where each camp's argument lands</span>
+<div style="overflow-x:auto"><table class="matrix"><thead><tr><th>Need</th><th>The Squeezers</th><th>The Purists</th><th>The Natives</th></tr></thead><tbody><tr><td>Most knowledge per GB</td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="note">if trained at scale</span></td></tr><tr><td>Behaves exactly as tested</td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span><span class="note">flips</span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td></tr><tr><td>Use any open model today</td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="na">&mdash;</span><span class="note">few models exist</span></td></tr><tr><td>Non-English and hard reasoning</td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span><span class="note">less tested</span></td></tr><tr><td>Heavily overtrained model</td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span><span class="note">degrades more</span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td></tr><tr><td>Lowest energy and simplest maths</td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="na">&mdash;</span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr><tr><td>Easy to fine-tune afterwards</td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td></tr></tbody></table></div>
+  <p class="vis__cap">Filled dots: how well the camp's approach fits the need. Green: the camp that wins that row. No camp wins every row.</p></figure>
+  <figure class="vis"><span class="vis__label">A working rule the debate leaves you with</span>
+<div class="decide"><span class="q">Is your memory budget the hard limit?</span><ul><li><span class="a">No</span><span class="r">Run the biggest model at 16 bits; this debate doesn't apply</span></li><li><span class="a">Yes</span><span class="q">Is your task English and close to standard benchmarks?</span><ul><li><span class="a">Yes</span><span class="r">The bigger model at 4 bits, measured on your own task</span></li><li><span class="a">No</span><span class="r">Test both; human-rated drops can be ten times the benchmark drop</span></li></ul></li></ul></div>
+  </figure>
+  <h2><span class="num">07</span>Still confused? Good.</h2>
+  <p>This is not a verdict. The editor decides what stands.</p>
+  <ul class="pts"><li><b>If more training makes quantisation hurt more, will 4 bits stop being the sweet spot?</b><ul><li>The 4-bit verdict came from 2022 models trained on far fewer tokens per parameter</li></ul></li><li><b>If accuracy holds but answers flip, what does "no loss" mean?</b><ul><li>Is a model with the same score and different answers the same model?</li></ul></li><li><b>If BitNet matches 16-bit at 3B, why are almost no frontier models trained ternary?</b><ul><li>Is it a hardware problem, a scale problem, or just habit?</li></ul></li><li><b>If speed is set by bytes read, is "small is fast" dead at batch size one?</b><ul><li>And does it come back when serving thousands of users at once?</li></ul></li><li><b>If quantisation-aware training is the fix, is the Natives' camp just the Squeezers done earlier?</b><ul><li>Then the real fight is only about when you round</li></ul></li></ul>
+
+  <div class="cross">
+    <span class="framing__label">Cross-debate notes</span>
+    <ul>
+      <li><strong>Debate 004</strong> supplies the other half of the memory bill. The KV cache grows with context length and sits on top of every weight figure here, so a 4-bit model can still run out of memory on a long prompt.</li>
+      <li><strong>Debate 013</strong> is the same bargain in a different coin. A mixture of experts stores many parameters but reads only some per token, while quantisation stores all of them in fewer bits; both are ways to buy more parameters per unit of hardware.</li>
+      <li><strong>Debate 017</strong> offers the alternative the Purists like best: distil the big model's knowledge into a small one through synthetic data, instead of rounding the big model down.</li>
+    </ul>
+  </div>
+
+  <h2><span class="num">08</span>Open forks &mdash; your call</h2>
+  <p>Nothing below is decided. Each is a fork with a real trade-off, surfaced rather than guessed.</p>
+  <ul class="forks">
+    <li><span class="fid">F1</span><span class="q">Do we run the 16 GB experiment?</span> One 8B model at 16 bits against one 32B model at 4 bits, on the same tasks, scored by benchmark and by hand.</li>
+    <li><span class="fid">F2</span><span class="q">Should KV-cache quantisation join this debate?</span> Long contexts make the cache bigger than the weights, which changes the memory arithmetic.</li>
+    <li><span class="fid">F3</span><span class="q">How much on hardware?</span> Low-bit tensor cores and phone chips decide whether the Natives' speed claims show up in practice.</li>
+    <li><span class="fid">F4</span><span class="q">Should the precision scaling law get a numericals page?</span> The formula fits a table-first treatment well.</li>
+    <li><span class="fid">F5</span><span class="q">Do we track BitNet-style models over 2026?</span> The Natives' case rests on scale, and scale is the thing still unproven.</li>
+    <li><span class="fid">F6</span><span class="q">Is distillation a fourth camp?</span> Train a small model on the big one's outputs, as Debate 017 argues, instead of squeezing the big one.</li>
+    <li><span class="fid">F7</span><span class="q">Deliverable shape.</span> Keep the memory arithmetic as bars, or turn it into an interactive slider page?</li>
+  </ul>
+
+<section class="rabbit">
+    <h2>Further down the rabbit hole</h2>
+    <p>Everything below is real, and grouped so you can go as deep as you want.</p>
+
+    <div class="rabbit__group">
+      <h3>The Squeezers' reading list</h3>
+      <ul>
+        <li>Dettmers, Zettlemoyer. <em>The case for 4-bit precision.</em> arXiv:2212.09720.</li>
+        <li>Frantar et al. <em>GPTQ.</em> arXiv:2210.17323.</li>
+        <li>Lin et al. <em>AWQ.</em> arXiv:2306.00978.</li>
+        <li>Dettmers et al. <em>LLM.int8().</em> arXiv:2208.07339.</li>
+        <li>Dettmers et al. <em>QLoRA.</em> arXiv:2305.14314.</li>
+      </ul>
+    </div>
+
+    <div class="rabbit__group">
+      <h3>The Purists' reading list</h3>
+      <ul>
+        <li>Hoffmann et al. <em>Chinchilla.</em> arXiv:2203.15556.</li>
+        <li>Abdin et al. <em>Phi-3 technical report.</em> arXiv:2404.14219.</li>
+        <li>Dutta et al. <em>Accuracy is not all you need.</em> arXiv:2407.09141.</li>
+        <li>Marchisio et al. <em>How does quantization affect multilingual LLMs?</em> arXiv:2407.03211.</li>
+      </ul>
+    </div>
+
+    <div class="rabbit__group">
+      <h3>The Natives' reading list</h3>
+      <ul>
+        <li>Ma et al. <em>BitNet b1.58.</em> arXiv:2402.17764.</li>
+        <li>Google. <em>Gemma 3 QAT models.</em> April 2025.</li>
+      </ul>
+    </div>
+
+    <div class="rabbit__group">
+      <h3>The arguments that confuse everyone</h3>
+      <ul>
+        <li>Kumar et al. <em>Scaling laws for precision.</em> arXiv:2411.04330.</li>
+        <li>Ouyang et al. <em>Low-bit quantization favors undertrained LLMs.</em> arXiv:2411.17691.</li>
+      </ul>
+    </div>
+  </section>
+</article>
+</main>
+
+<footer>
+  <span>artificial intelligence exploration &middot; Issue 018 &middot; Draft 0.1</span>
+  <span>Direction set by the editor &middot; <a href="https://github.com/TheQMLGuy/theqmlguy.github.io/tree/main/artificial-intelligence-exploration">source on GitHub</a></span>
+</footer>
+
+<script>
+  function toggleTheme(){
+    var el=document.documentElement, t=el.getAttribute('data-theme')==='dark'?'light':'dark';
+    el.setAttribute('data-theme', t); localStorage.setItem('theme', t);
+  }
+</script>
+</body>
+</html>

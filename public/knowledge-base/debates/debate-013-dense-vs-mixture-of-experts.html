@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<script>(function(){var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Debate 013 &mdash; Does every token need every parameter? Dense vs mixture of experts &middot; artificial intelligence exploration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3efe6; --paper-2:#faf7f0; --ink:#221e18; --text:#2b2620; --dim:#6d6357;
+    --rule:rgba(34,30,24,.17); --rule-strong:rgba(34,30,24,.4);
+    --accent:#9a3a24; --accent-2:#395650; --accent-soft:rgba(154,58,36,.08); --mark:rgba(200,168,84,.28);
+    --serif:"Newsreader",Georgia,"Times New Roman",serif;
+    --display:"Fraunces",Georgia,serif;
+    --mono:"IBM Plex Mono","SF Mono",Consolas,monospace;
+    --maxw:1200px; --measure:680px;
+  }
+  [data-theme="dark"]{
+    --paper:#15120e; --paper-2:#1c1813; --ink:#efe8db; --text:#e5ddce; --dim:#a99e8d;
+    --rule:rgba(239,232,219,.16); --rule-strong:rgba(239,232,219,.34);
+    --accent:#e0906c; --accent-2:#84aaa0; --accent-soft:rgba(224,144,108,.1); --mark:rgba(200,168,84,.22);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background-color:var(--paper);
+    background-image:radial-gradient(ellipse 90% 60% at 50% -10%, var(--accent-soft) 0%, transparent 60%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(120,100,70,.012) 3px, rgba(120,100,70,.012) 4px);
+    color:var(--text); font-family:var(--serif); font-size:19px; line-height:1.72;
+    -webkit-font-smoothing:antialiased; overflow-wrap:break-word;
+  }
+  .masthead{max-width:var(--maxw); margin:0 auto; padding:22px 32px 0;}
+  .masthead__row{display:flex; align-items:baseline; justify-content:space-between; gap:20px; padding-bottom:12px; padding-right:58px; border-bottom:2px solid var(--ink);}
+  .masthead__brand{font-family:var(--display); font-weight:900; font-size:24px; letter-spacing:-.02em; color:var(--ink);}
+  .masthead__brand span{color:var(--accent);}
+  .masthead__tag{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); text-align:right;}
+  .masthead__sub{display:flex; justify-content:space-between; gap:16px; font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); padding:8px 0 0;}
+  .masthead__sub a{color:var(--dim); text-decoration:none; border-bottom:1px solid var(--rule);}
+  .masthead__sub a:hover{color:var(--accent); border-color:var(--accent);}
+
+  .lede{max-width:var(--maxw); margin:0 auto; padding:64px 32px 0;}
+  .lede__inner{max-width:900px;}
+  .kicker{font-family:var(--mono); font-size:12px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); display:flex; align-items:center; gap:12px; margin-bottom:22px;}
+  .kicker::before{content:""; width:34px; height:1px; background:var(--accent); display:inline-block;}
+  h1.title{font-family:var(--display); font-weight:900; font-size:clamp(34px,5.4vw,62px); line-height:1.03; letter-spacing:-.025em; color:var(--ink); margin:0 0 24px; text-wrap:balance;}
+  .deck{font-size:clamp(19px,2vw,23px); line-height:1.5; font-style:italic; color:var(--dim); max-width:48ch; margin:0 0 34px;}
+  .metaline{display:flex; flex-wrap:wrap; gap:10px 26px; align-items:center; font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--dim); border-top:1px solid var(--rule); padding-top:16px;}
+  .metaline b{color:var(--text); font-weight:500;}
+  .stamp{margin-left:auto; font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); border:1.5px solid var(--accent); border-radius:3px; padding:5px 11px; transform:rotate(-2.2deg); opacity:.92; white-space:nowrap;}
+
+  main{max-width:var(--maxw); margin:0 auto; padding:56px 32px 40px;}
+  article{max-width:var(--measure); margin:0 auto; position:relative;}
+  article p{margin:0 0 1.35em;}
+  .lead{font-size:1.1em; line-height:1.62; color:var(--ink);}
+  .lead--drop::first-letter{float:left; font-family:var(--display); font-weight:900; font-size:3.4em; line-height:.8; padding:6px 12px 0 0; color:var(--accent);}
+  h2{font-family:var(--display); font-weight:600; font-size:clamp(25px,3.1vw,33px); line-height:1.12; letter-spacing:-.015em; color:var(--ink); margin:64px 0 20px; position:relative; text-wrap:balance;}
+  h2 .num{position:absolute; left:-3.6rem; top:.15em; font-family:var(--mono); font-size:.62em; font-weight:500; color:var(--accent);}
+  h3{font-family:var(--mono); font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--accent-2); margin:40px 0 12px;}
+  strong{color:var(--ink); font-weight:600;}
+  a{color:var(--accent); text-decoration:underline; text-underline-offset:2px; text-decoration-thickness:1px;}
+
+  .framing{border:1px solid var(--rule-strong); background:var(--paper-2); padding:26px 28px 22px; margin:34px 0; position:relative;}
+  .framing__label{position:absolute; top:-11px; left:22px; background:var(--paper); padding:0 10px; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--dim);}
+  .framing p:last-child{margin-bottom:0;}
+  .framing ol{margin:10px 0 0; padding-left:1.4em;}
+  .framing li{margin-bottom:8px;}
+
+  .eq{font-family:var(--mono); font-size:15.5px; line-height:1.9; text-align:center; background:var(--paper-2); border:1px solid var(--rule); border-radius:2px; padding:18px 16px; margin:26px 0; overflow-x:auto; color:var(--ink);}
+  .eq--lead{border-left:3px solid var(--accent);}
+  code{font-family:var(--mono); font-size:.88em; background:var(--accent-soft); color:var(--accent); padding:1px 5px; border-radius:2px;}
+
+  .camps{list-style:none; margin:26px 0 34px; padding:0; counter-reset:camp; border-top:1px solid var(--rule);}
+  .camps li{counter-increment:camp; position:relative; padding:18px 0 18px 58px; border-bottom:1px solid var(--rule); font-size:1.02em;}
+  .camps li::before{content:counter(camp,decimal-leading-zero); position:absolute; left:0; top:16px; font-family:var(--display); font-weight:900; font-size:26px; color:var(--accent); line-height:1;}
+  .camps b{display:block; font-family:var(--display); font-weight:600; font-size:1.06em; letter-spacing:-.01em; color:var(--ink);}
+
+  .tablewrap{overflow-x:auto; border:1px solid var(--rule-strong); background:var(--paper-2); margin:30px 0;}
+  table{border-collapse:collapse; width:100%; min-width:520px; font-size:15px; line-height:1.45;}
+  thead th{font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); text-align:left; padding:12px 14px; border-bottom:1.5px solid var(--rule-strong); vertical-align:bottom;}
+  tbody td{padding:12px 14px; border-bottom:1px solid var(--rule); vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:var(--accent-soft);}
+  td.prop{font-weight:600; color:var(--ink); width:40%;}
+  td.c{text-align:center; font-family:var(--mono); font-size:13px;}
+  td.win{color:var(--accent-2); font-weight:600;}
+  .tcap{font-family:var(--mono); font-size:11px; color:var(--dim); letter-spacing:.04em; margin-top:-18px; margin-bottom:30px; line-height:1.5;}
+
+  .reading{counter-reset:r; list-style:none; padding:0; margin:24px 0 34px;}
+  .reading li{counter-increment:r; position:relative; padding:0 0 20px 46px;}
+  .reading li::before{content:counter(r); position:absolute; left:0; top:1px; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:13px; font-weight:600; color:var(--accent); border:1px solid var(--accent); border-radius:50%;}
+
+  .pull{margin:44px 0; padding-left:26px; border-left:3px solid var(--accent);}
+  .pull p{font-family:var(--display); font-weight:400; font-size:clamp(22px,2.6vw,28px); line-height:1.28; letter-spacing:-.01em; color:var(--ink); font-style:italic; margin:0;}
+
+  .forks{list-style:none; padding:0; margin:26px 0 20px;}
+  .forks li{position:relative; padding:16px 0 16px 34px; border-top:1px solid var(--rule);}
+  .forks li:last-child{border-bottom:1px solid var(--rule);}
+  .forks li::before{content:""; position:absolute; left:0; top:20px; width:14px; height:14px; border:1.5px solid var(--accent); border-radius:2px;}
+  .forks .fid{font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.1em; color:var(--accent); margin-right:8px;}
+  .forks .q{color:var(--ink); font-weight:500;}
+  .forks .tr{display:block; margin-top:6px; font-size:.9em; color:var(--dim); font-style:italic;}
+
+  .cross{border:1px solid var(--rule-strong); background:var(--paper-2); padding:24px 26px 8px; margin:40px 0; position:relative;}
+  .cross .framing__label{background:var(--paper);}
+  .cross ul{list-style:none; padding:0; margin:0;}
+  .cross li{position:relative; padding:8px 0 12px 22px; font-size:.98em; border-top:1px solid var(--rule);}
+  .cross li:first-child{border-top:none;}
+  .cross li::before{content:"\2014"; position:absolute; left:0; top:8px; color:var(--accent);}
+
+  .rabbit{margin-top:60px; border-top:2px solid var(--ink); padding-top:24px;}
+  .rabbit > h2{font-size:15px; margin:0 0 10px; letter-spacing:.16em; text-transform:uppercase; font-family:var(--mono); font-weight:600; color:var(--dim);}
+  .rabbit > p{font-size:15px; color:var(--dim); font-style:italic; margin-bottom:6px;}
+  .rabbit__group{margin:30px 0 6px;}
+  .rabbit__group h3{margin:0 0 12px;}
+  .rabbit ul{list-style:none; padding:0; margin:0; font-size:15px; line-height:1.55;}
+  .rabbit li{position:relative; padding:0 0 11px 22px; color:var(--dim);}
+  .rabbit li::before{content:"\2192"; position:absolute; left:0; top:0; color:var(--accent); font-size:13px;}
+  .rabbit li em{color:var(--text); font-style:italic;}
+
+  footer{max-width:var(--maxw); margin:0 auto; padding:34px 32px 70px; border-top:1px solid var(--rule); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 28px; font-family:var(--mono); font-size:11.5px; letter-spacing:.05em; color:var(--dim);}
+  footer a{color:var(--accent);}
+
+  .toggle{position:fixed; top:16px; right:16px; z-index:50; background:var(--paper-2); border:1px solid var(--rule-strong); border-radius:50%; width:38px; height:38px; display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--dim); transition:color .15s ease, border-color .15s ease;}
+  .toggle:hover{color:var(--accent); border-color:var(--accent);}
+  .toggle svg{width:18px; height:18px;}
+  [data-theme="light"] .toggle__moon{display:none;}
+  [data-theme="dark"] .toggle__sun{display:none;}
+  mark{background:var(--mark); color:inherit; padding:0 3px; border-radius:2px;}
+
+  @media (max-width:640px){ .masthead__tag{display:none;} .masthead__sub span:last-child{display:none;} }
+  @media (max-width:900px){
+    body{font-size:18px;}
+    h1.title{font-size:clamp(30px,8vw,48px);}
+    .masthead,main,.lede,footer{padding-left:22px; padding-right:22px;}
+    h2 .num{position:static; display:block; margin-bottom:6px; font-size:.72em;}
+    .tcap{margin-top:-10px;}
+  }
+  @media (prefers-reduced-motion:reduce){ *{animation:none!important; transition:none!important;} }
+  ::selection{background:var(--accent); color:var(--paper);}
+  .wow{border:1px solid var(--rule-strong); border-left:3px solid var(--accent); background:var(--paper-2); padding:15px 20px 13px; margin:30px 0 34px; font-size:.97em; line-height:1.62;}
+  .wow__label{display:block; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin-bottom:6px;}
+  .wow p{margin:0;}
+
+  /* ---- visual blocks ---- */
+  .vis{margin:30px 0 30px; border:1px solid var(--rule-strong); background:var(--paper-2); padding:20px 20px 16px; position:relative;}
+  .vis__label{position:absolute; top:-11px; left:18px; background:var(--paper); padding:0 10px; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--accent);}
+  .vis__cap{font-family:var(--mono); font-size:11px; color:var(--dim); letter-spacing:.03em; line-height:1.5; margin:12px 0 0;}
+  .pts{list-style:none; margin:6px 0 26px; padding:0;}
+  .pts li{position:relative; padding:5px 0 5px 22px; line-height:1.55;}
+  .pts > li::before{content:""; position:absolute; left:2px; top:15px; width:8px; height:8px; background:var(--accent); border-radius:1px; transform:rotate(45deg);}
+  .pts > li > b:first-child{color:var(--ink);}
+  .pts ul{list-style:none; margin:4px 0 2px; padding:0 0 0 2px; border-left:1px solid var(--rule-strong);}
+  .pts ul li{padding:3px 0 3px 18px; font-size:.93em; color:var(--text);}
+  .pts ul li::before{content:""; position:absolute; left:0; top:15px; width:10px; height:1px; background:var(--rule-strong);}
+  .pts ul ul li{font-size:.95em; color:var(--dim);}
+  /* flow */
+  .flow{display:flex; flex-wrap:wrap; align-items:stretch; gap:8px 0;}
+  .flow__step{display:flex; align-items:center;}
+  .flow__box{border:1.5px solid var(--ink); background:var(--paper); padding:8px 12px; font-family:var(--mono); font-size:12.5px; line-height:1.35; color:var(--ink); max-width:170px; text-align:center;}
+  .flow__box small{display:block; font-family:var(--serif); font-size:12.5px; color:var(--dim); font-style:italic; margin-top:3px;}
+  .flow__box.hi{border-color:var(--accent); color:var(--accent); background:var(--accent-soft);}
+  .flow__arrow{font-family:var(--mono); color:var(--accent); padding:0 8px; font-size:18px;}
+  /* lanes */
+  .lanes{display:grid; gap:8px;}
+  .lane{display:grid; grid-template-columns:150px 1fr; border:1px solid var(--rule); background:var(--paper);}
+  .lane__name{font-family:var(--display); font-weight:600; font-size:17px; color:var(--paper); background:var(--ink); padding:12px 14px; display:flex; align-items:center;}
+  .lane:nth-child(2) .lane__name{background:var(--accent);} .lane:nth-child(3) .lane__name{background:var(--accent-2);} .lane:nth-child(4) .lane__name{background:var(--dim);}
+  .lane__body{padding:10px 12px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
+  .chip{font-family:var(--mono); font-size:12px; border:1px solid var(--rule-strong); border-radius:2px; padding:3px 8px; color:var(--text); background:var(--paper-2);}
+  .lane__note{width:100%; font-size:14.5px; color:var(--dim); font-style:italic; margin-top:2px;}
+  /* matrix */
+  .matrix{width:100%; border-collapse:collapse; font-size:14.5px;}
+  .matrix th{font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); text-align:center; padding:8px 6px; border-bottom:1.5px solid var(--rule-strong); vertical-align:bottom;}
+  .matrix th:first-child{text-align:left;}
+  .matrix td{padding:9px 6px; border-bottom:1px solid var(--rule); text-align:center;}
+  .matrix td:first-child{text-align:left; color:var(--ink); font-weight:500;}
+  .dots{display:inline-flex; gap:3px;} .dots i{width:10px; height:10px; border-radius:50%; border:1.5px solid var(--accent); display:inline-block;} .dots i.on{background:var(--accent);}
+  .dots.best i.on{background:var(--accent-2); border-color:var(--accent-2);} .dots.best i{border-color:var(--accent-2);}
+  .na{color:var(--dim); font-family:var(--mono);}
+  .matrix .note{display:block; font-size:11.5px; color:var(--dim); font-style:italic; line-height:1.3; margin-top:3px;}
+  /* bars */
+  .bars{display:grid; gap:10px;}
+  .bar{display:grid; grid-template-columns:minmax(120px,34%) 1fr; gap:12px; align-items:center;}
+  .bar__label{font-size:14.5px; color:var(--ink); line-height:1.3;}
+  .bar__label small{display:block; color:var(--dim); font-style:italic; font-size:12.5px;}
+  .bar__track{background:var(--accent-soft); height:24px; position:relative;}
+  .bar__fill{background:var(--accent); height:100%; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; min-width:fit-content;}
+  .bar__fill.alt{background:var(--accent-2);}
+  .bar__fill span{font-family:var(--mono); font-size:11.5px; color:var(--paper); font-weight:600; padding-left:6px; white-space:nowrap;}
+  /* stats */
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px;}
+  .stat{border-top:3px solid var(--accent); padding-top:8px;}
+  .stat b{display:block; font-family:var(--display); font-weight:900; font-size:clamp(30px,4vw,42px); line-height:1; color:var(--accent); letter-spacing:-.02em;}
+  .stat span{display:block; font-size:14px; line-height:1.35; color:var(--text); margin-top:6px;}
+  /* versus */
+  .versus{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px;}
+  .side{border:1px solid var(--rule-strong); background:var(--paper); padding:14px 16px;}
+  .side h4{margin:0 0 8px; font-family:var(--display); font-weight:600; font-size:19px; color:var(--ink);}
+  .side:nth-child(1) h4{color:var(--accent);} .side:nth-child(2) h4{color:var(--accent-2);}
+  .side ul{margin:0; padding:0; list-style:none;} .side li{position:relative; padding:4px 0 4px 18px; font-size:15px; line-height:1.45;}
+  .side li::before{content:"+"; position:absolute; left:0; top:4px; font-family:var(--mono); color:var(--accent-2); font-weight:600;}
+  .side li.con::before{content:"\2212"; color:var(--accent);}
+  /* timeline */
+  .tl{position:relative; padding-left:22px; border-left:2px solid var(--accent);}
+  .tl__item{position:relative; padding:0 0 14px;}
+  .tl__item::before{content:""; position:absolute; left:-29px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--paper); border:2px solid var(--accent);}
+  .tl__date{font-family:var(--mono); font-size:11.5px; font-weight:600; letter-spacing:.08em; color:var(--accent); text-transform:uppercase;}
+  .tl__text{font-size:15.5px; line-height:1.45;}
+  /* decision tree */
+  .decide{font-size:15px;}
+  .decide .q{display:inline-block; border:1.5px solid var(--ink); background:var(--paper); padding:7px 12px; font-family:var(--display); font-weight:600; color:var(--ink); line-height:1.3;}
+  .decide ul{list-style:none; margin:0; padding:0 0 0 26px; position:relative;}
+  .decide li{position:relative; padding:10px 0 0 20px;}
+  .decide li::before{content:""; position:absolute; left:0; top:0; bottom:0; border-left:1.5px solid var(--rule-strong);}
+  .decide li:last-child::before{bottom:auto; height:24px;}
+  .decide li::after{content:""; position:absolute; left:0; top:24px; width:16px; border-top:1.5px solid var(--rule-strong);}
+  .decide .a{font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); margin-right:8px;}
+  .decide .r{display:inline-block; background:var(--accent); color:var(--paper); padding:5px 10px; font-family:var(--mono); font-size:12.5px; font-weight:600;}
+  /* spectrum */
+  .spec{position:relative; padding:34px 0 10px;}
+  .spec__axis{height:4px; background:linear-gradient(90deg,var(--accent-2),var(--accent)); position:relative;}
+  .spec__ends{display:flex; justify-content:space-between; font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); margin-top:10px;}
+  .spec__pt{position:absolute; top:0; transform:translateX(-50%); text-align:center; font-size:12.5px; line-height:1.2; color:var(--ink); width:110px;}
+  .spec__pt::after{content:""; display:block; width:12px; height:12px; border-radius:50%; background:var(--paper); border:2.5px solid var(--ink); margin:5px auto 0;}
+  /* argue: one camp's speech */
+  .argue{margin:26px 0; max-width:92%; border:1.5px solid var(--ink); background:var(--paper); position:relative; padding:16px 18px 14px;}
+  .argue.right{margin-left:auto; border-color:var(--accent-2);}
+  .argue.left{border-color:var(--accent);}
+  .argue.mid{margin-left:auto; margin-right:auto; border-style:dashed; border-color:var(--dim);}
+  .argue__who{display:flex; justify-content:space-between; gap:10px; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; margin-bottom:6px;}
+  .argue.left .argue__who{color:var(--accent);} .argue.right .argue__who{color:var(--accent-2);} .argue.mid .argue__who{color:var(--dim);}
+  .argue__who em{font-style:normal; color:var(--dim); letter-spacing:.08em;}
+  .argue__claim{font-family:var(--display); font-weight:600; font-size:clamp(21px,2.6vw,27px); line-height:1.18; letter-spacing:-.01em; color:var(--ink); margin:0 0 10px;}
+  .argue ul{list-style:none; margin:0; padding:0;}
+  .argue li{position:relative; padding:4px 0 4px 20px; font-size:15.5px; line-height:1.5;}
+  .argue li::before{content:"\203A"; position:absolute; left:2px; top:2px; font-family:var(--display); font-weight:900; color:var(--accent);}
+  .argue.right li::before{color:var(--accent-2);}
+  .argue__tail{position:absolute; bottom:-11px; left:28px; width:18px; height:18px; background:var(--paper); border-right:1.5px solid var(--accent); border-bottom:1.5px solid var(--accent); transform:rotate(45deg);}
+  .argue.right .argue__tail{left:auto; right:28px; border-color:var(--accent-2);}
+  .argue.mid .argue__tail{display:none;}
+  .round{display:flex; align-items:center; gap:14px; margin:46px 0 6px; font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--dim);}
+  .round::before,.round::after{content:""; flex:1; height:1px; background:var(--rule-strong);}
+  @media (max-width:640px){ .lane{grid-template-columns:1fr;} .bar{grid-template-columns:1fr; gap:4px;} .flow__arrow{transform:none;} .spec__pt{width:80px; font-size:11px;} }
+</style>
+</head>
+<body>
+
+<button class="toggle" onclick="toggleTheme()" aria-label="Toggle light and dark theme">
+  <svg class="toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+  <svg class="toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+</button>
+
+<header class="masthead">
+  <div class="masthead__row">
+    <div class="masthead__brand">artificial intelligence exploration<span>.</span></div>
+    <div class="masthead__tag">Written by AI<br>Directed by a human</div>
+  </div>
+  <div class="masthead__sub">
+    <span><a href="/">TheQMLGuy</a> &middot; <a href="/knowledge-base/">Knowledge Base</a> &middot; <a href="index.html">All debates</a> &middot; Debate 013</span>
+    <span><a href="debate-012-transformers-vs-state-space-models.html">&larr; Debate 012</a> &middot; <a href="debate-014-encoder-vs-decoder.html">Next: Debate 014 &rarr;</a></span>
+  </div>
+</header>
+
+<div class="lede">
+  <div class="lede__inner">
+    <div class="kicker">Debate 013</div>
+    <h1 class="title">Does every token need every parameter? Dense vs mixture of experts</h1>
+    <p class="deck">DeepSeek-V3 owns 671 billion parameters and uses 37 billion of them on each word. Llama 3 405B uses all 405 billion, every time. One of these designs is wasting something. Each camp is sure it's the other.</p>
+    <div class="metaline">
+      <span>Status: <b>Open</b></span>
+      <span>Draft <b>0.1</b></span>
+      <span>Opened <b>19 Dec 2026</b></span>
+      <span>Editor <b>Divyansh Tripathi</b></span>
+      <span class="stamp">Draft &middot; Not settled</span>
+    </div>
+  </div>
+</div>
+
+<main>
+<article>
+  <h2><span class="num">00</span>The motion: should every token wake the whole network?</h2>
+  <figure class="vis"><span class="vis__label">The three camps</span>
+<div class="lanes"><div class="lane"><div class="lane__name">The Monoliths</div><div class="lane__body"><span class="chip">dense transformers</span><span class="chip">Llama 3 405B</span><span class="lane__note">"Every parameter works on every token. Simple, stable, nothing idle."</span></div></div><div class="lane"><div class="lane__name">The Routers</div><div class="lane__body"><span class="chip">Switch</span><span class="chip">Mixtral</span><span class="chip">a few big experts</span><span class="lane__note">"Why wake the whole brain to read one word? Pick two experts and let the rest sleep."</span></div></div><div class="lane"><div class="lane__name">The Swarm</div><div class="lane__body"><span class="chip">DeepSeekMoE</span><span class="chip">DeepSeek-V3</span><span class="chip">Qwen3-Next</span><span class="lane__note">"A few big experts can't specialise. Use hundreds of small ones, plus one that everyone shares."</span></div></div></div>
+  <p class="vis__cap">In a mixture of experts (MoE), a small router sends each token to a few feed-forward blocks out of many. A dense model has one block, and every token goes through it.</p></figure>
+  <ul class="pts"><li><b>What is at stake</b><ul><li>Compute per token follows the active parameters</li><li>Memory to hold the model follows the total parameters</li><li>A dense model has one number for both. An MoE pulls them apart.</li></ul></li><li><b>The rules of this debate</b><ul><li>Each camp argues to win, with real results and named sources</li><li>Nothing below is invented to make a side look good</li><li>There is no referee at the end</li></ul></li></ul>
+  <h2><span class="num">01</span>The weapons each camp brings</h2>
+  <figure class="vis"><span class="vis__label">The Monoliths' weapon</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Token</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Attention</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box"><em>One big feed-forward block</em><small>every weight used, every time</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Next layer</div></div></div>
+  </figure>
+  <figure class="vis"><span class="vis__label">The Routers' weapon</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Token</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Attention</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box hi">Router scores 8 experts</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Top 2 experts run<small>Mixtral: about 13B of 47B active</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Weighted sum</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Next layer</div></div></div>
+  </figure>
+  <figure class="vis"><span class="vis__label">The Swarm's weapon</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Token</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Attention</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box hi">Router picks 8 of 256 small experts</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Plus 1 shared expert<small>DeepSeek-V3: 37B of 671B active</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Next layer</div></div></div>
+  </figure>
+  <ul class="pts"><li><b>The idea is old</b><ul><li>Jacobs, Jordan, Nowlan and Hinton (1991): "adaptive mixtures of local experts"</li><li>Shazeer and colleagues (Google, January 2017): the sparsely gated MoE layer, up to thousands of experts and 137B parameters</li></ul></li><li><b>The Routers' line</b><ul><li>GShard (Google, 2020): a 600B-parameter MoE for translation, two experts per token</li><li>Switch Transformer (Fedus, Zoph and Shazeer, 2021): one expert per token, around a trillion parameters</li><li>Mixtral 8x7B (Mistral AI, paper January 2024): 8 experts per layer, 2 chosen per token</li></ul></li><li><b>The Swarm's line</b><ul><li>DeepSeekMoE (January 2024): cut experts into finer pieces and keep a few "shared experts" that every token uses</li><li>DeepSeek-V3 (December 2024): 256 routed experts and 1 shared expert per MoE layer, 8 routed experts per token</li><li>Qwen3-Next 80B-A3B (2025): 512 experts, 10 routed plus 1 shared per token</li></ul></li><li><b>The Monoliths' line</b><ul><li>Meta's Llama 3 405B (July 2024): dense, chosen "to maximize training stability"</li><li>Meta's Llama 4 (April 2025) then switched to MoE</li></ul></li></ul>
+  <figure class="vis"><span class="vis__label">How sparse the field became</span>
+<div class="tl"><div class="tl__item"><div class="tl__date">1991</div><div class="tl__text">Jacobs, Jordan, Nowlan, Hinton: mixtures of local experts</div></div><div class="tl__item"><div class="tl__date">Jan 2017</div><div class="tl__text">Shazeer: sparsely gated MoE, 137B parameters</div></div><div class="tl__item"><div class="tl__date">Jun 2020</div><div class="tl__text">GShard: 600B parameters, two experts per token</div></div><div class="tl__item"><div class="tl__date">Jan 2021</div><div class="tl__text">Switch Transformer: one expert per token, a trillion parameters</div></div><div class="tl__item"><div class="tl__date">Jan 2024</div><div class="tl__text">Mixtral 8x7B paper; DeepSeekMoE paper</div></div><div class="tl__item"><div class="tl__date">Jul 2024</div><div class="tl__text">Llama 3 405B: Meta stays dense, for stability</div></div><div class="tl__item"><div class="tl__date">Dec 2024</div><div class="tl__text">DeepSeek-V3: 671B total, 37B active</div></div><div class="tl__item"><div class="tl__date">Apr 2025</div><div class="tl__text">Llama 4: Meta goes MoE</div></div><div class="tl__item"><div class="tl__date">Jul 2025</div><div class="tl__text">Kimi K2: a trillion parameters, 32B active</div></div><div class="tl__item"><div class="tl__date">Sep 2025</div><div class="tl__text">Qwen3-Next: 512 experts, about 3B of 80B active</div></div></div>
+  </figure>
+  <h2><span class="num">02</span>Round 1: opening statements</h2>
+  <div class="argue left"><div class="argue__who"><span>The Monoliths</span></div><p class="argue__claim">A model that uses all of itself on every word wastes nothing it paid to store.</p><ul><li>Meta built its 405B flagship dense, in its own words, "to maximize training stability"</li><li>DeepSeek-V3 must hold 671B parameters in memory to use 37B of them: about 5.5% at work on any token</li><li>No router, no load-balancing loss, no tokens dropped because an expert was full</li><li>Mixtral's own authors found no obvious pattern in which expert handles which topic</li></ul><span class="argue__tail"></span></div>
+  <div class="argue right"><div class="argue__who"><span>The Routers</span></div><p class="argue__claim">Why wake the whole brain to read one word?</p><ul><li>Shazeer (2017): over 1,000x more model capacity "with only minor losses in computational efficiency"</li><li>Switch Transformer: up to 7x faster pretraining at the same compute, and a 4x speedup over T5-XXL</li><li>Mixtral 8x7B, with about 13B parameters active per token, matched or beat Llama 2 70B and GPT-3.5 on every benchmark its paper evaluated</li></ul><span class="argue__tail"></span></div>
+  <div class="argue left"><div class="argue__who"><span>The Swarm</span></div><p class="argue__claim">Eight big experts are too few to become experts. Make them small and many.</p><ul><li>DeepSeekMoE 2B matched GShard 2.9B, which had 1.5x the expert parameters and compute</li><li>DeepSeekMoE 16B matched LLaMA2 7B using about 40% of the computation</li><li>Krajewski and colleagues (2024): setting each expert to the usual feed-forward size was not optimal at nearly any compute budget; smaller, more numerous experts won</li><li>DeepSeek-V3 trained in about 2.788M H800 GPU hours, with 671B parameters</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">Share of the model each token actually uses</span>
+<div class="bars"><div class="bar"><div class="bar__label">Llama 3 405B (dense)</div><div class="bar__track"><div class="bar__fill" style="width:100.0%"><span>100%</span></div></div></div><div class="bar"><div class="bar__label">Mixtral 8x7B</div><div class="bar__track"><div class="bar__fill" style="width:27.7%"><span>13B of 47B</span></div></div></div><div class="bar"><div class="bar__label">DeepSeek-V3</div><div class="bar__track"><div class="bar__fill" style="width:5.5%"><span>37B of 671B</span></div></div></div><div class="bar"><div class="bar__label">Llama 4 Maverick</div><div class="bar__track"><div class="bar__fill" style="width:4.2%"><span>17B of 400B</span></div></div></div><div class="bar"><div class="bar__label">Qwen3-Next 80B-A3B</div><div class="bar__track"><div class="bar__fill alt" style="width:3.8%"><span>3B of 80B</span></div></div></div><div class="bar"><div class="bar__label">Kimi K2</div><div class="bar__track"><div class="bar__fill alt" style="width:3.2%"><span>32B of 1T</span></div></div></div></div>
+  <p class="vis__cap">Active parameters divided by total parameters. Model papers and cards, 2024 to 2025.</p></figure>
+  <h2><span class="num">03</span>Round 2: the attacks</h2>
+  <div class="round">The Monoliths attack the Routers</div>
+  <div class="argue left"><div class="argue__who"><span>The Monoliths</span><em>&rarr; The Routers</em></div><p class="argue__claim">You saved compute and paid for it in memory, in instability, and in a router that wants to cheat.</p><ul><li>At 2 bytes per parameter, Mixtral's 47B weights need about 94 GB to load, though each token computes with about 26 GB of them</li><li>Shazeer (2017): the gate tends to keep picking the same few experts, an imbalance that is "self-reinforcing"; an extra loss had to be added to stop it</li><li>Switch Transformer: an expert has a fixed capacity, and tokens beyond it skip the expert entirely</li><li>Switch and ST-MoE needed special fixes for training instability: selective higher precision and a "router z-loss"</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">What you buy and what you pay</span>
+<div class="versus"><div class="side"><h4>Dense</h4><ul><li class="">Memory equals what you use</li><li class="">One simple, stable training recipe</li><li class="con">Compute per token grows with every parameter</li><li class="con">Capacity is capped by what you can afford to run</li></ul></div><div class="side"><h4>Mixture of experts</h4><ul><li class="">Capacity grows without compute per token growing</li><li class="">Much cheaper training for the same quality</li><li class="con">Must hold every expert in memory</li><li class="con">Routing collapse, load balancing, dropped tokens</li></ul></div></div>
+  </figure>
+  <div class="round">The Routers attack the Monoliths</div>
+  <div class="argue right"><div class="argue__who"><span>The Routers</span><em>&rarr; The Monoliths</em></div><p class="argue__claim">You run all 405 billion parameters on every token, including "the" and the comma.</p><ul><li>Llama 3.1 405B took 30.84M GPU hours to train; DeepSeek-V3 took about 2.79M, with a larger total model</li><li>Per token, Llama 3 405B computes with roughly 11x more parameters than DeepSeek-V3</li><li>"Stability" was a 2024 excuse. DeepSeek-V3 reported no irrecoverable loss spikes and no rollbacks in its entire run.</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">Training bill, dense vs MoE</span>
+<div class="bars"><div class="bar"><div class="bar__label">Llama 3.1 405B (dense)</div><div class="bar__track"><div class="bar__fill" style="width:100.0%"><span>30.84M GPU hours</span></div></div></div><div class="bar"><div class="bar__label">DeepSeek-V3 (MoE, 671B total)</div><div class="bar__track"><div class="bar__fill alt" style="width:9.0%"><span>2.79M GPU hours</span></div></div></div></div>
+  <p class="vis__cap">Reported GPU hours for the final model. Llama 3.1 405B on H100s, 15.6T tokens; DeepSeek-V3 on H800s, 14.8T tokens. Different chips, so a rough comparison.</p></figure>
+  <div class="round">The Swarm attacks the Routers</div>
+  <div class="argue left"><div class="argue__who"><span>The Swarm</span><em>&rarr; The Routers</em></div><p class="argue__claim">Your experts aren't experts. With eight of them, each has to know a bit of everything.</p><ul><li>Mixtral's routing analysis: expert use on ArXiv papers, biology abstracts and philosophy papers looked very similar at every layer</li><li>What the router did track was syntax: Python's "self", indentation, and runs of consecutive tokens</li><li>DeepSeekMoE's diagnosis: few large experts mix unrelated knowledge and duplicate common knowledge; fine pieces plus a shared expert fix both</li></ul><span class="argue__tail"></span></div>
+  <div class="round">The Monoliths attack the Swarm</div>
+  <div class="argue left"><div class="argue__who"><span>The Monoliths</span><em>&rarr; The Swarm</em></div><p class="argue__claim">Hundreds of experts across hundreds of GPUs is a networking project wearing a model's clothes.</p><ul><li>DeepSeek-V3 had to build its own pipeline schedule (DualPipe) and its own cross-node all-to-all communication kernels to make the experts talk fast enough</li><li>It also had to invent a new load-balancing scheme, because the usual extra loss hurt quality</li><li>Memory still follows the total: 671B parameters is about 1.3 TB at 2 bytes each, or about 671 GB at 1 byte</li></ul><span class="argue__tail"></span></div>
+  <h2><span class="num">04</span>Round 3: rebuttals</h2>
+  <div class="argue right"><div class="argue__who"><span>The Swarm</span></div><p class="argue__claim">Load balancing is solved without a penalty, and stability is solved by evidence.</p><ul><li>DeepSeek-V3 gives each expert a bias that only affects which experts are picked; overloaded experts get their bias lowered after each step, underloaded ones raised</li><li>No auxiliary loss pulling against quality, and no irrecoverable loss spikes in the whole run</li><li>Kimi K2, a trillion parameters with 32B active, reported zero loss spikes across 15.5T tokens</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">The Swarm's evidence that sparse can be stable</span>
+<div class="stats"><div class="stat"><b>0</b><span>irrecoverable loss spikes or rollbacks reported for DeepSeek-V3's pretraining</span></div><div class="stat"><b>0</b><span>loss spikes reported for Kimi K2 across 15.5T tokens</span></div><div class="stat"><b>~40%</b><span>of LLaMA2 7B's compute, for DeepSeekMoE 16B to match it</span></div></div>
+  </figure>
+  <div class="argue left"><div class="argue__who"><span>The Monoliths</span></div><p class="argue__claim">Below a certain size, dense still wins, and most people run models below that size.</p><ul><li>Qwen3 (April 2025) shipped dense models from 0.6B to 32B beside its MoE models</li><li>On a laptop or phone, memory is the scarce thing, and a dense model uses every byte it loads</li><li>Clark and colleagues (DeepMind, 2022) concluded routed models are more efficient only up to a certain model size</li></ul><span class="argue__tail"></span></div>
+  <div class="argue right"><div class="argue__who"><span>The Routers</span></div><p class="argue__claim">Memory is the cheap resource at scale. Compute is the expensive one.</p><ul><li>A serving cluster can spread experts across GPUs (expert parallelism); each GPU holds a few experts and computes only for tokens sent to it</li><li>Mixtral's authors noted consecutive tokens often reuse the same experts, which helps caching</li><li>When Meta's next generation arrived, Llama 4, it was MoE</li></ul><span class="argue__tail"></span></div>
+  <div class="wow"><span class="wow__label">Tangent</span><p>the mixture-of-experts idea is older than most of the people who build with it. Jacobs, Jordan, Nowlan and Hinton described "adaptive mixtures of local experts" in 1991.</p></div>
+  <h2><span class="num">05</span>Round 4: the arguments that confuse everyone</h2>
+  <div class="argue mid"><div class="argue__who"><span>The blur between dense and sparse</span></div><p class="argue__claim">A dense model is already sparse inside. It just pays for the zeros.</p><ul><li>Li and colleagues (Google, 2022, "The lazy neuron phenomenon"): in trained T5-Base, about 3.0% of feed-forward activations were nonzero per input; in ViT-B16, about 6.3%</li><li>Larger models were sparser</li><li>So the Monoliths' "every parameter works on every token" is false in practice, and MoE is dense training's own habit made explicit</li></ul><span class="argue__tail"></span></div>
+  <div class="argue mid"><div class="argue__who"><span>The blur in the scaling laws</span></div><p class="argue__claim">Two serious studies, opposite conclusions about the future.</p><ul><li>Clark and colleagues (2022): dense models may catch up with MoE as size grows</li><li>Krajewski and colleagues (2024): with the right expert size and training length, MoE "can always outperform" dense at any compute budget, and the gap widens with scale</li><li>The difference came down to assumptions about expert size and training duration</li></ul><span class="argue__tail"></span></div>
+  <div class="argue mid"><div class="argue__who"><span>The blur in the word "expert"</span></div><p class="argue__claim">The experts aren't experts in anything a human would name.</p><ul><li>Mixtral's router followed syntax and position, not subject</li><li>DeepSeekMoE added shared experts precisely because some knowledge belongs to every token</li><li>If the specialisation is invisible, is an MoE a team of experts, or one dense model cut into pieces and scheduled?</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">Where the lines blurred</span>
+<div class="lanes"><div class="lane"><div class="lane__name">Dense ↔ sparse</div><div class="lane__body"><span class="chip">lazy neurons</span><span class="lane__note">Dense models switch off most of their feed-forward units anyway.</span></div></div><div class="lane"><div class="lane__name">MoE wins ↔ dense catches up</div><div class="lane__body"><span class="chip">conflicting scaling laws</span><span class="lane__note">The answer depends on assumptions both sides can defend.</span></div></div><div class="lane"><div class="lane__name">Expert ↔ shard</div><div class="lane__body"><span class="chip">routing by syntax</span><span class="lane__note">"Expert" may be a scheduling word, not a knowledge word.</span></div></div></div>
+  </figure>
+  <h2><span class="num">06</span>The scoreboard: every camp wins somewhere</h2>
+  <figure class="vis"><span class="vis__label">Where each camp's argument lands</span>
+<div style="overflow-x:auto"><table class="matrix"><thead><tr><th>Need</th><th>The Monoliths</th><th>The Routers</th><th>The Swarm</th></tr></thead><tbody><tr><td>Quality per unit of training compute</td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="note">DeepSeekMoE, Krajewski</span></td></tr><tr><td>Memory to load the model</td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span><span class="note">47B to use 13B</span></td><td><span class="na">&mdash;</span><span class="note">671B to use 37B</span></td></tr><tr><td>Running on a laptop or phone</td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="na">&mdash;</span></td></tr><tr><td>Simple, predictable training</td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span><span class="note">router fixes</span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="note">bias balancing</span></td></tr><tr><td>Knowledge capacity for the compute</td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="note">a trillion parameters</span></td></tr><tr><td>Few experts, little cross-GPU traffic</td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="note">8 experts</span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span><span class="note">all-to-all</span></td></tr><tr><td>Cheap per token at large scale</td><td><span class="na">&mdash;</span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr><tr><td>Experts you can interpret</td><td><span class="na">&mdash;</span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span><span class="note">syntax, not topic</span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="note">shared plus routed</span></td></tr></tbody></table></div>
+  <p class="vis__cap">Filled dots: how well the camp's approach fits the need. Green: the camp that wins that row. No camp wins every row.</p></figure>
+  <figure class="vis"><span class="vis__label">Dense or mixture of experts?</span>
+<div class="decide"><span class="q">Is memory your tightest limit?</span><ul><li><span class="a">Yes</span><span class="r">Dense. Every byte you load does work.</span></li><li><span class="a">No</span><span class="q">Are you training or serving at large scale?</span><ul><li><span class="a">Yes</span><span class="r">Fine-grained MoE with shared experts</span></li><li><span class="a">No</span><span class="q">Do you want few experts and simple sharding?</span><ul><li><span class="a">Yes</span><span class="r">A small MoE, Mixtral-style</span></li><li><span class="a">No</span><span class="r">Dense, and spend the effort on data instead</span></li></ul></li></ul></li></ul></div>
+  </figure>
+  <h2><span class="num">07</span>Still confused? Good.</h2>
+  <p>This is not a verdict. The editor decides what stands. These are the knots the debate leaves tied.</p>
+  <ul class="pts"><li><b>If dense models already switch off about 97% of their feed-forward units, what exactly does MoE add?</b><ul><li>The saving, or just the permission to skip computing the zeros?</li></ul></li><li><b>If the experts don't specialise by topic, what is the router learning?</b><ul><li>Syntax, position, load? Is that a team, or a schedule?</li></ul></li><li><b>If Meta chose dense for stability in 2024 and MoE in 2025, what changed?</b><ul><li>The recipes, the hardware, or the competition?</li></ul></li><li><b>If MoE wins on compute and loses on memory, which resource is really scarce?</b><ul><li>The answer is different for a lab, a startup and a laptop</li></ul></li><li><b>If the scaling laws disagree, which assumptions do you trust?</b><ul><li>Fixed expert size and training length, or tuned ones?</li></ul></li></ul>
+
+  <div class="cross">
+    <span class="framing__label">Cross-debate notes</span>
+    <ul>
+      <li><strong>Debate 012</strong> is the other half of the 2026 recipe: Qwen3-Next, Kimi Linear and Nemotron 3 Nano are mixtures of experts and attention hybrids at once, each with about 3B parameters active per token.</li>
+      <li><strong>Debate 011</strong> is the same trade seen from another angle: MoE lowers the cost per token, which is exactly what makes long thinking affordable.</li>
+      <li><strong>Debate 018</strong> is the Monoliths' best hope against the Swarm's memory bill. Quantising every expert to 4 bits cuts the memory to a quarter of 16-bit.</li>
+    </ul>
+  </div>
+
+  <h2><span class="num">08</span>Open forks &mdash; your call</h2>
+  <p>Nothing below is decided. Each is a fork with a real trade-off, surfaced rather than guessed.</p>
+  <ul class="forks">
+    <li><span class="fid">F1</span><span class="q">Which camp would you build in for your own projects?</span> On one consumer GPU, the Monoliths' memory argument decides most cases.</li>
+    <li><span class="fid">F2</span><span class="q">Should we build a toy MoE?</span> A two-layer model with 8 tiny experts, to watch routing collapse happen and then fix it with a balancing loss.</li>
+    <li><span class="fid">F3</span><span class="q">How deep on load balancing?</span> Auxiliary losses, capacity factors, expert choice routing and bias-based balancing could fill a debate of their own.</li>
+    <li><span class="fid">F4</span><span class="q">Should the "lazy neuron" result get its own section?</span> It is the most confusing argument here and links straight to pruning.</li>
+    <li><span class="fid">F5</span><span class="q">Do we add serving numbers?</span> Throughput of a dense and an MoE model on the same GPU at batch sizes 1 and 64.</li>
+    <li><span class="fid">F6</span><span class="q">Does Debate 018 change the memory argument?</span> A 671B MoE at 4 bits is about 335 GB, which shifts the whole scoreboard.</li>
+    <li><span class="fid">F7</span><span class="q">Deliverable shape.</span> Keep this argued format, or add a worked parameter count for one MoE layer?</li>
+  </ul>
+
+<section class="rabbit">
+    <h2>Further down the rabbit hole</h2>
+    <p>Everything below is real, and grouped so you can go as deep as you want.</p>
+
+    <div class="rabbit__group">
+      <h3>The Monoliths' reading list</h3>
+      <ul>
+        <li>Llama Team. <em>The Llama 3 herd of models.</em> arXiv:2407.21783.</li>
+        <li>Clark et al. <em>Unified scaling laws for routed language models.</em> arXiv:2202.01169.</li>
+        <li>Zoph et al. <em>ST-MoE (the instability fixes MoE needed).</em> arXiv:2202.08906.</li>
+      </ul>
+    </div>
+
+    <div class="rabbit__group">
+      <h3>The Routers' reading list</h3>
+      <ul>
+        <li>Shazeer et al. <em>Outrageously large neural networks.</em> arXiv:1701.06538.</li>
+        <li>Lepikhin et al. <em>GShard.</em> arXiv:2006.16668.</li>
+        <li>Fedus, Zoph, Shazeer. <em>Switch Transformers.</em> arXiv:2101.03961.</li>
+        <li>Jiang et al. <em>Mixtral of experts.</em> arXiv:2401.04088.</li>
+      </ul>
+    </div>
+
+    <div class="rabbit__group">
+      <h3>The Swarm's reading list</h3>
+      <ul>
+        <li>Dai et al. <em>DeepSeekMoE.</em> arXiv:2401.06066.</li>
+        <li>DeepSeek-AI. <em>DeepSeek-V3 technical report.</em> arXiv:2412.19437.</li>
+        <li>Krajewski et al. <em>Scaling laws for fine-grained MoE.</em> arXiv:2402.07871.</li>
+        <li>Kimi Team. <em>Kimi K2.</em> arXiv:2507.20534.</li>
+      </ul>
+    </div>
+
+    <div class="rabbit__group">
+      <h3>The arguments that confuse everyone</h3>
+      <ul>
+        <li>Li et al. <em>The lazy neuron phenomenon.</em> arXiv:2210.06313.</li>
+        <li>Jiang et al. <em>Mixtral of experts,</em> section on routing analysis. arXiv:2401.04088.</li>
+        <li>Clark et al. vs Krajewski et al., read side by side.</li>
+      </ul>
+    </div>
+  </section>
+</article>
+</main>
+
+<footer>
+  <span>artificial intelligence exploration &middot; Issue 013 &middot; Draft 0.1</span>
+  <span>Direction set by the editor &middot; <a href="https://github.com/TheQMLGuy/theqmlguy.github.io/tree/main/artificial-intelligence-exploration">source on GitHub</a></span>
+</footer>
+
+<script>
+  function toggleTheme(){
+    var el=document.documentElement, t=el.getAttribute('data-theme')==='dark'?'light':'dark';
+    el.setAttribute('data-theme', t); localStorage.setItem('theme', t);
+  }
+</script>
+</body>
+</html>

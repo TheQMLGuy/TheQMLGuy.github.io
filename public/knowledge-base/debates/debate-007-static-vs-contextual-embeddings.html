@@ -4,7 +4,7 @@
 <script>(function(){var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Debate 007 — Static vs contextual embeddings &middot; artificial intelligence exploration</title>
+<title>Debate 007 &mdash; Static vs contextual embeddings &middot; artificial intelligence exploration</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -142,6 +142,107 @@
   .wow{border:1px solid var(--rule-strong); border-left:3px solid var(--accent); background:var(--paper-2); padding:15px 20px 13px; margin:30px 0 34px; font-size:.97em; line-height:1.62;}
   .wow__label{display:block; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin-bottom:6px;}
   .wow p{margin:0;}
+
+  /* ---- visual blocks ---- */
+  .vis{margin:30px 0 30px; border:1px solid var(--rule-strong); background:var(--paper-2); padding:20px 20px 16px; position:relative;}
+  .vis__label{position:absolute; top:-11px; left:18px; background:var(--paper); padding:0 10px; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--accent);}
+  .vis__cap{font-family:var(--mono); font-size:11px; color:var(--dim); letter-spacing:.03em; line-height:1.5; margin:12px 0 0;}
+  .pts{list-style:none; margin:6px 0 26px; padding:0;}
+  .pts li{position:relative; padding:5px 0 5px 22px; line-height:1.55;}
+  .pts > li::before{content:""; position:absolute; left:2px; top:15px; width:8px; height:8px; background:var(--accent); border-radius:1px; transform:rotate(45deg);}
+  .pts > li > b:first-child{color:var(--ink);}
+  .pts ul{list-style:none; margin:4px 0 2px; padding:0 0 0 2px; border-left:1px solid var(--rule-strong);}
+  .pts ul li{padding:3px 0 3px 18px; font-size:.93em; color:var(--text);}
+  .pts ul li::before{content:""; position:absolute; left:0; top:15px; width:10px; height:1px; background:var(--rule-strong);}
+  .pts ul ul li{font-size:.95em; color:var(--dim);}
+  /* flow */
+  .flow{display:flex; flex-wrap:wrap; align-items:stretch; gap:8px 0;}
+  .flow__step{display:flex; align-items:center;}
+  .flow__box{border:1.5px solid var(--ink); background:var(--paper); padding:8px 12px; font-family:var(--mono); font-size:12.5px; line-height:1.35; color:var(--ink); max-width:170px; text-align:center;}
+  .flow__box small{display:block; font-family:var(--serif); font-size:12.5px; color:var(--dim); font-style:italic; margin-top:3px;}
+  .flow__box.hi{border-color:var(--accent); color:var(--accent); background:var(--accent-soft);}
+  .flow__arrow{font-family:var(--mono); color:var(--accent); padding:0 8px; font-size:18px;}
+  /* lanes */
+  .lanes{display:grid; gap:8px;}
+  .lane{display:grid; grid-template-columns:150px 1fr; border:1px solid var(--rule); background:var(--paper);}
+  .lane__name{font-family:var(--display); font-weight:600; font-size:17px; color:var(--paper); background:var(--ink); padding:12px 14px; display:flex; align-items:center;}
+  .lane:nth-child(2) .lane__name{background:var(--accent);} .lane:nth-child(3) .lane__name{background:var(--accent-2);} .lane:nth-child(4) .lane__name{background:var(--dim);}
+  .lane__body{padding:10px 12px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
+  .chip{font-family:var(--mono); font-size:12px; border:1px solid var(--rule-strong); border-radius:2px; padding:3px 8px; color:var(--text); background:var(--paper-2);}
+  .lane__note{width:100%; font-size:14.5px; color:var(--dim); font-style:italic; margin-top:2px;}
+  /* matrix */
+  .matrix{width:100%; border-collapse:collapse; font-size:14.5px;}
+  .matrix th{font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); text-align:center; padding:8px 6px; border-bottom:1.5px solid var(--rule-strong); vertical-align:bottom;}
+  .matrix th:first-child{text-align:left;}
+  .matrix td{padding:9px 6px; border-bottom:1px solid var(--rule); text-align:center;}
+  .matrix td:first-child{text-align:left; color:var(--ink); font-weight:500;}
+  .dots{display:inline-flex; gap:3px;} .dots i{width:10px; height:10px; border-radius:50%; border:1.5px solid var(--accent); display:inline-block;} .dots i.on{background:var(--accent);}
+  .dots.best i.on{background:var(--accent-2); border-color:var(--accent-2);} .dots.best i{border-color:var(--accent-2);}
+  .na{color:var(--dim); font-family:var(--mono);}
+  .matrix .note{display:block; font-size:11.5px; color:var(--dim); font-style:italic; line-height:1.3; margin-top:3px;}
+  /* bars */
+  .bars{display:grid; gap:10px;}
+  .bar{display:grid; grid-template-columns:minmax(120px,34%) 1fr; gap:12px; align-items:center;}
+  .bar__label{font-size:14.5px; color:var(--ink); line-height:1.3;}
+  .bar__label small{display:block; color:var(--dim); font-style:italic; font-size:12.5px;}
+  .bar__track{background:var(--accent-soft); height:24px; position:relative;}
+  .bar__fill{background:var(--accent); height:100%; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; min-width:fit-content;}
+  .bar__fill.alt{background:var(--accent-2);}
+  .bar__fill span{font-family:var(--mono); font-size:11.5px; color:var(--paper); font-weight:600; padding-left:6px; white-space:nowrap;}
+  /* stats */
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px;}
+  .stat{border-top:3px solid var(--accent); padding-top:8px;}
+  .stat b{display:block; font-family:var(--display); font-weight:900; font-size:clamp(30px,4vw,42px); line-height:1; color:var(--accent); letter-spacing:-.02em;}
+  .stat span{display:block; font-size:14px; line-height:1.35; color:var(--text); margin-top:6px;}
+  /* versus */
+  .versus{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px;}
+  .side{border:1px solid var(--rule-strong); background:var(--paper); padding:14px 16px;}
+  .side h4{margin:0 0 8px; font-family:var(--display); font-weight:600; font-size:19px; color:var(--ink);}
+  .side:nth-child(1) h4{color:var(--accent);} .side:nth-child(2) h4{color:var(--accent-2);}
+  .side ul{margin:0; padding:0; list-style:none;} .side li{position:relative; padding:4px 0 4px 18px; font-size:15px; line-height:1.45;}
+  .side li::before{content:"+"; position:absolute; left:0; top:4px; font-family:var(--mono); color:var(--accent-2); font-weight:600;}
+  .side li.con::before{content:"\2212"; color:var(--accent);}
+  /* timeline */
+  .tl{position:relative; padding-left:22px; border-left:2px solid var(--accent);}
+  .tl__item{position:relative; padding:0 0 14px;}
+  .tl__item::before{content:""; position:absolute; left:-29px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--paper); border:2px solid var(--accent);}
+  .tl__date{font-family:var(--mono); font-size:11.5px; font-weight:600; letter-spacing:.08em; color:var(--accent); text-transform:uppercase;}
+  .tl__text{font-size:15.5px; line-height:1.45;}
+  /* decision tree */
+  .decide{font-size:15px;}
+  .decide .q{display:inline-block; border:1.5px solid var(--ink); background:var(--paper); padding:7px 12px; font-family:var(--display); font-weight:600; color:var(--ink); line-height:1.3;}
+  .decide ul{list-style:none; margin:0; padding:0 0 0 26px; position:relative;}
+  .decide li{position:relative; padding:10px 0 0 20px;}
+  .decide li::before{content:""; position:absolute; left:0; top:0; bottom:0; border-left:1.5px solid var(--rule-strong);}
+  .decide li:last-child::before{bottom:auto; height:24px;}
+  .decide li::after{content:""; position:absolute; left:0; top:24px; width:16px; border-top:1.5px solid var(--rule-strong);}
+  .decide .a{font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); margin-right:8px;}
+  .decide .r{display:inline-block; background:var(--accent); color:var(--paper); padding:5px 10px; font-family:var(--mono); font-size:12.5px; font-weight:600;}
+  /* spectrum */
+  .spec{position:relative; padding:34px 0 10px;}
+  .spec__axis{height:4px; background:linear-gradient(90deg,var(--accent-2),var(--accent)); position:relative;}
+  .spec__ends{display:flex; justify-content:space-between; font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); margin-top:10px;}
+  .spec__pt{position:absolute; top:0; transform:translateX(-50%); text-align:center; font-size:12.5px; line-height:1.2; color:var(--ink); width:110px;}
+  .spec__pt::after{content:""; display:block; width:12px; height:12px; border-radius:50%; background:var(--paper); border:2.5px solid var(--ink); margin:5px auto 0;}
+  /* argue: one camp's speech */
+  .argue{margin:26px 0; max-width:92%; border:1.5px solid var(--ink); background:var(--paper); position:relative; padding:16px 18px 14px;}
+  .argue.right{margin-left:auto; border-color:var(--accent-2);}
+  .argue.left{border-color:var(--accent);}
+  .argue.mid{margin-left:auto; margin-right:auto; border-style:dashed; border-color:var(--dim);}
+  .argue__who{display:flex; justify-content:space-between; gap:10px; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; margin-bottom:6px;}
+  .argue.left .argue__who{color:var(--accent);} .argue.right .argue__who{color:var(--accent-2);} .argue.mid .argue__who{color:var(--dim);}
+  .argue__who em{font-style:normal; color:var(--dim); letter-spacing:.08em;}
+  .argue__claim{font-family:var(--display); font-weight:600; font-size:clamp(21px,2.6vw,27px); line-height:1.18; letter-spacing:-.01em; color:var(--ink); margin:0 0 10px;}
+  .argue ul{list-style:none; margin:0; padding:0;}
+  .argue li{position:relative; padding:4px 0 4px 20px; font-size:15.5px; line-height:1.5;}
+  .argue li::before{content:"\203A"; position:absolute; left:2px; top:2px; font-family:var(--display); font-weight:900; color:var(--accent);}
+  .argue.right li::before{color:var(--accent-2);}
+  .argue__tail{position:absolute; bottom:-11px; left:28px; width:18px; height:18px; background:var(--paper); border-right:1.5px solid var(--accent); border-bottom:1.5px solid var(--accent); transform:rotate(45deg);}
+  .argue.right .argue__tail{left:auto; right:28px; border-color:var(--accent-2);}
+  .argue.mid .argue__tail{display:none;}
+  .round{display:flex; align-items:center; gap:14px; margin:46px 0 6px; font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--dim);}
+  .round::before,.round::after{content:""; flex:1; height:1px; background:var(--rule-strong);}
+  @media (max-width:640px){ .lane{grid-template-columns:1fr;} .bar{grid-template-columns:1fr; gap:4px;} .flow__arrow{transform:none;} .spec__pt{width:80px; font-size:11px;} }
 </style>
 </head>
 <body>
@@ -166,10 +267,10 @@
   <div class="lede__inner">
     <div class="kicker">Debate 007</div>
     <h1 class="title">Static vs contextual embeddings</h1>
-    <p class="deck">One vector per word type, or one per occurrence: a question about the unit of representation that keeps getting argued as if it were about architecture.</p>
+    <p class="deck">Should "bank" get one vector, or a new one in every sentence? Everyone thinks contextual won in 2018. Four camps argue it didn't win the way you think, and one of them says nobody wanted word vectors at all.</p>
     <div class="metaline">
       <span>Status: <b>Open</b></span>
-      <span>Draft <b>0.1</b></span>
+      <span>Draft <b>0.2</b></span>
       <span>Opened <b>28 Oct 2026</b></span>
       <span>Editor <b>Divyansh Tripathi</b></span>
       <span class="stamp">Draft &middot; Not settled</span>
@@ -179,87 +280,102 @@
 
 <main>
 <article>
-  <h2><span class="num">00</span>Framing: three different questions are hiding in one</h2>
-  <p class="lead lead--drop">Asked as a comparison, the question sounds settled, since contextual won and everyone knows it. Before that can be assessed, three separate questions have to be pulled apart, because they have different answers.</p>
-  <p>The first is about the <strong>unit</strong>. A static embedding gives one vector per word type, so every occurrence of &ldquo;bank&rdquo; gets the same numbers. A contextual embedding gives one vector per token occurrence, so the same word in two sentences gets two different vectors. That is a claim about what is being represented.</p>
-  <p>The second is about the <strong>mechanism</strong>. Something has to read the sentence and produce the token vector, and the history runs from recurrent language models to transformers. That is a claim about architecture, and it is separable from the first question, because you can make a contextual model out of an LSTM and you can make a static one out of a transformer by averaging.</p>
-  <p>The third is about the <strong>training and the frozenness</strong>. Word2vec and GloVe were trained once and then frozen, and in most uses they sat at the bottom of a task-specific network as a lookup table that was either frozen or fine-tuned. BERT is also pretrained and then fine-tuned, so the static-versus-contextual axis has nothing to do with frozen weights. Conflating the two makes the argument look easier than it is.</p>
-  <p>There is also a scale confound sitting under all three, which is that contextual models arrived with much larger corpora and much more compute. Any honest comparison has to say what would have happened to static embeddings given the same budget, and the answer is that they get better too.</p>
-
-  <h2><span class="num">01</span>What a static embedding is</h2>
-  <p>The idea rests on the distributional hypothesis, stated by Harris in 1954 and put memorably by Firth in 1957 as the observation that a word is known by the company it keeps. If meaning is distribution, then a word's meaning can be summarised by the statistics of the contexts it appears in.</p>
-  <p>Word2vec, in 2013, made this practical. Skip-gram predicts the surrounding words from the centre word and trains a small two-layer network whose input weights become the embedding; the trick was negative sampling, which turns the expensive softmax over the whole vocabulary into a handful of binary decisions against sampled noise words. CBOW does the reverse prediction. The vectors that fall out have a linear structure nobody designed, so analogy becomes vector addition and a nearest-neighbour search:</p>
-  <div class="eq eq--lead">king &minus; man + woman &asymp; queen</div>
-  <p>GloVe, in 2014, took the global co-occurrence matrix instead of sampled windows and fitted a log-bilinear factorisation to it,</p>
-  <div class="eq">w<sub>i</sub> &middot; w<sub>j</sub> + b<sub>i</sub> + b<sub>j</sub> = log X<sub>ij</sub></div>
-  <p>which is a different route to the same kind of object. FastText, in 2016, represented each word as the sum of its character n-gram vectors, which gives a vector to a misspelling and to a word never seen in training.</p>
-  <p>All three produce a table with one row per word. That table is the model. Lookup is a row fetch, there is no computation that depends on the sentence, and the vector for a word is fixed at the moment training ends.</p>
-
-  <div class="tablewrap">
-    <table>
-      <thead><tr><th>Model</th><th>One vector per</th><th>What makes it contextual</th><th>Year</th></tr></thead>
-      <tbody>
-        <tr><td class="prop">word2vec</td><td>word type</td><td class="c">nothing</td><td class="c">2013</td></tr>
-        <tr><td class="prop">GloVe</td><td>word type</td><td class="c">nothing (global counts)</td><td class="c">2014</td></tr>
-        <tr><td class="prop">FastText</td><td>word type, from subwords</td><td class="c">nothing</td><td class="c">2016</td></tr>
-        <tr><td class="prop">ELMo</td><td>token</td><td class="c win">a bidirectional LSTM language model</td><td class="c">2018</td></tr>
-        <tr><td class="prop">BERT</td><td>token</td><td class="c win">a transformer, masked language modelling</td><td class="c">2018</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h2><span class="num">02</span>The case for static</h2>
-  <p>The strongest case is not nostalgia, it is that a type-level vector is the right object for a large class of jobs, and it is enormously cheaper.</p>
-  <p>Consider what a static embedding actually buys. It is a table of a few hundred megabytes at most, it needs no forward pass, and retrieval is a nearest-neighbour search in a fixed space, which is the operation that modern vector databases are built to do quickly. For search, deduplication, clustering, topic modelling, recommendation and cross-lingual alignment, the unit of interest genuinely is the word or the phrase, and a per-occurrence vector is an awkward answer to a type-level question. When you want to know whether two documents are about the same thing, you want one vector per document, and the standard way to get it is still to average static vectors or to pool a contextual model down to one.</p>
-  <p>There is a second argument, about interpretability. A static space is a single object that can be projected, rotated, aligned to another language and inspected once. Sense-specific structure lives in it as directions, and the geometry is stable enough that people build dictionaries and cross-lingual maps on top of it. A contextual model has no such single object: its geometry is per-token, per-layer and per-input, which is why interpreting it is a field of its own.</p>
-  <p>The third argument is about the confound. Static embeddings trained on modern-scale corpora are much better than the 2013 versions, and the gain from more data and better objectives is large in both families. If the comparison is 2013 word2vec against 2019 BERT, then most of the gap is attributable to everything that changed at once, and only the ablation tells you how much was contextuality itself.</p>
-
-  <h2><span class="num">03</span>The case that contextuality was necessary</h2>
-  <p>The core argument is polysemy, and it is not a small technicality. A single vector for &ldquo;bank&rdquo; has to serve the financial institution, the river edge and the verb, so it can only be a weighted average of the senses, weighted by their corpus frequencies. For a word whose senses are balanced, that average may be close to none of them. The same holds for parts of speech, where &ldquo;run&rdquo; as a noun and as a verb share a row.</p>
-  <p>Contextual models fix this by construction, and the results were large enough to change the field. ELMo, in 2018, ran a bidirectional language model over the sentence and took a learned combination of its layers as the representation, which immediately improved every task it was plugged into. BERT, in 2018 and 2019, replaced the recurrent encoder with a transformer trained on masked language modelling, and the token vectors it produced became the default input to everything for the next several years.</p>
-  <p>Two findings from the probing literature made the case sharper. The first is that the layers are not interchangeable. Lower layers behave like syntax, higher layers like semantics, and the useful layer differs by task, which is only possible because the representation is computed rather than looked up. The second is that context resolves sense measurably: benchmarks that ask whether two occurrences of a word are used in the same sense, and word-sense disambiguation tasks against a sense inventory, show gains that a static model cannot reach in principle, because a static model's two occurrences are identical by definition.</p>
-  <p>There is also a structural argument. A contextual encoder absorbs the whole pipeline that used to sit downstream of the embeddings, meaning the tagger, the parser and the chunker, into one pretrained object. That is not a claim about the vector so much as a claim about the economics of building systems, and it is a large part of why the change was total.</p>
-
-  <div class="wow"><span class="wow__label">Tangent</span><p>The analogy arithmetic was never designed. It falls out of the linear structure that skip-gram happens to produce, and it works cleanly only for the specific pairs people quote. Ask it for the capital of a country it has barely seen and the nearest neighbour is often a word that merely appears in the same contexts.</p></div>
-
-  <h2><span class="num">04</span>The counter-case: less contextual than advertised</h2>
-  <p>The interesting objections are not about polysemy but about how much of the promised contextuality is actually there, and the evidence is uncomfortable for the strong version of the claim.</p>
-  <p>Ethayarajh, in 2019, measured how much a token's vector changes across contexts, and found that in the upper layers of contextual models the representations of different words crowd into a narrow cone, so the variation across contexts shrinks and the geometry becomes anisotropic. The measured contextuality is therefore not uniform across layers, and in the last layers it can be surprisingly low, which is why pooling the final layer is often a poor choice for sentence similarity.</p>
-  <p>Bommasani, Davis and Cardie, in 2020, tested the reduction directly. They projected contextual embeddings down to static ones with a linear map and found that a substantial part of the contextual representation is explained by a static component, meaning the per-word part carries most of the information for many tasks and the contextual part contributes a smaller, task-dependent increment. If a linear projection recovers most of the behaviour, then &ldquo;contextual&rdquo; describes the mechanism more than the information content.</p>
-  <p>There is also the anisotropy and rogue-dimension line of work, which found that a handful of dimensions dominate the geometry of contextual representations and that removing them changes nearest-neighbour behaviour drastically. And there are simple baselines that keep embarrassing company with large pretrained encoders on some probing tasks, which suggests that part of the measured advantage was the probe rather than the representation.</p>
-  <p>None of this says static embeddings are equivalent. It says the difference is smaller and more task-dependent than the headline comparison suggests, and that a model which is contextual by construction need not be contextual in its useful subspace.</p>
-
-  <h2><span class="num">05</span>What actually changed</h2>
-  <p>Set against all of that, the honest accounting of what the shift delivered is narrower and more concrete than &ldquo;context&rdquo;.</p>
-  <p>The unit changed from type to token, which made sense resolution possible and made every downstream representation variable-length. The mechanism changed from a lookup table to a function of the sequence, which is why inference cost became a question at all: a contextual encoder must run, and running it over a long context is exactly the memory problem the serving chapter is about. Tokenisation changed from whole words to subwords, which removed the out-of-vocabulary problem and made the vocabulary a design decision rather than a corpus artefact. And the economics changed, in that one pretrained model replaced a stack of task-specific models.</p>
-  <p>What did not change is the distributional hypothesis. A contextual encoder is still learning from co-occurrence, only now the co-occurrence statistics are conditioned on the whole sequence rather than collapsed per word. The old idea did not lose, it got a much richer estimator.</p>
-
-  <h2><span class="num">06</span>What the evidence, read together, suggests</h2>
-  <p>This is a reading, not a verdict. The editor decides what stands.</p>
-  <p>The technical answer is that static embeddings assign one vector per word type from corpus statistics and contextual embeddings assign one vector per token occurrence from a function of the whole sequence. The useful answer is that the two are not rival answers to one question but answers to different questions, and the choice depends on whether the unit of the task is a word type or an occurrence.</p>
-  <p>The evidence supports a middle position that neither camp likes. Contextuality is necessary for sense-dependent tasks and it is what made the modern stack possible, so it is not a fad. But the measured contextuality of the popular models is lower than the rhetoric, much of their behaviour reduces to a static component, and the comparison that made the case so convincing bundled context together with scale, data and objectives. The clean statement is that contextual representations were the right engineering move for a reason that was partly different from the reason given at the time, which is the same pattern the deep belief network chapter found.</p>
-
-  <div class="wow"><span class="wow__label">Tangent</span><p>A contextual model can be turned back into a static one by averaging its vectors over a corpus, and the result is a usable word-vector table. The two families are therefore not disjoint objects. One is a function, the other is that function's average.</p></div>
+  <h2><span class="num">00</span>The motion: one vector per word, or one per occurrence?</h2>
+  <figure class="vis"><span class="vis__label">The four camps</span>
+<div class="lanes"><div class="lane"><div class="lane__name">The Lookup Tables</div><div class="lane__body"><span class="chip">word2vec</span><span class="chip">GloVe</span><span class="chip">FastText</span><span class="lane__note">"One word, one row. Fast, stable, and you can inspect the whole space."</span></div></div><div class="lane"><div class="lane__name">The Contextualists</div><div class="lane__body"><span class="chip">ELMo</span><span class="chip">BERT</span><span class="lane__note">"A word is a different word in every sentence. Compute it fresh."</span></div></div><div class="lane"><div class="lane__name">The Skeptics</div><div class="lane__body"><span class="chip">anisotropy</span><span class="chip">static reductions</span><span class="chip">rogue dimensions</span><span class="lane__note">"Look inside: much of your contextual vector is a static one in disguise."</span></div></div><div class="lane"><div class="lane__name">The Sentence Embedders</div><div class="lane__body"><span class="chip">SBERT</span><span class="chip">SimCSE</span><span class="chip">MTEB</span><span class="lane__note">"Nobody wanted word vectors. They wanted one vector per meaning."</span></div></div></div>
+  <p class="vis__cap">The question named two camps. The third audits the winner. The fourth changed what the question was for.</p></figure>
+  <ul class="pts"><li><b>Three questions are hiding in one</b><ul><li><b>The unit:</b> a row per word type, or a vector per token occurrence</li><li><b>The mechanism:</b> a lookup, or a function of the whole sequence (you can build either from an LSTM or a transformer)</li><li><b>The frozenness:</b> word2vec, GloVe and BERT are all pretrained and then frozen or fine-tuned, so "static" doesn't mean "never trained again"</li></ul></li><li><b>The rules of this debate</b><ul><li>Each camp argues to win, with real numbers</li><li>The shared ancestor is the distributional hypothesis: a word is known by the company it keeps (Harris 1954, Firth 1957)</li><li>No referee at the end</li></ul></li></ul>
+  <h2><span class="num">01</span>The weapons each camp brings</h2>
+  <figure class="vis"><span class="vis__label">The Lookup Tables' weapon</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Huge corpus</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Count or predict neighbours<small>skip-gram, CBOW, co-occurrence matrix</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box hi">One row per word</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Lookup at use time<small>no computation</small></div></div></div>
+  </figure>
+  <figure class="vis"><span class="vis__label">The Contextualists' weapon</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Whole sentence</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Deep encoder<small>biLSTM in ELMo, transformer in BERT</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box hi">A vector for every token</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Different vector for "bank" each time</div></div></div>
+  </figure>
+  <figure class="vis"><span class="vis__label">The Skeptics' weapon</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Contextual vectors</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Average over many contexts<small>or take the top principal component</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box hi">A static table</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Compare it with the original</div></div></div>
+  </figure>
+  <figure class="vis"><span class="vis__label">The Sentence Embedders' weapon</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Pairs of sentences</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Shared encoder</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Pool to one vector</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box"><em>Contrastive loss</em><small>pull matches close, push others apart</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Nearest-neighbour search</div></div></div>
+  </figure>
+  <figure class="vis"><span class="vis__label">Twelve years of the argument</span>
+<div class="tl"><div class="tl__item"><div class="tl__date">2013</div><div class="tl__text">word2vec: skip-gram and CBOW with negative sampling; king minus man plus woman lands near queen</div></div><div class="tl__item"><div class="tl__date">2014</div><div class="tl__text">GloVe fits global co-occurrence counts; Levy and Goldberg show word2vec is implicitly factorising a co-occurrence matrix too</div></div><div class="tl__item"><div class="tl__date">2016</div><div class="tl__text">FastText builds words from character n-grams, so misspellings and unseen words get vectors</div></div><div class="tl__item"><div class="tl__date">2018</div><div class="tl__text">ELMo: a bidirectional LSTM language model gives each token its own vector</div></div><div class="tl__item"><div class="tl__date">2018</div><div class="tl__text">BERT: a transformer trained on masked words; contextual vectors become the default input to everything</div></div><div class="tl__item"><div class="tl__date">2019</div><div class="tl__text">Ethayarajh measures how contextual those vectors really are; SBERT makes sentence vectors fast</div></div><div class="tl__item"><div class="tl__date">2020</div><div class="tl__text">Bommasani and colleagues pool BERT back into a static table</div></div><div class="tl__item"><div class="tl__date">2021</div><div class="tl__text">SimCSE: contrastive training; rogue dimensions found dominating similarity scores</div></div><div class="tl__item"><div class="tl__date">2022</div><div class="tl__text">MTEB: 8 task types, 58 datasets, 112 languages, and no single winner</div></div><div class="tl__item"><div class="tl__date">2025</div><div class="tl__text">Sentence Transformers trains static embedding models that run up to 400 times faster on CPU</div></div></div>
+  </figure>
+  <ul class="pts"><li><b>word2vec's Google News vectors:</b> 3 million words and phrases, 300 dimensions, trained on about 100 billion words</li><li><b>BERT:</b> BERT-base has 110 million parameters, BERT-large 340 million; trained on BooksCorpus and English Wikipedia, about 3.3 billion words</li><li><b>The cost difference:</b> a static vector is a memory read; a contextual vector needs a forward pass through the whole encoder</li></ul>
+  <h2><span class="num">02</span>Round 1: opening statements</h2>
+  <div class="argue left"><div class="argue__who"><span>The Lookup Tables</span></div><p class="argue__claim">A word's meaning is a fact about the language, not about one sentence. Store it once.</p><ul><li>One table, a few hundred megabytes at most, no forward pass, no GPU</li><li>One fixed space you can project, rotate, align to another language and inspect</li><li>FastText's character n-grams give a sensible vector to words never seen in training</li><li>The jobs most people actually run (search, clustering, deduplication) work at the word or document level, not the occurrence level</li></ul><span class="argue__tail"></span></div>
+  <div class="argue right"><div class="argue__who"><span>The Contextualists</span></div><p class="argue__claim">A single vector for "bank" is an average of a river and a building. It describes neither.</p><ul><li>A static row is a frequency-weighted blend of every sense the word has</li><li>ELMo (2018) improved the state of the art on six hard tasks just by swapping in contextual vectors</li><li>BERT (2018) pushed the GLUE score to 80.5, a 7.7-point absolute jump, and SQuAD v1.1 F1 to 93.2</li><li>Tenney and colleagues (2019): BERT's layers rediscover the classical pipeline, tagging low, parsing in the middle, meaning higher up</li></ul><span class="argue__tail"></span></div>
+  <div class="argue left"><div class="argue__who"><span>The Skeptics</span></div><p class="argue__claim">Contextual by construction doesn't mean contextual in content.</p><ul><li>Upper-layer vectors crowd into a narrow cone: in GPT-2's last layer, any two words have an almost perfect average cosine similarity (Ethayarajh, 2019)</li><li>Average BERT's vectors over many sentences and the static table you get beats word2vec and GloVe (Bommasani, 2020)</li><li>Often just <strong>1 to 3</strong> rogue dimensions dominate the similarity scores (Timkey and van Schijndel, 2021)</li></ul><span class="argue__tail"></span></div>
+  <div class="argue right"><div class="argue__who"><span>The Sentence Embedders</span></div><p class="argue__claim">You were all solving the wrong problem. Search compares meanings, not words.</p><ul><li>Finding the most similar pair in 10,000 sentences with BERT as a cross-encoder: about 50 million inference passes, about <strong>65 hours</strong></li><li>With SBERT's sentence vectors: about <strong>5 seconds</strong> (Reimers and Gurevych, 2019)</li><li>Every vector database, RAG system and semantic search box runs on this camp's output</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">The Contextualists' proof: the Word-in-Context test</span>
+<div class="bars"><div class="bar"><div class="bar__label">Random baseline</div><div class="bar__track"><div class="bar__fill" style="width:62.5%"><span>50.0%</span></div></div></div><div class="bar"><div class="bar__label">ELMo, word-level</div><div class="bar__track"><div class="bar__fill" style="width:72.1%"><span>57.7%</span></div></div></div><div class="bar"><div class="bar__label">Sentence bag-of-words</div><div class="bar__track"><div class="bar__fill" style="width:73.4%"><span>58.7%</span></div></div></div><div class="bar"><div class="bar__label">BERT-large, word-level</div><div class="bar__track"><div class="bar__fill" style="width:81.9%"><span>65.5%</span></div></div></div><div class="bar"><div class="bar__label">BERT-large, sentence-level</div><div class="bar__track"><div class="bar__fill alt" style="width:87.0%"><span>69.6%</span></div></div></div><div class="bar"><div class="bar__label">Human upper bound</div><div class="bar__track"><div class="bar__fill" style="width:100.0%"><span>80.0%</span></div></div></div></div>
+  <p class="vis__cap">WiC (Pilehvar and Camacho-Collados, 2019): do two sentences use a word in the same sense? Accuracy. A static vector is identical in both sentences, so on its own it has nothing to compare.</p></figure>
+  <h2><span class="num">03</span>Round 2: the attacks</h2>
+  <div class="round">The Contextualists attack the Lookup Tables</div>
+  <div class="argue right"><div class="argue__who"><span>The Contextualists</span><em>&rarr; The Lookup Tables</em></div><p class="argue__claim">Your table can't even tell a noun from a verb.</p><ul><li>"Run" the noun and "run" the verb share one row</li><li>On a sense task, two occurrences of a word are identical by definition, so a static model can't separate them in principle</li><li>A contextual encoder also swallowed the tagger, parser and chunker that used to sit on top of your vectors</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">One vector or many, for "bank"</span>
+<div class="versus"><div class="side"><h4>Static row</h4><ul><li class="con">Same vector by the river and in the city</li><li class="con">Blend weighted by how often each sense appears</li><li class="con">Noun and verb merged</li><li class="">Free to look up</li></ul></div><div class="side"><h4>Contextual vector</h4><ul><li class="">Different vector per sentence</li><li class="">Sense recoverable from neighbours</li><li class="">Layers specialise: syntax low, meaning high</li><li class="con">Needs the whole encoder to run</li></ul></div></div>
+  </figure>
+  <div class="round">The Skeptics attack the Contextualists</div>
+  <div class="argue left"><div class="argue__who"><span>The Skeptics</span><em>&rarr; The Contextualists</em></div><p class="argue__claim">Your famous vectors are a static table plus a few loud dimensions.</p><ul><li>Bommasani (2020): mean-pool BERT over many contexts and the static result substantially outperforms word2vec and GloVe, so the per-word part carries much of the value</li><li>Ethayarajh (2019): static vectors built from the first principal component of BERT's lower layers beat GloVe and FastText on most word benchmarks</li><li>Timkey (2021): standardise the space and the rogue dimensions stop dictating which words look similar</li></ul><span class="argue__tail"></span></div>
+  <div class="round">The Lookup Tables attack the Contextualists</div>
+  <div class="argue left"><div class="argue__who"><span>The Lookup Tables</span><em>&rarr; The Contextualists</em></div><p class="argue__claim">Average your vectors and you lose to ours.</p><ul><li>SBERT's own benchmark: averaged GloVe beat averaged BERT on sentence similarity, and the BERT [CLS] vector came last</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">Sentence similarity without any task training</span>
+<div class="bars"><div class="bar"><div class="bar__label">BERT [CLS] vector</div><div class="bar__track"><div class="bar__fill" style="width:47.6%"><span>29.2</span></div></div></div><div class="bar"><div class="bar__label">Averaged BERT vectors</div><div class="bar__track"><div class="bar__fill" style="width:89.4%"><span>54.8</span></div></div></div><div class="bar"><div class="bar__label">Averaged GloVe vectors</div><div class="bar__track"><div class="bar__fill alt" style="width:100.0%"><span>61.3</span></div></div></div></div>
+  <p class="vis__cap">Reimers and Gurevych (2019), Table 1. Average Spearman correlation times 100 across seven similarity benchmarks.</p></figure>
+  <div class="round">The Sentence Embedders attack everyone</div>
+  <div class="argue right"><div class="argue__who"><span>The Sentence Embedders</span><em>&rarr; All three other camps</em></div><p class="argue__claim">Word vectors, static or contextual, are a means. You stopped at the means.</p><ul><li>That GloVe-beats-BERT chart is what happens when you average a word model into a sentence model it was never trained to be</li><li>Train for the job instead: SBERT-NLI-large scores 76.55 on the same benchmarks</li><li>MTEB (2022) tested 33 models on 58 datasets and found no method best at every task, so "which embedding" depends on the task</li></ul><span class="argue__tail"></span></div>
+  <h2><span class="num">04</span>Round 3: rebuttals</h2>
+  <div class="argue right"><div class="argue__who"><span>The Contextualists</span></div><p class="argue__claim">The Skeptics quote the cone and skip the headline number.</p><ul><li>Ethayarajh's own result: in every layer of ELMo, BERT and GPT-2, <strong>less than 5%</strong> of the variance in a word's contextual vectors is explained by a static vector for that word</li><li>Upper layers are the most context-specific, not the least: self-similarity of a word across sentences drops as you go up</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">The same paper, two camps' favourite numbers</span>
+<div class="stats"><div class="stat"><b>&lt; 5%</b><span>of a word's contextual variance explained by one static vector (the Contextualists quote this)</span></div><div class="stat"><b>&gt; GloVe</b><span>static vectors from BERT's lower layers beat GloVe and FastText on most benchmarks (the Skeptics quote this)</span></div><div class="stat"><b>1 to 3</b><span>rogue dimensions that often dominate similarity scores (Timkey, 2021)</span></div></div>
+  </figure>
+  <div class="argue left"><div class="argue__who"><span>The Lookup Tables</span></div><p class="argue__claim">We came back, and we came back fast.</p><ul><li>January 2025: Sentence Transformers released static embedding models, a lookup table and an average, trained with modern contrastive data</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">The Lookup Tables' answer: speed you can't argue with</span>
+<div class="bars"><div class="bar"><div class="bar__label">Retrieval quality kept (NanoBEIR)</div><div class="bar__track"><div class="bar__fill" style="width:22.0%"><span>87.4%</span></div></div></div><div class="bar"><div class="bar__label">Speed-up on GPU</div><div class="bar__track"><div class="bar__fill" style="width:6.0%"><span>about 24×</span></div></div></div><div class="bar"><div class="bar__label">Speed-up on CPU</div><div class="bar__track"><div class="bar__fill alt" style="width:100.0%"><span>about 397×</span></div></div></div></div>
+  <p class="vis__cap">Hugging Face, 15 January 2025. static-retrieval-mrl-en-v1 against the transformer all-mpnet-base-v2. Speed is how many times faster.</p></figure>
+  <div class="argue right"><div class="argue__who"><span>The Sentence Embedders</span></div><p class="argue__claim">Contrastive training didn't just make vectors useful. It fixed the Skeptics' geometry.</p><ul><li>SimCSE (2021) on BERT-base: 76.3 average on similarity unsupervised, 81.6 supervised</li><li>The contrastive loss spreads embeddings more uniformly, undoing the narrow cone the Skeptics found</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">From averaging to training for the job</span>
+<div class="bars"><div class="bar"><div class="bar__label">Averaged BERT</div><div class="bar__track"><div class="bar__fill" style="width:67.2%"><span>54.8</span></div></div></div><div class="bar"><div class="bar__label">SBERT-NLI-base</div><div class="bar__track"><div class="bar__fill" style="width:91.8%"><span>74.9</span></div></div></div><div class="bar"><div class="bar__label">SimCSE, unsupervised</div><div class="bar__track"><div class="bar__fill" style="width:93.5%"><span>76.3</span></div></div></div><div class="bar"><div class="bar__label">SimCSE, supervised</div><div class="bar__track"><div class="bar__fill alt" style="width:100.0%"><span>81.6</span></div></div></div></div>
+  <p class="vis__cap">Average similarity score on the standard benchmarks (higher is better). SBERT figures from Reimers and Gurevych (2019); SimCSE from Gao and colleagues (2021). Benchmarks overlap but are not identical.</p></figure>
+  <h2><span class="num">05</span>Round 4: the arguments that confuse everyone</h2>
+  <div class="argue mid"><div class="argue__who"><span>The blur in the evidence</span></div><p class="argue__claim">The most-cited paper in this debate is ammunition for both sides.</p><ul><li>Ethayarajh (2019) shows static vectors explain under 5% of contextual variance: contextual wins</li><li>The same paper shows static vectors distilled from BERT beat GloVe: static wins, as long as BERT taught it</li><li>Is contextual training the real gift, with contextual use optional?</li></ul><span class="argue__tail"></span></div>
+  <div class="argue mid"><div class="argue__who"><span>The blur in the architecture</span></div><p class="argue__claim">The fastest modern sentence embedder is a lookup table.</p><ul><li>Sentence Transformers' 2025 static models have no attention and no layers to run: a row per token, then an average</li><li>They were trained with the Sentence Embedders' contrastive recipe on modern data, and keep at least 85% of transformer quality</li><li>So is that a win for the Lookup Tables, or for the Sentence Embedders' training?</li></ul><span class="argue__tail"></span></div>
+  <div class="argue mid"><div class="argue__who"><span>The blur in the test built to need context</span></div><p class="argue__claim">On the Word-in-Context test, a bag of words beat a contextual model.</p><ul><li>ELMo's word-level vectors scored 57.7%; a context-free sentence bag-of-words scored 58.7%</li><li>Only BERT pulled clearly ahead, and still sat 10 points below humans</li><li>Being contextual by design was not enough to use context well</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">Where the lines blurred</span>
+<div class="lanes"><div class="lane"><div class="lane__name">Static ↔ contextual</div><div class="lane__body"><span class="chip">pooled BERT tables</span><span class="lane__note">The best static vectors are distilled from contextual models.</span></div></div><div class="lane"><div class="lane__name">Word ↔ sentence</div><div class="lane__body"><span class="chip">averaging</span><span class="chip">contrastive training</span><span class="lane__note">The unit that matters became the sentence, not the word.</span></div></div><div class="lane"><div class="lane__name">Architecture ↔ training</div><div class="lane__body"><span class="chip">2025 static models</span><span class="lane__note">A lookup table trained the modern way is good enough for much of search.</span></div></div></div>
+  </figure>
+  <div class="wow"><span class="wow__label">Tangent</span><p>the famous "king minus man plus woman equals queen" result relies on a rule that the answer can't be one of the input words. Nissim and colleagues (2020) showed that without that rule the top answer is usually an input word, and for this query it is "king" itself.</p></div>
+  <h2><span class="num">06</span>The scoreboard: every camp wins somewhere</h2>
+  <figure class="vis"><span class="vis__label">Where each camp's argument lands</span>
+<div style="overflow-x:auto"><table class="matrix"><thead><tr><th>Need</th><th>The Lookup Tables</th><th>The Contextualists</th><th>The Skeptics</th><th>The Sentence Embedders</th></tr></thead><tbody><tr><td>Runs fast on a CPU at scale</td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="na">&mdash;</span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="note">static variants</span></td></tr><tr><td>Telling word senses apart</td><td><span class="na">&mdash;</span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td></tr><tr><td>Token-level tasks (tagging, QA spans)</td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td></tr><tr><td>Semantic search and RAG</td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span><span class="note">too slow as cross-encoder</span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr><tr><td>Clustering documents</td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr><tr><td>One space you can inspect and align</td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="na">&mdash;</span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td></tr><tr><td>Trusting what a cosine score means</td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="na">&mdash;</span><span class="note">anisotropic</span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="note">standardise first</span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td></tr><tr><td>Unseen and misspelled words</td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="note">FastText</span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="note">subword tokens</span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td></tr></tbody></table></div>
+  <p class="vis__cap">Filled dots: how well the camp's approach serves the need. Green: the camp that wins the row. No camp wins every row.</p></figure>
+  <figure class="vis"><span class="vis__label">What each camp would ask you first</span>
+<div class="decide"><span class="q">Is the unit of your task a word occurrence, or a whole text?</span><ul><li><span class="a">A word occurrence</span><span class="q">Does its sense change with context?</span><ul><li><span class="a">Yes</span><span class="r">The Contextualists</span></li><li><span class="a">No</span><span class="r">The Lookup Tables</span></li></ul></li><li><span class="a">A whole text</span><span class="q">Is search speed on cheap hardware the constraint?</span><ul><li><span class="a">Yes</span><span class="r">A static model trained the Sentence Embedders' way</span></li><li><span class="a">No</span><span class="r">The Sentence Embedders, transformer version</span></li></ul></li></ul></div>
+  </figure>
+  <h2><span class="num">07</span>Still confused? Good.</h2>
+  <p>This is not a verdict. The editor decides what stands.</p>
+  <ul class="pts"><li><b>If pooled BERT makes a better static table than word2vec, did static lose or just get a better teacher?</b><ul><li>The distributional hypothesis survived; only the estimator changed</li></ul></li><li><b>If under 5% of contextual variance is static, why does a static distillation work so well?</b><ul><li>Maybe most of the variance is detail that word-level benchmarks never ask about</li></ul></li><li><b>If the cone and the rogue dimensions are fixable by standardising, were they ever a real objection?</b><ul><li>Or only an objection to using raw cosine on raw vectors?</li></ul></li><li><b>If a 2025 lookup table keeps 87% of a transformer's retrieval quality at 397 times the CPU speed, when is the other 13% worth it?</b><ul><li>The answer depends on what a wrong search result costs you</li></ul></li><li><b>If ELMo lost to a bag of words on a context test, what does "contextual" actually guarantee?</b><ul><li>Only that context is available, not that it is used</li></ul></li></ul>
 
   <div class="cross">
     <span class="framing__label">Cross-debate notes</span>
     <ul>
-      <li><strong>Debate 004 (vLLM and the KV cache)</strong> is the direct consequence of this chapter. A contextual embedding is a function of the whole sequence, so the sequence has to be re-read on every step, and the cache exists because of that. Static embeddings need no cache at all, which is a fair summary of the trade the field made.</li>
-      <li><strong>Debate 002 (activations)</strong> asked what an activation function has to do, and part of the answer was about frequency. The same question appears in the anisotropy result, where the representation's usable variation is decided by the geometry of the space rather than by the capacity of the encoder.</li>
-      <li><strong>Debate 006 (radiance fields)</strong> found that a component's power is a prior rather than a capability. The same is true here: the distributional hypothesis is the prior, and contextuality is a better estimator of it rather than a different idea.</li>
+      <li><strong>Debate 004</strong> is the bill for this one. A contextual vector is a function of the whole sequence, so the sequence has to be re-read, and the KV cache exists because of that. A static table needs no cache at all.</li>
+      <li><strong>Debate 009</strong> runs on the Sentence Embedders' output. The Retrievers' index is nearest-neighbour search over sentence vectors, and the geometry problems the Skeptics found are part of why keyword search beside vectors still helps.</li>
+      <li><strong>Debate 014</strong> is the sequel. BERT won this debate for the Contextualists, and then decoder-only models took the crown from BERT itself.</li>
     </ul>
   </div>
 
-  <h2><span class="num">07</span>Open forks &mdash; your call</h2>
+  <h2><span class="num">08</span>Open forks &mdash; your call</h2>
   <p>Nothing below is decided. Each is a fork with a real trade-off, surfaced rather than guessed.</p>
   <ul class="forks">
-    <li><span class="fid">F1</span><span class="q">Is the chapter a history, a technical comparison, or a decision guide?</span><span class="tr">The three want different depths and different verdicts.</span></li>
-    <li><span class="fid">F2</span><span class="q">How much mathematics?</span> Keep the skip-gram objective and the co-occurrence factorisation as sketches, or develop negative sampling, the GloVe loss and the linear-projection reduction properly?</li>
-    <li><span class="fid">F3</span><span class="q">Do we run an experiment?</span> A small word2vec on a modest corpus, a contextual encoder on the same data, then the linear projection from contextual to static.<span class="tr">This is the experiment the chapter actually needs.</span></li>
-    <li><span class="fid">F4</span><span class="q">Does the retrieval side get its own treatment?</span> Sentence embeddings, contrastive training and the models behind vector search are where the debate is still commercially live, and they are neither of the two classic positions.</li>
-    <li><span class="fid">F5</span><span class="q">How much of the anisotropy and rogue-dimension literature?</span> It is the strongest evidence against the naive story, and it is technical enough to double the chapter's length.</li>
-    <li><span class="fid">F6</span><span class="q">Verdict policy.</span> Does a chapter whose subject has a clear practical winner still get marked settled, or does the winner not settle the argument?</li>
-    <li><span class="fid">F7</span><span class="q">Deliverable shape.</span> Same as before?</li>
+    <li><span class="fid">F1</span><span class="q">Is the chapter a history, a technical comparison, or a decision guide?</span> This draft argues it; the decision tree in section 6 is the seed of a guide.</li>
+    <li><span class="fid">F2</span><span class="q">How much mathematics?</span> Keep skip-gram, the GloVe loss and contrastive loss as sketches, or develop negative sampling and the alignment and uniformity analysis properly?</li>
+    <li><span class="fid">F3</span><span class="q">Do we run an experiment?</span> A small word2vec, a contextual encoder on the same data, then a Bommasani-style pooled table from the encoder, all scored on one word-similarity set.</li>
+    <li><span class="fid">F4</span><span class="q">Should the sentence-embedding camp get its own debate?</span> Contrastive training, MTEB and Matryoshka embeddings are where this argument is commercially live.</li>
+    <li><span class="fid">F5</span><span class="q">How much of the anisotropy literature?</span> It is the Skeptics' best evidence and it is technical enough to double the chapter.</li>
+    <li><span class="fid">F6</span><span class="q">Does the 2025 static comeback count as static?</span> Round 4 left it open on purpose.</li>
+    <li><span class="fid">F7</span><span class="q">Deliverable shape.</span> Same argued format as Debate 009?</li>
   </ul>
 
 <section class="rabbit">
@@ -267,49 +383,52 @@
     <p>Everything below is real, and grouped so you can go as deep as you want.</p>
 
     <div class="rabbit__group">
-      <h3>The static era</h3>
+      <h3>The Lookup Tables' reading list</h3>
       <ul>
-        <li>Mikolov et al. <em>Efficient estimation of word representations in vector space.</em> 2013. arXiv:1301.3781.</li>
-        <li>Mikolov et al. <em>Distributed representations of words and phrases and their compositionality.</em> NIPS 2013. arXiv:1310.4546.</li>
-        <li>Pennington, Socher, Manning. <em>GloVe: global vectors for word representation.</em> EMNLP 2014.</li>
-        <li>Bojanowski et al. <em>Enriching word vectors with subword information.</em> 2016. arXiv:1607.04606.</li>
-        <li>Levy, Goldberg. <em>Neural word embedding as implicit matrix factorization.</em> NIPS 2014. (Why word2vec and GloVe are the same thing in disguise.)</li>
+        <li>Mikolov et al. <em>Efficient estimation of word representations.</em> arXiv:1301.3781.</li>
+        <li>Mikolov et al. <em>Distributed representations of words and phrases.</em> arXiv:1310.4546.</li>
+        <li>Pennington, Socher, Manning. <em>GloVe.</em> EMNLP 2014.</li>
+        <li>Bojanowski et al. <em>Enriching word vectors with subword information.</em> arXiv:1607.04606.</li>
+        <li>Levy, Goldberg. <em>Neural word embedding as implicit matrix factorization.</em> NIPS 2014.</li>
       </ul>
     </div>
 
     <div class="rabbit__group">
-      <h3>The contextual turn</h3>
+      <h3>The Contextualists' reading list</h3>
       <ul>
-        <li>Peters et al. <em>Deep contextualized word representations.</em> NAACL 2018. arXiv:1802.05365.</li>
-        <li>Devlin et al. <em>BERT: pre-training of deep bidirectional transformers for language understanding.</em> NAACL 2019. arXiv:1810.04805.</li>
-        <li>Tenney, Das, Pavlick. <em>BERT rediscovers the classical NLP pipeline.</em> ACL 2019. arXiv:1905.05950.</li>
+        <li>Peters et al. <em>ELMo.</em> arXiv:1802.05365.</li>
+        <li>Devlin et al. <em>BERT.</em> arXiv:1810.04805.</li>
+        <li>Radford et al. <em>Improving language understanding by generative pre-training.</em> 2018.</li>
+        <li>Tenney, Das, Pavlick. <em>BERT rediscovers the classical NLP pipeline.</em> arXiv:1905.05950.</li>
       </ul>
     </div>
 
     <div class="rabbit__group">
-      <h3>How contextual is it, really</h3>
+      <h3>The Skeptics' reading list</h3>
       <ul>
-        <li>Ethayarajh. <em>How contextual are contextualized word representations?</em> EMNLP 2019. arXiv:1909.00512.</li>
-        <li>Bommasani, Davis, Cardie. <em>Interpreting pretrained contextualized representations via reductions to static embeddings.</em> ACL 2020.</li>
-        <li>Timkey, van Schijndel. <em>All bark and no bite: rogue dimensions in transformer language models.</em> EMNLP 2021. arXiv:2105.11259.</li>
+        <li>Ethayarajh. <em>How contextual are contextualized word representations?</em> arXiv:1909.00512.</li>
+        <li>Bommasani, Davis, Cardie. <em>Reductions to static embeddings.</em> ACL 2020.</li>
+        <li>Timkey, van Schijndel. <em>Rogue dimensions.</em> arXiv:2109.04404.</li>
         <li>Rogers, Kovaleva, Rumshisky. <em>A primer in BERTology.</em> TACL 2020. arXiv:2002.12327.</li>
       </ul>
     </div>
 
     <div class="rabbit__group">
-      <h3>The modern embedding stack</h3>
+      <h3>The Sentence Embedders' reading list</h3>
       <ul>
-        <li>Reimers, Gurevych. <em>Sentence-BERT.</em> EMNLP 2019. arXiv:1908.10084.</li>
-        <li>Gao, Yao, Chen. <em>SimCSE: simple contrastive learning of sentence embeddings.</em> EMNLP 2021. arXiv:2104.08821.</li>
-        <li>Muennighoff et al. <em>MTEB: massive text embedding benchmark.</em> 2022. arXiv:2210.07316.</li>
+        <li>Reimers, Gurevych. <em>Sentence-BERT.</em> arXiv:1908.10084.</li>
+        <li>Gao, Yao, Chen. <em>SimCSE.</em> arXiv:2104.08821.</li>
+        <li>Muennighoff et al. <em>MTEB.</em> arXiv:2210.07316.</li>
+        <li>Aarsen. <em>Static embedding models with Sentence Transformers.</em> Hugging Face, 2025.</li>
       </ul>
     </div>
 
     <div class="rabbit__group">
-      <h3>Code</h3>
+      <h3>The arguments that confuse everyone</h3>
       <ul>
-        <li><code>gensim</code> for word2vec, GloVe and FastText.</li>
-        <li><code>transformers</code> and <code>sentence-transformers</code> for the contextual side.</li>
+        <li>Pilehvar, Camacho-Collados. <em>WiC.</em> arXiv:1808.09121.</li>
+        <li>Nissim, van Noord, van der Goot. <em>Fair is better than sensational.</em> arXiv:1905.09866.</li>
+        <li>The <code>gensim</code> and <code>sentence-transformers</code> libraries, for running both camps side by side.</li>
       </ul>
     </div>
   </section>
@@ -317,7 +436,7 @@
 </main>
 
 <footer>
-  <span>artificial intelligence exploration &middot; Issue 007 &middot; Draft 0.1</span>
+  <span>artificial intelligence exploration &middot; Issue 007 &middot; Draft 0.2</span>
   <span>Direction set by the editor &middot; <a href="https://github.com/TheQMLGuy/theqmlguy.github.io/tree/main/artificial-intelligence-exploration">source on GitHub</a></span>
 </footer>
 

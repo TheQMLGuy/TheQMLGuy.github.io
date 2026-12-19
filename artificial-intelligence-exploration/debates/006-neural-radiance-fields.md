@@ -1,136 +1,398 @@
-# Debate 006 — What are neural radiance fields?
+# Debate 006 — How should a machine store a 3D scene?
 
-**Status:** open — draft 0.1
+**Status:** open — draft 0.2
 **Opened:** 2026-10-28
 **Editor:** Divyansh Tripathi
 **Written by:** AI assistant
-**Framing as asked:** "what are neural radiance fields?"
+**Deck:** In 2020 a small network learned a whole 3D scene from photos alone. Within three years one rival deleted the network, another deleted the field, and a third deleted the per-scene training. Each still claims the crown.
+**Category:** 3D vision
+**Framing as asked:** "what are neural radiance fields?", argued as the fight over what a 3D scene representation should be
 
 ---
 
-## 0. Framing: the name is a description of a function, not of a system
+## 0. The motion: what should a 3D scene be, inside a computer?
 
-The phrase reads as though it names a thing you could point at, and it is more precise than that in one respect and less precise in another. The precise part is the word field. A radiance field is a function on space: give it a point in three dimensions and a direction, and it returns the colour of the light arriving from that direction at that point, together with a density saying how much material sits there. The imprecise part is neural, because the most influential successor to the original model has no neural network in it at all, and the most popular one today has no field either.
+::: lanes
+title: The four camps
+The Field Purists | NeRF, Mip-NeRF 360, Zip-NeRF || "A scene is a continuous function. Query it anywhere."
+The Grid Builders | Instant-NGP, Plenoxels, TensoRF || "The network was never the point. Store the scene in a lookup table."
+The Splatters | 3D Gaussian Splatting || "Millions of blobs, rasterised. Real time beats elegance."
+The Feed-Forwarders | pixelNeRF, LRM, pixelSplat, VGGT || "Hours per scene is a demo. Learn every scene at once."
+caption: All four render the same way at the end: blend colours along each camera ray. They fight over what sits behind that ray.
+:::
 
-So the honest framing is that a neural radiance field is a way of representing a scene as a continuous function, plus a way of turning that function into pixels, plus a training procedure that recovers the function from photographs alone. Those three parts are separable, and nearly every argument in the literature is about which of them was doing the work.
-
-A second framing choice matters as well, which is whether the subject is the model or the task. As a model it is a specific multilayer perceptron with a specific input encoding. As a task it is novel view synthesis from posed images, which is much older than the name and still exists independently of it.
-
----
-
-## 1. The model, in one paragraph and one equation
-
-The original model, from Mildenhall and colleagues in 2020, is a multilayer perceptron with five inputs and four outputs. The inputs are the position, three coordinates in space, and a viewing direction, two angles. The outputs are a density, which is a single non-negative number, and a colour, three numbers. Written compactly, the network is
-
-    F(x, y, z, theta, phi)  ->  (sigma, r, g, b)
-
-with one deliberate restriction: the density depends only on position, while the colour depends on both position and direction. That restriction is the model's central physical commitment. Density is a property of matter, so it must be the same from every angle, and a point in space cannot be solid when viewed from the left and empty when viewed from the right. Colour is allowed to change with direction, which is what lets the model represent specular highlights and reflections. Multi-view consistency is therefore enforced by the architecture rather than by a loss term.
-
----
-
-## 2. Turning the function into pixels
-
-A photograph is a measurement of light arriving along rays, so the model is rendered by integrating along a ray. For a camera ray r(t) = o + t.d, the colour is
-
-    C(r) = integral of  T(t) . sigma(r(t)) . c(r(t), d)  dt
-
-where T(t), the transmittance, is the exponential of the negative integral of density from the camera to t, so it says how much light survives the trip. That is classical volume rendering, and it has an exact discrete form once the ray is cut into intervals.
-
-The practical version does not integrate exactly. It samples the ray, evaluates the network at each sample, and applies the quadrature rule that the original paper derives, which is exact for a piecewise-constant density and colour. Sampling uniformly along the whole ray would waste nearly all its budget on empty space, so the model is trained in two passes: a coarse network on stratified uniform samples, then a fine network on samples drawn from the coarse network's own density distribution. That hierarchical scheme is why the architecture is often written as two networks, and it is one of the three or four decisions that made the thing work at all.
-
-The training signal is then embarrassingly simple. There is no 3D supervision, no depth, no mesh, no point cloud. The loss is the squared difference between rendered and observed pixel colours, summed over rays sampled from a set of photographs whose camera poses are already known. A three-dimensional model is learned from two-dimensional supervision, and this is the fact that most reliably surprises people when they first meet the idea.
+- **What a neural radiance field is, in one line**
+  - A function from a point in space and a viewing direction to a density and a colour, trained so that rendered pixels match real photos
+- **What all four camps share**
+  - Input: photographs with known camera poses
+  - Loss: the difference between rendered and real pixel colours
+  - No 3D labels anywhere: the 3D scene is learned from 2D pictures
+- **What they fight about**
+  - Speed, memory, quality, and whether you should optimise each scene from scratch at all
 
 ---
 
-## 3. Why it worked: the positional encoding
+## 1. The weapons each camp brings
 
-The part that is easy to skip and impossible to omit is the input encoding. A multilayer perceptron given raw coordinates is strongly biased toward smooth, low-frequency functions, so it fits the overall colour gradient of a scene and misses the fine detail. The fix is to lift each coordinate into a set of sinusoids before it enters the network,
+::: flow
+title: The Field Purists' weapon: a neural radiance field
+Point (x, y, z) + direction -> Sinusoidal encoding :: 10 frequencies for position -> *MLP* -> Density + colour :: density ignores direction -> Integrate along the ray -> Pixel
+:::
 
-    gamma(p) = ( sin(2^k pi p), cos(2^k pi p) )  for k = 0 ... L-1
+::: flow
+title: The Grid Builders' weapon: parameters in a table
+Point -> Look up nearby corners in *multiresolution hash grids* :: or voxels, or tensor factors -> Tiny MLP or none -> Density + colour -> Same ray rendering
+:::
 
-with L of 10 for position and 4 for direction in the original. This maps a scalar into twenty numbers, and it is the same construction the transformer uses for token positions, arrived at independently and for a related reason. The effect is that a small change in position becomes a large change in the input vector, so the network can represent high frequencies without needing enormous weights. Removing this encoding costs more quality than almost any other single change, which is worth remembering because it means the neural network was never the interesting part of the representation.
+::: flow
+title: The Splatters' weapon: 3D Gaussian Splatting
+Structure-from-motion points -> Turn each into a *3D Gaussian* :: position, shape, opacity, colour -> Project to screen and sort -> Alpha-blend :: rasterised, no ray marching -> Grow, split, prune during training
+:::
 
-The numbers, for calibration. The original model trained for 100,000 to 300,000 iterations, taking one to two days on a single V100, per scene. On the synthetic dataset of eight rendered objects it reached about 31.85 dB peak signal-to-noise ratio. On real forward-facing scenes, with 20 to 62 photographs each, it was qualitatively better than everything before it, and the improvement was large enough that the comparisons looked like a category error rather than a ranking.
+::: flow
+title: The Feed-Forwarders' weapon: a learned prior
+Millions of objects or scenes -> Train one big network -> New photos in :: one, a few, or hundreds -> *One forward pass* -> 3D out :: a field, Gaussians, or cameras + depth
+:::
 
----
+- **NeRF:** Mildenhall and colleagues, ECCV 2020; 100 to 300 thousand iterations, about one to two days per scene on one V100
+- **Instant-NGP:** Müller and colleagues, 2022; multiresolution hash encoding; **Plenoxels** (2022) used no neural network at all
+- **3D Gaussian Splatting:** Kerbl and colleagues, SIGGRAPH 2023; 1 to 5 million Gaussians per scene
+- **Feed-forward:** pixelNeRF (2021), LRM (2023), VGGT (CVPR 2025 best paper)
 
-## 4. The debates
-
-The first is whether this is a representation or a renderer. The evidence for the renderer reading is that you can delete the network and keep the result. Plenoxels replaced the multilayer perceptron with a voxel grid of spherical harmonics and kept the volume-rendering loss, training in minutes without any neural network. TensoRF factorised the grid into tensors and did the same. Instant-NGP replaced the input encoding with a multiresolution hash table and cut training from days to seconds or minutes, at equal or better quality. Each of these kept the loss and the renderer and discarded the network, which suggests that the essential contribution was the differentiable volume-rendering formulation, not the multilayer perceptron. The evidence for the representation reading is that the function it learns is genuinely continuous and genuinely three-dimensional, so you can query it anywhere, which a voxel grid cannot do without interpolation.
-
-The second is implicit against explicit, and this is the live one. In 2023, 3D Gaussian splatting represented a scene as a few million anisotropic Gaussian blobs with opacity and colour, rendered by rasterisation rather than by ray marching, and reached real-time frame rates at 1080p with training in minutes. Against that, a per-scene multilayer perceptron that needs a day and a fast GPU looks like a research artefact. The counter-argument is that splatting inherits the NeRF pipeline wholesale, meaning the posed images, the photometric loss and the structure-from-motion initialisation, and that it degrades differently, since an explicit set of blobs has no notion of an unobserved region and no compact prior over what a scene is. Whether the field model is dead or merely one point on a curve is genuinely unsettled.
-
-The third is per-scene optimisation against generalisation. The original model fits one scene and one scene only, and needs hours to do it. A family of follow-ups, including pixelNeRF and IBRNet, made the reconstruction a function of the input images and produced novel views of unseen scenes in a forward pass. By 2024 the large reconstruction models were producing a usable asset from a single image in seconds. If generalisation is the goal, then the per-scene version was a proof of concept rather than a product, and the interesting question moved.
-
-The fourth is whether the camera poses are part of the problem. Almost all of this work assumes poses known in advance, usually from a structure-from-motion pipeline like COLMAP, which itself fails on textureless surfaces and on scenes with little parallax. Pose-free variants exist, including BARF and NeRF--, and they work, but they are more fragile and they are not the default. The hidden dependency is worth stating plainly, because a method that appears to reconstruct a scene from photographs is really reconstructing it from photographs plus a solved camera trajectory.
-
-The fifth is whether a radiance field understands anything. It has no semantics, no object identity, no physics and no notion of a surface, only density. It cannot tell you that the thing on the left is a chair, and it cannot be lit differently after the fact. Semantic and panoptic extensions bolt labels onto the field, and inverse-rendering extensions bolt on materials and lights, but the base object is a view-synthesis model and calling it a scene representation is already a slight overreach.
-
-The sixth is cost, and it is the one that decided the field's direction. Training a NeRF is memory-bound in the same way that inference is memory-bound in the serving chapter, and the fixes were the same kind of fix, meaning caching and restructuring rather than more arithmetic. Hash grids won because they traded memory for speed in a way the hardware liked. Splatting won because rasterisation is what the hardware is actually built for. The lesson repeats: the winning representation was not the most elegant one, it was the one that matched the machine.
-
----
-
-## 5. What the evidence, read together, suggests
-
-This is a reading, not a verdict. The editor decides what stands.
-
-The technical answer is that a neural radiance field is a continuous function from position and direction to density and colour, trained only on posed photographs by making a differentiable volume renderer agree with them. The historically accurate answer is that the idea, rather than the network, was the contribution: differentiable volume rendering as a training signal for a 3D representation, with the sinusoidal encoding making a small network able to hold high frequencies.
-
-What makes the debate worth keeping open is that each of the three parts has since been replaced in a different direction. The network was replaced by hash grids and voxel tensors. The field was replaced by explicit primitives. The per-scene fit was replaced by feed-forward reconstruction. The loss survived all three, and it is the part nobody argues about, which is usually a sign that it was the load-bearing part.
+> Tangent: NeRF's input encoding, sines and cosines at doubling frequencies, is the same construction transformers use for token positions. Tancik and colleagues (2020) showed why it works: without it, a network given raw coordinates can only learn smooth, blurry functions.
 
 ---
 
-## 6. Open forks — your call
+## 2. Round 1: opening statements
 
-**F1. Which is the chapter about?** The model as published, the rendering formulation, or the task of novel view synthesis? The three want different depths.
+::: argue
+side: left
+camp: The Field Purists
+claim: We turned photographs into a 3D scene with no 3D data at all, and beat everything that came before by a mile.
++ NeRF on realistic synthetic scenes: **31.01 dB** peak signal-to-noise ratio, against 24.88 for LLFF and 22.26 for SRN, the prior bests
++ A continuous function: query any point, at any resolution, no grid to snap to
++ Mip-NeRF 360 stores a whole unbounded scene in **8.6 MB**
++ Density depends only on position, so every view must agree on where matter is. Consistency is built into the architecture.
+:::
 
-**F2. How much of the mathematics?** Keep the rendering integral and the encoding as they are, or derive the quadrature rule, the transmittance recursion, and the way the two-pass sampling weights are computed?
+::: bars
+title: The Field Purists' leap, realistic synthetic scenes
+caption: Peak signal-to-noise ratio in dB, higher is better. Mildenhall et al. 2020, Table 1.
+*NeRF | 31.01 | 31.01 dB
+Neural Volumes | 26.05 | 26.05 dB
+LLFF | 24.88 | 24.88 dB
+SRN | 22.26 | 22.26 dB
+:::
 
-**F3. Do we run an experiment?** A tiny NeRF on a synthetic scene, implemented in a page or two of PyTorch, trained for a few minutes, is genuinely within reach and would make the encoding argument empirical. The alternative is a comparison of the encoding against no encoding, which is the cheapest version of the central ablation.
+::: argue
+side: right
+camp: The Grid Builders
+claim: Delete the network and nothing breaks. That tells you what NeRF's real contribution was.
++ Plenoxels: a voxel grid with no neural network, optimised **two orders of magnitude faster** than NeRF with no loss in visual quality
++ Instant-NGP: training in **seconds**, rendering in tens of milliseconds at 1920×1080
++ The thing that survived was the differentiable renderer and the loss, not the MLP
+:::
 
-**F4. Does Gaussian splatting get its own chapter?** It is now the default in practice, it is a different mathematical object, and it may deserve separate treatment rather than a section.
+::: argue
+side: left
+camp: The Splatters
+claim: A representation you can't look at in real time isn't a representation. It's a research result.
++ First method to reach real-time (**30+ frames per second**) at 1080p on full unbounded scenes (Kerbl, 2023)
++ On the Mip-NeRF 360 scenes: **134 fps** against Mip-NeRF 360's 0.06, at nearly the same quality (27.21 vs 27.69 dB)
++ Training in 41 minutes instead of 48 hours
++ Explicit blobs can be selected, moved and deleted, which a weight matrix can't
+:::
 
-**F5. How far into the applied territory?** Robotics, autonomous driving, and street-scale reconstruction are where the money is, and they bring different constraints, meaning dynamic scenes, unknown poses, and real-time budgets.
+::: argue
+side: right
+camp: The Feed-Forwarders
+claim: All three of you optimise one scene from scratch. That's like training a new model for every photo.
++ LRM (Hong, 2023): a 3D object from **one image in 5 seconds**, using a 500-million-parameter transformer trained on about 1 million objects
++ VGGT (Wang, 2025): cameras, depth maps and point maps from one to hundreds of views in **under one second**
++ A learned prior can guess the back of an object it never saw. A per-scene fit cannot.
+:::
 
-**F6. Verdict policy.** Same as before?
+::: bars
+title: Rendering speed on the Mip-NeRF 360 scenes
+caption: Frames per second, higher is better. Kerbl et al. 2023, Table 1.
+*3D Gaussian Splatting, 30K iterations | 134 | 134 fps
+Instant-NGP, big | 9.43 | 9.43 fps
+Plenoxels | 6.79 | 6.79 fps
+Mip-NeRF 360 | 0.06 | 0.06 fps
+:::
 
-**F7. Deliverable shape.** Same as before?
+---
+
+## 3. Round 2: the attacks
+
+::: round
+The Grid Builders attack the Field Purists
+:::
+
+::: argue
+side: right
+camp: The Grid Builders
+target: The Field Purists
+claim: Your MLP was the slowest part of your own method.
++ Every pixel needs dozens to hundreds of samples along its ray, and every sample is a full network evaluation
++ NeRF took one to two days per scene on a V100; Instant-NGP brought the same job to seconds
++ The hash grid holds the detail; the network left over is tiny
+:::
+
+::: bars
+title: Training time on the Mip-NeRF 360 scenes
+caption: Minutes per scene, lower is better. Kerbl et al. 2023, Table 1. Mip-NeRF 360 is 48 hours.
+Mip-NeRF 360 | 2880 | 48 h
+3D Gaussian Splatting, 30K | 41.6 | 41.6 min
+Plenoxels | 25.8 | 25.8 min
+*Instant-NGP, base | 5.6 | 5.6 min
+:::
+
+::: round
+The Field Purists attack the Splatters
+:::
+
+::: argue
+side: left
+camp: The Field Purists
+target: The Splatters
+claim: You bought speed with memory, and you still didn't beat us on quality.
++ On the Mip-NeRF 360 scenes, Gaussian Splatting needs **734 MB** per scene against Mip-NeRF 360's 8.6 MB
++ Mip-NeRF 360 still had the higher peak signal-to-noise ratio there: 27.69 against 27.21
++ Gaussians alias when you zoom; a whole follow-up (Mip-Splatting, 2024) exists to fix it
+:::
+
+::: versus
+title: Memory vs speed on the same scenes
+@ Mip-NeRF 360 (field)
++ 8.6 MB per scene
++ Highest PSNR in the table, 27.69 dB
+- 48 hours to train
+- 0.06 frames per second
+@ Gaussian Splatting (explicit)
++ 134 frames per second
++ 41 minutes to train
+- 734 MB per scene
+- 27.21 dB, slightly lower
+:::
+
+::: round
+The Feed-Forwarders attack everyone
+:::
+
+::: argue
+side: mid
+camp: The Feed-Forwarders
+target: All three other camps
+claim: Your "photos only" claim hides a whole second system.
++ Every per-scene method needs camera poses first, usually from a structure-from-motion tool such as COLMAP
++ Gaussian Splatting even starts from COLMAP's sparse points
++ Structure-from-motion fails on blank walls, shiny surfaces and little camera motion; when it fails, all three of you fail
++ VGGT predicts the cameras itself, in a single forward pass
+:::
+
+---
+
+## 4. Round 3: rebuttals
+
+::: argue
+side: left
+camp: The Field Purists
+claim: Every camp that beat us kept our renderer, our loss and our encoding idea.
++ Instant-NGP's hash grid is a learned version of our positional encoding
++ Gaussian Splatting trains on a photometric loss through the same image formation model as ours; its paper says the blend is the same
++ Zip-NeRF (2023) folded hash grids into the field and kept the anti-aliasing, so the line continues
+:::
+
+::: argue
+side: right
+camp: The Splatters
+claim: Our quick version already matches the grids' quality at seventeen times the frame rate.
+:::
+
+::: bars
+title: The Splatters' answer: same quality, very different speed
+caption: Mip-NeRF 360 scenes, Kerbl et al. 2023, Table 1. PSNR shown in the label text; bar length is frames per second.
+*Gaussian Splatting, 7K iterations, 6 min 25 s | 160 | 160 fps at 25.60 dB
+Instant-NGP big, 7 min 30 s | 9.43 | 9.43 fps at 25.59 dB
+:::
+
+::: argue
+side: left
+camp: The Grid Builders
+claim: The Splatters proved our point. The winning move was matching the hardware.
++ Hash lookups are what GPUs do well; rasterisation is what GPUs were built for
++ Both won by moving fewer bytes and doing simpler work per sample, not by being more elegant
+:::
+
+::: argue
+side: right
+camp: The Feed-Forwarders
+claim: A prior is the only thing that works with too few photos.
++ NeRF's own ablation: with 25 images instead of 100, quality drops from 31.01 to **27.78 dB**
++ pixelNeRF (2021) was built to render new views from one or a few images, which per-scene fitting can't
++ pixelSplat (2024) predicts Gaussians directly from image pairs, so the fast representation comes with a prior
+:::
+
+---
+
+## 5. Round 4: the arguments that confuse everyone
+
+::: argue
+side: mid
+camp: The ablation nobody quotes
+claim: NeRF's most famous trick is not its most important part.
++ The positional encoding gets the credit for NeRF's sharpness
++ In the original ablation, removing view dependence hurts more than removing the encoding
++ So the part that models shiny, angle-dependent colour mattered more than the part everyone teaches
+:::
+
+::: bars
+title: NeRF's own ablation, realistic synthetic scenes
+caption: PSNR in dB, higher is better. Mildenhall et al. 2020, Table 2.
+*Complete model | 31.01 | 31.01
+No hierarchical sampling | 30.06 | 30.06
+No positional encoding | 28.77 | 28.77
+No view dependence | 27.66 | 27.66
+None of the three | 26.67 | 26.67
+:::
+
+::: argue
+side: mid
+camp: The 1990 revolution
+claim: The 2023 breakthrough ran on a 1990 rendering idea.
++ Splatting was introduced by Westover in 1990; elliptical weighted average splatting came from Zwicker and colleagues in 2001
++ Kerbl's contribution was making those splats differentiable and optimising them from photos
++ So is Gaussian Splatting the newest camp, or the oldest?
+:::
+
+::: argue
+side: mid
+camp: The camps are merging
+claim: The Feed-Forwarders now output the Splatters' blobs, and the Field Purists now use the Grid Builders' tables.
++ pixelSplat and later large reconstruction models predict Gaussians in one pass
++ Zip-NeRF is a field built on hash grids
++ If every camp uses every other camp's parts, which one is "the" representation?
+:::
+
+::: lanes
+title: Where the lines blurred
+Field ↔ grid | Zip-NeRF, Instant-NGP || A field stored in a table is still a field, or still a table.
+Field ↔ splats | one image model || Ray integration and alpha-blended splats compute the same blend.
+Per-scene ↔ prior | pixelSplat, VGGT || Fast explicit output and learned priors are now one system.
+:::
+
+---
+
+## 6. The scoreboard: every camp wins somewhere
+
+::: matrix
+title: Where each camp's argument lands
+Need | Field Purists | Grid Builders | Splatters | Feed-Forwarders
+Real-time viewing | 0 | 1 | 3! | 2 ~ if it outputs splats
+Fast training per scene | 0 | 3! | 2 | 3! ~ no per-scene training
+Small file per scene | 3! | 2 | 0 | 2
+Top quality from many photos | 3! | 2 | 3 | 1
+One or a few photos | 0 | 0 | 0 | 3!
+No known camera poses | 1 | 0 | 0 | 3!
+Editing the scene by hand | 0 | 1 | 3! | 1
+Smooth zoom, no aliasing | 3! ~ Mip-NeRF line | 2 | 1 ~ needs fixes | 1
+caption: Filled dots: how well the camp's representation fits the need. Green: the winner of the row. Quality and memory from Kerbl et al. 2023, Table 1.
+:::
+
+::: decide
+title: Which camp for your scene?
+How many photos, and how soon do you need to see it?
+- One or a few photos -> Feed-Forwarders
+- Many photos, must view in real time -> Splatters
+- Many photos, smallest file, best quality -> Field Purists
+- Many photos, need it trained in minutes -> Grid Builders
+:::
+
+---
+
+## 7. Still confused? Good.
+
+This is not a verdict. The editor decides what stands.
+
+- **If you can delete the network and keep the result, is it still a neural radiance field?**
+  - Plenoxels' own title says "without neural networks". Is the name now wrong?
+- **If Gaussian Splatting has no field, why does it compute the same blend along each ray?**
+  - Is "implicit vs explicit" a real divide, or just a storage choice?
+- **If feed-forward models predict poses and 3D in one pass, are per-scene methods finished?**
+  - Or do they become the refinement step after the first guess?
+- **If view dependence mattered more than positional encoding, why does everyone teach the encoding?**
+  - Is it the more transferable idea, or just the more surprising one?
+- **If the winners all matched the hardware, is the best representation decided by GPUs?**
+  - Debate 004 found the same thing about serving language models
+
+---
+
+## 8. Open forks — your call
+
+**F1. Which camp gets the deep dive?** The field and its rendering integral, hash grids, splatting, or feed-forward reconstruction.
+
+**F2. How much mathematics?** The volume rendering integral, its quadrature, transmittance and the Gaussian projection could each get a worked page.
+
+**F3. Do we run an experiment?** A tiny NeRF with and without positional encoding, and with and without view dependence, to reproduce the ablation that confuses everyone.
+
+**F4. Does Gaussian Splatting get its own debate?** It is now the default in practice and has its own internal fights about memory, aliasing and compression.
+
+**F5. How far into applications?** Robotics, driving and city-scale capture bring moving scenes, unknown poses and real-time budgets.
+
+**F6. Do semantics belong here?** None of the four camps knows what an object is; label-carrying fields are a separate line.
+
+**F7. Deliverable shape.** Keep this argued format, matching Debate 009?
 
 ---
 
 ## Cross-debate notes
 
-Debate 003 asked whether a convolution is the right prior for a time series, and found that a component's power is a prior rather than a capability. The same question appears here in a sharper form, since the positional encoding is a prior over frequency content and the density-is-view-independent restriction is a prior over physics, and both do more work than the network does.
+Debate 004 found that serving language models is limited by bytes moved, not arithmetic done. The Grid Builders and the Splatters won here for the same reason: hash lookups and rasterisation move fewer bytes per pixel than evaluating an MLP hundreds of times per ray.
 
-Debate 004 found that the binding constraint in serving is memory bandwidth rather than arithmetic, and the radiance field literature reached the same conclusion from the other end: hash grids, voxel tensors and rasterised splats all won by moving fewer bytes, not by computing less.
+Debate 002 asked which functions a network can easily represent. NeRF's positional encoding is that question answered on purpose: a network's reach into high frequencies depends on its inputs before it depends on its depth.
 
-Debate 002 asked why tanh and not a polynomial, and the answer there was partly about frequency. The positional encoding is the same insight used deliberately, which is that a network's ability to represent high frequencies is a property of its inputs before it is a property of its depth.
+Debate 003 found that a component's power is often a prior, not a capability. The Feed-Forwarders' whole case is that a learned prior over scenes beats any per-scene fit when photos are few.
 
 ---
 
 ## Sources (plain text)
 
-Mildenhall, Srinivasan, Tancik, Barron, Ramamoorthi, Ng. *NeRF: Representing scenes as neural radiance fields for view synthesis.* ECCV 2020. arXiv:2003.08934.
+Mildenhall, Srinivasan, Tancik, Barron, Ramamoorthi, Ng. *NeRF: representing scenes as neural radiance fields for view synthesis.* ECCV 2020. arXiv:2003.08934.
 
-Barron, Mildenhall, Tancik, Hedman, Martin-Brualla, Srinivasan. *Mip-NeRF: A multiscale representation for anti-aliasing neural radiance fields.* ICCV 2021. arXiv:2103.13415.
+Tancik et al. *Fourier features let networks learn high frequency functions in low dimensional domains.* NeurIPS 2020. arXiv:2006.10739.
 
-Barron, Mildenhall, Verbin, Srinivasan, Hedman. *Mip-NeRF 360.* CVPR 2022. arXiv:2111.12077.
+Barron et al. *Mip-NeRF.* ICCV 2021. arXiv:2103.13415.
 
-Martin-Brualla et al. *NeRF in the Wild.* CVPR 2021. arXiv:2008.02268.
+Barron et al. *Mip-NeRF 360.* CVPR 2022. arXiv:2111.12077.
 
-Müller, Evans, Schied, Keller. *Instant neural graphics primitives with a multiresolution hash encoding.* ACM TOG, 2022. arXiv:2201.05989.
+Barron et al. *Zip-NeRF: anti-aliased grid-based neural radiance fields.* ICCV 2023. arXiv:2304.06706.
 
-Fridovich-Keil et al. *Plenoxels: radiance fields without neural networks.* CVPR 2022. arXiv:2112.05131.
+Müller, Evans, Schied, Keller. *Instant neural graphics primitives with a multiresolution hash encoding.* ACM TOG (SIGGRAPH) 2022. arXiv:2201.05989.
+
+Fridovich-Keil, Yu et al. *Plenoxels: radiance fields without neural networks.* CVPR 2022. arXiv:2112.05131.
 
 Chen et al. *TensoRF: tensorial radiance fields.* ECCV 2022. arXiv:2203.09517.
 
-Kerbl, Kopanas, Leimkuehler, Drettakis. *3D Gaussian splatting for real-time radiance field rendering.* ACM TOG, SIGGRAPH 2023. arXiv:2308.04079.
+Kerbl, Kopanas, Leimkühler, Drettakis. *3D Gaussian splatting for real-time radiance field rendering.* ACM TOG (SIGGRAPH) 2023. arXiv:2308.04079.
+
+Yu et al. *Mip-Splatting: alias-free 3D Gaussian splatting.* CVPR 2024. arXiv:2311.16493.
+
+Westover. *Footprint evaluation for volume rendering.* SIGGRAPH 1990.
+
+Zwicker, Pfister, van Baar, Gross. *EWA volume splatting.* IEEE Visualization 2001.
 
 Yu et al. *pixelNeRF: neural radiance fields from one or few images.* CVPR 2021. arXiv:2012.02190.
 
-Lin et al. *BARF: bundle-adjusting neural radiance fields.* ICCV 2021. arXiv:2104.06405.
+Hong et al. *LRM: large reconstruction model for single image to 3D.* ICLR 2024. arXiv:2311.04400.
 
-Tancik et al. *Fourier features let networks learn high frequency functions in low dimensional domains.* NeurIPS 2020. arXiv:2006.10739.
+Charatan, Li, Tagliasacchi, Sitzmann. *pixelSplat: 3D Gaussian splats from image pairs for scalable generalizable 3D reconstruction.* CVPR 2024. arXiv:2312.12337.
+
+Wang et al. *VGGT: visual geometry grounded transformer.* CVPR 2025. arXiv:2503.11651.
+
+Schönberger, Frahm. *Structure-from-motion revisited (COLMAP).* CVPR 2016.
+
+Lin et al. *BARF: bundle-adjusting neural radiance fields.* ICCV 2021. arXiv:2104.06405.
 
 ---
 
@@ -138,33 +400,37 @@ Tancik et al. *Fourier features let networks learn high frequency functions in l
 
 Everything below is real, and grouped so you can go as deep as you want.
 
-**The original and its direct line**
-- Mildenhall et al. *NeRF.* ECCV 2020. arXiv:2003.08934.
-- Barron et al. *Mip-NeRF.* ICCV 2021. arXiv:2103.13415.
-- Barron et al. *Mip-NeRF 360.* CVPR 2022. arXiv:2111.12077.
-- Barron et al. *Zip-NeRF: anti-aliased grid-based neural radiance fields.* ICCV 2023. arXiv:2304.06706.
+**The Field Purists' reading list**
+- Mildenhall et al. *NeRF.* arXiv:2003.08934.
+- Tancik et al. *Fourier features.* arXiv:2006.10739.
+- Barron et al. *Mip-NeRF 360.* arXiv:2111.12077.
+- Martin-Brualla et al. *NeRF in the Wild.* CVPR 2021. arXiv:2008.02268.
 
-**Speed and the death of the multilayer perceptron**
-- Müller et al. *Instant neural graphics primitives.* 2022. arXiv:2201.05989.
-- Fridovich-Keil et al. *Plenoxels.* CVPR 2022. arXiv:2112.05131.
-- Chen et al. *TensoRF.* ECCV 2022. arXiv:2203.09517.
-- Reiser et al. *Merkat: merging spatial data structures for neural fields.* 2023.
+**The Grid Builders' reading list**
+- Müller et al. *Instant neural graphics primitives.* arXiv:2201.05989.
+- Fridovich-Keil et al. *Plenoxels.* arXiv:2112.05131.
+- Chen et al. *TensoRF.* arXiv:2203.09517.
+- Reiser et al. *MERF: memory-efficient radiance fields for real-time view synthesis in unbounded scenes.* SIGGRAPH 2023. arXiv:2302.12249.
 
-**Explicit representations**
-- Kerbl et al. *3D Gaussian splatting.* SIGGRAPH 2023. arXiv:2308.04079.
-- Yu et al. *Mip-Splatting.* CVPR 2024. arXiv:2311.16493.
-- Chen, Lee. *3D Gaussian splatting as Markov chain Monte Carlo.* NeurIPS 2024. arXiv:2404.09591.
+**The Splatters' reading list**
+- Kerbl et al. *3D Gaussian splatting.* arXiv:2308.04079.
+- Yu et al. *Mip-Splatting.* arXiv:2311.16493.
+- Kheradmand et al. *3D Gaussian splatting as Markov chain Monte Carlo.* NeurIPS 2024. arXiv:2404.09591.
+- Zwicker et al. *EWA volume splatting.* 2001.
 
-**Poses, dynamics and generalisation**
-- Lin et al. *BARF.* ICCV 2021. arXiv:2104.06405.
-- Wang et al. *NeRF--: neural radiance fields without known camera parameters.* 2021. arXiv:2102.07064.
-- Yu et al. *pixelNeRF.* CVPR 2021. arXiv:2012.02190.
-- Wang et al. *NeRFDiff / LRM: large reconstruction model for single image to 3D.* 2023. arXiv:2311.04400.
+**The Feed-Forwarders' reading list**
+- Yu et al. *pixelNeRF.* arXiv:2012.02190.
+- Wang et al. *IBRNet: learning multi-view image-based rendering.* CVPR 2021. arXiv:2102.13090.
+- Hong et al. *LRM.* arXiv:2311.04400.
+- Charatan et al. *pixelSplat.* arXiv:2312.12337.
+- Wang et al. *DUSt3R: geometric 3D vision made easy.* CVPR 2024. arXiv:2312.14132.
+- Wang et al. *VGGT.* arXiv:2503.11651.
 
-**Applications and systems**
-- Tancik et al. *Nerfstudio: a modular framework for neural radiance field development.* SIGGRAPH 2023. arXiv:2302.04264.
-- Tancik et al. *Block-NeRF: scalable large scene neural view synthesis.* CVPR 2022. arXiv:2202.05240.
-- Mildenhall et al. *Local light field fusion*, and the LLFF dataset the original paper evaluates on.
+**The arguments that confuse everyone**
+- Mildenhall et al. *NeRF*, Table 2 (the ablation).
+- Westover. *Footprint evaluation for volume rendering.* 1990.
+- Barron et al. *Zip-NeRF.* arXiv:2304.06706.
+- Lin et al. *BARF.* arXiv:2104.06405; Wang et al. *NeRF--.* arXiv:2102.07064.
 
 **Code**
-- `nerfstudio-project/nerfstudio`, `NVlabs/instant-ngp`, `graphdeco-inria/gaussian-splatting`, and the original `bmild/nerf` in TensorFlow.
+- `nerfstudio-project/nerfstudio` (Tancik et al., SIGGRAPH 2023, arXiv:2302.04264), `NVlabs/instant-ngp`, `graphdeco-inria/gaussian-splatting`, and the original `bmild/nerf`.

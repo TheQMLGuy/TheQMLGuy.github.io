@@ -1,116 +1,341 @@
-# Debate 005 — What are deep belief networks?
+# Debate 005 — Deep belief networks: breakthrough or scaffolding?
 
-**Status:** open — draft 0.1
+**Status:** open — draft 0.2
 **Opened:** 2026-10-28
 **Editor:** Divyansh Tripathi
 **Written by:** AI assistant
-**Framing as asked:** "what are deep belief networks?"
+**Deck:** In 2006 a stack of Boltzmann machines made deep networks trainable, and by 2013 almost nobody used one. Four camps fight over who really ended the shallow era, and the one that lost the argument keeps coming back.
+**Category:** Deep learning history
+**Framing as asked:** "what are deep belief networks?", argued as the fight over what actually made deep learning work
 
 ---
 
-## 0. Framing: the name covers three things at once
+## 0. The motion: what actually broke the depth barrier?
 
-The question sounds like it wants a definition, and the honest answer is that "deep belief network" names three things which are not the same age and did not have the same fate. It names a **model**: a stack of layers in which the top is undirected and the rest are directed, so the whole object is a generative model of the data. It names a **training algorithm**: greedy layer-wise unsupervised pretraining, one layer at a time, followed by a discriminative fine-tune. And it names a **moment**, roughly 2006 to 2012, when that algorithm was the only known way to train a network with more than two hidden layers, and the field turned back toward depth because of it.
+::: lanes
+title: The four camps
+The Pretrainers | DBNs, RBMs, layer-wise training || "Hinton 2006 unlocked depth. Everything after runs our recipe."
+The Plumbers | ReLU, initialisation, dropout, better optimisers || "It was never the pretraining. It was the plumbing."
+The Scalers | GPUs, ImageNet, big labelled data || "Give plain backprop enough compute and data and the tricks vanish."
+The Energy Revivalists | Boltzmann machines, score models, Hopfield || "The model wasn't wrong. It was early."
+caption: Everyone agrees deep networks did not train well in 2005 and trained very well by 2012. They disagree about what happened in between.
+:::
 
-Keeping those three apart is most of the answer. The model is close to extinct in practice. The algorithm is extinct as a training method and alive as an idea. The moment is over, and what ended it was not a refutation but a set of simpler ingredients arriving one after another.
-
-There is a second framing choice, which is whether the question is historical or technical. Read historically it asks why anyone built these. Read technically it asks whether a stack of restricted Boltzmann machines is still a reasonable thing to describe the world with. The two readings give different verdicts, and the chapter keeps both open rather than picking one.
-
----
-
-## 1. What the model actually is
-
-A restricted Boltzmann machine is the unit of construction. It has a visible layer and a hidden layer, no connections within either layer, and a joint energy
-
-    E(v, h) = - b.v - c.h - v.W.h
-
-so that the probability of a configuration is the exponential of the negative energy divided by a normalising constant Z, which is a sum over every possible pair of visible and hidden vectors and is therefore intractable for any interesting size. Because the bipartite structure makes the hidden units independent given the visible ones and the other way round, the conditional distributions factorise, and Gibbs sampling alternates between the two layers cheaply. That factorisation is the whole reason the machine is called restricted.
-
-A deep belief network stacks these. In the version Hinton, Osindero and Teh published in 2006, the top two layers are kept as an undirected RBM, and the layers below are directed, each one generating the one beneath it. So a DBN is not a deep Boltzmann machine, which is undirected throughout and much harder to train, and it is not a stack of independent RBMs either. It is a hybrid in which one part is a Boltzmann machine and the rest is a sigmoid belief network, the directed model Neal had written about in 1992.
-
-The consequence is a specific and slightly awkward generative procedure. To sample from a DBN you run Gibbs sampling inside the top RBM until it is roughly at equilibrium, then make a single ancestral pass downward through the directed layers. Only the top is sampled properly. Everything below is a feed-forward draw from a conditional. That asymmetry is not a detail, because it is what makes training tractable and what makes the model a compromise rather than a clean generative object.
+- **The name covers three different things**
+  - A **model**: stacked restricted Boltzmann machines, undirected at the top, directed below, a generative model of the data
+  - An **algorithm**: greedy layer-wise unsupervised pretraining, then a supervised fine-tune
+  - A **moment**: roughly 2006 to 2012, when that algorithm was the best known way to train more than two hidden layers
+- **Why it matters which one you mean**
+  - The model is a museum piece; the algorithm is gone as a method but alive as an idea; the moment is over
+  - Each camp below attacks a different one of the three
 
 ---
 
-## 2. Why anyone built one: the training problem of 2005
+## 1. The weapons each camp brings
 
-To see the point of the thing you have to remember what deep networks could not do. Before rectified units, before dropout, before Xavier or He initialisation, before GPUs were standard, before datasets were large, a network with three or more hidden layers trained by backpropagation from random initialisation generally did worse than a shallow one. The gradients through the lower layers were small and unstructured, the loss surface was bad, and the practical advice of the period was to stay shallow.
+::: flow
+title: What a deep belief network is
+Visible layer :: pixels -> Directed layers :: each generates the one below -> *Top two layers* :: an undirected RBM -> Sample: Gibbs in the top RBM, then one pass down
+:::
 
-Greedy layer-wise pretraining attacked this directly. Train the first RBM on the data. Take its hidden activations, treat them as the visible layer of a second RBM, train that. Continue upward. Each layer is trained on a representation produced by the layer below, which means each layer sees a distribution it was actually fitted to rather than a random projection, and no gradient has to travel through more than one layer at a time. The whole stack is then unrolled and fine-tuned by ordinary backpropagation, which by then starts from a point that is already sensible.
+::: flow
+title: The Pretrainers' weapon: greedy layer-wise training
+Train RBM 1 on the data :: contrastive divergence -> Its hidden units become data -> Train RBM 2 on them -> Repeat upward -> *Unroll and fine-tune with backprop*
+:::
 
-Training a single RBM in that loop needs a gradient, and the exact one needs the intractable normaliser. Contrastive divergence, in the practical form Hinton gave it in 2002, replaces the model expectation with a short Gibbs chain started from the data, sometimes a single step. It is biased, it is not the gradient of any function anyone has written down, and it worked well enough that a generation of models was built on it.
+::: flow
+title: The Plumbers' weapon: fix the parts, skip the pretraining
+Sigmoid units saturate -> *ReLU* :: 2010 -> Scaled initialisation :: Glorot 2010, He 2015 -> *Dropout* :: 2012 -> Momentum, Hessian-free -> Train from random weights
+:::
 
-So the algorithm has three moving parts, and they are separable: the layer-wise schedule, the unsupervised objective, and the short-chain gradient estimate. Arguments about DBNs usually confuse them, because the evidence does not treat them equally.
+::: flow
+title: The Scalers' weapon: more of everything
+CPU, hours per layer -> *GPU* :: up to 70× faster -> Small labelled sets -> *ImageNet* :: 1.2 million images -> Plain supervised backprop
+:::
 
----
+::: flow
+title: The Energy Revivalists' weapon: an energy over configurations
+Energy E(v, h) -> Probability ∝ exp(−E) / Z :: Z is intractable -> Dodge Z :: contrastive divergence, then score matching -> *Modern descendants* :: score-based diffusion, Hopfield attention
+:::
 
-## 3. The case that this was a real advance
+- **The restricted Boltzmann machine:** Smolensky, 1986; no links within a layer, so each layer's units are independent given the other layer
+- **Contrastive divergence:** Hinton, 2002; replaces the intractable gradient with a short Gibbs chain started at the data, often one step
+- **The DBN paper:** Hinton, Osindero and Teh, *Neural Computation*, 2006; the same year, Hinton and Salakhutdinov's *Science* paper on deep autoencoders
 
-The 2006 paper was not a small result, and the strongest version of the case is straightforward. It reported a network of 784-500-500-2000-10 trained on MNIST with pretraining and fine-tuning reaching about 1.25 per cent test error, which was better than the backpropagation-trained networks of the time, and it did so with an algorithm that scaled to depths nobody had trained before. Within a couple of years the same recipe was producing competitive results on several benchmarks, and the Science paper of the same year on deep autoencoders showed that the layer-wise idea transferred beyond classification, reducing high-dimensional data to low-dimensional codes better than principal components.
-
-The historical claim is stronger than any individual number. Between roughly 2006 and 2012 the mainstream position moved from "deep networks do not train" to "deep networks are the right tool", and the DBN literature is a large part of why. It kept the idea of depth alive through the years when the empirical case for it was weak, and it produced the intellectual infrastructure, meaning the unsupervised objectives, the sampling estimators and the habit of thinking about representations rather than only about labels, that the next generation used.
-
-There is also a version of the case which is about generative modelling specifically. A DBN is a model of the data distribution, not of a label, so it can in principle be trained on unlabelled data and then adapted. That is the same ambition as the modern generative line, and in that sense the DBN was early rather than wrong.
-
----
-
-## 4. The case that it was scaffolding
-
-The counter-case is that the DBN was a workaround for problems that were about to be solved by other means, and that its own explanation of its success turned out to be wrong.
-
-The decisive experiments are about why pretraining helped. Bengio and colleagues, in the greedy layer-wise study of 2007, found that with better architectures and better initialisation the advantage of layer-wise pretraining largely disappeared for shallow networks and narrowed even for deep ones. Erhan and colleagues, in the 2010 study whose title is the question, tested the competing explanations and concluded that unsupervised pretraining was functioning mainly as a regulariser and as a better initialisation, not primarily as a way of learning better features. Supervised pretraining gave much of the same benefit, which is hard to reconcile with the story that unsupervised feature learning was the mechanism. If the benefit is initialisation and regularisation, then any good initialisation and any good regulariser should substitute for it, and within two years they did.
-
-The substitutes arrived quickly. Rectified linear units, in 2010, removed the saturation that had made deep sigmoid stacks hard to optimise. Dropout, in 2012, provided regularisation that needed no pretraining at all. Careful initialisation schemes did the same for the early part of training. Then AlexNet, also in 2012, trained a deep convolutional network on two GPUs with a large labelled dataset and beat everything, with no layer-wise pretraining anywhere in it. After that the DBN vanished from practice almost completely, which is the strongest single piece of evidence in the whole debate, because it is not an argument about mechanism but a change in what people actually built.
-
-There are further technical objections. The model's likelihood is intractable, so it cannot be evaluated honestly without something like annealed importance sampling, and when it is evaluated that way the numbers are unimpressive next to what came later. Its samples are poor compared with what a generative adversarial network or a diffusion model produces. Contrastive divergence is biased and the bias is not small. And the hybrid structure, undirected at the top and directed below, buys trainability at the cost of being awkward to sample from and awkward to reason about.
-
----
-
-## 5. What died, and what did not
-
-It is worth separating the parts by what happened to them rather than by what was claimed at the time.
-
-The layer-wise schedule died as a training method and survives as a research idea. Training a network one block of layers at a time, then stacking and continuing, reappears whenever depth becomes the obstacle, including in recent work on scaling the depth of language models, where progressive stacking is used to avoid paying for a deep model's early training. The motivation is identical to the 2006 motivation: do not ask gradients to travel through a depth that they cannot yet traverse.
-
-Contrastive divergence died with the machines. The idea of replacing an intractable model expectation with a short chain from the data survived in a different form, and the modern energy-based and score-based lines are recognisably its descendants.
-
-The generative ambition did not die at all. It moved to variational autoencoders, then to adversarial training, then to diffusion, and the modern objective is still a likelihood or a bound on one, over a model with a deep hierarchy of latents. A DBN and a diffusion model are both answering the question of how to fit a deep generative model without an intractable normaliser, and the answers are different in every technical respect while being the same in the shape of the problem.
-
-The model itself is essentially a museum piece. Nobody deploys a deep belief network in 2026, and the honest reason is not that it was refuted but that it was superseded, which is a different and less dramatic kind of ending.
+> Tangent: the restricted Boltzmann machine was born under another name. Paul Smolensky called it a "harmonium" in 1986, two decades before it powered the first deep belief network.
 
 ---
 
-## 6. What the evidence, read together, suggests
+## 2. Round 1: opening statements
 
-This is a reading, not a verdict. The editor decides what stands.
+::: argue
+side: left
+camp: The Pretrainers
+claim: Before 2006, depth didn't train. After 2006, it did. The difference has a name.
++ A 784-500-500-2000-10 DBN reached **1.25%** error on permutation-invariant MNIST, beating the best SVM (1.4%) and backprop nets (1.51%) (Hinton, 2006)
++ The same layer-wise idea compressed images into codes far better than principal components (Science, 2006)
++ Microsoft's pretrained deep nets cut conversational speech error from **27.4% to 18.5%**, a 33% relative drop (Seide, 2011)
++ Erhan and colleagues (2010): the pretraining advantage **did not vanish** as training data grew
+:::
 
-The technical answer to the question is short. A deep belief network is a generative model built by stacking restricted Boltzmann machines, undirected at the top and directed below, trained greedily one layer at a time with a short-chain gradient estimate and then fine-tuned discriminatively. The historical answer is that it was the bridge between the shallow era and the deep era, and that its own explanation of why it worked was wrong in an interesting way: it believed it was learning better features and it was mostly providing a better starting point.
+::: bars
+title: The 2006 scoreboard on MNIST (no image-specific tricks)
+caption: Test error %, permutation-invariant task. Hinton, Osindero and Teh 2006, Table 1. Lower is better.
+*Deep belief net, 784-500-500-2000-10 | 1.25 | 1.25%
+SVM, degree-9 polynomial kernel | 1.4 | 1.4%
+Backprop, 784-500-300-10 | 1.51 | 1.51%
+Backprop, 784-800-10 | 1.53 | 1.53%
+Nearest neighbour, L2 | 3.1 | 3.1%
+:::
 
-The most useful thing the debate produces is the distinction itself. A training trick that works is not automatically evidence for the theory that motivated it, and the DBN is one of the cleanest cases in the field where a method was right, its explanation was wrong, and the difference was only settled by ablation several years later. That pattern recurs, and recognising it is worth more than knowing what a restricted Boltzmann machine is.
+::: argue
+side: right
+camp: The Plumbers
+claim: Pretraining was a crutch for broken parts. Fix the parts and the crutch goes.
++ Glorot, Bordes and Bengio (2011): deep rectifier networks reach their best performance **without any unsupervised pretraining** on large labelled tasks
++ Martens (2010): Hessian-free optimisation trained deep autoencoders from random weights, no pretraining, and beat the pretrained results
++ Sutskever and colleagues (2013): plain momentum with careful initialisation did it too
++ Erhan (2010) found pretraining's effect fits a **regulariser** and a better starting point, which any good regulariser and initialisation can replace
+:::
+
+::: argue
+side: left
+camp: The Scalers
+claim: You're both arguing about tricks. Compute and data made the tricks unnecessary.
++ Raina, Madhavan and Ng (2009): GPUs trained DBNs up to **70×** faster, a 100-million-parameter DBN in about a day instead of weeks
++ Cireşan and colleagues (2010): "good old on-line back-propagation" on plain deep nets, on GPUs, got **0.35%** on MNIST, no pretraining
++ AlexNet (2012): 60 million parameters, 1.2 million labelled images, two GPUs, **15.3%** top-5 error vs 26.2% for the runner-up
++ The 2006 DBN took about a week on a CPU in MATLAB
+:::
+
+::: argue
+side: right
+camp: The Energy Revivalists
+claim: The field didn't refute the Boltzmann machine. It gave its inventor a Nobel Prize.
++ The 2024 Nobel Prize in Physics went to Hopfield and Hinton; Hinton's citation names the Boltzmann machine
++ Score-based models (Song and Ermon, 2019) model the gradient of the log density, which is minus the gradient of an energy, and never need the normaliser Z
++ Attention's update rule is the update of a modern Hopfield network, an energy-based memory (Ramsauer, 2020)
+:::
+
+::: timeline
+title: Eight years, four explanations
+2006 | DBN paper and the Science autoencoder paper
+2009 | DBNs on GPUs, up to 70× faster
+2010 | ReLU for RBMs, Glorot initialisation, Hessian-free, plain GPU backprop at 0.35%
+2011 | Rectifier nets need no pretraining; DBN-pretrained speech recognition at Microsoft
+2012 | Dropout; AlexNet wins ImageNet with no pretraining
+2013 | Momentum and initialisation alone train deep nets
+:::
 
 ---
 
-## 7. Open forks — your call
+## 3. Round 2: the attacks
 
-**F1. Which of the three things is the chapter about?** The model, the training algorithm, or the historical moment? They need different depths and different evidence.
+::: round
+The Plumbers attack the Pretrainers
+:::
 
-**F2. How much of the mathematics?** Keep the energy function and the contrastive divergence sketch as they are, or develop the RBM partition function, the log-likelihood gradient, and the bias of the short chain properly?
+::: argue
+side: right
+camp: The Plumbers
+target: The Pretrainers
+claim: You had the right result and the wrong explanation.
++ The story was "unsupervised pretraining learns better features"
++ The ablations pointed at optimisation and regularisation instead: a better starting basin, a constraint on where weights go (Erhan, 2010)
++ Rectified units, made popular for RBMs by Nair and Hinton themselves (2010), removed the saturation that made deep sigmoid stacks hard to train
++ Speech itself moved on within two years, to rectifier networks with dropout for large-vocabulary recognition (Dahl, Sainath, Hinton, 2013)
+:::
 
-**F3. Do we run an experiment?** A small RBM stack on a standard dataset, pretrained layer-wise and then fine-tuned, compared against the same network trained from random initialisation with modern initialisation and rectified units. It would reproduce the 2010 ablation at small scale and make the point empirical rather than reported.
+::: versus
+title: Two readings of the same 2006 result
+@ It learned better features
++ Each layer models the one below
++ Uses unlabelled data
+- Supervised-only nets with ReLU later matched it
+- No one could show the features themselves were the cause
+@ It gave a better start
++ Fits Erhan's regulariser evidence
++ Explains why initialisation and optimisers could replace it
+- Doesn't explain why the advantage grew with data in Erhan's study
+- Doesn't explain the speech results at the time
+:::
 
-**F4. Do the modern descendants get their own treatment?** Boltzmann machines and energy-based models are a live research line again, and the relation to diffusion is not trivial.
+::: round
+The Scalers attack the Plumbers
+:::
 
-**F5. Verdict policy.** Does a chapter like this one, which is largely historical, get marked settled once the history is agreed, or does it stay open because the technical question is still live?
+::: argue
+side: left
+camp: The Scalers
+target: The Plumbers
+claim: Your tricks matter at the margin. AlexNet would have been AlexNet with a few of them missing.
++ Cireşan's 0.35% used no ReLU, no dropout and no pretraining: plain multilayer perceptrons, big, deep and run on GPUs, with deformed training images
++ The 2006 DBN's MNIST gain was a quarter of a percentage point; AlexNet's ImageNet gain was nearly 11 points, from data and GPUs
+:::
 
-**F6. Deliverable shape.** Same as before?
+::: bars
+title: The Scalers' chart: ImageNet 2012, top-5 test error
+caption: ILSVRC-2012 results reported by Krizhevsky, Sutskever and Hinton. Lower is better.
+*AlexNet, deep CNN on two GPUs | 15.3 | 15.3%
+Runner-up, hand-built features | 26.2 | 26.2%
+:::
+
+::: round
+Everyone attacks the Energy Revivalists
+:::
+
+::: argue
+side: mid
+camp: The other three camps
+target: The Energy Revivalists
+claim: A prize for history is not a benchmark. Nobody deploys a Boltzmann machine.
++ The likelihood can't be computed exactly; it took annealed importance sampling just to measure it (Salakhutdinov and Murray, 2008)
++ Contrastive divergence is biased, and is not the gradient of any objective anyone has written down
++ Diffusion models are trained as denoisers with a plain regression loss, with no Gibbs chain and no RBM anywhere
+:::
+
+---
+
+## 4. Round 3: rebuttals
+
+::: argue
+side: left
+camp: The Pretrainers
+claim: Look at how every frontier model is trained in 2026. Unsupervised pretraining, then fine-tuning. That's our recipe.
++ GPT (Radford and colleagues, 2018) is "generative pre-training" followed by discriminative fine-tuning, the 2006 order of operations
++ BERT, every large language model and most vision foundation models follow the same two stages
++ The layer-wise part came back too: progressively stacking layers speeds up training BERT (Gong, 2019) and larger language models (Du, 2024)
+:::
+
+::: argue
+side: right
+camp: The Plumbers
+claim: Your 2026 recipe has none of your 2006 parts.
++ No RBMs, no contrastive divergence, no layer-at-a-time training in standard practice
++ Pretraining today is the same supervised-style backprop on a self-made label (the next token)
++ It works because of residual connections, normalisation and good initialisation, all Plumbers' tools
+:::
+
+::: argue
+side: left
+camp: The Energy Revivalists
+claim: Modern diffusion is our problem, solved our way.
++ Vincent (2011) proved that training a denoising autoencoder is score matching, which is the training objective behind score-based diffusion
++ Denoising autoencoders were built in Bengio's lab as an alternative to the RBM inside deep belief networks
++ So the line from the 2006 stack to 2020s image generators runs through one equivalence proof
+:::
+
+::: stats
+title: The Scalers' strongest numbers, side by side
+70× | GPU speedup for DBN training over a dual-core CPU (Raina, 2009)
+0.35% | MNIST error from plain GPU backprop, no pretraining (Cireşan, 2010)
+1.2M | labelled ImageNet training images behind AlexNet (2012)
+:::
+
+---
+
+## 5. Round 4: the arguments that confuse everyone
+
+::: argue
+side: mid
+camp: The data paradox
+claim: The study the Plumbers quote also found something the Scalers can't explain.
++ Erhan and colleagues (2010) call pretraining a regulariser, which should matter less as data grows
++ In the same paper, with millions of examples, "the pre-training advantage does not vanish as the number of training examples increases, on the contrary"
++ A regulariser that helps more with more data is a strange regulariser, unless it was really an optimisation aid
+:::
+
+::: argue
+side: mid
+camp: The GPUs were for DBNs
+claim: The Scalers' weapon was first aimed at the Pretrainers' model.
++ Raina's 2009 GPU paper was about training deep belief networks and sparse coding faster
++ Hinton's own lab co-wrote AlexNet, the paper that made DBNs obsolete
++ The camps were the same people, a few years apart
+:::
+
+::: argue
+side: mid
+camp: Who won "pretraining"?
+claim: The word survived and the method didn't, so both sides claim it.
++ The Pretrainers say the idea won: learn from unlabelled data first, then specialise
++ The Plumbers say the method lost: none of the 2006 machinery is in a 2026 model
++ Both are true, and the word "pretraining" hides the difference
+:::
+
+::: lanes
+title: Where the lines blurred
+Pretraining ↔ plumbing | Erhan's data result || A regulariser that gets stronger with data reads more like an optimiser.
+Pretraining ↔ scale | GPT-style pretraining || The idea won only once scale made it next-token prediction.
+Energy ↔ diffusion | Vincent's 2011 proof || Denoising, score matching and diffusion are one objective seen three ways.
+:::
+
+---
+
+## 6. The scoreboard: every camp wins somewhere
+
+::: matrix
+title: Where each camp's argument lands
+Need | Pretrainers | Plumbers | Scalers | Energy Revivalists
+Training deep nets in 2006 | 3! | 1 | 0 | 2
+Training deep nets with many labels | 1 | 2 | 3! | 0
+Little labelled data, lots unlabelled | 3! ~ the idea, not the RBM | 1 | 0 | 2
+Explaining why depth started to train | 1 | 3! | 2 | 0
+Generative modelling | 2 | 0 | 1 | 3! ~ via score models
+Still in use in 2026 | 2 ~ the two-stage order | 3! ~ ReLU, init | 3! | 1
+caption: Filled dots: how strong the camp's case is on that need. Green: the winner of the row. Only the RBM model itself wins nothing today.
+:::
+
+::: decide
+title: Which of the three things do you mean?
+Someone asks "what is a deep belief network?"
+- The model -> A stacked RBM generative model; historical only
+- The algorithm -> Greedy layer-wise pretraining; replaced as a method, alive as an idea
+- The moment -> 2006 to 2012; the bridge into deep learning
+:::
+
+---
+
+## 7. Still confused? Good.
+
+This is not a verdict. The editor decides what stands.
+
+- **If GPT is "pretrain, then fine-tune", did the Pretrainers win?**
+  - Or does a recipe with none of the original parts count as a different recipe?
+- **If pretraining was a regulariser, why did its advantage grow with more data?**
+  - Is "regulariser" the right word at all?
+- **If GPUs had arrived in 2003, would DBNs ever have existed?**
+  - Cireşan's 0.35% suggests plain backprop only needed the compute
+- **If denoising is score matching, is a diffusion model an energy-based model?**
+  - Or did it win by throwing away exactly the parts that made energy models hard?
+- **Can a method be right while its explanation is wrong, and still deserve the credit?**
+  - The DBN may be the cleanest example in the field
+
+---
+
+## 8. Open forks — your call
+
+**F1. Which of the three things is this debate about?** The model, the algorithm or the moment; each wants different evidence.
+
+**F2. How much of the mathematics?** The RBM energy, the partition function and the bias of contrastive divergence could each get a worked page.
+
+**F3. Do we run an experiment?** A small RBM stack on MNIST, pretrained then fine-tuned, against the same net with ReLU and modern initialisation from random weights.
+
+**F4. Do energy-based models get their own debate?** Score models, Hopfield attention and energy-based transformers are a live line.
+
+**F5. Does Erhan's data paradox deserve a deep dive?** It is the one result none of the camps fully owns.
+
+**F6. Deliverable shape.** Keep this argued format, matching Debate 009?
 
 ---
 
 ## Cross-debate notes
 
-Debate 002 asked what an activation function has to do, and the answer here is partly a historical accident: the saturation of sigmoid and tanh units is one of the reasons deep stacks did not train, and the rectified unit that replaced them in 2010 is what made pretraining unnecessary. The DBN and the activation debate are two answers to the same obstacle.
+Debate 002 is the Plumbers' home ground. Sigmoid saturation is one reason deep stacks did not train, and the rectified unit that replaced it is why pretraining became unnecessary.
 
-Debate 001 is about recurrence against attention, and the same pattern appears there, where a technique is adopted for one reason and survives for another.
+Debate 008 asks what deep learning is. This debate is its origin story told four ways, and the answer to "when did deep learning start" depends on which camp you believe.
+
+Debate 015 is where the Energy Revivalists' descendants fight today: diffusion, which Vincent's proof ties back to denoising autoencoders, against autoregressive models, which are the Pretrainers' recipe at scale.
 
 ---
 
@@ -118,11 +343,11 @@ Debate 001 is about recurrence against attention, and the same pattern appears t
 
 Hinton, Osindero, Teh. *A fast learning algorithm for deep belief nets.* Neural Computation 18(7), 2006.
 
-Hinton, Dayan, Frey, Neal. *The wake-sleep algorithm for unsupervised neural networks.* Science, 1995.
+Hinton, Salakhutdinov. *Reducing the dimensionality of data with neural networks.* Science 313(5786), 2006.
 
-Neal. *Connectionist learning of belief networks.* Artificial Intelligence, 1992.
+Smolensky. *Information processing in dynamical systems: foundations of harmony theory.* 1986.
 
-Smolensky. *Information processing in dynamical systems: foundations of harmony theory.* 1986. (The restricted Boltzmann machine, under its first name.)
+Ackley, Hinton, Sejnowski. *A learning algorithm for Boltzmann machines.* Cognitive Science, 1985.
 
 Hinton. *Training products of experts by minimizing contrastive divergence.* Neural Computation, 2002.
 
@@ -130,13 +355,43 @@ Bengio, Lamblin, Popovici, Larochelle. *Greedy layer-wise training of deep netwo
 
 Erhan, Bengio, Courville, Manzagol, Vincent, Bengio. *Why does unsupervised pre-training help deep learning?* JMLR 11, 2010.
 
-Salakhutdinov, Hinton. *Deep Boltzmann machines.* AISTATS 2009.
+Salakhutdinov, Murray. *On the quantitative analysis of deep belief networks.* ICML 2008.
 
-Salakhutdinov, Murray. *On the quantitative analysis of deep belief networks.* ICML 2008. (Annealed importance sampling for the intractable likelihood.)
+Raina, Madhavan, Ng. *Large-scale deep unsupervised learning using graphics processors.* ICML 2009.
+
+Cireşan, Meier, Gambardella, Schmidhuber. *Deep, big, simple neural nets for handwritten digit recognition.* Neural Computation, 2010. arXiv:1003.0358.
 
 Nair, Hinton. *Rectified linear units improve restricted Boltzmann machines.* ICML 2010.
 
-Hinton, Salakhutdinov. *Reducing the dimensionality of data with neural networks.* Science, 2006.
+Glorot, Bengio. *Understanding the difficulty of training deep feedforward neural networks.* AISTATS 2010.
+
+Martens. *Deep learning via Hessian-free optimization.* ICML 2010.
+
+Glorot, Bordes, Bengio. *Deep sparse rectifier neural networks.* AISTATS 2011.
+
+Seide, Li, Yu. *Conversational speech transcription using context-dependent deep neural networks.* Interspeech 2011.
+
+Vincent. *A connection between score matching and denoising autoencoders.* Neural Computation, 2011.
+
+Hinton et al. *Improving neural networks by preventing co-adaptation of feature detectors.* 2012. arXiv:1207.0580.
+
+Krizhevsky, Sutskever, Hinton. *ImageNet classification with deep convolutional neural networks.* NIPS 2012.
+
+Sutskever, Martens, Dahl, Hinton. *On the importance of initialization and momentum in deep learning.* ICML 2013.
+
+Dahl, Sainath, Hinton. *Improving deep neural networks for LVCSR using rectified linear units and dropout.* ICASSP 2013.
+
+Radford, Narasimhan, Salimans, Sutskever. *Improving language understanding by generative pre-training.* OpenAI, 2018.
+
+Song, Ermon. *Generative modeling by estimating gradients of the data distribution.* NeurIPS 2019. arXiv:1907.05600.
+
+Ramsauer et al. *Hopfield networks is all you need.* ICLR 2021. arXiv:2008.02217.
+
+Gong et al. *Efficient training of BERT by progressively stacking.* ICML 2019.
+
+Du et al. *Stacking your transformers: a closer look at model growth for efficient LLM pre-training.* NeurIPS 2024. arXiv:2405.15319.
+
+Nobel Prize in Physics 2024, press release, Royal Swedish Academy of Sciences, 8 October 2024.
 
 ---
 
@@ -144,27 +399,34 @@ Hinton, Salakhutdinov. *Reducing the dimensionality of data with neural networks
 
 Everything below is real, and grouped so you can go as deep as you want.
 
-**The original papers**
-- Hinton, Osindero, Teh. *A fast learning algorithm for deep belief nets.* Neural Computation 18(7):1527-1554, 2006.
-- Hinton, Salakhutdinov. *Reducing the dimensionality of data with neural networks.* Science 313(5786), 2006.
-- Hinton. *Training products of experts by minimizing contrastive divergence.* Neural Computation 14(8), 2002.
-
-**The ablations that ended it**
-- Bengio et al. *Greedy layer-wise training of deep networks.* NIPS 2006.
-- Erhan et al. *Why does unsupervised pre-training help deep learning?* JMLR 11:625-660, 2010.
+**The Pretrainers' reading list**
+- Hinton, Osindero, Teh. *A fast learning algorithm for deep belief nets.* 2006.
+- Hinton, Salakhutdinov. *Reducing the dimensionality of data with neural networks.* 2006.
+- Bengio et al. *Greedy layer-wise training of deep networks.* 2006.
 - Larochelle et al. *Exploring strategies for training deep neural networks.* JMLR 10, 2009.
+- Hinton. *A practical guide to training restricted Boltzmann machines.* UTML TR 2010-003, 2010.
 
-**Boltzmann machines and energy-based models**
-- Ackley, Hinton, Sejnowski. *A learning algorithm for Boltzmann machines.* Cognitive Science, 1985.
-- Salakhutdinov, Hinton. *Deep Boltzmann machines.* AISTATS 2009.
+**The Plumbers' reading list**
+- Glorot, Bengio. *Understanding the difficulty of training deep feedforward neural networks.* 2010.
+- Glorot, Bordes, Bengio. *Deep sparse rectifier neural networks.* 2011.
+- Martens. *Deep learning via Hessian-free optimization.* 2010.
+- Sutskever et al. *On the importance of initialization and momentum in deep learning.* 2013.
+- He et al. *Delving deep into rectifiers.* 2015. arXiv:1502.01852.
+
+**The Scalers' reading list**
+- Raina, Madhavan, Ng. *Large-scale deep unsupervised learning using graphics processors.* 2009.
+- Cireşan et al. *Deep, big, simple neural nets.* arXiv:1003.0358.
+- Krizhevsky, Sutskever, Hinton. *AlexNet.* 2012.
+
+**The Energy Revivalists' reading list**
 - LeCun et al. *A tutorial on energy-based learning.* 2006.
-- Du, Mordatch. *Implicit generation and modeling with energy based models.* NeurIPS 2019.
+- Salakhutdinov, Hinton. *Deep Boltzmann machines.* AISTATS 2009.
+- Du, Mordatch. *Implicit generation and modeling with energy based models.* NeurIPS 2019. arXiv:1903.08689.
+- Song, Ermon. *Score-based generative modeling.* arXiv:1907.05600.
+- Ramsauer et al. *Hopfield networks is all you need.* arXiv:2008.02217.
 
-**The modern descendants**
-- Kingma, Welling. *Auto-encoding variational Bayes.* ICLR 2014. arXiv:1312.6114.
-- Ho, Jain, Abbeel. *Denoising diffusion probabilistic models.* NeurIPS 2020. arXiv:2006.11239.
-- Song, Ermon. *Generative modeling by estimating gradients of the data distribution.* NeurIPS 2019. arXiv:1907.05600.
-
-**Code and tutorials**
-- Hinton's 2006 practical guide to training restricted Boltzmann machines, and his Coursera lectures on the topic.
-- The `scikit-learn` BernoulliRBM implementation, and the many small RBM implementations in teaching repositories.
+**The arguments that confuse everyone**
+- Erhan et al. *Why does unsupervised pre-training help deep learning?* 2010.
+- Vincent. *A connection between score matching and denoising autoencoders.* 2011.
+- Radford et al. *Generative pre-training (GPT).* 2018.
+- Du et al. *Stacking your transformers.* arXiv:2405.15319.

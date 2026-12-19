@@ -12,7 +12,7 @@ def inline(t):
 def build(md_path, template_path, prev, nxt, out_path):
     src = open(md_path, encoding='utf-8').read()
     tpl = open(template_path, encoding='utf-8').read()
-    head = tpl[:tpl.index('</style>')] + CSS + '</style>'
+    head = tpl[:tpl.index('</style>')] + CSS + '</style>'  # tpl is tools/page-head.html
     lines = src.split('\n')
     m = re.match(r'# Debate (\d+) — (.+)', lines[0])
     num, title = m.group(1), m.group(2).strip()

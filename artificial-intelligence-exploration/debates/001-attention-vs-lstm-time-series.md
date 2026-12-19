@@ -1,120 +1,451 @@
-# Debate 001 — Attention-augmented RNNs vs. LSTMs for time series
+# Debate 001 — Attention-augmented RNNs vs LSTMs for time series
 
-**Status:** open — draft 0.3
+**Status:** open — draft 0.4
 **Opened:** 2026-10-22
 **Editor:** Divyansh Tripathi
 **Written by:** AI assistant
-**Framing as asked:** "RNN with attention vs LSTM for time series data"
+**Deck:** Four camps fight over how a model should read a time series: in order, in order with a spotlight, all at once, or in order with a rebuilt memory. Then a one-layer linear model walks in and beats most of them.
+**Category:** Sequence models
+**Framing as asked:** "RNN with attention vs LSTM for time series data", argued, not summarised
 
 ---
 
-## 0. A framing problem, up front
+## 0. The motion: how should a model read a time series?
 
-The question as posed contains a category error, and untangling it changes what we are actually arguing about. An LSTM is an RNN, so "RNN with attention vs LSTM" cannot be a contest between two kinds of recurrence. Once that is cleared up, there are four distinct architectures on the table.
+::: lanes
+title: The four camps
+The Loyalists | LSTM, GRU, DeepAR || "Order is the signal. Read it in order."
+The Hybrids | LSTM + attention, Temporal Fusion Transformer || "Keep the memory. Add a spotlight."
+The Transformers | PatchTST, iTransformer, TimesFM, Chronos || "Drop the loop. Look at every step at once."
+The New Recurrents | xLSTM, Mamba, minLSTM, TiRex || "Recurrence was never wrong. It was badly built."
+caption: The question named two. An LSTM is already an RNN, so the real fight has four sides.
+:::
 
-The first is plain gated recurrence, meaning an LSTM or a GRU: a sequence model with a memory cell and no attention. The second is recurrence with attention bolted on, an RNN or LSTM encoder plus an attention layer, or self-attention stacked on top of the recurrent stack. The third is attention with no recurrence at all, which is the Transformer, where attention replaces the recurrent state entirely. The fourth is what might be called modern recurrence: xLSTM and the linear-RNN family such as Mamba and RWKV, which keep the recurrent structure but adopt the associative memory that attention introduced.
-
-So the real question has three parts. Does attention help a recurrent model on time series? If it does, at what point does it justify dropping recurrence altogether? And is there a third option, namely rebuilding recurrence with the ideas attention brought, which is what xLSTM is betting on? The title keeps the original wording for continuity, but everything below runs along this four-way axis.
-
-Two premises in the question are also worth correcting before we start. The first is that recurrence and attention are exhaustive alternatives, which the xLSTM line shows they are not. The second is that the newer architecture must be the better one, which the protocol critiques in section 4 will complicate.
-
----
-
-## 1. The case for plain recurrence (LSTM / GRU)
-
-A time series is an ordered sequence, and a recurrent state is built to consume it in order, one step at a time. Attention, by contrast, is permutation-invariant by construction. That property is a virtue for language and a liability for time series, where the position of a point carries much of the signal and has to be re-taught to attention through positional encodings. The recurrent model gets the ordering for free.
-
-Plain recurrence also works on short windows and small datasets. An LSTM does not need a long context to be useful, and it tends to degrade gracefully when data is scarce. Where the series is noisy, non-stationary, or strongly periodic, this is often exactly what you want, and the empirical record here is unusually consistent. Hewamalage, Bergmeir and Bandara trained more than 38,000 models across twelve forecasting problems and some 50,000 series, and found LSTM and CNN to be the strongest alternatives, with LSTM the most accurate. A later data-centric benchmark, published in Forecasting in 2024, found LSTM best under varying noise, frequency and sequence length, winning 38 of 40 configurations; Transformers were best only when the delay length varied, and even there not by a statistically significant margin. A study on electronics price prediction reached a similar conclusion, with a canonical LSTM proving more stable and robust than Informer, Reformer or the vanilla Transformer.
-
-There is also a cost argument. Recurrence uses constant memory per step and is cheap when windows are short, whereas attention is quadratic in sequence length. As windows get shorter, the efficiency advantage moves toward recurrence.
-
----
-
-## 2. The case for attention
-
-If the value that predicts time t is buried an arbitrary distance in the past, attention can look directly at it. A recurrent state has to carry that value through every intermediate step, which is where it tends to lose it. The data-centric benchmark mentioned above found Transformers best at generalising to delay lengths they had not seen, which is the one axis where they clearly led.
-
-A 2022 comparative analysis of eight architectures across five benchmark datasets, covering finance, weather and sales, found the Transformer producing the lowest error most often and described it as the most versatile of the models tested. Attention, V-LSTM, CNN-LSTM and CV-LSTM were also near the top, although the differences among the leading models were often not statistically significant.
-
-Attention can also improve on a plain LSTM directly. A 2018 study comparing LSTMs with attention mechanisms on five financial time series found that an LSTM with attention outperformed a plain LSTM on four of the five, though with higher variance and real sensitivity to hyperparameters. A 2025 study comparing LSTM-based encoder-decoders with Transformer baselines found the attention-augmented LSTMs competitive with or better than the Transformers when windows were short, and noted that the choice of attention scoring function materially affects accuracy. Attention added to recurrence, then, is a real but modest gain in the right regime.
+- **What the question got wrong, and why it matters**
+  - "RNN with attention vs LSTM" compares a recurrent model with a recurrent model plus something
+  - The fight people actually have is recurrence vs attention, and whether a third road exists
+- **The rules of this debate**
+  - Each camp argues to win, with real results
+  - Forecasting is the main ground; classification and anomaly detection come up where they change the story
+  - No referee at the end. A heckler from the floor, a linear model, gets a turn in Round 4.
 
 ---
 
-## 3. The case for xLSTM
+## 1. The weapons each camp brings
 
-xLSTM stands for Extended Long Short-Term Memory, and it was published at NeurIPS in 2024 by Beck, Pöppel, Spanring, Auer, Prudnikova, Kopp, Klambauer, Brandstetter and Hochreiter. It is the most serious attempt so far to answer the claim that recurrence lost to attention by rebuilding the recurrent architecture rather than conceding to attention. It keeps the LSTM memory cell and adds two things.
+::: flow
+title: The Loyalists' weapon
+Value at step t -> *Gated memory cell* :: forget, input, output gates -> Hidden state -> Next step -> Forecast
+:::
 
-The first is exponential gating, with normalisation and stabilisation, which lets the model revise a stored value when a better match arrives. A sigmoid-gated LSTM finds this difficult. The second is a new memory structure. The sLSTM keeps a scalar memory with memory mixing and adds heads, while the mLSTM replaces the scalar cell with a matrix memory updated by a covariance rule. That matrix memory is, in effect, the same key-value associative retrieval that attention performs, but carried out recurrently. Stacked into residual blocks, the result is a modern recurrent model with linear compute and constant memory in sequence length, and no growing key-value cache.
+::: flow
+title: The Hybrids' weapon
+Series -> LSTM encoder :: one state per step -> *Attention over the states* :: which past steps matter now -> Decoder -> Forecast
+:::
 
-The case for it, in its authors' terms, rests on four claims. First, it addresses the three limitations that drove people away from LSTMs. The paper is explicit that those limitations were the inability to revise storage decisions, the limited scalar storage capacity, and the lack of parallelisability caused by memory mixing, and it argues that exponential gating, matrix memory and the mLSTM's parallel training mode address them respectively. Second, it beats Transformers and state-space models on language modelling within the paper's controlled setting: on 15 billion tokens of SlimPajama at roughly 400 million parameters, the xLSTM variants achieved the best validation perplexity of the models compared, 13.43 and 13.48 against 14.25 for Llama and 13.70 for Mamba. On the PALOMA suite, xLSTM had lower perplexity than Mamba in 568 of 571 domains. Third, it makes a theoretical claim as well as an empirical one. Because sLSTM keeps memory mixing, it can solve state-tracking tasks such as parity that Transformers and state-space models are argued to be unable to solve, which is a stronger statement than winning a benchmark. Fourth, efficiency is the headline: xLSTM 7B, at 7 billion parameters trained on 2.3 trillion tokens, is reported as the fastest and most memory-efficient model among its 7B-scale comparisons, roughly 50 per cent faster at generation than Mamba, faster than Llama, with the highest prefill throughput and a constant memory footprint against a growing key-value cache.
+::: flow
+title: The Transformers' weapon
+Series -> Cut into patches :: 16 steps each in PatchTST -> *Self-attention* :: every patch sees every patch -> Forecast head
+:::
 
-On time series specifically, which is our subject, it is the strongest recurrent result so far. xLSTMTime beats DLinear consistently and edges PatchTST, doing best at long horizons. xLSTM-Mixer, published at NeurIPS in 2025, reports new state of the art on six of seven datasets and is the top purely supervised model on GIFT-Eval, at one to two orders of magnitude less memory than a strong mixer baseline. Its ablation is worth noting: replacing sLSTM with a plain LSTM or GRU makes performance drop, which suggests the cell itself is doing work.
+::: flow
+title: The New Recurrents' weapon
+Value at step t -> *Matrix memory* :: a key-value store, updated in place -> Exponential gates :: can overwrite old entries -> Constant-size state -> Forecast
+:::
 
-The counter-case is real, and it should be kept in view. The original language-modelling comparison trained all models with the same learning rate for comparability, which critics argue contradicts peer-reviewed results for RNNs such as HGRN and amounts to tuning one model and not the others. An independent technical report re-ran seven parameter-matched architectures with the learning rate tuned per model and task pair. The authors' own follow-up is measured: xLSTM 7B lands mid-range on the Open LLM Leaderboard v2, behind Llama-3.1-8B, Qwen2.5-7B and Gemma-2-9B, so its win is speed rather than accuracy. Training at 7B was also unstable and needed targeted fixes including RMSNorm, soft-capping the gates and negative input-gate initialisation. The time-series gains, finally, are often small and dataset-specific: xLSTMTime underperforms PatchTST in some settings, and xLSTM-Mixer is weaker on Traffic and ETTh2. Part of the gain comes from the mixer scaffolding and normalisation rather than from the cell alone.
-
-The set of cases together makes a sharper point than any one of them alone. x² fails on expressivity, e^x passes expressivity and fails on conditioning, and xLSTM is the strongest evidence yet that recurrence is not simply dead. Neither nonlinearity nor non-polynomiality is the currency on its own, and in the same way neither recurrence nor attention is the currency here; what matters is the fit between the architecture and the data.
-
----
-
-## 4. The skeptical middle: is any of this real?
-
-A well-known paper argues that the whole attention-versus-recurrence fight has been measured on a flawed benchmark. Zeng, Chen, Zhang and Xu, in a paper titled *Are Transformers Effective for Time Series Forecasting?*, published at AAAI in 2023, showed that a one-layer linear model with decomposition, called DLinear or LTSF-Linear, beat every sophisticated Transformer on nine standard long-term forecasting benchmarks, often by 20 to 50 per cent. Their argument was that the Transformers' apparent advantage came from using direct multi-step forecasting while their baselines were iterative and therefore accumulated error, and not from attention capturing temporal structure. They also showed that Transformer error often fails to improve as the look-back window grows, which a model with real long-range capability should not do.
-
-The rebuttal came from the Hugging Face Autoformer blog in 2023. It argued that DLinear's edge came from comparing univariate linear models against multivariate Transformers and from the linear model's inability to use covariates such as calendar features, which cannot distinguish a weekend from a weekday. With equal-sized models under the same protocol, the blog reported, Transformers win. Further skepticism came from a 2023 paper titled *Two Steps Forward and One Behind*, which reports that models including Transformer variants can lose to a naive persistence baseline in many cases.
-
-The takeaway is that a large share of the reported gap between architectures is entangled with the evaluation protocol, meaning direct versus iterative forecasting, univariate versus multivariate, the availability of covariates, normalisation, and the look-back window, rather than with the sequence model itself.
-
----
-
-## 5. What the evidence, read together, suggests
-
-This is a reading, not a verdict. The editor decides what stands.
-
-Architecture is rarely the first-order variable. Evaluation protocol, the data regime including length, noise, periodicity, horizon, data volume and covariates, and normalisation choices all move results more than the choice between attention and recurrence. Recurrence has the better prior for short, noisy, low-data and strongly ordered series, while attention has the better prior for long-range, variable-delay and covariate-rich problems, and only when there is enough data to fit its larger and harder-to-tune parameter space. Attention added to recurrence is a real but modest win in some settings such as finance and short-window forecasting, though it is sensitive to hyperparameters and does not always transfer from synthetic to real data, as a blood-glucose study found when an attention module helped on synthetic data but not on real patient data. Modern recurrence, meaning xLSTM, is the strongest current answer to the claim that recurrence is dead, absorbing attention's associative memory while keeping linear cost and currently leading the standard time-series benchmarks among recurrent models, but its margins are often small, its most-cited language-modelling result is contested on protocol grounds, and its wins are dataset-specific. Taken together, this is evidence that the axis is not settled, rather than evidence that recurrence has won. The strongest honest statement is that the answer is context-dependent.
+- **The Loyalists:** long short-term memory (LSTM), Hochreiter and Schmidhuber, 1997; the gated recurrent unit (GRU), 2014; Amazon's DeepAR (2017) is an LSTM forecaster
+- **The Hybrids:** attention was invented on top of an RNN (Bahdanau and colleagues, 2014); Google's Temporal Fusion Transformer (Lim and colleagues, 2019) pairs recurrent layers with self-attention
+- **The Transformers:** Vaswani and colleagues, 2017; Informer won an AAAI 2021 outstanding paper award; PatchTST (ICLR 2023) reads a 512-step window as 64 patches of 16 steps
+- **The New Recurrents:** xLSTM (NeurIPS 2024) from Hochreiter's group; Mamba (2023), a selective state-space model; minLSTM (2024) from Bengio's group
 
 ---
 
-## 6. Open forks — your call
+## 2. Round 1: opening statements
 
-**F1. Scope of the axis.** Keep all four architectures, or narrow to just "attention added to an LSTM, worth it or not?" The four-way version is more honest but sprawling; the two-way version is sharper but drops both the Transformer fight and the xLSTM fight, which is where most of the noise is.
+::: argue
+side: left
+camp: The Loyalists
+claim: The biggest bake-offs keep crowning the oldest model in the room.
++ Lara-Benítez and colleagues (2021): more than 38,000 models, 12 forecasting problems, over 50,000 series. LSTM gave the most accurate forecasts.
++ Schlieper and colleagues (2024) varied noise, frequency and length on purpose: LSTM led on all three, by a significant amount
++ Order comes free. Attention is blind to order and has to be told where each step sits.
++ Constant memory per step, no matter how long the series runs
+:::
 
-**F2. Task scope.** Forecasting only, or also classification, anomaly detection and imputation? Attention tends to look better once you leave pure forecasting.
+::: argue
+side: right
+camp: The Hybrids
+claim: You don't have to choose. Bolt a spotlight onto the memory and you get both.
++ Attention was born as an add-on to an RNN, in translation, in 2014
++ On five financial series, an LSTM with attention beat a plain LSTM on four (2018 study, arXiv:1812.07699)
++ The Temporal Fusion Transformer, despite its name, uses recurrent layers for local patterns and attention for long ones
++ The attention weights show which past days drove the forecast, which a plain LSTM never tells you
+:::
 
-**F3. Evidence standard.** Benchmark papers only, or include practitioner reports and the protocol critiques? The DLinear rebuttal only exists at the level of protocol critique.
+::: argue
+side: left
+camp: The Transformers
+claim: A recurrent state is a game of telephone. Attention just picks up the phone.
++ A value from 500 steps ago reaches the forecast in one hop, not 500
++ PatchTST cut error by 21.0% (MSE) and 16.7% (MAE) against the best earlier Transformer forecasters
++ Schlieper and colleagues (2024): Transformers were best when the delay between cause and effect changed
++ Pretrained forecasters (TimesFM, Chronos) forecast series they have never seen, with no training at all
+:::
 
-**F4. Do we run an experiment?** Keep this a reading-based essay, or add a small reproducible benchmark with one or two datasets and LSTM, LSTM-plus-attention and Transformer under a controlled protocol? An experiment would settle the protocol question for our own use, but it is real work.
+::: argue
+side: right
+camp: The New Recurrents
+claim: Attention's memory grows with every step. Ours doesn't. And we kept the order.
++ xLSTM fixes the three faults that sank the LSTM: it can revise a stored value, stores a matrix instead of a number, and trains in parallel
++ No growing key-value cache: memory stays flat however long the series
++ xLSTM-Mixer (NeurIPS 2025) reports better long-term forecasts than recent state-of-the-art methods, with very little memory
++ Swapping its xLSTM cell for a plain LSTM or GRU makes it worse, so the cell is doing work
+:::
 
-**F5. Deliverable shape.** One long essay, or a running state of the argument with a living evidence table?
+::: timeline
+title: Thirty years of the same argument
+1997 | LSTM: gated memory makes long sequences trainable
+2014 | Attention appears, on top of an RNN, for translation
+2017 | Transformer: attention with no recurrence at all
+2019 | Temporal Fusion Transformer: recurrence + attention, for forecasting
+2021 | Informer and Autoformer: Transformers built for long horizons
+2022 | DLinear: one linear layer beats them (published AAAI 2023)
+2023 | PatchTST answers with patches; Mamba revives recurrence
+2024 | xLSTM; TimesFM and Chronos bring pretrained forecasters
+2025 | TiRex: a 35M-parameter xLSTM forecaster tops zero-shot leaderboards
+:::
 
-**F6. Verdict policy.** Does a debate ever get marked settled, and if so by what standard: a majority of benchmark papers, a decisive experiment, or your judgment call?
+::: spectrum
+title: Where each camp thinks its home ground is
+ends: Short, noisy, little data | Long range, many covariates, lots of data
+Sensor noise, short windows | 10
+Daily sales, one store | 30
+Electricity load, many meters | 58
+Traffic with calendar effects | 75
+Thousands of series, zero-shot | 92
+caption: The Loyalists own the left end, the Transformers the right. The Hybrids and New Recurrents both claim the middle.
+:::
 
-**F7. Weight of xLSTM.** Is xLSTM evidence that recurrence is back, a genuine fourth camp that changes the verdict, or a well-researched special case whose wins are real but narrow?
+---
+
+## 3. Round 2: the attacks
+
+::: round
+The Loyalists attack the Transformers
+:::
+
+::: argue
+side: left
+camp: The Loyalists
+target: The Transformers
+claim: Give a Transformer more history and it often gets worse. That isn't long-range memory.
++ Zeng and colleagues (AAAI 2023): Transformer forecasting error is "not reduced (sometimes even increased)" as the look-back window grows
++ Their reading: the models "overfit temporal noises" instead of extracting temporal information
++ On noisy, short, low-data series, the Loyalists keep winning the controlled benchmarks
+:::
+
+::: versus
+title: What each side brings to a real forecasting job
+@ Recurrent state
++ Order built in
++ Flat memory per step
++ Strong on short, noisy, small data
+- Steps run one after another in training
+- Long-range facts fade along the chain
+@ Self-attention
++ Any past step in one hop
++ Trains every step in parallel
++ Scales to pretraining on billions of points
+- Cost grows with the square of the window
+- Needs position encodings to know the order
+:::
+
+::: round
+The Transformers attack the Loyalists
+:::
+
+::: argue
+side: right
+camp: The Transformers
+target: The Loyalists
+claim: You can't scale what you can't parallelise.
++ A classic LSTM must finish step 9 before step 10. Attention computes all steps at once on a GPU.
++ That is why the pretrained forecasters of 2024 (TimesFM, Chronos, Moirai) are attention-based
++ TimesFM, about 200 million parameters, was pretrained on about 100 billion time points
+:::
+
+::: round
+The New Recurrents attack the Transformers
+:::
+
+::: argue
+side: left
+camp: The New Recurrents
+target: The Transformers
+claim: Match the parameters and the tokens, and recurrence wins on your home turf.
++ 15 billion tokens of SlimPajama, about 400 million parameters each, same setup for all
++ On the PALOMA suite, xLSTM beat Mamba in 568 of 571 text domains and Llama in 486
+:::
+
+::: bars
+title: Language-modelling perplexity, same data and size (lower is better)
+caption: Beck and colleagues, xLSTM, NeurIPS 2024. Validation perplexity after 15B tokens of SlimPajama.
+Llama (Transformer) | 14.25 | 14.25
+Mamba (state space) | 13.70 | 13.70
+*xLSTM [7:1] | 13.48 | 13.48
+*xLSTM [1:0] | 13.43 | 13.43
+:::
+
+::: round
+The Transformers attack the New Recurrents
+:::
+
+::: argue
+side: right
+camp: The Transformers
+target: The New Recurrents
+claim: Your wins come from small, controlled fights. At scale you're mid-table.
++ By its own authors' report, xLSTM 7B lands mid-range on the Open LLM Leaderboard v2, behind Llama 3.1 8B and Qwen 2.5 7B
++ Its edge is speed and memory, not accuracy
++ The 7B run was unstable and needed fixes: RMSNorm, soft-capped gates, a negative start for the input gate
++ The time-series gains are often small and depend on the dataset; part comes from the mixer scaffolding around the cell
+:::
+
+::: round
+The Hybrids attack both pure camps
+:::
+
+::: argue
+side: mid
+camp: The Hybrids
+target: The Loyalists and the Transformers
+claim: You're both fighting over a choice the best-known production forecaster refused to make.
++ The Temporal Fusion Transformer uses recurrent layers for local processing and attention for long-term dependencies, by design
++ A 2025 study found attention-augmented LSTMs competitive with or better than Transformers on short windows
++ The choice of attention scoring function changed accuracy materially, so the spotlight matters, not only the memory
+:::
+
+---
+
+## 4. Round 3: rebuttals
+
+::: argue
+side: right
+camp: The Transformers
+claim: The linear-model upset was an unfair comparison. Use the same rules and we win.
++ Hugging Face (2023): DLinear can't use covariates, so it can't tell a weekday from a weekend
++ On Traffic, compared like for like, even a plain univariate Transformer beat DLinear
++ The same models run multivariate did worse, so how you set the problem up mattered more than the model
+:::
+
+::: bars
+title: The Transformers' answer: Traffic dataset, mean absolute scaled error (lower is better)
+caption: Hugging Face blog, "Yes, Transformers are effective for time series forecasting", 2023. 862 hourly road-occupancy series.
+*Transformer, univariate | 0.876 | 0.876
+Autoformer, univariate | 0.910 | 0.910
+Informer, univariate | 0.924 | 0.924
+DLinear | 0.965 | 0.965
+Transformer, multivariate | 1.046 | 1.046
+Informer, multivariate | 1.131 | 1.131
+:::
+
+::: argue
+side: left
+camp: The Loyalists
+claim: "Can't parallelise" was a fixable detail. Strip the gates down and the LSTM trains like attention.
++ Feng, Bengio and colleagues (2024): take the hidden state out of the gates and the LSTM becomes a parallel scan
++ minLSTM and minGRU train 175 times faster than their classic versions at sequence length 512
++ minGRU keeps about a third of a GRU's parameters, or less
+:::
+
+::: argue
+side: left
+camp: The New Recurrents
+claim: You said pretrained forecasters had to be Transformers. Then a small recurrent model took the crown.
++ TiRex (Auer, Hochreiter and colleagues, 2025) is built on xLSTM, with 35 million parameters
++ Its authors report a new state of the art in zero-shot forecasting on GIFT-Eval and Chronos-ZS
++ It beat larger rivals including TimesFM, Chronos Bolt, Moirai and TabPFN-TS, on short and long horizons
++ Its pitch: it keeps state tracking, which Transformers and parallel RNNs give up
+:::
+
+::: stats
+title: The recurrent comeback in three numbers
+175× | faster training for minLSTM over a classic LSTM, at length 512
+35M | parameters in TiRex, against about 200M for TimesFM
+568 of 571 | text domains where xLSTM beat Mamba on perplexity
+:::
+
+---
+
+## 5. Round 4: the arguments that confuse everyone
+
+::: argue
+side: mid
+camp: The heckler from the floor
+claim: One linear layer beat every Transformer on the standard long-horizon benchmarks.
++ Zeng and colleagues (AAAI 2023): DLinear won "in all cases, and often by a large margin (20% ∼ 50%)" on nine real datasets
++ Their diagnosis: the Transformers' edge came from forecasting all horizons at once, not from attention
++ PatchTST then beat DLinear back. The Hugging Face rebuttal beat it again. Each side picked the rules.
+:::
+
+::: stats
+title: The upset that started it
+1 | linear layer, after splitting trend from season
+9 | real-world benchmark datasets
+20–50% | typical margin over Transformer forecasters, per the authors
+:::
+
+::: argue
+side: mid
+camp: The blur between attention and recurrence
+claim: Take the softmax out of attention and it becomes an RNN.
++ Katharopoulos and colleagues (ICML 2020), "Transformers are RNNs": linear attention can run step by step with a fixed-size state
++ xLSTM's matrix memory is the same key-value store attention builds, written recurrently
++ So the New Recurrents may be Transformers in disguise, or the Transformers were RNNs all along
+:::
+
+::: argue
+side: mid
+camp: The blur between models and benchmarks
+claim: Nobody may have won anything. The scoreboard is noise.
++ Brigato and colleagues (2025) trained more than 3,500 networks on 14 datasets: small changes to the setup or metric changed which model came out on top
++ TFB (VLDB 2024): dropping the last incomplete test batch, a common default, made PatchTST, DLinear and FEDformer results shift with batch size
++ Tan and colleagues (NeurIPS 2024): removing the language model from three LLM-based forecasters, or swapping it for one attention layer, did not hurt and often helped
+:::
+
+::: lanes
+title: Where the lines blurred
+Attention ↔ recurrence | linear attention, matrix memory || The same key-value idea, computed two ways.
+Old LSTM ↔ new LSTM | minLSTM, xLSTM || The 1997 cell, stripped down or extended, is back near the top.
+Model ↔ protocol | drop-last, covariates, univariate vs multivariate || Evaluation choices moved results more than architecture did.
+:::
+
+> Tangent: Sepp Hochreiter co-wrote the 1997 LSTM paper, the 2024 xLSTM paper and the 2025 TiRex paper. The LSTM's strongest modern defender is one of its inventors.
+
+---
+
+## 6. The scoreboard: every camp wins somewhere
+
+::: matrix
+title: Where each camp's argument lands
+Need | The Loyalists | The Hybrids | The Transformers | The New Recurrents
+Short, noisy, small data | 3! | 2 | 1 | 2
+Long, shifting delays | 1 | 2 | 3! | 2
+Uses covariates like calendar days | 2 | 3! ~ TFT | 2 | 2
+Shows which past steps mattered | 0 | 3! | 2 | 0
+Parallel training | 1 ~ unless minLSTM | 1 | 3! | 3
+Flat memory at inference | 3 | 2 | 0 ~ cache grows | 3!
+Zero-shot on new series | 0 | 0 | 2 | 3! ~ TiRex
+State tracking | 2 | 2 | 1 | 3!
+Survives a tuned linear baseline | 2 | 2 | 1 ~ DLinear | 2
+caption: Filled dots: how well the camp fits the need. Green: the row winner. No camp wins every row.
+:::
+
+::: decide
+title: What a practitioner might ask first
+Have you beaten a linear model and a naive forecast yet?
+- No -> Do that first; much of the field skipped it
+- Yes -> How much data, how long a window?
+  - Little data, short window -> The Loyalists' home ground
+  - Many series, no time to train -> A pretrained forecaster, Transformer or TiRex
+  - Long window, tight memory budget -> The New Recurrents
+  - Must explain the forecast -> The Hybrids
+:::
+
+---
+
+## 7. Still confused? Good.
+
+This is not a verdict. The editor decides what stands. These are the knots the debate leaves tied.
+
+- **If linear attention is an RNN, is the recurrence vs attention fight even real?**
+  - Or is the only real difference whether the memory grows with the sequence?
+- **If a one-layer linear model can beat Transformers, what were the benchmarks measuring?**
+  - Maybe the data, not the models: many standard sets are dominated by trend and season
+- **If the best-known "Transformer" forecaster runs recurrent layers inside, who won?**
+  - The Hybrids, quietly, or nobody
+- **If an LSTM inventor builds the strongest recurrent models, is the comeback science or loyalty?**
+  - TiRex's leaderboard results are public and checkable, which cuts both ways
+- **If results flip with a batch-size default, can any single paper settle this?**
+  - Brigato and colleagues argue no. That may be the most important finding here.
+
+---
+
+## 8. Open forks — your call
+
+**F1. Which camp would you join for your own forecasting work?** The answer probably depends on the data more than the camp.
+
+**F2. Should the linear-model heckler become a full fifth camp?** It has arguably won more benchmark rounds than any of the four.
+
+**F3. Do we run an experiment?** LSTM, LSTM + attention, PatchTST, minLSTM and DLinear on one dataset, with drop-last off and covariates on.
+
+**F4. Forecasting only, or classification and anomaly detection too?** Attention tends to look better once you leave forecasting.
+
+**F5. How much weight on pretrained forecasters?** TimesFM, Chronos and TiRex might deserve their own debate: train your own vs zero-shot.
+
+**F6. Is xLSTM a fourth camp or a special case?** Its wins are real and narrow, and its strongest promoter co-invented the LSTM.
+
+**F7. Deliverable shape.** Keep this argued format, or add a living evidence table that updates as papers land?
 
 ---
 
 ## Cross-debate notes
 
-This debate has the same shape as the others, and the convergence is the point. Debate 002 found that what makes a component work is the right inductive bias plus good conditioning, not merely being nonlinear, and Debate 003 found that a component's power is a prior rather than a capability. The same reading applies here: an architecture is a prior over the data, and it wins when that prior is true.
+Debate 003 runs the same fight with convolution as the challenger. The temporal convolutional network beat LSTMs on their own benchmarks in 2018, and the same protocol problems show up there.
+
+Debate 012 is this debate scaled up to language. Transformers vs state-space models is the Transformers vs New Recurrents round, argued on text instead of series.
+
+Debate 004 explains the cost the New Recurrents keep pointing at: the key-value cache that grows with every step of attention and that a recurrent state never builds.
 
 ---
 
 ## Sources (plain text)
 
-- Zeng, Chen, Zhang, Xu. *Are Transformers Effective for Time Series Forecasting?* AAAI 2023. arXiv:2205.13504. (DLinear / LTSF-Linear.)
-- Hugging Face blog. *Yes, Transformers are Effective for Time Series Forecasting (+ Autoformer)*, 2023. (Rebuttal to DLinear.)
-- Hewamalage, Bergmeir, Bandara. *An Experimental Review on Deep Learning Architectures for Time Series Forecasting*, 2021. arXiv:2103.12057.
-- *Data-Centric Benchmarking of Neural Network Architectures for the Univariate Time Series Forecasting Task*. Forecasting (MDPI), 2024.
-- *A Comparative Analysis of State-of-the-Art Time Series Forecasting Algorithms*, IEEE CSCI 2022.
-- *A Comparison of LSTMs and Attention Mechanisms for Forecasting Financial Time Series*, 2018. arXiv:1812.07699.
-- *A Comparative Study of LSTM Efficiency vs. Transformer Power for Localized Time Series Forecasting*, 2025.
-- *LSTMs and Neural Attention Models for Blood Glucose Prediction*, PMC, 2021.
-- *Two Steps Forward and One Behind: Rethinking Time Series Forecasting with Deep Learning*, 2023. arXiv:2304.04553.
-- Beck et al. *xLSTM: Extended Long Short-Term Memory.* NeurIPS 2024. arXiv:2405.04517.
-- Beck et al. *xLSTM 7B: A Recurrent LLM for Fast and Efficient Inference.* ICML 2025. arXiv:2503.13427.
-- Alharthi, Mahmood. *xLSTMTime: Long-Term Time Series Forecasting with xLSTM.* AI (MDPI), 2024. arXiv:2407.10240.
-- Kraus et al. *xLSTM-Mixer: Multivariate Time Series Forecasting by Mixing via Scalar Memories.* NeurIPS 2025. arXiv:2410.16928.
-- Ludwig. *Competitiveness of xLSTM Variants across Formal Language Tasks* (independent technical report), 2026.
-- *Transformers versus LSTMs for Electronic (price prediction)*, OpenReview.
+Hochreiter, Schmidhuber. *Long short-term memory.* Neural Computation, 1997.
+
+Bahdanau, Cho, Bengio. *Neural machine translation by jointly learning to align and translate.* ICLR 2015. arXiv:1409.0473.
+
+Vaswani et al. *Attention is all you need.* NeurIPS 2017. arXiv:1706.03762.
+
+Lim et al. *Temporal Fusion Transformers for interpretable multi-horizon time series forecasting.* 2019. arXiv:1912.09363.
+
+Salinas et al. *DeepAR: probabilistic forecasting with autoregressive recurrent networks.* 2017. arXiv:1704.04110.
+
+Lara-Benítez, Carranza-García, Riquelme. *An experimental review on deep learning architectures for time series forecasting.* International Journal of Neural Systems 31(3), 2021. arXiv:2103.12057.
+
+Schlieper, Dombrowski, Nguyen, Zanca, Eskofier. *Data-centric benchmarking of neural network architectures for the univariate time series forecasting task.* Forecasting (MDPI), 2024.
+
+*A comparison of LSTMs and attention mechanisms for forecasting financial time series.* 2018. arXiv:1812.07699.
+
+*A comparative study of LSTM efficiency vs. Transformer power for localized time series forecasting.* 2025.
+
+Zeng, Chen, Zhang, Xu. *Are Transformers effective for time series forecasting?* AAAI 2023. arXiv:2205.13504.
+
+Hugging Face. *Yes, Transformers are effective for time series forecasting (+ Autoformer).* 2023.
+
+Nie et al. *A time series is worth 64 words: long-term forecasting with Transformers (PatchTST).* ICLR 2023. arXiv:2211.14730.
+
+Das, Kong, Sen, Zhou. *A decoder-only foundation model for time-series forecasting (TimesFM).* ICML 2024. arXiv:2310.10688.
+
+Ansari et al. *Chronos: learning the language of time series.* 2024. arXiv:2403.07815.
+
+Beck et al. *xLSTM: extended long short-term memory.* NeurIPS 2024. arXiv:2405.04517.
+
+Beck et al. *xLSTM 7B: a recurrent LLM for fast and efficient inference.* ICML 2025. arXiv:2503.13427.
+
+Kraus, Divo, Dhami, Kersting. *xLSTM-Mixer: multivariate time series forecasting by mixing via scalar memories.* NeurIPS 2025. arXiv:2410.16928.
+
+Auer, Podest, Klotz, Böck, Klambauer, Hochreiter. *TiRex: zero-shot forecasting across long and short horizons with enhanced in-context learning.* 2025. arXiv:2505.23719.
+
+Feng, Tung, Ahmed, Bengio, Hajimirsadeghi. *Were RNNs all we needed?* 2024. arXiv:2410.01201.
+
+Katharopoulos et al. *Transformers are RNNs: fast autoregressive Transformers with linear attention.* ICML 2020. arXiv:2006.16236.
+
+Brigato et al. *Position: there are no champions in long-term time series forecasting.* 2025. arXiv:2502.14045.
+
+Qiu et al. *TFB: towards comprehensive and fair benchmarking of time series forecasting methods.* PVLDB 17(9), 2024. arXiv:2403.20150.
+
+Tan et al. *Are language models actually useful for time series forecasting?* NeurIPS 2024. arXiv:2406.16964.
 
 ---
 
@@ -122,47 +453,39 @@ This debate has the same shape as the others, and the convergence is the point. 
 
 Everything below is real, and grouped so you can go as deep as you want.
 
-**Foundations**
-- Hochreiter & Schmidhuber. *Long Short-Term Memory.* Neural Computation, 1997.
-- Cho et al. *Learning Phrase Representations using RNN Encoder-Decoder (GRU).* EMNLP 2014. arXiv:1406.1078.
-- Bahdanau, Cho, Bengio. *Neural Machine Translation by Jointly Learning to Align and Translate.* ICLR 2015. arXiv:1409.0473.
-- Vaswani et al. *Attention Is All You Need.* NeurIPS 2017. arXiv:1706.03762.
-- Lim et al. *Temporal Fusion Transformers for Interpretable Multi-horizon Time Series Forecasting.* 2019. arXiv:1912.09363.
-- Salinas et al. *DeepAR: Probabilistic Forecasting with Autoregressive Recurrent Networks.* 2017. arXiv:1704.04110.
+**The Loyalists' reading list**
+- Hochreiter, Schmidhuber. *Long short-term memory.* 1997.
+- Cho et al. *Learning phrase representations using RNN encoder-decoder (GRU).* arXiv:1406.1078.
+- Salinas et al. *DeepAR.* arXiv:1704.04110.
+- Lara-Benítez et al. *An experimental review on deep learning architectures for time series forecasting.* arXiv:2103.12057.
+- Hewamalage, Bergmeir, Bandara. *Recurrent neural networks for time series forecasting: current status and future directions.* International Journal of Forecasting, 2021. arXiv:1909.00590.
 
-**The forecasting debate**
-- Zhou et al. *Informer.* AAAI 2021. arXiv:2012.07436.
-- Wu et al. *Autoformer.* NeurIPS 2021. arXiv:2106.13008.
-- Zhou et al. *FEDformer.* ICML 2022. arXiv:2201.12740.
-- Nie et al. *A Time Series is Worth 64 Words (PatchTST).* ICLR 2023. arXiv:2211.14730.
-- Zeng et al. *Are Transformers Effective for Time Series Forecasting?* AAAI 2023. arXiv:2205.13504. (DLinear.)
-- Oreshkin et al. *N-BEATS.* ICLR 2020. arXiv:1905.10437.
-- Challu et al. *N-HiTS.* AAAI 2023. arXiv:2201.12886.
+**The Hybrids' reading list**
+- Bahdanau et al. *Neural machine translation by jointly learning to align and translate.* arXiv:1409.0473.
+- Lim et al. *Temporal Fusion Transformers.* arXiv:1912.09363.
+- *A comparison of LSTMs and attention mechanisms for forecasting financial time series.* arXiv:1812.07699.
 
-**Skeptical / contrarian**
-- Hugging Face. *Yes, Transformers are Effective for Time Series Forecasting (+ Autoformer).* 2023. (Rebuttal to DLinear.)
-- *Two Steps Forward and One Behind: Rethinking Time Series Forecasting with Deep Learning.* 2023. arXiv:2304.04553.
-- Elsayed et al. *Do We Really Need Deep Learning Models for Time Series Forecasting?* 2021. arXiv:2101.02118.
-- Makridakis et al. *The M4 Competition.* International Journal of Forecasting, 2020.
+**The Transformers' reading list**
+- Zhou et al. *Informer.* arXiv:2012.07436.
+- Wu et al. *Autoformer.* arXiv:2106.13008.
+- Nie et al. *PatchTST.* arXiv:2211.14730.
+- Liu et al. *iTransformer.* ICLR 2024. arXiv:2310.06625.
+- Das et al. *TimesFM.* arXiv:2310.10688.
+- Ansari et al. *Chronos.* arXiv:2403.07815.
+- Hugging Face. *Yes, Transformers are effective for time series forecasting.* 2023.
 
-**Modern recurrence (the xLSTM thread)**
-- Beck et al. *xLSTM: Extended Long Short-Term Memory.* NeurIPS 2024. arXiv:2405.04517.
-- Beck et al. *xLSTM 7B.* ICML 2025. arXiv:2503.13427.
-- Alharthi & Mahmood. *xLSTMTime.* AI (MDPI) 2024. arXiv:2407.10240.
-- Kraus et al. *xLSTM-Mixer.* NeurIPS 2025. arXiv:2410.16928.
-- Gu, Goel, Ré. *S4.* ICLR 2022. arXiv:2111.00396.
-- Gu & Dao. *Mamba.* 2023. arXiv:2312.00752.
-- Peng et al. *RWKV.* 2023. arXiv:2305.13048.
-- Katharopoulos et al. *Transformers are RNNs (Linear Attention).* ICML 2020. arXiv:2006.16236.
-- Ludwig. *Competitiveness of xLSTM Variants across Formal Language Tasks.* 2026. (Independent report.)
+**The New Recurrents' reading list**
+- Beck et al. *xLSTM.* arXiv:2405.04517.
+- Beck et al. *xLSTM 7B.* arXiv:2503.13427.
+- Kraus et al. *xLSTM-Mixer.* arXiv:2410.16928.
+- Auer et al. *TiRex.* arXiv:2505.23719.
+- Gu, Dao. *Mamba.* arXiv:2312.00752.
+- Feng et al. *Were RNNs all we needed?* arXiv:2410.01201.
 
-**Surveys & benchmarks**
-- Hewamalage, Bergmeir, Bandara. *An Experimental Review on Deep Learning Architectures for Time Series Forecasting.* 2021. arXiv:2103.12057.
-- Benidis et al. *Deep Learning for Time Series Forecasting: Tutorial and Literature Survey.* ACM CSUR 2022. arXiv:2004.13408.
-- Lim & Zohren. *Time-Series Forecasting with Deep Learning: A Survey.* 2021. arXiv:1909.00560.
-- Godahewa et al. *Monash Time Series Forecasting Archive.* 2021. arXiv:2105.06643.
-- *GIFT-Eval: A Benchmark for General Time Series Forecasting Model Evaluation.* 2024.
-
-**Blogs & code**
-- Hugging Face Autoformer blog (the DLinear rebuttal).
-- Repositories: NX-AI/xlstm; yuqinie98/PatchTST; cure-lab/LTSF-Linear.
+**The arguments that confuse everyone**
+- Zeng et al. *Are Transformers effective for time series forecasting?* arXiv:2205.13504.
+- Katharopoulos et al. *Transformers are RNNs.* arXiv:2006.16236.
+- Brigato et al. *There are no champions in long-term time series forecasting.* arXiv:2502.14045.
+- Qiu et al. *TFB.* arXiv:2403.20150.
+- Tan et al. *Are language models actually useful for time series forecasting?* arXiv:2406.16964.
+- *Two steps forward and one behind: rethinking time series forecasting with deep learning.* arXiv:2304.04553.

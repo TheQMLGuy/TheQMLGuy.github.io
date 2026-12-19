@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<script>(function(){var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Debate 019 &mdash; Agents vs fixed workflows &middot; artificial intelligence exploration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3efe6; --paper-2:#faf7f0; --ink:#221e18; --text:#2b2620; --dim:#6d6357;
+    --rule:rgba(34,30,24,.17); --rule-strong:rgba(34,30,24,.4);
+    --accent:#9a3a24; --accent-2:#395650; --accent-soft:rgba(154,58,36,.08); --mark:rgba(200,168,84,.28);
+    --serif:"Newsreader",Georgia,"Times New Roman",serif;
+    --display:"Fraunces",Georgia,serif;
+    --mono:"IBM Plex Mono","SF Mono",Consolas,monospace;
+    --maxw:1200px; --measure:680px;
+  }
+  [data-theme="dark"]{
+    --paper:#15120e; --paper-2:#1c1813; --ink:#efe8db; --text:#e5ddce; --dim:#a99e8d;
+    --rule:rgba(239,232,219,.16); --rule-strong:rgba(239,232,219,.34);
+    --accent:#e0906c; --accent-2:#84aaa0; --accent-soft:rgba(224,144,108,.1); --mark:rgba(200,168,84,.22);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background-color:var(--paper);
+    background-image:radial-gradient(ellipse 90% 60% at 50% -10%, var(--accent-soft) 0%, transparent 60%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(120,100,70,.012) 3px, rgba(120,100,70,.012) 4px);
+    color:var(--text); font-family:var(--serif); font-size:19px; line-height:1.72;
+    -webkit-font-smoothing:antialiased; overflow-wrap:break-word;
+  }
+  .masthead{max-width:var(--maxw); margin:0 auto; padding:22px 32px 0;}
+  .masthead__row{display:flex; align-items:baseline; justify-content:space-between; gap:20px; padding-bottom:12px; padding-right:58px; border-bottom:2px solid var(--ink);}
+  .masthead__brand{font-family:var(--display); font-weight:900; font-size:24px; letter-spacing:-.02em; color:var(--ink);}
+  .masthead__brand span{color:var(--accent);}
+  .masthead__tag{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); text-align:right;}
+  .masthead__sub{display:flex; justify-content:space-between; gap:16px; font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); padding:8px 0 0;}
+  .masthead__sub a{color:var(--dim); text-decoration:none; border-bottom:1px solid var(--rule);}
+  .masthead__sub a:hover{color:var(--accent); border-color:var(--accent);}
+
+  .lede{max-width:var(--maxw); margin:0 auto; padding:64px 32px 0;}
+  .lede__inner{max-width:900px;}
+  .kicker{font-family:var(--mono); font-size:12px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); display:flex; align-items:center; gap:12px; margin-bottom:22px;}
+  .kicker::before{content:""; width:34px; height:1px; background:var(--accent); display:inline-block;}
+  h1.title{font-family:var(--display); font-weight:900; font-size:clamp(34px,5.4vw,62px); line-height:1.03; letter-spacing:-.025em; color:var(--ink); margin:0 0 24px; text-wrap:balance;}
+  .deck{font-size:clamp(19px,2vw,23px); line-height:1.5; font-style:italic; color:var(--dim); max-width:48ch; margin:0 0 34px;}
+  .metaline{display:flex; flex-wrap:wrap; gap:10px 26px; align-items:center; font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--dim); border-top:1px solid var(--rule); padding-top:16px;}
+  .metaline b{color:var(--text); font-weight:500;}
+  .stamp{margin-left:auto; font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); border:1.5px solid var(--accent); border-radius:3px; padding:5px 11px; transform:rotate(-2.2deg); opacity:.92; white-space:nowrap;}
+
+  main{max-width:var(--maxw); margin:0 auto; padding:56px 32px 40px;}
+  article{max-width:var(--measure); margin:0 auto; position:relative;}
+  article p{margin:0 0 1.35em;}
+  .lead{font-size:1.1em; line-height:1.62; color:var(--ink);}
+  .lead--drop::first-letter{float:left; font-family:var(--display); font-weight:900; font-size:3.4em; line-height:.8; padding:6px 12px 0 0; color:var(--accent);}
+  h2{font-family:var(--display); font-weight:600; font-size:clamp(25px,3.1vw,33px); line-height:1.12; letter-spacing:-.015em; color:var(--ink); margin:64px 0 20px; position:relative; text-wrap:balance;}
+  h2 .num{position:absolute; left:-3.6rem; top:.15em; font-family:var(--mono); font-size:.62em; font-weight:500; color:var(--accent);}
+  h3{font-family:var(--mono); font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--accent-2); margin:40px 0 12px;}
+  strong{color:var(--ink); font-weight:600;}
+  a{color:var(--accent); text-decoration:underline; text-underline-offset:2px; text-decoration-thickness:1px;}
+
+  .framing{border:1px solid var(--rule-strong); background:var(--paper-2); padding:26px 28px 22px; margin:34px 0; position:relative;}
+  .framing__label{position:absolute; top:-11px; left:22px; background:var(--paper); padding:0 10px; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--dim);}
+  .framing p:last-child{margin-bottom:0;}
+  .framing ol{margin:10px 0 0; padding-left:1.4em;}
+  .framing li{margin-bottom:8px;}
+
+  .eq{font-family:var(--mono); font-size:15.5px; line-height:1.9; text-align:center; background:var(--paper-2); border:1px solid var(--rule); border-radius:2px; padding:18px 16px; margin:26px 0; overflow-x:auto; color:var(--ink);}
+  .eq--lead{border-left:3px solid var(--accent);}
+  code{font-family:var(--mono); font-size:.88em; background:var(--accent-soft); color:var(--accent); padding:1px 5px; border-radius:2px;}
+
+  .camps{list-style:none; margin:26px 0 34px; padding:0; counter-reset:camp; border-top:1px solid var(--rule);}
+  .camps li{counter-increment:camp; position:relative; padding:18px 0 18px 58px; border-bottom:1px solid var(--rule); font-size:1.02em;}
+  .camps li::before{content:counter(camp,decimal-leading-zero); position:absolute; left:0; top:16px; font-family:var(--display); font-weight:900; font-size:26px; color:var(--accent); line-height:1;}
+  .camps b{display:block; font-family:var(--display); font-weight:600; font-size:1.06em; letter-spacing:-.01em; color:var(--ink);}
+
+  .tablewrap{overflow-x:auto; border:1px solid var(--rule-strong); background:var(--paper-2); margin:30px 0;}
+  table{border-collapse:collapse; width:100%; min-width:520px; font-size:15px; line-height:1.45;}
+  thead th{font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); text-align:left; padding:12px 14px; border-bottom:1.5px solid var(--rule-strong); vertical-align:bottom;}
+  tbody td{padding:12px 14px; border-bottom:1px solid var(--rule); vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:var(--accent-soft);}
+  td.prop{font-weight:600; color:var(--ink); width:40%;}
+  td.c{text-align:center; font-family:var(--mono); font-size:13px;}
+  td.win{color:var(--accent-2); font-weight:600;}
+  .tcap{font-family:var(--mono); font-size:11px; color:var(--dim); letter-spacing:.04em; margin-top:-18px; margin-bottom:30px; line-height:1.5;}
+
+  .reading{counter-reset:r; list-style:none; padding:0; margin:24px 0 34px;}
+  .reading li{counter-increment:r; position:relative; padding:0 0 20px 46px;}
+  .reading li::before{content:counter(r); position:absolute; left:0; top:1px; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:13px; font-weight:600; color:var(--accent); border:1px solid var(--accent); border-radius:50%;}
+
+  .pull{margin:44px 0; padding-left:26px; border-left:3px solid var(--accent);}
+  .pull p{font-family:var(--display); font-weight:400; font-size:clamp(22px,2.6vw,28px); line-height:1.28; letter-spacing:-.01em; color:var(--ink); font-style:italic; margin:0;}
+
+  .forks{list-style:none; padding:0; margin:26px 0 20px;}
+  .forks li{position:relative; padding:16px 0 16px 34px; border-top:1px solid var(--rule);}
+  .forks li:last-child{border-bottom:1px solid var(--rule);}
+  .forks li::before{content:""; position:absolute; left:0; top:20px; width:14px; height:14px; border:1.5px solid var(--accent); border-radius:2px;}
+  .forks .fid{font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.1em; color:var(--accent); margin-right:8px;}
+  .forks .q{color:var(--ink); font-weight:500;}
+  .forks .tr{display:block; margin-top:6px; font-size:.9em; color:var(--dim); font-style:italic;}
+
+  .cross{border:1px solid var(--rule-strong); background:var(--paper-2); padding:24px 26px 8px; margin:40px 0; position:relative;}
+  .cross .framing__label{background:var(--paper);}
+  .cross ul{list-style:none; padding:0; margin:0;}
+  .cross li{position:relative; padding:8px 0 12px 22px; font-size:.98em; border-top:1px solid var(--rule);}
+  .cross li:first-child{border-top:none;}
+  .cross li::before{content:"\2014"; position:absolute; left:0; top:8px; color:var(--accent);}
+
+  .rabbit{margin-top:60px; border-top:2px solid var(--ink); padding-top:24px;}
+  .rabbit > h2{font-size:15px; margin:0 0 10px; letter-spacing:.16em; text-transform:uppercase; font-family:var(--mono); font-weight:600; color:var(--dim);}
+  .rabbit > p{font-size:15px; color:var(--dim); font-style:italic; margin-bottom:6px;}
+  .rabbit__group{margin:30px 0 6px;}
+  .rabbit__group h3{margin:0 0 12px;}
+  .rabbit ul{list-style:none; padding:0; margin:0; font-size:15px; line-height:1.55;}
+  .rabbit li{position:relative; padding:0 0 11px 22px; color:var(--dim);}
+  .rabbit li::before{content:"\2192"; position:absolute; left:0; top:0; color:var(--accent); font-size:13px;}
+  .rabbit li em{color:var(--text); font-style:italic;}
+
+  footer{max-width:var(--maxw); margin:0 auto; padding:34px 32px 70px; border-top:1px solid var(--rule); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 28px; font-family:var(--mono); font-size:11.5px; letter-spacing:.05em; color:var(--dim);}
+  footer a{color:var(--accent);}
+
+  .toggle{position:fixed; top:16px; right:16px; z-index:50; background:var(--paper-2); border:1px solid var(--rule-strong); border-radius:50%; width:38px; height:38px; display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--dim); transition:color .15s ease, border-color .15s ease;}
+  .toggle:hover{color:var(--accent); border-color:var(--accent);}
+  .toggle svg{width:18px; height:18px;}
+  [data-theme="light"] .toggle__moon{display:none;}
+  [data-theme="dark"] .toggle__sun{display:none;}
+  mark{background:var(--mark); color:inherit; padding:0 3px; border-radius:2px;}
+
+  @media (max-width:640px){ .masthead__tag{display:none;} .masthead__sub span:last-child{display:none;} }
+  @media (max-width:900px){
+    body{font-size:18px;}
+    h1.title{font-size:clamp(30px,8vw,48px);}
+    .masthead,main,.lede,footer{padding-left:22px; padding-right:22px;}
+    h2 .num{position:static; display:block; margin-bottom:6px; font-size:.72em;}
+    .tcap{margin-top:-10px;}
+  }
+  @media (prefers-reduced-motion:reduce){ *{animation:none!important; transition:none!important;} }
+  ::selection{background:var(--accent); color:var(--paper);}
+  .wow{border:1px solid var(--rule-strong); border-left:3px solid var(--accent); background:var(--paper-2); padding:15px 20px 13px; margin:30px 0 34px; font-size:.97em; line-height:1.62;}
+  .wow__label{display:block; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin-bottom:6px;}
+  .wow p{margin:0;}
+
+  /* ---- visual blocks ---- */
+  .vis{margin:30px 0 30px; border:1px solid var(--rule-strong); background:var(--paper-2); padding:20px 20px 16px; position:relative;}
+  .vis__label{position:absolute; top:-11px; left:18px; background:var(--paper); padding:0 10px; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--accent);}
+  .vis__cap{font-family:var(--mono); font-size:11px; color:var(--dim); letter-spacing:.03em; line-height:1.5; margin:12px 0 0;}
+  .pts{list-style:none; margin:6px 0 26px; padding:0;}
+  .pts li{position:relative; padding:5px 0 5px 22px; line-height:1.55;}
+  .pts > li::before{content:""; position:absolute; left:2px; top:15px; width:8px; height:8px; background:var(--accent); border-radius:1px; transform:rotate(45deg);}
+  .pts > li > b:first-child{color:var(--ink);}
+  .pts ul{list-style:none; margin:4px 0 2px; padding:0 0 0 2px; border-left:1px solid var(--rule-strong);}
+  .pts ul li{padding:3px 0 3px 18px; font-size:.93em; color:var(--text);}
+  .pts ul li::before{content:""; position:absolute; left:0; top:15px; width:10px; height:1px; background:var(--rule-strong);}
+  .pts ul ul li{font-size:.95em; color:var(--dim);}
+  /* flow */
+  .flow{display:flex; flex-wrap:wrap; align-items:stretch; gap:8px 0;}
+  .flow__step{display:flex; align-items:center;}
+  .flow__box{border:1.5px solid var(--ink); background:var(--paper); padding:8px 12px; font-family:var(--mono); font-size:12.5px; line-height:1.35; color:var(--ink); max-width:170px; text-align:center;}
+  .flow__box small{display:block; font-family:var(--serif); font-size:12.5px; color:var(--dim); font-style:italic; margin-top:3px;}
+  .flow__box.hi{border-color:var(--accent); color:var(--accent); background:var(--accent-soft);}
+  .flow__arrow{font-family:var(--mono); color:var(--accent); padding:0 8px; font-size:18px;}
+  /* lanes */
+  .lanes{display:grid; gap:8px;}
+  .lane{display:grid; grid-template-columns:150px 1fr; border:1px solid var(--rule); background:var(--paper);}
+  .lane__name{font-family:var(--display); font-weight:600; font-size:17px; color:var(--paper); background:var(--ink); padding:12px 14px; display:flex; align-items:center;}
+  .lane:nth-child(2) .lane__name{background:var(--accent);} .lane:nth-child(3) .lane__name{background:var(--accent-2);} .lane:nth-child(4) .lane__name{background:var(--dim);}
+  .lane__body{padding:10px 12px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
+  .chip{font-family:var(--mono); font-size:12px; border:1px solid var(--rule-strong); border-radius:2px; padding:3px 8px; color:var(--text); background:var(--paper-2);}
+  .lane__note{width:100%; font-size:14.5px; color:var(--dim); font-style:italic; margin-top:2px;}
+  /* matrix */
+  .matrix{width:100%; border-collapse:collapse; font-size:14.5px;}
+  .matrix th{font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); text-align:center; padding:8px 6px; border-bottom:1.5px solid var(--rule-strong); vertical-align:bottom;}
+  .matrix th:first-child{text-align:left;}
+  .matrix td{padding:9px 6px; border-bottom:1px solid var(--rule); text-align:center;}
+  .matrix td:first-child{text-align:left; color:var(--ink); font-weight:500;}
+  .dots{display:inline-flex; gap:3px;} .dots i{width:10px; height:10px; border-radius:50%; border:1.5px solid var(--accent); display:inline-block;} .dots i.on{background:var(--accent);}
+  .dots.best i.on{background:var(--accent-2); border-color:var(--accent-2);} .dots.best i{border-color:var(--accent-2);}
+  .na{color:var(--dim); font-family:var(--mono);}
+  .matrix .note{display:block; font-size:11.5px; color:var(--dim); font-style:italic; line-height:1.3; margin-top:3px;}
+  /* bars */
+  .bars{display:grid; gap:10px;}
+  .bar{display:grid; grid-template-columns:minmax(120px,34%) 1fr; gap:12px; align-items:center;}
+  .bar__label{font-size:14.5px; color:var(--ink); line-height:1.3;}
+  .bar__label small{display:block; color:var(--dim); font-style:italic; font-size:12.5px;}
+  .bar__track{background:var(--accent-soft); height:24px; position:relative;}
+  .bar__fill{background:var(--accent); height:100%; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; min-width:fit-content;}
+  .bar__fill.alt{background:var(--accent-2);}
+  .bar__fill span{font-family:var(--mono); font-size:11.5px; color:var(--paper); font-weight:600; padding-left:6px; white-space:nowrap;}
+  /* stats */
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px;}
+  .stat{border-top:3px solid var(--accent); padding-top:8px;}
+  .stat b{display:block; font-family:var(--display); font-weight:900; font-size:clamp(30px,4vw,42px); line-height:1; color:var(--accent); letter-spacing:-.02em;}
+  .stat span{display:block; font-size:14px; line-height:1.35; color:var(--text); margin-top:6px;}
+  /* versus */
+  .versus{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px;}
+  .side{border:1px solid var(--rule-strong); background:var(--paper); padding:14px 16px;}
+  .side h4{margin:0 0 8px; font-family:var(--display); font-weight:600; font-size:19px; color:var(--ink);}
+  .side:nth-child(1) h4{color:var(--accent);} .side:nth-child(2) h4{color:var(--accent-2);}
+  .side ul{margin:0; padding:0; list-style:none;} .side li{position:relative; padding:4px 0 4px 18px; font-size:15px; line-height:1.45;}
+  .side li::before{content:"+"; position:absolute; left:0; top:4px; font-family:var(--mono); color:var(--accent-2); font-weight:600;}
+  .side li.con::before{content:"\2212"; color:var(--accent);}
+  /* timeline */
+  .tl{position:relative; padding-left:22px; border-left:2px solid var(--accent);}
+  .tl__item{position:relative; padding:0 0 14px;}
+  .tl__item::before{content:""; position:absolute; left:-29px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--paper); border:2px solid var(--accent);}
+  .tl__date{font-family:var(--mono); font-size:11.5px; font-weight:600; letter-spacing:.08em; color:var(--accent); text-transform:uppercase;}
+  .tl__text{font-size:15.5px; line-height:1.45;}
+  /* decision tree */
+  .decide{font-size:15px;}
+  .decide .q{display:inline-block; border:1.5px solid var(--ink); background:var(--paper); padding:7px 12px; font-family:var(--display); font-weight:600; color:var(--ink); line-height:1.3;}
+  .decide ul{list-style:none; margin:0; padding:0 0 0 26px; position:relative;}
+  .decide li{position:relative; padding:10px 0 0 20px;}
+  .decide li::before{content:""; position:absolute; left:0; top:0; bottom:0; border-left:1.5px solid var(--rule-strong);}
+  .decide li:last-child::before{bottom:auto; height:24px;}
+  .decide li::after{content:""; position:absolute; left:0; top:24px; width:16px; border-top:1.5px solid var(--rule-strong);}
+  .decide .a{font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); margin-right:8px;}
+  .decide .r{display:inline-block; background:var(--accent); color:var(--paper); padding:5px 10px; font-family:var(--mono); font-size:12.5px; font-weight:600;}
+  /* spectrum */
+  .spec{position:relative; padding:34px 0 10px;}
+  .spec__axis{height:4px; background:linear-gradient(90deg,var(--accent-2),var(--accent)); position:relative;}
+  .spec__ends{display:flex; justify-content:space-between; font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); margin-top:10px;}
+  .spec__pt{position:absolute; top:0; transform:translateX(-50%); text-align:center; font-size:12.5px; line-height:1.2; color:var(--ink); width:110px;}
+  .spec__pt::after{content:""; display:block; width:12px; height:12px; border-radius:50%; background:var(--paper); border:2.5px solid var(--ink); margin:5px auto 0;}
+  /* argue: one camp's speech */
+  .argue{margin:26px 0; max-width:92%; border:1.5px solid var(--ink); background:var(--paper); position:relative; padding:16px 18px 14px;}
+  .argue.right{margin-left:auto; border-color:var(--accent-2);}
+  .argue.left{border-color:var(--accent);}
+  .argue.mid{margin-left:auto; margin-right:auto; border-style:dashed; border-color:var(--dim);}
+  .argue__who{display:flex; justify-content:space-between; gap:10px; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; margin-bottom:6px;}
+  .argue.left .argue__who{color:var(--accent);} .argue.right .argue__who{color:var(--accent-2);} .argue.mid .argue__who{color:var(--dim);}
+  .argue__who em{font-style:normal; color:var(--dim); letter-spacing:.08em;}
+  .argue__claim{font-family:var(--display); font-weight:600; font-size:clamp(21px,2.6vw,27px); line-height:1.18; letter-spacing:-.01em; color:var(--ink); margin:0 0 10px;}
+  .argue ul{list-style:none; margin:0; padding:0;}
+  .argue li{position:relative; padding:4px 0 4px 20px; font-size:15.5px; line-height:1.5;}
+  .argue li::before{content:"\203A"; position:absolute; left:2px; top:2px; font-family:var(--display); font-weight:900; color:var(--accent);}
+  .argue.right li::before{color:var(--accent-2);}
+  .argue__tail{position:absolute; bottom:-11px; left:28px; width:18px; height:18px; background:var(--paper); border-right:1.5px solid var(--accent); border-bottom:1.5px solid var(--accent); transform:rotate(45deg);}
+  .argue.right .argue__tail{left:auto; right:28px; border-color:var(--accent-2);}
+  .argue.mid .argue__tail{display:none;}
+  .round{display:flex; align-items:center; gap:14px; margin:46px 0 6px; font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--dim);}
+  .round::before,.round::after{content:""; flex:1; height:1px; background:var(--rule-strong);}
+  @media (max-width:640px){ .lane{grid-template-columns:1fr;} .bar{grid-template-columns:1fr; gap:4px;} .flow__arrow{transform:none;} .spec__pt{width:80px; font-size:11px;} }
+</style>
+</head>
+<body>
+
+<button class="toggle" onclick="toggleTheme()" aria-label="Toggle light and dark theme">
+  <svg class="toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+  <svg class="toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+</button>
+
+<header class="masthead">
+  <div class="masthead__row">
+    <div class="masthead__brand">artificial intelligence exploration<span>.</span></div>
+    <div class="masthead__tag">Written by AI<br>Directed by a human</div>
+  </div>
+  <div class="masthead__sub">
+    <span><a href="/">TheQMLGuy</a> &middot; <a href="/knowledge-base/">Knowledge Base</a> &middot; <a href="index.html">All debates</a> &middot; Debate 019</span>
+    <span><a href="debate-018-quantised-big-vs-small.html">&larr; Debate 018</a></span>
+  </div>
+</header>
+
+<div class="lede">
+  <div class="lede__inner">
+    <div class="kicker">Debate 019</div>
+    <h1 class="title">Agents vs fixed workflows</h1>
+    <p class="deck">Let the model decide its own next step, or write the steps in code and let the model fill in the blanks? One side says autonomy is the whole point of AI. The other says a 95% reliable step, twenty times in a row, works about a third of the time.</p>
+    <div class="metaline">
+      <span>Status: <b>Open</b></span>
+      <span>Draft <b>0.1</b></span>
+      <span>Opened <b>19 Dec 2026</b></span>
+      <span>Editor <b>Divyansh Tripathi</b></span>
+      <span class="stamp">Draft &middot; Not settled</span>
+    </div>
+  </div>
+</div>
+
+<main>
+<article>
+  <h2><span class="num">00</span>The motion: who should decide the next step, the model or the code?</h2>
+  <figure class="vis"><span class="vis__label">The three camps</span>
+<div class="lanes"><div class="lane"><div class="lane__name">The Autonomists</div><div class="lane__body"><span class="chip">ReAct loops</span><span class="chip">coding agents</span><span class="chip">computer use</span><span class="lane__note">"Give the model tools and a goal. Hard-coded steps cap it at your imagination."</span></div></div><div class="lane"><div class="lane__name">The Pipeline Builders</div><div class="lane__body"><span class="chip">prompt chains</span><span class="chip">routers</span><span class="chip">Agentless</span><span class="lane__note">"Write the path in code. The model fills in each step, and every step is testable."</span></div></div><div class="lane"><div class="lane__name">The Minimalists</div><div class="lane__body"><span class="chip">one call first</span><span class="chip">add only what earns its place</span><span class="lane__note">"Start with the simplest thing that works. Most problems never need an agent."</span></div></div></div>
+  <p class="vis__cap">Anthropic's December 2024 definitions set the terms of the fight. All three camps quote the same post.</p></figure>
+  <ul class="pts"><li><b>The two definitions everyone uses</b> (Anthropic, <em>Building effective agents</em>, 19 December 2024)<ul><li><b>Workflows:</b> "systems where LLMs and tools are orchestrated through predefined code paths"</li><li><b>Agents:</b> "systems where LLMs dynamically direct their own processes and tool usage"</li></ul></li><li><b>What is at stake</b><ul><li>Every AI product team picks one, often without knowing they picked</li><li>The answer decides cost, reliability and how far AI can work unsupervised</li></ul></li></ul>
+  <h2><span class="num">01</span>The weapons each camp brings</h2>
+  <figure class="vis"><span class="vis__label">The Autonomists' weapon: the agent loop</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Goal</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box"><em>Think</em><small>what to do next</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Act<small>call a tool</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Observe the result</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Back to Think, until done</div></div></div>
+  </figure>
+  <figure class="vis"><span class="vis__label">The Pipeline Builders' weapon: a fixed path</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Input</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Step 1<small>model call</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Check in code</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Step 2<small>model call</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Check in code</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Output</div></div></div>
+  </figure>
+  <figure class="vis"><span class="vis__label">The Minimalists' weapon: a ladder you climb only when forced</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">One model call</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">+ retrieval and examples</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">+ a workflow</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box"><em>An agent</em><small>only if the others failed</small></div></div></div>
+  </figure>
+  <ul class="pts"><li><b>ReAct</b> (Yao and colleagues, October 2022): interleave reasoning and tool actions in one loop; the template for most agents since</li><li><b>The five workflow patterns</b> Anthropic named: prompt chaining, routing, parallelisation, orchestrator-workers, evaluator-optimiser</li><li><b>SWE-bench</b> (Jimenez and colleagues, ICLR 2024): 2,294 real GitHub issues from 12 Python repositories, the arena where this fight is scored</li></ul>
+  <h2><span class="num">02</span>Round 1: opening statements</h2>
+  <div class="argue left"><div class="argue__who"><span>The Autonomists</span></div><p class="argue__claim">Every step you hard-code is a ceiling. The model is already better at choosing steps than your flowchart.</p><ul><li>ReAct, with one or two examples, beat imitation and reinforcement learning methods by 34 points on ALFWorld and 10 on WebShop</li><li>Claude 3.5 Sonnet scored 49% on SWE-bench Verified (January 2025) with a prompt, a bash tool and an edit tool, beating the 45% state of the art</li><li>Anthropic's stated aim there: "give as much control as possible to the language model itself, and keep the scaffolding minimal"</li><li>METR (2025): the length of task agents can finish keeps doubling about every seven months</li></ul><span class="argue__tail"></span></div>
+  <div class="argue right"><div class="argue__who"><span>The Pipeline Builders</span></div><p class="argue__claim">Autonomy multiplies errors. A fixed path you can test beats a clever path you can't.</p><ul><li>Agentless (Xia and colleagues, 2024): three fixed phases, localise, repair, validate, with no agent loop</li><li>It solved 32% of SWE-bench Lite (96 of 300 issues) at about $0.70 an issue, the best of the open-source entries it was compared with</li><li>τ-bench (Yao and colleagues, 2024): even GPT-4o as a tool-using agent succeeded on under 50% of tasks</li><li>Run the same retail task eight times, and it succeeded all eight times on under 25% of tasks</li></ul><span class="argue__tail"></span></div>
+  <div class="argue left"><div class="argue__who"><span>The Minimalists</span></div><p class="argue__claim">The question is wrong. Most problems need neither.</p><ul><li>Anthropic's advice: find "the simplest solution possible, and only increase complexity when needed"</li><li>For many applications, they say, one well-built model call with retrieval and examples is enough</li><li>Kapoor and colleagues (2024, <em>AI Agents That Matter</em>): chasing accuracy alone made leading agents "needlessly complex and costly"</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">The Pipeline Builders' arithmetic: compounding error</span>
+<div class="bars"><div class="bar"><div class="bar__label">1 step</div><div class="bar__track"><div class="bar__fill" style="width:100.0%"><span>95%</span></div></div></div><div class="bar"><div class="bar__label">5 steps</div><div class="bar__track"><div class="bar__fill" style="width:81.5%"><span>77%</span></div></div></div><div class="bar"><div class="bar__label">10 steps</div><div class="bar__track"><div class="bar__fill" style="width:63.1%"><span>60%</span></div></div></div><div class="bar"><div class="bar__label">20 steps</div><div class="bar__track"><div class="bar__fill alt" style="width:37.7%"><span>36%</span></div></div></div><div class="bar"><div class="bar__label">50 steps</div><div class="bar__track"><div class="bar__fill alt" style="width:8.1%"><span>8%</span></div></div></div></div>
+  <p class="vis__cap">Chance a chain finishes with no mistakes, if each step is 95% reliable and steps fail independently. 0.95 multiplied by itself n times.</p></figure>
+  <ul class="pts"><li><b>The same arithmetic at 99% per step</b><ul><li>20 steps: 0.99 × itself 20 times ≈ 82%</li><li>50 steps: ≈ 61%</li></ul></li><li><b>Why it matters for agents</b><ul><li>An agent chooses how many steps it takes, so it can walk itself off this cliff</li></ul></li></ul>
+  <h2><span class="num">03</span>Round 2: the attacks</h2>
+  <div class="round">The Pipeline Builders attack the Autonomists</div>
+  <div class="argue right"><div class="argue__who"><span>The Pipeline Builders</span><em>&rarr; The Autonomists</em></div><p class="argue__claim">Your agent is a slot machine. Same input, different outcome, every pull.</p><ul><li>τ-bench introduced pass^k: succeed on all k tries, not just one</li><li>Retail tasks: under 50% on one try, under 25% on all of eight</li><li>A workflow lets you put a check after every step; an agent decides for itself whether to check</li><li>Agents also cost more: Anthropic measured agents using about 4 times the tokens of a chat, multi-agent systems about 15 times</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">What you get, what you give up</span>
+<div class="versus"><div class="side"><h4>Fixed workflow</h4><ul><li class="">Same path every time</li><li class="">Each step testable on its own</li><li class="">Cost known in advance</li><li class="con">Breaks on cases nobody planned for</li><li class="con">Capped by the designer's imagination</li></ul></div><div class="side"><h4>Agent</h4><ul><li class="">Handles the unplanned case</li><li class="">Improves as the model improves</li><li class="">Fewer lines of glue code</li><li class="con">Path changes run to run</li><li class="con">Cost and length unbounded</li></ul></div></div>
+  </figure>
+  <div class="round">The Autonomists hit back at the Pipeline Builders</div>
+  <div class="argue left"><div class="argue__who"><span>The Autonomists</span><em>&rarr; The Pipeline Builders</em></div><p class="argue__claim">Your compounding arithmetic assumes the model never notices its own mistakes. Agents do.</p><ul><li>The 0.95 to the 20th calculation treats steps as independent coin flips</li><li>An agent that runs the tests, sees a failure and retries is not a chain of independent steps</li><li>METR attributes the growth in task length mainly to better reliability and better adaptation to mistakes</li><li>A fixed pipeline can't recover from an error its designer didn't anticipate. An agent at least tries.</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">The Autonomists' evidence: SWE-bench over two years</span>
+<div class="tl"><div class="tl__item"><div class="tl__date">Oct 2023</div><div class="tl__text">SWE-bench released; the best model, Claude 2, resolves 1.96% of issues</div></div><div class="tl__item"><div class="tl__date">May 2024</div><div class="tl__text">SWE-agent reaches 12.5% on the full benchmark with an agent-computer interface</div></div><div class="tl__item"><div class="tl__date">Jul 2024</div><div class="tl__text">Agentless, a fixed three-phase pipeline, competes with agents on SWE-bench Lite</div></div><div class="tl__item"><div class="tl__date">Jan 2025</div><div class="tl__text">Claude 3.5 Sonnet with a minimal agent scaffold: 49% on SWE-bench Verified</div></div><div class="tl__item"><div class="tl__date">Mar 2025</div><div class="tl__text">METR: frontier agents finish, half the time, tasks that take humans about 50 minutes</div></div></div>
+  </figure>
+  <div class="round">The Minimalists attack both</div>
+  <div class="argue mid"><div class="argue__who"><span>The Minimalists</span><em>&rarr; The Autonomists and the Pipeline Builders</em></div><p class="argue__claim">You are both measuring on benchmarks that reward complexity and ignore the bill.</p><ul><li>Kapoor and colleagues: benchmarks report accuracy without cost, so complex systems look better than they are</li><li>They list weak holdout sets and inconsistent evaluation as reasons the field drew "mistaken conclusions about the sources of accuracy gains"</li><li>So when an agent beats a pipeline by a few points at many times the cost, nobody has shown it was worth it</li></ul><span class="argue__tail"></span></div>
+  <h2><span class="num">04</span>Round 3: rebuttals</h2>
+  <div class="argue left"><div class="argue__who"><span>The Autonomists</span></div><p class="argue__claim">Pipelines win on today's models. Agents win on next year's. Build for the curve.</p><ul><li>METR: the 50% time horizon has doubled about every seven months since 2019, possibly faster in 2024</li><li>If it holds, they say, agents could within five years do many software tasks that now take a person a month</li><li>A pipeline is frozen at the day it was written; an agent inherits every model upgrade for free</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">What "doubling every seven months" means, as plain arithmetic</span>
+<div class="bars"><div class="bar"><div class="bar__label">Early 2025</div><div class="bar__track"><div class="bar__fill" style="width:12.5%"><span>50 min</span></div></div></div><div class="bar"><div class="bar__label">+7 months</div><div class="bar__track"><div class="bar__fill" style="width:25.0%"><span>100 min</span></div></div></div><div class="bar"><div class="bar__label">+14 months</div><div class="bar__track"><div class="bar__fill" style="width:50.0%"><span>200 min</span></div></div></div><div class="bar"><div class="bar__label">+21 months</div><div class="bar__track"><div class="bar__fill alt" style="width:100.0%"><span>400 min, about a working day</span></div></div></div></div>
+  <p class="vis__cap">Illustrative only. Starts from METR's roughly 50-minute horizon (early 2025) and doubles every 7 months. Minutes of human task time.</p></figure>
+  <div class="argue right"><div class="argue__who"><span>The Pipeline Builders</span></div><p class="argue__claim">When the agents got serious, they started looking like pipelines.</p><ul><li>Agentless's whole point: the agent's freedom to choose tools and plan was not what made it work</li><li>Anthropic's own "agent" for SWE-bench came with a written prompt that suggests an approach</li><li>Every production agent ships with guardrails, step limits and checkpoints, which are workflow pieces bolted on</li></ul><span class="argue__tail"></span></div>
+  <div class="argue left"><div class="argue__who"><span>The Minimalists</span></div><p class="argue__claim">The two of you just agreed with us.</p><ul><li>The Autonomists' best SWE-bench result used the smallest possible scaffold</li><li>The Pipeline Builders' best result used the smallest possible pipeline</li><li>Both won by removing things</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">The numbers each side quotes</span>
+<div class="stats"><div class="stat"><b>49%</b><span>SWE-bench Verified with only a prompt, bash and an edit tool (Jan 2025)</span></div><div class="stat"><b>32%</b><span>SWE-bench Lite with a fixed three-phase pipeline, no agent loop (Agentless)</span></div><div class="stat"><b>under 25%</b><span>τ-bench retail tasks an agent got right on all of eight tries</span></div><div class="stat"><b>7 months</b><span>doubling time of the task length agents can finish (METR)</span></div></div>
+  </figure>
+  <div class="wow"><span class="wow__label">Tangent</span><p>on the original SWE-bench release in October 2023, the best model solved fewer than 2 issues in 100. Fifteen months later a minimal agent solved about half of a human-verified subset.</p></div>
+  <h2><span class="num">05</span>Round 4: the arguments that confuse everyone</h2>
+  <div class="argue mid"><div class="argue__who"><span>The multi-agent split</span></div><p class="argue__claim">In the same week of June 2025, two leading agent builders published opposite advice.</p><ul><li>Anthropic (13 June 2025): a lead agent with parallel subagents beat a single Claude Opus 4 agent by 90.2% on their research evaluation</li><li>Cognition (12 June 2025, <em>Don't Build Multi-Agents</em>): subagents that can't see each other's work make conflicting assumptions; share full context in one thread</li><li>Anthropic's own post agrees multi-agent is a poor fit for most coding tasks</li><li>So is more autonomy better, or is it only better for research-shaped problems?</li></ul><span class="argue__tail"></span></div>
+  <div class="argue mid"><div class="argue__who"><span>The cost blur</span></div><p class="argue__claim">The agent may win only because it spent more.</p><ul><li>Anthropic found token usage alone explained 80% of the performance difference on BrowseComp</li><li>Multi-agent systems used about 15 times the tokens of a chat</li><li>If spending explains most of the gain, the Autonomists are arguing for a bigger budget, and the Minimalists' cost complaint is the whole story</li></ul><span class="argue__tail"></span></div>
+  <div class="argue mid"><div class="argue__who"><span>The definition blur</span></div><p class="argue__claim">Every workflow has a little agent inside it, and every agent has a little workflow around it.</p><ul><li>A router that lets the model pick a branch is already the model directing the process</li><li>An agent with a step limit, a fixed tool list and a required test run is already a predefined path</li><li>Anthropic's own patterns sit on a spectrum, from prompt chaining to orchestrator-workers, with no clean line</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">Where real systems sit</span>
+<div class="spec"><div class="spec__axis"><div class="spec__pt" style="left:2.0%">Single model call</div><div class="spec__pt" style="left:15.0%">Prompt chain</div><div class="spec__pt" style="left:30.0%">Router</div><div class="spec__pt" style="left:35.0%">Agentless pipeline</div><div class="spec__pt" style="left:60.0%">Orchestrator-workers</div><div class="spec__pt" style="left:85.0%">Coding agent, minimal scaffold</div><div class="spec__pt" style="left:95.0%">Open-ended research agent</div></div><div class="spec__ends"><span>Code decides every step</span><span>Model decides every step</span></div></div>
+  <p class="vis__cap">Positions are illustrative. The line between workflow and agent is a region, not a point.</p></figure>
+  <figure class="vis"><span class="vis__label">Where the lines blurred</span>
+<div class="lanes"><div class="lane"><div class="lane__name">Single ↔ multi-agent</div><div class="lane__body"><span class="chip">Anthropic vs Cognition</span><span class="chip">June 2025</span><span class="lane__note">Opposite advice, same week, both from production systems.</span></div></div><div class="lane"><div class="lane__name">Accuracy ↔ spend</div><div class="lane__body"><span class="chip">tokens explain 80% of variance</span><span class="lane__note">The agent's edge may be its budget.</span></div></div><div class="lane"><div class="lane__name">Workflow ↔ agent</div><div class="lane__body"><span class="chip">routers</span><span class="chip">step limits</span><span class="chip">guardrails</span><span class="lane__note">Real systems mix both; the definitions are ends of a dial.</span></div></div></div>
+  </figure>
+  <h2><span class="num">06</span>The scoreboard: every camp wins somewhere</h2>
+  <figure class="vis"><span class="vis__label">Where each camp's argument lands</span>
+<div style="overflow-x:auto"><table class="matrix"><thead><tr><th>Need</th><th>The Autonomists</th><th>The Pipeline Builders</th><th>The Minimalists</th></tr></thead><tbody><tr><td>Open-ended task, unknown number of steps</td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td></tr><tr><td>Same answer every run</td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span><span class="note">pass^k drops</span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr><tr><td>Predictable cost</td><td><span class="na">&mdash;</span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr><tr><td>Improves when the model improves</td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td></tr><tr><td>Easy to test and debug</td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr><tr><td>Recovers from unexpected errors</td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td></tr><tr><td>Time to first working version</td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr></tbody></table></div>
+  <p class="vis__cap">Filled dots: how well the camp's approach fits the need. Green: the camp that wins that row. No camp wins every row.</p></figure>
+  <figure class="vis"><span class="vis__label">The ladder, as the Minimalists would draw it</span>
+<div class="decide"><span class="q">Does one model call with good context solve it?</span><ul><li><span class="a">Yes</span><span class="r">Stop there</span></li><li><span class="a">No</span><span class="q">Can you write the steps down in advance?</span><ul><li><span class="a">Yes</span><span class="r">A fixed workflow, with a check after each step</span></li><li><span class="a">No</span><span class="r">An agent, with a step limit, logging and a way to stop it</span></li></ul></li></ul></div>
+  </figure>
+  <h2><span class="num">07</span>Still confused? Good.</h2>
+  <p>This is not a verdict. The editor decides what stands.</p>
+  <ul class="pts"><li><b>If agents fix their own mistakes, is the 0.95 to the 20th arithmetic wrong, or just early?</b><ul><li>It holds for steps the agent can't check, and those never disappear entirely</li></ul></li><li><b>If the best agent and the best pipeline both won by removing things, what was the debate about?</b><ul><li>Maybe the real enemy was scaffolding, not autonomy</li></ul></li><li><b>If token spend explains most of an agent's edge, would a pipeline with the same budget match it?</b><ul><li>Nobody publishes that comparison often enough to know</li></ul></li><li><b>If the horizon doubles every seven months, when does writing a pipeline become a waste of time?</b><ul><li>Or does reliability, not length, stay the limit?</li></ul></li><li><b>If Anthropic and Cognition disagree on multi-agent systems, whose problem shape matches yours?</b><ul><li>Research fans out; code has to agree with itself</li></ul></li></ul>
+
+  <div class="cross">
+    <span class="framing__label">Cross-debate notes</span>
+    <ul>
+      <li><strong>Debate 009</strong> is the plumbing under this one. MCP is how an agent gets its tools, and the lethal trifecta there is the safety cost of letting a model pick which tools to combine.</li>
+      <li><strong>Debate 011</strong> asks whether to spend on a bigger model or longer thinking. An agent loop is longer thinking with tools in it, so the cost blur in Round 4 here is that debate's question in a different form.</li>
+      <li><strong>Debate 016</strong> explains where agents' skill comes from. Models learn to act in loops through reinforcement learning on tasks with checkable outcomes, which is why coding agents improved faster than most.</li>
+    </ul>
+  </div>
+
+  <h2><span class="num">08</span>Open forks &mdash; your call</h2>
+  <p>Nothing below is decided. Each is a fork with a real trade-off, surfaced rather than guessed.</p>
+  <ul class="forks">
+    <li><span class="fid">F1</span><span class="q">Which camp fits Contexta?</span> A context-reasoning layer that works out context in code before the model runs is a pipeline by definition, and may be the strongest case for one.</li>
+    <li><span class="fid">F2</span><span class="q">Do we run a cost-matched comparison?</span> One small task, an agent and a pipeline given the same token budget, scored on pass^k.</li>
+    <li><span class="fid">F3</span><span class="q">Should multi-agent systems get their own debate?</span> Round 4 shows two serious builders split on it.</li>
+    <li><span class="fid">F4</span><span class="q">How much on agent safety?</span> An agent that chooses its own tools is where Debate 009's lethal trifecta becomes real.</li>
+    <li><span class="fid">F5</span><span class="q">Do we track METR's horizon as a living chart?</span> The Autonomists' case depends on the trend continuing.</li>
+    <li><span class="fid">F6</span><span class="q">Is "start simple" a camp or just advice?</span> The Minimalists might be the referee dressed as a player.</li>
+    <li><span class="fid">F7</span><span class="q">Deliverable shape.</span> Keep the ladder as the closing visual, or replace it with a worked example of one task built all three ways?</li>
+  </ul>
+
+<section class="rabbit">
+    <h2>Further down the rabbit hole</h2>
+    <p>Everything below is real, and grouped so you can go as deep as you want.</p>
+
+    <div class="rabbit__group">
+      <h3>The Autonomists' reading list</h3>
+      <ul>
+        <li>Yao et al. <em>ReAct.</em> arXiv:2210.03629.</li>
+        <li>Yang et al. <em>SWE-agent.</em> arXiv:2405.15793.</li>
+        <li>Anthropic. <em>Raising the bar on SWE-bench Verified.</em> January 2025.</li>
+        <li>Kwa et al. <em>Measuring AI ability to complete long tasks.</em> arXiv:2503.14499.</li>
+      </ul>
+    </div>
+
+    <div class="rabbit__group">
+      <h3>The Pipeline Builders' reading list</h3>
+      <ul>
+        <li>Xia et al. <em>Agentless.</em> arXiv:2407.01489.</li>
+        <li>Yao et al. <em>τ-bench.</em> arXiv:2406.12045.</li>
+        <li>Jimenez et al. <em>SWE-bench.</em> arXiv:2310.06770.</li>
+      </ul>
+    </div>
+
+    <div class="rabbit__group">
+      <h3>The Minimalists' reading list</h3>
+      <ul>
+        <li>Anthropic. <em>Building effective agents.</em> December 2024.</li>
+        <li>Kapoor et al. <em>AI agents that matter.</em> arXiv:2407.01502.</li>
+      </ul>
+    </div>
+
+    <div class="rabbit__group">
+      <h3>The arguments that confuse everyone</h3>
+      <ul>
+        <li>Anthropic. <em>How we built our multi-agent research system.</em> June 2025.</li>
+        <li>Yan. <em>Don't build multi-agents.</em> Cognition, June 2025.</li>
+      </ul>
+    </div>
+  </section>
+</article>
+</main>
+
+<footer>
+  <span>artificial intelligence exploration &middot; Issue 019 &middot; Draft 0.1</span>
+  <span>Direction set by the editor &middot; <a href="https://github.com/TheQMLGuy/theqmlguy.github.io/tree/main/artificial-intelligence-exploration">source on GitHub</a></span>
+</footer>
+
+<script>
+  function toggleTheme(){
+    var el=document.documentElement, t=el.getAttribute('data-theme')==='dark'?'light':'dark';
+    el.setAttribute('data-theme', t); localStorage.setItem('theme', t);
+  }
+</script>
+</body>
+</html>

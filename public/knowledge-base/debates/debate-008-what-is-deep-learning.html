@@ -4,7 +4,7 @@
 <script>(function(){var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Debate 008 — What is deep learning? &middot; artificial intelligence exploration</title>
+<title>Debate 008 &mdash; What is deep learning? &middot; artificial intelligence exploration</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -142,6 +142,107 @@
   .wow{border:1px solid var(--rule-strong); border-left:3px solid var(--accent); background:var(--paper-2); padding:15px 20px 13px; margin:30px 0 34px; font-size:.97em; line-height:1.62;}
   .wow__label{display:block; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin-bottom:6px;}
   .wow p{margin:0;}
+
+  /* ---- visual blocks ---- */
+  .vis{margin:30px 0 30px; border:1px solid var(--rule-strong); background:var(--paper-2); padding:20px 20px 16px; position:relative;}
+  .vis__label{position:absolute; top:-11px; left:18px; background:var(--paper); padding:0 10px; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--accent);}
+  .vis__cap{font-family:var(--mono); font-size:11px; color:var(--dim); letter-spacing:.03em; line-height:1.5; margin:12px 0 0;}
+  .pts{list-style:none; margin:6px 0 26px; padding:0;}
+  .pts li{position:relative; padding:5px 0 5px 22px; line-height:1.55;}
+  .pts > li::before{content:""; position:absolute; left:2px; top:15px; width:8px; height:8px; background:var(--accent); border-radius:1px; transform:rotate(45deg);}
+  .pts > li > b:first-child{color:var(--ink);}
+  .pts ul{list-style:none; margin:4px 0 2px; padding:0 0 0 2px; border-left:1px solid var(--rule-strong);}
+  .pts ul li{padding:3px 0 3px 18px; font-size:.93em; color:var(--text);}
+  .pts ul li::before{content:""; position:absolute; left:0; top:15px; width:10px; height:1px; background:var(--rule-strong);}
+  .pts ul ul li{font-size:.95em; color:var(--dim);}
+  /* flow */
+  .flow{display:flex; flex-wrap:wrap; align-items:stretch; gap:8px 0;}
+  .flow__step{display:flex; align-items:center;}
+  .flow__box{border:1.5px solid var(--ink); background:var(--paper); padding:8px 12px; font-family:var(--mono); font-size:12.5px; line-height:1.35; color:var(--ink); max-width:170px; text-align:center;}
+  .flow__box small{display:block; font-family:var(--serif); font-size:12.5px; color:var(--dim); font-style:italic; margin-top:3px;}
+  .flow__box.hi{border-color:var(--accent); color:var(--accent); background:var(--accent-soft);}
+  .flow__arrow{font-family:var(--mono); color:var(--accent); padding:0 8px; font-size:18px;}
+  /* lanes */
+  .lanes{display:grid; gap:8px;}
+  .lane{display:grid; grid-template-columns:150px 1fr; border:1px solid var(--rule); background:var(--paper);}
+  .lane__name{font-family:var(--display); font-weight:600; font-size:17px; color:var(--paper); background:var(--ink); padding:12px 14px; display:flex; align-items:center;}
+  .lane:nth-child(2) .lane__name{background:var(--accent);} .lane:nth-child(3) .lane__name{background:var(--accent-2);} .lane:nth-child(4) .lane__name{background:var(--dim);}
+  .lane__body{padding:10px 12px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
+  .chip{font-family:var(--mono); font-size:12px; border:1px solid var(--rule-strong); border-radius:2px; padding:3px 8px; color:var(--text); background:var(--paper-2);}
+  .lane__note{width:100%; font-size:14.5px; color:var(--dim); font-style:italic; margin-top:2px;}
+  /* matrix */
+  .matrix{width:100%; border-collapse:collapse; font-size:14.5px;}
+  .matrix th{font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); text-align:center; padding:8px 6px; border-bottom:1.5px solid var(--rule-strong); vertical-align:bottom;}
+  .matrix th:first-child{text-align:left;}
+  .matrix td{padding:9px 6px; border-bottom:1px solid var(--rule); text-align:center;}
+  .matrix td:first-child{text-align:left; color:var(--ink); font-weight:500;}
+  .dots{display:inline-flex; gap:3px;} .dots i{width:10px; height:10px; border-radius:50%; border:1.5px solid var(--accent); display:inline-block;} .dots i.on{background:var(--accent);}
+  .dots.best i.on{background:var(--accent-2); border-color:var(--accent-2);} .dots.best i{border-color:var(--accent-2);}
+  .na{color:var(--dim); font-family:var(--mono);}
+  .matrix .note{display:block; font-size:11.5px; color:var(--dim); font-style:italic; line-height:1.3; margin-top:3px;}
+  /* bars */
+  .bars{display:grid; gap:10px;}
+  .bar{display:grid; grid-template-columns:minmax(120px,34%) 1fr; gap:12px; align-items:center;}
+  .bar__label{font-size:14.5px; color:var(--ink); line-height:1.3;}
+  .bar__label small{display:block; color:var(--dim); font-style:italic; font-size:12.5px;}
+  .bar__track{background:var(--accent-soft); height:24px; position:relative;}
+  .bar__fill{background:var(--accent); height:100%; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; min-width:fit-content;}
+  .bar__fill.alt{background:var(--accent-2);}
+  .bar__fill span{font-family:var(--mono); font-size:11.5px; color:var(--paper); font-weight:600; padding-left:6px; white-space:nowrap;}
+  /* stats */
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px;}
+  .stat{border-top:3px solid var(--accent); padding-top:8px;}
+  .stat b{display:block; font-family:var(--display); font-weight:900; font-size:clamp(30px,4vw,42px); line-height:1; color:var(--accent); letter-spacing:-.02em;}
+  .stat span{display:block; font-size:14px; line-height:1.35; color:var(--text); margin-top:6px;}
+  /* versus */
+  .versus{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px;}
+  .side{border:1px solid var(--rule-strong); background:var(--paper); padding:14px 16px;}
+  .side h4{margin:0 0 8px; font-family:var(--display); font-weight:600; font-size:19px; color:var(--ink);}
+  .side:nth-child(1) h4{color:var(--accent);} .side:nth-child(2) h4{color:var(--accent-2);}
+  .side ul{margin:0; padding:0; list-style:none;} .side li{position:relative; padding:4px 0 4px 18px; font-size:15px; line-height:1.45;}
+  .side li::before{content:"+"; position:absolute; left:0; top:4px; font-family:var(--mono); color:var(--accent-2); font-weight:600;}
+  .side li.con::before{content:"\2212"; color:var(--accent);}
+  /* timeline */
+  .tl{position:relative; padding-left:22px; border-left:2px solid var(--accent);}
+  .tl__item{position:relative; padding:0 0 14px;}
+  .tl__item::before{content:""; position:absolute; left:-29px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--paper); border:2px solid var(--accent);}
+  .tl__date{font-family:var(--mono); font-size:11.5px; font-weight:600; letter-spacing:.08em; color:var(--accent); text-transform:uppercase;}
+  .tl__text{font-size:15.5px; line-height:1.45;}
+  /* decision tree */
+  .decide{font-size:15px;}
+  .decide .q{display:inline-block; border:1.5px solid var(--ink); background:var(--paper); padding:7px 12px; font-family:var(--display); font-weight:600; color:var(--ink); line-height:1.3;}
+  .decide ul{list-style:none; margin:0; padding:0 0 0 26px; position:relative;}
+  .decide li{position:relative; padding:10px 0 0 20px;}
+  .decide li::before{content:""; position:absolute; left:0; top:0; bottom:0; border-left:1.5px solid var(--rule-strong);}
+  .decide li:last-child::before{bottom:auto; height:24px;}
+  .decide li::after{content:""; position:absolute; left:0; top:24px; width:16px; border-top:1.5px solid var(--rule-strong);}
+  .decide .a{font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); margin-right:8px;}
+  .decide .r{display:inline-block; background:var(--accent); color:var(--paper); padding:5px 10px; font-family:var(--mono); font-size:12.5px; font-weight:600;}
+  /* spectrum */
+  .spec{position:relative; padding:34px 0 10px;}
+  .spec__axis{height:4px; background:linear-gradient(90deg,var(--accent-2),var(--accent)); position:relative;}
+  .spec__ends{display:flex; justify-content:space-between; font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); margin-top:10px;}
+  .spec__pt{position:absolute; top:0; transform:translateX(-50%); text-align:center; font-size:12.5px; line-height:1.2; color:var(--ink); width:110px;}
+  .spec__pt::after{content:""; display:block; width:12px; height:12px; border-radius:50%; background:var(--paper); border:2.5px solid var(--ink); margin:5px auto 0;}
+  /* argue: one camp's speech */
+  .argue{margin:26px 0; max-width:92%; border:1.5px solid var(--ink); background:var(--paper); position:relative; padding:16px 18px 14px;}
+  .argue.right{margin-left:auto; border-color:var(--accent-2);}
+  .argue.left{border-color:var(--accent);}
+  .argue.mid{margin-left:auto; margin-right:auto; border-style:dashed; border-color:var(--dim);}
+  .argue__who{display:flex; justify-content:space-between; gap:10px; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; margin-bottom:6px;}
+  .argue.left .argue__who{color:var(--accent);} .argue.right .argue__who{color:var(--accent-2);} .argue.mid .argue__who{color:var(--dim);}
+  .argue__who em{font-style:normal; color:var(--dim); letter-spacing:.08em;}
+  .argue__claim{font-family:var(--display); font-weight:600; font-size:clamp(21px,2.6vw,27px); line-height:1.18; letter-spacing:-.01em; color:var(--ink); margin:0 0 10px;}
+  .argue ul{list-style:none; margin:0; padding:0;}
+  .argue li{position:relative; padding:4px 0 4px 20px; font-size:15.5px; line-height:1.5;}
+  .argue li::before{content:"\203A"; position:absolute; left:2px; top:2px; font-family:var(--display); font-weight:900; color:var(--accent);}
+  .argue.right li::before{color:var(--accent-2);}
+  .argue__tail{position:absolute; bottom:-11px; left:28px; width:18px; height:18px; background:var(--paper); border-right:1.5px solid var(--accent); border-bottom:1.5px solid var(--accent); transform:rotate(45deg);}
+  .argue.right .argue__tail{left:auto; right:28px; border-color:var(--accent-2);}
+  .argue.mid .argue__tail{display:none;}
+  .round{display:flex; align-items:center; gap:14px; margin:46px 0 6px; font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--dim);}
+  .round::before,.round::after{content:""; flex:1; height:1px; background:var(--rule-strong);}
+  @media (max-width:640px){ .lane{grid-template-columns:1fr;} .bar{grid-template-columns:1fr; gap:4px;} .flow__arrow{transform:none;} .spec__pt{width:80px; font-size:11px;} }
 </style>
 </head>
 <body>
@@ -166,10 +267,10 @@
   <div class="lede__inner">
     <div class="kicker">Debate 008</div>
     <h1 class="title">What is deep learning?</h1>
-    <p class="deck">The definition takes a paragraph. Whether the depth is doing the work, or the scale, is the argument that is still open.</p>
+    <p class="deck">The definition fits in one line. The fight is over what makes it work: the depth in the name, the sheer scale behind it, or how long you let it train. Three camps, three sets of proofs, and none of them explains everything.</p>
     <div class="metaline">
       <span>Status: <b>Open</b></span>
-      <span>Draft <b>0.1</b></span>
+      <span>Draft <b>0.2</b></span>
       <span>Opened <b>28 Oct 2026</b></span>
       <span>Editor <b>Divyansh Tripathi</b></span>
       <span class="stamp">Draft &middot; Not settled</span>
@@ -179,80 +280,95 @@
 
 <main>
 <article>
-  <h2><span class="num">00</span>Framing: the name describes an architecture, not a capability</h2>
-  <p class="lead lead--drop">The definition is short. Deep learning is machine learning in which the model is a composition of many learned transformations, so that the features are learned rather than designed by hand. A deep network is a stack, each layer computing <code>a^(l) = f(W^(l) a^(l-1) + b^(l))</code>, with every weight fitted by gradient descent on a loss and the gradients obtained by backpropagation.</p>
-  <p>That definition is easy and it is not where the argument is. The question that actually divides people is what is doing the work. Three things are bundled into the phrase and they can be separated. There is a <strong>class of models</strong>, meaning compositions of simple parametric layers. There is a <strong>training regime</strong>, meaning first-order optimisation of a model with far more parameters than data points, on a non-convex objective, using gradients that are only approximately informative. And there is an <strong>empirical phenomenon</strong>, which is that this combination works much better than the theory of the period predicted, on problems where nobody expected it to.</p>
-  <p>The live debate is between two explanations of the phenomenon. One says depth is the thing: composition buys representational efficiency that width cannot match, and that is why the models are structured this way. The other says scale is the thing: given enough data and compute, the architecture barely matters, and depth is one parameter among many rather than the cause. Both have real evidence, and the two are not usually stated in a way that makes them comparable, which is what this chapter tries to fix.</p>
-  <p>There is a third candidate that neither camp emphasises, which is optimisation. Some of the most surprising behaviour appears neither from depth nor from scale but from how long training runs and where it sits on its own curve, and any account that ignores that will misattribute the effect.</p>
-
-  <h2><span class="num">01</span>What the object is, precisely</h2>
-  <p>The mathematical content of a deep network is composition. A linear map followed by a pointwise nonlinearity, repeated, gives a function whose pieces are simple and whose whole is not. The compositional structure is what allows a feature computed early to be reused by every later part of the network that needs it, and reuse is why a deep model can represent some functions with far fewer parameters than a shallow one.</p>
-  <p>Training is gradient descent on a loss, and the enabling fact is that the gradient of a composed function with respect to all of its parameters costs about one extra forward pass. Backpropagation is reverse-mode automatic differentiation, published in its modern form by Rumelhart, Hinton and Williams in 1986, and without that constant-factor cost none of this would be practical. The important thing to notice is that nothing in the loop knows what a feature is. Features are whatever the intermediate layers find useful for reducing the loss, which is the sense in which the representation is learned rather than designed.</p>
-  <p>What the classical theory does and does not give is worth stating, because it is routinely overread. Universal approximation, the Leshno result, guarantees that one sufficiently wide hidden layer can approximate any continuous function to any accuracy. It is a statement about existence. It says nothing about how many units that requires, nothing about whether the parameters are findable by gradient descent, and nothing about generalisation. Every strong claim for depth has to be made against that background, because a single wide layer already has the expressive power in principle.</p>
-
-  <h2><span class="num">02</span>The case that depth is the thing</h2>
-  <p>The strongest form of the case is a separation theorem rather than an intuition. Telgarsky, in 2016, exhibited families of functions that a network of depth <em>k</em> computes with polynomially many units and that require exponentially many units to compute at depth <em>k</em>&minus;1. Eldan and Shamir, in the same year, proved a comparable separation for a different function class. These are statements about representation, not about training, and they are the cleanest available evidence that depth is not merely a convenient way to add parameters.</p>
-  <p>There is a geometric version of the same argument. A rectified network partitions its input space into regions on which it is an affine function, and the number of such regions grows polynomially in width but exponentially in depth. So depth buys a qualitatively different kind of piecewise structure per parameter, which is exactly what a task with hierarchical composition seems to need.</p>
-  <p>The empirical version is the history. Between roughly 2006 and 2012 the field's central difficulty was that deep networks would not train, and the deep belief network chapter is the record of that struggle. When they did start training, the gains were large and they were specifically attributed to depth: adding layers helped in a way that adding width did not, on the same data and the same compute. And the architectural priors that dominate practice are priors about composition. A convolution is a statement that local structure composes; an attention layer is a statement that relations compose. Both are claims that the useful function is built in stages.</p>
-
-  <div class="wow"><span class="wow__label">Tangent</span><p>Backpropagation is not a learning rule so much as an accounting trick. Computing the gradient of a loss with respect to every parameter costs roughly the same as computing the loss once, which is the only reason a model with a hundred billion parameters is trainable at all.</p></div>
-
-  <h2><span class="num">03</span>The case that scale is the thing</h2>
-  <p>The opposing case has one slogan and a lot of measurement behind it. Sutton's bitter lesson, in 2019, is the claim that every attempt to build knowledge into a system has eventually been beaten by scaling a general method with more compute, and the history of the field since 2012 is largely consistent with it.</p>
-  <p>The measurements are scaling laws. Kaplan and colleagues, in 2020, found that test loss falls as a power law in model size, dataset size and compute,</p>
-  <div class="eq">L &prop; N<sup>&minus;&alpha;</sup></div>
-  <p>smooth enough across many orders of magnitude to be predictive. Hoffmann and colleagues, in 2022, corrected the allocation and showed that for a fixed compute budget the optimal model and the optimal number of training tokens should be scaled together, at roughly twenty tokens per parameter, which is why models got smaller and trained longer. The striking feature of these results for this debate is what is absent from them: the functional form is in total budget, and the architectural details move the constant rather than the exponent. If loss is a power law in scale, then depth is a hyperparameter inside a regime, not the engine of the regime.</p>
-  <p>There is a second line of evidence, about what overparameterisation is for. Classical statistics says a model with more parameters than data points should overfit, and these models do not. The double-descent curve, from Belkin and colleagues in 2019 and Nakkiran and colleagues in the same year, shows test error rising and then falling again as capacity increases past the interpolation threshold. The lottery-ticket result, from Frankle and Carbin, suggests that a dense network contains small sparse subnetworks that would have trained just as well, which makes capacity look like a search aid rather than a repository of knowledge. On that reading, the thing that matters is having enough room and enough data to find a good small solution, and depth is one way of providing room.</p>
-
-  <div class="tablewrap">
-    <table>
-      <thead><tr><th>Claim</th><th>What would confirm it</th><th>What the record shows</th></tr></thead>
-      <tbody>
-        <tr><td class="prop">Depth is the cause</td><td>functions that need exponentially many units without it</td><td class="c win">proved: the separation theorems hold</td></tr>
-        <tr><td class="prop">Scale is the cause</td><td>loss predictable from budget alone</td><td class="c win">holds: power laws, architecture moves only the constant</td></tr>
-        <tr><td class="prop">Optimisation is the cause</td><td>behaviour that changes with training time alone</td><td class="c win">holds: grokking arrives after fitting, with nothing else changed</td></tr>
-        <tr><td class="prop">Any of them explains generalisation</td><td>a theory that predicts it from the setup</td><td class="c">not available</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h2><span class="num">04</span>The third candidate: optimisation, and the time axis</h2>
-  <p>Two observations fit neither camp and are worth keeping in view, because they are the ones that embarrass clean stories.</p>
-  <p>The first is grokking. Power and colleagues, in 2022, trained small networks on algorithmic tasks and found a regime where training accuracy reaches perfection and test accuracy stays at chance for a long time, and then, with no change to the data or the model, generalisation suddenly arrives. Nothing about depth or scale changed at that moment. What changed was how far along its optimisation trajectory the model had travelled. Any account of deep learning that treats generalisation as a property of the architecture has to explain why it can be absent in a perfectly capable model and then appear.</p>
-  <p>The second is the contested status of emergence. Wei and colleagues, in 2022, reported abilities that appear sharply once models pass a certain scale, which was read as evidence for scale as the driver. Schaeffer, Miranda and Koyejo, in 2023, argued that many of those curves are artefacts of the metrics rather than of the models, since a discontinuous-looking jump in an all-or-nothing accuracy score can be a smooth improvement in a continuous underlying quantity. That dispute is not settled, and it matters here, because the sharpest evidence for the scale story rests on the sharpness of those curves.</p>
-
-  <h2><span class="num">05</span>What the word is doing, and what is still open</h2>
-  <p>The honest state of the field is that there is an engineering discipline with very good results and a thin theory, and that the word deep is a statement about composition rather than about understanding. It describes a circuit's shape, not its comprehension.</p>
-  <p>What remains genuinely open is why the training regime generalises at all. There is no accepted theory that explains fitting far more parameters than data points while still generalising, that explains why first-order methods find good solutions in a non-convex landscape, or that predicts which architectural choices will matter at which scale. There are partial accounts, each covering part of the picture, and the field proceeds mostly by measurement.</p>
-  <p>There is also a live question about whether depth will remain the defining word. Mixture-of-experts models make total parameters a poor description of compute. Retrieval and tool use put capability outside the weights. Spending more compute at inference, rather than in the stack, is now a primary axis of progress. In each case the thing that improves is not the depth of the network, and if that continues then deep learning will name a historical period rather than a mechanism.</p>
-
-  <h2><span class="num">06</span>What the evidence, read together, suggests</h2>
-  <p>This is a reading, not a verdict. The editor decides what stands.</p>
-  <p>The definition is not in dispute: composition of learned transformations, trained by gradient descent with backpropagated gradients. What is in dispute is the causal story, and the evidence supports a split verdict that neither camp will enjoy. Depth demonstrably changes what a fixed number of parameters can represent, and the separation theorems are proofs rather than analogies, so the strong scale-only reading is wrong. But the predictive laws that actually guide practice are laws about total budget, and the architectural details enter as constants, so the strong depth-first reading overstates its case. What is missing from both is the optimisation trajectory, which is where grokking lives and where the sharpest anomalies are.</p>
-  <p>The most defensible statement is that deep learning is a regime rather than a mechanism: enough depth to make composition cheap, enough capacity to make the search easy, and enough data and compute to make the power laws bite. The word names the shape of the thing that happened to work, and the explanation for why it worked is still being written.</p>
-
-  <div class="wow"><span class="wow__label">Tangent</span><p>Grokking is the cleanest anomaly in the field. A model that has already fitted its training set perfectly sits at chance on the test set for thousands of steps, and then generalises, without any change to its size, its data or its objective.</p></div>
+  <h2><span class="num">00</span>The motion: what actually does the work in deep learning?</h2>
+  <figure class="vis"><span class="vis__label">The three camps</span>
+<div class="lanes"><div class="lane"><div class="lane__name">The Stackers</div><div class="lane__body"><span class="chip">separation theorems</span><span class="chip">linear regions</span><span class="chip">ResNets</span><span class="lane__note">"Composition is the trick. Depth buys what width never can."</span></div></div><div class="lane"><div class="lane__name">The Scalers</div><div class="lane__body"><span class="chip">scaling laws</span><span class="chip">Chinchilla</span><span class="chip">the bitter lesson</span><span class="lane__note">"Depth is a hyperparameter. Budget is the law."</span></div></div><div class="lane"><div class="lane__name">The Clockwatchers</div><div class="lane__body"><span class="chip">grokking</span><span class="chip">double descent</span><span class="chip">training dynamics</span><span class="lane__note">"It's not what the model is. It's where it is on its training run."</span></div></div></div>
+  <p class="vis__cap">Everyone agrees on the definition. The camps disagree about the cause.</p></figure>
+  <ul class="pts"><li><b>The definition nobody disputes</b><ul><li>A model built as a stack of learned transformations, each a linear map followed by a simple nonlinearity</li><li>Every weight fitted by gradient descent, with gradients from backpropagation</li><li>Features are learned, not designed by hand</li></ul></li><li><b>The fact every camp must beat</b><ul><li>Universal approximation (Leshno and colleagues, 1993): one wide enough hidden layer can approximate any continuous function</li><li>So depth can't be about what is possible in principle, only about cost, findability or generalisation</li></ul></li><li><b>The rules:</b> each camp argues to win with real results; no referee at the end</li></ul>
+  <h2><span class="num">01</span>The weapons each camp brings</h2>
+  <figure class="vis"><span class="vis__label">The Stackers' weapon</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Pixels</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Layer 1<small>edges</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Layer 2<small>textures, parts</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Layer 3<small>objects</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box hi">Each feature reused by every layer above</div></div></div>
+  </figure>
+  <figure class="vis"><span class="vis__label">The Scalers' weapon</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">More parameters + more data + more compute</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box hi">Loss falls as a power law</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Fit the curve on small runs</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Predict the big model before training it</div></div></div>
+  </figure>
+  <figure class="vis"><span class="vis__label">The Clockwatchers' weapon</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Start training</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Training accuracy hits 100%<small>memorised</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Keep going, nothing changes</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box"><em>Test accuracy jumps</em><small>same model, same data</small></div></div></div>
+  </figure>
+  <figure class="vis"><span class="vis__label">Forty years of the argument</span>
+<div class="tl"><div class="tl__item"><div class="tl__date">1986</div><div class="tl__text">Rumelhart, Hinton and Williams popularise backpropagation</div></div><div class="tl__item"><div class="tl__date">1993</div><div class="tl__text">Leshno and colleagues: one hidden layer is enough in principle</div></div><div class="tl__item"><div class="tl__date">2012</div><div class="tl__text">AlexNet, 8 layers, wins ImageNet with 15.3% top-5 error against 26.2% for second place</div></div><div class="tl__item"><div class="tl__date">2014</div><div class="tl__text">Montufar and colleagues: linear regions grow exponentially with depth</div></div><div class="tl__item"><div class="tl__date">2015</div><div class="tl__text">ResNet, 152 layers, wins ImageNet at 3.57%</div></div><div class="tl__item"><div class="tl__date">2016</div><div class="tl__text">Telgarsky and Eldan and Shamir prove depth separations; a 16-layer wide ResNet beats thousand-layer ones</div></div><div class="tl__item"><div class="tl__date">2017</div><div class="tl__text">Zhang and colleagues: networks perfectly fit random labels</div></div><div class="tl__item"><div class="tl__date">2019</div><div class="tl__text">Sutton's bitter lesson; double descent described</div></div><div class="tl__item"><div class="tl__date">2020</div><div class="tl__text">Kaplan and colleagues: loss follows power laws over more than seven orders of magnitude</div></div><div class="tl__item"><div class="tl__date">2022</div><div class="tl__text">Chinchilla rewrites the budget rule; grokking; "emergent abilities"</div></div><div class="tl__item"><div class="tl__date">2023</div><div class="tl__text">Schaeffer and colleagues: emergence may be a mirage of the metric</div></div><div class="tl__item"><div class="tl__date">2024</div><div class="tl__text">Gromov and colleagues remove up to half of a large model's layers with little loss</div></div></div>
+  </figure>
+  <ul class="pts"><li><b>Backpropagation:</b> the gradient for every weight costs about one extra pass through the network, which is what makes training stacks practical</li><li><b>The bitter lesson (Sutton, March 2019):</b> general methods that scale with compute have beaten built-in human knowledge, again and again</li><li><b>Grokking (Power and colleagues, 2022):</b> on small algorithmic tasks, test accuracy can sit near chance long after training accuracy is perfect, then rise</li></ul>
+  <h2><span class="num">02</span>Round 1: opening statements</h2>
+  <div class="argue left"><div class="argue__who"><span>The Stackers</span></div><p class="argue__claim">Depth isn't more parameters. It's a different kind of function per parameter.</p><ul><li>Telgarsky (2016): a network about k³ layers deep with a constant number of units per layer can't be approximated by one about k layers deep unless it has around 2ᵏ units</li><li>Eldan and Shamir (2016): a function a small 3-layer network computes needs a 2-layer network exponentially wide in the input dimension</li><li>Montufar (2014): the number of linear pieces grows exponentially in depth but only polynomially in width</li><li>ImageNet winners went from 8 layers in 2012 to 152 layers in 2015</li></ul><span class="argue__tail"></span></div>
+  <div class="argue right"><div class="argue__who"><span>The Scalers</span></div><p class="argue__claim">Plot loss against budget and the architecture disappears into a constant.</p><ul><li>Kaplan (2020): loss falls as a power law in model size, data and compute, over more than seven orders of magnitude</li><li>The same paper: width or depth have "minimal effects within a wide range"</li><li>Chinchilla (2022): a 70B model on 1.4 trillion tokens beat the 280B Gopher on the same compute</li><li>Sutton (2019): every clever built-in idea lost to scale in the end</li></ul><span class="argue__tail"></span></div>
+  <div class="argue left"><div class="argue__who"><span>The Clockwatchers</span></div><p class="argue__claim">Neither the shape nor the size tells you whether the model will generalise. The run does.</p><ul><li>Zhang (2017): the same networks that generalise on real images can perfectly memorise random labels, so capacity alone explains nothing</li><li>Power (2022): training accuracy near perfect within about 10³ steps; test accuracy barely moved until about 10⁵</li><li>He and colleagues (2015): a plain 56-layer network had <strong>higher training error</strong> than a 20-layer one; depth hurt until the optimisation was fixed</li><li>Nakkiran (2019): test error can fall, rise and fall again as training goes on</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">The Stackers' favourite chart: deeper won ImageNet</span>
+<div class="bars"><div class="bar"><div class="bar__label">AlexNet, 2012<small>8 layers</small></div><div class="bar__track"><div class="bar__fill" style="width:100.0%"><span>15.3%</span></div></div></div><div class="bar"><div class="bar__label">VGG, 2014<small>16 to 19 layers</small></div><div class="bar__track"><div class="bar__fill" style="width:47.7%"><span>7.3%</span></div></div></div><div class="bar"><div class="bar__label">GoogLeNet, 2014<small>22 layers</small></div><div class="bar__track"><div class="bar__fill" style="width:43.6%"><span>6.67%</span></div></div></div><div class="bar"><div class="bar__label">ResNet, 2015<small>152 layers</small></div><div class="bar__track"><div class="bar__fill alt" style="width:23.3%"><span>3.57%</span></div></div></div></div>
+  <p class="vis__cap">Top-5 error on ImageNet (ILSVRC) for the winning or headline entry each year, with network depth in layers.</p></figure>
+  <h2><span class="num">03</span>Round 2: the attacks</h2>
+  <div class="round">The Scalers attack the Stackers</div>
+  <div class="argue right"><div class="argue__who"><span>The Scalers</span><em>&rarr; The Stackers</em></div><p class="argue__claim">Your theorems are about functions nobody trains on. In practice, wide and shallow-ish wins.</p><ul><li>Zagoruyko and Komodakis (2016): a 16-layer wide residual network beat every earlier ResNet, thousand-layer ones included, in accuracy and efficiency</li><li>Veit (2016): in a 110-layer ResNet, most of the gradient flows through paths only <strong>10 to 34</strong> layers deep</li><li>Kaplan (2020): the depth-to-width ratio can vary by a factor of 40 with only a slight effect; loss moves a few percent over a wide range of shapes</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">What the depth theorems promise, and what training uses</span>
+<div class="versus"><div class="side"><h4>The theorems</h4><ul><li class="">Exponential savings from depth</li><li class="">Exact constructions</li><li class="con">Hand-built functions</li><li class="con">Say nothing about finding the weights</li></ul></div><div class="side"><h4>Trained networks</h4><ul><li class="">Work at huge scale</li><li class="con">Use short effective paths</li><li class="con">Wide and shallower often as good</li><li class="con">Shape matters little within a range</li></ul></div></div>
+  </figure>
+  <div class="round">The Stackers attack the Scalers</div>
+  <div class="argue left"><div class="argue__who"><span>The Stackers</span><em>&rarr; The Scalers</em></div><p class="argue__claim">A power law is a fact about one architecture family. Change the family and the curve changes.</p><ul><li>Kaplan's own comparison: LSTMs kept pace with transformers on early tokens of the context but fell behind on later ones</li><li>Feng and colleagues (NeurIPS 2023): transformers of bounded depth can't directly solve basic arithmetic tasks unless their size grows super-polynomially with the input</li><li>So scale can't buy what the circuit's depth forbids</li></ul><span class="argue__tail"></span></div>
+  <div class="round">The Clockwatchers attack both</div>
+  <div class="argue mid"><div class="argue__who"><span>The Clockwatchers</span><em>&rarr; The Stackers and the Scalers</em></div><p class="argue__claim">Same model, same data, same size. Only the clock moved, and generalisation arrived.</p><ul><li>Grokking changes nothing about depth or scale; only the number of steps</li><li>Zhang's random labels: your architecture and your parameter count fit noise just as easily as truth</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">Grokking on a log scale</span>
+<div class="bars"><div class="bar"><div class="bar__label">Training accuracy near perfect</div><div class="bar__track"><div class="bar__fill" style="width:50.0%"><span>about 10³ steps</span></div></div></div><div class="bar"><div class="bar__label">Validation starts rising</div><div class="bar__track"><div class="bar__fill" style="width:83.3%"><span>about 10⁵ steps</span></div></div></div><div class="bar"><div class="bar__label">Validation near perfect</div><div class="bar__track"><div class="bar__fill alt" style="width:100.0%"><span>close to 10⁶ steps</span></div></div></div></div>
+  <p class="vis__cap">Power and colleagues (2022), modular division. Bar length is the power of ten of the step count. Validation gains begin about 1,000 times later than training reaches near-perfect accuracy.</p></figure>
+  <div class="round">The Scalers attack the Clockwatchers</div>
+  <div class="argue right"><div class="argue__who"><span>The Scalers</span><em>&rarr; The Clockwatchers</em></div><p class="argue__claim">Grokking is a toy. At scale, loss curves are smooth and predictable.</p><ul><li>Grokking was found on small algorithmic datasets, not on the web-scale data that runs modern models</li><li>Nanda and colleagues (2023) opened a grokking model and found steady, measurable progress: the circuit built up gradually, then the memorised part was cleaned away</li><li>The "sudden" jump was in the accuracy metric, not in the network</li></ul><span class="argue__tail"></span></div>
+  <h2><span class="num">04</span>Round 3: rebuttals</h2>
+  <div class="argue left"><div class="argue__who"><span>The Stackers</span></div><p class="argue__claim">ResNets didn't prove depth useless. They made depth usable.</p><ul><li>Residual connections took ImageNet winners from 22 layers to 152</li><li>Feng (2023) shows the escape route for shallow transformers is chain of thought: serial steps that add depth in time</li><li>The Scalers' own frontier models are dozens of layers deep, not one wide layer</li></ul><span class="argue__tail"></span></div>
+  <div class="argue right"><div class="argue__who"><span>The Scalers</span></div><p class="argue__claim">The rule that made models smaller is the strongest proof that budget, not shape, decides.</p><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">The Scalers' answer: Chinchilla vs Gopher, same compute</span>
+<div class="bars"><div class="bar"><div class="bar__label">Gopher parameters</div><div class="bar__track"><div class="bar__fill" style="width:20.0%"><span>280B</span></div></div></div><div class="bar"><div class="bar__label">Chinchilla parameters</div><div class="bar__track"><div class="bar__fill alt" style="width:5.0%"><span>70B</span></div></div></div><div class="bar"><div class="bar__label">Gopher training tokens</div><div class="bar__track"><div class="bar__fill" style="width:21.4%"><span>300B</span></div></div></div><div class="bar"><div class="bar__label">Chinchilla training tokens</div><div class="bar__track"><div class="bar__fill alt" style="width:100.0%"><span>1.4T</span></div></div></div></div>
+  <p class="vis__cap">Hoffmann and colleagues (2022). Chinchilla, 4 times smaller and trained on more than 4 times the data, outperformed Gopher across a large range of tasks.</p></figure>
+  <figure class="vis"><span class="vis__label">The Kaplan exponents</span>
+<div class="stats"><div class="stat"><b>0.076</b><span>how fast loss falls with model size (power-law exponent)</span></div><div class="stat"><b>0.095</b><span>how fast loss falls with data</span></div><div class="stat"><b>0.050</b><span>how fast loss falls with compute</span></div><div class="stat"><b>7+</b><span>orders of magnitude the trends held over</span></div></div>
+  </figure>
+  <div class="argue left"><div class="argue__who"><span>The Clockwatchers</span></div><p class="argue__claim">Calling it gradual helps us. It means generalisation is a process along the run, which is our whole claim.</p><ul><li>Nanda's progress measures track a quantity that changes long before test accuracy does</li><li>Epoch-wise double descent: the same model at different training lengths can be worse or better</li><li>The 56-layer plain network failed through optimisation, not through lack of depth or size</li></ul><span class="argue__tail"></span></div>
+  <h2><span class="num">05</span>Round 4: the arguments that confuse everyone</h2>
+  <div class="argue mid"><div class="argue__who"><span>The blur in emergence</span></div><p class="argue__claim">The Scalers' most dramatic evidence may be an artefact of how they marked the test.</p><ul><li>Wei and colleagues (2022) catalogued abilities that appear suddenly past a certain scale</li><li>Schaeffer, Miranda and Koyejo (NeurIPS 2023): two metrics, multiple-choice grade and exact string match, account for more than 92% of the claimed emergent abilities on BIG-Bench</li><li>Switch to a continuous metric and the jumps become smooth curves</li><li>That kills the magic and saves the power law at the same time</li></ul><span class="argue__tail"></span></div>
+  <div class="argue mid"><div class="argue__who"><span>The blur in depth itself</span></div><p class="argue__claim">Big models may be deeper than they need to be.</p><ul><li>Gromov and colleagues (2024): remove up to about half the layers of common open-weight models, heal with a little QLoRA fine-tuning, and question-answering scores barely drop</li><li>Is that evidence against the Stackers, or proof that the Scalers overbuilt?</li></ul><span class="argue__tail"></span></div>
+  <div class="argue mid"><div class="argue__who"><span>The blur in the budget rule</span></div><p class="argue__claim">"Compute-optimal" stopped being the target the moment someone had to pay for inference.</p><ul><li>Chinchilla's rule is about 20 training tokens per parameter</li><li>Meta trained Llama 3 8B on more than 15 trillion tokens, nearly 100 times that ratio</li><li>So the law describes training cost, and economics decides where on it you sit</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">Where the lines blurred</span>
+<div class="lanes"><div class="lane"><div class="lane__name">Depth ↔ time</div><div class="lane__body"><span class="chip">chain of thought</span><span class="lane__note">Serial thinking steps act as extra depth, spent at inference.</span></div></div><div class="lane"><div class="lane__name">Scale ↔ metric</div><div class="lane__body"><span class="chip">emergence as mirage</span><span class="lane__note">Smooth underneath, sudden on the scoreboard.</span></div></div><div class="lane"><div class="lane__name">Depth ↔ scale</div><div class="lane__body"><span class="chip">layer pruning</span><span class="lane__note">Half the layers can go, so neither depth nor size is used fully.</span></div></div></div>
+  </figure>
+  <div class="wow"><span class="wow__label">Tangent</span><p>in the original grokking paper, the network kept training for roughly a thousand times longer after it had memorised the data before validation accuracy began to climb.</p></div>
+  <h2><span class="num">06</span>The scoreboard: every camp wins somewhere</h2>
+  <figure class="vis"><span class="vis__label">Where each camp's argument lands</span>
+<div style="overflow-x:auto"><table class="matrix"><thead><tr><th>Need</th><th>The Stackers</th><th>The Scalers</th><th>The Clockwatchers</th></tr></thead><tbody><tr><td>Why depth beats width in principle</td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="na">&mdash;</span></td><td><span class="na">&mdash;</span></td></tr><tr><td>Why ImageNet error fell 2012 to 2015</td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="note">more data and GPUs too</span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="note">ResNets fixed optimisation</span></td></tr><tr><td>Predicting the next model's loss</td><td><span class="na">&mdash;</span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td></tr><tr><td>Choosing a training budget</td><td><span class="na">&mdash;</span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td></tr><tr><td>Why generalisation can arrive late</td><td><span class="na">&mdash;</span></td><td><span class="na">&mdash;</span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr><tr><td>Why fitting random labels doesn't stop generalising</td><td><span class="na">&mdash;</span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots best" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td></tr><tr><td>Why chain of thought helps</td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="note">depth in time</span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td></tr><tr><td>Explaining emergence</td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="note">if mirage</span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td></tr></tbody></table></div>
+  <p class="vis__cap">Filled dots: how well the camp explains the result. Green: the camp that wins the row. No camp wins every row, and some rows nobody wins well.</p></figure>
+  <figure class="vis"><span class="vis__label">The regime most practitioners actually run</span>
+<div class="flow"><div class="flow__step"><div class="flow__box"><em>Enough depth</em><small>composition is cheap</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box"><em>Enough scale</em><small>power laws bite</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box"><em>Long enough training</em><small>and the right optimiser</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Something that works, with a thin theory of why</div></div></div>
+  </figure>
+  <h2><span class="num">07</span>Still confused? Good.</h2>
+  <p>This is not a verdict. The editor decides what stands.</p>
+  <ul class="pts"><li><b>If one wide layer can approximate anything, why does every successful model stack dozens?</b><ul><li>The Stackers say cost; the Scalers say it's just a convenient way to spend parameters</li></ul></li><li><b>If depth barely moves the loss within a range, why did ResNet's depth win ImageNet?</b><ul><li>Or did residual connections win it, and depth only came along?</li></ul></li><li><b>If emergence is a metric artefact, is anything about scale surprising any more?</b><ul><li>And if nothing is surprising, why did the field keep being surprised?</li></ul></li><li><b>If half the layers can be removed, what were they doing?</b><ul><li>Redundancy for training, or wasted compute at inference?</li></ul></li><li><b>If thinking longer adds depth in time, is "bigger model vs longer thinking" the same fight as this one?</b><ul><li>Debate 011 takes it up</li></ul></li></ul>
 
   <div class="cross">
     <span class="framing__label">Cross-debate notes</span>
     <ul>
-      <li><strong>Debate 005 (deep belief networks)</strong> is the prehistory of this chapter. The DBN existed because deep networks would not train, and it was displaced not by an argument but by rectified units, dropout, initialisation and data, which is the same claim the scale camp makes now.</li>
-      <li><strong>Debate 002 (activations)</strong> supplies the fact that keeps the depth case honest. Universal approximation already gives one wide layer the power in principle, so every argument for depth has to be about cost or findability rather than about expressiveness in the abstract.</li>
-      <li><strong>Debate 007 (embeddings)</strong> is where the input representation lives, and the same tension appears: the distributional prior is the idea, and the better estimator is what changed.</li>
-      <li><strong>Debate 004 (vLLM and the KV cache)</strong> is the cost side of the same object. Once a model is deep and contextual, inference becomes a memory-bandwidth problem, which is why the systems literature exists at all.</li>
+      <li><strong>Debate 005</strong> is the prehistory. Deep belief networks existed because deep networks wouldn't train, and they were displaced by rectified units, better initialisation, dropout and data, which is the Clockwatchers' point about optimisation and the Scalers' point about data at once.</li>
+      <li><strong>Debate 002</strong> keeps the Stackers honest. Universal approximation already gives one wide layer the power in principle, so every argument for depth must be about cost or findability.</li>
+      <li><strong>Debate 011</strong> is this debate moved to inference. If chain of thought adds depth in time, then "bigger model vs longer thinking" is the Scalers against the Stackers on a new battlefield.</li>
     </ul>
   </div>
 
-  <h2><span class="num">07</span>Open forks &mdash; your call</h2>
+  <h2><span class="num">08</span>Open forks &mdash; your call</h2>
   <p>Nothing below is decided. Each is a fork with a real trade-off, surfaced rather than guessed.</p>
   <ul class="forks">
-    <li><span class="fid">F1</span><span class="q">Is the chapter a definition, a history, or a causal argument?</span><span class="tr">The definition takes a paragraph, and the argument is the chapter.</span></li>
-    <li><span class="fid">F2</span><span class="q">How much mathematics?</span> Keep the layer equation and the separation results as statements, or develop the linear-region count and the scaling-law fits properly?</li>
-    <li><span class="fid">F3</span><span class="q">Do we run an experiment?</span> A small model trained to grokking on modular arithmetic is the cheapest way to see generalisation arrive after fitting.<span class="tr">It would put the strongest anomaly on the page rather than in a citation.</span></li>
-    <li><span class="fid">F4</span><span class="q">Do the scaling laws get their own chapter?</span> They are the most quantitative thing in the field, contested in their extrapolation, and they deserve more than a section.</li>
-    <li><span class="fid">F5</span><span class="q">How much of the theory gap?</span> The generalisation puzzle, the loss-landscape work and the double-descent literature could each double the length.</li>
-    <li><span class="fid">F6</span><span class="q">Verdict policy.</span> Does a chapter whose subject has no accepted theory ever get marked settled?</li>
-    <li><span class="fid">F7</span><span class="q">Deliverable shape.</span> Same as before?</li>
+    <li><span class="fid">F1</span><span class="q">Is the chapter a definition, a history, or a causal argument?</span> This draft makes it a causal argument and keeps the definition to three lines.</li>
+    <li><span class="fid">F2</span><span class="q">How much mathematics?</span> Keep the separation results and the linear-region count as statements, or prove one of them on the page?</li>
+    <li><span class="fid">F3</span><span class="q">Do we run an experiment?</span> Train a small model to grokking on modular addition, and plot both accuracy and Nanda's progress measure, so the Clockwatchers and the Scalers can argue over the same chart.</li>
+    <li><span class="fid">F4</span><span class="q">Do the scaling laws get their own debate?</span> Kaplan against Chinchilla against inference-heavy training is a debate on its own.</li>
+    <li><span class="fid">F5</span><span class="q">How much of the theory gap?</span> Generalisation, loss landscapes and double descent could each double the length.</li>
+    <li><span class="fid">F6</span><span class="q">Should "Why chain of thought helps" sit in this debate or in Debate 011?</span> It blurs depth and time, and both debates want it.</li>
+    <li><span class="fid">F7</span><span class="q">Deliverable shape.</span> Same argued format as Debate 009?</li>
   </ul>
 
 <section class="rabbit">
@@ -260,59 +376,46 @@
     <p>Everything below is real, and grouped so you can go as deep as you want.</p>
 
     <div class="rabbit__group">
-      <h3>The foundations</h3>
+      <h3>The Stackers' reading list</h3>
       <ul>
-        <li>Rumelhart, Hinton, Williams. <em>Learning representations by back-propagating errors.</em> Nature 323, 1986.</li>
-        <li>LeCun et al. <em>Gradient-based learning applied to document recognition.</em> IEEE, 1998.</li>
-        <li>Leshno, Lin, Pinkus, Schocken. <em>Multilayer feedforward networks with a nonpolynomial activation function can approximate any function.</em> Neural Networks, 1993.</li>
-      </ul>
-    </div>
-
-    <div class="rabbit__group">
-      <h3>The depth case</h3>
-      <ul>
-        <li>Telgarsky. <em>Benefits of depth in neural networks.</em> COLT 2016. arXiv:1602.04485.</li>
-        <li>Eldan, Shamir. <em>The power of depth for feedforward neural networks.</em> COLT 2016. arXiv:1512.03965.</li>
-        <li>Montufar, Pascanu, Cho, Bengio. <em>On the number of linear regions of deep neural networks.</em> NIPS 2014.</li>
+        <li>Telgarsky. <em>Benefits of depth in neural networks.</em> arXiv:1602.04485.</li>
+        <li>Eldan, Shamir. <em>The power of depth for feedforward neural networks.</em> arXiv:1512.03965.</li>
+        <li>Montufar et al. <em>On the number of linear regions of deep neural networks.</em> NIPS 2014.</li>
         <li>Raghu et al. <em>On the expressive power of deep neural networks.</em> ICML 2017. arXiv:1606.05336.</li>
+        <li>He et al. <em>Deep residual learning.</em> arXiv:1512.03385.</li>
       </ul>
     </div>
 
     <div class="rabbit__group">
-      <h3>The scale case</h3>
+      <h3>The Scalers' reading list</h3>
       <ul>
-        <li>Kaplan et al. <em>Scaling laws for neural language models.</em> 2020. arXiv:2001.08361.</li>
-        <li>Hoffmann et al. <em>Training compute-optimal large language models.</em> 2022. arXiv:2203.15556.</li>
+        <li>Kaplan et al. <em>Scaling laws for neural language models.</em> arXiv:2001.08361.</li>
+        <li>Hoffmann et al. <em>Training compute-optimal large language models.</em> arXiv:2203.15556.</li>
         <li>Sutton. <em>The bitter lesson.</em> 2019.</li>
-        <li>Belkin et al. <em>Reconciling modern machine learning practice and the classical bias-variance trade-off.</em> PNAS, 2019.</li>
-        <li>Nakkiran et al. <em>Deep double descent.</em> ICLR 2020. arXiv:1912.02292.</li>
-        <li>Frankle, Carbin. <em>The lottery ticket hypothesis.</em> ICLR 2019. arXiv:1803.03635.</li>
-      </ul>
-    </div>
-
-    <div class="rabbit__group">
-      <h3>Optimisation and the time axis</h3>
-      <ul>
-        <li>Power et al. <em>Grokking: generalization beyond overfitting on small algorithmic datasets.</em> 2022. arXiv:2201.02177.</li>
-        <li>Wei et al. <em>Emergent abilities of large language models.</em> TMLR 2022. arXiv:2206.07682.</li>
-        <li>Schaeffer, Miranda, Koyejo. <em>Are emergent abilities of large language models a mirage?</em> NeurIPS 2023. arXiv:2304.15004.</li>
-        <li>Nanda et al. <em>Progress measures for grokking via mechanistic interpretability.</em> ICLR 2023. arXiv:2301.05217.</li>
-      </ul>
-    </div>
-
-    <div class="rabbit__group">
-      <h3>The theory gap</h3>
-      <ul>
-        <li>Zhang et al. <em>Understanding deep learning requires rethinking generalization.</em> ICLR 2017. arXiv:1611.03530.</li>
-        <li>Neyshabur et al. <em>Exploring generalization in deep learning.</em> NIPS 2017. arXiv:1706.08947.</li>
+        <li>Hestness et al. <em>Deep learning scaling is predictable, empirically.</em> 2017. arXiv:1712.00409.</li>
         <li>Bahri et al. <em>Explaining neural scaling laws.</em> PNAS, 2024. arXiv:2102.06701.</li>
       </ul>
     </div>
 
     <div class="rabbit__group">
-      <h3>Code</h3>
+      <h3>The Clockwatchers' reading list</h3>
       <ul>
-        <li>Any small multilayer perceptron in PyTorch, plus the modular-addition grokking setup from the Nanda et al. replication, which is the cheapest entry point to the anomaly.</li>
+        <li>Power et al. <em>Grokking.</em> arXiv:2201.02177.</li>
+        <li>Nanda et al. <em>Progress measures for grokking.</em> arXiv:2301.05217.</li>
+        <li>Nakkiran et al. <em>Deep double descent.</em> arXiv:1912.02292.</li>
+        <li>Zhang et al. <em>Understanding deep learning requires rethinking generalization.</em> arXiv:1611.03530.</li>
+        <li>Frankle, Carbin. <em>The lottery ticket hypothesis.</em> ICLR 2019. arXiv:1803.03635.</li>
+      </ul>
+    </div>
+
+    <div class="rabbit__group">
+      <h3>The arguments that confuse everyone</h3>
+      <ul>
+        <li>Wei et al. <em>Emergent abilities of large language models.</em> arXiv:2206.07682.</li>
+        <li>Schaeffer, Miranda, Koyejo. <em>Are emergent abilities a mirage?</em> arXiv:2304.15004.</li>
+        <li>Gromov et al. <em>The unreasonable ineffectiveness of the deeper layers.</em> arXiv:2403.17887.</li>
+        <li>Veit et al. <em>Residual networks behave like ensembles of relatively shallow networks.</em> arXiv:1605.06431.</li>
+        <li>Feng et al. <em>Towards revealing the mystery behind chain of thought.</em> arXiv:2305.15408.</li>
       </ul>
     </div>
   </section>
@@ -320,7 +423,7 @@
 </main>
 
 <footer>
-  <span>artificial intelligence exploration &middot; Issue 008 &middot; Draft 0.1</span>
+  <span>artificial intelligence exploration &middot; Issue 008 &middot; Draft 0.2</span>
   <span>Direction set by the editor &middot; <a href="https://github.com/TheQMLGuy/theqmlguy.github.io/tree/main/artificial-intelligence-exploration">source on GitHub</a></span>
 </footer>
 

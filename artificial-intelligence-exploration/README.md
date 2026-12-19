@@ -34,15 +34,25 @@ the editor says so; every artifact carries a status line and a draft number.
 
 | # | Debate | Status |
 |---|--------|--------|
-| 001 | Attention-augmented RNNs vs. LSTMs for time series | open — draft 0.3 |
-| 002 | Why not x², e^x — or log x? Is nonlinearity all we need, and why tanh? | open — draft 0.5 |
-| 003 | Can a CNN do time series? Why, and how well? | open — draft 0.2 |
-| 004 | What is vLLM, the KV cache, and attention? | open — draft 0.2 |
-| 005 | What are deep belief networks? | open — draft 0.1 |
-| 006 | What are neural radiance fields? | open — draft 0.1 |
-| 007 | Static vs contextual embeddings | open — draft 0.1 |
-| 008 | What is deep learning? | open — draft 0.1 |
+| 001 | Attention-augmented RNNs vs LSTMs for time series | open — draft 0.4 |
+| 002 | Why not x², eˣ or log x as activations? | open — draft 0.6 |
+| 003 | Can a CNN do time series? | open — draft 0.3 |
+| 004 | Where does LLM inference speed come from? | open — draft 0.3 |
+| 005 | Deep belief networks: breakthrough or scaffolding? | open — draft 0.2 |
+| 006 | How should a machine store a 3D scene? | open — draft 0.2 |
+| 007 | Static vs contextual embeddings | open — draft 0.2 |
+| 008 | What is deep learning? | open — draft 0.2 |
 | 009 | Fine-tuning vs RAG vs MCP | open — draft 0.3 |
+| 010 | Open vs closed weights | open — draft 0.1 |
+| 011 | Bigger model or longer thinking? | open — draft 0.1 |
+| 012 | Transformers vs state-space models | open — draft 0.1 |
+| 013 | Does every token need every parameter? Dense vs mixture of experts | open — draft 0.1 |
+| 014 | Why did decoder-only beat BERT? | open — draft 0.1 |
+| 015 | Diffusion vs autoregressive | open — draft 0.1 |
+| 016 | Fine-tuning on examples vs reinforcement learning | open — draft 0.1 |
+| 017 | Can a model learn from its own outputs? Synthetic vs real data | open — draft 0.1 |
+| 018 | A big model at 4 bits or a small model at full size? | open — draft 0.1 |
+| 019 | Agents vs fixed workflows | open — draft 0.1 |
 
 ## Files
 

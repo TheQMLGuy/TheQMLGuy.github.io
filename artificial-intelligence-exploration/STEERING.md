@@ -37,6 +37,9 @@ Anything not yet decided stays **open** until the editor rules on it.
 | 2026-10-28 | Debate 008 opened (draft 0.1): what is deep learning? | The definition is one paragraph; the chapter is the causal argument between depth, scale and optimisation. Seven open forks. |
 | 2026-12-19 | Merged into the theqmlguy.github.io repo, with history; the debates now live inside the Knowledge Base at /knowledge-base/debates/. | Old addresses redirect. The site as a whole adopted this archive's design. |
 | 2026-12-19 | Debate 009 opened (draft 0.1): fine-tuning vs RAG vs MCP. | Editor's ask, "include everything that is relevant". Reframed as where the knowledge lives: weights, context or tools, with long context as the fourth contender. Seven open forks. |
+| 2026-12-19 | Editor: "visual heavy", then "argumentative, not neutral; arguments that sound valid and still confuse us". Debate 009 rewritten as four camps over four rounds with no verdict; the editor approved the format for every debate. | Visual blocks and argue cards live in tools/. |
+| 2026-12-19 | Debates 001 to 008 rewritten in the argued, visual format. | Old citation errors corrected along the way (001, 003, 006, 007, 008). 004 retitled "Where does LLM inference speed come from?", 005 "Deep belief networks: breakthrough or scaffolding?", 006 "How should a machine store a 3D scene?". |
+| 2026-12-19 | Debates 010 to 019 opened (draft 0.1): open vs closed weights; bigger model vs longer thinking; transformers vs state-space models; dense vs mixture of experts; encoder vs decoder; diffusion vs autoregressive; SFT vs RL; synthetic vs real data; 4-bit big vs full-precision small; agents vs workflows. | Editor's ask: "simple yet definitive in the field of AI". |
 
 ## Open decisions (awaiting the editor)
 

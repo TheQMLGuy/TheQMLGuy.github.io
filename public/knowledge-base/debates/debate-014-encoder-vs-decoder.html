@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<script>(function(){var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Debate 014 &mdash; Why did decoder-only beat BERT? &middot; artificial intelligence exploration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3efe6; --paper-2:#faf7f0; --ink:#221e18; --text:#2b2620; --dim:#6d6357;
+    --rule:rgba(34,30,24,.17); --rule-strong:rgba(34,30,24,.4);
+    --accent:#9a3a24; --accent-2:#395650; --accent-soft:rgba(154,58,36,.08); --mark:rgba(200,168,84,.28);
+    --serif:"Newsreader",Georgia,"Times New Roman",serif;
+    --display:"Fraunces",Georgia,serif;
+    --mono:"IBM Plex Mono","SF Mono",Consolas,monospace;
+    --maxw:1200px; --measure:680px;
+  }
+  [data-theme="dark"]{
+    --paper:#15120e; --paper-2:#1c1813; --ink:#efe8db; --text:#e5ddce; --dim:#a99e8d;
+    --rule:rgba(239,232,219,.16); --rule-strong:rgba(239,232,219,.34);
+    --accent:#e0906c; --accent-2:#84aaa0; --accent-soft:rgba(224,144,108,.1); --mark:rgba(200,168,84,.22);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background-color:var(--paper);
+    background-image:radial-gradient(ellipse 90% 60% at 50% -10%, var(--accent-soft) 0%, transparent 60%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(120,100,70,.012) 3px, rgba(120,100,70,.012) 4px);
+    color:var(--text); font-family:var(--serif); font-size:19px; line-height:1.72;
+    -webkit-font-smoothing:antialiased; overflow-wrap:break-word;
+  }
+  .masthead{max-width:var(--maxw); margin:0 auto; padding:22px 32px 0;}
+  .masthead__row{display:flex; align-items:baseline; justify-content:space-between; gap:20px; padding-bottom:12px; padding-right:58px; border-bottom:2px solid var(--ink);}
+  .masthead__brand{font-family:var(--display); font-weight:900; font-size:24px; letter-spacing:-.02em; color:var(--ink);}
+  .masthead__brand span{color:var(--accent);}
+  .masthead__tag{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); text-align:right;}
+  .masthead__sub{display:flex; justify-content:space-between; gap:16px; font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); padding:8px 0 0;}
+  .masthead__sub a{color:var(--dim); text-decoration:none; border-bottom:1px solid var(--rule);}
+  .masthead__sub a:hover{color:var(--accent); border-color:var(--accent);}
+
+  .lede{max-width:var(--maxw); margin:0 auto; padding:64px 32px 0;}
+  .lede__inner{max-width:900px;}
+  .kicker{font-family:var(--mono); font-size:12px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); display:flex; align-items:center; gap:12px; margin-bottom:22px;}
+  .kicker::before{content:""; width:34px; height:1px; background:var(--accent); display:inline-block;}
+  h1.title{font-family:var(--display); font-weight:900; font-size:clamp(34px,5.4vw,62px); line-height:1.03; letter-spacing:-.025em; color:var(--ink); margin:0 0 24px; text-wrap:balance;}
+  .deck{font-size:clamp(19px,2vw,23px); line-height:1.5; font-style:italic; color:var(--dim); max-width:48ch; margin:0 0 34px;}
+  .metaline{display:flex; flex-wrap:wrap; gap:10px 26px; align-items:center; font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--dim); border-top:1px solid var(--rule); padding-top:16px;}
+  .metaline b{color:var(--text); font-weight:500;}
+  .stamp{margin-left:auto; font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); border:1.5px solid var(--accent); border-radius:3px; padding:5px 11px; transform:rotate(-2.2deg); opacity:.92; white-space:nowrap;}
+
+  main{max-width:var(--maxw); margin:0 auto; padding:56px 32px 40px;}
+  article{max-width:var(--measure); margin:0 auto; position:relative;}
+  article p{margin:0 0 1.35em;}
+  .lead{font-size:1.1em; line-height:1.62; color:var(--ink);}
+  .lead--drop::first-letter{float:left; font-family:var(--display); font-weight:900; font-size:3.4em; line-height:.8; padding:6px 12px 0 0; color:var(--accent);}
+  h2{font-family:var(--display); font-weight:600; font-size:clamp(25px,3.1vw,33px); line-height:1.12; letter-spacing:-.015em; color:var(--ink); margin:64px 0 20px; position:relative; text-wrap:balance;}
+  h2 .num{position:absolute; left:-3.6rem; top:.15em; font-family:var(--mono); font-size:.62em; font-weight:500; color:var(--accent);}
+  h3{font-family:var(--mono); font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--accent-2); margin:40px 0 12px;}
+  strong{color:var(--ink); font-weight:600;}
+  a{color:var(--accent); text-decoration:underline; text-underline-offset:2px; text-decoration-thickness:1px;}
+
+  .framing{border:1px solid var(--rule-strong); background:var(--paper-2); padding:26px 28px 22px; margin:34px 0; position:relative;}
+  .framing__label{position:absolute; top:-11px; left:22px; background:var(--paper); padding:0 10px; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--dim);}
+  .framing p:last-child{margin-bottom:0;}
+  .framing ol{margin:10px 0 0; padding-left:1.4em;}
+  .framing li{margin-bottom:8px;}
+
+  .eq{font-family:var(--mono); font-size:15.5px; line-height:1.9; text-align:center; background:var(--paper-2); border:1px solid var(--rule); border-radius:2px; padding:18px 16px; margin:26px 0; overflow-x:auto; color:var(--ink);}
+  .eq--lead{border-left:3px solid var(--accent);}
+  code{font-family:var(--mono); font-size:.88em; background:var(--accent-soft); color:var(--accent); padding:1px 5px; border-radius:2px;}
+
+  .camps{list-style:none; margin:26px 0 34px; padding:0; counter-reset:camp; border-top:1px solid var(--rule);}
+  .camps li{counter-increment:camp; position:relative; padding:18px 0 18px 58px; border-bottom:1px solid var(--rule); font-size:1.02em;}
+  .camps li::before{content:counter(camp,decimal-leading-zero); position:absolute; left:0; top:16px; font-family:var(--display); font-weight:900; font-size:26px; color:var(--accent); line-height:1;}
+  .camps b{display:block; font-family:var(--display); font-weight:600; font-size:1.06em; letter-spacing:-.01em; color:var(--ink);}
+
+  .tablewrap{overflow-x:auto; border:1px solid var(--rule-strong); background:var(--paper-2); margin:30px 0;}
+  table{border-collapse:collapse; width:100%; min-width:520px; font-size:15px; line-height:1.45;}
+  thead th{font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); text-align:left; padding:12px 14px; border-bottom:1.5px solid var(--rule-strong); vertical-align:bottom;}
+  tbody td{padding:12px 14px; border-bottom:1px solid var(--rule); vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:var(--accent-soft);}
+  td.prop{font-weight:600; color:var(--ink); width:40%;}
+  td.c{text-align:center; font-family:var(--mono); font-size:13px;}
+  td.win{color:var(--accent-2); font-weight:600;}
+  .tcap{font-family:var(--mono); font-size:11px; color:var(--dim); letter-spacing:.04em; margin-top:-18px; margin-bottom:30px; line-height:1.5;}
+
+  .reading{counter-reset:r; list-style:none; padding:0; margin:24px 0 34px;}
+  .reading li{counter-increment:r; position:relative; padding:0 0 20px 46px;}
+  .reading li::before{content:counter(r); position:absolute; left:0; top:1px; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:13px; font-weight:600; color:var(--accent); border:1px solid var(--accent); border-radius:50%;}
+
+  .pull{margin:44px 0; padding-left:26px; border-left:3px solid var(--accent);}
+  .pull p{font-family:var(--display); font-weight:400; font-size:clamp(22px,2.6vw,28px); line-height:1.28; letter-spacing:-.01em; color:var(--ink); font-style:italic; margin:0;}
+
+  .forks{list-style:none; padding:0; margin:26px 0 20px;}
+  .forks li{position:relative; padding:16px 0 16px 34px; border-top:1px solid var(--rule);}
+  .forks li:last-child{border-bottom:1px solid var(--rule);}
+  .forks li::before{content:""; position:absolute; left:0; top:20px; width:14px; height:14px; border:1.5px solid var(--accent); border-radius:2px;}
+  .forks .fid{font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.1em; color:var(--accent); margin-right:8px;}
+  .forks .q{color:var(--ink); font-weight:500;}
+  .forks .tr{display:block; margin-top:6px; font-size:.9em; color:var(--dim); font-style:italic;}
+
+  .cross{border:1px solid var(--rule-strong); background:var(--paper-2); padding:24px 26px 8px; margin:40px 0; position:relative;}
+  .cross .framing__label{background:var(--paper);}
+  .cross ul{list-style:none; padding:0; margin:0;}
+  .cross li{position:relative; padding:8px 0 12px 22px; font-size:.98em; border-top:1px solid var(--rule);}
+  .cross li:first-child{border-top:none;}
+  .cross li::before{content:"\2014"; position:absolute; left:0; top:8px; color:var(--accent);}
+
+  .rabbit{margin-top:60px; border-top:2px solid var(--ink); padding-top:24px;}
+  .rabbit > h2{font-size:15px; margin:0 0 10px; letter-spacing:.16em; text-transform:uppercase; font-family:var(--mono); font-weight:600; color:var(--dim);}
+  .rabbit > p{font-size:15px; color:var(--dim); font-style:italic; margin-bottom:6px;}
+  .rabbit__group{margin:30px 0 6px;}
+  .rabbit__group h3{margin:0 0 12px;}
+  .rabbit ul{list-style:none; padding:0; margin:0; font-size:15px; line-height:1.55;}
+  .rabbit li{position:relative; padding:0 0 11px 22px; color:var(--dim);}
+  .rabbit li::before{content:"\2192"; position:absolute; left:0; top:0; color:var(--accent); font-size:13px;}
+  .rabbit li em{color:var(--text); font-style:italic;}
+
+  footer{max-width:var(--maxw); margin:0 auto; padding:34px 32px 70px; border-top:1px solid var(--rule); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 28px; font-family:var(--mono); font-size:11.5px; letter-spacing:.05em; color:var(--dim);}
+  footer a{color:var(--accent);}
+
+  .toggle{position:fixed; top:16px; right:16px; z-index:50; background:var(--paper-2); border:1px solid var(--rule-strong); border-radius:50%; width:38px; height:38px; display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--dim); transition:color .15s ease, border-color .15s ease;}
+  .toggle:hover{color:var(--accent); border-color:var(--accent);}
+  .toggle svg{width:18px; height:18px;}
+  [data-theme="light"] .toggle__moon{display:none;}
+  [data-theme="dark"] .toggle__sun{display:none;}
+  mark{background:var(--mark); color:inherit; padding:0 3px; border-radius:2px;}
+
+  @media (max-width:640px){ .masthead__tag{display:none;} .masthead__sub span:last-child{display:none;} }
+  @media (max-width:900px){
+    body{font-size:18px;}
+    h1.title{font-size:clamp(30px,8vw,48px);}
+    .masthead,main,.lede,footer{padding-left:22px; padding-right:22px;}
+    h2 .num{position:static; display:block; margin-bottom:6px; font-size:.72em;}
+    .tcap{margin-top:-10px;}
+  }
+  @media (prefers-reduced-motion:reduce){ *{animation:none!important; transition:none!important;} }
+  ::selection{background:var(--accent); color:var(--paper);}
+  .wow{border:1px solid var(--rule-strong); border-left:3px solid var(--accent); background:var(--paper-2); padding:15px 20px 13px; margin:30px 0 34px; font-size:.97em; line-height:1.62;}
+  .wow__label{display:block; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin-bottom:6px;}
+  .wow p{margin:0;}
+
+  /* ---- visual blocks ---- */
+  .vis{margin:30px 0 30px; border:1px solid var(--rule-strong); background:var(--paper-2); padding:20px 20px 16px; position:relative;}
+  .vis__label{position:absolute; top:-11px; left:18px; background:var(--paper); padding:0 10px; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--accent);}
+  .vis__cap{font-family:var(--mono); font-size:11px; color:var(--dim); letter-spacing:.03em; line-height:1.5; margin:12px 0 0;}
+  .pts{list-style:none; margin:6px 0 26px; padding:0;}
+  .pts li{position:relative; padding:5px 0 5px 22px; line-height:1.55;}
+  .pts > li::before{content:""; position:absolute; left:2px; top:15px; width:8px; height:8px; background:var(--accent); border-radius:1px; transform:rotate(45deg);}
+  .pts > li > b:first-child{color:var(--ink);}
+  .pts ul{list-style:none; margin:4px 0 2px; padding:0 0 0 2px; border-left:1px solid var(--rule-strong);}
+  .pts ul li{padding:3px 0 3px 18px; font-size:.93em; color:var(--text);}
+  .pts ul li::before{content:""; position:absolute; left:0; top:15px; width:10px; height:1px; background:var(--rule-strong);}
+  .pts ul ul li{font-size:.95em; color:var(--dim);}
+  /* flow */
+  .flow{display:flex; flex-wrap:wrap; align-items:stretch; gap:8px 0;}
+  .flow__step{display:flex; align-items:center;}
+  .flow__box{border:1.5px solid var(--ink); background:var(--paper); padding:8px 12px; font-family:var(--mono); font-size:12.5px; line-height:1.35; color:var(--ink); max-width:170px; text-align:center;}
+  .flow__box small{display:block; font-family:var(--serif); font-size:12.5px; color:var(--dim); font-style:italic; margin-top:3px;}
+  .flow__box.hi{border-color:var(--accent); color:var(--accent); background:var(--accent-soft);}
+  .flow__arrow{font-family:var(--mono); color:var(--accent); padding:0 8px; font-size:18px;}
+  /* lanes */
+  .lanes{display:grid; gap:8px;}
+  .lane{display:grid; grid-template-columns:150px 1fr; border:1px solid var(--rule); background:var(--paper);}
+  .lane__name{font-family:var(--display); font-weight:600; font-size:17px; color:var(--paper); background:var(--ink); padding:12px 14px; display:flex; align-items:center;}
+  .lane:nth-child(2) .lane__name{background:var(--accent);} .lane:nth-child(3) .lane__name{background:var(--accent-2);} .lane:nth-child(4) .lane__name{background:var(--dim);}
+  .lane__body{padding:10px 12px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
+  .chip{font-family:var(--mono); font-size:12px; border:1px solid var(--rule-strong); border-radius:2px; padding:3px 8px; color:var(--text); background:var(--paper-2);}
+  .lane__note{width:100%; font-size:14.5px; color:var(--dim); font-style:italic; margin-top:2px;}
+  /* matrix */
+  .matrix{width:100%; border-collapse:collapse; font-size:14.5px;}
+  .matrix th{font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); text-align:center; padding:8px 6px; border-bottom:1.5px solid var(--rule-strong); vertical-align:bottom;}
+  .matrix th:first-child{text-align:left;}
+  .matrix td{padding:9px 6px; border-bottom:1px solid var(--rule); text-align:center;}
+  .matrix td:first-child{text-align:left; color:var(--ink); font-weight:500;}
+  .dots{display:inline-flex; gap:3px;} .dots i{width:10px; height:10px; border-radius:50%; border:1.5px solid var(--accent); display:inline-block;} .dots i.on{background:var(--accent);}
+  .dots.best i.on{background:var(--accent-2); border-color:var(--accent-2);} .dots.best i{border-color:var(--accent-2);}
+  .na{color:var(--dim); font-family:var(--mono);}
+  .matrix .note{display:block; font-size:11.5px; color:var(--dim); font-style:italic; line-height:1.3; margin-top:3px;}
+  /* bars */
+  .bars{display:grid; gap:10px;}
+  .bar{display:grid; grid-template-columns:minmax(120px,34%) 1fr; gap:12px; align-items:center;}
+  .bar__label{font-size:14.5px; color:var(--ink); line-height:1.3;}
+  .bar__label small{display:block; color:var(--dim); font-style:italic; font-size:12.5px;}
+  .bar__track{background:var(--accent-soft); height:24px; position:relative;}
+  .bar__fill{background:var(--accent); height:100%; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; min-width:fit-content;}
+  .bar__fill.alt{background:var(--accent-2);}
+  .bar__fill span{font-family:var(--mono); font-size:11.5px; color:var(--paper); font-weight:600; padding-left:6px; white-space:nowrap;}
+  /* stats */
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px;}
+  .stat{border-top:3px solid var(--accent); padding-top:8px;}
+  .stat b{display:block; font-family:var(--display); font-weight:900; font-size:clamp(30px,4vw,42px); line-height:1; color:var(--accent); letter-spacing:-.02em;}
+  .stat span{display:block; font-size:14px; line-height:1.35; color:var(--text); margin-top:6px;}
+  /* versus */
+  .versus{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px;}
+  .side{border:1px solid var(--rule-strong); background:var(--paper); padding:14px 16px;}
+  .side h4{margin:0 0 8px; font-family:var(--display); font-weight:600; font-size:19px; color:var(--ink);}
+  .side:nth-child(1) h4{color:var(--accent);} .side:nth-child(2) h4{color:var(--accent-2);}
+  .side ul{margin:0; padding:0; list-style:none;} .side li{position:relative; padding:4px 0 4px 18px; font-size:15px; line-height:1.45;}
+  .side li::before{content:"+"; position:absolute; left:0; top:4px; font-family:var(--mono); color:var(--accent-2); font-weight:600;}
+  .side li.con::before{content:"\2212"; color:var(--accent);}
+  /* timeline */
+  .tl{position:relative; padding-left:22px; border-left:2px solid var(--accent);}
+  .tl__item{position:relative; padding:0 0 14px;}
+  .tl__item::before{content:""; position:absolute; left:-29px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--paper); border:2px solid var(--accent);}
+  .tl__date{font-family:var(--mono); font-size:11.5px; font-weight:600; letter-spacing:.08em; color:var(--accent); text-transform:uppercase;}
+  .tl__text{font-size:15.5px; line-height:1.45;}
+  /* decision tree */
+  .decide{font-size:15px;}
+  .decide .q{display:inline-block; border:1.5px solid var(--ink); background:var(--paper); padding:7px 12px; font-family:var(--display); font-weight:600; color:var(--ink); line-height:1.3;}
+  .decide ul{list-style:none; margin:0; padding:0 0 0 26px; position:relative;}
+  .decide li{position:relative; padding:10px 0 0 20px;}
+  .decide li::before{content:""; position:absolute; left:0; top:0; bottom:0; border-left:1.5px solid var(--rule-strong);}
+  .decide li:last-child::before{bottom:auto; height:24px;}
+  .decide li::after{content:""; position:absolute; left:0; top:24px; width:16px; border-top:1.5px solid var(--rule-strong);}
+  .decide .a{font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); margin-right:8px;}
+  .decide .r{display:inline-block; background:var(--accent); color:var(--paper); padding:5px 10px; font-family:var(--mono); font-size:12.5px; font-weight:600;}
+  /* spectrum */
+  .spec{position:relative; padding:34px 0 10px;}
+  .spec__axis{height:4px; background:linear-gradient(90deg,var(--accent-2),var(--accent)); position:relative;}
+  .spec__ends{display:flex; justify-content:space-between; font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); margin-top:10px;}
+  .spec__pt{position:absolute; top:0; transform:translateX(-50%); text-align:center; font-size:12.5px; line-height:1.2; color:var(--ink); width:110px;}
+  .spec__pt::after{content:""; display:block; width:12px; height:12px; border-radius:50%; background:var(--paper); border:2.5px solid var(--ink); margin:5px auto 0;}
+  /* argue: one camp's speech */
+  .argue{margin:26px 0; max-width:92%; border:1.5px solid var(--ink); background:var(--paper); position:relative; padding:16px 18px 14px;}
+  .argue.right{margin-left:auto; border-color:var(--accent-2);}
+  .argue.left{border-color:var(--accent);}
+  .argue.mid{margin-left:auto; margin-right:auto; border-style:dashed; border-color:var(--dim);}
+  .argue__who{display:flex; justify-content:space-between; gap:10px; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; margin-bottom:6px;}
+  .argue.left .argue__who{color:var(--accent);} .argue.right .argue__who{color:var(--accent-2);} .argue.mid .argue__who{color:var(--dim);}
+  .argue__who em{font-style:normal; color:var(--dim); letter-spacing:.08em;}
+  .argue__claim{font-family:var(--display); font-weight:600; font-size:clamp(21px,2.6vw,27px); line-height:1.18; letter-spacing:-.01em; color:var(--ink); margin:0 0 10px;}
+  .argue ul{list-style:none; margin:0; padding:0;}
+  .argue li{position:relative; padding:4px 0 4px 20px; font-size:15.5px; line-height:1.5;}
+  .argue li::before{content:"\203A"; position:absolute; left:2px; top:2px; font-family:var(--display); font-weight:900; color:var(--accent);}
+  .argue.right li::before{color:var(--accent-2);}
+  .argue__tail{position:absolute; bottom:-11px; left:28px; width:18px; height:18px; background:var(--paper); border-right:1.5px solid var(--accent); border-bottom:1.5px solid var(--accent); transform:rotate(45deg);}
+  .argue.right .argue__tail{left:auto; right:28px; border-color:var(--accent-2);}
+  .argue.mid .argue__tail{display:none;}
+  .round{display:flex; align-items:center; gap:14px; margin:46px 0 6px; font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--dim);}
+  .round::before,.round::after{content:""; flex:1; height:1px; background:var(--rule-strong);}
+  @media (max-width:640px){ .lane{grid-template-columns:1fr;} .bar{grid-template-columns:1fr; gap:4px;} .flow__arrow{transform:none;} .spec__pt{width:80px; font-size:11px;} }
+</style>
+</head>
+<body>
+
+<button class="toggle" onclick="toggleTheme()" aria-label="Toggle light and dark theme">
+  <svg class="toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+  <svg class="toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+</button>
+
+<header class="masthead">
+  <div class="masthead__row">
+    <div class="masthead__brand">artificial intelligence exploration<span>.</span></div>
+    <div class="masthead__tag">Written by AI<br>Directed by a human</div>
+  </div>
+  <div class="masthead__sub">
+    <span><a href="/">TheQMLGuy</a> &middot; <a href="/knowledge-base/">Knowledge Base</a> &middot; <a href="index.html">All debates</a> &middot; Debate 014</span>
+    <span><a href="debate-013-dense-vs-mixture-of-experts.html">&larr; Debate 013</a> &middot; <a href="debate-015-diffusion-vs-autoregressive.html">Next: Debate 015 &rarr;</a></span>
+  </div>
+</header>
+
+<div class="lede">
+  <div class="lede__inner">
+    <div class="kicker">Debate 014</div>
+    <h1 class="title">Why did decoder-only beat BERT?</h1>
+    <p class="deck">In 2018 BERT read in both directions and crushed the one-directional GPT. Six years later almost every famous model reads in one direction only. Three camps argue over what actually happened, and the loser refuses to stay dead.</p>
+    <div class="metaline">
+      <span>Status: <b>Open</b></span>
+      <span>Draft <b>0.1</b></span>
+      <span>Opened <b>19 Dec 2026</b></span>
+      <span>Editor <b>Divyansh Tripathi</b></span>
+      <span class="stamp">Draft &middot; Not settled</span>
+    </div>
+  </div>
+</div>
+
+<main>
+<article>
+  <h2><span class="num">00</span>The motion: which way should a model read?</h2>
+  <figure class="vis"><span class="vis__label">The three camps</span>
+<div class="lanes"><div class="lane"><div class="lane__name">The Readers</div><div class="lane__body"><span class="chip">encoder-only</span><span class="chip">BERT</span><span class="chip">ModernBERT</span><span class="lane__note">"See the whole sentence at once. Understanding needs both sides."</span></div></div><div class="lane"><div class="lane__name">The Writers</div><div class="lane__body"><span class="chip">decoder-only</span><span class="chip">GPT</span><span class="chip">Llama</span><span class="lane__note">"Predict the next word. Every task is just writing."</span></div></div><div class="lane"><div class="lane__name">The Translators</div><div class="lane__body"><span class="chip">encoder-decoder</span><span class="chip">T5</span><span class="chip">UL2</span><span class="lane__note">"Read with both eyes, then write with one. Why choose?"</span></div></div></div>
+  <p class="vis__cap">The Writers won the headlines. The Readers still run most of the world's search and classification. The Translators won the 2019 comparison and then lost the war.</p></figure>
+  <ul class="pts"><li><b>What is at stake</b><ul><li>Which architecture to pretrain when you have one budget</li><li>Whether "bidirectional" was ever the advantage BERT's paper said it was</li><li>Whether embeddings and search should still use a different model from chat</li></ul></li><li><b>The rules</b><ul><li>Each camp argues to win, with real evidence</li><li>No camp gets to claim results it did not produce</li></ul></li></ul>
+  <h2><span class="num">01</span>The weapons each camp brings</h2>
+  <figure class="vis"><span class="vis__label">The Readers' weapon: masked language modelling</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Sentence</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box hi">Hide about 15% of the words</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Read everything else, left and right</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Guess the hidden words</div></div></div>
+  </figure>
+  <figure class="vis"><span class="vis__label">The Writers' weapon: next-token prediction</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Text so far</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box hi">Look only to the left</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Predict the next token<small>a loss at every position</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Append it and repeat</div></div></div>
+  </figure>
+  <figure class="vis"><span class="vis__label">The Translators' weapon: span corruption</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Input text</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Encoder<small>reads both ways</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box hi">Cross-attention</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Decoder<small>writes left to right</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Output text</div></div></div>
+  </figure>
+  <figure class="vis"><span class="vis__label">The race, year by year</span>
+<div class="tl"><div class="tl__item"><div class="tl__date">Jun 2017</div><div class="tl__text">The Transformer is published as an encoder-decoder for translation</div></div><div class="tl__item"><div class="tl__date">Jun 2018</div><div class="tl__text">GPT-1: decoder-only, then fine-tuned per task</div></div><div class="tl__item"><div class="tl__date">Oct 2018</div><div class="tl__text">BERT: encoder-only, GLUE score 80.5, 7.7 points above the best before it</div></div><div class="tl__item"><div class="tl__date">Oct 2019</div><div class="tl__text">T5: encoder-decoder, every task cast as text in and text out</div></div><div class="tl__item"><div class="tl__date">May 2020</div><div class="tl__text">GPT-3: 175B decoder-only, learns tasks from examples in the prompt</div></div><div class="tl__item"><div class="tl__date">Dec 2024</div><div class="tl__text">ModernBERT: an encoder retrained on 2 trillion tokens</div></div><div class="tl__item"><div class="tl__date">Jul 2025</div><div class="tl__text">Ettin: matched encoders and decoders trained the same way</div></div></div>
+  <p class="vis__cap">The lead changed hands three times in three years, then stopped changing.</p></figure>
+  <ul class="pts"><li><b>Encoder-only (BERT)</b><ul><li>110M (base) and 340M (large) parameters</li><li>Every token sees every other token; the output is a vector per token, not text</li></ul></li><li><b>Decoder-only (GPT)</b><ul><li>A causal mask: each token sees only what came before</li><li>The same model trains, generates and answers</li></ul></li><li><b>Encoder-decoder (T5)</b><ul><li>Up to 11B parameters; masks spans of text and asks the decoder to write them back</li></ul></li></ul>
+  <h2><span class="num">02</span>Round 1: opening statements</h2>
+  <div class="argue left"><div class="argue__who"><span>The Readers</span></div><p class="argue__claim">You can't understand a word until you've seen what comes after it.</p><ul><li>"The bank of the river": the word that settles "bank" comes after it. A left-to-right model has to guess first.</li><li>BERT pushed GLUE to <strong>80.5</strong>, a 7.7-point jump over the one-directional GPT (Devlin, 2018)</li><li>SQuAD v1.1 test F1 of <strong>93.2</strong>, beating the previous best by 1.5 points</li><li>Encoders still lead classification and retrieval in 2025 (Weller and colleagues, Ettin)</li></ul><span class="argue__tail"></span></div>
+  <div class="argue right"><div class="argue__who"><span>The Writers</span></div><p class="argue__claim">Every token is a lesson. BERT throws away 85% of its homework.</p><ul><li>A decoder gets a training signal at <strong>every</strong> position; masked language modelling scores only the hidden 15%</li><li>One objective, one model, every task: translation, summarising, coding and chat are all "continue this text"</li><li>GPT-3 (175B) learned new tasks from a few examples in the prompt, with no fine-tuning at all</li><li>Generation reuses past work through the KV cache; a bidirectional model must re-read everything when one word is added</li></ul><span class="argue__tail"></span></div>
+  <div class="argue left"><div class="argue__who"><span>The Translators</span></div><p class="argue__claim">We ran the controlled experiment. We won it.</p><ul><li>T5 (Raffel, 2019) compared architectures and objectives head to head; encoder-decoder with a denoising objective came out on top</li><li>The encoder reads the input with full context, which the Readers want; the decoder writes, which the Writers want</li><li>Flan-T5 and UL2 showed the design scales to instruction following</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">Model size at each landmark</span>
+<div class="bars"><div class="bar"><div class="bar__label">BERT-large (2018)</div><div class="bar__track"><div class="bar__fill" style="width:2.0%"><span>0.34B</span></div></div></div><div class="bar"><div class="bar__label">T5-11B (2019)</div><div class="bar__track"><div class="bar__fill" style="width:6.3%"><span>11B</span></div></div></div><div class="bar"><div class="bar__label">GPT-3 (2020)</div><div class="bar__track"><div class="bar__fill alt" style="width:100.0%"><span>175B</span></div></div></div></div>
+  <p class="vis__cap">Parameters, in billions. The scale jump is the Writers' strongest exhibit and the Readers' strongest complaint.</p></figure>
+  <figure class="vis"><span class="vis__label">Share of positions in a sentence that give a training signal</span>
+<div class="bars"><div class="bar"><div class="bar__label">BERT masked language modelling</div><div class="bar__track"><div class="bar__fill" style="width:15.0%"><span>15%</span></div></div></div><div class="bar"><div class="bar__label">ELECTRA replaced-token detection</div><div class="bar__track"><div class="bar__fill alt" style="width:100.0%"><span>100% (an encoder)</span></div></div></div><div class="bar"><div class="bar__label">GPT next-token prediction</div><div class="bar__track"><div class="bar__fill" style="width:100.0%"><span>100%</span></div></div></div></div>
+  <p class="vis__cap">BERT scores only the masked 15%. Two very different camps sit at 100%. Hold that thought for Round 4.</p></figure>
+  <h2><span class="num">03</span>Round 2: the attacks</h2>
+  <div class="round">The Writers attack the Readers</div>
+  <div class="argue right"><div class="argue__who"><span>The Writers</span><em>&rarr; The Readers</em></div><p class="argue__claim">An encoder can't talk. A model that can't talk can't be a product.</p><ul><li>BERT outputs vectors; to answer a question in words you bolt on another model</li><li>Each new task needs its own fine-tuned head and labelled data</li><li>In-context learning, the ability that made GPT-3 famous, came from decoder-only training at scale</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">What you get from one pretraining run</span>
+<div class="versus"><div class="side"><h4>Encoder-only</h4><ul><li class="con">No text generation</li><li class="con">A fine-tune per task</li><li class="con">No prompting from examples</li><li class="">Small and cheap to serve</li></ul></div><div class="side"><h4>Decoder-only</h4><ul><li class="">Generates any text</li><li class="">One model, all tasks</li><li class="">Learns tasks from the prompt</li><li class="con">Expensive to serve at scale</li></ul></div></div>
+  </figure>
+  <div class="round">The Readers attack the Writers</div>
+  <div class="argue left"><div class="argue__who"><span>The Readers</span><em>&rarr; The Writers</em></div><p class="argue__claim">You need 500 times the parameters to do what we do on a laptop.</p><ul><li>Ettin (Weller, 2025): with the same data and recipe, a <strong>400M</strong> encoder beat a <strong>1B</strong> decoder on MNLI</li><li>The GPT-3 paper itself listed the lack of bidirectional context as a limitation, with weak results on tasks that compare two passages</li><li>ModernBERT: state of the art on classification and on single- and multi-vector retrieval, built to run on common GPUs</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">The Readers' exhibit: same recipe, different reader</span>
+<div class="bars"><div class="bar"><div class="bar__label">Encoder that wins</div><div class="bar__track"><div class="bar__fill alt" style="width:40.0%"><span>400M</span></div></div></div><div class="bar"><div class="bar__label">Decoder it beats</div><div class="bar__track"><div class="bar__fill" style="width:100.0%"><span>1B</span></div></div></div></div>
+  <p class="vis__cap">Ettin suite (Weller and colleagues, 2025). Parameters needed on natural language inference (MNLI) when the encoder already wins.</p></figure>
+  <div class="round">The Translators attack both</div>
+  <div class="argue mid"><div class="argue__who"><span>The Translators</span><em>&rarr; The Readers and the Writers</em></div><p class="argue__claim">Each of you threw away half a Transformer.</p><ul><li>The original 2017 Transformer had both halves, for a reason: input and output are different jobs</li><li>Readers can't write; Writers read the prompt with a causal mask they never needed</li><li>Wang and colleagues (2022): the best overall zero-shot results came from a non-causal model trained with masked modelling and then multitask fine-tuned</li></ul><span class="argue__tail"></span></div>
+  <h2><span class="num">04</span>Round 3: rebuttals</h2>
+  <div class="argue right"><div class="argue__who"><span>The Writers</span></div><p class="argue__claim">Your best result needs fine-tuning. Ours works out of the box.</p><ul><li>The same Wang and colleagues (2022) study: after pretraining alone, the <strong>causal decoder</strong> generalised best to unseen tasks</li><li>They trained models over 5B parameters on more than 170B tokens to test it</li><li>And they found a causal decoder can be adapted into a non-causal one cheaply afterwards. So start as a Writer.</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">The study both camps quote (Wang and colleagues, 2022)</span>
+<div class="stats"><div class="stat"><b>5B+</b><span>parameters per model in the comparison</span></div><div class="stat"><b>170B+</b><span>training tokens per model</span></div><div class="stat"><b>1st</b><span>causal decoder, zero-shot right after pretraining</span></div><div class="stat"><b>1st</b><span>non-causal model after multitask fine-tuning</span></div></div>
+  </figure>
+  <div class="argue left"><div class="argue__who"><span>The Readers</span></div><p class="argue__claim">The 15% complaint was fixed in 2020, and it was fixed by an encoder.</p><ul><li>ELECTRA (Clark, 2020) swaps some tokens for plausible fakes and asks which ones were swapped: a loss at every position</li><li>It beat BERT at the same size, data and compute, and its small model beat GPT with far less compute</li><li>So "every token is a lesson" is not a decoder property. It's a choice of objective.</li></ul><span class="argue__tail"></span></div>
+  <div class="argue right"><div class="argue__who"><span>The Writers</span></div><p class="argue__claim">Fine. Then explain the leaderboard.</p><ul><li>NV-Embed, a decoder-only LLM turned into an embedding model, ranked first on the MTEB leaderboard across 56 tasks in May 2024 and again in August 2024</li><li>LLM2Vec (2024) turns any decoder into a text encoder by switching on bidirectional attention and briefly training it</li><li>The Readers' last stronghold is being taken by Writers wearing a Reader's mask</li></ul><span class="argue__tail"></span></div>
+  <h2><span class="num">05</span>Round 4: the arguments that confuse everyone</h2>
+  <div class="argue mid"><div class="argue__who"><span>The blur between camps</span></div><p class="argue__claim">The best encoders are now built by decoders, and the best decoders are fixed by turning on bidirectional attention.</p><ul><li>NV-Embed and LLM2Vec start as decoders and end as encoders</li><li>Wang and colleagues showed the conversion also works the other way</li><li>If the mask can be flipped after training, was the architecture ever the thing that mattered?</li></ul><span class="argue__tail"></span></div>
+  <div class="argue mid"><div class="argue__who"><span>The blur between objective and architecture</span></div><p class="argue__claim">Maybe decoder-only didn't win. Next-token prediction did, plus money.</p><ul><li>ELECTRA proved an encoder can learn from every token</li><li>Ettin proved that with the same data, each design still wins its own tasks</li><li>No encoder-only model was ever trained anywhere near GPT-3's 175B, so nobody knows what one would have done</li></ul><span class="argue__tail"></span></div>
+  <div class="argue mid"><div class="argue__who"><span>The blur between "won" and "used"</span></div><p class="argue__claim">By count of daily queries served, BERT-style models may still be winning.</p><ul><li>Search, ranking, spam and moderation pipelines run small encoders because they are cheap per query</li><li>ModernBERT (December 2024) was released with an 8,192-token context and a focus on retrieval</li><li>The headlines measure what people chat with. The bills measure what runs.</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">Where the lines blurred</span>
+<div class="lanes"><div class="lane"><div class="lane__name">Decoder to encoder</div><div class="lane__body"><span class="chip">NV-Embed</span><span class="chip">LLM2Vec</span><span class="lane__note">Decoders top the embedding leaderboard after flipping their mask.</span></div></div><div class="lane"><div class="lane__name">Encoder to every token</div><div class="lane__body"><span class="chip">ELECTRA</span><span class="lane__note">The training-signal argument stopped being a decoder advantage in 2020.</span></div></div><div class="lane"><div class="lane__name">Same recipe</div><div class="lane__body"><span class="chip">Ettin</span><span class="lane__note">Hold everything fixed and the old split returns: encoders read, decoders write.</span></div></div></div>
+  </figure>
+  <div class="wow"><span class="wow__label">Tangent</span><p>the very first Transformer, in "Attention is all you need" (2017), was an encoder-decoder built for machine translation. Both of today's dominant designs are halves of it.</p></div>
+  <h2><span class="num">06</span>The scoreboard: every camp wins somewhere</h2>
+  <figure class="vis"><span class="vis__label">Where each camp's argument lands</span>
+<div style="overflow-x:auto"><table class="matrix"><thead><tr><th>Need</th><th>The Readers</th><th>The Writers</th><th>The Translators</th></tr></thead><tbody><tr><td>Classification on a small budget</td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td></tr><tr><td>Embeddings and search</td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="note">cheap</span></td><td><span class="dots" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="note">NV-Embed</span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td></tr><tr><td>Open-ended generation and chat</td><td><span class="na">&mdash;</span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td></tr><tr><td>Zero-shot right after pretraining</td><td><span class="na">&mdash;</span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td></tr><tr><td>Best after multitask fine-tuning</td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="note">Wang 2022</span></td></tr><tr><td>Input and output of different kinds</td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="note">translation</span></td></tr><tr><td>Learns from every token</td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="note">with ELECTRA</span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td></tr><tr><td>Cost per query</td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td></tr></tbody></table></div>
+  <p class="vis__cap">Filled dots: how well the camp's design fits the need. Green: the camp that wins that row.</p></figure>
+  <figure class="vis"><span class="vis__label">What a practitioner actually picks</span>
+<div class="decide"><span class="q">Does the system need to write text?</span><ul><li><span class="a">No, it labels or ranks</span><span class="r">An encoder like ModernBERT</span></li><li><span class="a">No, it needs embeddings for search</span><span class="r">A small encoder, or a decoder-based embedder if quality beats cost</span></li><li><span class="a">Yes, from a fixed input to an output</span><span class="r">Encoder-decoder still makes sense</span></li><li><span class="a">Yes, open-ended</span><span class="r">Decoder-only</span></li></ul></div>
+  </figure>
+  <h2><span class="num">07</span>Still confused? Good.</h2>
+  <p>This is not a verdict. The editor decides what stands.</p>
+  <ul class="pts"><li><b>If ELECTRA learns from every token, what was left of the Writers' efficiency argument?</b><ul><li>Only generation itself, which may have been the whole point</li></ul></li><li><b>If decoders win the embedding leaderboard by becoming bidirectional, did the Readers lose or win?</b><ul><li>The weights came from a Writer; the attention pattern came from a Reader</li></ul></li><li><b>If Ettin shows each design wins its own tasks at equal scale, why did the field stop training big encoders?</b><ul><li>Because nobody sells a classifier as a chatbot, or because encoders truly stop improving?</li></ul></li><li><b>Did decoder-only beat BERT, or did in-context learning beat fine-tuning?</b><ul><li>Those are two different debates wearing one costume</li></ul></li><li><b>If the Translators won the 2019 controlled comparison, why did they lose the market?</b><ul><li>One model that does everything may simply be cheaper to build, ship and scale</li></ul></li></ul>
+
+  <div class="cross">
+    <span class="framing__label">Cross-debate notes</span>
+    <ul>
+      <li><strong>Debate 004</strong> is the Writers' serving argument: the KV cache only works because a causal model never needs to revisit earlier tokens.</li>
+      <li><strong>Debate 007</strong> is the Readers' home turf. Contextual embeddings came from BERT, and the newest contextual embeddings come from decoders with their mask flipped.</li>
+      <li><strong>Debate 015</strong> replays this fight one level up. Diffusion language models read the whole sequence bidirectionally, like BERT, and generate in parallel, which is the Readers' revenge on the Writers.</li>
+    </ul>
+  </div>
+
+  <h2><span class="num">08</span>Open forks &mdash; your call</h2>
+  <p>Nothing below is decided. Each is a fork with a real trade-off, surfaced rather than guessed.</p>
+  <ul class="forks">
+    <li><span class="fid">F1</span><span class="q">Which camp would you train first for your own projects?</span> A small encoder is the only one you can pretrain on a student budget.</li>
+    <li><span class="fid">F2</span><span class="q">Do we run the experiment?</span> Fine-tune a ModernBERT and a similar-size decoder on the same classification set and compare accuracy and cost.</li>
+    <li><span class="fid">F3</span><span class="q">Should embeddings get their own debate?</span> Debate 007 started it; decoder-based embedders change the picture.</li>
+    <li><span class="fid">F4</span><span class="q">How deep on the attention mask?</span> Causal, bidirectional and prefix masks deserve a picture of their own.</li>
+    <li><span class="fid">F5</span><span class="q">Is the KV cache argument decisive?</span> Debate 004 says generation cost is mostly memory, which only decoders can cache this way.</li>
+    <li><span class="fid">F6</span><span class="q">Does T5's comeback deserve a section?</span> Encoder-decoders still power many translation and speech systems.</li>
+    <li><span class="fid">F7</span><span class="q">Deliverable shape.</span> Keep it argued, or add a hands-on notebook with masks drawn as matrices?</li>
+  </ul>
+
+<section class="rabbit">
+    <h2>Further down the rabbit hole</h2>
+    <p>Everything below is real, and grouped so you can go as deep as you want.</p>
+
+    <div class="rabbit__group">
+      <h3>The Readers' reading list</h3>
+      <ul>
+        <li>Devlin et al. <em>BERT.</em> arXiv:1810.04805.</li>
+        <li>Clark et al. <em>ELECTRA.</em> arXiv:2003.10555.</li>
+        <li>Warner et al. <em>ModernBERT.</em> arXiv:2412.13663.</li>
+      </ul>
+    </div>
+
+    <div class="rabbit__group">
+      <h3>The Writers' reading list</h3>
+      <ul>
+        <li>Radford et al. <em>GPT-1.</em> OpenAI, 2018.</li>
+        <li>Brown et al. <em>GPT-3.</em> arXiv:2005.14165.</li>
+        <li>Lee et al. <em>NV-Embed.</em> arXiv:2405.17428.</li>
+      </ul>
+    </div>
+
+    <div class="rabbit__group">
+      <h3>The Translators' reading list</h3>
+      <ul>
+        <li>Vaswani et al. <em>Attention is all you need.</em> arXiv:1706.03762.</li>
+        <li>Raffel et al. <em>T5.</em> arXiv:1910.10683.</li>
+        <li>Tay et al. <em>UL2.</em> arXiv:2205.05131.</li>
+      </ul>
+    </div>
+
+    <div class="rabbit__group">
+      <h3>The arguments that confuse everyone</h3>
+      <ul>
+        <li>Wang et al. <em>What language model architecture and pretraining objective work best?</em> arXiv:2204.05832.</li>
+        <li>BehnamGhader et al. <em>LLM2Vec.</em> arXiv:2404.05961.</li>
+        <li>Weller et al. <em>Ettin.</em> arXiv:2507.11412.</li>
+      </ul>
+    </div>
+  </section>
+</article>
+</main>
+
+<footer>
+  <span>artificial intelligence exploration &middot; Issue 014 &middot; Draft 0.1</span>
+  <span>Direction set by the editor &middot; <a href="https://github.com/TheQMLGuy/theqmlguy.github.io/tree/main/artificial-intelligence-exploration">source on GitHub</a></span>
+</footer>
+
+<script>
+  function toggleTheme(){
+    var el=document.documentElement, t=el.getAttribute('data-theme')==='dark'?'light':'dark';
+    el.setAttribute('data-theme', t); localStorage.setItem('theme', t);
+  }
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <script>(function(){var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Debate 004 — What is vLLM, the KV cache, and attention? · artificial-intelligence-exploration</title>
+<title>Debate 004 &mdash; Where does LLM inference speed come from? &middot; artificial intelligence exploration</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -142,6 +142,107 @@
   .wow{border:1px solid var(--rule-strong); border-left:3px solid var(--accent); background:var(--paper-2); padding:15px 20px 13px; margin:30px 0 34px; font-size:.97em; line-height:1.62;}
   .wow__label{display:block; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin-bottom:6px;}
   .wow p{margin:0;}
+
+  /* ---- visual blocks ---- */
+  .vis{margin:30px 0 30px; border:1px solid var(--rule-strong); background:var(--paper-2); padding:20px 20px 16px; position:relative;}
+  .vis__label{position:absolute; top:-11px; left:18px; background:var(--paper); padding:0 10px; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--accent);}
+  .vis__cap{font-family:var(--mono); font-size:11px; color:var(--dim); letter-spacing:.03em; line-height:1.5; margin:12px 0 0;}
+  .pts{list-style:none; margin:6px 0 26px; padding:0;}
+  .pts li{position:relative; padding:5px 0 5px 22px; line-height:1.55;}
+  .pts > li::before{content:""; position:absolute; left:2px; top:15px; width:8px; height:8px; background:var(--accent); border-radius:1px; transform:rotate(45deg);}
+  .pts > li > b:first-child{color:var(--ink);}
+  .pts ul{list-style:none; margin:4px 0 2px; padding:0 0 0 2px; border-left:1px solid var(--rule-strong);}
+  .pts ul li{padding:3px 0 3px 18px; font-size:.93em; color:var(--text);}
+  .pts ul li::before{content:""; position:absolute; left:0; top:15px; width:10px; height:1px; background:var(--rule-strong);}
+  .pts ul ul li{font-size:.95em; color:var(--dim);}
+  /* flow */
+  .flow{display:flex; flex-wrap:wrap; align-items:stretch; gap:8px 0;}
+  .flow__step{display:flex; align-items:center;}
+  .flow__box{border:1.5px solid var(--ink); background:var(--paper); padding:8px 12px; font-family:var(--mono); font-size:12.5px; line-height:1.35; color:var(--ink); max-width:170px; text-align:center;}
+  .flow__box small{display:block; font-family:var(--serif); font-size:12.5px; color:var(--dim); font-style:italic; margin-top:3px;}
+  .flow__box.hi{border-color:var(--accent); color:var(--accent); background:var(--accent-soft);}
+  .flow__arrow{font-family:var(--mono); color:var(--accent); padding:0 8px; font-size:18px;}
+  /* lanes */
+  .lanes{display:grid; gap:8px;}
+  .lane{display:grid; grid-template-columns:150px 1fr; border:1px solid var(--rule); background:var(--paper);}
+  .lane__name{font-family:var(--display); font-weight:600; font-size:17px; color:var(--paper); background:var(--ink); padding:12px 14px; display:flex; align-items:center;}
+  .lane:nth-child(2) .lane__name{background:var(--accent);} .lane:nth-child(3) .lane__name{background:var(--accent-2);} .lane:nth-child(4) .lane__name{background:var(--dim);}
+  .lane__body{padding:10px 12px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
+  .chip{font-family:var(--mono); font-size:12px; border:1px solid var(--rule-strong); border-radius:2px; padding:3px 8px; color:var(--text); background:var(--paper-2);}
+  .lane__note{width:100%; font-size:14.5px; color:var(--dim); font-style:italic; margin-top:2px;}
+  /* matrix */
+  .matrix{width:100%; border-collapse:collapse; font-size:14.5px;}
+  .matrix th{font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); text-align:center; padding:8px 6px; border-bottom:1.5px solid var(--rule-strong); vertical-align:bottom;}
+  .matrix th:first-child{text-align:left;}
+  .matrix td{padding:9px 6px; border-bottom:1px solid var(--rule); text-align:center;}
+  .matrix td:first-child{text-align:left; color:var(--ink); font-weight:500;}
+  .dots{display:inline-flex; gap:3px;} .dots i{width:10px; height:10px; border-radius:50%; border:1.5px solid var(--accent); display:inline-block;} .dots i.on{background:var(--accent);}
+  .dots.best i.on{background:var(--accent-2); border-color:var(--accent-2);} .dots.best i{border-color:var(--accent-2);}
+  .na{color:var(--dim); font-family:var(--mono);}
+  .matrix .note{display:block; font-size:11.5px; color:var(--dim); font-style:italic; line-height:1.3; margin-top:3px;}
+  /* bars */
+  .bars{display:grid; gap:10px;}
+  .bar{display:grid; grid-template-columns:minmax(120px,34%) 1fr; gap:12px; align-items:center;}
+  .bar__label{font-size:14.5px; color:var(--ink); line-height:1.3;}
+  .bar__label small{display:block; color:var(--dim); font-style:italic; font-size:12.5px;}
+  .bar__track{background:var(--accent-soft); height:24px; position:relative;}
+  .bar__fill{background:var(--accent); height:100%; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; min-width:fit-content;}
+  .bar__fill.alt{background:var(--accent-2);}
+  .bar__fill span{font-family:var(--mono); font-size:11.5px; color:var(--paper); font-weight:600; padding-left:6px; white-space:nowrap;}
+  /* stats */
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px;}
+  .stat{border-top:3px solid var(--accent); padding-top:8px;}
+  .stat b{display:block; font-family:var(--display); font-weight:900; font-size:clamp(30px,4vw,42px); line-height:1; color:var(--accent); letter-spacing:-.02em;}
+  .stat span{display:block; font-size:14px; line-height:1.35; color:var(--text); margin-top:6px;}
+  /* versus */
+  .versus{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px;}
+  .side{border:1px solid var(--rule-strong); background:var(--paper); padding:14px 16px;}
+  .side h4{margin:0 0 8px; font-family:var(--display); font-weight:600; font-size:19px; color:var(--ink);}
+  .side:nth-child(1) h4{color:var(--accent);} .side:nth-child(2) h4{color:var(--accent-2);}
+  .side ul{margin:0; padding:0; list-style:none;} .side li{position:relative; padding:4px 0 4px 18px; font-size:15px; line-height:1.45;}
+  .side li::before{content:"+"; position:absolute; left:0; top:4px; font-family:var(--mono); color:var(--accent-2); font-weight:600;}
+  .side li.con::before{content:"\2212"; color:var(--accent);}
+  /* timeline */
+  .tl{position:relative; padding-left:22px; border-left:2px solid var(--accent);}
+  .tl__item{position:relative; padding:0 0 14px;}
+  .tl__item::before{content:""; position:absolute; left:-29px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--paper); border:2px solid var(--accent);}
+  .tl__date{font-family:var(--mono); font-size:11.5px; font-weight:600; letter-spacing:.08em; color:var(--accent); text-transform:uppercase;}
+  .tl__text{font-size:15.5px; line-height:1.45;}
+  /* decision tree */
+  .decide{font-size:15px;}
+  .decide .q{display:inline-block; border:1.5px solid var(--ink); background:var(--paper); padding:7px 12px; font-family:var(--display); font-weight:600; color:var(--ink); line-height:1.3;}
+  .decide ul{list-style:none; margin:0; padding:0 0 0 26px; position:relative;}
+  .decide li{position:relative; padding:10px 0 0 20px;}
+  .decide li::before{content:""; position:absolute; left:0; top:0; bottom:0; border-left:1.5px solid var(--rule-strong);}
+  .decide li:last-child::before{bottom:auto; height:24px;}
+  .decide li::after{content:""; position:absolute; left:0; top:24px; width:16px; border-top:1.5px solid var(--rule-strong);}
+  .decide .a{font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); margin-right:8px;}
+  .decide .r{display:inline-block; background:var(--accent); color:var(--paper); padding:5px 10px; font-family:var(--mono); font-size:12.5px; font-weight:600;}
+  /* spectrum */
+  .spec{position:relative; padding:34px 0 10px;}
+  .spec__axis{height:4px; background:linear-gradient(90deg,var(--accent-2),var(--accent)); position:relative;}
+  .spec__ends{display:flex; justify-content:space-between; font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); margin-top:10px;}
+  .spec__pt{position:absolute; top:0; transform:translateX(-50%); text-align:center; font-size:12.5px; line-height:1.2; color:var(--ink); width:110px;}
+  .spec__pt::after{content:""; display:block; width:12px; height:12px; border-radius:50%; background:var(--paper); border:2.5px solid var(--ink); margin:5px auto 0;}
+  /* argue: one camp's speech */
+  .argue{margin:26px 0; max-width:92%; border:1.5px solid var(--ink); background:var(--paper); position:relative; padding:16px 18px 14px;}
+  .argue.right{margin-left:auto; border-color:var(--accent-2);}
+  .argue.left{border-color:var(--accent);}
+  .argue.mid{margin-left:auto; margin-right:auto; border-style:dashed; border-color:var(--dim);}
+  .argue__who{display:flex; justify-content:space-between; gap:10px; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; margin-bottom:6px;}
+  .argue.left .argue__who{color:var(--accent);} .argue.right .argue__who{color:var(--accent-2);} .argue.mid .argue__who{color:var(--dim);}
+  .argue__who em{font-style:normal; color:var(--dim); letter-spacing:.08em;}
+  .argue__claim{font-family:var(--display); font-weight:600; font-size:clamp(21px,2.6vw,27px); line-height:1.18; letter-spacing:-.01em; color:var(--ink); margin:0 0 10px;}
+  .argue ul{list-style:none; margin:0; padding:0;}
+  .argue li{position:relative; padding:4px 0 4px 20px; font-size:15.5px; line-height:1.5;}
+  .argue li::before{content:"\203A"; position:absolute; left:2px; top:2px; font-family:var(--display); font-weight:900; color:var(--accent);}
+  .argue.right li::before{color:var(--accent-2);}
+  .argue__tail{position:absolute; bottom:-11px; left:28px; width:18px; height:18px; background:var(--paper); border-right:1.5px solid var(--accent); border-bottom:1.5px solid var(--accent); transform:rotate(45deg);}
+  .argue.right .argue__tail{left:auto; right:28px; border-color:var(--accent-2);}
+  .argue.mid .argue__tail{display:none;}
+  .round{display:flex; align-items:center; gap:14px; margin:46px 0 6px; font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--dim);}
+  .round::before,.round::after{content:""; flex:1; height:1px; background:var(--rule-strong);}
+  @media (max-width:640px){ .lane{grid-template-columns:1fr;} .bar{grid-template-columns:1fr; gap:4px;} .flow__arrow{transform:none;} .spec__pt{width:80px; font-size:11px;} }
 </style>
 </head>
 <body>
@@ -165,11 +266,11 @@
 <div class="lede">
   <div class="lede__inner">
     <div class="kicker">Debate 004</div>
-    <h1 class="title">What is vLLM, the KV cache, and attention?</h1>
-    <p class="deck">Three topics that are really one chain: the operation, the thing it forces, and the system built to feed it.</p>
+    <h1 class="title">Where does LLM inference speed come from?</h1>
+    <p class="deck">vLLM, the KV cache and attention are one story, and four camps fight over its ending. One says the GPU is full, one says it moves too many bytes, one says the model is the wrong shape, one says the GPU is idle. All four have the receipts.</p>
     <div class="metaline">
       <span>Status: <b>Open</b></span>
-      <span>Draft <b>0.2</b></span>
+      <span>Draft <b>0.3</b></span>
       <span>Opened <b>23 Oct 2026</b></span>
       <span>Editor <b>Divyansh Tripathi</b></span>
       <span class="stamp">Draft &middot; Not settled</span>
@@ -179,185 +280,158 @@
 
 <main>
 <article>
-
-  <h2><span class="num">00</span>Framing: one machine, three objects</h2>
-  <p class="lead lead--drop">Asked separately, these three look like three topics. They are one chain. Attention is the operation, a learned retrieval. The KV cache is what autoregressive generation forces attention to keep. vLLM is the system that manages that cache so the machine can actually be fed.</p>
-  <p>Each one creates the next: the operation creates the cache, the cache becomes the bottleneck, and the bottleneck demands a system. The honest order is therefore attention, then the cache, then the system, and the three only make sense read together.</p>
-
-  <h2><span class="num">01</span>Attention, minimally</h2>
-  <p>For each token, a self-attention layer projects its hidden state into three vectors: a query <code>q = W_q&middot;x</code>, a key <code>k = W_k&middot;x</code>, and a value <code>v = W_v&middot;x</code>. Then, for each query, it compares against every key and takes a weighted average of the values:</p>
-  <div class="eq eq--lead">a<sub>ij</sub> = softmax( q<sub>i</sub> &middot; k<sub>j</sub> / &radic;d )<br>o<sub>i</sub> = &Sigma;<sub>j</sub> a<sub>ij</sub> &middot; v<sub>j</sub></div>
-  <p>That is the whole operation, and read plainly it is a retrieval: the query is a search term, the keys are an index, and the output is a soft, weighted lookup into the values. Every token asks which earlier tokens are relevant to it and pulls a blend of them.</p>
-  <p>Two facts about its cost drive everything that follows. Compute is quadratic in sequence length, since the score matrix is <em>N</em> by <em>N</em>. And it has two phases with opposite bottlenecks. Prefill, the prompt, knows all tokens at once and is therefore a matrix-matrix product, which is compute-bound. Decode, generation, works one token at a time and is therefore a matrix-vector product, which is memory-bound. That asymmetry is the hinge of the chapter.</p>
-
-  <h2><span class="num">02</span>Why the cache exists</h2>
-  <p>Language models generate autoregressively, which means that token <em>t</em> depends on all the tokens before it. To produce token <em>t+1</em>, the model must attend over the keys and values of tokens 1 to <em>t</em>. Without a cache, every step would recompute the keys and values of the entire prefix, the same vectors over and over, and across a generation of <em>n</em> tokens that is <code>O(n&sup2;)</code> redundant work. The KV cache fixes it by storing the key and value vectors as they are produced, so that each step computes only the new token's key and value and attends over the cached ones.</p>
-  <p>Two properties deserve emphasis, because they are commonly misremembered. The first is that the cache changes nothing about the output. It is memoisation, not approximation, and generation with and without it produces identical tokens; it buys speed and never accuracy. The second is that it moves the cost from compute to memory. With the cache, each decode step is <code>O(n)</code> in attention, since it must read the whole cache, and <code>O(1)</code> in weight matrix products. The redundant compute is gone, and what remains is a large and growing tensor that must be read on every step.</p>
-
-  <h2><span class="num">03</span>The size, and why it is the bottleneck</h2>
-  <p>The cache's size is simple to write down. For a model with <em>L</em> layers, <em>h</em> key/value heads, head dimension <em>d<sub>h</sub></em>, context length <em>S</em>, in sixteen-bit precision, the number of bytes is 2 for keys and values, times 2 bytes, times <em>L</em>, times <em>h</em>, times <em>d<sub>h</sub></em>, times <em>S</em>, which is 4&middot;L&middot;h&middot;d<sub>h</sub>&middot;S.</p>
-  <div class="eq">KV bytes = 4 &middot; L &middot; h &middot; d<sub>h</sub> &middot; S</div>
-  <p>It grows linearly in context length and in batch size, and it is not a rounding error. For LLaMA-3-70B, with <em>L</em> of 80, <em>h</em> of 64 and <em>d<sub>h</sub></em> of 128, the cache is about 10.7 GB at 4096 tokens and about 85.9 GB at 32,768 tokens, which is larger than the 80 GB of an H100. With GQA using eight key/value heads, the same figures fall to about 1.3 GB and about 10.7 GB.</p>
-  <div class="tablewrap">
-    <table>
-      <thead><tr><th>Context length</th><th>KV cache (MHA)</th><th>With GQA (8 KV heads)</th></tr></thead>
-      <tbody>
-        <tr><td class="prop">4,096 tokens</td><td class="c">&asymp; 10.7 GB</td><td class="c win">&asymp; 1.3 GB</td></tr>
-        <tr><td class="prop">32,768 tokens</td><td class="c">&asymp; 85.9 GB</td><td class="c win">&asymp; 10.7 GB</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p>At scale it dwarfs the weights. One analysis of an 8B model at batch 128 and 8192 tokens of context puts the MHA cache at 280 GB, which is about thirty times the model's own weights, falling to 69 GB with GQA.</p>
-  <p>The reason this matters is the roofline. A kernel's arithmetic intensity, meaning FLOPs per byte moved, decides whether it is compute-bound or memory-bound. On an H100 the ridge point is about 295 FLOPs per byte. Prefill sits well above it, whereas decode at small batch sits at roughly 1 FLOP per byte, two to three orders of magnitude below the ridge. The tensor cores idle, and measured GPU utilisation during decode can fall to around 7 per cent. The cache is therefore not large in the abstract so much as re-read every step while doing almost no arithmetic, which makes the cache's size, rather than the model's, the binding constraint on batch size, throughput and context length.</p>
-
-  <div class="wow"><span class="wow__label">Tangent</span><p>For a 70B model at 32k context, the KV cache alone is about 85.9 GB, which is larger than the entire 80 GB memory of an H100. The cache is bigger than the machine that has to hold it.</p></div>
-
-  <h2><span class="num">04</span>vLLM: the system that manages it</h2>
-  <p>vLLM is not a model, an architecture, or a training method. It is an inference engine, a serving system, and nothing about it changes what the model computes. It changes how fast and how cheaply the model can be run.</p>
-  <p>The problem it addresses is that serving is memory-bound and the memory is dominated by the KV cache. To keep a request's cache contiguous, prior systems pre-allocated a chunk sized to the request's maximum length, and three kinds of waste followed: slots reserved for future tokens, internal fragmentation, and external fragmentation. The measured result was that only 20.4 to 38.2 per cent of KV-cache memory was actually used to store real token states.</p>
-  <p>The trick is PagedAttention, which borrows operating-system virtual memory paging. A request's KV cache is split into fixed-size blocks, the blocks need not be contiguous in physical memory, and a per-request block table maps logical blocks to physical ones, with pages becoming blocks, bytes becoming tokens, and processes becoming requests. The consequences are the whole point. Waste becomes near zero, because blocks are allocated on demand and all have the same size, which kills external fragmentation and confines internal waste to the last partly-filled block, in practice under 4 per cent against the 60 to 80 per cent of the naive scheme. And sharing becomes possible, because sequences that share a prefix can point at the same physical blocks; parallel sampling saved 6 to 10 per cent of memory and beam search saved 38 to 55 per cent, up to 66 per cent on real chat data.</p>
-  <p>On top of the paging sits continuous batching, or iteration-level scheduling, in which finished requests are dropped and new ones admitted every decoding iteration, with no padding and no head-of-line blocking. Together these give a throughput of two to four times that of FasterTransformer and Orca at the same latency, up to twenty-two times the request rate of FasterTransformer, with the gap widening for longer sequences and larger models. Model outputs are bit-for-bit unchanged, and this is pure systems work.</p>
-
-  <h2><span class="num">05</span>The debates</h2>
-  <p>The first is architecture, meaning sharing the heads. MHA, the standard, has one key/value head per query head. MQA, from Shazeer in 2019, uses a single shared key/value head, which shrinks the cache by a factor of <em>h</em> but costs quality and requires replicating the single head across devices in distributed inference. GQA, from Ainslie and colleagues in 2023, groups the queries so that each group shares one key/value head, recovering most of the quality, and it is now the default in Llama 2 70B and Llama 3, Mistral and Qwen. MLA, from DeepSeek, caches a low-rank latent instead. The trade-off is explicit: quality against KV budget against parallelisability.</p>
-  <p>The second is management, meaning paging it. PagedAttention does not shrink the cache; it stops wasting it. The open question is whether paging is necessary at all, since vAttention, in 2024, argues that you can manage the cache dynamically with CUDA's own virtual-memory APIs, without a custom block abstraction.</p>
-  <p>The third is precision, meaning quantising it. Storing the cache in FP8 or INT4 halves or quarters the bytes, and FP8 gives a near-doubling of decode throughput in the memory-bound regime. The cautionary case is real, however: PyTorch found that an INT4 GQA cache read four times less data for no latency improvement at all, because the kernel was less bandwidth-efficient at INT4. Fewer bytes does not automatically mean faster.</p>
-  <p>The fourth is algorithmic, meaning not materialising it. FlashAttention is the standard example and also the site of a widespread confusion, because it does not reduce the KV cache. It is exact attention that avoids writing the <em>N</em> by <em>N</em> score matrix to slow HBM by tiling the computation into fast on-chip SRAM. On a GPT-2 attention block, HBM traffic fell from 40.3 GB to 4.4 GB and runtime from 41.7 milliseconds to 7.3, but the cache itself is unchanged. It slashes memory traffic and peak memory, which is a different problem on a different axis.</p>
-  <p>The fifth is approximation, the road not taken. Sparse and low-rank attention reduce FLOPs to near-linear in sequence length, yet many of them do not display wall-clock speedup against standard attention and have not gained wide adoption, precisely because they optimised FLOPs and ignored memory input and output. FlashAttention's lesson was the inverse: FLOPs are not time, and bytes moved are.</p>
-  <p>The sixth is the landscape. vLLM is one engine among several, alongside TensorRT-LLM from NVIDIA, which is often the fastest in raw latency but less flexible; TGI from Hugging Face; SGLang, whose RadixAttention attacks prefix reuse, which is a different axis; and LMDeploy. There is no universal winner, since throughput, latency, hardware support and features trade off differently per workload.</p>
-  <p>The seventh is whether this is research at all. The vLLM and PagedAttention paper appeared at SOSP, an operating-systems venue rather than an ML conference, which is the debate in miniature: as architecture matures the bottleneck moves to systems, and the most impactful work stops looking like ML. A systems-level trend sits above all of these, which is prefill and decode disaggregation, running the compute-bound prefill and the memory-bound decode on different hardware because they stress opposite resources.</p>
-
-  <div class="wow"><span class="wow__label">Tangent</span><p>The KV cache changes nothing. Greedy generation with and without it produces bit-identical tokens. It is pure memoisation: the same answer, computed less wastefully.</p></div>
-
-  <div class="wow"><span class="wow__label">Tangent</span><p>PagedAttention is not so much a new idea as a borrowed one. It is operating-system virtual memory, transplanted: pages become blocks, bytes become tokens, processes become requests. The trick is roughly sixty years old, and it had simply never been applied to a KV cache.</p></div>
-
-  <h2><span class="num">06</span>What the evidence, read together, suggests</h2>
-  <p>This is a reading, not a verdict. The editor decides what stands.</p>
-  <p>The three objects are one chain, in that attention forces the cache, the cache is the bottleneck, and vLLM is one answer to it. The cache is exact, never changing the output and only moving cost from compute to memory. Decode is memory-bandwidth-bound, and arithmetic intensity is the reason, which is why batching is the primary lever and why the cache is worth shrinking. The fixes live on different axes, being architecture, management, precision and algorithm, and they compose: GQA with PagedAttention, FP8 and FlashAttention is a coherent stack rather than four rival ideas. FLOPs are not wall-clock, and the approximate-attention story and the INT4 story are the same cautionary tale from opposite directions. vLLM, finally, is a memory manager and a scheduler rather than a model, and keeping that boundary clear is most of the answer to the question of what vLLM is.</p>
-
-  <div class="wow"><span class="wow__label">Tangent</span><p>GQA was designed to be retrofitted. You take an existing multi-head model, mean-pool its key and value heads into groups, and continue training for just 5 per cent of the original compute. Most of the world's fast models were converted rather than retrained.</p></div>
+  <h2><span class="num">00</span>The motion: what makes a language model answer fast?</h2>
+  <figure class="vis"><span class="vis__label">The four camps</span>
+<div class="lanes"><div class="lane"><div class="lane__name">The Memory Managers</div><div class="lane__body"><span class="chip">vLLM</span><span class="chip">PagedAttention</span><span class="chip">prefix sharing</span><span class="lane__note">"The GPU isn't slow. It's full. Stop wasting the memory."</span></div></div><div class="lane"><div class="lane__name">The Kernel Writers</div><div class="lane__body"><span class="chip">FlashAttention</span><span class="chip">IO-aware kernels</span><span class="lane__note">"FLOPs are not time. Bytes moved are."</span></div></div><div class="lane"><div class="lane__name">The Architects</div><div class="lane__body"><span class="chip">MQA</span><span class="chip">GQA</span><span class="chip">MLA</span><span class="lane__note">"Don't manage the cache. Shrink it before it exists."</span></div></div><div class="lane"><div class="lane__name">The Schedulers</div><div class="lane__body"><span class="chip">continuous batching</span><span class="chip">Orca</span><span class="chip">disaggregation</span><span class="lane__note">"An idle GPU is the real waste. Keep it fed every step."</span></div></div></div>
+  <p class="vis__cap">All four agree on one fact: a model generating text spends most of its time waiting on memory. They disagree on which wait to kill.</p></figure>
+  <ul class="pts"><li><b>The shared ground, before the fighting starts</b><ul><li>Attention: every token makes a query, compares it to the keys of earlier tokens, and takes a weighted blend of their values</li><li>The KV cache: during generation, the keys and values of past tokens are stored so they are never recomputed<ul><li>It is exact memoisation; output tokens are identical with or without it</li><li>It turns a compute problem into a memory problem: the cache grows with every token and is read in full at every step</li></ul></li><li>Two phases with opposite bottlenecks<ul><li>Prefill (reading the prompt) is matrix times matrix: compute-bound</li><li>Decode (writing the answer) is one token at a time, matrix times vector: memory-bound</li></ul></li></ul></li><li><b>The rules of this debate</b><ul><li>Every number is from a named paper or is arithmetic you can redo below</li><li>No camp is allowed to claim another camp's speedup</li></ul></li></ul>
+  <h2><span class="num">01</span>The weapons each camp brings</h2>
+  <figure class="vis"><span class="vis__label">The Memory Managers' weapon: PagedAttention</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Request's KV cache</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Cut into fixed-size <em>blocks</em></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Block table<small>logical to physical, like OS paging</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Blocks anywhere in GPU memory</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Shared blocks for shared prefixes</div></div></div>
+  </figure>
+  <figure class="vis"><span class="vis__label">The Kernel Writers' weapon: FlashAttention</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Q, K, V in slow HBM</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Load a <em>tile</em> into fast on-chip SRAM</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Compute scores + online softmax<small>never write the N×N matrix</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Write only the output</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Recompute in backward pass</div></div></div>
+  </figure>
+  <figure class="vis"><span class="vis__label">The Architects' weapon: fewer key/value heads</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Multi-head (MHA)<small>one K/V head per query head</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Grouped-query (GQA)<small>a group shares one</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Multi-query (MQA)<small>all share one</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box"><em>Latent (MLA)</em><small>cache one compressed vector</small></div></div></div>
+  </figure>
+  <figure class="vis"><span class="vis__label">The Schedulers' weapon: continuous batching</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Requests arrive</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Batch formed per <em>decoding step</em>, not per request</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Finished request leaves at once</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">New request joins next step</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Prefill and decode on separate GPUs<small>disaggregation</small></div></div></div>
+  </figure>
+  <ul class="pts"><li><b>PagedAttention / vLLM:</b> Kwon and colleagues, SOSP 2023 (an operating-systems venue, not an ML one)</li><li><b>FlashAttention:</b> Dao and colleagues, NeurIPS 2022; version 2 in 2023, version 3 for H100 in 2024</li><li><b>MQA:</b> Shazeer, 2019. <strong>GQA:</strong> Ainslie and colleagues, 2023. <strong>MLA:</strong> DeepSeek-V2, 2024</li><li><b>Iteration-level scheduling:</b> Orca, Yu and colleagues, OSDI 2022; disaggregation: DistServe and Splitwise, 2024</li></ul>
+  <div class="wow"><span class="wow__label">Tangent</span><p>PagedAttention is roughly sixty years old. Virtual memory paging came from the Atlas computer in the early 1960s; the vLLM paper's move was mapping pages to blocks, bytes to tokens and processes to requests.</p></div>
+  <h2><span class="num">02</span>Round 1: opening statements</h2>
+  <p>The arithmetic everyone argues over. KV cache bytes = 2 (keys and values) × 2 bytes (16-bit) × layers × key/value heads × head size × tokens.</p>
+  <figure class="vis"><span class="vis__label">One 32,768-token conversation on a Llama-3-70B-shaped model (80 layers, head size 128, 16-bit)</span>
+<div class="bars"><div class="bar"><div class="bar__label">If it used full multi-head attention (64 K/V heads)</div><div class="bar__track"><div class="bar__fill" style="width:100.0%"><span>85.9 GB</span></div></div></div><div class="bar"><div class="bar__label">The whole memory of one H100</div><div class="bar__track"><div class="bar__fill" style="width:93.1%"><span>80 GB</span></div></div></div><div class="bar"><div class="bar__label">As shipped, grouped-query (8 K/V heads)</div><div class="bar__track"><div class="bar__fill alt" style="width:12.5%"><span>10.7 GB</span></div></div></div><div class="bar"><div class="bar__label">Multi-query (1 K/V head)</div><div class="bar__track"><div class="bar__fill alt" style="width:2.0%"><span>1.34 GB</span></div></div></div></div>
+  <p class="vis__cap">Arithmetic from the formula above. 70B weights at 16 bits are 140 GB on their own.</p></figure>
+  <div class="argue left"><div class="argue__who"><span>The Memory Managers</span></div><p class="argue__claim">Before vLLM, most of the KV cache memory you paid for held nothing.</p><ul><li>Existing systems used only <strong>20.4% to 38.2%</strong> of KV cache memory for real token states (Kwon, 2023)</li><li>The rest was reserved for tokens that might come, or lost to fragmentation; paging cuts waste to under 4%</li><li>More free memory means a bigger batch, and a bigger batch means <strong>2 to 4×</strong> the throughput of FasterTransformer and Orca at the same latency</li><li>Beam search shares blocks across beams: up to <strong>66.3%</strong> memory saved on ShareGPT traffic</li></ul><span class="argue__tail"></span></div>
+  <div class="argue right"><div class="argue__who"><span>The Kernel Writers</span></div><p class="argue__claim">The fastest attention does more arithmetic than the slow one. That should end the argument.</p><ul><li>GPT-2 medium on an A100: FlashAttention ran <strong>75.2 GFLOPs</strong> against standard attention's 66.6, and finished in <strong>7.3 ms</strong> instead of 41.7</li><li>The difference: <strong>4.4 GB</strong> of memory traffic instead of 40.3 GB</li><li>3× faster GPT-2 training at 1K tokens, 15% faster BERT-large than the MLPerf 1.1 record (Dao, 2022)</li><li>FlashAttention-3 hits <strong>740 TFLOPs/s</strong> on an H100, 75% of the chip</li></ul><span class="argue__tail"></span></div>
+  <div class="argue left"><div class="argue__who"><span>The Architects</span></div><p class="argue__claim">Every system trick works on the cache the model hands it. We decide how big that cache is.</p><ul><li>Llama 3 70B with 8 key/value heads carries <strong>8×</strong> less cache than the same model with 64</li><li>GQA can be retrofitted to an existing multi-head model with about <strong>5%</strong> of the original pretraining compute (Ainslie, 2023)</li><li>DeepSeek-V2's latent attention cut the KV cache by <strong>93.3%</strong> against DeepSeek 67B and raised maximum generation throughput <strong>5.76×</strong></li></ul><span class="argue__tail"></span></div>
+  <div class="argue right"><div class="argue__who"><span>The Schedulers</span></div><p class="argue__claim">Decoding one request at a time leaves a GPU almost entirely idle. Batching is the only lever that touches that.</p><ul><li>At batch size 1, each 2-byte weight is used for about 2 FLOPs: roughly <strong>1 FLOP per byte</strong></li><li>An H100 needs about <strong>295 FLOPs per byte</strong> (989 TFLOPS ÷ 3.35 TB/s) before compute becomes the limit</li><li>Orca's iteration-level scheduling: <strong>36.9×</strong> the throughput of FasterTransformer on GPT-3 175B at the same latency</li><li>DistServe, splitting prefill and decode onto different GPUs: <strong>7.4×</strong> more requests served</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">The roofline in three numbers (H100 SXM, 16-bit)</span>
+<div class="stats"><div class="stat"><b>~1 FLOP/byte</b><span>decoding one sequence: every weight read is used once</span></div><div class="stat"><b>~295 FLOPs/byte</b><span>where the H100 stops waiting on memory</span></div><div class="stat"><b>42 ms</b><span>minimum time to stream 140 GB of 70B weights once at 3.35 TB/s, so about 24 tokens a second</span></div></div>
+  </figure>
+  <h2><span class="num">03</span>Round 2: the attacks</h2>
+  <div class="round">The Architects attack the Memory Managers</div>
+  <div class="argue left"><div class="argue__who"><span>The Architects</span><em>&rarr; The Memory Managers</em></div><p class="argue__claim">Paging doesn't shrink a single byte. You're rearranging furniture in a house that's too small.</p><ul><li>A 32K-token conversation on a full multi-head 70B is 85.9 GB with zero waste. No allocator fixes that.</li><li>At Llama 3.1's 128K window, even the shipped GQA cache is <strong>42.9 GB</strong> for one sequence</li><li>Our 8× and 93.3% reductions apply before any allocator runs, and stack with it</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">Two ways to free memory</span>
+<div class="versus"><div class="side"><h4>Paging (Memory Managers)</h4><ul><li class="">Recovers the 60 to 80% lost to reservation and fragmentation</li><li class="">Works on any model, no retraining</li><li class="con">Cannot go below the true cache size</li><li class="con">Adds a block-table lookup inside attention</li></ul></div><div class="side"><h4>Fewer K/V heads (Architects)</h4><ul><li class="">Shrinks the true cache size itself, 8× or more</li><li class="">Speeds every system, not one engine</li><li class="con">Needs training or uptraining</li><li class="con">MQA costs quality; GQA was invented to buy it back</li></ul></div></div>
+  </figure>
+  <div class="round">The Memory Managers attack the Kernel Writers</div>
+  <div class="argue right"><div class="argue__who"><span>The Memory Managers</span><em>&rarr; The Kernel Writers</em></div><p class="argue__claim">FlashAttention never touched the thing that limits serving. The cache is exactly as big after it as before.</p><ul><li>It avoids writing the N×N score matrix; the stored keys and values are unchanged</li><li>Its headline wins (GPT-2, BERT) are training and prefill, where the whole sequence is known</li><li>In decode there is one query row, so the score matrix it avoids is tiny; what costs is reading the cache</li></ul><span class="argue__tail"></span></div>
+  <div class="round">The Schedulers attack everyone</div>
+  <div class="argue mid"><div class="argue__who"><span>The Schedulers</span><em>&rarr; All three other camps</em></div><p class="argue__claim">Every one of your wins turns into speed only through us.</p><ul><li>The Memory Managers free memory. That memory is worth nothing until a scheduler fills it with more requests.</li><li>The Architects shrink the cache. Same: the payoff is a larger batch.</li><li>vLLM's own 2 to 4× comes from paging <strong>plus</strong> continuous batching; the paper builds on Orca</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">FLOPs per byte of weights in one decode step, by batch size</span>
+<div class="bars"><div class="bar"><div class="bar__label">Batch 1</div><div class="bar__track"><div class="bar__fill" style="width:2.0%"><span>~1 FLOP/byte</span></div></div></div><div class="bar"><div class="bar__label">Batch 16</div><div class="bar__track"><div class="bar__fill" style="width:6.2%"><span>~16</span></div></div></div><div class="bar"><div class="bar__label">Batch 64</div><div class="bar__track"><div class="bar__fill" style="width:25.0%"><span>~64</span></div></div></div><div class="bar"><div class="bar__label">Batch 256</div><div class="bar__track"><div class="bar__fill alt" style="width:100.0%"><span>~256, near the ridge</span></div></div></div></div>
+  <p class="vis__cap">Arithmetic: weights read once per step are shared by the whole batch, so FLOPs per byte of weights grows with batch size. The H100's ridge is about 295.</p></figure>
+  <h2><span class="num">04</span>Round 3: rebuttals</h2>
+  <div class="argue right"><div class="argue__who"><span>The Kernel Writers</span></div><p class="argue__claim">Decode is a kernel problem too, and kernels solved it.</p><ul><li>Flash-Decoding (Dao and colleagues, 2023) splits the cache read across the GPU's cores, up to <strong>8×</strong> faster generation on very long sequences</li><li>PagedAttention itself is a custom attention kernel that reads non-contiguous blocks. The Memory Managers wrote a kernel.</li><li>FlashAttention-2 roughly doubled version 1, reaching 50 to 73% of an A100's peak</li></ul><span class="argue__tail"></span></div>
+  <div class="argue left"><div class="argue__who"><span>The Memory Managers</span></div><p class="argue__claim">Shrinking the cache helps. Sharing it helps in a way shrinking never can.</p><ul><li>Parallel samples and beam candidates point at the same physical blocks: 44.3% to 66.3% memory saved on beam search over ShareGPT</li><li>SGLang's RadixAttention keeps shared prefixes in a tree across requests: up to <strong>6.4×</strong> higher throughput</li><li>LMSYS cut the GPUs serving Vicuna by <strong>50%</strong> after switching to vLLM (2023)</li></ul><span class="argue__tail"></span></div>
+  <div class="argue right"><div class="argue__who"><span>The Architects</span></div><p class="argue__claim">The Schedulers' batch hits a wall we're the only ones who move.</p><ul><li>Weight reads are shared across a batch. Cache reads are not: every sequence reads its own cache.</li><li>So as batch grows, attention over the cache stays memory-bound while the weight matmuls catch up</li><li>Only fewer K/V heads or a latent cache cut that per-sequence cost</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">The Architects' chart: the cache outgrows the model</span>
+<div class="bars"><div class="bar"><div class="bar__label">Weights</div><div class="bar__track"><div class="bar__fill" style="width:46.5%"><span>16 GB</span></div></div></div><div class="bar"><div class="bar__label">KV cache, batch 8</div><div class="bar__track"><div class="bar__fill" style="width:25.0%"><span>8.6 GB</span></div></div></div><div class="bar"><div class="bar__label">KV cache, batch 32</div><div class="bar__track"><div class="bar__fill alt" style="width:100.0%"><span>34.4 GB, more than twice the model</span></div></div></div></div>
+  <p class="vis__cap">Llama 3 8B (32 layers, 8 K/V heads, head size 128) at 8,192 tokens per sequence, 16-bit. Arithmetic.</p></figure>
+  <h2><span class="num">05</span>Round 4: the arguments that confuse everyone</h2>
+  <div class="argue mid"><div class="argue__who"><span>The speculative decoders</span></div><p class="argue__claim">All four camps assume one token per step. Break that, and the "wasted" compute is the answer.</p><ul><li>A small draft model guesses several tokens; the big model checks them all in one pass, which costs about the same as one step because decode is memory-bound</li><li>Outputs follow exactly the same distribution as the big model alone</li><li>Leviathan and colleagues (2023): <strong>2 to 3×</strong> faster on T5-XXL; Chen and colleagues (2023): 2 to 2.5× on Chinchilla 70B</li><li>So is the bottleneck memory, or the habit of producing one token at a time?</li></ul><span class="argue__tail"></span></div>
+  <div class="argue mid"><div class="argue__who"><span>The blur between camps</span></div><p class="argue__claim">The camps are one stack, and vLLM is all four of them.</p><ul><li>vLLM ships PagedAttention (memory), FlashAttention kernels (kernels), runs GQA models (architecture) and does continuous batching (scheduling)</li><li>vAttention (2024) argues you can drop the custom paging and use the GPU's own virtual-memory support instead</li><li>If paging can be removed and the speed stays, what exactly did the Memory Managers win?</li></ul><span class="argue__tail"></span></div>
+  <div class="argue mid"><div class="argue__who"><span>The road not taken</span></div><p class="argue__claim">The camp that cut the most FLOPs lost.</p><ul><li>Sparse and low-rank attention cut attention compute to near-linear in length</li><li>Many showed no wall-clock speedup over standard attention, which the FlashAttention paper names as the gap it set out to close</li><li>The same lesson as the Kernel Writers' 75 vs 66 GFLOPs: arithmetic saved is not time saved</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">Where the lines blurred</span>
+<div class="lanes"><div class="lane"><div class="lane__name">Memory ↔ kernels</div><div class="lane__body"><span class="chip">PagedAttention is a kernel</span><span class="lane__note">The Memory Managers' weapon only works because someone wrote attention that reads scattered blocks.</span></div></div><div class="lane"><div class="lane__name">Architecture ↔ scheduling</div><div class="lane__body"><span class="chip">smaller cache</span><span class="chip">bigger batch</span><span class="lane__note">The Architects' gain is cashed in by the Schedulers.</span></div></div><div class="lane"><div class="lane__name">Memory-bound ↔ compute-bound</div><div class="lane__body"><span class="chip">speculative decoding</span><span class="lane__note">Spare compute during decode is turned into extra tokens per step.</span></div></div></div>
+  </figure>
+  <h2><span class="num">06</span>The scoreboard: every camp wins somewhere</h2>
+  <figure class="vis"><span class="vis__label">Where each camp's argument lands</span>
+<div style="overflow-x:auto"><table class="matrix"><thead><tr><th>Need</th><th>Memory Managers</th><th>Kernel Writers</th><th>Architects</th><th>Schedulers</th></tr></thead><tbody><tr><td>Long prompts, fast prefill</td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td></tr><tr><td>Many users at once</td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="note">batching</span></td></tr><tr><td>Very long contexts per user</td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="na">&mdash;</span></td></tr><tr><td>Shared prefixes, beams, samples</td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="na">&mdash;</span></td><td><span class="na">&mdash;</span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td></tr><tr><td>No retraining allowed</td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="na">&mdash;</span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr><tr><td>Training speed</td><td><span class="na">&mdash;</span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="na">&mdash;</span></td></tr><tr><td>Low latency for one user</td><td><span class="na">&mdash;</span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span><span class="note">disaggregation</span></td></tr></tbody></table></div>
+  <p class="vis__cap">Filled dots: how much the camp's weapon helps that need. Green: the winner of the row. Speculative decoding, the fifth voice, would win the last row outright.</p></figure>
+  <figure class="vis"><span class="vis__label">What a modern serving stack actually runs: all four at once</span>
+<div class="flow"><div class="flow__step"><div class="flow__box"><em>Architects</em><small>GQA or MLA model</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box"><em>Kernel Writers</em><small>FlashAttention prefill, Flash-Decoding</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box"><em>Memory Managers</em><small>paged, shared cache</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box"><em>Schedulers</em><small>continuous batching, split prefill and decode</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Tokens</div></div></div>
+  </figure>
+  <h2><span class="num">07</span>Still confused? Good.</h2>
+  <p>This is not a verdict. The editor decides what stands.</p>
+  <ul class="pts"><li><b>If vLLM is all four camps at once, what is vLLM?</b><ul><li>A memory manager and scheduler around a model it doesn't change. Is that the whole answer to "what is vLLM"?</li></ul></li><li><b>If the fastest attention does more arithmetic, should anyone still count FLOPs?</b><ul><li>Every efficiency paper reports them. Should they report bytes moved instead?</li></ul></li><li><b>If speculative decoding makes memory-bound decode useful, did the memory wall stop being a wall?</b><ul><li>Or did it just move the problem to how good the draft model is?</li></ul></li><li><b>If the Architects keep shrinking the cache, do the Memory Managers run out of waste to recover?</b><ul><li>At 93.3% smaller, is paging still worth its complexity?</li></ul></li><li><b>Is this machine learning at all?</b><ul><li>The paper that started vLLM appeared at SOSP, an operating-systems conference</li></ul></li></ul>
 
   <div class="cross">
     <span class="framing__label">Cross-debate notes</span>
     <ul>
-      <li><strong>Debate 001 (attention vs LSTM)</strong> argued about the architecture, whereas this chapter is about the cost of running it; the first-order variable has moved from model choice to memory management.</li>
-      <li><strong>Debate 003 (CNN for time series)</strong> found that a component's power is a prior rather than a capability, and here the component is the allocator, whose power is not extra compute but the absence of waste.</li>
+      <li><strong>Debate 009</strong> is where this cache comes back as money. Prompt caching, the Long-Context camp's weapon there, is the KV cache kept across requests, and its discount exists because prefill is the expensive, compute-bound phase this debate describes.</li>
+      <li><strong>Debate 012</strong> is the Architects' extreme. A state-space model keeps a fixed-size state instead of a growing cache, which is the cache-shrinking argument taken to the end.</li>
+      <li><strong>Debate 018</strong> is the same memory wall fought with precision: a big model at 4 bits moves a quarter of the bytes, which in a memory-bound decode is close to a quarter of the time.</li>
     </ul>
   </div>
 
-  <h2><span class="num">07</span>Open forks &mdash; your call</h2>
+  <h2><span class="num">08</span>Open forks &mdash; your call</h2>
   <p>Nothing below is decided. Each is a fork with a real trade-off, surfaced rather than guessed.</p>
   <ul class="forks">
-    <li><span class="fid">F1</span><span class="q">Depth of the attention section.</span> Keep the minimal treatment, or develop it with multiple heads, positional encoding, causal masking and the reason for the square root of <em>d</em>?</li>
-    <li><span class="fid">F2</span><span class="q">Which axis to go deep on?</span> Architecture, management, precision, or algorithm?<span class="tr">They are separable, and it is better to do one properly than four shallowly.</span></li>
-    <li><span class="fid">F3</span><span class="q">Do we run an experiment?</span> A small script that computes KV-cache size and arithmetic intensity across models, batch sizes and context lengths, and plots the roofline.<span class="tr">Cheap, and it would make the chapter quantitative.</span></li>
-    <li><span class="fid">F4</span><span class="q">The paging debate.</span> Chase vAttention's claim that you do not need paging?</li>
-    <li><span class="fid">F5</span><span class="q">The landscape.</span> Keep vLLM alone, or compare the serving engines as a family?</li>
-    <li><span class="fid">F6</span><span class="q">Deliverable shape.</span> Same as before?</li>
-    <li><span class="fid">F7</span><span class="q">Verdict policy.</span> Same, in that a debate does eventually get marked <em>settled</em>, or not?</li>
+    <li><span class="fid">F1</span><span class="q">Which camp gets the deep dive?</span> Memory, kernels, architecture or scheduling; one done properly beats four done thinly.</li>
+    <li><span class="fid">F2</span><span class="q">Does speculative decoding become a fifth camp?</span> It argues with all four and could carry its own round.</li>
+    <li><span class="fid">F3</span><span class="q">Do we run an experiment?</span> A short script that computes KV cache size and FLOPs per byte across models, batch sizes and context lengths, and plots the roofline.</li>
+    <li><span class="fid">F4</span><span class="q">How far into cache quantisation?</span> Storing the cache in 8 or 4 bits is another way to shrink it, with its own fights about accuracy and kernels.</li>
+    <li><span class="fid">F5</span><span class="q">Do we compare serving engines?</span> vLLM, SGLang, TensorRT-LLM and TGI trade throughput, latency and hardware support differently.</li>
+    <li><span class="fid">F6</span><span class="q">How much attention mathematics?</span> Multiple heads, masking, positional encoding and the reason for the square-root scaling could each get a card.</li>
+    <li><span class="fid">F7</span><span class="q">Deliverable shape.</span> Keep this argued format, matching Debate 009?</li>
   </ul>
-
 
 <section class="rabbit">
     <h2>Further down the rabbit hole</h2>
     <p>Everything below is real, and grouped so you can go as deep as you want.</p>
 
     <div class="rabbit__group">
-      <h3>Foundations of attention</h3>
+      <h3>The Memory Managers' reading list</h3>
       <ul>
-        <li>Vaswani et al. <em>Attention Is All You Need.</em> NeurIPS 2017. arXiv:1706.03762.</li>
-        <li>Bahdanau, Cho, Bengio. <em>Neural Machine Translation by Jointly Learning to Align and Translate.</em> ICLR 2015. arXiv:1409.0473. (Attention before Transformers.)</li>
-        <li>Dao, Fu, Ermon, Rudra, R&eacute;. <em>FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness.</em> NeurIPS 2022. arXiv:2205.14135.</li>
-        <li>Dao. <em>FlashAttention-2.</em> 2023. arXiv:2307.08691.</li>
-        <li>Shah et al. <em>FlashAttention-3.</em> 2024. arXiv:2407.08608.</li>
-        <li>Milakov &amp; Gimelshein. <em>Online normalizer calculation for softmax.</em> 2018. arXiv:1805.02867. (The trick that makes tiling exact.)</li>
+        <li>Kwon et al. <em>PagedAttention / vLLM.</em> arXiv:2309.06180.</li>
+        <li>Zheng et al. <em>SGLang (RadixAttention).</em> arXiv:2312.07104.</li>
+        <li>Prabhu et al. <em>vAttention.</em> arXiv:2405.04437.</li>
+        <li>Sheng et al. <em>FlexGen: high-throughput generative inference with a single GPU.</em> ICML 2023. arXiv:2303.06865.</li>
       </ul>
     </div>
 
     <div class="rabbit__group">
-      <h3>The KV cache and the memory wall</h3>
+      <h3>The Kernel Writers' reading list</h3>
       <ul>
-        <li>Pope et al. <em>Efficiently Scaling Transformer Inference.</em> MLSys 2023. arXiv:2211.05102.</li>
-        <li>Williams, Waterman, Patterson. <em>Roofline: An Insightful Visual Performance Model.</em> CACM 2009. (Arithmetic intensity and the ridge point.)</li>
-        <li>Shazeer. <em>Fast Transformer Decoding: One Write-Head is All You Need.</em> 2019. arXiv:1911.02150. (MQA.)</li>
-        <li>Ainslie et al. <em>GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints.</em> EMNLP 2023. arXiv:2305.13245.</li>
-        <li>DeepSeek-AI. <em>DeepSeek-V2.</em> 2024. arXiv:2405.04434. (Multi-head Latent Attention.)</li>
+        <li>Dao et al. <em>FlashAttention.</em> arXiv:2205.14135.</li>
+        <li>Dao. <em>FlashAttention-2.</em> arXiv:2307.08691.</li>
+        <li>Shah et al. <em>FlashAttention-3.</em> arXiv:2407.08608.</li>
+        <li>Milakov, Gimelshein. <em>Online normalizer calculation for softmax.</em> 2018. arXiv:1805.02867. (The trick that makes tiling exact.)</li>
       </ul>
     </div>
 
     <div class="rabbit__group">
-      <h3>Serving systems</h3>
+      <h3>The Architects' reading list</h3>
       <ul>
-        <li>Kwon et al. <em>Efficient Memory Management for Large Language Model Serving with PagedAttention.</em> SOSP 2023. arXiv:2309.06180. (vLLM.)</li>
-        <li>Yu et al. <em>Orca: A Distributed Serving System for Transformer-Based Generative Models.</em> OSDI 2022. (Iteration-level scheduling; the direct predecessor.)</li>
-        <li>Prabhu et al. <em>vAttention: Dynamic Memory Management for Serving LLMs without PagedAttention.</em> 2024. arXiv:2405.04437.</li>
-        <li>Zheng et al. <em>SGLang: Efficient Execution of Structured Language Model Programs.</em> NeurIPS 2024. arXiv:2312.07104. (RadixAttention.)</li>
-        <li>Aminabadi et al. <em>DeepSpeed-Inference.</em> 2022. arXiv:2207.00032.</li>
-        <li>Sheng et al. <em>FlexGen: High-Throughput Generative Inference with a Single GPU.</em> ICML 2023. arXiv:2303.06865.</li>
-        <li>Agrawal et al. <em>Sarathi: Piggybacking Decodes with Chunked Prefills.</em> 2023. arXiv:2308.16369.</li>
-        <li>Zhong et al. <em>DistServe: Disaggregating Prefill and Decoding.</em> OSDI 2024. arXiv:2401.09670.</li>
-        <li>Patel et al. <em>Splitwise: Efficient Generative LLM Inference Using Phase Splitting.</em> ISCA 2024. arXiv:2311.18677.</li>
+        <li>Shazeer. <em>MQA.</em> arXiv:1911.02150.</li>
+        <li>Ainslie et al. <em>GQA.</em> arXiv:2305.13245.</li>
+        <li>DeepSeek-AI. <em>DeepSeek-V2 (multi-head latent attention).</em> arXiv:2405.04434.</li>
+        <li>Hooper et al. <em>KVQuant.</em> NeurIPS 2024. arXiv:2401.18079.</li>
+        <li>Liu et al. <em>KIVI: 2-bit KV cache quantization.</em> ICML 2024. arXiv:2402.02750.</li>
       </ul>
     </div>
 
     <div class="rabbit__group">
-      <h3>Squeezing the cache (beyond paging)</h3>
+      <h3>The Schedulers' reading list</h3>
       <ul>
-        <li>Hooper et al. <em>KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization.</em> NeurIPS 2024. arXiv:2401.18079.</li>
-        <li>Liu et al. <em>KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache.</em> ICML 2024. arXiv:2402.02750.</li>
-        <li>Zhang et al. <em>H2O: Heavy-Hitter Oracle for Efficient Generative Inference.</em> NeurIPS 2023. arXiv:2306.14048. (Evicting unimportant KV entries.)</li>
-        <li>Xiao et al. <em>Efficient Streaming Language Models with Attention Sinks.</em> ICLR 2024. arXiv:2309.17453. (StreamingLLM.)</li>
+        <li>Yu et al. <em>Orca.</em> OSDI 2022.</li>
+        <li>Agrawal et al. <em>Sarathi: piggybacking decodes with chunked prefills.</em> 2023. arXiv:2308.16369.</li>
+        <li>Zhong et al. <em>DistServe.</em> arXiv:2401.09670.</li>
+        <li>Patel et al. <em>Splitwise: phase splitting for LLM inference.</em> ISCA 2024. arXiv:2311.18677.</li>
       </ul>
     </div>
 
     <div class="rabbit__group">
-      <h3>Alternative sequence models (same fight, different ring)</h3>
+      <h3>The arguments that confuse everyone</h3>
       <ul>
-        <li>Gu, Goel, R&eacute;. <em>Efficiently Modeling Long Sequences with Structured State Spaces.</em> ICLR 2022. arXiv:2111.00396. (S4.)</li>
-        <li>Gu &amp; Dao. <em>Mamba: Linear-Time Sequence Modeling with Selective State Spaces.</em> 2023. arXiv:2312.00752.</li>
-        <li>Sun et al. <em>Retentive Network: A Successor to Transformer for LLMs.</em> 2023. arXiv:2307.08621. (RetNet.)</li>
-        <li>Peng et al. <em>RWKV: Reinventing RNNs for the Transformer Era.</em> 2023. arXiv:2305.13048.</li>
-        <li>Katharopoulos et al. <em>Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention.</em> ICML 2020. arXiv:2006.16236.</li>
-      </ul>
-    </div>
-
-    <div class="rabbit__group">
-      <h3>Approximate attention &mdash; and why it stalled</h3>
-      <ul>
-        <li>Child et al. <em>Generating Long Sequences with Sparse Transformers.</em> 2019. arXiv:1904.10509.</li>
-        <li>Kitaev, Kaiser, Levskaya. <em>Reformer: The Efficient Transformer.</em> ICLR 2020. arXiv:2001.04451.</li>
-        <li>Wang et al. <em>Linformer: Self-Attention with Linear Complexity.</em> 2020. arXiv:2006.04768.</li>
-        <li>Beltagy, Peters, Cohan. <em>Longformer: The Long-Document Transformer.</em> 2020. arXiv:2004.05150.</li>
-        <li>Tay et al. <em>Efficient Transformers: A Survey.</em> ACM Computing Surveys 2022. arXiv:2009.06732.</li>
-      </ul>
-    </div>
-
-    <div class="rabbit__group">
-      <h3>Speed beyond the cache</h3>
-      <ul>
-        <li>Leviathan, Kalman, Matias. <em>Fast Inference from Transformers via Speculative Decoding.</em> ICML 2023. arXiv:2211.17192.</li>
-        <li>Chen et al. <em>Accelerating Large Language Model Decoding with Speculative Sampling.</em> 2023. arXiv:2302.01318.</li>
-      </ul>
-    </div>
-
-    <div class="rabbit__group">
-      <h3>Blogs, docs and code</h3>
-      <ul>
-        <li>vLLM project blog: <em>vLLM: Easy, Fast, and Cheap LLM Serving with PagedAttention.</em></li>
-        <li>Hugging Face <em>Text Generation Inference</em> (TGI) documentation.</li>
-        <li>NVIDIA TensorRT-LLM documentation and examples.</li>
-        <li>PyTorch blog: <em>INT4 Decoding GQA CUDA Optimizations for LLM Inference.</em> 2024.</li>
-        <li>Raschka. <em>Grouped-Query Attention (GQA) in Modern LLMs.</em> 2025.</li>
-        <li>Repositories: Dao-AILab <em>flash-attention</em>; <em>vllm-project/vllm</em>; <em>sgl-project/sglang</em>.</li>
+        <li>Leviathan et al. <em>Speculative decoding.</em> arXiv:2211.17192.</li>
+        <li>Chen et al. <em>Speculative sampling.</em> arXiv:2302.01318.</li>
+        <li>Zhang et al. <em>H2O: heavy-hitter oracle (evicting KV entries).</em> NeurIPS 2023. arXiv:2306.14048.</li>
+        <li>Xiao et al. <em>StreamingLLM: attention sinks.</em> ICLR 2024. arXiv:2309.17453.</li>
+        <li>Tay et al. <em>Efficient transformers: a survey.</em> ACM Computing Surveys 2022. arXiv:2009.06732.</li>
       </ul>
     </div>
   </section>
-
 </article>
 </main>
 
 <footer>
-  <span>artificial intelligence exploration &middot; Issue 004 &middot; Draft 0.2</span>
+  <span>artificial intelligence exploration &middot; Issue 004 &middot; Draft 0.3</span>
   <span>Direction set by the editor &middot; <a href="https://github.com/TheQMLGuy/theqmlguy.github.io/tree/main/artificial-intelligence-exploration">source on GitHub</a></span>
 </footer>
 

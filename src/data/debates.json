@@ -2,66 +2,66 @@
   {
     "num": "001",
     "file": "debate-001-attention-vs-lstm.html",
-    "title": "Attention-Augmented RNNs vs. LSTMs for Time-Series Forecasting",
-    "deck": "Recurrence, attention, or something in between: which to use for a time series, and whether the choice is even the variable that matters.",
-    "draft": "0.3",
-    "category": "4 camps"
+    "title": "Attention-augmented RNNs vs LSTMs for time series",
+    "deck": "Four camps fight over how a model should read a time series: in order, in order with a spotlight, all at once, or in order with a rebuilt memory. Then a one-layer linear model walks in and beats most of them.",
+    "draft": "0.4",
+    "category": "Sequence models"
   },
   {
     "num": "002",
     "file": "debate-002-activations.html",
-    "title": "Why not x², eˣ, or log x? Is nonlinearity all we need, and why tanh?",
-    "deck": "Three obvious nonlinear functions — three different reasons they fail. None of them is “because it isn’t nonlinear.”",
-    "draft": "0.5",
-    "category": "Universal approximation"
+    "title": "Why not x², eˣ or log x as activations?",
+    "deck": "Five camps, one motion: which bend should a neuron use? Every candidate is nonlinear, and three of them break in three different ways. Then the \"banned\" one turns out to be hiding inside today's best large language models.",
+    "draft": "0.6",
+    "category": "Neural network basics"
   },
   {
     "num": "003",
     "file": "debate-003-cnn-time-series.html",
-    "title": "Can a CNN do time series? Why, and how well?",
-    "deck": "Yes, but the CNN that works on sequences is not the vision CNN, and it needs two specific modifications.",
-    "draft": "0.2",
-    "category": "Convolution"
+    "title": "Can a CNN do time series?",
+    "deck": "Four camps argue over how a model should look back in time: through a window you design, a memory that never ends, a gaze that sees everything, or ten thousand filters nobody trained. The untrained filters win a lot more than they should.",
+    "draft": "0.3",
+    "category": "Sequence models"
   },
   {
     "num": "004",
     "file": "debate-004-llm-inference.html",
-    "title": "What is vLLM, the KV cache, and attention?",
-    "deck": "Three topics that are really one chain: the operation, the thing it forces, and the system built to feed it.",
-    "draft": "0.2",
-    "category": "LLM inference"
+    "title": "Where does LLM inference speed come from?",
+    "deck": "vLLM, the KV cache and attention are one story, and four camps fight over its ending. One says the GPU is full, one says it moves too many bytes, one says the model is the wrong shape, one says the GPU is idle. All four have the receipts.",
+    "draft": "0.3",
+    "category": "AI systems"
   },
   {
     "num": "005",
     "file": "debate-005-deep-belief-networks.html",
-    "title": "What are deep belief networks?",
-    "deck": "A model, a training algorithm and a moment in the field, all sharing one name, and only one of them still exists.",
-    "draft": "0.1",
-    "category": "Generative models"
+    "title": "Deep belief networks: breakthrough or scaffolding?",
+    "deck": "In 2006 a stack of Boltzmann machines made deep networks trainable, and by 2013 almost nobody used one. Four camps fight over who really ended the shallow era, and the one that lost the argument keeps coming back.",
+    "draft": "0.2",
+    "category": "Deep learning history"
   },
   {
     "num": "006",
     "file": "debate-006-neural-radiance-fields.html",
-    "title": "What are neural radiance fields?",
-    "deck": "A function from position and direction to colour and density, a renderer that turns it into pixels, and a training signal made of nothing but photographs.",
-    "draft": "0.1",
-    "category": "Novel view synthesis"
+    "title": "How should a machine store a 3D scene?",
+    "deck": "In 2020 a small network learned a whole 3D scene from photos alone. Within three years one rival deleted the network, another deleted the field, and a third deleted the per-scene training. Each still claims the crown.",
+    "draft": "0.2",
+    "category": "3D vision"
   },
   {
     "num": "007",
     "file": "debate-007-static-vs-contextual-embeddings.html",
     "title": "Static vs contextual embeddings",
-    "deck": "One vector per word type, or one per occurrence: a question about the unit of representation that keeps getting argued as if it were about architecture.",
-    "draft": "0.1",
-    "category": "Representation"
+    "deck": "Should \"bank\" get one vector, or a new one in every sentence? Everyone thinks contextual won in 2018. Four camps argue it didn't win the way you think, and one of them says nobody wanted word vectors at all.",
+    "draft": "0.2",
+    "category": "Representation learning"
   },
   {
     "num": "008",
     "file": "debate-008-what-is-deep-learning.html",
     "title": "What is deep learning?",
-    "deck": "The definition takes a paragraph. Whether the depth is doing the work, or the scale, is the argument that is still open.",
-    "draft": "0.1",
-    "category": "Foundations"
+    "deck": "The definition fits in one line. The fight is over what makes it work: the depth in the name, the sheer scale behind it, or how long you let it train. Three camps, three sets of proofs, and none of them explains everything.",
+    "draft": "0.2",
+    "category": "Foundations of AI"
   },
   {
     "num": "009",
@@ -69,6 +69,86 @@
     "title": "Fine-tuning vs RAG vs MCP",
     "deck": "Four camps, one motion: where should a model's knowledge live? Each side argues to win. Every argument holds up. They can't all be right.",
     "draft": "0.3",
+    "category": "AI engineering"
+  },
+  {
+    "num": "010",
+    "file": "debate-010-open-vs-closed-weights.html",
+    "title": "Open vs closed weights",
+    "deck": "Should the numbers that make a frontier model be handed to everyone, or kept behind an API? Three camps argue it as a question of safety, power and the meaning of \"open\". Each one has evidence the others can't wave away.",
+    "draft": "0.1",
+    "category": "AI ecosystem"
+  },
+  {
+    "num": "011",
+    "file": "debate-011-bigger-model-vs-longer-thinking.html",
+    "title": "Bigger model or longer thinking?",
+    "deck": "You have one more unit of compute. Spend it making the model bigger before anyone asks a question, or spend it letting the model think after they do? Three camps, three good answers, one budget.",
+    "draft": "0.1",
+    "category": "Scaling"
+  },
+  {
+    "num": "012",
+    "file": "debate-012-transformers-vs-state-space-models.html",
+    "title": "Transformers vs state-space models",
+    "deck": "One side keeps every word it has ever read and looks back at all of them. The other carries a small notebook and rewrites it as it goes. The notebook is far cheaper. The question is what it forgets.",
+    "draft": "0.1",
+    "category": "Architecture"
+  },
+  {
+    "num": "013",
+    "file": "debate-013-dense-vs-mixture-of-experts.html",
+    "title": "Does every token need every parameter? Dense vs mixture of experts",
+    "deck": "DeepSeek-V3 owns 671 billion parameters and uses 37 billion of them on each word. Llama 3 405B uses all 405 billion, every time. One of these designs is wasting something. Each camp is sure it's the other.",
+    "draft": "0.1",
+    "category": "Architecture"
+  },
+  {
+    "num": "014",
+    "file": "debate-014-encoder-vs-decoder.html",
+    "title": "Why did decoder-only beat BERT?",
+    "deck": "In 2018 BERT read in both directions and crushed the one-directional GPT. Six years later almost every famous model reads in one direction only. Three camps argue over what actually happened, and the loser refuses to stay dead.",
+    "draft": "0.1",
+    "category": "Architecture"
+  },
+  {
+    "num": "015",
+    "file": "debate-015-diffusion-vs-autoregressive.html",
+    "title": "Diffusion vs autoregressive",
+    "deck": "Images were made by diffusion and text was written one token at a time. Then a 2024 best-paper image model was autoregressive and the fastest new text models were diffusion. Three camps argue over which way generation should go.",
+    "draft": "0.1",
+    "category": "Generative models"
+  },
+  {
+    "num": "016",
+    "file": "debate-016-sft-vs-rl.html",
+    "title": "Fine-tuning on examples vs reinforcement learning",
+    "deck": "Show a model a thousand perfect answers, or let it try again and again and reward the right ones? Reinforcement learning made the reasoning models. Then copying their answers beat reinforcement learning on small models. Three camps, one motion.",
+    "draft": "0.1",
+    "category": "Post-training"
+  },
+  {
+    "num": "017",
+    "file": "debate-017-synthetic-vs-real-data.html",
+    "title": "Can a model learn from its own outputs? Synthetic vs real data",
+    "deck": "The internet's human text is running out, and the machines have started writing their own textbooks. One camp says that road ends in collapse. Another says it already produced the best small models we have.",
+    "draft": "0.1",
+    "category": "Data"
+  },
+  {
+    "num": "018",
+    "file": "debate-018-quantised-big-vs-small.html",
+    "title": "A big model at 4 bits or a small model at full size?",
+    "deck": "You have 16 GB of memory. You can fit an 8-billion-parameter model at full precision, or a 32-billion-parameter model squeezed to 4 bits. Same memory, very different brains. Pick one.",
+    "draft": "0.1",
+    "category": "Efficiency"
+  },
+  {
+    "num": "019",
+    "file": "debate-019-agents-vs-workflows.html",
+    "title": "Agents vs fixed workflows",
+    "deck": "Let the model decide its own next step, or write the steps in code and let the model fill in the blanks? One side says autonomy is the whole point of AI. The other says a 95% reliable step, twenty times in a row, works about a third of the time.",
+    "draft": "0.1",
     "category": "AI engineering"
   }
 ]

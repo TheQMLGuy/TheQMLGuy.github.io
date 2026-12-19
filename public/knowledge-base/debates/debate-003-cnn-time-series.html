@@ -4,7 +4,7 @@
 <script>(function(){var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Debate 003 — Can a CNN do time series? Why, and how well? · artificial-intelligence-exploration</title>
+<title>Debate 003 &mdash; Can a CNN do time series? &middot; artificial intelligence exploration</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -44,7 +44,7 @@
   .lede__inner{max-width:900px;}
   .kicker{font-family:var(--mono); font-size:12px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); display:flex; align-items:center; gap:12px; margin-bottom:22px;}
   .kicker::before{content:""; width:34px; height:1px; background:var(--accent); display:inline-block;}
-  h1.title{font-family:var(--display); font-weight:900; font-size:clamp(36px,6vw,68px); line-height:1.03; letter-spacing:-.025em; color:var(--ink); margin:0 0 24px; text-wrap:balance;}
+  h1.title{font-family:var(--display); font-weight:900; font-size:clamp(34px,5.4vw,62px); line-height:1.03; letter-spacing:-.025em; color:var(--ink); margin:0 0 24px; text-wrap:balance;}
   .deck{font-size:clamp(19px,2vw,23px); line-height:1.5; font-style:italic; color:var(--dim); max-width:48ch; margin:0 0 34px;}
   .metaline{display:flex; flex-wrap:wrap; gap:10px 26px; align-items:center; font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--dim); border-top:1px solid var(--rule); padding-top:16px;}
   .metaline b{color:var(--text); font-weight:500;}
@@ -60,7 +60,6 @@
   h3{font-family:var(--mono); font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--accent-2); margin:40px 0 12px;}
   strong{color:var(--ink); font-weight:600;}
   a{color:var(--accent); text-decoration:underline; text-underline-offset:2px; text-decoration-thickness:1px;}
-  .ed{display:block; font-family:var(--mono); font-size:12.5px; line-height:1.55; color:var(--accent); border-left:2px solid var(--accent); padding:2px 0 2px 14px; margin:18px 0;}
 
   .framing{border:1px solid var(--rule-strong); background:var(--paper-2); padding:26px 28px 22px; margin:34px 0; position:relative;}
   .framing__label{position:absolute; top:-11px; left:22px; background:var(--paper); padding:0 10px; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--dim);}
@@ -83,7 +82,7 @@
   tbody td{padding:12px 14px; border-bottom:1px solid var(--rule); vertical-align:top;}
   tbody tr:last-child td{border-bottom:none;}
   tbody tr:hover{background:var(--accent-soft);}
-  td.prop{font-weight:600; color:var(--ink); width:38%;}
+  td.prop{font-weight:600; color:var(--ink); width:40%;}
   td.c{text-align:center; font-family:var(--mono); font-size:13px;}
   td.win{color:var(--accent-2); font-weight:600;}
   .tcap{font-family:var(--mono); font-size:11px; color:var(--dim); letter-spacing:.04em; margin-top:-18px; margin-bottom:30px; line-height:1.5;}
@@ -110,13 +109,6 @@
   .cross li:first-child{border-top:none;}
   .cross li::before{content:"\2014"; position:absolute; left:0; top:8px; color:var(--accent);}
 
-  .endnotes{margin-top:56px; border-top:2px solid var(--ink); padding-top:22px;}
-  .endnotes h2{font-size:15px; margin:0 0 18px; letter-spacing:.16em; text-transform:uppercase; font-family:var(--mono); font-weight:600; color:var(--dim);}
-  .endnotes ol{list-style:none; counter-reset:e; padding:0; margin:0; font-size:15px; line-height:1.55;}
-  .endnotes li{counter-increment:e; position:relative; padding:0 0 12px 34px; color:var(--dim);}
-  .endnotes li::before{content:counter(e)"."; position:absolute; left:0; top:0; font-family:var(--mono); font-size:12.5px; color:var(--accent);}
-  .endnotes li em{color:var(--text); font-style:italic;}
-
   .rabbit{margin-top:60px; border-top:2px solid var(--ink); padding-top:24px;}
   .rabbit > h2{font-size:15px; margin:0 0 10px; letter-spacing:.16em; text-transform:uppercase; font-family:var(--mono); font-weight:600; color:var(--dim);}
   .rabbit > p{font-size:15px; color:var(--dim); font-style:italic; margin-bottom:6px;}
@@ -126,6 +118,7 @@
   .rabbit li{position:relative; padding:0 0 11px 22px; color:var(--dim);}
   .rabbit li::before{content:"\2192"; position:absolute; left:0; top:0; color:var(--accent); font-size:13px;}
   .rabbit li em{color:var(--text); font-style:italic;}
+
   footer{max-width:var(--maxw); margin:0 auto; padding:34px 32px 70px; border-top:1px solid var(--rule); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 28px; font-family:var(--mono); font-size:11.5px; letter-spacing:.05em; color:var(--dim);}
   footer a{color:var(--accent);}
 
@@ -139,7 +132,7 @@
   @media (max-width:640px){ .masthead__tag{display:none;} .masthead__sub span:last-child{display:none;} }
   @media (max-width:900px){
     body{font-size:18px;}
-    h1.title{font-size:clamp(32px,8.4vw,52px);}
+    h1.title{font-size:clamp(30px,8vw,48px);}
     .masthead,main,.lede,footer{padding-left:22px; padding-right:22px;}
     h2 .num{position:static; display:block; margin-bottom:6px; font-size:.72em;}
     .tcap{margin-top:-10px;}
@@ -149,6 +142,107 @@
   .wow{border:1px solid var(--rule-strong); border-left:3px solid var(--accent); background:var(--paper-2); padding:15px 20px 13px; margin:30px 0 34px; font-size:.97em; line-height:1.62;}
   .wow__label{display:block; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin-bottom:6px;}
   .wow p{margin:0;}
+
+  /* ---- visual blocks ---- */
+  .vis{margin:30px 0 30px; border:1px solid var(--rule-strong); background:var(--paper-2); padding:20px 20px 16px; position:relative;}
+  .vis__label{position:absolute; top:-11px; left:18px; background:var(--paper); padding:0 10px; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--accent);}
+  .vis__cap{font-family:var(--mono); font-size:11px; color:var(--dim); letter-spacing:.03em; line-height:1.5; margin:12px 0 0;}
+  .pts{list-style:none; margin:6px 0 26px; padding:0;}
+  .pts li{position:relative; padding:5px 0 5px 22px; line-height:1.55;}
+  .pts > li::before{content:""; position:absolute; left:2px; top:15px; width:8px; height:8px; background:var(--accent); border-radius:1px; transform:rotate(45deg);}
+  .pts > li > b:first-child{color:var(--ink);}
+  .pts ul{list-style:none; margin:4px 0 2px; padding:0 0 0 2px; border-left:1px solid var(--rule-strong);}
+  .pts ul li{padding:3px 0 3px 18px; font-size:.93em; color:var(--text);}
+  .pts ul li::before{content:""; position:absolute; left:0; top:15px; width:10px; height:1px; background:var(--rule-strong);}
+  .pts ul ul li{font-size:.95em; color:var(--dim);}
+  /* flow */
+  .flow{display:flex; flex-wrap:wrap; align-items:stretch; gap:8px 0;}
+  .flow__step{display:flex; align-items:center;}
+  .flow__box{border:1.5px solid var(--ink); background:var(--paper); padding:8px 12px; font-family:var(--mono); font-size:12.5px; line-height:1.35; color:var(--ink); max-width:170px; text-align:center;}
+  .flow__box small{display:block; font-family:var(--serif); font-size:12.5px; color:var(--dim); font-style:italic; margin-top:3px;}
+  .flow__box.hi{border-color:var(--accent); color:var(--accent); background:var(--accent-soft);}
+  .flow__arrow{font-family:var(--mono); color:var(--accent); padding:0 8px; font-size:18px;}
+  /* lanes */
+  .lanes{display:grid; gap:8px;}
+  .lane{display:grid; grid-template-columns:150px 1fr; border:1px solid var(--rule); background:var(--paper);}
+  .lane__name{font-family:var(--display); font-weight:600; font-size:17px; color:var(--paper); background:var(--ink); padding:12px 14px; display:flex; align-items:center;}
+  .lane:nth-child(2) .lane__name{background:var(--accent);} .lane:nth-child(3) .lane__name{background:var(--accent-2);} .lane:nth-child(4) .lane__name{background:var(--dim);}
+  .lane__body{padding:10px 12px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
+  .chip{font-family:var(--mono); font-size:12px; border:1px solid var(--rule-strong); border-radius:2px; padding:3px 8px; color:var(--text); background:var(--paper-2);}
+  .lane__note{width:100%; font-size:14.5px; color:var(--dim); font-style:italic; margin-top:2px;}
+  /* matrix */
+  .matrix{width:100%; border-collapse:collapse; font-size:14.5px;}
+  .matrix th{font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); text-align:center; padding:8px 6px; border-bottom:1.5px solid var(--rule-strong); vertical-align:bottom;}
+  .matrix th:first-child{text-align:left;}
+  .matrix td{padding:9px 6px; border-bottom:1px solid var(--rule); text-align:center;}
+  .matrix td:first-child{text-align:left; color:var(--ink); font-weight:500;}
+  .dots{display:inline-flex; gap:3px;} .dots i{width:10px; height:10px; border-radius:50%; border:1.5px solid var(--accent); display:inline-block;} .dots i.on{background:var(--accent);}
+  .dots.best i.on{background:var(--accent-2); border-color:var(--accent-2);} .dots.best i{border-color:var(--accent-2);}
+  .na{color:var(--dim); font-family:var(--mono);}
+  .matrix .note{display:block; font-size:11.5px; color:var(--dim); font-style:italic; line-height:1.3; margin-top:3px;}
+  /* bars */
+  .bars{display:grid; gap:10px;}
+  .bar{display:grid; grid-template-columns:minmax(120px,34%) 1fr; gap:12px; align-items:center;}
+  .bar__label{font-size:14.5px; color:var(--ink); line-height:1.3;}
+  .bar__label small{display:block; color:var(--dim); font-style:italic; font-size:12.5px;}
+  .bar__track{background:var(--accent-soft); height:24px; position:relative;}
+  .bar__fill{background:var(--accent); height:100%; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; min-width:fit-content;}
+  .bar__fill.alt{background:var(--accent-2);}
+  .bar__fill span{font-family:var(--mono); font-size:11.5px; color:var(--paper); font-weight:600; padding-left:6px; white-space:nowrap;}
+  /* stats */
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px;}
+  .stat{border-top:3px solid var(--accent); padding-top:8px;}
+  .stat b{display:block; font-family:var(--display); font-weight:900; font-size:clamp(30px,4vw,42px); line-height:1; color:var(--accent); letter-spacing:-.02em;}
+  .stat span{display:block; font-size:14px; line-height:1.35; color:var(--text); margin-top:6px;}
+  /* versus */
+  .versus{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px;}
+  .side{border:1px solid var(--rule-strong); background:var(--paper); padding:14px 16px;}
+  .side h4{margin:0 0 8px; font-family:var(--display); font-weight:600; font-size:19px; color:var(--ink);}
+  .side:nth-child(1) h4{color:var(--accent);} .side:nth-child(2) h4{color:var(--accent-2);}
+  .side ul{margin:0; padding:0; list-style:none;} .side li{position:relative; padding:4px 0 4px 18px; font-size:15px; line-height:1.45;}
+  .side li::before{content:"+"; position:absolute; left:0; top:4px; font-family:var(--mono); color:var(--accent-2); font-weight:600;}
+  .side li.con::before{content:"\2212"; color:var(--accent);}
+  /* timeline */
+  .tl{position:relative; padding-left:22px; border-left:2px solid var(--accent);}
+  .tl__item{position:relative; padding:0 0 14px;}
+  .tl__item::before{content:""; position:absolute; left:-29px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--paper); border:2px solid var(--accent);}
+  .tl__date{font-family:var(--mono); font-size:11.5px; font-weight:600; letter-spacing:.08em; color:var(--accent); text-transform:uppercase;}
+  .tl__text{font-size:15.5px; line-height:1.45;}
+  /* decision tree */
+  .decide{font-size:15px;}
+  .decide .q{display:inline-block; border:1.5px solid var(--ink); background:var(--paper); padding:7px 12px; font-family:var(--display); font-weight:600; color:var(--ink); line-height:1.3;}
+  .decide ul{list-style:none; margin:0; padding:0 0 0 26px; position:relative;}
+  .decide li{position:relative; padding:10px 0 0 20px;}
+  .decide li::before{content:""; position:absolute; left:0; top:0; bottom:0; border-left:1.5px solid var(--rule-strong);}
+  .decide li:last-child::before{bottom:auto; height:24px;}
+  .decide li::after{content:""; position:absolute; left:0; top:24px; width:16px; border-top:1.5px solid var(--rule-strong);}
+  .decide .a{font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); margin-right:8px;}
+  .decide .r{display:inline-block; background:var(--accent); color:var(--paper); padding:5px 10px; font-family:var(--mono); font-size:12.5px; font-weight:600;}
+  /* spectrum */
+  .spec{position:relative; padding:34px 0 10px;}
+  .spec__axis{height:4px; background:linear-gradient(90deg,var(--accent-2),var(--accent)); position:relative;}
+  .spec__ends{display:flex; justify-content:space-between; font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); margin-top:10px;}
+  .spec__pt{position:absolute; top:0; transform:translateX(-50%); text-align:center; font-size:12.5px; line-height:1.2; color:var(--ink); width:110px;}
+  .spec__pt::after{content:""; display:block; width:12px; height:12px; border-radius:50%; background:var(--paper); border:2.5px solid var(--ink); margin:5px auto 0;}
+  /* argue: one camp's speech */
+  .argue{margin:26px 0; max-width:92%; border:1.5px solid var(--ink); background:var(--paper); position:relative; padding:16px 18px 14px;}
+  .argue.right{margin-left:auto; border-color:var(--accent-2);}
+  .argue.left{border-color:var(--accent);}
+  .argue.mid{margin-left:auto; margin-right:auto; border-style:dashed; border-color:var(--dim);}
+  .argue__who{display:flex; justify-content:space-between; gap:10px; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; margin-bottom:6px;}
+  .argue.left .argue__who{color:var(--accent);} .argue.right .argue__who{color:var(--accent-2);} .argue.mid .argue__who{color:var(--dim);}
+  .argue__who em{font-style:normal; color:var(--dim); letter-spacing:.08em;}
+  .argue__claim{font-family:var(--display); font-weight:600; font-size:clamp(21px,2.6vw,27px); line-height:1.18; letter-spacing:-.01em; color:var(--ink); margin:0 0 10px;}
+  .argue ul{list-style:none; margin:0; padding:0;}
+  .argue li{position:relative; padding:4px 0 4px 20px; font-size:15.5px; line-height:1.5;}
+  .argue li::before{content:"\203A"; position:absolute; left:2px; top:2px; font-family:var(--display); font-weight:900; color:var(--accent);}
+  .argue.right li::before{color:var(--accent-2);}
+  .argue__tail{position:absolute; bottom:-11px; left:28px; width:18px; height:18px; background:var(--paper); border-right:1.5px solid var(--accent); border-bottom:1.5px solid var(--accent); transform:rotate(45deg);}
+  .argue.right .argue__tail{left:auto; right:28px; border-color:var(--accent-2);}
+  .argue.mid .argue__tail{display:none;}
+  .round{display:flex; align-items:center; gap:14px; margin:46px 0 6px; font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--dim);}
+  .round::before,.round::after{content:""; flex:1; height:1px; background:var(--rule-strong);}
+  @media (max-width:640px){ .lane{grid-template-columns:1fr;} .bar{grid-template-columns:1fr; gap:4px;} .flow__arrow{transform:none;} .spec__pt{width:80px; font-size:11px;} }
 </style>
 </head>
 <body>
@@ -173,10 +267,10 @@
   <div class="lede__inner">
     <div class="kicker">Debate 003</div>
     <h1 class="title">Can a CNN do time series?</h1>
-    <p class="deck">Yes &mdash; but not the one you are picturing. And the reason it works is not the reason you might think.</p>
+    <p class="deck">Four camps argue over how a model should look back in time: through a window you design, a memory that never ends, a gaze that sees everything, or ten thousand filters nobody trained. The untrained filters win a lot more than they should.</p>
     <div class="metaline">
       <span>Status: <b>Open</b></span>
-      <span>Draft <b>0.2</b></span>
+      <span>Draft <b>0.3</b></span>
       <span>Opened <b>22 Oct 2026</b></span>
       <span>Editor <b>Divyansh Tripathi</b></span>
       <span class="stamp">Draft &middot; Not settled</span>
@@ -186,156 +280,166 @@
 
 <main>
 <article>
-
-  <h2><span class="num">00</span>Framing: &ldquo;CNN&rdquo; is doing a lot of work in the question</h2>
-  <p class="lead lead--drop">The question carries a hidden assumption, which is that &ldquo;CNN&rdquo; means the two-dimensional image convolution and that if it can do time series at all it is doing so as a compromise. Neither holds.</p>
-  <p>The honest answer has three parts, and they are worth separating. First, can it? Yes, but not the vision CNN; the CNN that works on sequences is a specific architecture, the temporal convolutional network or TCN, and it only works after two particular modifications. Second, why does convolution suit a sequence at all? Because it encodes exactly two priors that time series often obey, which are locality and translation invariance. Third, how well? It is competitive to state of the art across every mainstream time-series task, but, as in Debate 001, the margin over Transformers and MLPs is small and sensitive to the evaluation protocol.</p>
-
-  <h2><span class="num">01</span>Can a CNN do time series? Yes, but a specific CNN</h2>
-  <p>The naive idea is to slide one-dimensional filters along the time axis, exactly as a vision CNN slides two-dimensional filters over an image. That much is true and old; the time delay neural network did it in 1989. But a vanilla sliding convolution has a fatal property, which is that its receptive field grows only linearly with depth. Stack <em>L</em> layers of kernel size <em>k</em> and the network sees 1 + <em>L</em>(<em>k</em> &minus; 1) steps back, so to look a thousand steps into the past you would need hundreds of layers.</p>
-  <p>The fix is two modifications. The first is causality: an output at time <em>t</em> may be convolved only with inputs from time <em>t</em> and earlier, so that no information leaks from the future into the past. This is what makes the convolution causal, and it is essential for forecasting. The second is dilation: spread the filter taps out by a factor <em>d</em>, so that a kernel of size <em>k</em> reaches across (<em>k</em> &minus; 1)<em>d</em> steps. Increase the dilation exponentially with depth, so that <em>d</em> runs 1, 2, 4, 8 and so on, and the receptive field grows exponentially with depth:</p>
-  <div class="eq eq--lead">R = 1 + (k &minus; 1)(2<sup>L</sup> &minus; 1)</div>
-  <p>With <em>k</em> = 3 and <em>L</em> = 10 layers, that is a receptive field of about 2000 steps, from ten layers. Add residual connections to stabilise the depth and you have the TCN, which is a one-dimensional fully-convolutional network with causal convolutions, dilated convolutions and residual blocks. That is the whole trick; the rest of the architecture is ordinary.</p>
-
-  <h2><span class="num">02</span>Why does convolution suit a time series at all?</h2>
-  <p>There are four mechanisms, and they are the actual answer to the question of why. The first is local pattern detectors with weight sharing. A convolution filter is a learned template, and the same filter is applied at every position along the series, so a pattern such as a spike, a motif or a regime is detected wherever it appears. This is exactly the structure of time-series motifs, which are locally-shaped, recurring subsequences. The second is that the receptive field is a design choice rather than a learned accident. In an RNN, how much history matters is implicit in the hidden state; in a TCN it is a hyperparameter you set with <em>k</em>, <em>d</em> and depth, so you can reason about what the model can and cannot see. The third is parallelism and short gradient paths. There is no sequential dependency across time, so a whole series trains in parallel, and backpropagation runs along the depth rather than along time, so the classic RNN pathologies of vanishing and exploding gradients through time largely disappear. The fourth is that cross-channel mixing comes for free, since a convolution can also run across the variable dimension and capture dependencies between channels, which a per-variable RNN does not do naturally.</p>
-  <p>Put together, convolution is not a capability but a prior, meaning locality plus translation invariance. It wins when that prior is true of your data.</p>
-
-  <h2><span class="num">03</span>How well does it perform?</h2>
-  <h3>Sequence modelling in general, the origin</h3>
-  <p>Bai, Kolter and Koltun published the paper that made people take TCNs seriously, in 2018, and it is worth noting what they found. A single generic TCN beat canonical LSTMs and GRUs across a broad suite of tasks that had been designed to benchmark recurrent networks, which is to say on the recurrent networks' home turf.</p>
-  <div class="tablewrap">
-    <table>
-      <thead><tr><th>Task</th><th>LSTM</th><th>GRU</th><th>TCN</th></tr></thead>
-      <tbody>
-        <tr><td class="prop">Sequential MNIST (accuracy)</td><td class="c">87.2</td><td class="c">96.2</td><td class="c win">99.0</td></tr>
-        <tr><td class="prop">Permuted MNIST (accuracy)</td><td class="c">85.7</td><td class="c">87.3</td><td class="c win">97.2</td></tr>
-        <tr><td class="prop">Copy memory (loss)</td><td class="c">0.0204</td><td class="c">0.0197</td><td class="c win">3.5e-5</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p>Their sharpest finding was not accuracy but memory. Despite the RNN's theoretical ability to remember an unbounded history, the TCN exhibited substantially longer effective memory in practice.</p>
-
-  <div class="wow"><span class="wow__label">Tangent</span><p>Dilated convolution is also called atrous convolution, from the French <em>&agrave; trous</em>, meaning &ldquo;with holes.&rdquo; The filter is a filter with gaps punched in it. The name explains the mechanism better than most textbooks do.</p></div>
-
-  <h3>Forecasting</h3>
-  <p>TimesNet, published at ICLR in 2023, attacks the one-dimensional representation problem directly. It uses an FFT to discover the dominant periods in the series, reshapes the one-dimensional series into a stack of two-dimensional tensors with rows as periods and columns as within-period position, and applies two-dimensional convolutions to capture both intra-period and inter-period variation. It reports consistent state of the art across five tasks.</p>
-  <p>ModernTCN, published at ICLR in 2024, takes the other route and keeps the series one-dimensional while modernising the convolution, with large kernels of size 51, patchify embedding, and a decoupled block that mixes time, feature and variable dimensions separately. It reports state of the art across five tasks while keeping convolution's efficiency advantage, and its central claim is about the effective receptive field: enlarging the kernel raises the effective receptive field more efficiently than stacking layers, since the field grows roughly linearly in kernel size but only sub-linearly in depth.</p>
-  <p>The honest caveat is a reproducibility study from 2025, <em>ModernTCN Revisited</em>, which re-ran the benchmark after fixing protocol issues, notably the so-called Drop Last Trick in which the final short batch is silently discarded and results are inflated. It found ModernTCN competitive but frequently behind PatchTST, with a smaller effective receptive field than continuous-kernel convolutional models and a much larger parameter cost. So the CNN-versus-Transformer gap in forecasting is real but small, and, exactly as in Debate 001, it is sensitive to protocol.</p>
-
-  <div class="wow"><span class="wow__label">Tangent</span><p>ROCKET never learns its filters. It uses random convolutional kernels followed by a plain linear classifier, and it reached state-of-the-art accuracy on the UCR archive at roughly a hundredth of the training cost. For time-series classification, the convolution is doing the work, not the learning.</p></div>
-
-  <h3>Classification</h3>
-  <p>This is where convolution is strongest, and the evidence is unusually clean. InceptionTime, from 2020, an ensemble of five CNN models, matched HIVE-COTE, a meta-ensemble of thirty-seven classifiers, on the UCR archive, at a tiny fraction of the compute and scaling to millions of series. ROCKET, also from 2020, is the decisive result: it uses random convolutional kernels, with no learning of the filters at all, followed by a plain linear classifier, and reaches state-of-the-art accuracy at roughly a hundredth of the training time, about two hours across all eighty-five UCR datasets against more than six days for InceptionTime.</p>
-  <p>The conclusion to draw is that if random convolutions plus a linear head already reach the state of the art, then what carries the signal for time-series classification is convolution's inductive bias itself, not the learning of the filters.</p>
-  <p>Both TimesNet and ModernTCN also report state of the art on anomaly detection and imputation; TimesNet's average anomaly-detection F1 of 86.3 beat the Transformer baselines it was compared against.</p>
-
-  <h2><span class="num">04</span>Where CNNs fail, and the honest limits</h2>
-  <p>The receptive field is fixed. A TCN can only see <em>R</em> steps back, so if the dependency is longer than your dilation schedule the model is blind to it and cannot grow its memory to find out. Attention adapts, whereas you must know or guess the horizon in advance.</p>
-  <p>Weight sharing assumes that the pattern means the same thing everywhere, which is the deep assumption and one that non-stationary series violate: regime shifts, trends and time-varying relationships all break translation invariance. This is precisely why every convolutional forecaster bolts on instance normalisation, or RevIN, to re-centre the series so that the shared filter stays valid.</p>
-  <p>Cross-variable structure needs explicit design, since a per-channel convolution ignores the other channels and mixing them takes extra machinery. Exact long-range retrieval is also hard, because attention can fetch one specific distant point directly whereas a convolution must propagate it through many dilated layers, which is a lossy and approximate route. Finally, the locality prior can be a liability when the signal is genuinely global and the whole history matters equally.</p>
-
-  <div class="wow"><span class="wow__label">Tangent</span><p>WaveNet, the origin of dilated causal convolutions, was built to generate raw audio for Google's Assistant. The original model was far too slow to run in real time; the architecture that made it fast enough is the same one now used to forecast weather and electricity demand.</p></div>
-
-  <h2><span class="num">05</span>What the evidence, read together, suggests</h2>
-  <p>This is a reading, not a verdict. The editor decides what stands.</p>
-  <p>Yes, CNNs work on time series, but the working CNN is a TCN, causal and dilated and residual, with a receptive field you design rather than hope for. The mechanism is real and specific, consisting of local pattern detectors, translation invariance, parallel training, short gradient paths and an explicit receptive field. Performance is competitive to state of the art across tasks: TCNs match or beat RNNs on long sequences, TimesNet and ModernTCN rival Transformers on forecasting, and InceptionTime and ROCKET are state-of-the-art class for classification. But the margin over Transformers and MLPs is small and sensitive to protocol, which is the same conclusion Debate 001 reached about every architecture in this space. The cleanest framing is that convolution is a prior rather than a capability, winning when locality and translation invariance are true of the data and being quietly disabled, through normalisation, when they are not.</p>
-
-  <div class="wow"><span class="wow__label">Tangent</span><p>TimesNet turns a forecasting problem into an image problem. It finds the dominant periods with an FFT, folds the one-dimensional series into a two-dimensional grid, and then applies ordinary two-dimensional image convolutions. A time series becomes a picture of itself.</p></div>
-
-  <h2><span class="num">06</span>Open forks &mdash; your call</h2>
-  <p>Nothing below is decided. Each is a fork with a real trade-off, surfaced rather than guessed.</p>
-  <ul class="forks">
-    <li><span class="fid">F1</span><span class="q">Scope.</span> Forecasting only, or all five mainstream tasks, being forecasting, classification, imputation and anomaly detection?<span class="tr">Classification is where the evidence is cleanest and forecasting is where the debate is contested.</span></li>
-    <li><span class="fid">F2</span><span class="q">Which CNN?</span> Keep it at the TCN, or go into TimesNet with its one-to-two-dimensional transformation and ModernTCN with its large kernels as the modern branch?<span class="tr">The modern branch is where CNN and Transformer have converged.</span></li>
-    <li><span class="fid">F3</span><span class="q">Do we run an experiment?</span> TCN against LSTM against Transformer on one small forecasting set.<span class="tr">This is the third debate to reach the same fork, and one experiment could serve Debates 001, 002 and 003 at once.</span></li>
-    <li><span class="fid">F4</span><span class="q">Make the receptive-field math a worked example?</span> Show, with numbers, what <em>k</em>, <em>d</em> and depth buy you.<span class="tr">It is cheap, and it is the single most clarifying thing in this artifact.</span></li>
-    <li><span class="fid">F5</span><span class="q">Deliverable shape.</span> Same as Debates 001 and 002?</li>
-    <li><span class="fid">F6</span><span class="q">Verdict policy.</span> Same, in that a debate does eventually get marked <em>settled</em>, or not?</li>
-  </ul>
+  <h2><span class="num">00</span>The motion: how far back should a model look, and who decides?</h2>
+  <figure class="vis"><span class="vis__label">The four camps</span>
+<div class="lanes"><div class="lane"><div class="lane__name">The Dilators</div><div class="lane__body"><span class="chip">TCN</span><span class="chip">WaveNet</span><span class="chip">TimesNet</span><span class="chip">ModernTCN</span><span class="lane__note">"Design the memory. Don't hope for it."</span></div></div><div class="lane"><div class="lane__name">The Recurrents</div><div class="lane__body"><span class="chip">LSTM</span><span class="chip">GRU</span><span class="lane__note">"Memory should be unbounded, not a hyperparameter."</span></div></div><div class="lane"><div class="lane__name">The Transformers</div><div class="lane__body"><span class="chip">PatchTST</span><span class="chip">attention models</span><span class="lane__note">"Why fix a window when you can look everywhere?"</span></div></div><div class="lane"><div class="lane__name">The Randomisers</div><div class="lane__body"><span class="chip">ROCKET</span><span class="chip">MiniRocket</span><span class="chip">Hydra</span><span class="lane__note">"Don't even learn the filters."</span></div></div></div>
+  <p class="vis__cap">The question asked whether a CNN can do time series. Two of these four camps are convolutional, and they disagree about almost everything.</p></figure>
+  <ul class="pts"><li><b>What the question assumed</b><ul><li>That "CNN" means the image network, used as a compromise</li><li>The convolution that works on sequences is one-dimensional, causal and dilated: a different animal</li></ul></li><li><b>The rules of this debate</b><ul><li>Each camp argues to win, with real results</li><li>Two battlegrounds: forecasting, where the fight is close, and classification, where it isn't</li></ul></li></ul>
+  <h2><span class="num">01</span>The weapons each camp brings</h2>
+  <figure class="vis"><span class="vis__label">The Dilators' weapon</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Series</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box"><em>Causal convolution</em><small>output at t sees only t and earlier</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Dilated layers<small>gaps of 1, 2, 4, 8</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Residual blocks</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Forecast</div></div></div>
+  </figure>
+  <figure class="vis"><span class="vis__label">The Recurrents' weapon</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Value at step t</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Gated memory cell</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box"><em>Hidden state carried forward</em><small>in principle, forever</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Forecast</div></div></div>
+  </figure>
+  <figure class="vis"><span class="vis__label">The Transformers' weapon</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Series</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Patches</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box"><em>Self-attention</em><small>every patch can look at every other</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Forecast</div></div></div>
+  </figure>
+  <figure class="vis"><span class="vis__label">The Randomisers' weapon</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Series</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box"><em>10,000 random kernels</em><small>random length, weights, dilation</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Two numbers per kernel<small>maximum, share of positive values</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Linear classifier</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Class</div></div></div>
+  </figure>
+  <ul class="pts"><li><b>The Dilators:</b> the time delay neural network slid filters along time in 1989; WaveNet (2016) made dilated causal convolution famous; Bai, Kolter and Koltun named the temporal convolutional network (TCN) in 2018</li><li><b>The Recurrents:</b> LSTM (1997), GRU (2014); see Debate 001 for their full case</li><li><b>The Transformers:</b> PatchTST (2023) treats patches of a series like words</li><li><b>The Randomisers:</b> ROCKET (Dempster, Petitjean and Webb, 2020); MiniRocket (2021); Hydra (2023)</li></ul>
+  <h2><span class="num">02</span>Round 1: opening statements</h2>
+  <div class="argue left"><div class="argue__who"><span>The Dilators</span></div><p class="argue__claim">Ten layers. Two thousand steps of memory. No loop.</p><ul><li>Dilation doubles the reach of every layer: with kernel size 3 and 10 layers, a TCN sees 2,047 steps back</li><li>Without dilation, the same 10 layers see only 21 steps</li><li>No step waits for the previous one, so the whole series trains in parallel</li><li>Gradients travel through depth, not through time, so they don't vanish across thousands of steps</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">How dilation grows the window (kernel size 3)</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Layer 1<small>gap 1, sees 3 steps</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Layer 2<small>gap 2, sees 7</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Layer 3<small>gap 4, sees 15</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Layer 4<small>gap 8, sees 31</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box"><em>Layer 10</em><small>gap 512, sees 2,047</small></div></div></div>
+  </figure>
+  <figure class="vis"><span class="vis__label">Steps of history visible, kernel size 3</span>
+<div class="bars"><div class="bar"><div class="bar__label">Plain, 4 layers</div><div class="bar__track"><div class="bar__fill" style="width:2.0%"><span>9</span></div></div></div><div class="bar"><div class="bar__label">Plain, 10 layers</div><div class="bar__track"><div class="bar__fill" style="width:2.0%"><span>21</span></div></div></div><div class="bar"><div class="bar__label">Dilated, 4 layers</div><div class="bar__track"><div class="bar__fill alt" style="width:2.0%"><span>31</span></div></div></div><div class="bar"><div class="bar__label">Dilated, 6 layers</div><div class="bar__track"><div class="bar__fill alt" style="width:6.2%"><span>127</span></div></div></div><div class="bar"><div class="bar__label">Dilated, 8 layers</div><div class="bar__track"><div class="bar__fill alt" style="width:25.0%"><span>511</span></div></div></div><div class="bar"><div class="bar__label">Dilated, 10 layers</div><div class="bar__track"><div class="bar__fill alt" style="width:100.0%"><span>2,047</span></div></div></div></div>
+  <p class="vis__cap">Plain stacking adds 2 steps per layer: 1 + 2 × layers. Dilation doubles it: 1 + 2 × (2^layers − 1).</p></figure>
+  <div class="argue right"><div class="argue__who"><span>The Recurrents</span></div><p class="argue__claim">A window is a wall. Our memory has no wall.</p><ul><li>A TCN is blind to anything older than its receptive field, by construction</li><li>An LSTM's state can, in principle, carry a fact for any number of steps</li><li>Lara-Benítez and colleagues (2021), over 38,000 models: LSTM gave the most accurate forecasts</li><li>Order is read one step at a time, the way the data arrived</li></ul><span class="argue__tail"></span></div>
+  <div class="argue left"><div class="argue__who"><span>The Transformers</span></div><p class="argue__claim">You both guess how far back matters. We let the data say.</p><ul><li>Attention fetches one specific distant point directly, in one hop</li><li>Its reach is the whole input, whatever the length, with no dilation schedule to tune</li><li>PatchTST cut long-horizon error by 21.0% against earlier Transformer forecasters</li></ul><span class="argue__tail"></span></div>
+  <div class="argue right"><div class="argue__who"><span>The Randomisers</span></div><p class="argue__claim">We don't train a single filter, and we match the best classifiers ever built.</p><ul><li>ROCKET: 10,000 random convolution kernels and a linear classifier</li><li>1 hour 50 minutes for all 85 UCR "bake off" datasets, on one CPU core</li><li>It learned from 1 million series in 1 hour 15 minutes</li><li>MiniRocket is up to 75 times faster again, with essentially the same accuracy</li></ul><span class="argue__tail"></span></div>
+  <h2><span class="num">03</span>Round 2: the attacks</h2>
+  <div class="round">The Dilators attack the Recurrents</div>
+  <div class="argue left"><div class="argue__who"><span>The Dilators</span><em>&rarr; The Recurrents</em></div><p class="argue__claim">Unbounded memory on paper. Short memory in practice.</p><ul><li>Bai, Kolter and Koltun (2018) ran one generic TCN against LSTMs and GRUs on tasks built to test recurrent networks</li><li>The TCN won, and its effective memory was substantially longer than the recurrent models'</li><li>On the copy-memory task the TCN's loss was about 600 times lower than the LSTM's</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">The Dilators' evidence: sequential MNIST accuracy (higher is better)</span>
+<div class="bars"><div class="bar"><div class="bar__label">LSTM</div><div class="bar__track"><div class="bar__fill" style="width:88.1%"><span>87.2%</span></div></div></div><div class="bar"><div class="bar__label">GRU</div><div class="bar__track"><div class="bar__fill" style="width:97.2%"><span>96.2%</span></div></div></div><div class="bar"><div class="bar__label">TCN</div><div class="bar__track"><div class="bar__fill alt" style="width:100.0%"><span>99.0%</span></div></div></div></div>
+  <p class="vis__cap">Bai, Kolter, Koltun 2018. Classify a digit fed one pixel at a time, 784 steps long.</p></figure>
+  <figure class="vis"><span class="vis__label">On the recurrent networks' home turf</span>
+<div class="versus"><div class="side"><h4>LSTM and GRU</h4><ul><li class="con">Permuted MNIST: 85.7% (LSTM), 87.3% (GRU)</li><li class="con">Copy memory loss: 0.0204 (LSTM), 0.0197 (GRU)</li><li class="con">Steps run one after another</li></ul></div><div class="side"><h4>TCN</h4><ul><li class="">Permuted MNIST: 97.2%</li><li class="">Copy memory loss: 0.000035</li><li class="">Every step computed at once</li></ul></div></div>
+  </figure>
+  <div class="round">The Recurrents attack the Dilators</div>
+  <div class="argue right"><div class="argue__who"><span>The Recurrents</span><em>&rarr; The Dilators</em></div><p class="argue__claim">Your filter assumes a pattern means the same thing everywhere. Real series change their minds.</p><ul><li>Weight sharing assumes the same shape means the same thing at every point in time</li><li>Trends, regime shifts and drifting relationships break that assumption</li><li>That is why convolutional forecasters bolt on instance normalisation (RevIN) to re-centre each window</li><li>If the dependency is older than R steps, the TCN cannot find it, however much data you give it</li></ul><span class="argue__tail"></span></div>
+  <div class="round">The Transformers attack the Dilators</div>
+  <div class="argue left"><div class="argue__who"><span>The Transformers</span><em>&rarr; The Dilators</em></div><p class="argue__claim">Attention can do anything a convolution does. The reverse isn't true.</p><ul><li>Cordonnier, Loukas and Jaggi (ICLR 2020): a self-attention layer with enough heads is at least as expressive as any convolutional layer</li><li>A convolution passes a distant value through many dilated layers, mixing it at each one; attention reads it directly</li><li>Cross-channel structure needs extra design in a convolution; attention mixes channels if you let it</li></ul><span class="argue__tail"></span></div>
+  <div class="round">The Randomisers attack everyone who trains filters</div>
+  <div class="argue right"><div class="argue__who"><span>The Randomisers</span><em>&rarr; The Dilators, the Recurrents and the Transformers</em></div><p class="argue__claim">If random filters match learned ones, your training isn't what's doing the work.</p><ul><li>ROCKET reached state-of-the-art accuracy on the UCR archive without learning a single kernel</li><li>The learned deep ensemble it was compared with, InceptionTime, needed more than 6 days on GPUs</li><li>The two strongest classifiers in the 2024 bake-off redux include Hydra+MultiROCKET, a random-kernel method</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">Total compute to train and test on all 85 UCR "bake off" datasets</span>
+<div class="bars"><div class="bar"><div class="bar__label">ROCKET</div><div class="bar__track"><div class="bar__fill alt" style="width:2.0%"><span>1 h 50 min</span></div></div></div><div class="bar"><div class="bar__label">InceptionTime</div><div class="bar__track"><div class="bar__fill" style="width:54.5%"><span>more than 6 days</span></div></div></div><div class="bar"><div class="bar__label">Proximity Forest</div><div class="bar__track"><div class="bar__fill" style="width:100.0%"><span>more than 11 days</span></div></div></div><div class="bar"><div class="bar__label">TS-CHIEF</div><div class="bar__track"><div class="bar__fill" style="width:100.0%"><span>more than 11 days</span></div></div></div></div>
+  <p class="vis__cap">Dempster, Petitjean, Webb, ROCKET, 2020. Bars in hours; the three rivals are drawn at their stated minimum. ROCKET on one CPU core; InceptionTime on GPUs.</p></figure>
+  <h2><span class="num">04</span>Round 3: rebuttals</h2>
+  <div class="argue left"><div class="argue__who"><span>The Dilators</span></div><p class="argue__claim">Fixed window? Make the kernel huge, or fold the series into an image.</p><ul><li>ModernTCN (Luo and Wang, ICLR 2024) uses kernels of size 51, and argues the effective receptive field grows linearly with kernel size but only sub-linearly with depth</li><li>TimesNet (Wu and colleagues, ICLR 2023) finds the main periods with a Fourier transform, folds the series into a 2D grid of period × position, and applies 2D convolutions</li><li>Both report state-of-the-art results across five tasks: long and short forecasting, imputation, classification and anomaly detection</li><li>InceptionTime, five learned CNNs, matched HIVE-COTE, an ensemble of 37 classifiers, at a fraction of the compute</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">TimesNet's trick: turn a 1D series into a 2D picture</span>
+<div class="flow"><div class="flow__step"><div class="flow__box">1D series</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Fourier transform<small>find the main periods</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box"><em>Fold by period</em><small>rows are cycles, columns are position within a cycle</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">2D convolution<small>sees within-cycle and across-cycle patterns</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Back to 1D</div></div></div>
+  </figure>
+  <div class="argue right"><div class="argue__who"><span>The Recurrents</span></div><p class="argue__claim">The biggest forecasting bake-off still put us first.</p><ul><li>Lara-Benítez and colleagues (2021): LSTM and CNN were the two best families, with LSTM the most accurate</li><li>They found CNNs gave comparable accuracy with less variability and more efficiency, which is a concession the Dilators can have</li><li>Being slightly better on average across 50,000 series is still being better</li></ul><span class="argue__tail"></span></div>
+  <div class="argue left"><div class="argue__who"><span>The Transformers</span></div><p class="argue__claim">Random features are a classification trick. Forecasting is where the real fight is, and convolution's lead shrinks under audit.</p><ul><li>ROCKET and its family were built for classification, not forecasting</li><li>In forecasting, convolutional and attention models trade wins, and the margins depend on the protocol (see Round 4)</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">The Randomisers' reply in three numbers</span>
+<div class="stats"><div class="stat"><b>75×</b><span>MiniRocket's speed-up over ROCKET on larger datasets</span></div><div class="stat"><b>about 10 min</b><span>for MiniRocket to train and test on all 109 UCR datasets</span></div><div class="stat"><b>112</b><span>datasets in the 2024 bake-off redux, where Hydra+MultiROCKET ranked among the top two</span></div></div>
+  </figure>
+  <h2><span class="num">05</span>Round 4: the arguments that confuse everyone</h2>
+  <div class="argue mid"><div class="argue__who"><span>The blur between convolution and recurrence</span></div><p class="argue__claim">A state-space model is a convolution and an RNN at the same time.</p><ul><li>S4 (Gu, Goel and Ré, ICLR 2022) can be run step by step like an RNN, or unrolled into one very long convolution for training</li><li>Hyena (Poli and colleagues, 2023) replaces attention with long convolutions: Transformer quality with 20% less training compute at length 2K</li><li>Hyena runs twice as fast as optimised attention at length 8K, and 100 times faster at 64K</li><li>So the Dilators and the Recurrents may be arguing about two views of one machine</li></ul><span class="argue__tail"></span></div>
+  <div class="argue mid"><div class="argue__who"><span>The blur between learned and unlearned</span></div><p class="argue__claim">If untrained filters win, the convolution's power was never in its training.</p><ul><li>ROCKET's random kernels plus a linear head reach the accuracy of deep learned ensembles</li><li>What carries the signal is the shape of the operation: local, shared, multi-scale. The prior, not the learning.</li><li>That supports the Dilators' structure and undercuts the Dilators' training, at once</li></ul><span class="argue__tail"></span></div>
+  <div class="argue mid"><div class="argue__who"><span>The blur between models and benchmarks</span></div><p class="argue__claim">The convolutional forecasting win might be partly an artefact of the setup.</p><ul><li>Akacik and Hoogendoorn (TMLR 2025) re-ran ModernTCN after fixing data loading, validation and evaluation, and found its claims sensitive to those details</li><li>They found its effective receptive field fell short of global convolutional models it had overlooked</li><li>TFB (VLDB 2024) showed that dropping the last incomplete test batch, a common default, shifts results with batch size</li></ul><span class="argue__tail"></span></div>
+  <figure class="vis"><span class="vis__label">Where the lines blurred</span>
+<div class="lanes"><div class="lane"><div class="lane__name">Convolution ↔ recurrence</div><div class="lane__body"><span class="chip">S4</span><span class="chip">state-space models</span><span class="lane__note">One model, computed either way.</span></div></div><div class="lane"><div class="lane__name">Convolution ↔ attention</div><div class="lane__body"><span class="chip">Hyena</span><span class="chip">Cordonnier et al.</span><span class="lane__note">Attention can imitate a convolution; long convolutions can replace attention.</span></div></div><div class="lane"><div class="lane__name">Learned ↔ random</div><div class="lane__body"><span class="chip">ROCKET</span><span class="chip">MiniRocket</span><span class="chip">Hydra</span><span class="lane__note">The structure won, with or without training.</span></div></div></div>
+  </figure>
+  <div class="wow"><span class="wow__label">Tangent</span><p>WaveNet, the 2016 speech model that made dilated causal convolution famous, used blocks of dilations 1, 2, 4 up to 512 so that each block saw 1,024 audio samples, and then stacked several blocks.</p></div>
+  <h2><span class="num">06</span>The scoreboard: every camp wins somewhere</h2>
+  <figure class="vis"><span class="vis__label">Where each camp's argument lands</span>
+<div style="overflow-x:auto"><table class="matrix"><thead><tr><th>Need</th><th>The Dilators</th><th>The Recurrents</th><th>The Transformers</th><th>The Randomisers</th></tr></thead><tbody><tr><td>Classify thousands of series fast</td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="na">&mdash;</span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr><tr><td>Forecast a long horizon</td><td><span class="dots" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="note">narrowly</span></td><td><span class="na">&mdash;</span></td></tr><tr><td>Memory length you can reason about</td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td></tr><tr><td>Unbounded history in principle</td><td><span class="na">&mdash;</span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="na">&mdash;</span></td></tr><tr><td>Parallel training</td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr><tr><td>Fetch one exact distant point</td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="na">&mdash;</span></td></tr><tr><td>Small, noisy series</td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td></tr><tr><td>Cost per series</td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr><tr><td>Handles regime shifts without help</td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span><span class="note">needs RevIN</span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td></tr></tbody></table></div>
+  <p class="vis__cap">Filled dots: how well the camp fits the need. Green: the row winner. No camp wins every row.</p></figure>
+  <figure class="vis"><span class="vis__label">Which camp to call first</span>
+<div class="decide"><span class="q">Is the task classification or forecasting?</span><ul><li><span class="a">Classification</span><span class="r">Try a random-kernel method first; it sets the bar in minutes</span></li><li><span class="a">Forecasting</span><span class="q">How far back does the signal reach?</span><ul><li><span class="a">Within a known window</span><span class="r">The Dilators: set the dilation to cover it</span></li><li><span class="a">Unknown or very long</span><span class="r">The Transformers, or the Recurrents if data is small</span></li></ul></li></ul></div>
+  </figure>
+  <h2><span class="num">07</span>Still confused? Good.</h2>
+  <p>This is not a verdict. The editor decides what stands. These are the knots the debate leaves tied.</p>
+  <ul class="pts"><li><b>If random kernels match learned ones, what is a CNN actually learning on time series?</b><ul><li>Maybe only the classifier at the end, with the convolution supplying a good set of features for free</li></ul></li><li><b>If a state-space model is both a convolution and a recurrence, which camp does it belong to?</b><ul><li>Both, which may mean the Dilators vs Recurrents fight was about how to compute, not what to compute</li></ul></li><li><b>If attention can imitate any convolution, why do convolutions still win classification?</b><ul><li>Being able to express something is different from learning it from small data</li></ul></li><li><b>If ModernTCN's forecasting lead depends on evaluation details, did convolution win forecasting at all?</b><ul><li>Debate 001 found the same problem for every architecture</li></ul></li><li><b>If a TCN's window is designed, is that a strength or a confession?</b><ul><li>It is reasoning you can check, and a wall you can't see past</li></ul></li></ul>
 
   <div class="cross">
     <span class="framing__label">Cross-debate notes</span>
     <ul>
-      <li><strong>Debate 001 (attention vs LSTM)</strong> found that architecture is rarely the first-order variable, with protocol and data regime dominating, and the same is true here, since ModernTCN's win evaporates under a corrected protocol.</li>
-      <li><strong>Debate 002 (activations)</strong> found that what makes a component work is the right inductive bias plus good conditioning rather than merely being nonlinear, and here the component is the convolution, whose power is a prior rather than raw expressive capacity.</li>
+      <li><strong>Debate 001</strong> is the same fight without convolution: recurrence against attention, with the same protocol problems undercutting the same headline wins.</li>
+      <li><strong>Debate 012</strong> picks up the state-space thread. S4 and Mamba are the models that are convolutions and recurrences at once, argued there against Transformers on language.</li>
+      <li><strong>Debate 002</strong> makes the same point about a smaller part. There the component is the activation and here it is the convolution, and in both the winner is the one whose built-in assumptions match the data.</li>
     </ul>
   </div>
 
+  <h2><span class="num">08</span>Open forks &mdash; your call</h2>
+  <p>Nothing below is decided. Each is a fork with a real trade-off, surfaced rather than guessed.</p>
+  <ul class="forks">
+    <li><span class="fid">F1</span><span class="q">Which battleground matters more to you, classification or forecasting?</span> The verdict flips between them.</li>
+    <li><span class="fid">F2</span><span class="q">Should the Randomisers get their own debate?</span> "Do features need to be learned?" reaches far beyond time series.</li>
+    <li><span class="fid">F3</span><span class="q">Do we run an experiment?</span> TCN vs LSTM vs PatchTST vs MiniRocket, one dataset, drop-last off; it could serve Debates 001 and 003 at once.</li>
+    <li><span class="fid">F4</span><span class="q">Make the receptive-field table a worked example?</span> Kernel size, dilation and depth, with numbers, is the most clarifying piece here.</li>
+    <li><span class="fid">F5</span><span class="q">Should state-space models move here or stay in Debate 012?</span> They are the bridge between convolution and recurrence.</li>
+    <li><span class="fid">F6</span><span class="q">How much on TimesNet's fold-into-2D idea?</span> It turns a sequence problem into an image problem, which is the reverse of what the question assumed.</li>
+    <li><span class="fid">F7</span><span class="q">Deliverable shape.</span> Keep this argued format with the receptive-field visuals, or add an interactive slider for kernel size and depth?</li>
+  </ul>
 
-<section class="endnotes">
-    <h2>Sources</h2>
-    <ol>
-      <li>Bai, Kolter, Koltun. <em>An Empirical Evaluation of Generic Convolutional and Recurrent Networks for Sequence Modeling.</em> arXiv:1803.01271, 2018. (TCN.)</li>
-      <li>van den Oord et al. <em>WaveNet: A Generative Model for Raw Audio.</em> 2016. (Origin of dilated causal convolutions.)</li>
-      <li>Yu, Koltun. <em>Multi-Scale Context Aggregation by Dilated Convolutions.</em> 2016.</li>
-      <li>Wu, Hu, Liu, Zhou, Wang, Long. <em>TimesNet: Temporal 2D-Variation Modeling for General Time Series Analysis.</em> ICLR 2023. arXiv:2210.02186.</li>
-      <li>Luo, Wang. <em>ModernTCN: A Modern Pure Convolution Structure for General Time Series Analysis.</em> ICLR 2024.</li>
-      <li><em>ModernTCN Revisited: A Reproducibility Study with Extended Benchmarks</em>, 2025.</li>
-      <li>Ismail Fawaz et al. <em>InceptionTime: Finding AlexNet for Time Series Classification.</em> Data Mining and Knowledge Discovery, 2020. arXiv:1909.04939.</li>
-      <li>Dempster, Petitjean, Webb. <em>ROCKET: Exceptionally fast and accurate time series classification using random convolutional kernels.</em> DMKD, 2020. arXiv:1910.13051.</li>
-      <li>Hewamalage, Bergmeir, Bandara. <em>An Experimental Review on Deep Learning Architectures for Time Series Forecasting</em>, 2021. arXiv:2103.12057.</li>
-    </ol>
-  </section>
-
-  <section class="rabbit">
+<section class="rabbit">
     <h2>Further down the rabbit hole</h2>
     <p>Everything below is real, and grouped so you can go as deep as you want.</p>
+
     <div class="rabbit__group">
-      <h3>Convolution for sequences</h3>
+      <h3>The Dilators' reading list</h3>
       <ul>
-        <li>van den Oord et al. <em>WaveNet: A Generative Model for Raw Audio.</em> 2016. arXiv:1609.03499.</li>
-        <li>Yu &amp; Koltun. <em>Multi-Scale Context Aggregation by Dilated Convolutions.</em> ICLR 2016. arXiv:1511.07122.</li>
-        <li>Lea et al. <em>Temporal Convolutional Networks for Action Segmentation and Detection.</em> 2016.</li>
-        <li>Bai, Kolter, Koltun. <em>An Empirical Evaluation of Generic Convolutional and Recurrent Networks for Sequence Modeling.</em> 2018. arXiv:1803.01271.</li>
+        <li>van den Oord et al. <em>WaveNet.</em> arXiv:1609.03499.</li>
+        <li>Bai, Kolter, Koltun. <em>TCN.</em> arXiv:1803.01271.</li>
+        <li>Lea et al. <em>Temporal convolutional networks for action segmentation and detection.</em> 2016.</li>
+        <li>Wu et al. <em>TimesNet.</em> arXiv:2210.02186.</li>
+        <li>Luo, Wang. <em>ModernTCN.</em> ICLR 2024.</li>
+        <li>Liu et al. <em>SCINet.</em> NeurIPS 2022. arXiv:2106.09305.</li>
+        <li>Ismail Fawaz et al. <em>InceptionTime.</em> arXiv:1909.04939.</li>
       </ul>
     </div>
+
     <div class="rabbit__group">
-      <h3>Forecasting with convolutions</h3>
+      <h3>The Recurrents' reading list</h3>
       <ul>
-        <li>Wu et al. <em>TimesNet.</em> ICLR 2023. arXiv:2210.02186.</li>
-        <li>Luo &amp; Wang. <em>ModernTCN.</em> ICLR 2024.</li>
-        <li>Liu et al. <em>SCINet: Time Series Modeling and Forecasting with Sample Convolution and Interaction.</em> NeurIPS 2022. arXiv:2106.09305.</li>
-        <li>Oreshkin et al. <em>N-BEATS.</em> ICLR 2020. arXiv:1905.10437.</li>
-        <li>Hewamalage, Bergmeir, Bandara. <em>An Experimental Review on Deep Learning Architectures for Time Series Forecasting.</em> 2021. arXiv:2103.12057.</li>
-        <li><em>ModernTCN Revisited: A Reproducibility Study with Extended Benchmarks.</em> 2025.</li>
+        <li>Hochreiter, Schmidhuber. <em>Long short-term memory.</em> 1997.</li>
+        <li>Lara-Benítez et al. <em>An experimental review on deep learning architectures for time series forecasting.</em> arXiv:2103.12057.</li>
+        <li>Hewamalage, Bergmeir, Bandara. <em>Recurrent neural networks for time series forecasting.</em> arXiv:1909.00590.</li>
       </ul>
     </div>
+
     <div class="rabbit__group">
-      <h3>Classification with convolutions</h3>
+      <h3>The Transformers' reading list</h3>
       <ul>
-        <li>Wang, Oates, Bailis. <em>Time Series Classification from Scratch with Deep Neural Networks (FCN / ResNet).</em> IJCNN 2017. arXiv:1611.06455.</li>
-        <li>Ismail Fawaz et al. <em>InceptionTime: Finding AlexNet for Time Series Classification.</em> DMKD 2020. arXiv:1909.04939.</li>
-        <li>Dempster, Petitjean, Webb. <em>ROCKET.</em> DMKD 2020. arXiv:1910.13051.</li>
-        <li>Dempster et al. <em>MiniRocket: A Very Fast (Almost) Deterministic Transform.</em> KDD 2021. arXiv:2012.08791.</li>
-        <li>Dempster et al. <em>Hydra: Competing Convolutional Kernels for Fast and Accurate Time Series Classification.</em> DMKD 2023. arXiv:2203.10807.</li>
-        <li>Dau et al. <em>The UCR Time Series Archive.</em> 2018. arXiv:1810.07758.</li>
-        <li>Bagnall et al. <em>The UEA Multivariate Time Series Classification Archive.</em> 2018. arXiv:1811.00075.</li>
+        <li>Nie et al. <em>PatchTST.</em> arXiv:2211.14730.</li>
+        <li>Cordonnier et al. <em>Self-attention and convolutional layers.</em> arXiv:1911.03584.</li>
+        <li>Kim et al. <em>Reversible instance normalization (RevIN).</em> ICLR 2022.</li>
       </ul>
     </div>
+
     <div class="rabbit__group">
-      <h3>Surveys &amp; archives</h3>
+      <h3>The Randomisers' reading list</h3>
       <ul>
-        <li>Zhao et al. <em>Convolutional Neural Networks for Time Series Classification: A Review.</em> 2017. arXiv:1709.05206.</li>
-        <li>Bagnall et al. <em>The Great Time Series Classification Bake Off.</em> DMKD 2017. arXiv:1602.01711.</li>
-        <li>Ismail Fawaz et al. <em>Deep Learning for Time Series Classification: A Review.</em> DMKD 2019. arXiv:1809.04356.</li>
-        <li>Godahewa et al. <em>Monash Time Series Forecasting Archive.</em> 2021. arXiv:2105.06643.</li>
-        <li>Middlehurst et al. <em>Bake off redux: A Review and Experimental Evaluation of Recent Time Series Classification Algorithms.</em> DMKD 2024.</li>
+        <li>Dempster et al. <em>ROCKET.</em> arXiv:1910.13051.</li>
+        <li>Dempster et al. <em>MiniRocket.</em> arXiv:2012.08791.</li>
+        <li>Dempster et al. <em>Hydra.</em> arXiv:2203.10807.</li>
+        <li>Middlehurst et al. <em>Bake off redux.</em> arXiv:2304.13029.</li>
+        <li>Rahimi, Recht. <em>Random features for large-scale kernel machines.</em> NeurIPS 2007.</li>
       </ul>
     </div>
+
     <div class="rabbit__group">
-      <h3>Code</h3>
+      <h3>The arguments that confuse everyone</h3>
       <ul>
-        <li>Repositories: <em>timeseriesAI/tsai</em>; <em>hfawaz/dl-4-tsc</em>; <em>cure-lab/TimesNet</em>; <em>luo-chen/ModernTCN</em>; <em>angus924/rocket</em>.</li>
+        <li>Gu, Goel, Ré. <em>S4.</em> arXiv:2111.00396.</li>
+        <li>Poli et al. <em>Hyena hierarchy.</em> arXiv:2302.10866.</li>
+        <li>Akacik, Hoogendoorn. <em>ModernTCN revisited.</em> TMLR 2025.</li>
+        <li>Qiu et al. <em>TFB.</em> arXiv:2403.20150.</li>
+        <li>Dau et al. <em>The UCR time series archive.</em> arXiv:1810.07758.</li>
       </ul>
     </div>
   </section>
-
 </article>
 </main>
 
 <footer>
-  <span>artificial intelligence exploration &middot; Issue 003 &middot; Draft 0.2</span>
+  <span>artificial intelligence exploration &middot; Issue 003 &middot; Draft 0.3</span>
   <span>Direction set by the editor &middot; <a href="https://github.com/TheQMLGuy/theqmlguy.github.io/tree/main/artificial-intelligence-exploration">source on GitHub</a></span>
 </footer>
 

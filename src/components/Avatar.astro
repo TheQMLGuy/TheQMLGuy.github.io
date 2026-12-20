@@ -1,58 +1,154 @@
 ---
 import { actions } from './actions';
 import { url } from '../lib/url';
+import Portal from './Portal.astro';
+import { markInner } from './mark-data';
+
+// The avatar: a Tyrian-black arch with a gilded edge, holding the gold |Q> mark.
+// The Q's bowl is its eye. It follows the cursor, blinks, tilts toward you in 3-D,
+// and hums: the rings inside the arch take the colour of whichever portal you look at.
+const arch = (x: number, y: number, w: number, h: number) => {
+  const r = w / 2;
+  return `M${x} ${y + h} L${x} ${y + r} A${r} ${r} 0 0 1 ${x + w} ${y + r} L${x + w} ${y + h} Z`;
+};
+const ring = (x: number, y: number, w: number, floor: number) => {
+  const r = w / 2;
+  return `M${x} ${floor} L${x} ${y + r} A${r} ${r} 0 0 1 ${x + w} ${y + r} L${x + w} ${floor}`;
+};
+const MARK_SCALE = 0.634;
+const markTransform = `translate(81.88 213.14) scale(${MARK_SCALE})`;
 ---
 <section class="stage">
-  <!-- Placeholder avatar: a single eye that watches the cursor.
-       Replace with the avatar from the design option you choose. -->
-  <svg class="avatar" viewBox="0 0 200 200" role="img" aria-label="Avatar">
-    <circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="2" />
-    <circle class="pupil" cx="100" cy="100" r="18" fill="currentColor" />
-  </svg>
+  <div class="stage-avatar">
+    <div class="avatar-tilt" data-avatar>
+      <svg class="avatar" viewBox="0 0 320 400" role="img" aria-label="TheQMLGuy's avatar: a gilded arch with the |Q> mark, its Q watching you">
+        <path class="av-side" d={arch(20, 20, 280, 370)} />
+        <path class="av-arch" d={arch(10, 10, 280, 370)} />
+        <g class="av-rings" aria-hidden="true">
+          <path class="av-ring av-ring-1" d={ring(38, 38, 224, 318)} />
+          <path class="av-ring av-ring-2" d={ring(66, 70, 168, 318)} />
+          <path class="av-ring av-ring-3" d={ring(96, 104, 108, 318)} />
+          <path class="av-ring" d="M24 318 H276" />
+        </g>
+        <g class="av-float">
+          <g class="av-mark" transform={markTransform} set:html={markInner} />
+          <g class="av-eye">
+            <circle class="av-pupil" cx="130.4" cy="168.8" r="8.5" />
+          </g>
+        </g>
+        <text class="av-name" x="150" y="360" text-anchor="middle">TheQMLGuy</text>
+      </svg>
+    </div>
+  </div>
 
-  <p class="speech" aria-live="polite">Hello. Pick something.</p>
+  <div class="stage-words">
+    <aside class="q-note q-note-gilt q-note-left speech-note">
+      <svg class="q-note-arrow" viewBox="0 0 50 20" aria-hidden="true"><path d="M46 7 C33 1, 16 3, 6 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M5.5 14.5 L8.5 4.5 M5.5 14.5 L15.5 15.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span class="q-note-text speech" aria-live="polite">Hello. Pick a door.</span>
+    </aside>
+    <p class="lede stage-lede">Every door below is a verb: something we can do together.</p>
+  </div>
 
-  <nav class="actions" aria-label="What the avatar can do">
+  <nav class="portals" aria-label="What the avatar can do">
     {actions.map((a) => (
-      a.reload
-        ? <a href={url(a.href)} data-astro-reload data-line={a.line}>{a.label}</a>
-        : <a href={url(a.href)} data-portal={url(a.href)} data-line={a.line}>{a.label}</a>
+      <Portal world={a.world} verb={a.verb} tone={a.tone} line={a.line} external={a.reload} href={url(a.href)} />
     ))}
   </nav>
 </section>
 
 <style>
-  .stage { display: grid; justify-items: center; gap: 1.4rem; padding: 40px 0 24px; text-align: center; border-top: 2px solid var(--ink); }
-  .avatar { width: min(220px, 56vw); color: var(--accent); }
-  .pupil { transition: transform 120ms ease-out; }
-  .speech { font-family: var(--display); font-style: italic; font-size: clamp(20px, 2.4vw, 26px); color: var(--ink); min-height: 1.6em; margin: 0; }
-  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
-  .actions a { padding: 0.65rem 1.1rem; border: 1.5px solid var(--accent); border-radius: 2px; text-decoration: none; color: var(--accent); font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; background: var(--paper-2); }
-  .actions a:hover, .actions a:focus-visible { background: var(--accent); color: var(--paper); }
+  .stage { margin: var(--space-5) 0 0; padding: var(--space-7) 0 var(--space-8); border-top: 2px solid var(--edge); display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: var(--space-7) var(--space-8); align-items: center; }
+  .stage-avatar { perspective: 900px; justify-self: center; }
+  .avatar-tilt { transition: transform 600ms var(--ease-settle); transform-style: preserve-3d; will-change: transform; }
+  .avatar { width: min(320px, 70vw); height: auto; display: block; overflow: visible; cursor: pointer; }
+  .av-side { fill: var(--edge-side); }
+  .av-arch { fill: var(--ground-raised); stroke: var(--edge); stroke-width: 3; }
+  .av-ring { fill: none; stroke: var(--ring, var(--ink)); stroke-width: 2.2; opacity: 0.3; transition: stroke 320ms var(--ease-press); }
+  .av-ring-1, .av-ring-2, .av-ring-3 { transform-box: fill-box; transform-origin: 50% 100%; animation: hum 4.8s var(--ease-portal) infinite; }
+  .av-ring-2 { animation-delay: 0.35s; opacity: 0.46; }
+  .av-ring-3 { animation-delay: 0.7s; opacity: 0.6; }
+  .av-mark { color: var(--gilt-ink); }
+  .av-pupil { fill: var(--ink); transition: transform 120ms ease-out; }
+  .av-eye { transform-box: fill-box; transform-origin: 50% 50%; animation: blink 6.2s infinite; }
+  .av-float { animation: float 5.6s ease-in-out infinite; }
+  .av-name { fill: var(--ink); font-family: var(--font-display); font-weight: 820; font-variation-settings: 'opsz' 72; font-size: 30px; letter-spacing: -0.01em; }
+  .stage[data-tone='gilt'] { --ring: var(--gilt-ink); }
+  .stage[data-tone='pearl'] { --ring: var(--ink); }
+  .stage[data-tone='night'] { --ring: var(--ink-muted); }
+  .stage[data-tone] .av-ring { opacity: 0.9; }
+
+  .stage-words { display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start; }
+  .speech-note { max-width: 24em; font-size: 26px; line-height: 1.2; font-weight: 700; min-height: 2.4em; }
+  .speech-note .q-note-arrow { width: 56px; height: 24px; margin-top: 8px; }
+  .stage-lede { color: var(--ink-muted); max-width: 30em; margin: 0; font-style: italic; }
+
+  .portals { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 220px); justify-content: center; gap: var(--space-7) var(--space-8); padding-top: var(--space-6); }
+
+  @keyframes hum { 0%, 55%, 100% { transform: scale(1); } 70% { transform: scale(1.06); } }
+  @keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.12); } }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+  @media (max-width: 860px) {
+    .stage { grid-template-columns: 1fr; text-align: left; padding-top: var(--space-6); }
+    .portals { grid-template-columns: repeat(2, 200px); gap: var(--space-6); }
+    .portals :global(.q-portal) { width: 200px; }
+  }
+  @media (max-width: 480px) {
+    .portals { grid-template-columns: 1fr; justify-items: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .av-ring-1, .av-ring-2, .av-ring-3, .av-eye, .av-float { animation: none; }
+    .avatar-tilt, .av-pupil { transition: none; }
+  }
 </style>
 
 <script>
+  const IDLE = [
+    'Hello. Pick a door.',
+    'I am a ket. Look at me long enough and I collapse into a choice.',
+    'Every door here is a verb.',
+    'Gold you press. Pearl you read. All on Tyrian-black.',
+  ];
+
   function wireAvatar() {
-    const pupil = document.querySelector<SVGCircleElement>('.pupil');
+    const stage = document.querySelector<HTMLElement>('.stage');
+    const tilt = document.querySelector<HTMLElement>('[data-avatar]');
     const svg = document.querySelector<SVGSVGElement>('.avatar');
+    const pupil = document.querySelector<SVGCircleElement>('.av-pupil');
     const speech = document.querySelector<HTMLElement>('.speech');
-    if (!pupil || !svg || !speech) return;
-    const idle = speech.textContent;
+    if (!stage || !tilt || !svg || !pupil || !speech) return;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let idle = 0;
+    const say = (text: string) => { speech.textContent = text; };
 
-    window.addEventListener('pointermove', (e) => {
+    const onMove = (e: PointerEvent) => {
       const r = svg.getBoundingClientRect();
-      const dx = e.clientX - (r.left + r.width / 2);
-      const dy = e.clientY - (r.top + r.height / 2);
+      // the eye sits at (130.4, 168.8) in a 320 x 400 box
+      const ex = r.left + (130.4 / 320) * r.width;
+      const ey = r.top + (168.8 / 400) * r.height;
+      const dx = e.clientX - ex, dy = e.clientY - ey;
       const d = Math.hypot(dx, dy) || 1;
-      const reach = Math.min(40, d / 8); // keeps the pupil inside the eye
+      const reach = Math.min(9, d / 30);
       pupil.style.transform = `translate(${(dx / d) * reach}px, ${(dy / d) * reach}px)`;
-    });
+      if (!still) {
+        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        const rx = Math.max(-1, Math.min(1, (e.clientY - cy) / window.innerHeight)) * -9;
+        const ry = Math.max(-1, Math.min(1, (e.clientX - cx) / window.innerWidth)) * 12;
+        tilt.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+      }
+    };
+    window.addEventListener('pointermove', onMove);
+    document.addEventListener('astro:before-swap', () => window.removeEventListener('pointermove', onMove), { once: true });
 
-    document.querySelectorAll<HTMLElement>('.actions a').forEach((a) => {
-      const say = () => (speech.textContent = a.dataset.line ?? '');
-      a.addEventListener('pointerenter', say);
-      a.addEventListener('focus', say);
-      a.addEventListener('pointerleave', () => (speech.textContent = idle));
+    svg.addEventListener('click', () => { idle = (idle + 1) % IDLE.length; say(IDLE[idle]); });
+
+    document.querySelectorAll<HTMLElement>('.portals .q-portal').forEach((a) => {
+      const enter = () => { say(a.dataset.line ?? ''); stage.dataset.tone = a.dataset.tone ?? ''; };
+      const leave = () => { say(IDLE[idle]); delete stage.dataset.tone; };
+      a.addEventListener('pointerenter', enter);
+      a.addEventListener('focus', enter);
+      a.addEventListener('pointerleave', leave);
+      a.addEventListener('blur', leave);
     });
   }
   document.addEventListener('astro:page-load', wireAvatar);

@@ -21,9 +21,25 @@ This repo merges three earlier repos, `knowledge-base`, `artificial-intelligence
 
 ## Design
 
-The whole site uses the editorial look of the AI debates: paper and ink colours, Fraunces, Newsreader and IBM Plex Mono, with a light and dark theme. The tokens are in `src/styles/tokens.css`.
+The whole site uses the **TheQMLGuy design system**, a "royal codex".
+- **Three inks only**:
+  - Tyrian-black ground #19050F
+  - nacre pearl for everything you read #FCE4CF
+  - electrum gold for everything you can press #D8C546
+- **Fonts**: Fraunces Codex for display and reading, Recursive for interface, numbers and code, Recursive Casual for margin notes.
+- **Depth**: blocks are 3-D, with gilded extrusions you can press.
+- **Doors**: the doors between worlds are arch portals.
+- **Two themes**: Codex (dark, the default) and Vellum (light), switched with the |0⟩/|1⟩ switch.
+  - One setting covers the whole domain: `localStorage.theme` is `dark` or `light`.
+  - The Astro pages, the debates and the project sites (Logic Lab, Notebook, Tools, CodeForces IDE) all read the same key.
+- **Layout**: the editorial layout of the debates is kept. That means the masthead, hero, entry lists and the debate generator.
+- **Where things live**:
+  - The design system's files: `public/codex/` (`codex.css`, `codex.js`, fonts, favicon).
+  - The site's bindings: `src/styles/tokens.css`.
+  - The debate pages' layer: `public/codex/debates.css`.
+  - The debate generator's shared pieces: `tools/codex_parts.py`.
 
-Earlier note: the look was a deliberate placeholder. `DESIGN_PROMPT.md` is the brief for an evolutionary design exploration (5 rounds, 20 finalists). The chosen option's tokens replace `src/styles/tokens.css`, its avatar replaces `src/components/Avatar.astro`, and its portal replaces `src/scripts/portal.ts`.
+The design-system source (tokens, components, logos, usage rules) lives in the TheQMLGuy design system artifact on claude.ai.
 
 ## Map
 
@@ -32,7 +48,7 @@ Earlier note: the look was a deliberate placeholder. `DESIGN_PROMPT.md` is the b
 | Avatar's actions | `src/components/actions.ts` |
 | Avatar | `src/components/Avatar.astro` |
 | Portal effect | `src/scripts/portal.ts` + `.portal` in `src/styles/global.css` |
-| Design tokens | `src/styles/tokens.css` |
+| Design tokens | `public/codex/codex.css` (system), `src/styles/tokens.css` (site bindings) |
 | Knowledge Base entries | `src/content/kb/*.md` |
 | AI debates (sources) | `artificial-intelligence-exploration/debates/*.md` |
 | AI debates (pages) | `public/knowledge-base/debates/*.html` |

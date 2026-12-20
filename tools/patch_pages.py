@@ -1,6 +1,6 @@
 """Make debate pages part of the site: site nav in the masthead, shared persisted theme."""
 import re, sys, glob
-INIT = '<script>(function(){var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>'
+INIT = '<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}t=t==="light"?"light":"dark";document.documentElement.setAttribute("data-theme",t);})();</script>'
 TOGGLE_OLD = re.compile(r"function toggleTheme\(\)\{\s*var el=document.documentElement;\s*el.setAttribute\('data-theme', el.getAttribute\('data-theme'\)==='dark'\?'light':'dark'\);\s*\}")
 TOGGLE_NEW = "function toggleTheme(){\n    var el=document.documentElement, t=el.getAttribute('data-theme')==='dark'?'light':'dark';\n    el.setAttribute('data-theme', t); localStorage.setItem('theme', t);\n  }"
 SITE = '<a href="/">TheQMLGuy</a> &middot; <a href="/knowledge-base/">Knowledge Base</a> &middot; '

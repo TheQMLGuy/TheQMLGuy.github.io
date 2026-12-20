@@ -1,6 +1,7 @@
 """Render a debate markdown file into a page matching the existing debate template."""
 import html, re, sys, datetime
 from visuals import BLOCKS, CSS, points
+from codex_parts import MARK, SWITCH, LAYER
 
 def inline(t):
     t = html.escape(t, quote=False)
@@ -12,7 +13,7 @@ def inline(t):
 def build(md_path, template_path, prev, nxt, out_path):
     src = open(md_path, encoding='utf-8').read()
     tpl = open(template_path, encoding='utf-8').read()
-    head = tpl[:tpl.index('</style>')] + CSS + '</style>'  # tpl is tools/page-head.html
+    head = tpl[:tpl.index('</style>')] + CSS + '</style>' + LAYER  # tpl is tools/page-head.html; LAYER = the design-system layer
     lines = src.split('\n')
     m = re.match(r'# Debate (\d+) — (.+)', lines[0])
     num, title = m.group(1), m.group(2).strip()
@@ -108,14 +109,11 @@ def build(md_path, template_path, prev, nxt, out_path):
 </head>
 <body>
 
-<button class="toggle" onclick="toggleTheme()" aria-label="Toggle light and dark theme">
-  <svg class="toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
-  <svg class="toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-</button>
+<div class="codex-bar">{SWITCH}</div>
 
 <header class="masthead">
   <div class="masthead__row">
-    <div class="masthead__brand">artificial intelligence exploration<span>.</span></div>
+    <div class="masthead__brand"><a class="q-brand" href="/" aria-label="TheQMLGuy, home">{MARK}</a><span class="q-brand-sep">/</span>artificial intelligence exploration<span>.</span></div>
     <div class="masthead__tag">Written by AI<br>Directed by a human</div>
   </div>
   <div class="masthead__sub">
@@ -157,10 +155,7 @@ def build(md_path, template_path, prev, nxt, out_path):
 </footer>
 
 <script>
-  function toggleTheme(){{
-    var el=document.documentElement;
-    el.setAttribute('data-theme', el.getAttribute('data-theme')==='dark'?'light':'dark');
-  }}
+  function toggleTheme(){{ if (window.QMLTheme) window.QMLTheme.toggle(); }}
 </script>
 </body>
 </html>

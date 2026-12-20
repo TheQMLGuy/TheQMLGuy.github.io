@@ -27,3 +27,5 @@ Each section leads with a visual. Write a block between `::: name` and `:::`:
 | `round` | a round divider | one line of text |
 
 Every block takes optional `title:` and `caption:` lines. Text under a visual is nested `- ` points, two spaces per level.
+
+The pages use the site's design system: `page-head.html` loads `/codex/codex.css` and `/codex/codex.js`, `build_debate.py` adds `/codex/debates.css` after each page's own styles, and `codex_parts.py` holds the brand mark and the |0⟩/|1⟩ theme switch.

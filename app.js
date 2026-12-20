@@ -180,7 +180,7 @@ function valClass(v){
 }
 function colorOf(v){
   var c=valClass(v);
-  return c==='1'?'#5eead4':c==='0'?'#fb7185':c==='u'?'#fbbf24':'#a78bfa';
+  return c==='1'?'var(--true)':c==='0'?'var(--false)':c==='u'?'var(--unk)':'var(--ink-faint)';
 }
 
 /* ============================================================
@@ -264,15 +264,15 @@ function drawGate(type,a,b,out){
   var two=(type!=='not'&&type!=='NOT');
   var col=function(v){return colorOf(v);};
   var svg='<svg viewBox="0 0 330 170" width="100%">';
-  svg+='<defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2544"/><stop offset="1" stop-color="#111a33"/></linearGradient></defs>';
+  svg+='<defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--gilt-wash)"/><stop offset="1" stop-color="var(--ground-raised)"/></linearGradient></defs>';
   var yA=two?58:85, yB=112, yO=85;
   // input wires
   svg+='<line x1="45" y1="'+yA+'" x2="150" y2="'+yA+'" stroke="'+col(a)+'" stroke-width="3"/>';
-  svg+='<text x="20" y="'+(yA+5)+'" fill="#94a0bd" font-family="monospace" font-size="15">A</text>';
+  svg+='<text x="20" y="'+(yA+5)+'" fill="var(--ink-muted)" font-family="monospace" font-size="15">A</text>';
   svg+='<text x="120" y="'+(yA-10)+'" fill="'+col(a)+'" font-family="monospace" font-size="14">'+a+'</text>';
   if(two){
     svg+='<line x1="45" y1="'+yB+'" x2="150" y2="'+yB+'" stroke="'+col(b)+'" stroke-width="3"/>';
-    svg+='<text x="20" y="'+(yB+5)+'" fill="#94a0bd" font-family="monospace" font-size="15">B</text>';
+    svg+='<text x="20" y="'+(yB+5)+'" fill="var(--ink-muted)" font-family="monospace" font-size="15">B</text>';
     svg+='<text x="120" y="'+(yB-10)+'" fill="'+col(b)+'" font-family="monospace" font-size="14">'+b+'</text>';
   }
   // body
@@ -281,15 +281,15 @@ function drawGate(type,a,b,out){
   if(type==='and'||type==='nand'){ body='<path d="M150,'+(two?40:68)+' H190 A42,42 0 0 1 190,152 H150 Z"/>'; bubble=(type==='nand'); }
   else if(type==='or'||type==='nor'||type==='xor'||type==='xnor'){
     body='<path d="M150,'+(two?40:68)+' Q172,95 150,152 Q195,152 232,95 Q195,'+(two?40:68)+' 150,'+(two?40:68)+' Z"/>';
-    if(type==='xor'||type==='xnor'){ body+='<path d="M140,'+(two?40:68)+' Q162,95 140,152" fill="none" stroke="#7c88a8" stroke-width="3"/>'; }
+    if(type==='xor'||type==='xnor'){ body+='<path d="M140,'+(two?40:68)+' Q162,95 140,152" fill="none" stroke="var(--edge)" stroke-width="3"/>'; }
     bubble=(type==='nor'||type==='xnor');
   }
   else if(type==='not'){ body='<path d="M160,60 L160,130 L226,95 Z"/>'; bubble=true; }
   else { // custom — draw a rounded box
     body='<rect x="150" y="45" width="86" height="100" rx="16"/>';
   }
-  svg+='<g fill="url(#gb)" stroke="#5eead4" stroke-width="2.5">'+body+'</g>';
-  if(bubble) svg+='<circle cx="'+(type==='not'?234:242)+'" cy="95" r="7" fill="#0f1730" stroke="#5eead4" stroke-width="2.5"/>';
+  svg+='<g fill="url(#gb)" stroke="var(--gilt-ink)" stroke-width="2.5">'+body+'</g>';
+  if(bubble) svg+='<circle cx="'+(type==='not'?234:242)+'" cy="95" r="7" fill="var(--ground-raised)" stroke="var(--gilt-ink)" stroke-width="2.5"/>';
   // output wire
   var xout=(bubble?(type==='not'?241:249):234);
   svg+='<line x1="'+xout+'" y1="'+yO+'" x2="305" y2="'+yO+'" stroke="'+col(out)+'" stroke-width="3"/>';
@@ -510,22 +510,22 @@ function initFuzzy(){
     document.getElementById('fanOut').textContent=fan.toFixed(2);
     // svg
     var svg='<svg viewBox="0 0 420 200" width="100%">';
-    svg+='<line x1="30" y1="170" x2="400" y2="170" stroke="#26314f"/>';
-    svg+='<line x1="30" y1="20" x2="30" y2="170" stroke="#26314f"/>';
+    svg+='<line x1="30" y1="170" x2="400" y2="170" stroke="var(--line)"/>';
+    svg+='<line x1="30" y1="20" x2="30" y2="170" stroke="var(--line)"/>';
     var pathHot='', pathMild='';
     for(var i2=0;i2<=100;i2++){
       var xv=i2*3.7+30;
       pathHot += (i2?'L':'M')+xv.toFixed(1)+','+(170-triangle(i2,85,35)*140).toFixed(1);
       pathMild+= (i2?'L':'M')+xv.toFixed(1)+','+(170-triangle(i2,30,35)*140).toFixed(1);
     }
-    svg+='<path d="'+pathMild+'" fill="none" stroke="#a78bfa" stroke-width="2"/>';
-    svg+='<path d="'+pathHot+'" fill="none" stroke="#fb7185" stroke-width="2"/>';
-    svg+='<line x1="'+(fan*3.7+30).toFixed(1)+'" y1="20" x2="'+(fan*3.7+30).toFixed(1)+'" y2="170" stroke="#5eead4" stroke-width="2" stroke-dasharray="4 3"/>';
-    svg+='<text x="'+(fan*3.7+34).toFixed(1)+'" y="34" fill="#5eead4" font-family="monospace" font-size="12">fan '+fan.toFixed(1)+'</text>';
-    svg+='<text x="34" y="188" fill="#6b7794" font-family="monospace" font-size="11">0</text>';
-    svg+='<text x="378" y="188" fill="#6b7794" font-family="monospace" font-size="11">100</text>';
-    svg+='<text x="300" y="188" fill="#fb7185" font-family="monospace" font-size="11">hot</text>';
-    svg+='<text x="120" y="188" fill="#a78bfa" font-family="monospace" font-size="11">mild</text>';
+    svg+='<path d="'+pathMild+'" fill="none" stroke="var(--ink)" stroke-width="2"/>';
+    svg+='<path d="'+pathHot+'" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 4"/>';
+    svg+='<line x1="'+(fan*3.7+30).toFixed(1)+'" y1="20" x2="'+(fan*3.7+30).toFixed(1)+'" y2="170" stroke="var(--gilt-ink)" stroke-width="2" stroke-dasharray="4 3"/>';
+    svg+='<text x="'+(fan*3.7+34).toFixed(1)+'" y="34" fill="var(--gilt)" font-family="monospace" font-size="12">fan '+fan.toFixed(1)+'</text>';
+    svg+='<text x="34" y="188" fill="var(--ink-muted)" font-family="monospace" font-size="11">0</text>';
+    svg+='<text x="378" y="188" fill="var(--ink-muted)" font-family="monospace" font-size="11">100</text>';
+    svg+='<text x="300" y="188" fill="var(--ink)" font-family="monospace" font-size="11">hot</text>';
+    svg+='<text x="120" y="188" fill="var(--ink)" font-family="monospace" font-size="11">mild</text>';
     svg+='</svg>';
     document.getElementById('fanSvg').outerHTML=svg.replace('<svg','<svg id="fanSvg"');
   }
@@ -631,9 +631,9 @@ function initQuantum(){
   function drawQ(ap,aq,ar){
     var cx=170,cy=170,R=130;
     var svg='<svg viewBox="0 0 340 340" width="100%">';
-    svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="#26314f"/>';
-    svg+='<line x1="'+(cx-R-10)+'" y1="'+cy+'" x2="'+(cx+R+10)+'" y2="'+cy+'" stroke="#1c2540"/>';
-    svg+='<line x1="'+cx+'" y1="'+(cy-R-10)+'" x2="'+cx+'" y2="'+(cy+R+10)+'" stroke="#1c2540"/>';
+    svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="var(--line)"/>';
+    svg+='<line x1="'+(cx-R-10)+'" y1="'+cy+'" x2="'+(cx+R+10)+'" y2="'+cy+'" stroke="var(--line)"/>';
+    svg+='<line x1="'+cx+'" y1="'+(cy-R-10)+'" x2="'+cx+'" y2="'+(cy+R+10)+'" stroke="var(--line)"/>';
     function seg(a,col,lab){
       var t=a*Math.PI/180;
       var x2=cx+Math.cos(t)*R, y2=cy-Math.sin(t)*R;
@@ -641,8 +641,8 @@ function initQuantum(){
       return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+col+'" stroke-width="3"/>'+
         '<text x="'+(cx+Math.cos(t)*(R+16)).toFixed(1)+'" y="'+(cy-Math.sin(t)*(R+16)).toFixed(1)+'" fill="'+col+'" font-family="monospace" font-size="14">'+lab+'</text>';
     }
-    svg+=seg(ap,'#5eead4','p')+seg(aq,'#a78bfa','q')+seg(ar,'#fbbf24','r');
-    svg+='<circle cx="'+cx+'" cy="'+cy+'" r="3" fill="#94a0bd"/></svg>';
+    svg+=seg(ap,'var(--gilt-ink)','p')+seg(aq,'var(--ink)','q')+seg(ar,'var(--gilt-ink)','r');
+    svg+='<circle cx="'+cx+'" cy="'+cy+'" r="3" fill="var(--ink)"/></svg>';
     document.getElementById('qSvg').outerHTML=svg.replace('<svg','<svg id="qSvg"');
   }
   [pA,qA,rA].forEach(function(x){x.oninput=render;});
@@ -775,23 +775,23 @@ function initDFA(){
   function drawDFA(state){
     var svg='<svg viewBox="0 0 420 190" width="100%">';
     // circuit: x -> NOT -> D -> flip-flop -> S -> accept
-    svg+='<text x="14" y="60" fill="#94a0bd" font-family="monospace" font-size="13">x</text>';
-    svg+='<line x1="34" y1="55" x2="96" y2="55" stroke="#5eead4" stroke-width="2.5"/>';
-    svg+='<path d="M96,40 L96,70 L130,55 Z" fill="#111a33" stroke="#5eead4" stroke-width="2"/>';
-    svg+='<circle cx="138" cy="55" r="6" fill="#0f1730" stroke="#5eead4" stroke-width="2"/>';
-    svg+='<text x="104" y="88" fill="#6b7794" font-family="monospace" font-size="11">NOT</text>';
-    svg+='<line x1="144" y1="55" x2="180" y2="55" stroke="#a78bfa" stroke-width="2.5"/>';
-    svg+='<text x="150" y="42" fill="#a78bfa" font-family="monospace" font-size="12">D</text>';
+    svg+='<text x="14" y="60" fill="var(--ink-muted)" font-family="monospace" font-size="13">x</text>';
+    svg+='<line x1="34" y1="55" x2="96" y2="55" stroke="var(--gilt-ink)" stroke-width="2.5"/>';
+    svg+='<path d="M96,40 L96,70 L130,55 Z" fill="var(--ground-raised)" stroke="var(--gilt-ink)" stroke-width="2"/>';
+    svg+='<circle cx="138" cy="55" r="6" fill="var(--ground-raised)" stroke="var(--gilt-ink)" stroke-width="2"/>';
+    svg+='<text x="104" y="88" fill="var(--ink-muted)" font-family="monospace" font-size="11">NOT</text>';
+    svg+='<line x1="144" y1="55" x2="180" y2="55" stroke="var(--ink)" stroke-width="2.5"/>';
+    svg+='<text x="150" y="42" fill="var(--ink)" font-family="monospace" font-size="12">D</text>';
     // flip flop
-    svg+='<rect x="180" y="32" width="86" height="46" rx="8" fill="#111a33" stroke="#a78bfa" stroke-width="2"/>';
-    svg+='<text x="196" y="60" fill="#94a0bd" font-family="monospace" font-size="12">flip-flop</text>';
-    svg+='<line x1="266" y1="55" x2="320" y2="55" stroke="#5eead4" stroke-width="2.5"/>';
-    svg+='<text x="272" y="42" fill="#5eead4" font-family="monospace" font-size="12">S = q'+state+'</text>';
-    svg+='<circle cx="326" cy="55" r="7" fill="'+(state===1?'#34d399':'#fb7185')+'"/>';
-    svg+='<text x="300" y="86" fill="'+(state===1?'#34d399':'#fb7185')+'" font-family="monospace" font-size="12">'+(state===1?'accept':'reject')+'</text>';
+    svg+='<rect x="180" y="32" width="86" height="46" rx="8" fill="var(--ground-raised)" stroke="var(--ink)" stroke-width="2"/>';
+    svg+='<text x="196" y="60" fill="var(--ink-muted)" font-family="monospace" font-size="12">flip-flop</text>';
+    svg+='<line x1="266" y1="55" x2="320" y2="55" stroke="var(--gilt-ink)" stroke-width="2.5"/>';
+    svg+='<text x="272" y="42" fill="var(--gilt-ink)" font-family="monospace" font-size="12">S = q'+state+'</text>';
+    svg+='<circle cx="326" cy="55" r="7" fill="'+(state===1?'var(--gilt-ink)':'var(--ink)')+'"/>';
+    svg+='<text x="300" y="86" fill="'+(state===1?'var(--gilt-ink)':'var(--ink)')+'" font-family="monospace" font-size="12">'+(state===1?'accept':'reject')+'</text>';
     // feedback loop
-    svg+='<path d="M320,120 Q250,150 200,120" fill="none" stroke="#26314f" stroke-width="2" stroke-dasharray="4 3"/>';
-    svg+='<text x="240" y="150" fill="#6b7794" font-family="monospace" font-size="11">state feeds back</text>';
+    svg+='<path d="M320,120 Q250,150 200,120" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 3"/>';
+    svg+='<text x="240" y="150" fill="var(--ink-muted)" font-family="monospace" font-size="11">state feeds back</text>';
     svg+='</svg>';
     document.getElementById('dfaSvg').outerHTML=svg.replace('<svg','<svg id="dfaSvg"');
   }

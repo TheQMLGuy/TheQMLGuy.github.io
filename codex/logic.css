@@ -1,0 +1,43 @@
+/* Logic Lab and Studio in the TheQMLGuy design system: the pages' own variables bound to the three inks
+   (true = gold, false = pearl, unknown = muted pearl), then the system's parts on the pages' own parts.
+   Loaded after each page's styles. */
+html:root, html[data-theme] {
+  --true: var(--gilt-ink);
+  --false: var(--ink);
+  --unk: var(--ink-muted);
+  --hl: var(--gilt);
+  --row: var(--gilt-wash);
+  --band: var(--ground-raised);
+  --head: var(--ground-sunk);
+}
+body { background-image: none; }
+
+/* brand + switch in the bars */
+.codex-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.codex-brand .q-brand { font-size: 17px; }
+.codex-brand .q-brand svg { height: 19px; }
+.codex-sep { color: var(--line); }
+.codex-switch { margin-left: auto; flex: none; }
+.codex-switch .q-qubit-label { display: none; }
+
+/* Logic Lab (logic-lab.html) */
+nav.top { background: var(--ground); }
+nav.top .brand { font-family: var(--font-display); font-weight: 820; font-variation-settings: 'opsz' 72; font-size: 18px; }
+nav.top a.lnk:hover { border-color: var(--gilt); }
+.hero h1 { font-family: var(--font-display); font-weight: 850; font-variation-settings: 'opsz' 144; letter-spacing: -0.025em; }
+.hero .kicker { font: 720 11px/14px var(--font-sans); letter-spacing: 0.09em; color: var(--ink-muted); background: transparent; border: 0; padding: 0; }
+.hero p.lead { font-family: var(--font-serif); font-variation-settings: 'opsz' 24; }
+h2, h3 { font-family: var(--font-display); font-variation-settings: 'opsz' 48; }
+
+/* Studio (index.html / studio.html) */
+.topbar { background: var(--ground); border-bottom: var(--stroke-hair) solid var(--line); }
+.topbar .brand { font-family: var(--font-display); font-weight: 820; font-variation-settings: 'opsz' 72; font-size: 16px; }
+.vbtn.active, .vb.on { background: var(--gilt); color: var(--on-gilt); border-color: var(--edge); }
+.vb.negb, .neg { background: var(--ink); color: var(--ground); }
+.tab.active, .subtab.active { border-bottom-color: var(--gilt); }
+.card { border: var(--stroke-edge) solid var(--edge); border-radius: var(--radius-2); overflow: hidden; }
+.card > h2 { font: 720 11px/14px var(--font-sans); letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-muted); background: var(--ground-sunk); padding: 8px 12px; }
+table.grid { font-family: var(--font-mono); }
+table.grid th { background: var(--ground-sunk); }
+.covers td.cov.on { background: var(--gilt); }
+.codex-switch-studio { margin-left: var(--space-4); }

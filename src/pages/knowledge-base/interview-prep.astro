@@ -1,0 +1,131 @@
+---
+// Interview Prep: my AI engineering mock interviews with Claude, live for the world.
+// Everything lives in src/data/interview-prep.json.
+//   sessions[]: date (YYYY-MM-DD), title, questions[]
+//     questions[]: topic, q, status ("open" | "nailed" | "partial" | "missed"),
+//                  and any of: mine (what I said), feedback, model (a strong answer), math (KaTeX), code (Python)
+//   catalog[]: things I didn't know existed: name, kind ("library" | "concept" | "tool" | "paper"), area, what, and any of: why, date, link
+import katex from 'katex';
+import 'katex/dist/katex.min.css';
+import { Code } from 'astro:components';
+import Base from '../../layouts/Base.astro';
+import Glyph from '../../components/Glyph.astro';
+import Ket from '../../components/Ket.astro';
+import StateBadge from '../../components/StateBadge.astro';
+import { url } from '../../lib/url';
+import prep from '../../data/interview-prep.json';
+
+type Status = 'open' | 'nailed' | 'partial' | 'missed';
+type Question = {
+  topic: string; q: string; status: Status;
+  mine?: string[]; feedback?: string[]; model?: string[]; math?: string; code?: string;
+};
+type Session = { date: string; title: string; questions: Question[] };
+type Item = { name: string; kind: string; area: string; what: string; why?: string; date?: string; link?: string };
+
+const sessions = [...(prep.sessions as Session[])].sort((a, b) => b.date.localeCompare(a.date));
+const catalog = prep.catalog as Item[];
+const all = sessions.flatMap((s) => s.questions);
+
+// A state is told apart by glyph and word, never by a fourth colour.
+const STATE = {
+  open: { badge: 'open', word: 'Unanswered' },
+  nailed: { badge: 'ok', word: 'Nailed it' },
+  partial: { badge: 'warn', word: 'Partly there' },
+  missed: { badge: 'fault', word: 'Missed' },
+} as const;
+
+const byKind = new Map<string, Item[]>();
+for (const i of catalog) byKind.set(i.kind, [...(byKind.get(i.kind) ?? []), i]);
+const plural = (k: string) => ({ library: 'Libraries', concept: 'Concepts', tool: 'Tools', paper: 'Papers' } as Record<string, string>)[k] ?? k;
+
+const fmt = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const tex = (m: string) => katex.renderToString(m, { displayMode: true, throwOnError: false });
+const n = (s: Status) => all.filter((q) => q.status === s).length;
+---
+<Base title="Interview Prep · TheQMLGuy" description="My AI engineering mock interviews, in the open: every question, my answer, the feedback, and everything I didn't know existed." active="read" reading>
+  <section class="hero">
+    <p class="label"><Glyph name="action" size={16} /> Knowledge Base · Interview Prep</p>
+    <h1 class="display-l">Getting ready, in the open.</h1>
+    <p class="lede">Mock interviews for {prep.role} roles with Claude as interviewer, mentor and catalog keeper: every question, what I said, where it fell short, and everything I didn't know existed.</p>
+    <div class="kets">
+      <Ket tone="gilt">{all.length} {all.length === 1 ? 'question' : 'questions'}</Ket>
+      <Ket tone="gilt">{n('nailed')} nailed</Ket>
+      <Ket tone="gilt">{n('partial') + n('missed')} to work on</Ket>
+      <Ket tone="gilt">{catalog.length} in the catalog</Ket>
+    </div>
+  </section>
+
+  <section class="section" id="catalog">
+    <div class="section-head">
+      <h2 class="heading-1">The catalog</h2>
+      <span class="ui-s">Libraries, concepts, tools and papers I didn't know existed</span>
+    </div>
+    {catalog.length === 0 ? (
+      <p class="ui-s empty">Empty for now. Every gap the interviews find lands here.</p>
+    ) : (
+      [...byKind].map(([kind, list]) => (
+        <div class="kind">
+          <h3 class="heading-2">{plural(kind)}</h3>
+          <ul class="tiles">
+            {list.map((i) => (
+              <li>
+                <article class="q-tile q-tile-raised">
+                  <div class="q-tile-kicker"><Glyph name="entity" size={16} /><span>{i.area}</span></div>
+                  <h4 class="q-tile-title">{i.link ? <a href={i.link} rel="noopener">{i.name}</a> : i.name}</h4>
+                  <div class="q-tile-body">{i.what}</div>
+                  {i.why && <div class="q-tile-body why">{i.why}</div>}
+                  {i.date && <div class="q-tile-meta"><span class="numeral">found {fmt(i.date)}</span></div>}
+                </article>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    )}
+  </section>
+
+  {sessions.map((s) => (
+    <section class="section" id={`s-${s.date}`}>
+      <div class="section-head">
+        <h2 class="heading-1">{s.title}</h2>
+        <span class="ui-s numeral">{fmt(s.date)} · {s.questions.length} {s.questions.length === 1 ? 'question' : 'questions'}</span>
+      </div>
+      <ol class="questions">
+        {s.questions.map((q) => (
+          <li>
+            <article class="q-tile q-tile-raised question">
+              <div class="q-tile-kicker"><Glyph name="motivation" size={16} /><span>{q.topic}</span></div>
+              <h3 class="q-tile-title">{q.q}</h3>
+              <div class="q-tile-meta"><StateBadge state={STATE[q.status].badge}>{STATE[q.status].word}</StateBadge></div>
+              <div class="prose qa">
+                {q.mine && <><h4>What I said</h4><ul>{q.mine.map((p) => <li>{p}</li>)}</ul></>}
+                {q.feedback && <><h4>Feedback</h4><ul>{q.feedback.map((p) => <li>{p}</li>)}</ul></>}
+                {q.model && <><h4>A strong answer</h4><ul>{q.model.map((p) => <li>{p}</li>)}</ul></>}
+                {q.math && <Fragment set:html={tex(q.math)} />}
+                {q.code && <Code code={q.code} lang="python" theme="css-variables" />}
+              </div>
+            </article>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+
+  <section class="section">
+    <p class="ui-s">Every loose thought, question and observation along the way is in <a href={url('knowledge-base/my-learnings/')}>My Learnings</a>.</p>
+  </section>
+</Base>
+
+<style>
+  .questions { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); margin: 0; padding: 0; list-style: none; max-width: 860px; }
+  .qa { font-size: 16px; line-height: 1.55; }
+  .qa :global(h4) { margin: var(--space-4) 0 var(--space-1); }
+  .qa :global(ul) { margin: 0; padding-left: 1.2em; }
+  .qa :global(li + li) { margin-top: var(--space-1); }
+  .qa :global(pre) { margin: var(--space-3) 0 0; padding: var(--space-3); overflow-x: auto; }
+  .kind + .kind { margin-top: var(--space-6); }
+  .kind h3 { margin: 0 0 var(--space-3); }
+  .why { opacity: 0.85; }
+  .empty { max-width: 640px; }
+</style>

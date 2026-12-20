@@ -8,6 +8,7 @@ import { ARROW } from '../../components/ds-icons';
 import { url } from '../../lib/url';
 import debates from '../../data/debates.json';
 import learnings from '../../data/learnings.json';
+import prep from '../../data/interview-prep.json';
 
 const entries = (await getCollection('kb', (e) => !e.data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -72,6 +73,15 @@ const lastLearned = learnings.map((l) => l.date).sort().at(-1);
             {lastLearned && <span class="numeral">last {fmt(new Date(lastLearned))}</span>}
             <span class="go">read <svg viewBox="0 0 24 24" aria-hidden="true" set:html={ARROW} /></span>
           </div>
+        </a>
+      </li>
+      <li>
+        <a class="q-tile q-tile-raised is-link" href={url('knowledge-base/interview-prep/')}>
+          <div class="q-tile-kicker"><Glyph name="action" size={16} /><span>Interview Prep</span></div>
+          <div class="q-tile-figure figure is-num">{prep.sessions.flatMap((s) => s.questions).length}</div>
+          <h3 class="q-tile-title">mock-interview questions for AI engineering</h3>
+          <div class="q-tile-body">Every question, my answer, the feedback, and a catalog of what I didn't know existed.</div>
+          <div class="q-tile-meta"><span class="go">prepare <svg viewBox="0 0 24 24" aria-hidden="true" set:html={ARROW} /></span></div>
         </a>
       </li>
     </ul>

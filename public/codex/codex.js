@@ -5,6 +5,8 @@
 (function () {
   var KEY = 'theme';
   var root = document.documentElement;
+  // a page whose drawings only work on one ground (canvas tools) sets data-codex-lock="dark" or "light"
+  var lock = root.getAttribute('data-codex-lock');
   function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function write(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
   function norm(m) { return (m === 'light' || m === 'vellum') ? 'light' : 'dark'; }
@@ -16,7 +18,7 @@
       var host = b.closest('.q-qubit'); if (host) host.classList.toggle('is-on', on);
     });
   }
-  function apply(m) { root.setAttribute('data-theme', norm(m)); sync(); }
+  function apply(m) { root.setAttribute('data-theme', norm(lock || m)); sync(); }
   apply(read() || 'dark');
   window.QMLTheme = {
     get: current,

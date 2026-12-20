@@ -7,6 +7,7 @@ import Ket from '../../components/Ket.astro';
 import { ARROW } from '../../components/ds-icons';
 import { url } from '../../lib/url';
 import debates from '../../data/debates.json';
+import learnings from '../../data/learnings.json';
 
 const entries = (await getCollection('kb', (e) => !e.data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -22,6 +23,7 @@ for (const e of entries) {
 }
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 const newestFirst = [...debates].reverse();
+const lastLearned = learnings.map((l) => l.date).sort().at(-1);
 ---
 <Base title="Knowledge Base · TheQMLGuy" active="read">
   <section class="hero">
@@ -53,6 +55,27 @@ const newestFirst = [...debates].reverse();
       </ul>
     </section>
   ))}
+
+  <section class="section" id="my-learnings">
+    <div class="section-head">
+      <h2 class="heading-1">My Learnings</h2>
+      <span class="ui-s">Learnings, questions and observations, day by day</span>
+    </div>
+    <ul class="tiles">
+      <li>
+        <a class="q-tile q-tile-gilt is-link" href={url('knowledge-base/my-learnings/')}>
+          <div class="q-tile-kicker"><Glyph name="property" size={16} /><span>Growing every day</span></div>
+          <div class="q-tile-figure figure is-num">{learnings.length}</div>
+          <h3 class="q-tile-title">things I learned, asked or noticed</h3>
+          <div class="q-tile-body">Mostly said out loud and written down for me.</div>
+          <div class="q-tile-meta">
+            {lastLearned && <span class="numeral">last {fmt(new Date(lastLearned))}</span>}
+            <span class="go">read <svg viewBox="0 0 24 24" aria-hidden="true" set:html={ARROW} /></span>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </section>
 
   <section class="section" id="debates">
     <div class="section-head">

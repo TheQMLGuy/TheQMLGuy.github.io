@@ -1,0 +1,63 @@
+/* The AI debates in the TheQMLGuy design system. Loaded after codex.css, site.css and the page's
+   visual-block styles (tools/visuals.py). Navigation, hero, Tiles and footer come from site.css;
+   this file sets the debate's reading column and its parts. Three inks only. */
+
+/* ---------- the reading column ---------- */
+.debate { max-width: 760px; margin: 0 auto; padding: var(--space-4) 0 var(--space-6); font-family: var(--font-serif); font-size: 19px; line-height: 1.62; font-variation-settings: 'opsz' 14; color: var(--ink); }
+.debate p { margin: 0 0 1.2em; }
+.debate strong { font-weight: 640; }
+.debate em { font-style: italic; }
+.debate a { color: var(--gilt-ink); }
+.debate code { font-family: var(--font-mono); font-size: 0.84em; background: var(--ground-sunk); color: var(--ink); padding: 1px 5px; border-radius: var(--radius-1); }
+.debate mark { color: inherit; padding: 0 0.12em; border-radius: 2px; background: linear-gradient(transparent 34%, var(--ink-wash) 34%, var(--ink-wash) 92%, transparent 92%); }
+.debate .lead { font-size: 22px; line-height: 1.45; font-weight: 380; font-variation-settings: 'opsz' 24; color: var(--ink); }
+.debate > .lead:first-of-type { margin-top: 0; }
+
+/* section heads: a raised numeral chip, then the heading in Fraunces */
+.debate h2.dsec { display: flex; align-items: baseline; gap: var(--space-3); margin: var(--space-9) 0 var(--space-5); font-family: var(--font-display); font-size: 32px; line-height: 1.1; font-weight: 720; letter-spacing: -0.01em; font-variation-settings: 'opsz' 48; color: var(--ink); text-wrap: balance; }
+.debate h2.dsec:first-child { margin-top: var(--space-5); }
+.debate h2.dsec .num { flex: none; font: 700 15px/1 var(--font-mono); color: var(--ink-muted); padding: 6px 8px; border: var(--stroke-edge) solid var(--edge); border-radius: var(--radius-1); background: var(--ground-raised); box-shadow: var(--extrude-1); transform: translateY(-4px); }
+.debate h3 { font-family: var(--font-display); font-size: 19px; line-height: 1.3; font-weight: 680; font-variation-settings: 'opsz' 20; margin: var(--space-6) 0 var(--space-2); }
+
+/* evidence tables: the WorkedTable frame, wider than the text */
+.debate .tablewrap { overflow-x: auto; margin: var(--space-6) calc(-1 * var(--space-7)); border: var(--stroke-edge) solid var(--edge); border-radius: var(--radius-2); box-shadow: var(--extrude-2); background: var(--ground-raised); }
+.debate table { border-collapse: collapse; width: 100%; min-width: 520px; font: 440 15px/22px var(--font-sans); font-variant-numeric: tabular-nums; }
+.debate thead th { font: 720 13px/18px var(--font-sans); color: var(--ink); background: var(--ground-sunk); text-align: left; vertical-align: bottom; padding: var(--space-3) var(--space-4); border-bottom: var(--stroke-edge) solid var(--edge); }
+.debate tbody td { padding: 8px var(--space-4); border-top: var(--stroke-hair) solid var(--line); vertical-align: top; }
+.debate th + th, .debate td + td { border-left: var(--stroke-hair) solid var(--line); }
+.debate tbody tr:first-child td { border-top: 0; }
+.debate tbody tr:hover td { background: var(--gilt-wash); }
+.debate td.prop { font-weight: 640; width: 34%; }
+
+/* Callouts inside the column (tangents, cross-debate notes) */
+.debate .q-callout { max-width: none; margin: var(--space-7) 0 var(--space-6); }
+.debate .q-callout-body ul { margin: 0; padding-left: 1.2em; }
+.debate .q-callout-body li + li { margin-top: var(--space-2); }
+.debate .q-callout-body li::marker { color: var(--ink-muted); }
+
+/* open forks: two-column Tiles, each a fork id ket and an open state */
+.debate .forks { margin: var(--space-5) calc(-1 * var(--space-7)) 0; }
+.debate .forks .q-tile-kicker { justify-content: space-between; text-transform: none; letter-spacing: 0; }
+.debate .forks .q-tile-title { font-size: 20px; }
+.debate .forks .q-tile-body { font-family: var(--font-sans); }
+
+/* further down the rabbit hole: one Tile per group */
+.rabbit { padding-top: var(--space-8); }
+.rabbit .q-tile-body { margin: 0; padding-left: 1.1em; }
+.rabbit .q-tile-body li { margin-bottom: var(--space-2); }
+.rabbit .q-tile-body li::marker { color: var(--ink-muted); }
+.rabbit .q-tile-body em { color: var(--ink); }
+
+/* before / next */
+.pager { margin-top: var(--space-8); }
+.hero .label a { color: inherit; text-decoration: none; border-bottom: var(--stroke-hair) solid var(--edge); }
+.hero .label a:hover { color: var(--gilt-ink); }
+
+/* the debates index: how a debate works, as three Tiles */
+.how .q-tile-figure { color: var(--gilt-ink); }
+
+@media (max-width: 900px) {
+  .debate { font-size: 18px; }
+  .debate .tablewrap, .debate .forks { margin-left: 0; margin-right: 0; }
+  .debate h2.dsec { font-size: 26px; }
+}

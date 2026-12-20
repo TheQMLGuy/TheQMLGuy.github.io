@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A language with no syntax, only logic. Tagged lines that compile to working Python."><meta name="theme-color" content="#19050f"><title>The personal compiler · Knowledge Base</title><link rel="icon" type="image/svg+xml" href="https://raw.githack.com/TheQMLGuy/TheQMLGuy.github.io/preview-redesign/favicon.svg"><link rel="preload" href="https://raw.githack.com/TheQMLGuy/TheQMLGuy.github.io/preview-redesign/codex/fonts/FrauncesCodex-Variable.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="https://raw.githack.com/TheQMLGuy/TheQMLGuy.github.io/preview-redesign/codex/fonts/RecursiveSans-Variable.woff2" as="font" type="font/woff2" crossorigin><!-- The TheQMLGuy design system: three inks (Tyrian-black, pearl, electrum gold), fonts, components, then the site layer. --><link rel="stylesheet" href="https://raw.githack.com/TheQMLGuy/TheQMLGuy.github.io/preview-redesign/codex/codex.css"><link rel="stylesheet" href="https://raw.githack.com/TheQMLGuy/TheQMLGuy.github.io/preview-redesign/codex/site.css"><script>
+      // Paint in the visitor's theme from the first frame: Codex (dark) unless they chose Vellum (light).
+      (function () {
+        var apply = function () {
+          var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+          document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+        };
+        apply();
+        document.addEventListener('astro:after-swap', apply);
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="https://raw.githack.com/TheQMLGuy/TheQMLGuy.github.io/preview-redesign/_astro/ClientRouter.astro_astro_type_script_index_0_lang.DcSP9LZ1.js"></script><link rel="stylesheet" href="https://raw.githack.com/TheQMLGuy/TheQMLGuy.github.io/preview-redesign/_astro/_slug_.InyLwBoM.css">
+<link rel="stylesheet" href="https://raw.githack.com/TheQMLGuy/TheQMLGuy.github.io/preview-redesign/_astro/index.DnHgkGo8.css"></head> <body class="is-reading"> <a class="skip" href="#main">skip to the page</a> <header class="site-nav"> <nav class="q-nav" aria-label="Primary"> <a class="q-nav-brand" href="https://raw.githack.com/TheQMLGuy/TheQMLGuy.github.io/preview-redesign/index.html" data-portal="https://raw.githack.com/TheQMLGuy/TheQMLGuy.github.io/preview-redesign/index.html" data-tone="night" aria-label="TheQMLGuy, home"> <span class="q-mark"><svg class="q-mark-svg" viewBox="-42.4 -172.8 299.7 209.5" aria-hidden="true" focusable="false"><rect x="-35.6" y="-166.0" width="27.0" height="196.0" rx="13.5" fill="currentColor"/><path d="M73.2 -142.0Q89.60000000000001 -142.0 103.05000000000001 -136.85000000000002Q116.5 -131.70000000000002 126.2 -122.30000000000001Q135.9 -112.9 141.15 -99.80000000000001Q146.4 -86.7 146.4 -70.9Q146.4 -54.6 141.4 -41.150000000000006Q136.4 -27.700000000000003 127.15 -18.1Q117.9 -8.5 105.10000000000001 -3.25Q92.30000000000001 2.0 76.60000000000001 2.0Q59.5 2.0 45.95 -3.0Q32.4 -8.0 22.85 -17.450000000000003Q13.3 -26.900000000000002 8.350000000000001 -40.35Q3.4000000000000004 -53.800000000000004 3.4000000000000004 -70.8Q3.4000000000000004 -86.4 8.55 -99.45Q13.700000000000001 -112.5 23.000000000000004 -122.0Q32.300000000000004 -131.5 45.10000000000001 -136.75Q57.900000000000006 -142.0 73.2 -142.0ZM105.4 -39.900000000000006Q105.4 -54.800000000000004 103.15 -69.30000000000001Q100.9 -83.80000000000001 96.9 -96.55000000000001Q92.9 -109.30000000000001 87.75 -119.10000000000001Q82.60000000000001 -128.9 76.65 -134.45Q70.7 -140.0 64.60000000000001 -140.0Q58.2 -140.0 53.650000000000006 -135.65Q49.1 -131.3 46.75 -122.80000000000001Q44.400000000000006 -114.30000000000001 44.400000000000006 -101.9Q44.400000000000006 -86.7 46.650000000000006 -71.85Q48.900000000000006 -57.0 52.85000000000001 -44.05Q56.800000000000004 -31.1 62.0 -21.200000000000003Q67.2 -11.3 73.1 -5.65Q79.0 0.0 85.2 0.0Q92.0 0.0 96.5 -4.2Q101.0 -8.4 103.2 -17.25Q105.4 -26.1 105.4 -39.900000000000006ZM80.2 -38.7Q80.10000000000001 -39.300000000000004 80.30000000000001 -39.75Q80.5 -40.2 80.80000000000001 -40.300000000000004Q81.2 -40.400000000000006 81.5 -39.95Q81.80000000000001 -39.5 81.9 -38.800000000000004Q85.5 -22.6 89.80000000000001 -12.600000000000001Q94.10000000000001 -2.6 99.70000000000002 2.6500000000000004Q105.30000000000001 7.9 112.55000000000001 9.8Q119.80000000000001 11.700000000000001 129.3 11.700000000000001Q135.3 11.700000000000001 138.75 11.100000000000001Q142.20000000000002 10.5 144.15 9.350000000000001Q146.1 8.200000000000001 147.0 6.9Q147.5 6.1000000000000005 148.10000000000002 5.9Q148.70000000000002 5.7 149.1 6.0Q149.6 6.300000000000001 149.6 6.950000000000001Q149.6 7.6000000000000005 148.9 8.700000000000001L137.70000000000002 27.8Q136.4 30.0 133.8 31.2Q131.20000000000002 32.4 127.30000000000001 32.4Q118.9 32.4 112.0 28.75Q105.10000000000001 25.1 99.4 16.8Q93.7 8.5 89.0 -5.15Q84.30000000000001 -18.8 80.2 -38.7Z" fill="currentColor"/><path d="M175.1 -152.5 L237.1 -68.0 L175.1 16.5" fill="none" stroke="currentColor" stroke-width="27.0" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="q-mark-name">TheQMLGuy</span></span> </a> <ul class="q-nav-list"> <li> <a class="q-nav-verb is-current" href="https://raw.githack.com/TheQMLGuy/TheQMLGuy.github.io/preview-redesign/knowledge-base/index.html" aria-current="page" title="Knowledge Base">read</a> </li><li> <a class="q-nav-verb" href="https://raw.githack.com/TheQMLGuy/TheQMLGuy.github.io/preview-redesign/knowledge-base/debates/index.html" title="AI Debates" data-astro-reload>argue</a> </li><li> <a class="q-nav-verb" href="https://raw.githack.com/TheQMLGuy/TheQMLGuy.github.io/preview-redesign/My-Experiments-with-Logic-gates/index.html" title="Logic Lab" data-astro-reload>play</a> </li><li> <a class="q-nav-verb" href="https://raw.githack.com/TheQMLGuy/TheQMLGuy.github.io/preview-redesign/my-notebook/index.html" title="The Notebook" data-astro-reload>browse</a> </li><li> <a class="q-nav-verb" href="https://raw.githack.com/TheQMLGuy/TheQMLGuy.github.io/preview-redesign/Tools/index.html" title="Tools" data-astro-reload>tinker</a> </li><li> <a class="q-nav-verb" href="https://raw.githack.com/TheQMLGuy/TheQMLGuy.github.io/preview-redesign/CodeForces-IDE/index.html" title="CodeForces IDE" data-astro-reload>code</a> </li> </ul> <label class="q-qubit" title="Codex (dark) or Vellum (light)"> <button type="button" role="switch" aria-checked="false" class="q-qubit-track" data-codex-toggle aria-label="Vellum theme"> <span class="q-qubit-zero" aria-hidden="true">0</span> <span class="q-qubit-one" aria-hidden="true">1</span> <span class="q-qubit-knob" aria-hidden="true"></span> </button> <span class="q-qubit-label ui-s">vellum</span> </label> </nav> </header> <div class="sheet"> <div class="page" id="main">  <section class="hero"> <p class="label"><svg class="q-glyph" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true" focusable="false"><path d="M128 28 C136 94 162 120 228 128 C162 136 136 162 128 228 C120 162 94 136 28 128 C94 120 120 94 128 28 Z" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg> Knowledge Base · Mental models</p> <h1 class="display-l">The personal compiler</h1> <p class="lede">A language with no syntax, only logic. Tagged lines that compile to working Python.</p> <div class="meta"> <span class="numeral">written <b>29 Nov 2026</b></span> <span class="kets"><span class="q-ket q-tone-muted"><span class="q-ket-bar" aria-hidden="true"></span><span class="q-ket-label">mental-model</span><svg class="q-ket-angle" viewBox="0 0 11 24" aria-hidden="true" focusable="false"><path d="M2.5 2.5 L8.5 12 L2.5 21.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="q-ket q-tone-muted"><span class="q-ket-bar" aria-hidden="true"></span><span class="q-ket-label">compiler</span><svg class="q-ket-angle" viewBox="0 0 11 24" aria-hidden="true" focusable="false"><path d="M2.5 2.5 L8.5 12 L2.5 21.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="q-ket q-tone-muted"><span class="q-ket-bar" aria-hidden="true"></span><span class="q-ket-label">ai</span><svg class="q-ket-angle" viewBox="0 0 11 24" aria-hidden="true" focusable="false"><path d="M2.5 2.5 L8.5 12 L2.5 21.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span> <a class="q-btn q-btn-plain q-btn-s" href="https://raw.githack.com/TheQMLGuy/TheQMLGuy.github.io/preview-redesign/knowledge-base/index.html">back to the Knowledge Base</a> </div> </section> <article class="prose"> <p><strong>Version 0.4.</strong> This page is the source of truth. The compiler only does what is written here.
+When my thinking changes, I change this page, not the compiler.</p>
+<p>In the examples, the boxes on the left are the line’s tags. They are <strong>not</strong> something I type
+in the line. They are attached to the line, like labels on a jar.</p>
+<h2 id="the-idea">The idea</h2>
+<p>I write in the shapes I naturally think in. A compiler, itself built from this page, turns each
+line into a Python file that does the work. For example, one line sends a message to ChatGPT
+through its API and keeps the reply.</p>
+<h2 id="the-rules">The rules</h2>
+<h3 id="rule-1-one-line-is-one-thought">Rule 1: One line is one thought</h3>
+<p>Each line I write is one complete instruction.</p>
+<h3 id="rule-2-every-line-has-at-least-one-tag-the-only-required-piece">Rule 2: Every line has at least one tag (the only required piece)</h3>
+<p>A tag is a property of the line, not part of its words.
+It says what world the line belongs to, and decides which vocabulary and
+which defaults apply to the words in it.
+The words can be left out entirely. The tag can’t.</p>
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[ai] │                                   → message chatgpt "hello how are you"</span></span></code></pre>
+<h3 id="rule-3-a-line-can-carry-several-tags-and-a-tag-can-cover-several-lines">Rule 3: A line can carry several tags, and a tag can cover several lines</h3>
+<p>Each tag on a line brings its own vocabulary and its own defaults.
+Tagging a stretch of lines at once is the same as tagging each of those lines.</p>
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[ai][table] │                          → message chatgpt "hello how are you",</span></span>
+<span class="line"><span>                                          then keep the reply in a pandas table</span></span></code></pre>
+<h3 id="rule-4-tags-combine-what-one-tag-makes-the-next-one-takes">Rule 4: Tags combine. What one tag makes, the next one takes</h3>
+<p>Some tags <strong>make</strong> something (ai makes a reply).
+Some tags <strong>keep</strong> or <strong>shape</strong> something (table keeps what it is given).
+On a line with both, the result of the maker flows into the keeper.
+The compiler joins them by what they make and take, not by the order I attached them.</p>
+<h3 id="rule-5-logic-not-syntax">Rule 5: Logic, not syntax</h3>
+<p>Order does not matter. The compiler finds each piece by <strong>what it is</strong>, not <strong>where it sits</strong>.
+These are all the same instruction:</p>
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[ai] │ message chatgpt "how are you"</span></span>
+<span class="line"><span>[ai] │ chatgpt "how are you" message</span></span>
+<span class="line"><span>[ai] │ message to chatgpt: "how are you"</span></span></code></pre>
+<h3 id="rule-6-text-lives-inside-double-quotes">Rule 6: Text lives inside double quotes</h3>
+<p>Whatever is inside <code>"..."</code> is taken exactly as written, never interpreted.
+So known words inside quotes are safe:</p>
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[ai] │ message chatgpt "summarize this message"     → text = summarize this message</span></span></code></pre>
+<h3 id="rule-7-every-other-word-is-looked-up-in-the-lines-tags-vocabularies">Rule 7: Every other word is looked up in the line’s tags’ vocabularies</h3>
+<p>A word outside quotes is either:</p>
+<ul>
+<li>something listed in the vocabulary of one of the line’s tags</li>
+<li>a filler word I ignore (like <code>to</code>, <code>:</code>) so I can write naturally</li>
+</ul>
+<h3 id="rule-8-missing-pieces-fall-back-to-the-tags-defaults">Rule 8: Missing pieces fall back to the tags’ defaults</h3>
+<p>Defaults exist so I can say more with fewer words.</p>
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[ai] │ "what is a compiler"              → message chatgpt "what is a compiler"</span></span></code></pre>
+<h3 id="rule-9-two-models-the-message-goes-to-both">Rule 9: Two models: the message goes to both</h3>
+<p>Every model on the line gets the same text.</p>
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[ai] │ chatgpt claude "how are you"      → chatgpt answers, claude answers</span></span></code></pre>
+<h3 id="rule-10-two-quoted-texts-are-answered-one-by-one-in-order">Rule 10: Two quoted texts are answered one by one, in order</h3>
+<p>The AI answers the first text, then the second, as one conversation
+(so the second can build on the first answer).</p>
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[ai] │ "what is a compiler" "now explain it to a 5 year old"</span></span></code></pre>
+<p>Rules 9 and 10 combine: each model gets every text, in order.</p>
+<h2 id="tags">Tags</h2>
+<h3 id="ai-makes-a-reply">ai: makes a reply</h3>
+<p>Talking to AI models.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>action types</strong></td>
+<td><code>message</code>: send the text to the model and get the reply</td>
+</tr>
+<tr>
+<td><strong>models</strong></td>
+<td><code>chatgpt</code>: OpenAI</td>
+</tr>
+<tr>
+<td><strong>defaults</strong></td>
+<td>action type <code>message</code>, model <code>chatgpt</code>, text <code>"hello how are you"</code></td>
+</tr>
+<tr>
+<td><strong>makes</strong></td>
+<td>the reply, plus which model said it and to which text</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="table-keeps-things">table: keeps things</h3>
+<p>Keeping results in a pandas table.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>defaults</strong></td>
+<td>columns <code>model | text | reply</code>, one row per answer</td>
+</tr>
+<tr>
+<td><strong>where</strong></td>
+<td>one shared <code>table.csv</code>. Every run adds rows, nothing is overwritten</td>
+</tr>
+<tr>
+<td><strong>takes</strong></td>
+<td>whatever the other tags on the line make</td>
+</tr>
+</tbody>
+</table></div>
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[ai][table] │ chatgpt claude "what is a compiler"</span></span></code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>model</th>
+<th>text</th>
+<th>reply</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>chatgpt</td>
+<td>what is a compiler</td>
+<td>…</td>
+</tr>
+<tr>
+<td>claude</td>
+<td>what is a compiler</td>
+<td>…</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="filler-words-ignored-under-every-tag">Filler words (ignored under every tag)</h3>
+<p><code>to</code>, <code>:</code></p>
+<h2 id="where-i-write">Where I write</h2>
+<p>I write in my Margin editor. Each block is one line of thought, and its tags are
+properties of the block. Margin hands the compiler (tags, words) pairs.</p>
+<h2 id="decisions-and-how-i-got-to-them">Decisions, and how I got to them</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision</th>
+<th>Instead of</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>The language is free of syntax: pieces are found by what they are</td>
+<td>fixed patterns like <code>action_type to model: action</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Free text goes inside double quotes</td>
+<td>guessing which words are the text</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Missing pieces use defaults</td>
+<td>errors for missing pieces</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Two models: both answer. Two texts: answered in order</td>
+<td>errors</td>
+</tr>
+<tr>
+<td>5</td>
+<td>The required piece is a <strong>tag</strong> (context), not the text</td>
+<td>requiring text on every line</td>
+</tr>
+<tr>
+<td>6</td>
+<td>The tag is a property of the line, not a word in it</td>
+<td>typing <code>ai</code> or <code>#ai</code> inside the line</td>
+</tr>
+<tr>
+<td>7</td>
+<td>I write in Margin</td>
+<td>a plain text file</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Many tags per line, tags span lines, tags combine by make/take</td>
+<td>one tag per line</td>
+</tr>
+<tr>
+<td>9</td>
+<td>table defaults to <code>model, text, reply</code>, saved to one shared file</td>
+<td>screen only, or one file per page</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="not-decided-yet">Not decided yet</h2>
+<ul>
+<li>How Margin saves a block’s tags inside the <code>.md</code> file so they survive reopening</li>
+<li>If two tags on one line both know the same word, which one it belongs to</li>
+<li>Two models: side by side (at the same time), or one after the other?</li>
+<li>Two texts: one conversation (my current reading), or each a fresh question?</li>
+</ul> </article>  </div> </div> <footer class="site-foot"> <div class="page"> <img class="seal" src="https://raw.githack.com/TheQMLGuy/TheQMLGuy.github.io/preview-redesign/codex/favicon.svg" alt="TheQMLGuy seal" width="64" height="64"> <div> <span class="sig">Divyansh</span> <p class="ui-s">Written by hand. The debates are written by AI and directed by me. <a href="https://github.com/TheQMLGuy/theqmlguy.github.io">Source on GitHub</a>.</p> </div> <div class="verbs"> <a class="q-btn q-btn-ghost q-btn-s" href="https://raw.githack.com/TheQMLGuy/TheQMLGuy.github.io/preview-redesign/knowledge-base/index.html">read</a><a class="q-btn q-btn-ghost q-btn-s" href="https://raw.githack.com/TheQMLGuy/TheQMLGuy.github.io/preview-redesign/knowledge-base/debates/index.html" data-astro-reload>argue</a><a class="q-btn q-btn-ghost q-btn-s" href="https://raw.githack.com/TheQMLGuy/TheQMLGuy.github.io/preview-redesign/My-Experiments-with-Logic-gates/index.html" data-astro-reload>play</a><a class="q-btn q-btn-ghost q-btn-s" href="https://raw.githack.com/TheQMLGuy/TheQMLGuy.github.io/preview-redesign/my-notebook/index.html" data-astro-reload>browse</a> </div> </div> </footer> <div class="portal" id="portal" aria-hidden="true"><svg class="portal-mark" viewBox="-42.4 -172.8 299.7 209.5" aria-hidden="true" focusable="false"><rect x="-35.6" y="-166.0" width="27.0" height="196.0" rx="13.5" fill="currentColor"/><path d="M73.2 -142.0Q89.60000000000001 -142.0 103.05000000000001 -136.85000000000002Q116.5 -131.70000000000002 126.2 -122.30000000000001Q135.9 -112.9 141.15 -99.80000000000001Q146.4 -86.7 146.4 -70.9Q146.4 -54.6 141.4 -41.150000000000006Q136.4 -27.700000000000003 127.15 -18.1Q117.9 -8.5 105.10000000000001 -3.25Q92.30000000000001 2.0 76.60000000000001 2.0Q59.5 2.0 45.95 -3.0Q32.4 -8.0 22.85 -17.450000000000003Q13.3 -26.900000000000002 8.350000000000001 -40.35Q3.4000000000000004 -53.800000000000004 3.4000000000000004 -70.8Q3.4000000000000004 -86.4 8.55 -99.45Q13.700000000000001 -112.5 23.000000000000004 -122.0Q32.300000000000004 -131.5 45.10000000000001 -136.75Q57.900000000000006 -142.0 73.2 -142.0ZM105.4 -39.900000000000006Q105.4 -54.800000000000004 103.15 -69.30000000000001Q100.9 -83.80000000000001 96.9 -96.55000000000001Q92.9 -109.30000000000001 87.75 -119.10000000000001Q82.60000000000001 -128.9 76.65 -134.45Q70.7 -140.0 64.60000000000001 -140.0Q58.2 -140.0 53.650000000000006 -135.65Q49.1 -131.3 46.75 -122.80000000000001Q44.400000000000006 -114.30000000000001 44.400000000000006 -101.9Q44.400000000000006 -86.7 46.650000000000006 -71.85Q48.900000000000006 -57.0 52.85000000000001 -44.05Q56.800000000000004 -31.1 62.0 -21.200000000000003Q67.2 -11.3 73.1 -5.65Q79.0 0.0 85.2 0.0Q92.0 0.0 96.5 -4.2Q101.0 -8.4 103.2 -17.25Q105.4 -26.1 105.4 -39.900000000000006ZM80.2 -38.7Q80.10000000000001 -39.300000000000004 80.30000000000001 -39.75Q80.5 -40.2 80.80000000000001 -40.300000000000004Q81.2 -40.400000000000006 81.5 -39.95Q81.80000000000001 -39.5 81.9 -38.800000000000004Q85.5 -22.6 89.80000000000001 -12.600000000000001Q94.10000000000001 -2.6 99.70000000000002 2.6500000000000004Q105.30000000000001 7.9 112.55000000000001 9.8Q119.80000000000001 11.700000000000001 129.3 11.700000000000001Q135.3 11.700000000000001 138.75 11.100000000000001Q142.20000000000002 10.5 144.15 9.350000000000001Q146.1 8.200000000000001 147.0 6.9Q147.5 6.1000000000000005 148.10000000000002 5.9Q148.70000000000002 5.7 149.1 6.0Q149.6 6.300000000000001 149.6 6.950000000000001Q149.6 7.6000000000000005 148.9 8.700000000000001L137.70000000000002 27.8Q136.4 30.0 133.8 31.2Q131.20000000000002 32.4 127.30000000000001 32.4Q118.9 32.4 112.0 28.75Q105.10000000000001 25.1 99.4 16.8Q93.7 8.5 89.0 -5.15Q84.30000000000001 -18.8 80.2 -38.7Z" fill="currentColor"/><path d="M175.1 -152.5 L237.1 -68.0 L175.1 16.5" fill="none" stroke="currentColor" stroke-width="27.0" stroke-linecap="round" stroke-linejoin="round"/></svg></div> <script type="module" src="https://raw.githack.com/TheQMLGuy/TheQMLGuy.github.io/preview-redesign/_astro/Base.astro_astro_type_script_index_0_lang.CuwY-jKQ.js"></script> </body> </html>

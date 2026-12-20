@@ -338,7 +338,7 @@ Flat memory at inference | 3 | 2 | 0 ~ cache grows | 3!
 Zero-shot on new series | 0 | 0 | 2 | 3! ~ TiRex
 State tracking | 2 | 2 | 1 | 3!
 Survives a tuned linear baseline | 2 | 2 | 1 ~ DLinear | 2
-caption: Filled dots: how well the camp fits the need. Green: the row winner. No camp wins every row.
+caption: Filled dots: how well the camp fits the need. Gold: the row winner. No camp wins every row.
 :::
 
 ::: decide

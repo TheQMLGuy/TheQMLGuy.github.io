@@ -292,7 +292,7 @@ Quality per unit of compute at 8B | 2 | 2 | 3! ~ won all 12 tasks
 Long-context quality | 2 | 1 | 3! ~ 23 tasks, matched or beat
 Mature kernels and tooling | 3! | 1 | 2
 Tracking state step by step | 1 ~ same class | 1 ~ illusion of state | 1
-caption: Filled dots: how well the camp's approach fits the need. Green: the camp that wins that row. No camp wins every row; the last row has no winner at all.
+caption: Filled dots: how well the camp's approach fits the need. Gold: the camp that wins that row. No camp wins every row; the last row has no winner at all.
 :::
 
 ::: decide

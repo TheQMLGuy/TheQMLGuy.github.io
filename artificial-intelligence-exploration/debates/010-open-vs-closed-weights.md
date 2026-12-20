@@ -292,7 +292,7 @@ Independent safety research | 2 ~ weights only | 1 ~ access by invitation | 3!
 Reproduce and audit training | 0 | 0 | 3!
 Freedom from vendor lock-in | 2 ~ licence can change | 0 | 3!
 Competition and many builders | 3! | 1 | 2
-caption: Filled dots: how well the camp's position serves the need. Green: the camp that wins the row. No camp wins every row.
+caption: Filled dots: how well the camp's position serves the need. Gold: the camp that wins the row. No camp wins every row.
 :::
 
 ::: decide

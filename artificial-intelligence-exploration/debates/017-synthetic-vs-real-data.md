@@ -271,7 +271,7 @@ Survive many generations of training | 2 | 1 ~ without a verifier | 3!
 Scale past the human data supply | 0 | 3! | 2 ~ needs real base
 Cheap to produce | 1 ~ licensing, crawling | 3! | 2
 Trust the provenance | 3! | 1 | 2
-caption: Filled dots: how well the camp's position fits the need. Green: the camp that wins that row. No camp wins every row.
+caption: Filled dots: how well the camp's position fits the need. Gold: the camp that wins that row. No camp wins every row.
 :::
 
 ::: decide

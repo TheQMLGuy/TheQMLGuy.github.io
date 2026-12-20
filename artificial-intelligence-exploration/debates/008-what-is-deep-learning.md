@@ -292,7 +292,7 @@ Why generalisation can arrive late | 0 | 0 | 3!
 Why fitting random labels doesn't stop generalising | 0 | 1 | 2!
 Why chain of thought helps | 3! ~ depth in time | 1 | 2
 Explaining emergence | 1 | 2 ~ if mirage | 2
-caption: Filled dots: how well the camp explains the result. Green: the camp that wins the row. No camp wins every row, and some rows nobody wins well.
+caption: Filled dots: how well the camp explains the result. Gold: the camp that wins the row. No camp wins every row, and some rows nobody wins well.
 :::
 
 ::: flow

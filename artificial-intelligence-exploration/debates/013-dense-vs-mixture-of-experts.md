@@ -296,7 +296,7 @@ Knowledge capacity for the compute | 1 | 2 | 3! ~ a trillion parameters
 Few experts, little cross-GPU traffic | 2 | 3! ~ 8 experts | 1 ~ all-to-all
 Cheap per token at large scale | 0 | 2 | 3!
 Experts you can interpret | 0 | 1 ~ syntax, not topic | 2 ~ shared plus routed
-caption: Filled dots: how well the camp's approach fits the need. Green: the camp that wins that row. No camp wins every row.
+caption: Filled dots: how well the camp's approach fits the need. Gold: the camp that wins that row. No camp wins every row.
 :::
 
 ::: decide

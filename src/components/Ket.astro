@@ -1,0 +1,7 @@
+---
+// A tag written as a quantum state: |tag⟩.
+import { CHEVRON } from './ds-icons';
+interface Props { tone?: 'ink' | 'gilt' | 'muted' }
+const { tone = 'muted' } = Astro.props;
+---
+<span class={`q-ket q-tone-${tone}`}><span class="q-ket-bar" aria-hidden="true"></span><span class="q-ket-label"><slot /></span><svg class="q-ket-angle" viewBox="0 0 11 24" aria-hidden="true" focusable="false" set:html={CHEVRON} /></span>

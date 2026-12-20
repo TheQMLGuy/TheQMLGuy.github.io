@@ -1,81 +1,63 @@
-/* The debates in the TheQMLGuy design system.
-   Loaded after each debate page's own styles (tools/page-head.html + tools/visuals.py):
-   first the page's variables are bound to the three inks, then the system's components
-   are applied to the page's own parts. Three inks only: Tyrian-black, pearl, electrum gold. */
-html:root, html[data-theme] {
-  --paper: var(--ground);
-  --paper-2: var(--ground-raised);
-  --s-ink: var(--ink);
-  --text: var(--ink);
-  --dim: var(--ink-muted);
-  --rule: var(--line);
-  --rule-strong: var(--edge);
-  --accent: var(--gilt-ink);        /* links, numbers, drop caps: things you act on or count */
-  --accent-2: var(--ink-muted);     /* section labels and cross-references */
-  --accent-soft: var(--gilt-wash);
-  --mark: var(--ink-wash);          /* highlighted claims: the reason */
-  --serif: var(--font-serif);
-  --display: var(--font-display);
-  --mono: var(--font-mono);
+/* The AI debates in the TheQMLGuy design system. Loaded after codex.css, site.css and the page's
+   visual-block styles (tools/visuals.py). Navigation, hero, Tiles and footer come from site.css;
+   this file sets the debate's reading column and its parts. Three inks only. */
+
+/* ---------- the reading column ---------- */
+.debate { max-width: 760px; margin: 0 auto; padding: var(--space-4) 0 var(--space-6); font-family: var(--font-serif); font-size: 19px; line-height: 1.62; font-variation-settings: 'opsz' 14; color: var(--ink); }
+.debate p { margin: 0 0 1.2em; }
+.debate strong { font-weight: 640; }
+.debate em { font-style: italic; }
+.debate a { color: var(--gilt-ink); }
+.debate code { font-family: var(--font-mono); font-size: 0.84em; background: var(--ground-sunk); color: var(--ink); padding: 1px 5px; border-radius: var(--radius-1); }
+.debate mark { color: inherit; padding: 0 0.12em; border-radius: 2px; background: linear-gradient(transparent 34%, var(--ink-wash) 34%, var(--ink-wash) 92%, transparent 92%); }
+.debate .lead { font-size: 22px; line-height: 1.45; font-weight: 380; font-variation-settings: 'opsz' 24; color: var(--ink); }
+.debate > .lead:first-of-type { margin-top: 0; }
+
+/* section heads: a raised numeral chip, then the heading in Fraunces */
+.debate h2.dsec { display: flex; align-items: baseline; gap: var(--space-3); margin: var(--space-9) 0 var(--space-5); font-family: var(--font-display); font-size: 32px; line-height: 1.1; font-weight: 720; letter-spacing: -0.01em; font-variation-settings: 'opsz' 48; color: var(--ink); text-wrap: balance; }
+.debate h2.dsec:first-child { margin-top: var(--space-5); }
+.debate h2.dsec .num { flex: none; font: 700 15px/1 var(--font-mono); color: var(--ink-muted); padding: 6px 8px; border: var(--stroke-edge) solid var(--edge); border-radius: var(--radius-1); background: var(--ground-raised); box-shadow: var(--extrude-1); transform: translateY(-4px); }
+.debate h3 { font-family: var(--font-display); font-size: 19px; line-height: 1.3; font-weight: 680; font-variation-settings: 'opsz' 20; margin: var(--space-6) 0 var(--space-2); }
+
+/* evidence tables: the WorkedTable frame, wider than the text */
+.debate .tablewrap { overflow-x: auto; margin: var(--space-6) calc(-1 * var(--space-7)); border: var(--stroke-edge) solid var(--edge); border-radius: var(--radius-2); box-shadow: var(--extrude-2); background: var(--ground-raised); }
+.debate table { border-collapse: collapse; width: 100%; min-width: 520px; font: 440 15px/22px var(--font-sans); font-variant-numeric: tabular-nums; }
+.debate thead th { font: 720 13px/18px var(--font-sans); color: var(--ink); background: var(--ground-sunk); text-align: left; vertical-align: bottom; padding: var(--space-3) var(--space-4); border-bottom: var(--stroke-edge) solid var(--edge); }
+.debate tbody td { padding: 8px var(--space-4); border-top: var(--stroke-hair) solid var(--line); vertical-align: top; }
+.debate th + th, .debate td + td { border-left: var(--stroke-hair) solid var(--line); }
+.debate tbody tr:first-child td { border-top: 0; }
+.debate tbody tr:hover td { background: var(--gilt-wash); }
+.debate td.prop { font-weight: 640; width: 34%; }
+
+/* Callouts inside the column (tangents, cross-debate notes) */
+.debate .q-callout { max-width: none; margin: var(--space-7) 0 var(--space-6); }
+.debate .q-callout-body ul { margin: 0; padding-left: 1.2em; }
+.debate .q-callout-body li + li { margin-top: var(--space-2); }
+.debate .q-callout-body li::marker { color: var(--ink-muted); }
+
+/* open forks: two-column Tiles, each a fork id ket and an open state */
+.debate .forks { margin: var(--space-5) calc(-1 * var(--space-7)) 0; }
+.debate .forks .q-tile-kicker { justify-content: space-between; text-transform: none; letter-spacing: 0; }
+.debate .forks .q-tile-title { font-size: 20px; }
+.debate .forks .q-tile-body { font-family: var(--font-sans); }
+
+/* further down the rabbit hole: one Tile per group */
+.rabbit { padding-top: var(--space-8); }
+.rabbit .q-tile-body { margin: 0; padding-left: 1.1em; }
+.rabbit .q-tile-body li { margin-bottom: var(--space-2); }
+.rabbit .q-tile-body li::marker { color: var(--ink-muted); }
+.rabbit .q-tile-body em { color: var(--ink); }
+
+/* before / next */
+.pager { margin-top: var(--space-8); }
+.hero .label a { color: inherit; text-decoration: none; border-bottom: var(--stroke-hair) solid var(--edge); }
+.hero .label a:hover { color: var(--gilt-ink); }
+
+/* the debates index: how a debate works, as three Tiles */
+.how .q-tile-figure { color: var(--gilt-ink); }
+
+@media (max-width: 900px) {
+  .debate { font-size: 18px; }
+  .debate .tablewrap, .debate .forks { margin-left: 0; margin-right: 0; }
+  .debate h2.dsec { font-size: 26px; }
 }
-body { background-image: none; font-variation-settings: 'opsz' 14; }
-::selection { background: var(--gilt-wash); color: var(--ink); }
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-
-/* brand + theme switch */
-.codex-bar { position: fixed; top: 12px; right: 16px; z-index: 60; background: var(--ground); padding: 4px 6px; border-radius: var(--radius-arch); }
-.masthead__row { padding-right: 150px; border-bottom: var(--stroke-edge) solid var(--edge); }
-.masthead__brand { display: flex; align-items: center; gap: 12px; }
-.masthead__brand .q-brand { display: inline-flex; color: var(--gilt-ink); text-decoration: none; }
-.masthead__brand .q-brand svg { height: 20px; width: auto; }
-.masthead__brand .q-brand-sep { color: var(--ink-faint); font-weight: 400; }
-.masthead__brand > span:last-child { color: var(--gilt-ink); margin-left: -12px; }
-h1.title, .hero h1 { font-weight: 850; font-variation-settings: 'opsz' 144; }
-h2 { font-weight: 720; font-variation-settings: 'opsz' 48; }
-.kicker { color: var(--ink-muted); }
-.kicker::before { background: var(--gilt-ink); height: 2px; }
-a { text-decoration-color: var(--gilt-ink); }
-
-/* editor notes: the scribe's marginalia (MarginNote), written in gold */
-.ed { font-family: var(--font-note); font-size: 15px; line-height: 1.4; font-weight: 560; color: var(--gilt-ink); border-left: 0; padding: 0; }
-.ed::before { content: 'editor  '; font: 720 11px/14px var(--font-sans); letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-muted); }
-
-/* framing boxes: a definition Callout, pearl tab */
-.framing { border: var(--stroke-edge) solid var(--edge); border-radius: var(--radius-2); background: var(--ground-raised); padding-top: 32px; }
-.framing__label { top: -14px; padding: 4px 10px; background: var(--ink); color: var(--on-ink); border: var(--stroke-edge) solid var(--edge); border-radius: var(--radius-1); box-shadow: var(--extrude-1); font: 720 11px/14px var(--font-sans); letter-spacing: 0.09em; }
-
-/* tangents: an intuition Callout, outlined gold tab (not a coloured left border) */
-.wow { position: relative; border: var(--stroke-edge) solid var(--edge); border-left-width: var(--stroke-edge); border-radius: var(--radius-2); background: var(--ground-raised); padding: 30px 22px 16px; margin: 38px 0 34px; }
-.wow__label { position: absolute; top: -13px; left: 18px; margin: 0; padding: 3px 10px; background: var(--ground); color: var(--gilt-ink); border: var(--stroke-edge) solid var(--edge); border-radius: var(--radius-1); font: 720 11px/14px var(--font-sans); letter-spacing: 0.09em; }
-
-/* the status stamp: superposed (open, not yet measured), still slightly crooked */
-.stamp { color: var(--ink); border: var(--stroke-edge) solid var(--ink-muted); background: var(--ink-wash); box-shadow: var(--extrude-1); border-radius: var(--radius-1); }
-
-/* evidence tables: the WorkedTable frame */
-.tablewrap { border: var(--stroke-edge) solid var(--edge); border-radius: var(--radius-2); box-shadow: var(--extrude-2); background: var(--ground-raised); }
-thead th { background: var(--ground-sunk); border-bottom: var(--stroke-edge) solid var(--edge); color: var(--ink); font-family: var(--font-sans); letter-spacing: 0.06em; }
-tbody tr:hover { background: var(--gilt-wash); }
-.tag { border-radius: var(--radius-1); border-width: var(--stroke-edge); font-weight: 600; }
-
-/* open forks: each fork id is a gold ket you could press */
-.forks .fid { font-family: var(--font-mono); font-weight: 700; color: var(--on-gilt); background: var(--gilt); border-radius: var(--radius-1); padding: 1px 7px; box-shadow: var(--extrude-1); }
-
-/* cross-debate notes: a relation Callout (outlined muted tab) */
-.cross { position: relative; margin: 44px 0 34px; padding: 30px 26px 18px; background: var(--ground-raised); border: var(--stroke-edge) solid var(--edge); border-radius: var(--radius-2); }
-.cross .framing__label { position: absolute; background: var(--ground); color: var(--ink-muted); left: 22px; box-shadow: none; }
-.cross ul { margin: 0; padding-left: 1.2em; }
-.cross li + li { margin-top: 0.6em; }
-
-/* index: each debate is a raised block you press */
-.list { border-top: var(--stroke-hair) solid var(--line); }
-.entry { background: var(--ground-raised); border: var(--stroke-edge) solid var(--edge); border-radius: var(--radius-2); box-shadow: var(--extrude-2); padding: 26px 28px; margin-bottom: var(--space-6); transition: transform var(--dur-press) var(--ease-press), box-shadow var(--dur-press) var(--ease-press); }
-.entry:hover { padding-left: 28px; transform: translate(-2px, -2px); box-shadow: var(--extrude-2), 5px 5px 0 var(--edge-side), 6px 6px 0 var(--edge-side); }
-.entry:active { transform: translate(2px, 2px); box-shadow: var(--extrude-1); }
-.entry__num { font-family: var(--font-mono); font-weight: 700; color: var(--gilt-ink); }
-.entry__meta .st { color: var(--state-open); border: 0; background: var(--ink-wash); border-radius: var(--radius-1); font-weight: 700; }
-.entry__meta .go { color: var(--gilt-ink); font-weight: 700; }
-
-@media (max-width: 760px) {
-  .masthead__row { padding-right: 0; padding-top: 44px; }
-}
-@media print { .codex-bar { display: none; } }

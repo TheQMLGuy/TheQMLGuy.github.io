@@ -3,9 +3,10 @@ import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import { url } from '../lib/url';
 import Mark from '../components/Mark.astro';
-import ThemeSwitch from '../components/ThemeSwitch.astro';
-interface Props { title: string; description?: string; section?: 'home' | 'kb' }
-const { title, description = 'TheQMLGuy: a world, not a portfolio.', section } = Astro.props;
+import SiteNav from '../components/SiteNav.astro';
+import SiteFoot from '../components/SiteFoot.astro';
+interface Props { title: string; description?: string; active?: string; reading?: boolean }
+const { title, description = 'TheQMLGuy: a world, not a portfolio.', active, reading = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="en" data-theme="dark">
@@ -18,8 +19,9 @@ const { title, description = 'TheQMLGuy: a world, not a portfolio.', section } =
     <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
     <link rel="preload" href={url('codex/fonts/FrauncesCodex-Variable.woff2')} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={url('codex/fonts/RecursiveSans-Variable.woff2')} as="font" type="font/woff2" crossorigin />
-    <!-- The TheQMLGuy codex design system: three inks (Tyrian-black, pearl, gold), fonts, components. -->
+    <!-- The TheQMLGuy design system: three inks (Tyrian-black, pearl, electrum gold), fonts, components, then the site layer. -->
     <link rel="stylesheet" href={url('codex/codex.css')} />
+    <link rel="stylesheet" href={url('codex/site.css')} />
     <script is:inline>
       // Paint in the visitor's theme from the first frame: Codex (dark) unless they chose Vellum (light).
       (function () {
@@ -33,32 +35,15 @@ const { title, description = 'TheQMLGuy: a world, not a portfolio.', section } =
     </script>
     <ClientRouter />
   </head>
-  <body>
-    <ThemeSwitch />
-
-    <div class="wrap">
-      <header class="masthead">
-        <div class="masthead__row">
-          <a class="masthead__brand" href={url()} data-portal={url()} data-tone="night"><Mark /><span class="brand-name">TheQMLGuy</span></a>
-          <div class="masthead__tag">Divyansh Tripathi<br>AI engineering</div>
-        </div>
-        <nav class="masthead__sub" aria-label="Site">
-          <span>
-            <a href={url()} aria-current={section === 'home' ? 'page' : undefined}>Home</a> &middot;
-            <a href={url('knowledge-base/')} aria-current={section === 'kb' ? 'page' : undefined}>Knowledge Base</a> &middot;
-            <a href={url('knowledge-base/debates/')} data-astro-reload>AI debates</a>
-          </span>
-          <span><a href="https://github.com/TheQMLGuy">GitHub</a></span>
-        </nav>
-      </header>
-
-      <slot />
-
-      <footer class="site">
-        <span>TheQMLGuy &middot; written by hand, debates written by AI and directed by me</span>
-        <span><a href="https://github.com/TheQMLGuy/theqmlguy.github.io">source on GitHub</a></span>
-      </footer>
+  <body class:list={{ 'is-reading': reading }}>
+    <a class="skip" href="#main">skip to the page</a>
+    <SiteNav active={active} />
+    <div class="sheet">
+      <div class="page" id="main">
+        <slot />
+      </div>
     </div>
+    <SiteFoot />
 
     <div class="portal" id="portal" aria-hidden="true"><Mark class="portal-mark" /></div>
     <script>

@@ -286,7 +286,7 @@ Shared prefixes, beams, samples | 3! | 0 | 0 | 1
 No retraining allowed | 3! | 3! | 0 | 3!
 Training speed | 0 | 3! | 1 | 0
 Low latency for one user | 0 | 2 | 1 | 1 ~ disaggregation
-caption: Filled dots: how much the camp's weapon helps that need. Green: the winner of the row. Speculative decoding, the fifth voice, would win the last row outright.
+caption: Filled dots: how much the camp's weapon helps that need. Gold: the winner of the row. Speculative decoding, the fifth voice, would win the last row outright.
 :::
 
 ::: flow

@@ -278,7 +278,7 @@ Best after multitask fine-tuning | 1 | 2 | 3! ~ Wang 2022
 Input and output of different kinds | 1 | 2 | 3! ~ translation
 Learns from every token | 2 ~ with ELECTRA | 3! | 2
 Cost per query | 3! | 1 | 2
-caption: Filled dots: how well the camp's design fits the need. Green: the camp that wins that row.
+caption: Filled dots: how well the camp's design fits the need. Gold: the camp that wins that row.
 :::
 
 ::: decide

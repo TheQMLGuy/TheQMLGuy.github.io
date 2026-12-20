@@ -315,7 +315,7 @@ Cheap per call | 3! | 2 | 2 | 1 ~ less with caching
 Easy to update | 1 ~ retrain | 2 ~ re-index | 3! ~ change the server | 3! ~ edit the prompt
 Questions about the whole corpus | 0 | 1 | 1 | 3! ~ if it fits
 Safe with untrusted input | 3! | 1 ~ injection | 1 ~ trifecta | 1 ~ injection
-caption: Filled dots: how well the camp's approach fits the need. Green: the camp that wins that row. No camp wins every row.
+caption: Filled dots: how well the camp's approach fits the need. Gold: the camp that wins that row. No camp wins every row.
 :::
 
 ::: flow

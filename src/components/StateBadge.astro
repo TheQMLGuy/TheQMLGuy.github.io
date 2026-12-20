@@ -1,0 +1,7 @@
+---
+// A state, told apart by glyph, word and treatment, never by a fourth colour.
+import { STATE_ICONS, STATE_WORDS } from './ds-icons';
+interface Props { state?: 'ok' | 'warn' | 'fault' | 'open'; title?: string }
+const { state = 'open', title } = Astro.props;
+---
+<span class={`q-state q-state-${state}`} title={title}><svg class="q-state-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={STATE_ICONS[state]} /><span><slot>{STATE_WORDS[state]}</slot></span></span>

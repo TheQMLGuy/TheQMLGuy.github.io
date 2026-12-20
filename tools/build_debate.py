@@ -1,7 +1,7 @@
-"""Render a debate markdown file into a page matching the existing debate template."""
+"""Render a debate markdown file into a page in the TheQMLGuy design system (VerbNav, hero, Tiles, Callouts)."""
 import html, re, sys, datetime
 from visuals import BLOCKS, CSS, points
-from codex_parts import MARK, SWITCH, LAYER
+from codex_parts import LAYER, nav, FOOT, glyph, state, ket, arrow
 
 def inline(t):
     t = html.escape(t, quote=False)
@@ -40,13 +40,13 @@ def build(md_path, template_path, prev, nxt, out_path):
         if heading.startswith('Further down the rabbit hole'):
             groups = re.split(r'\n\*\*([^*]+)\*\*\n', '\n' + rest)
             intro = groups[0].strip()
-            parts = ['<section class="rabbit">', '    <h2>Further down the rabbit hole</h2>', f'    <p>{inline(intro)}</p>']
+            parts = ['<section class="rabbit">', f'    <div class="section-head"><h2 class="heading-1">Further down the rabbit hole</h2><span class="ui-s">{inline(intro)}</span></div>', '    <ul class="tiles">']
             for i in range(1, len(groups), 2):
                 items = [x[2:] for x in groups[i+1].strip().split('\n') if x.startswith('- ')]
-                parts.append(f'\n    <div class="rabbit__group">\n      <h3>{inline(groups[i])}</h3>\n      <ul>')
-                parts += [f'        <li>{inline(it)}</li>' for it in items]
-                parts.append('      </ul>\n    </div>')
-            parts.append('  </section>')
+                parts.append(f'      <li class="q-tile q-tile-raised"><div class="q-tile-kicker">{glyph("relationship")}<span>{inline(groups[i])}</span></div>\n        <ul class="q-tile-body">')
+                parts += [f'          <li>{inline(it)}</li>' for it in items]
+                parts.append('        </ul></li>')
+            parts.append('    </ul>\n  </section>')
             rabbit_html = '\n'.join(parts)
             continue
         if heading.startswith('Cross-debate notes'):
@@ -55,20 +55,21 @@ def build(md_path, template_path, prev, nxt, out_path):
             for p in paras:
                 mm = re.match(r'(Debate \d+)', p)
                 lis.append(f'      <li>{inline(p)}</li>' if not mm else f'      <li><strong>{mm.group(1)}</strong>{inline(p[len(mm.group(1)):])}</li>')
-            cross_html = '  <div class="cross">\n    <span class="framing__label">Cross-debate notes</span>\n    <ul>\n' + '\n'.join(lis) + '\n    </ul>\n  </div>'
+            cross_html = f'  <section class="q-callout q-callout-relation cross"><div class="q-callout-tab">{glyph("relationship", 14)}<span>Cross-debate notes</span></div>\n    <div class="q-callout-body"><ul>\n' + '\n'.join(lis) + '\n    </ul></div>\n  </section>'
             continue
         hm = re.match(r'(\d+)\. (.+)', heading)
         n, htext = int(hm.group(1)), hm.group(2)
         htext = htext.replace(' — ', ' &mdash; ')
         is_forks = htext.startswith('Open forks')
-        block = [f'  <h2><span class="num">{n:02d}</span>{inline(htext).replace("&amp;mdash;", "&mdash;")}</h2>']
+        block = [f'  <h2 class="dsec"><span class="num">{n:02d}</span><span>{inline(htext).replace("&amp;mdash;", "&mdash;")}</span></h2>']
         if is_forks:
-            block.append('  <p>Nothing below is decided. Each is a fork with a real trade-off, surfaced rather than guessed.</p>')
-            block.append('  <ul class="forks">')
+            block.append(f'  <p class="lead">Nothing below is decided. Each fork has a real trade-off, surfaced rather than guessed.</p>')
+            block.append('  <ul class="tiles tiles-2 forks">')
             for p in [p.strip() for p in rest.split('\n\n') if p.strip()]:
                 fm = re.match(r'\*\*(F\d+)\. ([^*]+)\*\*\s*(.*)', p, re.S)
                 if fm:
-                    block.append(f'    <li><span class="fid">{fm.group(1)}</span><span class="q">{inline(fm.group(2))}</span> {inline(fm.group(3))}</li>')
+                    body = f'<div class="q-tile-body">{inline(fm.group(3))}</div>' if fm.group(3).strip() else ''
+                    block.append(f'    <li class="q-tile q-tile-raised"><div class="q-tile-kicker">{ket(fm.group(1), "gilt")}{state("open", "open fork")}</div><h3 class="q-tile-title">{inline(fm.group(2))}</h3>{body}</li>')
             block.append('  </ul>')
             forks_html = '\n'.join(block)
             continue
@@ -90,73 +91,58 @@ def build(md_path, template_path, prev, nxt, out_path):
                 for r in cells[1:]:
                     tds = f'<td class="prop">{inline(r[0])}</td>' + ''.join(f'<td>{inline(c)}</td>' for c in r[1:])
                     trs.append(f'        <tr>{tds}</tr>')
-                block.append('  <div class="tablewrap">\n    <table>\n      <thead><tr>' + th + '</tr></thead>\n      <tbody>\n' + '\n'.join(trs) + '\n      </tbody>\n    </table>\n  </div>')
+                block.append('  <div class="tablewrap q-wt-scroll">\n    <table>\n      <thead><tr>' + th + '</tr></thead>\n      <tbody>\n' + '\n'.join(trs) + '\n      </tbody>\n    </table>\n  </div>')
             elif p.startswith('> Tangent:'):
-                block.append(f'  <div class="wow"><span class="wow__label">Tangent</span><p>{inline(p[len("> Tangent:"):].strip())}</p></div>')
+                block.append(f'  <section class="q-callout q-callout-intuition"><div class="q-callout-tab">{glyph("motivation", 14)}<span>Tangent</span></div><div class="q-callout-body"><p>{inline(p[len("> Tangent:"):].strip())}</p></div></section>')
             elif p.startswith('- '):
                 block.append(points(p, inline))
             else:
                 text = inline(' '.join(p.split('\n')))
                 if first and n == 0:
-                    block.append(f'  <p class="lead lead--drop">{text}</p>'); first = False
+                    block.append(f'  <p class="lead">{text}</p>'); first = False
                 else:
                     block.append(f'  <p>{text}</p>')
         out.append('\n'.join(block))
-    nav_prev = f'<a href="{prev[0]}">&larr; Debate {prev[1]}</a>'
-    nav = nav_prev + (f' &middot; <a href="{nxt[0]}">Next: Debate {nxt[1]} &rarr;</a>' if nxt else '')
-    page = head.replace(re.search(r'<title>.*?</title>', head).group(0), f'<title>Debate {num} &mdash; {html.escape(title)} &middot; artificial intelligence exploration</title>')
-    page += f'''
+    def pager_tile(target, label, verb):
+        if not target: return ''
+        name = 'All debates' if target[1] == 'index' else f'Debate {target[1]}'
+        return f'<a class="q-tile q-tile-raised is-link" href="{target[0]}"><div class="q-tile-kicker">{glyph("action")}<span>{label}</span></div><h3 class="q-tile-title">{name}</h3><div class="q-tile-meta"><span class="go">{verb} {arrow()}</span></div></a>'
+    pager = '<nav class="pager tiles tiles-2" aria-label="More debates">' + pager_tile(prev, 'Before this', 'go back') + pager_tile(nxt, 'Next', 'keep arguing') + '</nav>'
+    page = head.replace(re.search(r'<title>.*?</title>', head).group(0), f'<title>Debate {num}: {html.escape(title)} &middot; AI debates &middot; TheQMLGuy</title>')
+    page += f'''<meta name="description" content="{html.escape(deck)}">
 </head>
 <body>
+<a class="skip" href="#main">skip to the debate</a>
+{nav('argue')}
 
-<div class="codex-bar">{SWITCH}</div>
-
-<header class="masthead">
-  <div class="masthead__row">
-    <div class="masthead__brand"><a class="q-brand" href="/" aria-label="TheQMLGuy, home">{MARK}</a><span class="q-brand-sep">/</span>artificial intelligence exploration<span>.</span></div>
-    <div class="masthead__tag">Written by AI<br>Directed by a human</div>
-  </div>
-  <div class="masthead__sub">
-    <span><a href="index.html">All debates</a> &middot; Debate {num}</span>
-    <span>{nav}</span>
-  </div>
-</header>
-
-<div class="lede">
-  <div class="lede__inner">
-    <div class="kicker">Debate {num}</div>
-    <h1 class="title">{inline(title)}</h1>
-    <p class="deck">{inline(deck)}</p>
-    <div class="metaline">
-      <span>Status: <b>Open</b></span>
-      <span>Draft <b>{draft}</b></span>
-      <span>Opened <b>{opened}</b></span>
-      <span>Editor <b>{html.escape(meta["Editor"])}</b></span>
-      <span class="stamp">Draft &middot; Not settled</span>
+<div class="page" id="main">
+  <section class="hero">
+    <p class="label">{glyph("relationship")} <a href="index.html">AI debates</a> &middot; Debate {num} &middot; {html.escape(meta.get("Category", ""))}</p>
+    <h1 class="display-l">{inline(title)}</h1>
+    <p class="lede">{inline(deck)}</p>
+    <div class="meta">
+      {state("open", "open, not settled")}
+      <span class="numeral">draft <b>{draft}</b></span>
+      <span class="numeral">opened <b>{opened}</b></span>
+      <span class="numeral">editor <b>{html.escape(meta["Editor"])}</b></span>
+      <a class="q-btn q-btn-plain q-btn-s" href="index.html">all debates</a>
     </div>
-  </div>
-</div>
+  </section>
 
-<main>
-<article>
-{chr(10).join(out[:-0] if False else out)}
+  <article class="debate">
+{chr(10).join(out)}
 
 {cross_html}
 
 {forks_html}
+  </article>
 
 {rabbit_html}
-</article>
-</main>
 
-<footer>
-  <span>artificial intelligence exploration &middot; Issue {num} &middot; Draft {draft}</span>
-  <span>Direction set by the editor &middot; <a href="https://github.com/TheQMLGuy/theqmlguy.github.io/tree/main/artificial-intelligence-exploration">source on GitHub</a></span>
-</footer>
+  {pager}
+</div>
 
-<script>
-  function toggleTheme(){{ if (window.QMLTheme) window.QMLTheme.toggle(); }}
-</script>
+{FOOT}
 </body>
 </html>
 '''

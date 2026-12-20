@@ -288,7 +288,7 @@ Improves when the model improves | 3! | 1 | 2
 Easy to test and debug | 1 | 3! | 3
 Recovers from unexpected errors | 3! | 1 | 1
 Time to first working version | 2 | 1 | 3!
-caption: Filled dots: how well the camp's approach fits the need. Green: the camp that wins that row. No camp wins every row.
+caption: Filled dots: how well the camp's approach fits the need. Gold: the camp that wins that row. No camp wins every row.
 :::
 
 ::: decide

@@ -269,7 +269,7 @@ Editing and in-filling | 3! | 1 | 3 ~ any position
 Reversal and any-order tasks | 2 | 0 | 3!
 Learning from scarce data | 2 | 1 | 3! ~ Prabhudesai 2025
 Known scaling laws | 2 | 3! | 2
-caption: Filled dots: how well the camp's method fits the need. Green: the camp that wins that row.
+caption: Filled dots: how well the camp's method fits the need. Gold: the camp that wins that row.
 :::
 
 ::: decide

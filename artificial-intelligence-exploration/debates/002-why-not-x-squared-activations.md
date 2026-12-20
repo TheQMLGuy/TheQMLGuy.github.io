@@ -375,7 +375,7 @@ Survives many layers | 0 | 0 | 1 | 2 ~ dying units | 3!
 Keeps the sign of the input | 0 ~ x² | 3 | 1 | 2 | 3!
 Sparse outputs | 1 | 0 | 0 | 3! | 1
 Best Transformer feed-forward | 3 ~ bilinear core | 1 | 0 | 2 ~ ReGLU | 3! ~ SwiGLU
-caption: Filled dots: how well the camp's bend fits the need. Green: the row winner. No camp wins every row.
+caption: Filled dots: how well the camp's bend fits the need. Gold: the row winner. No camp wins every row.
 :::
 
 ::: flow

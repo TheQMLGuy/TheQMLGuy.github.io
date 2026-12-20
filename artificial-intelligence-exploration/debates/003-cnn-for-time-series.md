@@ -306,7 +306,7 @@ Fetch one exact distant point | 1 | 1 | 3! | 0
 Small, noisy series | 2 | 3! | 1 | 2
 Cost per series | 2 | 2 | 1 | 3!
 Handles regime shifts without help | 1 ~ needs RevIN | 2 | 2 | 1
-caption: Filled dots: how well the camp fits the need. Green: the row winner. No camp wins every row.
+caption: Filled dots: how well the camp fits the need. Gold: the row winner. No camp wins every row.
 :::
 
 ::: decide

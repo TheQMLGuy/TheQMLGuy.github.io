@@ -2,24 +2,30 @@
 import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import { url } from '../lib/url';
+import Mark from '../components/Mark.astro';
+import ThemeSwitch from '../components/ThemeSwitch.astro';
 interface Props { title: string; description?: string; section?: 'home' | 'kb' }
 const { title, description = 'TheQMLGuy: a world, not a portfolio.', section } = Astro.props;
 ---
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#19050f" />
     <title>{title}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <link rel="preload" href={url('codex/fonts/FrauncesCodex-Variable.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={url('codex/fonts/RecursiveSans-Variable.woff2')} as="font" type="font/woff2" crossorigin />
+    <!-- The TheQMLGuy codex design system: three inks (Tyrian-black, pearl, gold), fonts, components. -->
+    <link rel="stylesheet" href={url('codex/codex.css')} />
     <script is:inline>
+      // Paint in the visitor's theme from the first frame: Codex (dark) unless they chose Vellum (light).
       (function () {
         var apply = function () {
-          var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-          document.documentElement.setAttribute('data-theme', t);
+          var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+          document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
         };
         apply();
         document.addEventListener('astro:after-swap', apply);
@@ -28,15 +34,12 @@ const { title, description = 'TheQMLGuy: a world, not a portfolio.', section } =
     <ClientRouter />
   </head>
   <body>
-    <button class="toggle" type="button" aria-label="Toggle light and dark theme" data-theme-toggle>
-      <svg class="toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
-      <svg class="toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-    </button>
+    <ThemeSwitch />
 
     <div class="wrap">
       <header class="masthead">
         <div class="masthead__row">
-          <a class="masthead__brand" href={url()}>TheQMLGuy<span>.</span></a>
+          <a class="masthead__brand" href={url()} data-portal={url()} data-tone="night"><Mark /><span class="brand-name">TheQMLGuy</span></a>
           <div class="masthead__tag">Divyansh Tripathi<br>AI engineering</div>
         </div>
         <nav class="masthead__sub" aria-label="Site">
@@ -57,18 +60,12 @@ const { title, description = 'TheQMLGuy: a world, not a portfolio.', section } =
       </footer>
     </div>
 
-    <div class="portal" id="portal" aria-hidden="true"></div>
+    <div class="portal" id="portal" aria-hidden="true"><Mark class="portal-mark" /></div>
     <script>
       import { wirePortals } from '../scripts/portal';
-      const wireToggle = () => {
-        document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
-          const el = document.documentElement;
-          const next = el.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-          el.setAttribute('data-theme', next);
-          localStorage.setItem('theme', next);
-        });
-      };
-      document.addEventListener('astro:page-load', () => { wirePortals(); wireToggle(); });
+      import { wireTheme, apply } from '../scripts/theme';
+      document.addEventListener('astro:after-swap', () => apply());
+      document.addEventListener('astro:page-load', () => { wirePortals(); wireTheme(); });
     </script>
   </body>
 </html>

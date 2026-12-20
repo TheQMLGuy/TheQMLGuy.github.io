@@ -1,52 +1,33 @@
 /*
-  Design tokens: the "artificial intelligence exploration" editorial look,
-  used across the whole site. Paper and ink, Fraunces for display,
-  Newsreader for reading, IBM Plex Mono for labels.
-  Light is the default; [data-theme="dark"] on <html> switches.
+  The site's variable names, bound to the TheQMLGuy codex design system: three inks only,
+  Tyrian-black, pearl and gold. The tokens themselves (Codex = dark, the default; Vellum = light),
+  the fonts and the component classes come from public/codex/codex.css, loaded in Base.astro.
+  [data-theme="dark"] is Codex and [data-theme="light"] is Vellum. Change colours there, not here.
+  (Names that the codex already defines, such as --ink, are not redefined here.)
 */
 :root {
-  --paper: #f3efe6;
-  --paper-2: #faf7f0;
-  --ink: #221e18;
-  --text: #2b2620;
-  --dim: #6d6357;
-  --rule: rgba(34, 30, 24, .17);
-  --rule-strong: rgba(34, 30, 24, .4);
-  --accent: #9a3a24;
-  --accent-2: #395650;
-  --accent-soft: rgba(154, 58, 36, .08);
-  --mark: rgba(200, 168, 84, .28);
+  --paper: var(--ground);
+  --paper-2: var(--ground-raised);
+  --text: var(--ink);
+  --dim: var(--ink-muted);
+  --rule: var(--line);
+  --rule-strong: var(--edge);
+  --accent: var(--gilt-ink);
+  --accent-2: var(--ink-muted);
+  --accent-soft: var(--gilt-wash);
+  --mark: var(--ink-wash);
 
-  --serif: "Newsreader", Georgia, "Times New Roman", serif;
-  --display: "Fraunces", Georgia, serif;
-  --mono: "IBM Plex Mono", "SF Mono", Consolas, monospace;
+  --serif: var(--font-serif);
+  --display: var(--font-display);
+  --mono: var(--font-mono);
   --maxw: 1200px;
   --measure: 680px;
 
   /* Older names the rest of the site still reads. */
-  --bg: var(--paper);
-  --surface: var(--paper-2);
-  --ink-muted: var(--dim);
-  --link: var(--accent);
-  --portal: var(--ink);
-  --code-bg: var(--accent-soft);
-  --font-display: var(--display);
-  --font-body: var(--serif);
-  --font-mono: var(--mono);
-  --ease-portal: cubic-bezier(0.7, 0, 0.2, 1);
-  --dur-portal: 900ms;
-}
-
-[data-theme="dark"] {
-  --paper: #15120e;
-  --paper-2: #1c1813;
-  --ink: #efe8db;
-  --text: #e5ddce;
-  --dim: #a99e8d;
-  --rule: rgba(239, 232, 219, .16);
-  --rule-strong: rgba(239, 232, 219, .34);
-  --accent: #e0906c;
-  --accent-2: #84aaa0;
-  --accent-soft: rgba(224, 144, 108, .1);
-  --mark: rgba(200, 168, 84, .22);
+  --bg: var(--ground);
+  --surface: var(--ground-raised);
+  --link: var(--gilt-ink);
+  --portal: var(--gilt);
+  --code-bg: var(--ground-sunk);
+  --font-body: var(--font-serif);
 }

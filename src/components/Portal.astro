@@ -1,0 +1,18 @@
+---
+// A portal arch: the design system's Portal component as static markup.
+interface Props { world: string; verb: string; href: string; blurb?: string; tone?: 'gilt' | 'pearl' | 'night'; line?: string; external?: boolean; size?: 'm' | 's' }
+const { world, verb, href, blurb, tone = 'gilt', line, external = false, size = 'm' } = Astro.props;
+---
+<a class:list={['q-portal', `q-portal-${tone}`, { 'q-portal-s': size === 's' }]} href={href} data-portal={href} data-tone={tone} data-line={line} data-external={external ? '' : undefined} data-astro-reload={external ? '' : undefined} data-astro-prefetch={external ? 'false' : undefined}>
+  <span class="q-portal-arch">
+    <span class="q-portal-ring q-portal-ring-1" aria-hidden="true"></span>
+    <span class="q-portal-ring q-portal-ring-2" aria-hidden="true"></span>
+    <span class="q-portal-ring q-portal-ring-3" aria-hidden="true"></span>
+    <span class="q-portal-world">{world}</span>
+  </span>
+  <span class="q-portal-foot">
+    <span class="q-portal-verb">{verb}</span>
+    <svg class="q-portal-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </span>
+  {blurb && <span class="q-portal-blurb">{blurb}</span>}
+</a>

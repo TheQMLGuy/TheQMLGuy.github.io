@@ -1,0 +1,31 @@
+---
+// VerbNav: the design system's navigation. The brand, then one lowercase verb per world,
+// then the |0>/|1> QubitSwitch. The debate pages print the same markup (tools/codex_parts.py).
+import { actions } from './actions';
+import { url } from '../lib/url';
+import Mark from './Mark.astro';
+interface Props { active?: string }
+const { active } = Astro.props;
+---
+<header class="site-nav">
+  <nav class="q-nav" aria-label="Primary">
+    <a class="q-nav-brand" href={url()} data-portal={url()} data-tone="night" aria-label="TheQMLGuy, home">
+      <span class="q-mark"><Mark class="q-mark-svg" /><span class="q-mark-name">TheQMLGuy</span></span>
+    </a>
+    <ul class="q-nav-list">
+      {actions.map((a) => (
+        <li>
+          <a class:list={['q-nav-verb', { 'is-current': active === a.verb }]} href={url(a.href)} aria-current={active === a.verb ? 'page' : undefined} title={a.world} data-astro-reload={a.reload ? '' : undefined}>{a.verb}</a>
+        </li>
+      ))}
+    </ul>
+    <label class="q-qubit" title="Codex (dark) or Vellum (light)">
+      <button type="button" role="switch" aria-checked="false" class="q-qubit-track" data-codex-toggle aria-label="Vellum theme">
+        <span class="q-qubit-zero" aria-hidden="true">0</span>
+        <span class="q-qubit-one" aria-hidden="true">1</span>
+        <span class="q-qubit-knob" aria-hidden="true"></span>
+      </button>
+      <span class="q-qubit-label ui-s">vellum</span>
+    </label>
+  </nav>
+</header>

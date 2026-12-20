@@ -315,7 +315,7 @@ Recall of facts | 3! | 1 | 1
 Open-ended work with no right answer | 3! | 2 | 0 ~ no verifier
 Improve without retraining | 0 | 2 ~ think longer | 3!
 Auditable reasoning | 0 | 1 ~ not always faithful | 3! ~ every candidate scored
-caption: Filled dots: how well the camp's approach fits the need. Green: the camp that wins that row. No camp wins every row.
+caption: Filled dots: how well the camp's approach fits the need. Gold: the camp that wins that row. No camp wins every row.
 :::
 
 ::: decide

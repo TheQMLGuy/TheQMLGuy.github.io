@@ -1,404 +1,271 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}t=t==="light"?"light":"dark";document.documentElement.setAttribute("data-theme",t);})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Debate 017 &mdash; Can a model learn from its own outputs? Synthetic vs real data &middot; artificial intelligence exploration</title>
-<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<title>Debate 017: Can a model learn from its own outputs? Synthetic vs real data &middot; AI debates &middot; TheQMLGuy</title>
 <meta name="theme-color" content="#19050f">
-<script src="/codex/codex.js"></script>
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="preload" href="/codex/fonts/FrauncesCodex-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/codex/fonts/RecursiveSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<!-- The TheQMLGuy design system: tokens, fonts and components, the site layer, then the theme state. -->
 <link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="/codex/site.css">
+<script src="/codex/codex.js"></script>
 <style>
-  :root{ --paper: var(--ground); --paper-2: var(--ground); --s-ink: var(--ink); --text: var(--ink); --dim: var(--ink-muted); --rule: var(--line); --rule-strong: var(--line); --accent: var(--ink); --accent-2: var(--ink-muted); --accent-soft: color-mix(in srgb, var(--ink) 8%, transparent); --mark: color-mix(in srgb, var(--gilt-ink) 28%, transparent); --serif: var(--font-serif); --display: var(--font-serif); --mono: var(--font-mono); --maxw: 1200px; --measure: 680px; }
-  [data-theme="dark"]{  }
-  *{ box-sizing: border-box; }
-  body{ margin: 0; background-color: var(--paper); background-image: none; color: var(--text); font-family: var(--serif); font-size: 19px; line-height: 1.72; -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
-  .masthead{ max-width: var(--maxw); margin: 0 auto; padding: 22px 32px 0; }
-  .masthead__row{ display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding-bottom: 12px; padding-right: 58px; border-bottom: 2px solid var(--s-ink); }
-  .masthead__brand{ font-family: var(--display); font-weight: 900; font-size: 24px; letter-spacing: -.02em; color: var(--s-ink); }
-  .masthead__brand span{ color: var(--accent); }
-  .masthead__tag{ font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); text-align: right; }
-  .masthead__sub{ display: flex; justify-content: space-between; gap: 16px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); padding: 8px 0 0; }
-  .masthead__sub a{ color: var(--dim); text-decoration: none; border-bottom: 1px solid var(--rule); }
-  .masthead__sub a:hover{ color: var(--accent); border-color: var(--accent); }
 
-  .lede{ max-width: var(--maxw); margin: 0 auto; padding: 64px 32px 0; }
-  .lede__inner{ max-width: 900px; }
-  .kicker{ font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
-  .kicker::before{ content: ""; width: 34px; height: 1px; background: var(--accent); display: inline-block; }
-  h1.title{ font-family: var(--display); font-weight: 900; font-size: clamp(34px,5.4vw,62px); line-height: 1.03; letter-spacing: -.025em; color: var(--s-ink); margin: 0 0 24px; text-wrap: balance; }
-  .deck{ font-size: clamp(19px,2vw,23px); line-height: 1.5; font-style: italic; color: var(--dim); max-width: 48ch; margin: 0 0 34px; }
-  .metaline{ display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); border-top: 1px solid var(--rule); padding-top: 16px; }
-  .metaline b{ color: var(--text); font-weight: 500; }
-  .stamp{ margin-left: auto; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); border: 1.5px solid var(--accent); border-radius: var(--radius-1); padding: 5px 11px; transform: rotate(-2.2deg); opacity: .92; white-space: nowrap; }
-
-  main{ max-width: var(--maxw); margin: 0 auto; padding: 56px 32px 40px; }
-  article{ max-width: var(--measure); margin: 0 auto; position: relative; }
-  article p{ margin: 0 0 1.35em; }
-  .lead{ font-size: 1.1em; line-height: 1.62; color: var(--s-ink); }
-  .lead--drop::first-letter{ float: left; font-family: var(--display); font-weight: 900; font-size: 3.4em; line-height: .8; padding: 6px 12px 0 0; color: var(--accent); }
-  h2{ font-family: var(--display); font-weight: 600; font-size: clamp(25px,3.1vw,33px); line-height: 1.12; letter-spacing: -.015em; color: var(--s-ink); margin: 64px 0 20px; position: relative; text-wrap: balance; }
-  h2 .num{ position: absolute; left: -3.6rem; top: .15em; font-family: var(--mono); font-size: .62em; font-weight: 500; color: var(--accent); }
-  h3{ font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-2); margin: 40px 0 12px; }
-  strong{ color: var(--s-ink); font-weight: 600; }
-  a{ color: var(--accent); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
-
-  .framing{ border: 1px solid var(--rule-strong); background: var(--paper-2); padding: 26px 28px 22px; margin: 34px 0; position: relative; }
-  .framing__label{ position: absolute; top: -11px; left: 22px; background: var(--paper); padding: 0 10px; font-family: var(--mono); font-size: 10.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); }
-  .framing p:last-child{ margin-bottom: 0; }
-  .framing ol{ margin: 10px 0 0; padding-left: 1.4em; }
-  .framing li{ margin-bottom: 8px; }
-
-  .eq{ font-family: var(--mono); font-size: 15.5px; line-height: 1.9; text-align: center; background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--radius-1); padding: 18px 16px; margin: 26px 0; overflow-x: auto; color: var(--s-ink); }
-  .eq--lead{ border-left: 3px solid var(--accent); }
-  code{ font-family: var(--mono); font-size: .88em; background: var(--accent-soft); color: var(--accent); padding: 1px 5px; border-radius: var(--radius-1); }
-
-  .camps{ list-style: none; margin: 26px 0 34px; padding: 0; counter-reset: camp; border-top: 1px solid var(--rule); }
-  .camps li{ counter-increment: camp; position: relative; padding: 18px 0 18px 58px; border-bottom: 1px solid var(--rule); font-size: 1.02em; }
-  .camps li::before{ content: counter(camp,decimal-leading-zero); position: absolute; left: 0; top: 16px; font-family: var(--display); font-weight: 900; font-size: 26px; color: var(--accent); line-height: 1; }
-  .camps b{ display: block; font-family: var(--display); font-weight: 600; font-size: 1.06em; letter-spacing: -.01em; color: var(--s-ink); }
-
-  .tablewrap{ overflow-x: auto; border: 1px solid var(--rule-strong); background: var(--paper-2); margin: 30px 0; }
-  table{ border-collapse: collapse; width: 100%; min-width: 520px; font-size: 15px; line-height: 1.45; }
-  thead th{ font-family: var(--mono); font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); text-align: left; padding: 12px 14px; border-bottom: 1.5px solid var(--rule-strong); vertical-align: bottom; }
-  tbody td{ padding: 12px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
-  tbody tr:last-child td{ border-bottom: none; }
-  tbody tr:hover{ background: var(--accent-soft); }
-  td.prop{ font-weight: 600; color: var(--s-ink); width: 40%; }
-  td.c{ text-align: center; font-family: var(--mono); font-size: 13px; }
-  td.win{ color: var(--accent-2); font-weight: 600; }
-  .tcap{ font-family: var(--mono); font-size: 11px; color: var(--dim); letter-spacing: .04em; margin-top: -18px; margin-bottom: 30px; line-height: 1.5; }
-
-  .reading{ counter-reset: r; list-style: none; padding: 0; margin: 24px 0 34px; }
-  .reading li{ counter-increment: r; position: relative; padding: 0 0 20px 46px; }
-  .reading li::before{ content: counter(r); position: absolute; left: 0; top: 1px; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--accent); border: 1px solid var(--accent); border-radius: 50%; }
-
-  .pull{ margin: 44px 0; padding-left: 26px; border-left: 3px solid var(--accent); }
-  .pull p{ font-family: var(--display); font-weight: 400; font-size: clamp(22px,2.6vw,28px); line-height: 1.28; letter-spacing: -.01em; color: var(--s-ink); font-style: italic; margin: 0; }
-
-  .forks{ list-style: none; padding: 0; margin: 26px 0 20px; }
-  .forks li{ position: relative; padding: 16px 0 16px 34px; border-top: 1px solid var(--rule); }
-  .forks li:last-child{ border-bottom: 1px solid var(--rule); }
-  .forks li::before{ content: ""; position: absolute; left: 0; top: 20px; width: 14px; height: 14px; border: 1.5px solid var(--accent); border-radius: var(--radius-1); }
-  .forks .fid{ font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .1em; color: var(--accent); margin-right: 8px; }
-  .forks .q{ color: var(--s-ink); font-weight: 500; }
-  .forks .tr{ display: block; margin-top: 6px; font-size: .9em; color: var(--dim); font-style: italic; }
-
-  .cross{ border: 1px solid var(--rule-strong); background: var(--paper-2); padding: 24px 26px 8px; margin: 40px 0; position: relative; }
-  .cross .framing__label{ background: var(--paper); }
-  .cross ul{ list-style: none; padding: 0; margin: 0; }
-  .cross li{ position: relative; padding: 8px 0 12px 22px; font-size: .98em; border-top: 1px solid var(--rule); }
-  .cross li:first-child{ border-top: none; }
-  .cross li::before{ content: "\2014"; position: absolute; left: 0; top: 8px; color: var(--accent); }
-
-  .rabbit{ margin-top: 60px; border-top: 2px solid var(--s-ink); padding-top: 24px; }
-  .rabbit > h2{ font-size: 15px; margin: 0 0 10px; letter-spacing: .16em; text-transform: uppercase; font-family: var(--mono); font-weight: 600; color: var(--dim); }
-  .rabbit > p{ font-size: 15px; color: var(--dim); font-style: italic; margin-bottom: 6px; }
-  .rabbit__group{ margin: 30px 0 6px; }
-  .rabbit__group h3{ margin: 0 0 12px; }
-  .rabbit ul{ list-style: none; padding: 0; margin: 0; font-size: 15px; line-height: 1.55; }
-  .rabbit li{ position: relative; padding: 0 0 11px 22px; color: var(--dim); }
-  .rabbit li::before{ content: "\2192"; position: absolute; left: 0; top: 0; color: var(--accent); font-size: 13px; }
-  .rabbit li em{ color: var(--text); font-style: italic; }
-
-  footer{ max-width: var(--maxw); margin: 0 auto; padding: 34px 32px 70px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .05em; color: var(--dim); }
-  footer a{ color: var(--accent); }
-
-  .toggle{ position: fixed; top: 16px; right: 16px; z-index: 50; background: var(--paper-2); border: 1px solid var(--rule-strong); border-radius: 50%; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--dim); transition: color .15s ease, border-color .15s ease; }
-  .toggle:hover{ color: var(--accent); border-color: var(--accent); }
-  .toggle svg{ width: 18px; height: 18px; }
-  [data-theme="light"] .toggle__moon{ display: none; }
-  [data-theme="dark"] .toggle__sun{ display: none; }
-  mark{ background: var(--mark); color: inherit; padding: 0 3px; border-radius: var(--radius-1); }
-
-  @media (max-width:640px){ .masthead__tag{ display: none; } .masthead__sub span:last-child{ display: none; } }
-  @media (max-width:900px){
-    body{ font-size: 18px; }
-    h1.title{ font-size: clamp(30px,8vw,48px); }
-    .masthead,main,.lede,footer{ padding-left: 22px; padding-right: 22px; }
-    h2 .num{ position: static; display: block; margin-bottom: 6px; font-size: .72em; }
-    .tcap{ margin-top: -10px; }
-  }
-  @media (prefers-reduced-motion:reduce){ *{ animation: none!important; transition: none!important; } }
-  ::selection{ background: var(--accent); color: var(--paper); }
-  .wow{ border: 1px solid var(--rule-strong); border-left: 3px solid var(--accent); background: var(--paper-2); padding: 15px 20px 13px; margin: 30px 0 34px; font-size: .97em; line-height: 1.62; }
-  .wow__label{ display: block; font-family: var(--mono); font-size: 10.5px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
-  .wow p{ margin: 0; }
-
-  /* ---- visual blocks ---- */
-  .vis{margin:30px 0 30px; border:1px solid var(--rule-strong); background:var(--paper-2); padding:20px 20px 16px; position:relative;}
-  .vis__label{position:absolute; top:-11px; left:18px; background:var(--paper); padding:0 10px; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--accent);}
-  .vis__cap{font-family:var(--mono); font-size:11px; color:var(--dim); letter-spacing:.03em; line-height:1.5; margin:12px 0 0;}
-  .pts{list-style:none; margin:6px 0 26px; padding:0;}
+  /* ---- visual blocks, in the TheQMLGuy design system: three inks, gilded extrusions ----
+     Line art in pearl, connections as gold hairlines, the one important node as a pearl block,
+     numbers in Recursive Mono. No fourth colour, no gradients, no coloured left borders. */
+  .vis{margin:var(--space-7) 0 var(--space-6); border:var(--stroke-edge) solid var(--edge); border-radius:var(--radius-2); box-shadow:var(--extrude-2); background:var(--ground-raised); padding:var(--space-6) var(--space-5) var(--space-5); position:relative;}
+  .vis__label{position:absolute; top:-14px; left:var(--space-4); display:inline-flex; align-items:center; gap:6px; padding:4px 10px 4px 8px; background:var(--ground-raised); color:var(--ink); border:var(--stroke-edge) solid var(--edge); border-radius:var(--radius-1); box-shadow:var(--extrude-1); font:720 11px/14px var(--font-sans); letter-spacing:.09em; text-transform:uppercase;}
+  .vis__label .q-glyph{color:var(--gilt-ink);}
+  .vis__cap{font:500 13px/18px var(--font-sans); color:var(--ink-muted); margin:var(--space-4) 0 0;}
+  .pts{list-style:none; margin:var(--space-2) 0 var(--space-6); padding:0;}
   .pts li{position:relative; padding:5px 0 5px 22px; line-height:1.55;}
-  .pts > li::before{content:""; position:absolute; left:2px; top:15px; width:8px; height:8px; background:var(--accent); border-radius:1px; transform:rotate(45deg);}
-  .pts > li > b:first-child{color:var(--ink);}
-  .pts ul{list-style:none; margin:4px 0 2px; padding:0 0 0 2px; border-left:1px solid var(--rule-strong);}
-  .pts ul li{padding:3px 0 3px 18px; font-size:.93em; color:var(--text);}
-  .pts ul li::before{content:""; position:absolute; left:0; top:15px; width:10px; height:1px; background:var(--rule-strong);}
-  .pts ul ul li{font-size:.95em; color:var(--dim);}
-  /* flow */
-  .flow{display:flex; flex-wrap:wrap; align-items:stretch; gap:8px 0;}
+  .pts > li::before{content:""; position:absolute; left:3px; top:16px; width:7px; height:7px; border:var(--stroke-edge) solid var(--edge); border-radius:1px; transform:rotate(45deg);}
+  .pts > li > b:first-child{color:var(--ink); font-weight:640;}
+  .pts ul{list-style:none; margin:4px 0 2px; padding:0 0 0 2px; border-left:var(--stroke-hair) solid var(--edge);}
+  .pts ul li{padding:3px 0 3px 18px; font-size:.93em; color:var(--ink);}
+  .pts ul li::before{content:""; position:absolute; left:0; top:15px; width:10px; height:1px; background:var(--edge);}
+  .pts ul ul li{font-size:.95em; color:var(--ink-muted);}
+  /* flow: pearl boxes joined by gold hairline arrows; the highlighted step is the pearl block */
+  .flow{display:flex; flex-wrap:wrap; align-items:stretch; gap:var(--space-2) 0;}
+  .flow + .flow{margin-top:var(--space-3);}
   .flow__step{display:flex; align-items:center;}
-  .flow__box{border:1.5px solid var(--ink); background:var(--paper); padding:8px 12px; font-family:var(--mono); font-size:12.5px; line-height:1.35; color:var(--ink); max-width:170px; text-align:center;}
-  .flow__box small{display:block; font-family:var(--serif); font-size:12.5px; color:var(--dim); font-style:italic; margin-top:3px;}
-  .flow__box.hi{border-color:var(--accent); color:var(--accent); background:var(--accent-soft);}
-  .flow__arrow{font-family:var(--mono); color:var(--accent); padding:0 8px; font-size:18px;}
-  /* lanes */
-  .lanes{display:grid; gap:8px;}
-  .lane{display:grid; grid-template-columns:150px 1fr; border:1px solid var(--rule); background:var(--paper);}
-  .lane__name{font-family:var(--display); font-weight:600; font-size:17px; color:var(--paper); background:var(--ink); padding:12px 14px; display:flex; align-items:center;}
-  .lane:nth-child(2) .lane__name{background:var(--accent);} .lane:nth-child(3) .lane__name{background:var(--accent-2);} .lane:nth-child(4) .lane__name{background:var(--dim);}
+  .flow__box{border:var(--stroke-edge) solid var(--ink); border-radius:var(--radius-1); background:var(--ground); padding:8px 12px; font:600 13px/18px var(--font-sans); color:var(--ink); max-width:180px; text-align:center;}
+  .flow__box small{display:block; font:400 12px/16px var(--font-sans); color:var(--ink-muted); margin-top:3px;}
+  .flow__box.hi{background:var(--ink); color:var(--on-ink); border-color:var(--ink); box-shadow:var(--extrude-1);}
+  .flow__box.hi small{color:var(--on-ink); opacity:.8;}
+  .flow__arrow{font-family:var(--font-mono); color:var(--gilt-ink); padding:0 8px; font-size:18px;}
+  /* lanes: each band is a raised row; its name sits in a sunk well */
+  .lanes{display:grid; gap:var(--space-2);}
+  .lane{display:grid; grid-template-columns:160px 1fr; border:var(--stroke-hair) solid var(--line); border-radius:var(--radius-1); background:var(--ground); overflow:hidden;}
+  .lane__name{font-family:var(--font-display); font-weight:700; font-variation-settings:'opsz' 24; font-size:17px; line-height:1.2; color:var(--ink); background:var(--ground-sunk); padding:12px 14px; display:flex; align-items:center; border-right:var(--stroke-hair) solid var(--line);}
+  .lane:first-child .lane__name{background:var(--ink); color:var(--on-ink);}
   .lane__body{padding:10px 12px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
-  .chip{font-family:var(--mono); font-size:12px; border:1px solid var(--rule-strong); border-radius:2px; padding:3px 8px; color:var(--text); background:var(--paper-2);}
-  .lane__note{width:100%; font-size:14.5px; color:var(--dim); font-style:italic; margin-top:2px;}
-  /* matrix */
-  .matrix{width:100%; border-collapse:collapse; font-size:14.5px;}
-  .matrix th{font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); text-align:center; padding:8px 6px; border-bottom:1.5px solid var(--rule-strong); vertical-align:bottom;}
+  .chip{font:600 12px/16px var(--font-sans); border:var(--stroke-hair) solid var(--edge); border-radius:var(--radius-1); padding:3px 8px; color:var(--ink); background:var(--ground-raised);}
+  .lane__note{width:100%; font-size:14px; line-height:1.4; color:var(--ink-muted); margin-top:2px;}
+  /* matrix: fit dots; the best fit in the row is gilded */
+  .matrix{width:100%; border-collapse:collapse; font:440 14.5px/1.4 var(--font-sans); min-width:0;}
+  .matrix th{font:720 12px/16px var(--font-sans); color:var(--ink); text-align:center; padding:8px 6px; background:var(--ground-sunk); border-bottom:var(--stroke-edge) solid var(--edge); vertical-align:bottom; text-transform:none; letter-spacing:0;}
   .matrix th:first-child{text-align:left;}
-  .matrix td{padding:9px 6px; border-bottom:1px solid var(--rule); text-align:center;}
-  .matrix td:first-child{text-align:left; color:var(--ink); font-weight:500;}
-  .dots{display:inline-flex; gap:3px;} .dots i{width:10px; height:10px; border-radius:50%; border:1.5px solid var(--accent); display:inline-block;} .dots i.on{background:var(--accent);}
-  .dots.best i.on{background:var(--accent-2); border-color:var(--accent-2);} .dots.best i{border-color:var(--accent-2);}
-  .na{color:var(--dim); font-family:var(--mono);}
-  .matrix .note{display:block; font-size:11.5px; color:var(--dim); font-style:italic; line-height:1.3; margin-top:3px;}
-  /* bars */
-  .bars{display:grid; gap:10px;}
-  .bar{display:grid; grid-template-columns:minmax(120px,34%) 1fr; gap:12px; align-items:center;}
-  .bar__label{font-size:14.5px; color:var(--ink); line-height:1.3;}
-  .bar__label small{display:block; color:var(--dim); font-style:italic; font-size:12.5px;}
-  .bar__track{background:var(--accent-soft); height:24px; position:relative;}
-  .bar__fill{background:var(--accent); height:100%; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; min-width:fit-content;}
-  .bar__fill.alt{background:var(--accent-2);}
-  .bar__fill span{font-family:var(--mono); font-size:11.5px; color:var(--paper); font-weight:600; padding-left:6px; white-space:nowrap;}
-  /* stats */
-  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px;}
-  .stat{border-top:3px solid var(--accent); padding-top:8px;}
-  .stat b{display:block; font-family:var(--display); font-weight:900; font-size:clamp(30px,4vw,42px); line-height:1; color:var(--accent); letter-spacing:-.02em;}
-  .stat span{display:block; font-size:14px; line-height:1.35; color:var(--text); margin-top:6px;}
-  /* versus */
-  .versus{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px;}
-  .side{border:1px solid var(--rule-strong); background:var(--paper); padding:14px 16px;}
-  .side h4{margin:0 0 8px; font-family:var(--display); font-weight:600; font-size:19px; color:var(--ink);}
-  .side:nth-child(1) h4{color:var(--accent);} .side:nth-child(2) h4{color:var(--accent-2);}
+  .matrix td{padding:9px 6px; border-bottom:var(--stroke-hair) solid var(--line); text-align:center;}
+  .matrix td:first-child{text-align:left; color:var(--ink); font-weight:600;}
+  .matrix tbody tr:hover{background:var(--gilt-wash);}
+  .dots{display:inline-flex; gap:3px;} .dots i{width:10px; height:10px; border-radius:50%; border:var(--stroke-edge) solid var(--ink-muted); display:inline-block;} .dots i.on{background:var(--ink); border-color:var(--ink);}
+  .dots.best i{border-color:var(--gilt-ink);} .dots.best i.on{background:var(--gilt); border-color:var(--edge);}
+  .na{color:var(--ink-faint); font-family:var(--font-mono);}
+  .matrix .note{display:block; font-size:11.5px; color:var(--ink-muted); line-height:1.3; margin-top:3px;}
+  /* bars: a sunk track holding a pearl bar; the second series is the pearl wash */
+  .bars{display:grid; gap:var(--space-3);}
+  .bar{display:grid; grid-template-columns:minmax(120px,34%) 1fr; gap:var(--space-3); align-items:center;}
+  .bar__label{font:600 14px/1.3 var(--font-sans); color:var(--ink);}
+  .bar__label small{display:block; color:var(--ink-muted); font-weight:440; font-size:12.5px;}
+  .bar__track{background:var(--ground-sunk); box-shadow:var(--well); border-radius:var(--radius-1); height:26px; position:relative; overflow:hidden;}
+  .bar__fill{background:var(--ink); height:100%; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; min-width:fit-content; border-radius:var(--radius-1);}
+  .bar__fill.alt{background:var(--ink-wash);}
+  .bar__fill span{font:700 12px/1 var(--font-mono); color:var(--on-ink); padding-left:6px; white-space:nowrap;}
+  .bar__fill.alt span{color:var(--ink);}
+  /* stats: each number is a small Tile; the number is the point, so it is gold */
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:var(--space-4);}
+  .stat{border:var(--stroke-edge) solid var(--edge); border-radius:var(--radius-2); background:var(--ground); box-shadow:var(--extrude-1); padding:var(--space-4);}
+  .stat b{display:block; font-family:var(--font-mono); font-weight:700; font-size:clamp(28px,3.6vw,38px); line-height:1; color:var(--gilt-ink); letter-spacing:-.02em;}
+  .stat span{display:block; font-size:14px; line-height:1.35; color:var(--ink-muted); margin-top:var(--space-2);}
+  /* versus: two blocks; + and - are told apart by glyph, not colour */
+  .versus{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:var(--space-4);}
+  .side{border:var(--stroke-edge) solid var(--edge); border-radius:var(--radius-2); background:var(--ground); padding:var(--space-4);}
+  .side:first-child{background:var(--ink); color:var(--on-ink); border-color:var(--ink); box-shadow:var(--extrude-1);}
+  .side h4{margin:0 0 var(--space-2); font-family:var(--font-display); font-weight:700; font-variation-settings:'opsz' 24; font-size:19px; color:inherit;}
   .side ul{margin:0; padding:0; list-style:none;} .side li{position:relative; padding:4px 0 4px 18px; font-size:15px; line-height:1.45;}
-  .side li::before{content:"+"; position:absolute; left:0; top:4px; font-family:var(--mono); color:var(--accent-2); font-weight:600;}
-  .side li.con::before{content:"\2212"; color:var(--accent);}
-  /* timeline */
-  .tl{position:relative; padding-left:22px; border-left:2px solid var(--accent);}
-  .tl__item{position:relative; padding:0 0 14px;}
-  .tl__item::before{content:""; position:absolute; left:-29px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--paper); border:2px solid var(--accent);}
-  .tl__date{font-family:var(--mono); font-size:11.5px; font-weight:600; letter-spacing:.08em; color:var(--accent); text-transform:uppercase;}
+  .side li::before{content:"+"; position:absolute; left:0; top:4px; font-family:var(--font-mono); font-weight:700;}
+  .side li.con::before{content:"\2212";}
+  /* timeline: a gold hairline with dated stops */
+  .tl{position:relative; padding-left:22px; border-left:var(--stroke-edge) solid var(--edge);}
+  .tl__item{position:relative; padding:0 0 var(--space-4);}
+  .tl__item::before{content:""; position:absolute; left:-30px; top:6px; width:12px; height:12px; border-radius:50%; background:var(--ground-raised); border:var(--stroke-edge) solid var(--edge);}
+  .tl__date{font:700 12px/16px var(--font-mono); color:var(--gilt-ink);}
   .tl__text{font-size:15.5px; line-height:1.45;}
-  /* decision tree */
+  /* decision tree: the question is the pearl block; the answers end in raised results */
   .decide{font-size:15px;}
-  .decide .q{display:inline-block; border:1.5px solid var(--ink); background:var(--paper); padding:7px 12px; font-family:var(--display); font-weight:600; color:var(--ink); line-height:1.3;}
+  .decide .q{display:inline-block; border:var(--stroke-edge) solid var(--ink); border-radius:var(--radius-1); background:var(--ground); padding:7px 12px; font-family:var(--font-display); font-weight:700; font-variation-settings:'opsz' 20; color:var(--ink); line-height:1.3;}
+  .decide > .q{background:var(--ink); color:var(--on-ink); box-shadow:var(--extrude-1);}
   .decide ul{list-style:none; margin:0; padding:0 0 0 26px; position:relative;}
   .decide li{position:relative; padding:10px 0 0 20px;}
-  .decide li::before{content:""; position:absolute; left:0; top:0; bottom:0; border-left:1.5px solid var(--rule-strong);}
+  .decide li::before{content:""; position:absolute; left:0; top:0; bottom:0; border-left:var(--stroke-hair) solid var(--edge);}
   .decide li:last-child::before{bottom:auto; height:24px;}
-  .decide li::after{content:""; position:absolute; left:0; top:24px; width:16px; border-top:1.5px solid var(--rule-strong);}
-  .decide .a{font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); margin-right:8px;}
-  .decide .r{display:inline-block; background:var(--accent); color:var(--paper); padding:5px 10px; font-family:var(--mono); font-size:12.5px; font-weight:600;}
-  /* spectrum */
-  .spec{position:relative; padding:34px 0 10px;}
-  .spec__axis{height:4px; background:linear-gradient(90deg,var(--accent-2),var(--accent)); position:relative;}
-  .spec__ends{display:flex; justify-content:space-between; font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); margin-top:10px;}
-  .spec__pt{position:absolute; top:0; transform:translateX(-50%); text-align:center; font-size:12.5px; line-height:1.2; color:var(--ink); width:110px;}
-  .spec__pt::after{content:""; display:block; width:12px; height:12px; border-radius:50%; background:var(--paper); border:2.5px solid var(--ink); margin:5px auto 0;}
-  /* argue: one camp's speech */
-  .argue{margin:26px 0; max-width:92%; border:1.5px solid var(--ink); background:var(--paper); position:relative; padding:16px 18px 14px;}
-  .argue.right{margin-left:auto; border-color:var(--accent-2);}
-  .argue.left{border-color:var(--accent);}
-  .argue.mid{margin-left:auto; margin-right:auto; border-style:dashed; border-color:var(--dim);}
-  .argue__who{display:flex; justify-content:space-between; gap:10px; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; margin-bottom:6px;}
-  .argue.left .argue__who{color:var(--accent);} .argue.right .argue__who{color:var(--accent-2);} .argue.mid .argue__who{color:var(--dim);}
-  .argue__who em{font-style:normal; color:var(--dim); letter-spacing:.08em;}
-  .argue__claim{font-family:var(--display); font-weight:600; font-size:clamp(21px,2.6vw,27px); line-height:1.18; letter-spacing:-.01em; color:var(--ink); margin:0 0 10px;}
+  .decide li::after{content:""; position:absolute; left:0; top:24px; width:16px; border-top:var(--stroke-hair) solid var(--edge);}
+  .decide .a{font:720 11px/14px var(--font-sans); text-transform:uppercase; letter-spacing:.09em; color:var(--ink-muted); margin-right:8px;}
+  .decide .r{display:inline-block; background:var(--ground-raised); color:var(--ink); border:var(--stroke-edge) solid var(--edge); border-radius:var(--radius-1); box-shadow:var(--extrude-1); padding:4px 10px; font:700 13px/18px var(--font-sans);}
+  /* spectrum: a gold hairline axis, items placed on it */
+  .spec{position:relative; padding:44px 0 10px;}
+  .spec__axis{height:var(--stroke-edge); background:var(--edge); position:relative;}
+  .spec__ends{display:flex; justify-content:space-between; font:720 11px/14px var(--font-sans); letter-spacing:.09em; text-transform:uppercase; color:var(--ink-muted); margin-top:var(--space-3);}
+  .spec__pt{position:absolute; bottom:-7px; transform:translateX(-50%); text-align:center; font:600 12.5px/1.2 var(--font-sans); color:var(--ink); width:110px;}
+  .spec__pt::after{content:""; display:block; width:12px; height:12px; border-radius:50%; background:var(--ground); border:var(--stroke-edge) solid var(--ink); margin:5px auto 0;}
+  /* argue: one camp's speech card, a raised block with a gilded edge.
+     Left camp: raised. Right camp: the pearl block. Middle (the blur): a dashed edge. */
+  .argue{margin:var(--space-6) 0; max-width:88%; border:var(--stroke-edge) solid var(--edge); border-radius:var(--radius-2); box-shadow:var(--extrude-2); background:var(--ground-raised); position:relative; padding:var(--space-4) var(--space-5);}
+  .argue.right{margin-left:auto; background:var(--ink); color:var(--on-ink); border-color:var(--ink);}
+  .argue.mid{margin-left:auto; margin-right:auto; border-style:dashed; box-shadow:none; background:var(--ground);}
+  .argue__who{display:flex; justify-content:space-between; gap:10px; font:720 11px/14px var(--font-sans); letter-spacing:.09em; text-transform:uppercase; margin-bottom:var(--space-2); color:var(--gilt-ink);}
+  .argue.right .argue__who{color:var(--on-ink);}
+  .argue.mid .argue__who{color:var(--ink-muted);}
+  .argue__who em{font-style:normal; opacity:.75; letter-spacing:.06em;}
+  .argue__claim{font-family:var(--font-display); font-weight:720; font-variation-settings:'opsz' 30; font-size:clamp(20px,2.4vw,24px); line-height:1.2; color:inherit; margin:0 0 var(--space-2);}
   .argue ul{list-style:none; margin:0; padding:0;}
   .argue li{position:relative; padding:4px 0 4px 20px; font-size:15.5px; line-height:1.5;}
-  .argue li::before{content:"\203A"; position:absolute; left:2px; top:2px; font-family:var(--display); font-weight:900; color:var(--accent);}
-  .argue.right li::before{color:var(--accent-2);}
-  .argue__tail{position:absolute; bottom:-11px; left:28px; width:18px; height:18px; background:var(--paper); border-right:1.5px solid var(--accent); border-bottom:1.5px solid var(--accent); transform:rotate(45deg);}
-  .argue.right .argue__tail{left:auto; right:28px; border-color:var(--accent-2);}
+  .argue li::before{content:"\203A"; position:absolute; left:2px; top:2px; font-family:var(--font-display); font-weight:900; color:var(--gilt-ink);}
+  .argue.right li::before{color:inherit;}
+  .argue__tail{position:absolute; bottom:-10px; left:28px; width:16px; height:16px; background:inherit; border-right:var(--stroke-edge) solid var(--edge); border-bottom:var(--stroke-edge) solid var(--edge); transform:rotate(45deg);}
+  .argue.right .argue__tail{left:auto; right:28px; border-color:var(--ink);}
   .argue.mid .argue__tail{display:none;}
-  .round{display:flex; align-items:center; gap:14px; margin:46px 0 6px; font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--dim);}
-  .round::before,.round::after{content:""; flex:1; height:1px; background:var(--rule-strong);}
-  @media (max-width:640px){ .lane{grid-template-columns:1fr;} .bar{grid-template-columns:1fr; gap:4px;} .flow__arrow{transform:none;} .spec__pt{width:80px; font-size:11px;} }
+  .round{display:flex; align-items:center; gap:var(--space-3); margin:var(--space-8) 0 var(--space-2); font:720 11px/14px var(--font-sans); letter-spacing:.09em; text-transform:uppercase; color:var(--ink-muted);}
+  .round::before,.round::after{content:""; flex:1; height:var(--stroke-hair); background:var(--edge);}
+  @media (max-width:640px){ .lane{grid-template-columns:1fr;} .lane__name{border-right:0;} .bar{grid-template-columns:1fr; gap:4px;} .spec__pt{width:80px; font-size:11px;} .argue{max-width:100%;} }
 </style>
-<link rel="stylesheet" href="/codex/debates.css">
+<link rel="stylesheet" href="/codex/debates.css"><meta name="description" content="The internet&#x27;s human text is running out, and the machines have started writing their own textbooks. One camp says that road ends in collapse. Another says it already produced the best small models we have.">
 </head>
 <body>
+<a class="skip" href="#main">skip to the debate</a>
+<header class="site-nav"><nav class="q-nav" aria-label="Primary"><a class="q-nav-brand" href="/" aria-label="TheQMLGuy, home"><span class="q-mark"><svg class="q-mark-svg" viewBox="-42.4 -172.8 299.7 209.5" aria-hidden="true" focusable="false"><rect x="-35.6" y="-166.0" width="27.0" height="196.0" rx="13.5" fill="currentColor"/><path d="M73.2 -142.0Q89.60000000000001 -142.0 103.05000000000001 -136.85000000000002Q116.5 -131.70000000000002 126.2 -122.30000000000001Q135.9 -112.9 141.15 -99.80000000000001Q146.4 -86.7 146.4 -70.9Q146.4 -54.6 141.4 -41.150000000000006Q136.4 -27.700000000000003 127.15 -18.1Q117.9 -8.5 105.10000000000001 -3.25Q92.30000000000001 2.0 76.60000000000001 2.0Q59.5 2.0 45.95 -3.0Q32.4 -8.0 22.85 -17.450000000000003Q13.3 -26.900000000000002 8.350000000000001 -40.35Q3.4000000000000004 -53.800000000000004 3.4000000000000004 -70.8Q3.4000000000000004 -86.4 8.55 -99.45Q13.700000000000001 -112.5 23.000000000000004 -122.0Q32.300000000000004 -131.5 45.10000000000001 -136.75Q57.900000000000006 -142.0 73.2 -142.0ZM105.4 -39.900000000000006Q105.4 -54.800000000000004 103.15 -69.30000000000001Q100.9 -83.80000000000001 96.9 -96.55000000000001Q92.9 -109.30000000000001 87.75 -119.10000000000001Q82.60000000000001 -128.9 76.65 -134.45Q70.7 -140.0 64.60000000000001 -140.0Q58.2 -140.0 53.650000000000006 -135.65Q49.1 -131.3 46.75 -122.80000000000001Q44.400000000000006 -114.30000000000001 44.400000000000006 -101.9Q44.400000000000006 -86.7 46.650000000000006 -71.85Q48.900000000000006 -57.0 52.85000000000001 -44.05Q56.800000000000004 -31.1 62.0 -21.200000000000003Q67.2 -11.3 73.1 -5.65Q79.0 0.0 85.2 0.0Q92.0 0.0 96.5 -4.2Q101.0 -8.4 103.2 -17.25Q105.4 -26.1 105.4 -39.900000000000006ZM80.2 -38.7Q80.10000000000001 -39.300000000000004 80.30000000000001 -39.75Q80.5 -40.2 80.80000000000001 -40.300000000000004Q81.2 -40.400000000000006 81.5 -39.95Q81.80000000000001 -39.5 81.9 -38.800000000000004Q85.5 -22.6 89.80000000000001 -12.600000000000001Q94.10000000000001 -2.6 99.70000000000002 2.6500000000000004Q105.30000000000001 7.9 112.55000000000001 9.8Q119.80000000000001 11.700000000000001 129.3 11.700000000000001Q135.3 11.700000000000001 138.75 11.100000000000001Q142.20000000000002 10.5 144.15 9.350000000000001Q146.1 8.200000000000001 147.0 6.9Q147.5 6.1000000000000005 148.10000000000002 5.9Q148.70000000000002 5.7 149.1 6.0Q149.6 6.300000000000001 149.6 6.950000000000001Q149.6 7.6000000000000005 148.9 8.700000000000001L137.70000000000002 27.8Q136.4 30.0 133.8 31.2Q131.20000000000002 32.4 127.30000000000001 32.4Q118.9 32.4 112.0 28.75Q105.10000000000001 25.1 99.4 16.8Q93.7 8.5 89.0 -5.15Q84.30000000000001 -18.8 80.2 -38.7Z" fill="currentColor"/><path d="M175.1 -152.5 L237.1 -68.0 L175.1 16.5" fill="none" stroke="currentColor" stroke-width="27.0" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="q-mark-name">TheQMLGuy</span></span></a><ul class="q-nav-list"><li><a class="q-nav-verb" href="/knowledge-base/" title="Knowledge Base">read</a></li><li><a class="q-nav-verb is-current" href="/knowledge-base/debates/" title="AI Debates" aria-current="page">argue</a></li><li><a class="q-nav-verb" href="/My-Experiments-with-Logic-gates/" title="Logic Lab">play</a></li><li><a class="q-nav-verb" href="/my-notebook/" title="The Notebook">browse</a></li><li><a class="q-nav-verb" href="/Tools/" title="Tools">tinker</a></li><li><a class="q-nav-verb" href="/CodeForces-IDE/" title="CodeForces IDE">code</a></li></ul><label class="q-qubit" title="Codex (dark) or Vellum (light)"><button type="button" role="switch" aria-checked="false" class="q-qubit-track" data-codex-toggle aria-label="Vellum theme"><span class="q-qubit-zero" aria-hidden="true">0</span><span class="q-qubit-one" aria-hidden="true">1</span><span class="q-qubit-knob" aria-hidden="true"></span></button><span class="q-qubit-label ui-s">vellum</span></label></nav></header>
 
-<div class="codex-bar"><label class="q-qubit" title="Codex (dark) or Vellum (light)"><button type="button" role="switch" aria-checked="false" class="q-qubit-track" data-codex-toggle aria-label="Vellum theme"><span class="q-qubit-zero" aria-hidden="true">0</span><span class="q-qubit-one" aria-hidden="true">1</span><span class="q-qubit-knob" aria-hidden="true"></span></button><span class="q-qubit-label ui-s">vellum</span></label></div>
-
-<header class="masthead">
-  <div class="masthead__row">
-    <div class="masthead__brand"><a class="q-brand" href="/" aria-label="TheQMLGuy, home"><svg viewBox="-42.4 -172.8 299.7 209.5" aria-hidden="true" focusable="false"><rect x="-35.6" y="-166.0" width="27.0" height="196.0" rx="13.5" fill="currentColor"/><path d="M73.2 -142.0Q89.60000000000001 -142.0 103.05000000000001 -136.85000000000002Q116.5 -131.70000000000002 126.2 -122.30000000000001Q135.9 -112.9 141.15 -99.80000000000001Q146.4 -86.7 146.4 -70.9Q146.4 -54.6 141.4 -41.150000000000006Q136.4 -27.700000000000003 127.15 -18.1Q117.9 -8.5 105.10000000000001 -3.25Q92.30000000000001 2.0 76.60000000000001 2.0Q59.5 2.0 45.95 -3.0Q32.4 -8.0 22.85 -17.450000000000003Q13.3 -26.900000000000002 8.350000000000001 -40.35Q3.4000000000000004 -53.800000000000004 3.4000000000000004 -70.8Q3.4000000000000004 -86.4 8.55 -99.45Q13.700000000000001 -112.5 23.000000000000004 -122.0Q32.300000000000004 -131.5 45.10000000000001 -136.75Q57.900000000000006 -142.0 73.2 -142.0ZM105.4 -39.900000000000006Q105.4 -54.800000000000004 103.15 -69.30000000000001Q100.9 -83.80000000000001 96.9 -96.55000000000001Q92.9 -109.30000000000001 87.75 -119.10000000000001Q82.60000000000001 -128.9 76.65 -134.45Q70.7 -140.0 64.60000000000001 -140.0Q58.2 -140.0 53.650000000000006 -135.65Q49.1 -131.3 46.75 -122.80000000000001Q44.400000000000006 -114.30000000000001 44.400000000000006 -101.9Q44.400000000000006 -86.7 46.650000000000006 -71.85Q48.900000000000006 -57.0 52.85000000000001 -44.05Q56.800000000000004 -31.1 62.0 -21.200000000000003Q67.2 -11.3 73.1 -5.65Q79.0 0.0 85.2 0.0Q92.0 0.0 96.5 -4.2Q101.0 -8.4 103.2 -17.25Q105.4 -26.1 105.4 -39.900000000000006ZM80.2 -38.7Q80.10000000000001 -39.300000000000004 80.30000000000001 -39.75Q80.5 -40.2 80.80000000000001 -40.300000000000004Q81.2 -40.400000000000006 81.5 -39.95Q81.80000000000001 -39.5 81.9 -38.800000000000004Q85.5 -22.6 89.80000000000001 -12.600000000000001Q94.10000000000001 -2.6 99.70000000000002 2.6500000000000004Q105.30000000000001 7.9 112.55000000000001 9.8Q119.80000000000001 11.700000000000001 129.3 11.700000000000001Q135.3 11.700000000000001 138.75 11.100000000000001Q142.20000000000002 10.5 144.15 9.350000000000001Q146.1 8.200000000000001 147.0 6.9Q147.5 6.1000000000000005 148.10000000000002 5.9Q148.70000000000002 5.7 149.1 6.0Q149.6 6.300000000000001 149.6 6.950000000000001Q149.6 7.6000000000000005 148.9 8.700000000000001L137.70000000000002 27.8Q136.4 30.0 133.8 31.2Q131.20000000000002 32.4 127.30000000000001 32.4Q118.9 32.4 112.0 28.75Q105.10000000000001 25.1 99.4 16.8Q93.7 8.5 89.0 -5.15Q84.30000000000001 -18.8 80.2 -38.7Z" fill="currentColor"/><path d="M175.1 -152.5 L237.1 -68.0 L175.1 16.5" fill="none" stroke="currentColor" stroke-width="27.0" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="q-brand-sep">/</span>artificial intelligence exploration<span>.</span></div>
-    <div class="masthead__tag">Written by AI<br>Directed by a human</div>
-  </div>
-  <div class="masthead__sub">
-    <span><a href="/">TheQMLGuy</a> &middot; <a href="/knowledge-base/">Knowledge Base</a> &middot; <a href="index.html">All debates</a> &middot; Debate 017</span>
-    <span><a href="debate-016-sft-vs-rl.html">&larr; Debate 016</a> &middot; <a href="debate-018-quantised-big-vs-small.html">Next: Debate 018 &rarr;</a></span>
-  </div>
-</header>
-
-<div class="lede">
-  <div class="lede__inner">
-    <div class="kicker">Debate 017</div>
-    <h1 class="title">Can a model learn from its own outputs? Synthetic vs real data</h1>
-    <p class="deck">The internet's human text is running out, and the machines have started writing their own textbooks. One camp says that road ends in collapse. Another says it already produced the best small models we have.</p>
-    <div class="metaline">
-      <span>Status: <b>Open</b></span>
-      <span>Draft <b>0.1</b></span>
-      <span>Opened <b>19 Dec 2026</b></span>
-      <span>Editor <b>Divyansh Tripathi</b></span>
-      <span class="stamp">Draft &middot; Not settled</span>
+<div class="page" id="main">
+  <section class="hero">
+    <p class="label"><svg class="q-glyph" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="66" cy="190" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="190" cy="66" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 168 L168 88" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg> <a href="index.html">AI debates</a> &middot; Debate 017 &middot; Data</p>
+    <h1 class="display-l">Can a model learn from its own outputs? Synthetic vs real data</h1>
+    <p class="lede">The internet's human text is running out, and the machines have started writing their own textbooks. One camp says that road ends in collapse. Another says it already produced the best small models we have.</p>
+    <div class="meta">
+      <span class="q-state q-state-open"><svg class="q-state-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span>open, not settled</span></span>
+      <span class="numeral">draft <b>0.1</b></span>
+      <span class="numeral">opened <b>19 Dec 2026</b></span>
+      <span class="numeral">editor <b>Divyansh Tripathi</b></span>
+      <a class="q-btn q-btn-plain q-btn-s" href="index.html">all debates</a>
     </div>
-  </div>
-</div>
+  </section>
 
-<main>
-<article>
-  <h2><span class="num">00</span>The motion: can a model learn from what models wrote?</h2>
-  <figure class="vis"><span class="vis__label">The three camps</span>
+  <article class="debate">
+  <h2 class="dsec"><span class="num">00</span><span>The motion: can a model learn from what models wrote?</span></h2>
+  <figure class="vis"><span class="vis__label"><svg class="q-glyph" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true" focusable="false"><path d="M128 32 L211 80 L211 176 L128 224 L45 176 L45 80 Z M45 80 L128 128 L211 80 M128 128 L128 224" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The three camps</span></span>
 <div class="lanes"><div class="lane"><div class="lane__name">The Purists</div><div class="lane__body"><span class="chip">human text</span><span class="chip">curated corpora</span><span class="chip">licensing deals</span><span class="lane__note">"A copy of a copy loses detail. Only real data carries the tails."</span></div></div><div class="lane"><div class="lane__name">The Synthesizers</div><div class="lane__body"><span class="chip">textbook generation</span><span class="chip">self-instruct</span><span class="chip">distillation</span><span class="chip">verifiers</span><span class="lane__note">"Real data is noisy and finite. Write better data than the web ever had."</span></div></div><div class="lane"><div class="lane__name">The Accumulators</div><div class="lane__body"><span class="chip">keep every real token</span><span class="chip">add synthetic on top</span><span class="lane__note">"Collapse comes from throwing the real data away. So don't."</span></div></div></div>
   <p class="vis__cap">The first two camps argue about whether synthetic data poisons a model. The third says both are arguing about the wrong experiment.</p></figure>
   <ul class="pts"><li><b>What is at stake</b><ul><li>The stock of public human text is finite, and frontier training runs are approaching it</li><li>Every chat model today is partly trained on text another model wrote</li><li>If synthetic data degrades models, the next generation of AI has a ceiling built in</li></ul></li><li><b>The rules of this debate</b><ul><li>Every camp argues to win, with real papers</li><li>"Synthetic" here means text or examples produced by a model, then used to train a model</li></ul></li></ul>
-  <h2><span class="num">01</span>The weapons each camp brings</h2>
-  <figure class="vis"><span class="vis__label">The Purists' weapon</span>
+  <h2 class="dsec"><span class="num">01</span><span>The weapons each camp brings</span></h2>
+  <figure class="vis"><span class="vis__label"><svg class="q-glyph" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="66" cy="190" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="190" cy="66" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 168 L168 88" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The Purists' weapon</span></span>
 <div class="flow"><div class="flow__step"><div class="flow__box">Human writing<small>books, code, forums, papers</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Filter and deduplicate</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box hi">Train</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Model that saw the real distribution</div></div></div>
   </figure>
-  <figure class="vis"><span class="vis__label">The Synthesizers' weapon</span>
+  <figure class="vis"><span class="vis__label"><svg class="q-glyph" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="66" cy="190" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="190" cy="66" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 168 L168 88" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The Synthesizers' weapon</span></span>
 <div class="flow"><div class="flow__step"><div class="flow__box">Strong model<small>the teacher</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Generate textbooks, exercises, answers</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box"><em>Filter</em><small>verifier, tests, judge</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Train the student</div></div></div>
   </figure>
-  <figure class="vis"><span class="vis__label">The Accumulators' weapon</span>
+  <figure class="vis"><span class="vis__label"><svg class="q-glyph" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="66" cy="190" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="190" cy="66" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 168 L168 88" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The Accumulators' weapon</span></span>
 <div class="flow"><div class="flow__step"><div class="flow__box">Real data</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Model 1 writes data</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box"><em>Add it to the pile</em><small>keep all real data</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Model 2 trains on everything</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">Repeat</div></div></div>
   </figure>
   <ul class="pts"><li><b>Model collapse:</b> named by Shumailov and colleagues; published in <em>Nature</em> in July 2024<ul><li>Train a model on its own outputs, then the next model on that model's outputs, and so on</li><li>Rare events vanish first, then the outputs shrink toward a bland average</li></ul></li><li><b>Synthetic data:</b> Self-Instruct (Wang and colleagues, December 2022) and Phi-1 (Gunasekar and colleagues, June 2023) made it mainstream</li><li><b>Accumulation:</b> Gerstgrasser and colleagues (April 2024) asked what happens if you keep the old data instead of replacing it</li></ul>
-  <h2><span class="num">02</span>Round 1: opening statements</h2>
+  <h2 class="dsec"><span class="num">02</span><span>Round 1: opening statements</span></h2>
   <div class="argue left"><div class="argue__who"><span>The Purists</span></div><p class="argue__claim">Feed a model its own words and it forgets the world exists past the average.</p><ul><li>Shumailov and colleagues (<em>Nature</em>, 2024) fine-tuned OPT-125m on its own outputs, generation after generation, and quality fell each time</li><li>The tails go first: rare words, rare facts, minority styles. Then the outputs converge to something with almost no variance.</li><li>A prompt about medieval church towers drifted, by generation nine, into a list of jackrabbits</li><li>Real human data, they warn, will become more valuable as the web fills with model text</li></ul><span class="argue__tail"></span></div>
   <div class="argue right"><div class="argue__who"><span>The Synthesizers</span></div><p class="argue__claim">The web was never good training data. We can write better.</p><ul><li>Phi-1 (2023): 1.3B parameters, 6B tokens of filtered web plus 1B tokens of textbooks written by GPT-3.5, trained in 4 days on 8 GPUs</li><li>It scored 50.6% on HumanEval and 55.5% on MBPP, beating models many times its size</li><li>Self-Instruct (2022): GPT-3 taught itself to follow instructions from 175 hand-written seed tasks, a 33% absolute gain on Super-NaturalInstructions</li><li>NVIDIA's Nemotron-4 340B (June 2024): over 98% of its alignment data was synthetic</li></ul><span class="argue__tail"></span></div>
   <div class="argue left"><div class="argue__who"><span>The Accumulators</span></div><p class="argue__claim">Model collapse is real. It is also the result of an experiment nobody runs.</p><ul><li>The collapse studies replace each generation's data with the newest synthetic batch</li><li>Gerstgrasser and colleagues (2024): keep the real data and add synthetic on top, and collapse doesn't happen</li><li>They showed it for language models, diffusion models for molecules, and image autoencoders</li><li>In a linear model they proved the error stays under a fixed ceiling, however many generations you run</li></ul><span class="argue__tail"></span></div>
-  <figure class="vis"><span class="vis__label">The Purists' clock: how much human text is left</span>
+  <figure class="vis"><span class="vis__label"><svg class="q-glyph" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true" focusable="false"><path d="M40 184 A88 88 0 0 1 216 184" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M128 184 L178 120" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="128" cy="184" r="14" fill="currentColor"/></svg><span>The Purists' clock: how much human text is left</span></span>
 <div class="bars"><div class="bar"><div class="bar__label">Llama 3 training set<small>Meta, April 2024</small></div><div class="bar__track"><div class="bar__fill" style="width:5.0%"><span>about 15T</span></div></div></div><div class="bar"><div class="bar__label">Whole public human stock<small>90% range: 100T to 1,000T</small></div><div class="bar__track"><div class="bar__fill alt" style="width:100.0%"><span>about 300T</span></div></div></div></div>
   <p class="vis__cap">Villalobos and colleagues (Epoch AI, 2024). Effective stock of quality public human text, against one recent training run. Trillions of tokens.</p></figure>
   <ul class="pts"><li><b>Fully used between 2026 and 2032</b> (80% range), says the same paper<ul><li>Earlier if models are overtrained: at 5 times overtraining, by 2027</li><li>Llama 3 70B was overtrained by about 10 times, they note</li></ul></li></ul>
-  <h2><span class="num">03</span>Round 2: the attacks</h2>
+  <h2 class="dsec"><span class="num">03</span><span>Round 2: the attacks</span></h2>
   <div class="round">The Purists attack the Synthesizers</div>
   <div class="argue left"><div class="argue__who"><span>The Purists</span><em>&rarr; The Synthesizers</em></div><p class="argue__claim">A student can't learn what the teacher never knew. You are photocopying a ceiling.</p><ul><li>Every synthetic token is drawn from a model's distribution, which already underweights the rare</li><li>Alemohammad and colleagues (2023) named it model autophagy disorder (MAD): without enough fresh real data each generation, quality or diversity decays</li><li>Dohmatob and colleagues (2024): in their setting, as little as <strong>1%</strong> synthetic data in the mix still caused collapse, and more data didn't fix it</li></ul><span class="argue__tail"></span></div>
-  <figure class="vis"><span class="vis__label">What gets lost in the copy</span>
+  <figure class="vis"><span class="vis__label"><svg class="q-glyph" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="66" cy="190" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="190" cy="66" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 168 L168 88" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><span>What gets lost in the copy</span></span>
 <div class="versus"><div class="side"><h4>Real data</h4><ul><li class="">Contains rare facts and odd styles</li><li class="">Reflects how people actually write</li><li class="">Errors are human and varied</li><li class="con">Noisy, repetitive, finite</li></ul></div><div class="side"><h4>Synthetic data</h4><ul><li class="">Clean, on-topic, unlimited</li><li class="">Can target any skill on demand</li><li class="con">Inherits the teacher's blind spots</li><li class="con">Errors are systematic and repeat</li></ul></div></div>
   </figure>
   <div class="round">The Synthesizers hit back at the Purists</div>
   <div class="argue right"><div class="argue__who"><span>The Synthesizers</span><em>&rarr; The Purists</em></div><p class="argue__claim">The student already beat the teacher. Your ceiling has a hole in it.</p><ul><li>Phi-4 (Microsoft, December 2024): 14B parameters, synthetic data at every stage, and it "substantially surpasses its teacher model" GPT-4o on STEM questions</li><li>DeepSeek-R1 (January 2025) distilled its reasoning into small models using about 800,000 generated samples</li><li>The 7B student scored 55.5% on AIME 2024; GPT-4o scored 9.3%</li></ul><span class="argue__tail"></span></div>
-  <figure class="vis"><span class="vis__label">Distillation beats the giant it never trained on</span>
+  <figure class="vis"><span class="vis__label"><svg class="q-glyph" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true" focusable="false"><path d="M40 184 A88 88 0 0 1 216 184" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M128 184 L178 120" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="128" cy="184" r="14" fill="currentColor"/></svg><span>Distillation beats the giant it never trained on</span></span>
 <div class="bars"><div class="bar"><div class="bar__label">GPT-4o</div><div class="bar__track"><div class="bar__fill" style="width:12.8%"><span>9.3%</span></div></div></div><div class="bar"><div class="bar__label">R1 student, 1.5B</div><div class="bar__track"><div class="bar__fill alt" style="width:39.8%"><span>28.9%</span></div></div></div><div class="bar"><div class="bar__label">R1 student, 7B</div><div class="bar__track"><div class="bar__fill alt" style="width:76.4%"><span>55.5%</span></div></div></div><div class="bar"><div class="bar__label">R1 student, 14B</div><div class="bar__track"><div class="bar__fill alt" style="width:96.0%"><span>69.7%</span></div></div></div><div class="bar"><div class="bar__label">R1 student, 32B</div><div class="bar__track"><div class="bar__fill alt" style="width:100.0%"><span>72.6%</span></div></div></div></div>
   <p class="vis__cap">AIME 2024 maths, first-try accuracy. DeepSeek-R1 report, January 2025. Students trained only on R1's generated reasoning.</p></figure>
   <div class="round">The Accumulators attack both</div>
   <div class="argue mid"><div class="argue__who"><span>The Accumulators</span><em>&rarr; The Purists and the Synthesizers</em></div><p class="argue__claim">You are both arguing about the replace experiment. The world runs the accumulate experiment.</p><ul><li>Nobody deletes Wikipedia when they train the next model. Real data stays in the pile.</li><li>Under replacement, error grows with every generation. Under accumulation, it levels off.</li><li>So the Purists' collapse is avoidable and the Synthesizers' gains are safe, as long as the original data survives</li></ul><span class="argue__tail"></span></div>
-  <figure class="vis"><span class="vis__label">Where each experiment sits</span>
+  <figure class="vis"><span class="vis__label"><svg class="q-glyph" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true" focusable="false"><path d="M36 128 H112 M188 128 H220" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="150" cy="128" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 80 V176" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Where each experiment sits</span></span>
 <div class="spec"><div class="spec__axis"><div class="spec__pt" style="left:2.0%">Classic web pretraining</div><div class="spec__pt" style="left:14.0%">Phi-1 pretraining mix</div><div class="spec__pt" style="left:50.0%">Accumulate after a few rounds</div><div class="spec__pt" style="left:98.0%">Nemotron alignment set</div><div class="spec__pt" style="left:100.0%">Shumailov replace loop</div></div><div class="spec__ends"><span>All real data</span><span>All synthetic, real thrown away</span></div></div>
   <p class="vis__cap">Share of synthetic data. Phi-1 (1B of 7B tokens) and Nemotron (98%) are from their papers; the others are illustrative. The collapse results live at the far right.</p></figure>
-  <h2><span class="num">04</span>Round 3: rebuttals</h2>
+  <h2 class="dsec"><span class="num">04</span><span>Round 3: rebuttals</span></h2>
   <div class="argue left"><div class="argue__who"><span>The Purists</span></div><p class="argue__claim">Accumulation only works while there is real data to accumulate. That is the thing running out.</p><ul><li>Gerstgrasser's fix assumes the original data is kept and keeps its weight in the mix</li><li>As synthetic text floods the public web, the next crawl is no longer "real data"</li><li>And the strong collapse result says even a small synthetic share can bend the scaling curve</li></ul><span class="argue__tail"></span></div>
   <div class="argue right"><div class="argue__who"><span>The Synthesizers</span></div><p class="argue__claim">Collapse happens when nobody checks the outputs. Add a checker and the loop stops eating itself.</p><ul><li>Feng and colleagues (2024): verifiers, even imperfect ones, can pick out good synthetic samples and prevent collapse</li><li>In maths and code, a checker is free: run the tests, check the answer</li><li>AlphaGeometry (<em>Nature</em>, January 2024) trained on 100 million synthetic geometry proofs and solved 25 of 30 olympiad problems; the previous best system solved 10</li></ul><span class="argue__tail"></span></div>
-  <figure class="vis"><span class="vis__label">The Synthesizers' scorecard</span>
+  <figure class="vis"><span class="vis__label"><svg class="q-glyph" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true" focusable="false"><path d="M40 184 A88 88 0 0 1 216 184" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M128 184 L178 120" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="128" cy="184" r="14" fill="currentColor"/></svg><span>The Synthesizers' scorecard</span></span>
 <div class="stats"><div class="stat"><b>1.3B</b><span>Phi-1's size when it reached 50.6% on HumanEval</span></div><div class="stat"><b>98%</b><span>share of Nemotron-4 340B's alignment data that was synthetic</span></div><div class="stat"><b>100M</b><span>synthetic proofs behind AlphaGeometry</span></div><div class="stat"><b>25 of 30</b><span>olympiad geometry problems AlphaGeometry solved</span></div></div>
   </figure>
   <div class="argue left"><div class="argue__who"><span>The Accumulators</span></div><p class="argue__claim">The Purists' scarcity argument is a reason to hoard real data, not to fear synthetic data.</p><ul><li>Their own paper's result held across model sizes, architectures and settings</li><li>The practical rule is simple: never let synthetic data replace the real base; let it grow on top</li></ul><span class="argue__tail"></span></div>
-  <div class="wow"><span class="wow__label">Tangent</span><p>in the Shumailov experiments, keeping just 10% of the original human data in every generation was enough to make the decline much milder.</p></div>
-  <h2><span class="num">05</span>Round 4: the arguments that confuse everyone</h2>
+  <section class="q-callout q-callout-intuition"><div class="q-callout-tab"><svg class="q-glyph" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true" focusable="false"><path d="M128 28 C136 94 162 120 228 128 C162 136 136 162 128 228 C120 162 94 136 28 128 C94 120 120 94 128 28 Z" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tangent</span></div><div class="q-callout-body"><p>in the Shumailov experiments, keeping just 10% of the original human data in every generation was enough to make the decline much milder.</p></div></section>
+  <h2 class="dsec"><span class="num">05</span><span>Round 4: the arguments that confuse everyone</span></h2>
   <div class="argue mid"><div class="argue__who"><span>The blur between synthetic data and reinforcement learning</span></div><p class="argue__claim">Every reasoning model is already trained on its own outputs. That is what reinforcement learning is.</p><ul><li>STaR (Zelikman and colleagues, 2022): a model writes its own reasoning, keeps the chains that reach the right answer, and trains on them</li><li>Reinforcement learning with checkable rewards does the same thing at scale: sample, score, train on the winners</li><li>So the Synthesizers' verifier and the Purists' collapse loop are the same machine, with and without a filter</li></ul><span class="argue__tail"></span></div>
   <div class="argue mid"><div class="argue__who"><span>The blur between collapse and safety</span></div><p class="argue__claim">The two collapse results disagree on the number that matters.</p><ul><li>Gerstgrasser and colleagues: accumulating keeps error bounded, so some synthetic data is fine</li><li>Dohmatob and colleagues: in their regression setting, even 1% synthetic data can stall improvement</li><li>Both are careful theory plus experiments. Their settings differ, and nobody has mapped which one describes frontier training.</li></ul><span class="argue__tail"></span></div>
   <div class="argue mid"><div class="argue__who"><span>The blur between teacher and student</span></div><p class="argue__claim">If the student beats the teacher, where did the extra knowledge come from?</p><ul><li>Phi-4 beat GPT-4o on STEM questions while trained on data GPT-4o helped write</li><li>The answer the Phi-4 team gives is curation, filtering and post-training, which means the human choices around the data did work</li><li>So is synthetic data a model's knowledge, or a human's judgement passed through a model?</li></ul><span class="argue__tail"></span></div>
-  <figure class="vis"><span class="vis__label">Where the lines blurred</span>
+  <figure class="vis"><span class="vis__label"><svg class="q-glyph" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true" focusable="false"><path d="M128 32 L211 80 L211 176 L128 224 L45 176 L45 80 Z M45 80 L128 128 L211 80 M128 128 L128 224" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Where the lines blurred</span></span>
 <div class="lanes"><div class="lane"><div class="lane__name">Synthetic ↔ reinforcement learning</div><div class="lane__body"><span class="chip">STaR</span><span class="chip">verifier rewards</span><span class="lane__note">Learning from your own filtered outputs is the core of reasoning models.</span></div></div><div class="lane"><div class="lane__name">Collapse ↔ no collapse</div><div class="lane__body"><span class="chip">accumulate vs strong collapse</span><span class="lane__note">Two careful papers, opposite headlines, different settings.</span></div></div><div class="lane"><div class="lane__name">Teacher ↔ student</div><div class="lane__body"><span class="chip">Phi-4</span><span class="chip">R1 students</span><span class="lane__note">Students passed teachers. The filter may be the real teacher.</span></div></div></div>
   </figure>
-  <h2><span class="num">06</span>The scoreboard: every camp wins somewhere</h2>
-  <figure class="vis"><span class="vis__label">Where each camp's argument lands</span>
+  <h2 class="dsec"><span class="num">06</span><span>The scoreboard: every camp wins somewhere</span></h2>
+  <figure class="vis"><span class="vis__label"><svg class="q-glyph" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true" focusable="false"><path d="M36 128 H112 M188 128 H220" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="150" cy="128" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 80 V176" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Where each camp's argument lands</span></span>
 <div style="overflow-x:auto"><table class="matrix"><thead><tr><th>Need</th><th>The Purists</th><th>The Synthesizers</th><th>The Accumulators</th></tr></thead><tbody><tr><td>Keep rare facts and minority styles</td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span><span class="note">teacher&#x27;s blind spots</span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td></tr><tr><td>Train a small model to punch above its size</td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td></tr><tr><td>Maths and code with a checker</td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td></tr><tr><td>Survive many generations of training</td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span><span class="note">without a verifier</span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr><tr><td>Scale past the human data supply</td><td><span class="na">&mdash;</span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="note">needs real base</span></td></tr><tr><td>Cheap to produce</td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span><span class="note">licensing, crawling</span></td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td></tr><tr><td>Trust the provenance</td><td><span class="dots best" title="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="dots" title="1 of 3"><i class="on"></i><i class=""></i><i class=""></i></span></td><td><span class="dots" title="2 of 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td></tr></tbody></table></div>
-  <p class="vis__cap">Filled dots: how well the camp's position fits the need. Green: the camp that wins that row. No camp wins every row.</p></figure>
-  <figure class="vis"><span class="vis__label">A working rule the debate leaves you with</span>
+  <p class="vis__cap">Filled dots: how well the camp's position fits the need. Gold: the camp that wins that row. No camp wins every row.</p></figure>
+  <figure class="vis"><span class="vis__label"><svg class="q-glyph" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="62" cy="194" r="22" fill="currentColor"/><path d="M94 162 L200 56 M124 56 H200 V132" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A working rule the debate leaves you with</span></span>
 <div class="decide"><span class="q">Can the output be checked automatically?</span><ul><li><span class="a">Yes</span><span class="r">Synthetic data with a verifier, the Synthesizers' strongest ground</span></li><li><span class="a">No</span><span class="q">Is the real data kept in the training mix?</span><ul><li><span class="a">Yes</span><span class="r">Add synthetic on top, as the Accumulators say</span></li><li><span class="a">No</span><span class="r">Expect drift toward the average, as the Purists warn</span></li></ul></li></ul></div>
   </figure>
-  <h2><span class="num">07</span>Still confused? Good.</h2>
+  <h2 class="dsec"><span class="num">07</span><span>Still confused? Good.</span></h2>
   <p>This is not a verdict. The editor decides what stands.</p>
   <ul class="pts"><li><b>If reinforcement learning is training on your own outputs, why doesn't it collapse?</b><ul><li>Is the reward signal doing the job that fresh human data does?</li></ul></li><li><b>If Phi-4 beat its teacher, was the teacher's knowledge the ceiling at all?</b><ul><li>Or was the ceiling always the quality of the filter?</li></ul></li><li><b>If the web fills with model text, what counts as "real data" in 2030?</b><ul><li>Does a human editing a model's draft make it real again?</li></ul></li><li><b>If 1% synthetic data can stall scaling in one setting and accumulation is safe in another, which setting is yours?</b><ul><li>Nobody can yet tell you in advance</li></ul></li><li><b>If verifiers make synthetic data safe, what happens in subjects with no verifier, like history or ethics?</b><ul><li>Is a model judging another model a verifier, or another copy?</li></ul></li></ul>
 
-  <div class="cross">
-    <span class="framing__label">Cross-debate notes</span>
-    <ul>
+  <section class="q-callout q-callout-relation cross"><div class="q-callout-tab"><svg class="q-glyph" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="66" cy="190" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="190" cy="66" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 168 L168 88" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cross-debate notes</span></div>
+    <div class="q-callout-body"><ul>
       <li><strong>Debate 016</strong> is the training-method side of this fight. Reinforcement learning with verifiable rewards is synthetic data with a checker, so the Synthesizers' best results and that debate's reinforcement learning camp are the same evidence.</li>
       <li><strong>Debate 018</strong> meets this one at distillation: a small model trained on a big model's outputs competes with simply compressing the big model, and the precision scaling result there says heavily trained models are harder to compress.</li>
       <li><strong>Debate 010</strong> touches the supply side. Open-weight teachers made cheap distillation possible for anyone, which is part of what that debate is fighting about.</li>
-    </ul>
-  </div>
+    </ul></div>
+  </section>
 
-  <h2><span class="num">08</span>Open forks &mdash; your call</h2>
-  <p>Nothing below is decided. Each is a fork with a real trade-off, surfaced rather than guessed.</p>
-  <ul class="forks">
-    <li><span class="fid">F1</span><span class="q">Should we run the replace vs accumulate experiment ourselves?</span> A tiny language model, five generations, both regimes, measured on rare-word recall.</li>
-    <li><span class="fid">F2</span><span class="q">Does the reinforcement learning angle belong here or in Debate 016?</span> It is the sharpest blur in this debate.</li>
-    <li><span class="fid">F3</span><span class="q">How much on data licensing and the legal fight over training text?</span> It shapes the Purists' supply but is a law debate more than an AI one.</li>
-    <li><span class="fid">F4</span><span class="q">Should distillation get its own debate?</span> It is the most successful use of synthetic data and raises its own questions about copying.</li>
-    <li><span class="fid">F5</span><span class="q">Do we track the data-exhaustion forecast over time?</span> Epoch has revised it before; a dated chart would show the clock moving.</li>
-    <li><span class="fid">F6</span><span class="q">Is "a model judging another model" a verifier?</span> The debate leaves that open on purpose.</li>
-    <li><span class="fid">F7</span><span class="q">Deliverable shape.</span> Keep the decision tree at the end, or replace it with a single worked example?</li>
+  <h2 class="dsec"><span class="num">08</span><span>Open forks &mdash; your call</span></h2>
+  <p class="lead">Nothing below is decided. Each fork has a real trade-off, surfaced rather than guessed.</p>
+  <ul class="tiles tiles-2 forks">
+    <li class="q-tile q-tile-raised"><div class="q-tile-kicker"><span class="q-ket q-tone-gilt"><span class="q-ket-bar" aria-hidden="true"></span><span class="q-ket-label">F1</span><svg class="q-ket-angle" viewBox="0 0 11 24" aria-hidden="true" focusable="false"><path d="M2.5 2.5 L8.5 12 L2.5 21.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="q-state q-state-open"><svg class="q-state-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span>open fork</span></span></div><h3 class="q-tile-title">Should we run the replace vs accumulate experiment ourselves?</h3><div class="q-tile-body">A tiny language model, five generations, both regimes, measured on rare-word recall.</div></li>
+    <li class="q-tile q-tile-raised"><div class="q-tile-kicker"><span class="q-ket q-tone-gilt"><span class="q-ket-bar" aria-hidden="true"></span><span class="q-ket-label">F2</span><svg class="q-ket-angle" viewBox="0 0 11 24" aria-hidden="true" focusable="false"><path d="M2.5 2.5 L8.5 12 L2.5 21.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="q-state q-state-open"><svg class="q-state-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span>open fork</span></span></div><h3 class="q-tile-title">Does the reinforcement learning angle belong here or in Debate 016?</h3><div class="q-tile-body">It is the sharpest blur in this debate.</div></li>
+    <li class="q-tile q-tile-raised"><div class="q-tile-kicker"><span class="q-ket q-tone-gilt"><span class="q-ket-bar" aria-hidden="true"></span><span class="q-ket-label">F3</span><svg class="q-ket-angle" viewBox="0 0 11 24" aria-hidden="true" focusable="false"><path d="M2.5 2.5 L8.5 12 L2.5 21.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="q-state q-state-open"><svg class="q-state-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span>open fork</span></span></div><h3 class="q-tile-title">How much on data licensing and the legal fight over training text?</h3><div class="q-tile-body">It shapes the Purists' supply but is a law debate more than an AI one.</div></li>
+    <li class="q-tile q-tile-raised"><div class="q-tile-kicker"><span class="q-ket q-tone-gilt"><span class="q-ket-bar" aria-hidden="true"></span><span class="q-ket-label">F4</span><svg class="q-ket-angle" viewBox="0 0 11 24" aria-hidden="true" focusable="false"><path d="M2.5 2.5 L8.5 12 L2.5 21.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="q-state q-state-open"><svg class="q-state-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span>open fork</span></span></div><h3 class="q-tile-title">Should distillation get its own debate?</h3><div class="q-tile-body">It is the most successful use of synthetic data and raises its own questions about copying.</div></li>
+    <li class="q-tile q-tile-raised"><div class="q-tile-kicker"><span class="q-ket q-tone-gilt"><span class="q-ket-bar" aria-hidden="true"></span><span class="q-ket-label">F5</span><svg class="q-ket-angle" viewBox="0 0 11 24" aria-hidden="true" focusable="false"><path d="M2.5 2.5 L8.5 12 L2.5 21.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="q-state q-state-open"><svg class="q-state-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span>open fork</span></span></div><h3 class="q-tile-title">Do we track the data-exhaustion forecast over time?</h3><div class="q-tile-body">Epoch has revised it before; a dated chart would show the clock moving.</div></li>
+    <li class="q-tile q-tile-raised"><div class="q-tile-kicker"><span class="q-ket q-tone-gilt"><span class="q-ket-bar" aria-hidden="true"></span><span class="q-ket-label">F6</span><svg class="q-ket-angle" viewBox="0 0 11 24" aria-hidden="true" focusable="false"><path d="M2.5 2.5 L8.5 12 L2.5 21.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="q-state q-state-open"><svg class="q-state-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span>open fork</span></span></div><h3 class="q-tile-title">Is "a model judging another model" a verifier?</h3><div class="q-tile-body">The debate leaves that open on purpose.</div></li>
+    <li class="q-tile q-tile-raised"><div class="q-tile-kicker"><span class="q-ket q-tone-gilt"><span class="q-ket-bar" aria-hidden="true"></span><span class="q-ket-label">F7</span><svg class="q-ket-angle" viewBox="0 0 11 24" aria-hidden="true" focusable="false"><path d="M2.5 2.5 L8.5 12 L2.5 21.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="q-state q-state-open"><svg class="q-state-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span>open fork</span></span></div><h3 class="q-tile-title">Deliverable shape.</h3><div class="q-tile-body">Keep the decision tree at the end, or replace it with a single worked example?</div></li>
   </ul>
+  </article>
 
 <section class="rabbit">
-    <h2>Further down the rabbit hole</h2>
-    <p>Everything below is real, and grouped so you can go as deep as you want.</p>
-
-    <div class="rabbit__group">
-      <h3>The Purists' reading list</h3>
-      <ul>
-        <li>Shumailov et al. <em>AI models collapse when trained on recursively generated data.</em> Nature, 2024.</li>
-        <li>Villalobos et al. <em>Will we run out of data?</em> arXiv:2211.04325.</li>
-        <li>Alemohammad et al. <em>Self-consuming generative models go MAD.</em> arXiv:2307.01850.</li>
-      </ul>
-    </div>
-
-    <div class="rabbit__group">
-      <h3>The Synthesizers' reading list</h3>
-      <ul>
-        <li>Gunasekar et al. <em>Textbooks are all you need.</em> arXiv:2306.11644.</li>
-        <li>Wang et al. <em>Self-Instruct.</em> arXiv:2212.10560.</li>
-        <li>Abdin et al. <em>Phi-4 technical report.</em> arXiv:2412.08905.</li>
-        <li>Hinton et al. <em>Distilling the knowledge in a neural network.</em> arXiv:1503.02531.</li>
-        <li>Trinh et al. <em>AlphaGeometry.</em> Nature, 2024.</li>
-      </ul>
-    </div>
-
-    <div class="rabbit__group">
-      <h3>The Accumulators' reading list</h3>
-      <ul>
-        <li>Gerstgrasser et al. <em>Is model collapse inevitable?</em> arXiv:2404.01413.</li>
-        <li>Feng et al. <em>Beyond model collapse: scaling up with synthesized data requires verification.</em> arXiv:2406.07515.</li>
-      </ul>
-    </div>
-
-    <div class="rabbit__group">
-      <h3>The arguments that confuse everyone</h3>
-      <ul>
-        <li>Dohmatob et al. <em>Strong model collapse.</em> arXiv:2410.04840.</li>
-        <li>Zelikman et al. <em>STaR.</em> arXiv:2203.14465.</li>
-        <li>DeepSeek-AI. <em>DeepSeek-R1.</em> arXiv:2501.12948.</li>
-      </ul>
-    </div>
+    <div class="section-head"><h2 class="heading-1">Further down the rabbit hole</h2><span class="ui-s">Everything below is real, and grouped so you can go as deep as you want.</span></div>
+    <ul class="tiles">
+      <li class="q-tile q-tile-raised"><div class="q-tile-kicker"><svg class="q-glyph" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="66" cy="190" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="190" cy="66" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 168 L168 88" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The Purists' reading list</span></div>
+        <ul class="q-tile-body">
+          <li>Shumailov et al. <em>AI models collapse when trained on recursively generated data.</em> Nature, 2024.</li>
+          <li>Villalobos et al. <em>Will we run out of data?</em> arXiv:2211.04325.</li>
+          <li>Alemohammad et al. <em>Self-consuming generative models go MAD.</em> arXiv:2307.01850.</li>
+        </ul></li>
+      <li class="q-tile q-tile-raised"><div class="q-tile-kicker"><svg class="q-glyph" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="66" cy="190" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="190" cy="66" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 168 L168 88" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The Synthesizers' reading list</span></div>
+        <ul class="q-tile-body">
+          <li>Gunasekar et al. <em>Textbooks are all you need.</em> arXiv:2306.11644.</li>
+          <li>Wang et al. <em>Self-Instruct.</em> arXiv:2212.10560.</li>
+          <li>Abdin et al. <em>Phi-4 technical report.</em> arXiv:2412.08905.</li>
+          <li>Hinton et al. <em>Distilling the knowledge in a neural network.</em> arXiv:1503.02531.</li>
+          <li>Trinh et al. <em>AlphaGeometry.</em> Nature, 2024.</li>
+        </ul></li>
+      <li class="q-tile q-tile-raised"><div class="q-tile-kicker"><svg class="q-glyph" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="66" cy="190" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="190" cy="66" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 168 L168 88" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The Accumulators' reading list</span></div>
+        <ul class="q-tile-body">
+          <li>Gerstgrasser et al. <em>Is model collapse inevitable?</em> arXiv:2404.01413.</li>
+          <li>Feng et al. <em>Beyond model collapse: scaling up with synthesized data requires verification.</em> arXiv:2406.07515.</li>
+        </ul></li>
+      <li class="q-tile q-tile-raised"><div class="q-tile-kicker"><svg class="q-glyph" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="66" cy="190" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="190" cy="66" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 168 L168 88" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The arguments that confuse everyone</span></div>
+        <ul class="q-tile-body">
+          <li>Dohmatob et al. <em>Strong model collapse.</em> arXiv:2410.04840.</li>
+          <li>Zelikman et al. <em>STaR.</em> arXiv:2203.14465.</li>
+          <li>DeepSeek-AI. <em>DeepSeek-R1.</em> arXiv:2501.12948.</li>
+        </ul></li>
+    </ul>
   </section>
-</article>
-</main>
 
-<footer>
-  <span>artificial intelligence exploration &middot; Issue 017 &middot; Draft 0.1</span>
-  <span>Direction set by the editor &middot; <a href="https://github.com/TheQMLGuy/theqmlguy.github.io/tree/main/artificial-intelligence-exploration">source on GitHub</a></span>
-</footer>
+  <nav class="pager tiles tiles-2" aria-label="More debates"><a class="q-tile q-tile-raised is-link" href="debate-016-sft-vs-rl.html"><div class="q-tile-kicker"><svg class="q-glyph" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="62" cy="194" r="22" fill="currentColor"/><path d="M94 162 L200 56 M124 56 H200 V132" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Before this</span></div><h3 class="q-tile-title">Debate 016</h3><div class="q-tile-meta"><span class="go">go back <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a><a class="q-tile q-tile-raised is-link" href="debate-018-quantised-big-vs-small.html"><div class="q-tile-kicker"><svg class="q-glyph" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="62" cy="194" r="22" fill="currentColor"/><path d="M94 162 L200 56 M124 56 H200 V132" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Next</span></div><h3 class="q-tile-title">Debate 018</h3><div class="q-tile-meta"><span class="go">keep arguing <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a></nav>
+</div>
 
-<script>
-  function toggleTheme(){ if (window.QMLTheme) window.QMLTheme.toggle(); }
-</script>
+<footer class="site-foot"><div class="page"><img class="seal" src="/codex/favicon.svg" alt="TheQMLGuy seal" width="64" height="64"><div><span class="sig">Divyansh</span><p class="ui-s">Written by hand. The debates are written by AI and directed by me. <a href="https://github.com/TheQMLGuy/theqmlguy.github.io/tree/main/artificial-intelligence-exploration">Source on GitHub</a>.</p></div><div class="verbs"><a class="q-btn q-btn-ghost q-btn-s" href="/knowledge-base/">read</a><a class="q-btn q-btn-ghost q-btn-s" href="/knowledge-base/debates/">argue</a><a class="q-btn q-btn-ghost q-btn-s" href="/My-Experiments-with-Logic-gates/">play</a><a class="q-btn q-btn-ghost q-btn-s" href="/my-notebook/">browse</a></div></div></footer>
 </body>
 </html>

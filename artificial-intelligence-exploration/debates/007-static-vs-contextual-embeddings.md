@@ -311,7 +311,7 @@ Clustering documents | 2 | 1 | 1 | 3!
 One space you can inspect and align | 3! | 0 | 2 | 1
 Trusting what a cosine score means | 2 | 0 ~ anisotropic | 3! ~ standardise first | 2
 Unseen and misspelled words | 3! ~ FastText | 2 ~ subword tokens | 1 | 2
-caption: Filled dots: how well the camp's approach serves the need. Green: the camp that wins the row. No camp wins every row.
+caption: Filled dots: how well the camp's approach serves the need. Gold: the camp that wins the row. No camp wins every row.
 :::
 
 ::: decide

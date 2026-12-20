@@ -286,7 +286,7 @@ Stable, cheap training | 3! | 0 | 2
 Learning tone and preferences | 2 | 2 | 3! ~ no reward model
 Resistance to reward hacking | 3! | 1 | 2
 Getting a usable output format | 3! | 1 | 2
-caption: Filled dots: how well the camp's method fits the need. Green: the camp that wins that row.
+caption: Filled dots: how well the camp's method fits the need. Gold: the camp that wins that row.
 :::
 
 ::: flow

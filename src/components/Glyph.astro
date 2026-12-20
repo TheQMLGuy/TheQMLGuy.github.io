@@ -1,0 +1,7 @@
+---
+// One of the six ontology glyphs: entity, property, state, action, motivation, relationship.
+import { GLYPHS } from './ds-icons';
+interface Props { name: string; size?: number; title?: string }
+const { name, size = 20, title } = Astro.props;
+---
+<svg class="q-glyph" viewBox="0 0 256 256" width={size} height={size} role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : 'true'} focusable="false" set:html={GLYPHS[name] ?? GLYPHS.entity} />

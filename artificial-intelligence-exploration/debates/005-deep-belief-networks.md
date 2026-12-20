@@ -283,7 +283,7 @@ Little labelled data, lots unlabelled | 3! ~ the idea, not the RBM | 1 | 0 | 2
 Explaining why depth started to train | 1 | 3! | 2 | 0
 Generative modelling | 2 | 0 | 1 | 3! ~ via score models
 Still in use in 2026 | 2 ~ the two-stage order | 3! ~ ReLU, init | 3! | 1
-caption: Filled dots: how strong the camp's case is on that need. Green: the winner of the row. Only the RBM model itself wins nothing today.
+caption: Filled dots: how strong the camp's case is on that need. Gold: the winner of the row. Only the RBM model itself wins nothing today.
 :::
 
 ::: decide

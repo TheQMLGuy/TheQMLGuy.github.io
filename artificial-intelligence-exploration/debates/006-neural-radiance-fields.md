@@ -297,7 +297,7 @@ One or a few photos | 0 | 0 | 0 | 3!
 No known camera poses | 1 | 0 | 0 | 3!
 Editing the scene by hand | 0 | 1 | 3! | 1
 Smooth zoom, no aliasing | 3! ~ Mip-NeRF line | 2 | 1 ~ needs fixes | 1
-caption: Filled dots: how well the camp's representation fits the need. Green: the winner of the row. Quality and memory from Kerbl et al. 2023, Table 1.
+caption: Filled dots: how well the camp's representation fits the need. Gold: the winner of the row. Quality and memory from Kerbl et al. 2023, Table 1.
 :::
 
 ::: decide

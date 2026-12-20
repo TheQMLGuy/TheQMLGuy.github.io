@@ -57,7 +57,7 @@ const markTransform = `translate(81.88 213.14) scale(${MARK_SCALE})`;
 </section>
 
 <style>
-  .stage { margin: var(--space-5) 0 0; padding: var(--space-7) 0 var(--space-8); border-top: 2px solid var(--edge); display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: var(--space-7) var(--space-8); align-items: center; }
+  .stage { margin: 0; padding: var(--space-6) 0 var(--space-4); display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: var(--space-7) var(--space-8); align-items: center; }
   .stage-avatar { perspective: 900px; justify-self: center; }
   .avatar-tilt { transition: transform 600ms var(--ease-settle); transform-style: preserve-3d; will-change: transform; }
   .avatar { width: min(320px, 70vw); height: auto; display: block; overflow: visible; cursor: pointer; }
@@ -80,9 +80,9 @@ const markTransform = `translate(81.88 213.14) scale(${MARK_SCALE})`;
   .stage-words { display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start; }
   .speech-note { max-width: 24em; font-size: 26px; line-height: 1.2; font-weight: 700; min-height: 2.4em; }
   .speech-note .q-note-arrow { width: 56px; height: 24px; margin-top: 8px; }
-  .stage-lede { color: var(--ink-muted); max-width: 30em; margin: 0; font-style: italic; }
+  .stage-lede { color: var(--ink-muted); max-width: 30em; margin: 0; }
 
-  .portals { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 220px); justify-content: center; gap: var(--space-7) var(--space-8); padding-top: var(--space-6); }
+  .portals { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 220px); justify-content: space-evenly; gap: var(--space-7) var(--space-6); padding-top: var(--space-7); }
 
   @keyframes hum { 0%, 55%, 100% { transform: scale(1); } 70% { transform: scale(1.06); } }
   @keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.12); } }

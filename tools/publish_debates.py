@@ -19,26 +19,56 @@ for i, (md, f) in enumerate(zip(mds, files)):
     num, title, deck, cat, draft = build(md, TPL, prev, nxt, f'{OUT}/{f}')
     data.append(dict(num=num, file=f, title=title, deck=deck, draft=draft, category=cat))
 json.dump(data, open(f'{SITE}/src/data/debates.json', 'w'), indent=2, ensure_ascii=False)
-idx = open(f'{OUT}/index.html').read()
-start = idx.index('<a class="entry"')
-end = idx.index('</section>', start)
-entries = ''
-for d in data:
-    entries += f'''<a class="entry" href="{d['file']}">
-      <div class="entry__num">{d['num']}</div>
-      <div class="entry__title">{html.escape(d['title'])}</div>
-      <p class="entry__deck">{html.escape(d['deck'])}</p>
-      <div class="entry__meta">
-        <span class="st">Open</span>
-        <span>Draft {d['draft']}</span>
-        <span>{html.escape(d['category'])}</span>
-        <span class="go">Read &rarr;</span>
-      </div>
-    </a>
+# The debates index, rebuilt whole every time in the design system's world-page layout:
+# a hero, three Tiles on how a debate works, then one Tile per debate (the newest in gilt).
+from codex_parts import LAYER, nav, FOOT, glyph, state, ket, arrow
+tpl = open(TPL, encoding='utf-8').read()
+head = tpl.replace('<style>\n</style>\n', '') .replace('<title>AI debates &middot; TheQMLGuy</title>', '<title>AI debates &middot; Knowledge Base &middot; TheQMLGuy</title>')
+def tile(d, gilt=False):
+    tone = 'gilt' if gilt else 'raised'
+    kicker = 'Newest' if gilt else html.escape(d['category'])
+    return (f'      <li><a class="q-tile q-tile-{tone} is-link" href="{d["file"]}"><div class="q-tile-kicker">{glyph("relationship")}<span>{kicker}</span></div>'
+            f'<div class="q-tile-figure figure is-num">{d["num"]}</div><h3 class="q-tile-title">{html.escape(d["title"])}</h3>'
+            f'<div class="q-tile-body">{html.escape(d["deck"])}</div>'
+            f'<div class="q-tile-meta">{state("open", title="Open: not settled")}{ket("draft " + d["draft"])}<span class="go">argue {arrow()}</span></div></a></li>')
+newest = list(reversed(data))
+tiles = '\n'.join([tile(newest[0], True)] + [tile(d) for d in newest[1:]])
+idx = head + f'''<meta name="description" content="Simple questions in AI, argued from every side. Written by AI, directed by Divyansh.">
+{LAYER}
+</head>
+<body>
+<a class="skip" href="#main">skip to the debates</a>
+{nav('argue')}
 
-    '''
-idx = idx[:start] + entries.rstrip() + '\n  ' + idx[end:]
-open(f'{OUT}/index.html', 'w').write(idx)
+<div class="page" id="main">
+  <section class="hero">
+    <p class="label">{glyph("relationship")} <a href="/knowledge-base/">Knowledge Base</a> &middot; AI debates</p>
+    <h1 class="display-l">Simple questions in AI, argued to win.</h1>
+    <p class="lede">A living archive. An AI writes every debate; I set the direction, the scope, and when it ends. Nothing here is settled until I say so.</p>
+  </section>
+
+  <section class="section how">
+    <div class="section-head"><h2 class="heading-1">How a debate works</h2><span class="ui-s">the same shape every time</span></div>
+    <ul class="tiles">
+      <li class="q-tile q-tile-raised"><div class="q-tile-kicker">{glyph("action")}<span>Argued, not neutral</span></div><div class="q-tile-figure figure">4</div><h3 class="q-tile-title">rounds</h3><div class="q-tile-body">Openings, attacks, rebuttals, then the arguments that blur every camp together.</div></li>
+      <li class="q-tile q-tile-raised"><div class="q-tile-kicker">{glyph("state")}<span>Visual first</span></div><div class="q-tile-figure figure">1</div><h3 class="q-tile-title">visual leads every section</h3><div class="q-tile-body">Speech cards, charts, maps and decision trees come before the words.</div></li>
+      <li class="q-tile q-tile-raised"><div class="q-tile-kicker">{glyph("motivation")}<span>No verdicts</span></div><div class="q-tile-figure figure">0</div><h3 class="q-tile-title">verdicts</h3><div class="q-tile-body">Each debate ends on open forks: the decisions I still have to make.</div></li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2 class="heading-1">The debates</h2><span class="ui-s">{len(data)} open, newest first</span></div>
+    <ul class="tiles">
+{tiles}
+    </ul>
+  </section>
+</div>
+
+{FOOT}
+</body>
+</html>
+'''
+open(f'{OUT}/index.html', 'w', encoding='utf-8').write(idx)
 rp = f'{SITE}/artificial-intelligence-exploration/README.md'
 r = open(rp).read()
 r = re.sub(r'(\| # \| Debate \| Status \|\n\|[-| ]+\|)(\n\|[^\n]*)*', lambda m: m.group(1) + ''.join(f"\n| {d['num']} | {d['title']} | open — draft {d['draft']} |" for d in data), r, count=1)

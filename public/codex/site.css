@@ -1,0 +1,122 @@
+/* TheQMLGuy's World: the site layer of the TheQMLGuy design system.
+   Shared by every page on theqmlguy.github.io that is built here: the Astro pages (Base.astro)
+   and the AI debates (tools/page-head.html). Load it after codex.css.
+   It only arranges the system's own components (VerbNav, Tile, Portal, Callout, StateBadge,
+   Ket, WorkedTable) into the layouts the design system's "Website" recipe describes.
+   Every value is a token. Three inks, no fourth. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 22px;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+a { color: var(--gilt-ink); text-decoration-thickness: var(--stroke-hair); text-underline-offset: 3px; }
+:focus-visible { outline: var(--stroke-edge) solid var(--focus); outline-offset: 3px; }
+img { max-width: 100%; }
+.page { max-width: var(--measure-page); margin: 0 auto; padding: 0 var(--space-6); }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: var(--space-4); top: var(--space-4); z-index: 200; background: var(--gilt); color: var(--on-gilt); padding: var(--space-2) var(--space-3); border-radius: var(--radius-1); }
+
+/* ---------- VerbNav: the brand, then the verbs; the QubitSwitch at the end ---------- */
+.site-nav { position: sticky; top: 0; z-index: 60; background: var(--ground); border-bottom: var(--stroke-hair) solid var(--line); }
+.site-nav .q-nav { max-width: var(--measure-page); margin: 0 auto; padding: var(--space-3) var(--space-6); border-bottom: 0; gap: var(--space-4); }
+.site-nav .q-nav-brand { flex: none; display: inline-flex; }
+.site-nav .q-mark { font-size: 26px; }
+.site-nav .q-mark-svg { color: var(--gilt-ink); }
+.site-nav .q-nav-list { flex: 1; justify-content: flex-end; flex-wrap: wrap; gap: var(--space-1); }
+.site-nav .q-qubit { flex: none; }
+.site-nav .q-qubit-label { color: var(--ink-muted); }
+.site-nav .q-nav-verb { padding: 6px 10px; }
+
+/* ---------- Hero: one display line per page, a label above, a lede under ---------- */
+.hero { padding: var(--space-9) 0 var(--space-7); max-width: 940px; }
+.hero .label { color: var(--ink-muted); margin: 0 0 var(--space-4); display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.hero h1 { margin: 0 0 var(--space-5); color: var(--ink); text-wrap: balance; }
+.hero h1.display-xl { font-size: clamp(54px, 10vw, 96px); }
+.hero h1.display-l { font-size: clamp(40px, 7vw, 64px); }
+.hero .lede { color: var(--ink-muted); max-width: 34em; margin: 0; }
+.hero .meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-top: var(--space-6); }
+.hero .meta .numeral { color: var(--ink-muted); }
+.hero .meta .numeral b { color: var(--ink); font-weight: 600; }
+.hero .meta .q-btn { margin-left: auto; }
+
+/* ---------- Sections: a label, then the work ---------- */
+.section { padding: var(--space-8) 0 0; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; margin: 0 0 var(--space-6); padding-bottom: var(--space-3); border-bottom: var(--stroke-hair) solid var(--line); }
+.section-head h2 { margin: 0; color: var(--ink); }
+.section-head .ui-s { color: var(--ink-muted); }
+
+/* ---------- Tiles on a three-column grid, space-6 gaps ---------- */
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); margin: 0; padding: 0; list-style: none; }
+.tiles .q-tile { height: 100%; }
+.tiles .q-tile-title { text-wrap: balance; }
+.tiles .q-tile-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.tiles .q-tile-meta .go { margin-left: auto; font-weight: 760; text-transform: lowercase; color: var(--gilt-ink); display: inline-flex; align-items: center; gap: 4px; }
+.tiles .q-tile-gilt .go, .tiles .q-tile-pearl .go { color: inherit; }
+.tiles .q-tile-gilt .q-state-open { background: var(--on-gilt); color: var(--gilt); }
+.q-tile-figure.is-num { color: var(--gilt-ink); }
+.q-tile-gilt .q-tile-figure.is-num { color: var(--on-gilt); }
+.go svg { width: 16px; height: 16px; }
+.tiles-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* a Tile that links somewhere shows a three-line teaser; the page holds the rest */
+.tiles a.q-tile .q-tile-body { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ---------- Kets: tags written as quantum states ---------- */
+.kets { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); }
+.q-ket:not(.q-tone-gilt):not(.q-tone-ink) { color: var(--ink-muted); }
+.q-state { font-family: var(--font-sans); }
+
+/* ---------- Footer: the seal, the signature, the verbs ---------- */
+.site-foot { margin-top: var(--space-9); border-top: var(--stroke-hair) solid var(--line); }
+.site-foot .page { display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-5) var(--space-6); align-items: center; padding-top: var(--space-7); padding-bottom: var(--space-8); }
+.site-foot .seal { width: 64px; height: 64px; display: block; }
+.site-foot .sig { font-family: var(--font-note); font-size: 32px; line-height: 1; font-weight: 760; color: var(--gilt-ink); margin: 0 0 var(--space-2); transform: rotate(-3deg); transform-origin: left center; display: inline-block; }
+.site-foot p { margin: 0; color: var(--ink-muted); }
+.site-foot .verbs { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); justify-content: flex-end; }
+.site-foot .verbs .q-btn { font-size: 14px; }
+
+/* ---------- Reading: the long read sits on a solid sheet; the dot grid shows only at the page edge ---------- */
+body.is-reading { background-image: radial-gradient(circle at 12px 12px, var(--grid-dot) 1.4px, transparent 1.6px); background-size: var(--space-5) var(--space-5); }
+body.is-reading .sheet { background: var(--ground); max-width: calc(var(--measure-page) + 2 * var(--space-6)); margin: 0 auto; }
+body.is-reading .site-foot { background: var(--ground); margin-top: 0; padding-top: var(--space-9); }
+
+/* ---------- The portal overlay: the clicked arch grows until the screen is inside it ---------- */
+.portal {
+  position: fixed; inset: 0; z-index: 100; pointer-events: none; visibility: hidden;
+  display: grid; place-items: center;
+  background: var(--gilt); color: var(--on-gilt);
+  clip-path: inset(var(--t, 50%) var(--r, 50%) var(--b, 50%) var(--l, 50%) round var(--rad, 0px) var(--rad, 0px) 0 0);
+}
+.portal[data-tone='pearl'] { background: var(--ink); color: var(--on-ink); }
+.portal[data-tone='night'] { background: var(--ground-raised); color: var(--gilt-ink); }
+.portal.armed { visibility: visible; }
+.portal.opening { transition: clip-path var(--dur-portal) var(--ease-portal); clip-path: inset(-20vh -20vw -2px -20vw round 140vw 140vw 0 0); }
+.portal-mark { width: min(220px, 40vw); height: auto; opacity: 0; transform: scale(0.8); transition: opacity 240ms var(--ease-press) 220ms, transform var(--dur-portal) var(--ease-settle); }
+.portal.opening .portal-mark { opacity: 1; transform: none; }
+
+@media (max-width: 980px) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-nav .q-qubit-label { display: none; }
+}
+@media (max-width: 760px) {
+  .page { padding: 0 var(--space-4); }
+  .site-nav .q-nav { padding: var(--space-2) var(--space-4); flex-wrap: wrap; }
+  .site-nav .q-nav-list { order: 3; flex-basis: 100%; justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
+  .site-nav .q-mark-name { display: none; }
+  .site-nav .q-qubit { margin-left: auto; }
+  .hero { padding: var(--space-8) 0 var(--space-6); }
+  .tiles, .tiles-2 { grid-template-columns: 1fr; }
+  .site-foot .page { grid-template-columns: auto 1fr; }
+  .site-foot .verbs { grid-column: 1 / -1; justify-content: flex-start; }
+  .hero .meta .q-btn { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, .portal.opening { animation: none !important; transition: none !important; }
+}

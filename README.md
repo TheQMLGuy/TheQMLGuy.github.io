@@ -32,9 +32,16 @@ The whole site uses the **TheQMLGuy design system**, a "royal codex".
 - **Two themes**: Codex (dark, the default) and Vellum (light), switched with the |0⟩/|1⟩ switch.
   - One setting covers the whole domain: `localStorage.theme` is `dark` or `light`.
   - The Astro pages, the debates and the project sites (Logic Lab, Notebook, Tools, CodeForces IDE) all read the same key.
-- **Layout**: the editorial layout of the debates is kept. That means the masthead, hero, entry lists and the debate generator.
+- **Layout**: the design system's own "Website" recipe, on every page.
+  - A VerbNav on top: the |Q⟩ brand, one lowercase verb per world (read, argue, play, browse, tinker, code), then the QubitSwitch.
+  - One display line per page with a label above and a lede under it ("Think in worlds." on the home page).
+  - World pages (the Knowledge Base, the debates index) are Tiles on a three-column grid; the one in gilt is what is in progress now.
+  - The long read sits on a solid sheet with the dot grid only at the page edge; asides are Callouts, tables use the WorkedTable frame.
+  - Debates: speech cards and visuals as raised blocks, tangents and cross-debate notes as Callouts, open forks and the rabbit hole as Tiles, states as StateBadges, tags as kets.
+  - The footer: the night seal, the signature, the verbs.
 - **Where things live**:
   - The design system's files: `public/codex/` (`codex.css`, `codex.js`, fonts, favicon).
+  - The site layer shared by every page (VerbNav, hero, Tiles grid, footer): `public/codex/site.css`.
   - The site's bindings: `src/styles/tokens.css`.
   - The debate pages' layer: `public/codex/debates.css`.
   - The debate generator's shared pieces: `tools/codex_parts.py`.
@@ -47,6 +54,7 @@ The design-system source (tokens, components, logos, usage rules) lives in the T
 |---|---|
 | Avatar's actions | `src/components/actions.ts` |
 | Avatar | `src/components/Avatar.astro` |
+| VerbNav and footer | `src/components/SiteNav.astro`, `src/components/SiteFoot.astro` (debates: `tools/codex_parts.py`) |
 | Portal effect | `src/scripts/portal.ts` + `.portal` in `src/styles/global.css` |
 | Design tokens | `public/codex/codex.css` (system), `src/styles/tokens.css` (site bindings) |
 | Knowledge Base entries | `src/content/kb/*.md` |

@@ -283,7 +283,7 @@ Non-English and hard reasoning | 1 | 3! | 1 ~ less tested
 Heavily overtrained model | 1 ~ degrades more | 3! | 2
 Lowest energy and simplest maths | 2 | 0 | 3!
 Easy to fine-tune afterwards | 1 | 3! | 1
-caption: Filled dots: how well the camp's approach fits the need. Green: the camp that wins that row. No camp wins every row.
+caption: Filled dots: how well the camp's approach fits the need. Gold: the camp that wins that row. No camp wins every row.
 :::
 
 ::: decide

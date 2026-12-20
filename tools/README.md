@@ -4,8 +4,7 @@ The debates are written in Markdown under `artificial-intelligence-exploration/d
 Every debate is built into a page with these scripts:
 
 ```bash
-python3 tools/publish_debates.py .            # builds every debate, updates the debates index, the Knowledge Base list and the README table
-python3 tools/patch_pages.py public/knowledge-base/debates/*.html   # site navigation and the shared theme
+python3 tools/publish_debates.py .            # builds every debate, rebuilds the debates index, updates the Knowledge Base list and the README table
 ```
 
 ## Visual blocks
@@ -28,4 +27,8 @@ Each section leads with a visual. Write a block between `::: name` and `:::`:
 
 Every block takes optional `title:` and `caption:` lines. Text under a visual is nested `- ` points, two spaces per level.
 
-The pages use the site's design system: `page-head.html` loads `/codex/codex.css` and `/codex/codex.js`, `build_debate.py` adds `/codex/debates.css` after each page's own styles, and `codex_parts.py` holds the brand mark and the |0⟩/|1⟩ theme switch.
+The pages use the TheQMLGuy design system's own layout, the same as the rest of the site:
+- `page-head.html` loads `/codex/codex.css` (tokens, fonts, components), `/codex/site.css` (VerbNav, hero, Tiles grid, footer) and `/codex/codex.js` (theme).
+- `build_debate.py` adds the visual blocks' styles from `visuals.py`, then `/codex/debates.css` (the reading column, tables, forks).
+- `codex_parts.py` prints the VerbNav, the footer, glyphs, StateBadges and kets; `ds_icons.py` holds the design system's icon paths.
+- Parts map to components: tangents and cross-debate notes are Callouts, open forks and the rabbit hole are Tiles, the index is a grid of Tiles, evidence tables use the WorkedTable frame.

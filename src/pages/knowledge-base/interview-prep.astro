@@ -126,6 +126,6 @@ const n = (s: Status) => all.filter((q) => q.status === s).length;
   .qa :global(pre) { margin: var(--space-3) 0 0; padding: var(--space-3); overflow-x: auto; }
   .kind + .kind { margin-top: var(--space-6); }
   .kind h3 { margin: 0 0 var(--space-3); }
-  .why { opacity: 0.85; }
+  .why { color: var(--ink-muted); }  /* secondary text uses the muted pearl ink, not opacity */
   .empty { max-width: 640px; }
 </style>

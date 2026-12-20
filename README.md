@@ -61,3 +61,7 @@ The design-system source (tokens, components, logos, usage rules) lives in the T
 | AI debates (sources) | `artificial-intelligence-exploration/debates/*.md` |
 | AI debates (pages) | `public/knowledge-base/debates/*.html` |
 | AI debates (list on the Knowledge Base page) | `src/data/debates.json` |
+
+## My Learnings
+
+What I learn, ask and notice, day by day, at `/knowledge-base/my-learnings/`. Every entry is one object in `src/data/learnings.json`: `date`, `type` (`learning`, `question` or `observation`), `title`, and any of `points`, `math` (KaTeX), `code` (Python) or `answer`. Append a new object and it shows up.

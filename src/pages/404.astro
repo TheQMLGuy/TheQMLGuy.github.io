@@ -1,0 +1,18 @@
+---
+// GitHub Pages serves dist/404.html for any address that has no page. It is written in the site's own layout,
+// so a wrong link still lands inside TheQMLGuy's World, with the doors back out.
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+---
+<Base title="Not here · TheQMLGuy" description="This page does not exist on TheQMLGuy's World.">
+  <section class="hero">
+    <p class="label"><span class="q-state q-state-open">superposed</span> 404 · no page at this address</p>
+    <h1 class="display-xl">This door opens onto nothing.</h1>
+    <p class="lede">The page you asked for is not here. It may have moved when the AI debates joined the Knowledge Base, or the link may be mistyped.</p>
+    <div class="doors-out">
+      <a class="q-btn q-btn-act" href={url('')}>go home</a>
+      <a class="q-btn q-btn-ghost" href={url('knowledge-base/')}>read the Knowledge Base</a>
+      <a class="q-btn q-btn-ghost" href={url('knowledge-base/debates/')}>see the AI debates</a>
+    </div>
+  </section>
+</Base>

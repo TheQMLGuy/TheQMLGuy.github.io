@@ -41,3 +41,7 @@ table.grid { font-family: var(--font-mono); }
 table.grid th { background: var(--ground-sunk); }
 .covers td.cov.on { background: var(--gilt); }
 .codex-switch-studio { margin-left: var(--space-4); }
+
+/* the way back: the brand goes home, "Logic Lab" goes to the Lab's front door */
+a.brand { color: var(--ink); text-decoration: none; }
+a.brand:hover { color: var(--gilt-ink); }

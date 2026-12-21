@@ -6,7 +6,7 @@ synthesis of all 16 inside each of the 17 minimal complete bases.
 
 A single self-contained page. No build chain, no dependencies, no server.
 
-**Live:** https://theqmlguy.github.io/My-Experiments-with-Logic-gates/
+**Live:** https://theqmlguy.github.io/logic-lab/
 
 ---
 

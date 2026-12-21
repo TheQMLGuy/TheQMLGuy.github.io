@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Glyph from '../../components/Glyph.astro';
 import StateBadge from '../../components/StateBadge.astro';
 import Ket from '../../components/Ket.astro';
+import HeroDoor from '../../components/HeroDoor.astro';
 import { ARROW } from '../../components/ds-icons';
 import { url } from '../../lib/url';
 import debates from '../../data/debates.json';
@@ -29,8 +30,9 @@ const lastLearned = learnings.map((l) => l.date).sort().at(-1);
 <Base title="Knowledge Base · TheQMLGuy" active="read">
   <section class="hero">
     <p class="label"><Glyph name="entity" size={16} /> Knowledge Base</p>
-    <h1 class="display-l">Everything I think.</h1>
-    <p class="lede">Mental models I write by hand, and debates on the simple questions in AI that are never quite settled.</p>
+    <h1 class="display-l">How I think about AI.</h1>
+    <p class="lede">Mental models I write by hand, what I learn every day, the interviews I prepare for, and debates on the simple questions in AI that are never quite settled.</p>
+    <HeroDoor verb="read" tone="gilt" note="Pick a page." />
   </section>
 
   {[...sections].map(([key, list]) => (

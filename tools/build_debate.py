@@ -1,7 +1,7 @@
 """Render a debate markdown file into a page in the TheQMLGuy design system (VerbNav, hero, Tiles, Callouts)."""
 import html, re, sys, datetime
 from visuals import BLOCKS, CSS, points
-from codex_parts import LAYER, nav, FOOT, glyph, state, ket, arrow
+from codex_parts import LAYER, nav, FOOT, glyph, state, ket, arrow, hero_door
 
 def inline(t):
     t = html.escape(t, quote=False)
@@ -22,7 +22,7 @@ def build(md_path, template_path, prev, nxt, out_path):
         mm = re.match(r'\*\*([A-Za-z ]+):\*\* (.+)', l)
         if mm: meta[mm.group(1)] = mm.group(2).strip()
     status = meta['Status']; draft = re.search(r'draft ([\d.]+)', status).group(1)
-    opened = datetime.date.fromisoformat(meta['Opened']).strftime('%-d %b %Y')
+    _o = datetime.date.fromisoformat(meta['Opened']); opened = f"{_o.day} {_o.strftime('%b %Y')}"  # %-d is Linux-only
     deck = meta['Deck']
     # split into sections by '## '
     body = src.split('\n---\n', 1)[1]
@@ -127,6 +127,7 @@ def build(md_path, template_path, prev, nxt, out_path):
       <span class="numeral">editor <b>{html.escape(meta["Editor"])}</b></span>
       <a class="q-btn q-btn-plain q-btn-s" href="index.html">all debates</a>
     </div>
+    {hero_door('argue', 'pearl', 'Pick a side.')}
   </section>
 
   <article class="debate">

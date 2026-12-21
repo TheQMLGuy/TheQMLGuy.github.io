@@ -1,0 +1,23 @@
+---
+// The door you came in through: a small portal beside a page's title, the same arch, rings
+// and gilded extrusion as the doors on the home page, with a handwritten note under it.
+// The debate generator prints the same markup (tools/codex_parts.py, hero_door).
+interface Props { verb: string; note?: string; tone?: 'gilt' | 'pearl' | 'night' }
+const { verb, note, tone = 'night' } = Astro.props;
+---
+<div class="hero-side">
+  <div class:list={['q-portal', 'q-portal-s', `q-portal-${tone}`, 'hero-door']} aria-hidden="true">
+    <span class="q-portal-arch">
+      <span class="q-portal-ring q-portal-ring-1"></span>
+      <span class="q-portal-ring q-portal-ring-2"></span>
+      <span class="q-portal-ring q-portal-ring-3"></span>
+      <span class="q-portal-world">{verb}</span>
+    </span>
+  </div>
+  {note && (
+    <aside class="q-note q-note-gilt q-note-up hero-note">
+      <svg class="q-note-arrow" viewBox="0 0 50 20" aria-hidden="true"><path d="M46 7 C33 1, 16 3, 6 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M5.5 14.5 L8.5 4.5 M5.5 14.5 L15.5 15.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span>{note}</span>
+    </aside>
+  )}
+</div>

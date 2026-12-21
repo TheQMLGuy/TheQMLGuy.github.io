@@ -10,10 +10,8 @@ LAYER = '\n<link rel="stylesheet" href="/codex/debates.css">'
 VERBS = [
     ('read', 'Knowledge Base', '/knowledge-base/'),
     ('argue', 'AI Debates', '/knowledge-base/debates/'),
-    ('play', 'Logic Lab', '/My-Experiments-with-Logic-gates/'),
-    ('browse', 'The Notebook', '/my-notebook/'),
+    ('play', 'Logic Lab', '/logic-lab/'),
     ('tinker', 'Tools', '/Tools/'),
-    ('code', 'CodeForces IDE', '/CodeForces-IDE/'),
 ]
 
 def nav(active='argue'):
@@ -30,6 +28,17 @@ FOOT = ('<footer class="site-foot"><div class="page">'
         '<a href="https://github.com/TheQMLGuy/theqmlguy.github.io/tree/main/artificial-intelligence-exploration">Source on GitHub</a>.</p></div>'
         '<div class="verbs">' + ''.join(f'<a class="q-btn q-btn-ghost q-btn-s" href="{h}">{v}</a>' for v, w, h in VERBS[:4]) + '</div>'
         '</div></footer>')
+
+NOTE_ARROW = ('<svg class="q-note-arrow" viewBox="0 0 50 20" aria-hidden="true"><path d="M46 7 C33 1, 16 3, 6 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'
+              '<path d="M5.5 14.5 L8.5 4.5 M5.5 14.5 L15.5 15.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>')
+
+def hero_door(verb, tone='night', note=None):
+    """The door you came in through: the same markup as src/components/HeroDoor.astro."""
+    rings = ''.join(f'<span class="q-portal-ring q-portal-ring-{i}"></span>' for i in (1, 2, 3))
+    door = (f'<div class="q-portal q-portal-s q-portal-{tone} hero-door" aria-hidden="true"><span class="q-portal-arch">{rings}'
+            f'<span class="q-portal-world">{verb}</span></span></div>')
+    side = f'<aside class="q-note q-note-gilt q-note-up hero-note">{NOTE_ARROW}<span>{note}</span></aside>' if note else ''
+    return f'<div class="hero-side">{door}{side}</div>'
 
 def glyph(name, size=16):
     return f'<svg class="q-glyph" viewBox="0 0 256 256" width="{size}" height="{size}" aria-hidden="true" focusable="false">{GLYPHS[name]}</svg>'

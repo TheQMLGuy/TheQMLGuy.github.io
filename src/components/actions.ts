@@ -14,12 +14,11 @@ export interface AvatarAction {
   tone: 'gilt' | 'pearl' | 'night';
 }
 
-// The avatar's actions, in the order it offers them.
+// The avatar's actions, in the order it offers them. Every world here is about AI.
+// tools/codex_parts.py prints the same verbs on the debate pages: change both together.
 export const actions: AvatarAction[] = [
-  { verb: 'read', world: 'Knowledge Base', href: '/knowledge-base/', line: 'Everything I think, written down by hand.', tone: 'gilt' },
+  { verb: 'read', world: 'Knowledge Base', href: '/knowledge-base/', line: 'How I think about AI: mental models, daily learnings, mock interviews.', tone: 'gilt' },
   { verb: 'argue', world: 'AI Debates', href: '/knowledge-base/debates/', reload: true, line: 'Simple questions in AI, argued from every side.', tone: 'pearl' },
-  { verb: 'play', world: 'Logic Lab', href: '/My-Experiments-with-Logic-gates/', reload: true, line: 'Boolean to fuzzy to modal to quantum. Flip the gates yourself.', tone: 'night' },
-  { verb: 'browse', world: 'The Notebook', href: '/my-notebook/', reload: true, line: 'My commonplace book: lecture notes, refined, nothing added.', tone: 'pearl' },
-  { verb: 'tinker', world: 'Tools', href: '/Tools/', reload: true, line: 'Tools to understand things better.', tone: 'night' },
-  { verb: 'code', world: 'CodeForces IDE', href: '/CodeForces-IDE/', reload: true, line: 'An IDE made for Codeforces, because I wanted one.', tone: 'gilt' },
+  { verb: 'play', world: 'Logic Lab', href: '/logic-lab/', line: 'Where reasoning starts: Boolean to fuzzy to modal to quantum logic.', tone: 'night' },
+  { verb: 'tinker', world: 'Tools', href: '/Tools/', reload: true, line: 'Machine learning you can poke: every algorithm, step by step.', tone: 'pearl' },
 ];

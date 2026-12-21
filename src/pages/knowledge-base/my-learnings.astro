@@ -9,6 +9,7 @@ import { Code } from 'astro:components';
 import Base from '../../layouts/Base.astro';
 import Glyph from '../../components/Glyph.astro';
 import Ket from '../../components/Ket.astro';
+import HeroDoor from '../../components/HeroDoor.astro';
 import learnings from '../../data/learnings.json';
 
 type Entry = {
@@ -41,6 +42,7 @@ const tex = (m: string) => katex.renderToString(m, { displayMode: true, throwOnE
     <div class="kets">
       {(['learning', 'question', 'observation'] as const).map((t) => <Ket tone="gilt">{count(t)} {count(t) === 1 ? KIND[t].word.toLowerCase() : KIND[t].plural}</Ket>)}
     </div>
+    <HeroDoor verb="learn" tone="gilt" note="Newest first." />
   </section>
 
   {[...days].map(([day, list]) => (

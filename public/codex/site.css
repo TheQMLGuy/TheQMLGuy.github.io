@@ -68,6 +68,46 @@ img { max-width: 100%; }
 /* a Tile that links somewhere shows a three-line teaser; the page holds the rest */
 .tiles a.q-tile .q-tile-body { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
+/* ---------- Every Tile is a door: the home page's arch, its rings in the crown, its gilded extrusion ---------- */
+.tiles { row-gap: var(--space-7); }
+.tiles .q-tile {
+  --crown: 104px;
+  position: relative; isolation: isolate; overflow: hidden;
+  border-radius: 50% 50% var(--radius-2) var(--radius-2) / var(--crown) var(--crown) var(--radius-2) var(--radius-2);
+  padding-top: calc(var(--crown) * 0.46);
+  box-shadow: var(--extrude-3);
+  transition: transform var(--dur-portal) var(--ease-portal), box-shadow var(--dur-portal) var(--ease-portal);
+}
+/* three rings, concentric with the arch, like the ones inside every portal */
+.tiles .q-tile::before {
+  content: ''; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: var(--crown); pointer-events: none;
+  background: radial-gradient(ellipse 50% var(--crown) at 50% 100%,
+    transparent 0 40%, currentColor 40% calc(40% + 2px), transparent calc(40% + 2px) 60%,
+    currentColor 60% calc(60% + 2px), transparent calc(60% + 2px) 80%, currentColor 80% calc(80% + 2px), transparent calc(80% + 2px));
+  opacity: 0.14; transform-origin: 50% 100%;
+  transition: transform var(--dur-portal) var(--ease-portal), opacity var(--dur-portal) var(--ease-portal);
+}
+.tiles .q-tile-gilt::before, .tiles .q-tile-pearl::before { opacity: 0.24; }
+/* the crown holds the kicker and the door's number, centred under the arch */
+.tiles .q-tile-kicker { justify-content: center; text-align: center; }
+.tiles .q-tile-figure { text-align: center; margin-bottom: var(--space-2); }
+.tiles a.q-tile:hover { transform: translate(-2px, -2px); box-shadow: var(--extrude-3), 9px 9px 0 var(--edge-side), 10px 10px 0 var(--edge-side); }
+.tiles a.q-tile:hover::before { transform: scale(1.14); opacity: 0.3; }
+.tiles a.q-tile:active { transform: translate(4px, 4px); box-shadow: var(--extrude-2); transition-duration: var(--dur-press); }
+
+/* ---------- The door you came in through: a small portal beside a page's title, a note under it ---------- */
+.hero:has(> .hero-side) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-8); max-width: none; }
+.hero > :not(.hero-side) { grid-column: 1; }
+.hero > .hero-side { grid-column: 2; grid-row: 1 / span 6; align-self: center; display: flex; flex-direction: column; align-items: center; gap: var(--space-3); }
+.hero-door { cursor: default; margin: 0; animation: door-float 5.6s ease-in-out infinite; }
+.hero-door .q-portal-ring-1, .hero-door .q-portal-ring-2, .hero-door .q-portal-ring-3 { animation: door-hum 4.8s var(--ease-portal) infinite; }
+.hero-door .q-portal-ring-2 { animation-delay: 0.35s; }
+.hero-door .q-portal-ring-3 { animation-delay: 0.7s; }
+.hero-note { font-size: 21px; line-height: 1.15; font-weight: 700; max-width: 9em; align-items: center; text-align: center; }
+.hero-note .q-note-arrow { width: 44px; height: 18px; margin-left: 0; }
+@keyframes door-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes door-hum { 0%, 55%, 100% { transform: scale(1); } 70% { transform: scale(1.08); } }
+
 /* ---------- Kets: tags written as quantum states ---------- */
 .kets { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); }
 .q-ket:not(.q-tone-gilt):not(.q-tone-ink) { color: var(--ink-muted); }
@@ -112,6 +152,8 @@ body.is-reading .site-foot { background: var(--ground); margin-top: 0; padding-t
   .site-nav .q-mark-name { display: none; }
   .site-nav .q-qubit { margin-left: auto; }
   .hero { padding: var(--space-8) 0 var(--space-6); }
+  .hero > .hero-side { display: none; }
+  .hero:has(> .hero-side) { display: block; }
   .tiles, .tiles-2 { grid-template-columns: 1fr; }
   .site-foot .page { grid-template-columns: auto 1fr; }
   .site-foot .verbs { grid-column: 1 / -1; justify-content: flex-start; }

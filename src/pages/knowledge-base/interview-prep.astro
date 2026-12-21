@@ -12,6 +12,7 @@ import Base from '../../layouts/Base.astro';
 import Glyph from '../../components/Glyph.astro';
 import Ket from '../../components/Ket.astro';
 import StateBadge from '../../components/StateBadge.astro';
+import HeroDoor from '../../components/HeroDoor.astro';
 import { url } from '../../lib/url';
 import prep from '../../data/interview-prep.json';
 
@@ -54,6 +55,7 @@ const n = (s: Status) => all.filter((q) => q.status === s).length;
       <Ket tone="gilt">{n('partial') + n('missed')} to work on</Ket>
       <Ket tone="gilt">{catalog.length} in the catalog</Ket>
     </div>
+    <HeroDoor verb="prepare" tone="pearl" note="Ask me anything." />
   </section>
 
   <section class="section" id="catalog">

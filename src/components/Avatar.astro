@@ -82,7 +82,8 @@ const markTransform = `translate(81.88 213.14) scale(${MARK_SCALE})`;
   .speech-note .q-note-arrow { width: 56px; height: 24px; margin-top: 8px; }
   .stage-lede { color: var(--ink-muted); max-width: 30em; margin: 0; }
 
-  .portals { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 220px); justify-content: space-evenly; gap: var(--space-7) var(--space-6); padding-top: var(--space-7); }
+  .portals { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 220px); justify-content: space-between; gap: var(--space-7) var(--space-6); padding-top: var(--space-7); }
+  @media (max-width: 1080px) { .portals { grid-template-columns: repeat(2, 220px); justify-content: space-evenly; } }
 
   @keyframes hum { 0%, 55%, 100% { transform: scale(1); } 70% { transform: scale(1.06); } }
   @keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.12); } }

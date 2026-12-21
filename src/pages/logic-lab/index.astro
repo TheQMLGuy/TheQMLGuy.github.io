@@ -1,0 +1,80 @@
+---
+// The Logic Lab's front door, in the shape of the home page. The two rooms behind it are plain
+// pages served as they are from public/logic-lab/ (logic-lab.html, studio.html), merged here
+// with their history from the old My-Experiments-with-Logic-gates repo.
+import Base from '../../layouts/Base.astro';
+import Glyph from '../../components/Glyph.astro';
+import HeroDoor from '../../components/HeroDoor.astro';
+import { ARROW } from '../../components/ds-icons';
+import { url } from '../../lib/url';
+
+// The ten experiments in the lab, in its order; each opens at its own section.
+const experiments = [
+  { id: 'gates', title: 'The gate lab', body: 'Every two-input gate is one of just 16 truth tables. Pick one, flip A and B, watch the output.' },
+  { id: 'universal', title: 'Why NAND and NOR are universal', body: 'Build every other gate out of one. Then see why the others cannot do it.' },
+  { id: 'logics', title: 'One sentence, five logics', body: 'Type a sentence and run it under Boolean, three-valued, fuzzy, modal and quantum logic at once.' },
+  { id: 'sql', title: 'SQL: the most-used non-classical logic', body: 'NULL is not false. Every database runs a three-valued logic, every day.' },
+  { id: 'fuzzy', title: 'Fuzzy logic: truth as a percentage', body: 'Truth anywhere between 0 and 1, and the rules that still hold there.' },
+  { id: 'modal', title: 'Modal logic: truth depends on where you stand', body: 'Possible worlds: what must be true, and what only could be.' },
+  { id: 'quantum', title: 'Quantum logic: when AND stops distributing over OR', body: 'Break distributivity with a projection, and check it against real computation.' },
+  { id: 'boolean', title: 'Every Boolean function, classified', body: 'All 16 functions of two variables, sorted by what they preserve.' },
+  { id: 'dfa', title: 'From a DFA to a circuit of gates', body: 'A state machine drawn by hand, turned into wires and gates.' },
+  { id: 'trail', title: 'The trail', body: 'The hand-drawn tree it all started from, and where each branch led.' },
+];
+const pad = (i: number) => String(i + 1).padStart(2, '0');
+---
+<Base title="Logic Lab · TheQMLGuy" description="Where reasoning starts: Boolean to fuzzy to modal to quantum logic, to flip and break yourself." active="play">
+  <section class="hero">
+    <p class="label"><Glyph name="state" size={16} /> Logic Lab</p>
+    <h1 class="display-l">Where reasoning starts.</h1>
+    <p class="lede">Before a model can reason, something has to decide what counts as true. This lab is that question in tool form: if truth is not a clean yes or no, which rulebook still holds? Everything here is checked against real computation, not asserted.</p>
+    <HeroDoor verb="play" tone="night" note="Flip a gate." />
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="heading-1">Two rooms</h2>
+      <span class="ui-s">no build chain, nothing to install</span>
+    </div>
+    <ul class="tiles tiles-2">
+      <li>
+        <a class="q-tile q-tile-gilt is-link" href={url('logic-lab/logic-lab.html')} data-astro-reload>
+          <div class="q-tile-kicker"><Glyph name="action" size={16} /><span>Start here</span></div>
+          <div class="q-tile-figure figure is-num">{experiments.length}</div>
+          <h3 class="q-tile-title">experiments, from one gate to quantum logic</h3>
+          <div class="q-tile-body">A guided walk down the tree of logics: classical at the top, then multivalued, fuzzy, modal and quantum.</div>
+          <div class="q-tile-meta"><span class="go">enter the lab <svg viewBox="0 0 24 24" aria-hidden="true" set:html={ARROW} /></span></div>
+        </a>
+      </li>
+      <li>
+        <a class="q-tile q-tile-raised is-link" href={url('logic-lab/studio.html')} data-astro-reload>
+          <div class="q-tile-kicker"><Glyph name="entity" size={16} /><span>The Studio</span></div>
+          <div class="q-tile-figure figure is-num">16</div>
+          <h3 class="q-tile-title">Boolean functions, every one in every form</h3>
+          <div class="q-tile-body">Venn, cube and lattice, linked both ways; the symmetry group drawn; all 16 built inside each of the 17 minimal complete bases.</div>
+          <div class="q-tile-meta"><span class="go">open the studio <svg viewBox="0 0 24 24" aria-hidden="true" set:html={ARROW} /></span></div>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="heading-1">The experiments</h2>
+      <span class="ui-s">each one opens where it starts</span>
+    </div>
+    <ul class="tiles">
+      {experiments.map((e, i) => (
+        <li>
+          <a class="q-tile q-tile-raised is-link" href={url(`logic-lab/logic-lab.html#${e.id}`)} data-astro-reload>
+            <div class="q-tile-kicker"><Glyph name="relationship" size={16} /><span>Experiment</span></div>
+            <div class="q-tile-figure figure is-num">{pad(i)}</div>
+            <h3 class="q-tile-title">{e.title}</h3>
+            <div class="q-tile-body">{e.body}</div>
+            <div class="q-tile-meta"><span class="go">play <svg viewBox="0 0 24 24" aria-hidden="true" set:html={ARROW} /></span></div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

@@ -21,7 +21,7 @@ for i, (md, f) in enumerate(zip(mds, files)):
 json.dump(data, open(f'{SITE}/src/data/debates.json', 'w'), indent=2, ensure_ascii=False)
 # The debates index, rebuilt whole every time in the design system's world-page layout:
 # a hero, three Tiles on how a debate works, then one Tile per debate (the newest in gilt).
-from codex_parts import LAYER, nav, FOOT, glyph, state, ket, arrow
+from codex_parts import LAYER, nav, FOOT, glyph, state, ket, arrow, hero_door
 tpl = open(TPL, encoding='utf-8').read()
 head = tpl.replace('<style>\n</style>\n', '') .replace('<title>AI debates &middot; TheQMLGuy</title>', '<title>AI debates &middot; Knowledge Base &middot; TheQMLGuy</title>')
 def tile(d, gilt=False):
@@ -45,6 +45,7 @@ idx = head + f'''<meta name="description" content="Simple questions in AI, argue
     <p class="label">{glyph("relationship")} <a href="/knowledge-base/">Knowledge Base</a> &middot; AI debates</p>
     <h1 class="display-l">Simple questions in AI, argued to win.</h1>
     <p class="lede">A living archive. An AI writes every debate; I set the direction, the scope, and when it ends. Nothing here is settled until I say so.</p>
+    {hero_door('argue', 'pearl', 'Pick a side.')}
   </section>
 
   <section class="section how">

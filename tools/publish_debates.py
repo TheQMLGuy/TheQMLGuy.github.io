@@ -21,7 +21,7 @@ for i, (md, f) in enumerate(zip(mds, files)):
 json.dump(data, open(f'{SITE}/src/data/debates.json', 'w'), indent=2, ensure_ascii=False)
 # The debates index, rebuilt whole every time in the design system's world-page layout:
 # a hero, three Tiles on how a debate works, then one Tile per debate (the newest in gilt).
-from codex_parts import LAYER, nav, FOOT, glyph, state, ket, arrow, hero_door
+from codex_parts import LAYER, PLAY_LAYER, nav, FOOT, glyph, state, ket, arrow, hero_door
 tpl = open(TPL, encoding='utf-8').read()
 head = tpl.replace('<style>\n</style>\n', '') .replace('<title>AI debates &middot; TheQMLGuy</title>', '<title>AI debates &middot; Knowledge Base &middot; TheQMLGuy</title>')
 def tile(d, gilt=False):
@@ -34,7 +34,7 @@ def tile(d, gilt=False):
 newest = list(reversed(data))
 tiles = '\n'.join([tile(newest[0], True)] + [tile(d) for d in newest[1:]])
 idx = head + f'''<meta name="description" content="Simple questions in AI, argued from every side. Written by AI, directed by Divyansh.">
-{LAYER}
+{LAYER}{PLAY_LAYER}
 </head>
 <body>
 <a class="skip" href="#main">skip to the debates</a>
@@ -52,8 +52,8 @@ idx = head + f'''<meta name="description" content="Simple questions in AI, argue
     <div class="section-head"><h2 class="heading-1">How a debate works</h2><span class="ui-s">the same shape every time</span></div>
     <ul class="tiles">
       <li class="q-tile q-tile-raised"><div class="q-tile-kicker">{glyph("action")}<span>Argued, not neutral</span></div><div class="q-tile-figure figure">4</div><h3 class="q-tile-title">rounds</h3><div class="q-tile-body">Openings, attacks, rebuttals, then the arguments that blur every camp together.</div></li>
-      <li class="q-tile q-tile-raised"><div class="q-tile-kicker">{glyph("state")}<span>Visual first</span></div><div class="q-tile-figure figure">1</div><h3 class="q-tile-title">visual leads every section</h3><div class="q-tile-body">Speech cards, charts, maps and decision trees come before the words.</div></li>
-      <li class="q-tile q-tile-raised"><div class="q-tile-kicker">{glyph("motivation")}<span>No verdicts</span></div><div class="q-tile-figure figure">0</div><h3 class="q-tile-title">verdicts</h3><div class="q-tile-body">Each debate ends on open forks: the decisions I still have to make.</div></li>
+      <li class="q-tile q-tile-raised"><div class="q-tile-kicker">{glyph("state")}<span>Played, not just read</span></div><div class="q-tile-figure figure">3</div><h3 class="q-tile-title">weights on every point</h3><div class="q-tile-body">Bet on a camp, then weigh each point as you read. Your scale tips, attacks land, and the scoreboard bends to what you need.</div></li>
+      <li class="q-tile q-tile-raised"><div class="q-tile-kicker">{glyph("motivation")}<span>No verdicts from me</span></div><div class="q-tile-figure figure">0</div><h3 class="q-tile-title">verdicts</h3><div class="q-tile-body">Each debate ends on open forks: the decisions I still have to make. The only verdict is the one your scale writes.</div></li>
     </ul>
   </section>
 

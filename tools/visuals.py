@@ -91,6 +91,7 @@ CSS = r"""
   .spec__axis{height:var(--stroke-edge); background:var(--edge); position:relative;}
   .spec__ends{display:flex; justify-content:space-between; font:720 11px/14px var(--font-sans); letter-spacing:.09em; text-transform:uppercase; color:var(--ink-muted); margin-top:var(--space-3);}
   .spec__pt{position:absolute; bottom:-7px; transform:translateX(-50%); text-align:center; font:600 12.5px/1.2 var(--font-sans); color:var(--ink); width:110px;}
+  .spec.has-lift{padding-top:84px;} .spec__pt.lift::after{margin-top:34px;} .spec__pt.lift::before{content:""; position:absolute; left:50%; bottom:12px; height:28px; border-left:var(--stroke-hair) solid var(--edge);}
   .spec__pt::after{content:""; display:block; width:12px; height:12px; border-radius:50%; background:var(--ground); border:var(--stroke-edge) solid var(--ink); margin:5px auto 0;}
   /* argue: one camp's speech card, a raised block with a gilded edge.
      Left camp: raised. Right camp: the pearl block. Middle (the blur): a dashed edge. */
@@ -113,6 +114,19 @@ CSS = r"""
   .round::before,.round::after{content:""; flex:1; height:var(--stroke-hair); background:var(--edge);}
   @media (max-width:640px){ .lane{grid-template-columns:1fr;} .lane__name{border-right:0;} .bar{grid-template-columns:1fr; gap:4px;} .spec__pt{width:80px; font-size:11px;} .argue{max-width:100%;} }
 """
+
+# The playable layer (public/codex/debates-play.js) reads data-* attributes these blocks print.
+# build_debate.py fills PLAY before rendering a debate: its camps (from the scoreboard) and a card counter.
+PLAY = dict(camps={}, card=0)
+
+def camp_key(name):
+    """'The Long-Context camp' and 'Long context' are the same camp."""
+    k = re.sub(r'[^a-z0-9]+', ' ', name.lower()).strip()
+    k = re.sub(r'^the ', '', k)
+    return re.sub(r' camp$', '', k)
+
+def camp_id(name):
+    return PLAY['camps'].get(camp_key(name), '')
 
 def esc(t, inline):
     return inline(t)
@@ -162,6 +176,10 @@ def lanes(lines, inline):
         out.append(f'<div class="lane"><div class="lane__name">{inline(name.strip())}</div><div class="lane__body">{cs}{nt}</div></div>')
     return frame(meta.get('title', 'Map'), '<div class="lanes">' + ''.join(out) + '</div>', meta.get('caption'), inline, 'lanes')
 
+def dot_value(v):
+    v = v.split('~', 1)[0].strip().rstrip('!')
+    return 0 if v in ('0', '-', '') else int(v)
+
 def dots(v):
     v = v.strip()
     note = ''
@@ -176,13 +194,13 @@ def dots(v):
 def matrix(lines, inline):
     meta, body = parse_kv(lines)
     head = [c.strip() for c in body[0].split('|')]
-    th = ''.join(f'<th>{inline(c)}</th>' for c in head)
+    th = f'<th>{inline(head[0])}</th>' + ''.join(f'<th data-camp="{camp_id(c)}">{inline(c)}</th>' for c in head[1:])
     trs = []
     for l in body[1:]:
         cells = [c.strip() for c in l.split('|')]
-        trs.append('<tr><td>' + inline(cells[0]) + '</td>' + ''.join(f'<td>{dots(c)}</td>' for c in cells[1:]) + '</tr>')
+        trs.append('<tr><td>' + inline(cells[0]) + '</td>' + ''.join(f'<td data-v="{dot_value(c)}">{dots(c)}</td>' for c in cells[1:]) + '</tr>')
     cap = meta.get('caption', '') or 'Filled dots: how well it fits. Gold marks the best fit in the row.'
-    return frame(meta.get('title', 'Compared'), f'<div style="overflow-x:auto"><table class="matrix"><thead><tr>{th}</tr></thead><tbody>{"".join(trs)}</tbody></table></div>', cap, inline, 'matrix')
+    return frame(meta.get('title', 'Compared'), f'<div style="overflow-x:auto"><table class="matrix" data-play="matrix"><thead><tr>{th}</tr></thead><tbody>{"".join(trs)}</tbody></table></div>', cap, inline, 'matrix')
 
 def bars(lines, inline):
     meta, body = parse_kv(lines)
@@ -216,7 +234,7 @@ def versus(lines, inline):
         elif l.startswith('+ ') or l.startswith('- '):
             cur[1].append(('con' if l.startswith('- ') else '', l[2:]))
     out = ''.join(f'<div class="side"><h4>{inline(n)}</h4><ul>' + ''.join(f'<li class="{c}">{inline(t)}</li>' for c, t in items) + '</ul></div>' for n, items in sides)
-    return frame(meta.get('title', 'The two cases'), f'<div class="versus">{out}</div>', meta.get('caption'), inline, 'versus')
+    return frame(meta.get('title', 'The two cases'), f'<div class="versus" data-play="versus">{out}</div>', meta.get('caption'), inline, 'versus')
 
 def timeline(lines, inline):
     meta, body = parse_kv(lines)
@@ -250,13 +268,21 @@ def decide(lines, inline):
         out.append('</ul>')
         return ''.join(out), i
     tree, _ = render(0, 0)
-    return frame(meta.get('title', 'How to choose'), f'<div class="decide"><span class="q">{inline(root)}</span>{tree}</div>', meta.get('caption'), inline, 'decide')
+    return frame(meta.get('title', 'How to choose'), f'<div class="decide" data-play="decide"><span class="q">{inline(root)}</span>{tree}</div>', meta.get('caption'), inline, 'decide')
 
 def spectrum(lines, inline):
     meta, body = parse_kv(lines)
     ends = [e.strip() for e in meta.get('ends', ' | ').split('|')]
-    pts = ''.join(f'<div class="spec__pt" style="left:{float(p.strip())}%">{inline(n.strip())}</div>' for n, _, p in (l.rpartition('|') for l in body))
-    return frame(meta.get('title', 'Spectrum'), f'<div class="spec"><div class="spec__axis">{pts}</div><div class="spec__ends"><span>{inline(ends[0])}</span><span>{inline(ends[-1])}</span></div></div>', meta.get('caption'), inline, 'spectrum')
+    items = sorted(((float(p.strip()), n.strip()) for n, _, p in (l.rpartition('|') for l in body)), key=lambda x: x[0])
+    # a label too close to the one before it rises onto a second line, on a leader, so no two collide
+    out, last, lifted = [], -100.0, False
+    for pos, name in items:
+        lift = pos - last < 16
+        last = pos if not lift else last
+        lifted |= lift
+        out.append(f'<div class="spec__pt{" lift" if lift else ""}" style="left:{pos}%">{inline(name)}</div>')
+    pts = ''.join(out)
+    return frame(meta.get('title', 'Spectrum'), f'<div class="spec{" has-lift" if lifted else ""}" data-play="spectrum"><div class="spec__axis">{pts}</div><div class="spec__ends"><span>{inline(ends[0])}</span><span>{inline(ends[-1])}</span></div></div>', meta.get('caption'), inline, 'spectrum')
 
 def argue(lines, inline):
     meta = {}; pts = []
@@ -267,7 +293,15 @@ def argue(lines, inline):
     side = meta.get('side', 'left')
     tgt = f'<em>{"&rarr; " + inline(meta["target"])}</em>' if meta.get('target') else ''
     ul = '<ul>' + ''.join(f'<li>{inline(p)}</li>' for p in pts) + '</ul>' if pts else ''
-    return f'  <div class="argue {side}"><div class="argue__who"><span>{inline(meta.get("camp", ""))}</span>{tgt}</div><p class="argue__claim">{inline(meta.get("claim", ""))}</p>{ul}<span class="argue__tail"></span></div>'
+    cid = camp_id(meta.get('camp', ''))
+    if cid:
+        PLAY['card'] += 1
+        tkey = camp_key(meta.get('target', ''))
+        targets = ' '.join(i for k, i in PLAY['camps'].items() if i != cid and tkey and (k in tkey or any(w in tkey.split() for w in ('all', 'both', 'other'))))
+        play = f' data-camp="{cid}" data-card="{PLAY["card"]}"' + (f' data-target="{targets}"' if targets else '')
+    else:
+        play, side = '', side + ' twist'
+    return f'  <div class="argue {side}"{play}><div class="argue__who"><span>{inline(meta.get("camp", ""))}</span>{tgt}</div><p class="argue__claim">{inline(meta.get("claim", ""))}</p>{ul}<span class="argue__tail"></span></div>'
 
 def round_(lines, inline):
     return f'  <div class="round">{inline(" ".join(l.strip() for l in lines if l.strip()))}</div>'

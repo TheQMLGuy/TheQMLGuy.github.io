@@ -1,7 +1,8 @@
 """Render a debate markdown file into a page in the TheQMLGuy design system (VerbNav, hero, Tiles, Callouts)."""
-import html, re, sys, datetime
-from visuals import BLOCKS, CSS, points
-from codex_parts import LAYER, nav, FOOT, glyph, state, ket, arrow, hero_door
+import html, json, re, sys, datetime
+import visuals
+from visuals import BLOCKS, CSS, points, camp_key
+from codex_parts import LAYER, PLAY_LAYER, nav, FOOT, glyph, state, ket, arrow, hero_door
 
 def inline(t):
     t = html.escape(t, quote=False)
@@ -10,10 +11,28 @@ def inline(t):
     t = re.sub(r'(?<![\w*])\*([^*]+)\*(?![\w*])', r'<em>\1</em>', t)
     return t
 
+def ponder(text):
+    """The open questions as cards: the question shows, the thought behind it opens when you ask."""
+    qs, cur = [], None
+    for l in text.split('\n'):
+        if not l.strip(): continue
+        if not l.startswith(' '):
+            cur = [l.strip()[2:], []]; qs.append(cur)
+        elif cur:
+            cur[1].append(l[2:])
+    out = ['  <div class="ponder">']
+    for q, sub in qs:
+        m = re.match(r'\*\*(.+?)\*\*(.*)', q)
+        qt = inline(m.group(1) + m.group(2)) if m else inline(q)
+        ans = points('\n'.join(sub), inline) if sub else ''
+        out.append(f'    <details class="ponder__q"><summary><span class="ponder__mark" aria-hidden="true">?</span><span>{qt}</span><span class="ponder__open">think, then open</span></summary>{ans}</details>')
+    out.append('  </div>')
+    return '\n'.join(out)
+
 def build(md_path, template_path, prev, nxt, out_path):
     src = open(md_path, encoding='utf-8').read()
     tpl = open(template_path, encoding='utf-8').read()
-    head = tpl[:tpl.index('</style>')] + CSS + '</style>' + LAYER  # tpl is tools/page-head.html; LAYER = the design-system layer
+    head = tpl[:tpl.index('</style>')] + CSS + '</style>' + LAYER + PLAY_LAYER  # tpl is tools/page-head.html; LAYER = the design-system layer
     lines = src.split('\n')
     m = re.match(r'# Debate (\d+) — (.+)', lines[0])
     num, title = m.group(1), m.group(2).strip()
@@ -24,6 +43,22 @@ def build(md_path, template_path, prev, nxt, out_path):
     status = meta['Status']; draft = re.search(r'draft ([\d.]+)', status).group(1)
     _o = datetime.date.fromisoformat(meta['Opened']); opened = f"{_o.day} {_o.strftime('%b %Y')}"  # %-d is Linux-only
     deck = meta['Deck']
+    # The camps are the scoreboard's columns (every debate has one matrix, and it is the scoreboard).
+    # Cards name a camp a little differently ('The Long-Context camp' vs 'Long context'), so match by camp_key.
+    sb = re.search(r'^::: matrix\n(.*?)\n:::$', src, re.S | re.M)
+    sb_rows = [l for l in sb.group(1).split('\n') if l.strip() and not re.match(r'(title|caption):', l)] if sb else []
+    card_names = {}
+    for cm in re.finditer(r'^::: argue\n(.*?)\n:::$', src, re.S | re.M):
+        side = re.search(r'^side:\s*(\w+)', cm.group(1), re.M); name = re.search(r'^camp:\s*(.+)$', cm.group(1), re.M)
+        if name: card_names.setdefault(camp_key(name.group(1)), (name.group(1).strip(), side.group(1) if side else 'left'))
+    camps = []
+    for col in ([c.strip() for c in sb_rows[0].split('|')][1:] if sb_rows else []):
+        k = camp_key(col)
+        name, side = card_names.get(k, (col, 'left'))
+        camps.append(dict(id=re.sub(r' ', '-', k), key=k, name=name, side=side))
+    visuals.PLAY['camps'] = {c['key']: c['id'] for c in camps}
+    visuals.PLAY['card'] = 0
+    play_data = json.dumps(dict(num=num, title=title, camps=[dict(id=c['id'], name=c['name'], side=c['side']) for c in camps]), ensure_ascii=False).replace('</', '<\\/')
     # split into sections by '## '
     body = src.split('\n---\n', 1)[1]
     secs = re.split(r'\n## ', '\n' + body)
@@ -73,6 +108,8 @@ def build(md_path, template_path, prev, nxt, out_path):
             block.append('  </ul>')
             forks_html = '\n'.join(block)
             continue
+        if htext.startswith('Still confused'):
+            block.insert(0, '  <section class="play-verdict" id="play-verdict" hidden aria-live="polite"></section>')
         blocks = {}
         def stash(m):
             key = f'@@VIS{len(blocks)}@@'
@@ -94,6 +131,8 @@ def build(md_path, template_path, prev, nxt, out_path):
                 block.append('  <div class="tablewrap q-wt-scroll">\n    <table>\n      <thead><tr>' + th + '</tr></thead>\n      <tbody>\n' + '\n'.join(trs) + '\n      </tbody>\n    </table>\n  </div>')
             elif p.startswith('> Tangent:'):
                 block.append(f'  <section class="q-callout q-callout-intuition"><div class="q-callout-tab">{glyph("motivation", 14)}<span>Tangent</span></div><div class="q-callout-body"><p>{inline(p[len("> Tangent:"):].strip())}</p></div></section>')
+            elif p.startswith('- ') and htext.startswith('Still confused'):
+                block.append(ponder(p))
             elif p.startswith('- '):
                 block.append(points(p, inline))
             else:
@@ -129,6 +168,9 @@ def build(md_path, template_path, prev, nxt, out_path):
     </div>
     {hero_door('argue', 'pearl', 'Pick a side.')}
   </section>
+
+  <section class="play-gut" id="play-gut" hidden></section>
+  <script type="application/json" id="play-data">{play_data}</script>
 
   <article class="debate">
 {chr(10).join(out)}

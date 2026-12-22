@@ -40,6 +40,7 @@ Anything not yet decided stays **open** until the editor rules on it.
 | 2026-12-19 | Editor: "visual heavy", then "argumentative, not neutral; arguments that sound valid and still confuse us". Debate 009 rewritten as four camps over four rounds with no verdict; the editor approved the format for every debate. | Visual blocks and argue cards live in tools/. |
 | 2026-12-19 | Debates 001 to 008 rewritten in the argued, visual format. | Old citation errors corrected along the way (001, 003, 006, 007, 008). 004 retitled "Where does LLM inference speed come from?", 005 "Deep belief networks: breakthrough or scaffolding?", 006 "How should a machine store a 3D scene?". |
 | 2026-12-19 | Debates 010 to 019 opened (draft 0.1): open vs closed weights; bigger model vs longer thinking; transformers vs state-space models; dense vs mixture of experts; encoder vs decoder; diffusion vs autoregressive; SFT vs RL; synthetic vs real data; 4-bit big vs full-precision small; agents vs workflows. | Editor's ask: "simple yet definitive in the field of AI". |
+| 2026-12-22 | Debate 020 opened (draft 0.1): doesn't tanh already do batch norm's job? | Editor's question on a voice call: if sigmoid and tanh already bound every layer, are they and batch norm pushing against each other? Three camps (batch normalizers, self-normalizers, initializers), worked tables in small numbers, seven open forks. |
 
 ## Open decisions (awaiting the editor)
 

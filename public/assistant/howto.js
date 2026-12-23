@@ -37,13 +37,19 @@ $('run-gen').onclick = async () => {
   const dev = await checkDevice();
   const v = VARIANTS[dev.variant || 'wasm'];
   const model = new Model();
-  $('gen-status').textContent = `loading GPT-2 on your ${v.device === 'webgpu' ? 'graphics chip' : 'CPU'}…`;
+  $('gen-status').textContent = `loading GPT-2 on your ${v.device === 'webgpu' ? 'graphics chip' : 'CPU (this will be slow)'}…`;
   model.onprogress = (p) => { if (p.status === 'progress_total' && p.total) $('gen-status').textContent = `downloading GPT-2: ${Math.round((100 * p.loaded) / p.total)}%`; };
   try {
     try { await model.load(v); }
     catch (e) { if (v.device !== 'webgpu') throw e; model.w.terminate(); return location.reload(); }
     $('gen-rows').innerHTML = '';
-    const gen = await runGenerationEval(R, ret.rows, (prompt) => model.generate(prompt, null, R.BUDGET.answer).then((m) => m.text), (row) => {
+    // The CPU gets the CPU's smaller window, exactly as on the assistant page.
+    const budget = v.device === 'webgpu' ? R.BUDGET : R.CPU_BUDGET;
+    const rows = budget === R.BUDGET ? ret.rows : ret.rows.map((r) => {
+      if (!r.inScope || r.refused) return r;
+      return { ...r, chosen: R.pack(R.search(store.index, r.q, 8).hits, r.q, R.estimate, budget).chosen };
+    });
+    const gen = await runGenerationEval(R, rows, (prompt) => model.generate(prompt, null, budget.answer).then((m) => m.text), (row) => {
       $('gen-status').textContent = `GPT-2 answered ${$('gen-rows').children.length + 1} questions…`;
       $('gen-rows').insertAdjacentHTML('beforeend', `<tr><td>${esc(row.q)}</td><td>${esc(row.answer || '(nothing)')}</td><td class="n">${Math.round(row.grounding * 100)}%</td><td class="n">${row.key ? '<span class="good">yes</span>' : '<span class="bad">no</span>'}</td></tr>`);
     });

@@ -116,6 +116,9 @@ export function decide(result, t = REFUSE, question = '') {
 // and the passages get whatever is left, best first, the last one cut to fit.
 export const WINDOW = 1024;
 export const BUDGET = { answer: 80, question: 64, frame: 40 };
+// On the CPU every prompt token costs real time before the first word appears, so the CPU gets a
+// smaller window: two or so passages and a shorter answer. Same rules, a different budget.
+export const CPU_BUDGET = { answer: 48, question: 64, frame: 40, passages: 320 };
 
 /** A token count to plan with before the real tokenizer has loaded: GPT-2's BPE averages ~4 characters a token in English. */
 export const estimate = (s) => Math.ceil(s.length / 3.6);
@@ -131,7 +134,7 @@ export function head(n, c) {
 
 export function pack(hits, question, count = estimate, b = BUDGET) {
   const qTokens = Math.min(count(question), b.question);
-  const room = WINDOW - b.answer - b.frame - qTokens;
+  const room = Math.min(WINDOW - b.answer - b.frame - qTokens, b.passages ?? Infinity);
   const chosen = [];
   let used = 0;
   for (const h of hits) {

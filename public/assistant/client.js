@@ -40,7 +40,7 @@ export class Model {
  * Everything between a question and a prompt: retrieve, decide, budget, build. With the model loaded,
  * token counts are exact (GPT-2's own tokenizer); before that they are estimates.
  */
-export async function plan(store, model, question) {
+export async function plan(store, model, question, budget = R.BUDGET) {
   const res = R.search(store.index, question, 8);
   const decision = R.decide(res, R.REFUSE, question);
   if (!decision.answer) return { res, decision };
@@ -54,14 +54,15 @@ export async function plan(store, model, question) {
     count = (s) => known.get(s) ?? R.estimate(s);
     exact = true;
   }
-  let { chosen, ledger } = R.pack(res.hits, question, count);
+  let { chosen, ledger } = R.pack(res.hits, question, count, budget);
   let text = R.prompt(chosen, question);
   if (exact) {
     // Measure the real prompt and trim the last passage until GPT-2's window has room for the answer.
     for (let i = 0; i < 6; i++) {
       const [n] = await model.count([text]);
-      ledger = { ...ledger, total: n, free: R.WINDOW - R.BUDGET.answer - n };
-      if (n <= R.WINDOW - R.BUDGET.answer) break;
+      const limit = Math.min(R.WINDOW - budget.answer, budget.passages ? budget.passages + budget.frame + budget.question : Infinity);
+      ledger = { ...ledger, total: n, free: R.WINDOW - budget.answer - n };
+      if (n <= limit) break;
       const last = chosen[chosen.length - 1];
       const words = last.text.split(' ');
       chosen = [...chosen.slice(0, -1), { ...last, text: words.slice(0, Math.floor(words.length * 0.8)).join(' ') + ' …', cut: true }];
@@ -71,5 +72,5 @@ export async function plan(store, model, question) {
     ledger = { ...ledger, total: R.estimate(text) };
   }
   const extract = R.extract(store.index, chosen, question);
-  return { res, decision, chosen, ledger, prompt: text, exact, extract };
+  return { res, decision, chosen, ledger, prompt: text, exact, extract, budget };
 }

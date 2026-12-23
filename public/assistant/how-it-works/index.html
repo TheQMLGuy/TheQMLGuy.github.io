@@ -34,7 +34,7 @@
       <div><b>Decide</b>If the site doesn't cover it, refuse here, before GPT-2 can make something up.</div>
       <div><b>Budget</b>Fit the best passages into GPT-2's 1,024 tokens, with room kept for the answer.</div>
       <div><b>Quote</b>Pick the sentences on the site that answer the question, with their source.</div>
-      <div class="is-model"><b>Generate</b>GPT-2 writes its own answer from the passages, on your CPU or graphics chip.</div>
+      <div class="is-model"><b>Generate</b>GPT-2 writes its own answer from the passages, on your graphics chip (or, if you ask, your CPU).</div>
       <div><b>Check</b>Measure how much of GPT-2's answer the passages support. Below 70%, it's struck through.</div>
     </div>
 
@@ -55,13 +55,23 @@
         <ul><li>80 tokens are kept for the answer first, the question is capped at 64, and the passages get the rest, best first, the last one cut to fit.</li><li>Before the tokenizer loads, tokens are estimated at 3.6 characters each. On this site's text the real median is 4.15, but dense tables drop to 3.1, so once GPT-2 loads every prompt is measured with its own tokenizer and trimmed until it fits.</li><li>On the eval set, the longest prompt is 941 tokens against a limit of 944.</li></ul></li>
       <li><b>Refuse before generating.</b> Three signals: question words that appear nowhere on the site, how much of the question the best passage covers, and questions about right now (weather, prices, "today").
         <ul><li>Cost: the rules were fitted to 35 questions and generalise badly, as the test row shows. A small classifier or embedding similarity would do better.</li></ul></li>
-      <li><b>Two runtimes, chosen per device.</b> WebGPU with 16-bit weights (251 MB) on laptops and desktops with a capable graphics chip; WebAssembly with 8-bit weights (128 MB) everywhere else.
-        <ul><li>Phones, data saver and small memory get the CPU and the smaller download. Devices that can't run it at all still get quoted answers, with no download.</li><li>If WebGPU fails while loading, it falls back to the CPU by itself.</li><li>Cost: GitHub Pages can't send the headers that allow multi-threaded WebAssembly, so the CPU path uses one thread.</li></ul></li>
+      <li><b>GPT-2 runs by default only where it was measured to be usable.</b> That is WebGPU with 16-bit weights (251 MB), on a laptop or desktop graphics chip.
+        <ul><li>Everywhere else the answer quotes the site, and GPT-2 on the CPU (8-bit weights, 128 MB) is a button, with a smaller window: about 320 tokens of passages and a 48-token answer, because on the CPU every prompt token costs time before the first word.</li><li>If WebGPU fails while loading, it falls back to the CPU by itself.</li><li>Cost: GitHub Pages can't send the headers that allow multi-threaded WebAssembly, so the CPU path uses one thread.</li></ul></li>
       <li><b>Downloaded once.</b> The weights are kept in the browser's Cache Storage, so the second visit starts without a download.</li>
       <li><b>Private by construction.</b> Search, prompt and generation all run on the device. The only network requests are for the model files (Hugging Face) and the runtime (jsDelivr, pinned to Transformers.js 4.3.2). The question is never sent anywhere.</li>
       <li><b>Repeatable.</b> Greedy decoding, so the same question gets the same answer and the eval below gives the same numbers twice. A repetition penalty and a ban on repeated three-word phrases stop GPT-2 from looping.</li>
       <li><b>The index rebuilds itself.</b> Every deploy rebuilds it from the Thoughts, the AI debates and the Logic Lab, so a note published from my notes app is searchable minutes later.</li>
     </ul>
+
+    <h2 class="heading-2">GPT-2 on a real laptop</h2>
+    <p>Measured on 24 December 2026 on a Windows PC with Intel integrated graphics (Gen 12), in Chrome:</p>
+    <ul>
+      <li><b>First visit:</b> 187 seconds to download the 251 MB of weights and get ready; later visits read them from the browser's cache.</li>
+      <li><b>Speed:</b> 6 to 30 seconds an answer on the graphics chip, most of it reading the ~900-token prompt.</li>
+      <li><b>Quality:</b> on the first four questions, none of GPT-2's answers was grounded in the passages (0 to 12% of their words came from them) and one contained the key fact. Asked when to fine-tune instead of retrieving, it wrote about garbage collection and memory management. The grounding check struck all four through, which is the check doing its job.</li>
+      <li><b>CPU:</b> the 128 MB CPU version loaded, but a full-window answer had not finished after four minutes. That is why the CPU path is opt-in and gets the smaller window.</li>
+    </ul>
+    <p>So on this site, the quoted sentence answers the question 89% of the time, and GPT-2's own sentence almost never does. A small model trained to follow instructions would close much of that gap at a similar size; that comparison isn't measured here.</p>
 
     <h2 class="heading-2">Run GPT-2 on the eval, here</h2>
     <p>This loads GPT-2 (or uses the copy already saved in this browser) and asks it every question the site covers. It takes a minute or two.</p>

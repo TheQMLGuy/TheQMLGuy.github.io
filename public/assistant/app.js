@@ -33,20 +33,23 @@ const sizeNote = (v) => (c.cached ? 'already saved on this device' : `${v.mb} MB
 function showVerdict() {
   const v = variant && VARIANTS[variant];
   if (dev.tier === 'search') {
-    $('verdict').textContent = "This device can't run GPT-2 comfortably, so the assistant will answer by quoting the site instead.";
-    $('load').textContent = 'load GPT-2 anyway';
+    $('verdict').textContent = "This device can't run GPT-2, so the assistant answers by quoting the site instead.";
+    $('load').classList.add('hidden');
+    variant = null;
+  } else if (variant === 'wasm') {
+    $('verdict').innerHTML = 'GPT-2 can run here only on the <b>CPU</b>, which is slow, so answers will quote the site. You can still try GPT-2, with a smaller window.';
+    $('load').textContent = `try GPT-2 on the CPU (${sizeNote(v)}, slow)`;
     $('load').disabled = false;
-    variant = 'wasm';
   } else {
-    $('verdict').innerHTML = `${dev.tier === 'slow' ? 'It will run, but slowly' : 'Yes'}: GPT-2 will run on your <b>${esc(v.label)}</b>.`;
+    $('verdict').innerHTML = `Yes: GPT-2 will run on your <b>${esc(v.label)}</b>.`;
     $('load').textContent = `load GPT-2 (${sizeNote(v)})`;
     $('load').disabled = false;
   }
   $('why').innerHTML = dev.why.map((w) => `<li>${esc(w)}</li>`).join('');
   // Let the visitor try the other runtime where it exists: the comparison is part of the point.
-  const other = variant === 'webgpu' ? 'wasm' : c.webgpu ? 'webgpu' : null;
-  if (other && dev.tier !== 'search') {
-    $('other-variant').textContent = `use the ${other === 'webgpu' ? 'graphics chip' : 'CPU'} instead (${VARIANTS[other].mb} MB)`;
+  const other = variant === 'webgpu' ? 'wasm' : null;
+  if (other) {
+    $('other-variant').textContent = `use the CPU instead (${VARIANTS[other].mb} MB, slow)`;
     $('other-variant').classList.remove('hidden');
     $('other-variant').onclick = () => { variant = other; $('other-variant').classList.add('hidden'); showVerdict(); };
   }
@@ -95,7 +98,7 @@ $('load').onclick = async () => {
 $('search-only').onclick = () => { $('search-only').classList.add('hidden'); setMode(true); $('q').focus(); };
 
 function setMode(searchOnly) {
-  $('mode').textContent = model?.ready ? 'GPT-2 answers, on this device' : searchOnly || dev.tier === 'search' ? 'quoting the site, no model' : 'until GPT-2 loads, answers quote the site';
+  $('mode').textContent = model?.ready ? `GPT-2 answers, on this device's ${variant === 'webgpu' ? 'graphics chip' : 'CPU'}` : searchOnly || dev.tier !== 'full' ? 'quoting the site, no model' : 'until GPT-2 loads, answers quote the site';
 }
 
 // ---------- 3. Asking ----------
@@ -116,7 +119,7 @@ $('ask').onsubmit = async (e) => {
   $('answers').prepend(card);
   const body = card.querySelector('.qa-body');
   try {
-    const p = await plan(store, model, q);
+    const p = await plan(store, model, q, model?.ready && variant === 'wasm' ? R.CPU_BUDGET : R.BUDGET);
     if (!p.decision.answer) {
       const near = p.res.hits.slice(0, 3);
       body.innerHTML = `<p class="refusal">This site doesn't cover that, so I won't guess: ${esc(p.decision.why)}.</p>` +
@@ -144,16 +147,17 @@ function answerHTML(p) {
   const L = p.ledger, W = R.WINDOW;
   const seg = (cls, n, label) => (n > 0 ? `<span class="${cls}" style="width:${((100 * n) / W).toFixed(2)}%" title="${label}: ${n} tokens">${label}</span>` : '');
   const frame = Math.max(0, (L.total ?? L.frame + L.question + L.passages) - L.question - L.passages);
-  const free = Math.max(0, W - R.BUDGET.answer - (L.total ?? 0));
+  const ansT = p.budget.answer;
+  const free = Math.max(0, W - ansT - (L.total ?? 0));
   return `
     <div class="qa-block"><span class="qa-label">from the site</span><p class="qa-quote">${quote}</p></div>
     <div class="qa-block gen ${model?.ready ? '' : 'hidden'}"><span class="qa-label">GPT-2, reading those passages <span class="badge" data-badge>writing…</span></span><p class="qa-gen is-typing" data-gen></p></div>
     <div class="qa-block"><span class="qa-label">sources</span><ol class="sources">${p.chosen.map(srcItem).join('')}</ol></div>
     <details class="saw"><summary>what GPT-2 saw: ${L.total ?? '~'}${p.exact ? '' : ' (estimated)'} of its 1,024 tokens</summary>
       <div class="budget" role="img" aria-label="Token budget">
-        ${seg('b-frame', frame, 'frame')}${seg('b-pass', L.passages, `${p.chosen.length} passages`)}${seg('b-q', L.question, 'question')}${seg('b-ans', R.BUDGET.answer, 'answer')}${seg('b-free', free, 'free')}
+        ${seg('b-frame', frame, 'frame')}${seg('b-pass', L.passages, `${p.chosen.length} passages`)}${seg('b-q', L.question, 'question')}${seg('b-ans', ansT, 'answer')}${seg('b-free', free, 'free')}
       </div>
-      <div class="budget-key"><span>passages ${L.passages}</span><span>question ${L.question}</span><span>instructions ${frame}</span><span>kept for the answer ${R.BUDGET.answer}</span><span>unused ${free}</span>${p.chosen.some((x) => x.cut) ? '<span>last passage cut to fit</span>' : ''}</div>
+      <div class="budget-key"><span>passages ${L.passages}</span><span>question ${L.question}</span><span>instructions ${frame}</span><span>kept for the answer ${ansT}</span><span>unused ${free}</span>${p.chosen.some((x) => x.cut) ? '<span>last passage cut to fit</span>' : ''}</div>
       <pre>${esc(p.prompt)}</pre>
     </details>`;
 }
@@ -162,7 +166,7 @@ async function runGPT2(p, body) {
   const el = body.querySelector('[data-gen]'), badge = body.querySelector('[data-badge]');
   $('stop').classList.remove('hidden');
   let raw = '';
-  const out = await model.generate(p.prompt, (t) => { raw += t; el.textContent = R.trimAnswer(raw) || '…'; }, R.BUDGET.answer);
+  const out = await model.generate(p.prompt, (t) => { raw += t; el.textContent = R.trimAnswer(raw) || '…'; }, p.budget.answer);
   const ans = R.trimAnswer(out.text);
   const g = R.grounding(ans, p.chosen);
   el.classList.remove('is-typing');

@@ -60,14 +60,16 @@ export function verdict(c) {
   if (c.freeMB !== null && c.freeMB < 400) return { tier: 'search', variant: null, why: [`only ${c.freeMB} MB of browser storage is free, and the model needs about 300 MB with room to spare`] };
   if (c.memoryGB !== null && c.memoryGB < 2) return { tier: 'search', variant: null, why: [`this device reports ${c.memoryGB} GB of memory; GPT-2 needs about 1 GB while it runs`] };
 
-  // The faster path, only where it is safe: WebGPU with 16-bit maths, enough memory, and no data saver.
+  // GPT-2 runs by default only where it was measured to be usable: WebGPU with 16-bit maths, enough
+  // memory, and no data saver. On a laptop's graphics chip that is about 25 seconds an answer.
   const gpuOK = c.webgpu && c.f16 && !c.saveData && !c.mobile && (c.memoryGB === null || c.memoryGB >= 4);
-  const variant = gpuOK ? 'webgpu' : 'wasm';
-  if (c.saveData) why.push('data saver is on, so it asks before downloading');
-  if (c.mobile) why.push('phones run it on the CPU to stay cool and small');
-  if (c.memoryGB !== null && c.memoryGB < 4) why.push(`${c.memoryGB} GB of memory is enough, but tight`);
-  if (c.cores !== null && c.cores <= 2) why.push(`${c.cores} CPU cores will make answers slow`);
-  if (!c.isolated) why.push('runs on one CPU thread, since this host cannot enable multi-threading');
-  const slow = (c.memoryGB !== null && c.memoryGB < 4) || (c.cores !== null && c.cores <= 2) || c.saveData;
-  return { tier: slow ? 'slow' : 'full', variant, why };
+  if (gpuOK) return { tier: 'full', variant: 'webgpu', why };
+  // Everywhere else the CPU path exists, but on one thread a 1,024-token prompt can take minutes.
+  // So the default is quoting the site, and GPT-2 on the CPU, with a smaller window, is opt-in.
+  if (c.saveData) why.push('data saver is on');
+  if (c.mobile) why.push('this looks like a phone or tablet');
+  if (!c.webgpu) why.push("this browser has no WebGPU, so GPT-2 would run on the CPU, which is slow");
+  else if (!c.f16) why.push("the graphics chip lacks 16-bit maths, so GPT-2 would run on the CPU, which is slow");
+  if (!c.isolated) why.push('on the CPU it gets one thread, since this host cannot enable multi-threading');
+  return { tier: 'cpu', variant: 'wasm', why };
 }

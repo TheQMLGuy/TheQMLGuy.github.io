@@ -9,6 +9,17 @@ OUT = f'{SITE}/public/debates'
 TPL = f'{SITE}/tools/page-head.html'
 old = {d['num']: d for d in json.load(open(f'{SITE}/src/data/debates.json'))}
 mds = sorted(glob.glob(f'{SRC}/[0-9][0-9][0-9]-*.md'))
+# A debate uploaded from the phone that the builder cannot parse is skipped, so one bad file never breaks the site.
+import tempfile
+def builds(md):
+    try:
+        with tempfile.TemporaryDirectory() as t:
+            build(md, TPL, ('index.html', 'index'), None, os.path.join(t, 'x.html'))
+        return True
+    except Exception as e:
+        print(f'SKIPPED {os.path.basename(md)}: {type(e).__name__}: {e}', file=sys.stderr)
+        return False
+mds = [m for m in mds if builds(m)]
 nums = [os.path.basename(p)[:3] for p in mds]
 # keep the published file name a debate already has, so links never break
 files = [old[n]['file'] if n in old else f'debate-{os.path.basename(p)[:-3]}.html' for n, p in zip(nums, mds)]

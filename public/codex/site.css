@@ -42,6 +42,11 @@ img { max-width: 100%; }
 .hero h1.display-xl { font-size: clamp(54px, 10vw, 96px); }
 .hero h1.display-l { font-size: clamp(40px, 7vw, 64px); }
 .hero .lede { color: var(--ink-muted); max-width: 34em; margin: 0; }
+/* the person behind the world: the codex Avatar beside the lede; on a narrow screen it steps above it */
+.hero-intro { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-5); }
+.hero-intro .lede { flex: 1 1 16em; }
+/* the picture has no box, but the img still inherits through it: pass the Avatar's round corners on */
+.hero-photo picture { display: contents; border-radius: inherit; }
 .hero .meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-top: var(--space-6); }
 .hero .meta .numeral { color: var(--ink-muted); }
 .hero .meta .numeral b { color: var(--ink); font-weight: 600; }

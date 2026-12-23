@@ -23,6 +23,15 @@ self.onmessage = async ({ data: m }) => {
   }
 };
 
+// Reading 130 MB back from the cache fires thousands of progress events a second; passing every one
+// to the page floods its main thread. Send at most ten a second, plus every change of status.
+let lastSent = 0;
+function progress(p) {
+  const now = performance.now();
+  if (p.status === 'progress' || p.status === 'progress_total') { if (now - lastSent < 100) return; lastSent = now; }
+  self.postMessage({ type: 'progress', ...p });
+}
+
 async function load({ device, dtype, file }) {
   const t0 = performance.now();
   T ??= await import(LIB);
@@ -31,7 +40,7 @@ async function load({ device, dtype, file }) {
   generator = await T.pipeline('text-generation', MODEL, {
     device, dtype,
     ...(file ? { model_file_name: file } : {}),
-    progress_callback: (p) => self.postMessage({ type: 'progress', ...p }),
+    progress_callback: progress,
   });
   // One tiny warm-up run compiles the kernels now rather than on the visitor's first question.
   await generator('Hello', { max_new_tokens: 1, do_sample: false });

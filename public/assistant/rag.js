@@ -9,8 +9,14 @@ const STOP = new Set(('a an and are as at be been but by can could did do does d
   'any each other only own same very s t don should now get got one use used using like says say said tell me know whose').split(' '));
 
 /** Fold a word to a rough stem, so "embeddings" finds "embedding" and "trained" finds "training". */
+const STEMS = new Map();
 export function stem(w) {
   if (w.length <= 3) return w;
+  let s = STEMS.get(w);
+  if (s === undefined) STEMS.set(w, (s = fold(w)));
+  return s;
+}
+function fold(w) {
   return w
     .replace(/(ies)$/, 'y')
     .replace(/(sses)$/, 'ss')
@@ -21,7 +27,9 @@ export function stem(w) {
 
 /** Text to search terms: lowercase words, stop words out, stems in. */
 export function terms(text) {
-  return (text.toLowerCase().normalize('NFKD').match(/[a-z0-9]+/g) || [])
+  // NFKD turns "x²" into "x2" and "é" into "e"; it's slow, so only for text that needs it.
+  const t = /[^\x00-\x7f]/.test(text) ? text.normalize('NFKD') : text;
+  return (t.toLowerCase().match(/[a-z0-9]+/g) || [])
     .filter((w) => !STOP.has(w) && (w.length > 1 || /\d/.test(w)))
     .map(stem);
 }

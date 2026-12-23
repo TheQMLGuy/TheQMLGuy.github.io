@@ -1,6 +1,22 @@
 /* Logic Lab and Studio in the TheQMLGuy design system: the pages' own variables bound to the three inks
    (true = gold, false = pearl, unknown = muted pearl), then the system's parts on the pages' own parts.
    Loaded after each page's styles. */
+
+/* Logic signs. The design system's fonts have no □ ◇ ≡ → ∧ ∨ ⊕ ⊨ (they do have ¬ ↑ ↓), so the browser
+   borrowed those from Courier New or Times and they came out tiny and mismatched. This face covers only
+   the signs Recursive lacks (unicode-range; ¬ ↑ ↓ stay in Recursive, which draws them in the text's own
+   weight), so letters and digits stay in Recursive and Fraunces; it uses a
+   symbol font already on the visitor's machine, so there is nothing to download. Segoe UI Symbol
+   comes first: its □ and ◇ are both cap height and its ≡ ¬ → sit where the text's = sits, while
+   Cambria Math draws □ shorter than ◇ and ¬ near the baseline. */
+@font-face {
+  font-family: "Codex Logic";
+  src: local("Segoe UI Symbol"), local("SegoeUISymbol"), local("Apple Symbols"), local("STIX Two Math"),
+       local("STIXTwoMath-Regular"), local("Noto Sans Math"), local("NotoSansMath-Regular"), local("DejaVu Sans"),
+       local("Cambria Math");
+  unicode-range: U+2190, U+2192, U+2194-21FF, U+2200-22FF, U+25A0-25FF, U+27E8-27E9;
+}
+
 html:root, html[data-theme] {
   --true: var(--gilt-ink);
   --false: var(--ink);
@@ -9,6 +25,10 @@ html:root, html[data-theme] {
   --row: var(--gilt-wash);
   --band: var(--ground-raised);
   --head: var(--ground-sunk);
+  --font-display: "Codex Logic", "Fraunces Codex", "Iowan Old Style", Georgia, serif;
+  --font-serif: "Codex Logic", "Fraunces Codex", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Codex Logic", "Recursive Sans", system-ui, sans-serif;
+  --font-mono: "Codex Logic", "Recursive Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 body { background-image: none; }
 

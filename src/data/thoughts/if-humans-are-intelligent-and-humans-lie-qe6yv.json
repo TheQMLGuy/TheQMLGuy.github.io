@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp9qe6yv",
+ "slug": "if-humans-are-intelligent-and-humans-lie-qe6yv",
+ "title": "If humans are intelligent and humans lie, is lying a sign of intelligence?",
+ "section": "general scenarios",
+ "date": "2026-05-17T00:00:00.000Z",
+ "updated": "2026-05-17T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\">\n<circle cx=\"180\" cy=\"140\" r=\"105\"/>\n<rect x=\"120\" y=\"70\" width=\"120\" height=\"44\" rx=\"10\"/>\n<rect x=\"120\" y=\"166\" width=\"120\" height=\"44\" rx=\"10\" stroke-dasharray=\"6 5\"/>\n<path d=\"M240 92 Q290 100 310 130 M240 188 Q290 180 310 150\"/>\n</g>\n<text x=\"180\" y=\"98\" font-size=\"18\">truth</text>\n<text x=\"180\" y=\"194\" font-size=\"18\">false story</text>\n<path d=\"M310 118 L336 140 L310 162 L284 140 Z\" fill=\"#D8C546\"/>\n<text x=\"180\" y=\"275\" font-size=\"18\">hold both, choose</text>\n<path d=\"M342 140 H418 M406 132 L420 140 L406 148\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\"/>\n<text x=\"377\" y=\"124\" font-size=\"16\" fill=\"#D8C546\">lie</text>\n<path d=\"M475 230 V55 M475 230 H750\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\"/>\n<path d=\"M490 215 C570 205 650 140 735 75\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<g fill=\"#FCE4CF\"><circle cx=\"520\" cy=\"208\" r=\"5\"/><circle cx=\"610\" cy=\"173\" r=\"5\"/><circle cx=\"715\" cy=\"92\" r=\"5\"/></g>\n<text x=\"612\" y=\"260\" font-size=\"18\">cognitive complexity →</text>\n<text x=\"545\" y=\"55\" font-size=\"18\">deception</text>\n<text x=\"670\" y=\"210\" font-size=\"20\" fill=\"#8C6A7C\">≠ proof of intelligence</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "If humans are intelligent and humans lie, is lying a sign of intelligence? A lie means holding the truth and an alternative story in mind, then choosing the false one for a purpose. That needs theory of mind, which many animals lack or show only minimally. It helps to treat lying as a cost-benefit choice: it pays only when the speaker can predict what the listener will infer. Deception may scale with cognitive complexity without proving intelligence, and comparing human social games, primate tactics and AI disinformation might reveal the thresholds."
+  }
+ ]
+}

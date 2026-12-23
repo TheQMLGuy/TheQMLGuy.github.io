@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1781538383259",
+ "slug": "i-feel-surrendering-to-an-act-is-83259",
+ "title": "I feel surrendering to an act is very important and rarely talked about.",
+ "section": "Philosophy",
+ "date": "2026-06-15T00:00:00.000Z",
+ "updated": "2026-06-15T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n  <rect x=\"0\" y=\"0\" width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n\n  <text x=\"145\" y=\"92\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#FCE4CF\">Steering: resistance</text>\n  <path d=\"M40 165 L62 135 L80 188 L102 128 L118 182 L142 142 L156 194 L178 132 L196 178 L218 140 L236 172 L262 160\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\n\n  <rect x=\"274\" y=\"134\" width=\"52\" height=\"52\" rx=\"8\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"6 5\"/>\n  <path d=\"M300 130 C300 100 318 80 345 68\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2.5\"/>\n  <path d=\"M334 66 L348 67 L340 79\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n\n  <rect x=\"355\" y=\"40\" width=\"52\" height=\"52\" rx=\"8\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n  <circle cx=\"381\" cy=\"57\" r=\"7\" fill=\"#FCE4CF\"/>\n  <path d=\"M368 82 C368 64 394 64 394 82\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n  <text x=\"422\" y=\"72\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">Inner manager steps aside</text>\n\n  <path d=\"M262 160 C300 160 330 160 370 160 C420 160 435 125 485 125 C540 125 555 195 610 195 C665 195 680 140 750 140\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n  <path d=\"M736 127 L760 139 L739 155\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <text x=\"680\" y=\"120\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"24\" fill=\"#D8C546\">Flow</text>\n\n  <rect x=\"274\" y=\"220\" width=\"486\" height=\"36\" rx=\"6\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2.5\"/>\n  <text x=\"517\" y=\"244\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">Trusted preparation holds you</text>\n\n  <text x=\"40\" y=\"244\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#8C6A7C\">Not giving up</text>\n  <text x=\"40\" y=\"268\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">Letting go</text>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I feel surrendering to an act is very important and rarely talked about. It isn't giving up but letting go: the inner manager that worries about the outcome and watches the clock steps aside, and the doer takes over. A musician spends months consciously placing every finger, but in performance must stop willing the notes or the music sounds stiff. Surrender is trusting your preparation. It can also disguise avoidance, because surrendering before the structure is sound is just drifting."
+  }
+ ]
+}

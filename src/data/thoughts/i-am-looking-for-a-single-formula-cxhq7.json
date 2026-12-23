@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3cxhq7",
+ "slug": "i-am-looking-for-a-single-formula-cxhq7",
+ "title": "I am looking for a single formula that takes three numbers and says…",
+ "section": "Maths",
+ "date": "2026-05-13T00:00:00.000Z",
+ "updated": "2026-05-13T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect x=\"0\" y=\"0\" width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g stroke=\"#FCE4CF\" stroke-width=\"5\" stroke-linecap=\"round\" fill=\"none\">\n<path d=\"M40 100H130M40 135H150M40 170H170\"/>\n</g>\n<text x=\"105\" y=\"220\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">three sides a, b, c</text>\n<path d=\"M190 135H265M253 126L266 135L253 144\" stroke=\"#8C6A7C\" stroke-width=\"3\" fill=\"none\"/>\n<rect x=\"280\" y=\"90\" width=\"190\" height=\"90\" rx=\"14\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\"/>\n<text x=\"375\" y=\"145\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"24\" fill=\"#D8C546\">one formula ?</text>\n<text x=\"375\" y=\"220\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#8C6A7C\">try: mean deviation / mean</text>\n<path d=\"M485 135H540M540 45V255M540 45H575M540 97H575M540 150H575M540 202H575M540 255H575\" stroke=\"#8C6A7C\" stroke-width=\"2\" fill=\"none\"/>\n<g stroke=\"#FCE4CF\" stroke-width=\"3\" fill=\"none\" stroke-linejoin=\"round\">\n<path d=\"M590 60L610 27L630 60Z\"/>\n<path d=\"M596 113L610 75L624 113Z\"/>\n<path d=\"M592 167V131L636 167Z\"/>\n<path d=\"M588 215L603 185L645 215Z\"/>\n</g>\n<path d=\"M592 157H602V167\" stroke=\"#FCE4CF\" stroke-width=\"2\" fill=\"none\"/>\n<path d=\"M592 240L632 270M632 240L592 270\" stroke=\"#8C6A7C\" stroke-width=\"4\" fill=\"none\"/>\n<g font-family=\"sans-serif\" font-size=\"17\" fill=\"#FCE4CF\">\n<text x=\"660\" y=\"52\">equilateral</text>\n<text x=\"660\" y=\"103\">isosceles</text>\n<text x=\"660\" y=\"157\">right-angled</text>\n<text x=\"660\" y=\"208\">scalene</text>\n<text x=\"660\" y=\"261\" fill=\"#8C6A7C\">no triangle</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I am looking for a single formula that takes three numbers and says whether they can form a triangle, and if so whether it is equilateral, isosceles, right-angled or scalene. My closest attempt is the mean deviation formula, but dividing by the mean instead of by 3. One lead is the product (a+b−c)(a+c−b)(b+c−a), which is positive exactly when the triangle inequality holds. The types could then come from expressions that vanish in special cases, such as (a−b)² for equal sides and a²+b²−c² for a right angle."
+  }
+ ]
+}

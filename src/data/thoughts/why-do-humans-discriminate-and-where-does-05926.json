@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1782282005926",
+ "slug": "why-do-humans-discriminate-and-where-does-05926",
+ "title": "Why do humans discriminate, and where does it come from?",
+ "section": "Philosophy",
+ "date": "2026-06-24T00:00:00.000Z",
+ "updated": "2026-06-24T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect x=\"0\" y=\"0\" width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/><line x1=\"400\" y1=\"30\" x2=\"400\" y2=\"270\" stroke=\"#8C6A7C\" stroke-width=\"1.5\" stroke-dasharray=\"4 7\"/><g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\"><text x=\"200\" y=\"42\" font-size=\"20\">Brain shortcut: sorting</text><text x=\"600\" y=\"42\" font-size=\"20\">Status: unearned lift</text></g><g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"72\" cy=\"150\" r=\"9\"/><circle cx=\"98\" cy=\"135\" r=\"9\"/><circle cx=\"99\" cy=\"166\" r=\"9\"/><circle cx=\"72\" cy=\"181\" r=\"9\"/><path d=\"M122 156H168\"/><path d=\"M160 149L169 156L160 163\"/><path d=\"M180 130L218 156L180 182Z\"/><path d=\"M222 145L270 112M222 167L270 205\"/><path d=\"M258 112L271 111L266 123M261 196L271 206L257 205\"/><circle cx=\"306\" cy=\"103\" r=\"9\"/><circle cx=\"332\" cy=\"103\" r=\"9\"/></g><g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2.5\" stroke-dasharray=\"4 3\"><circle cx=\"306\" cy=\"208\" r=\"9\"/><circle cx=\"332\" cy=\"208\" r=\"9\"/></g><g font-family=\"sans-serif\" font-size=\"18\" text-anchor=\"middle\"><text x=\"320\" y=\"78\" fill=\"#FCE4CF\">safe</text><text x=\"320\" y=\"248\" fill=\"#8C6A7C\">unknown</text></g><path d=\"M450 186L750 126\" stroke=\"#FCE4CF\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M600 160L574 220H626Z\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2.5\"><circle cx=\"478\" cy=\"155\" r=\"20\"/><path d=\"M478 92V122M470 114L478 123L486 114\" stroke=\"#FCE4CF\"/></g><g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"722\" cy=\"107\" r=\"20\"/><path d=\"M722 77V55M714 63L722 54L730 63\"/></g><g font-family=\"sans-serif\" font-size=\"18\" text-anchor=\"middle\"><text x=\"494\" y=\"236\" fill=\"#8C6A7C\">push them down</text><text x=\"702\" y=\"188\" fill=\"#D8C546\">you rise, unearned</text></g></svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Why do humans discriminate, and where does it come from? Part of it is the brain's shortcuts for quickly sorting safe from dangerous and known from unknown, which once helped us survive. Part is status: calling another group lesser raises your own standing without achieving anything. The same machinery lets us choose one fruit over another by color; the tragedy is applying it to people. If we evolved past it, would we also lose the exclusive bonds and loyalties that make community possible?"
+  }
+ ]
+}

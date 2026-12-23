@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780547685651",
+ "slug": "is-there-a-parallel-between-how-neural-85651",
+ "title": "Is there a parallel between how neural networks train and how our…",
+ "section": "Neural Intelligence",
+ "date": "2026-06-04T00:00:00.000Z",
+ "updated": "2026-06-05T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"34\" y=\"83\" font-size=\"20\" text-anchor=\"start\">Digestion</text>\n<text x=\"34\" y=\"220\" font-size=\"20\" text-anchor=\"start\">Training</text>\n\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n<path d=\"M165 55h32v26h-32z M203 68h22v24h-22z M172 89l20 3-10 19z\"/>\n<path d=\"M365 55C410 40 450 65 430 95C415 120 375 115 360 100C385 95 355 75 365 55z\"/>\n<circle cx=\"600\" cy=\"62\" r=\"5\"/><circle cx=\"625\" cy=\"80\" r=\"5\"/><circle cx=\"597\" cy=\"100\" r=\"5\"/><circle cx=\"645\" cy=\"58\" r=\"5\"/><circle cx=\"650\" cy=\"101\" r=\"5\"/>\n<path d=\"M245 78H330m-10-6l10 6-10 6 M460 78H565m-10-6l10 6-10 6\"/>\n<path d=\"M165 195h55v42h-55z M172 205h40 M172 216h40 M172 227h25\"/>\n<path d=\"M370 190L400 180L430 195M370 190L400 215L430 195M370 235L400 215L430 235M370 235L400 250L430 235M370 190L400 250M370 235L400 180\"/>\n<path d=\"M245 215H330m-10-6l10 6-10 6 M460 215H565m-10-6l10 6-10 6\"/>\n</g>\n<g fill=\"#FCE4CF\"><circle cx=\"370\" cy=\"190\" r=\"6\"/><circle cx=\"370\" cy=\"235\" r=\"6\"/><circle cx=\"400\" cy=\"180\" r=\"6\"/><circle cx=\"400\" cy=\"215\" r=\"6\"/><circle cx=\"400\" cy=\"250\" r=\"6\"/><circle cx=\"430\" cy=\"195\" r=\"6\"/><circle cx=\"430\" cy=\"235\" r=\"6\"/></g>\n<path d=\"M600 240V190M600 240H680M607 196C618 225 635 232 675 234\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n\n<g stroke=\"#D8C546\" stroke-width=\"3\" fill=\"none\" stroke-dasharray=\"7 5\">\n<path d=\"M397 119V166\"/>\n</g>\n<text x=\"415\" y=\"149\" font-size=\"20\" fill=\"#D8C546\" text-anchor=\"start\">Break down, rebuild self</text>\n\n<g font-size=\"17\" fill=\"#8C6A7C\">\n<text x=\"195\" y=\"135\">Food</text>\n<text x=\"625\" y=\"135\">Nutrients</text>\n<text x=\"195\" y=\"274\">Data</text>\n<text x=\"400\" y=\"279\">Weight updates</text>\n<text x=\"638\" y=\"274\">Lower loss</text>\n</g>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Is there a parallel between how neural networks train and how our bodies process and digest food? I want to compare the two."
+  }
+ ]
+}

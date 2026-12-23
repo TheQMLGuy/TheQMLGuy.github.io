@@ -1,0 +1,15 @@
+{
+ "id": "my02615p10xpd-s1",
+ "slug": "if-i-treat-the-primes-as-a-xpds1",
+ "title": "If I treat the primes as a base, writing a number like 1700 as the…",
+ "section": "Thoughts",
+ "date": "2026-12-23T11:37:30.217Z",
+ "updated": "2026-12-23T11:37:30.217Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"190\" y=\"38\" font-size=\"18\">1700 = 2² · 5² · 17</text>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\">\n<path d=\"M45 70h38v38H45zM87 70h38v38H87zM129 70h38v38h-38zM171 70h38v38h-38zM213 70h38v38h-38zM255 70h38v38h-38zM297 70h38v38h-38z\"/>\n</g>\n<g font-size=\"20\">\n<text x=\"64\" y=\"96\">2</text><text x=\"106\" y=\"96\">0</text><text x=\"148\" y=\"96\">2</text><text x=\"190\" y=\"96\">0</text><text x=\"232\" y=\"96\">0</text><text x=\"274\" y=\"96\">0</text><text x=\"316\" y=\"96\">1</text>\n</g>\n<g font-size=\"16\" fill=\"#8C6A7C\">\n<text x=\"64\" y=\"128\">2</text><text x=\"106\" y=\"128\">3</text><text x=\"148\" y=\"128\">5</text><text x=\"190\" y=\"128\">7</text><text x=\"232\" y=\"128\">11</text><text x=\"274\" y=\"128\">13</text><text x=\"316\" y=\"128\">17</text>\n</g>\n<text x=\"190\" y=\"175\" font-size=\"16\" fill=\"#8C6A7C\">digits: RH says nothing</text>\n<path d=\"M45 140v8h290v-8\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\"/>\n<path d=\"M190 195v40h185\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"2\"/>\n<path d=\"M367 228l11 7-11 7\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"2\"/>\n<text x=\"190\" y=\"262\" font-size=\"18\">positions: where primes fall</text>\n<path d=\"M420 250H770M420 250V55\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\"/>\n<path d=\"M420 245C500 195 600 135 765 65M420 255C520 240 640 180 765 115\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"2\" stroke-dasharray=\"7 6\"/>\n<path d=\"M420 250H445V232H460V225H490V207H510V205H545V180H560V175H600V164H625V144H660V141H690V121H725V104H765\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<text x=\"595\" y=\"38\" font-size=\"18\" fill=\"#D8C546\">RH: error stays ≈ √x</text>\n<text x=\"595\" y=\"279\" font-size=\"16\">count of primes up to x</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "If I treat the primes as a base, writing a number like 1700 as the exponents of 2, 3, 5, 7, 11, 13 and 17, what does the Riemann hypothesis have to say about it? I want to know what it tells us about the primes that serve as the positions in this representation."
+  }
+ ]
+}

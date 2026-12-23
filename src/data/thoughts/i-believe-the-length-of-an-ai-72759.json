@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1783285372759",
+ "slug": "i-believe-the-length-of-an-ai-72759",
+ "title": "I believe the length of an AI response should be proportional to the…",
+ "section": "Neural Intelligence",
+ "date": "2026-07-05T00:00:00.000Z",
+ "updated": "2026-07-05T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n  <rect x=\"0\" y=\"0\" width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n\n  <!-- axes -->\n  <g stroke=\"#FCE4CF\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M80 245 V40 M73 50 L80 40 L87 50\"/>\n    <path d=\"M80 245 H750 M740 238 L750 245 L740 252\"/>\n  </g>\n\n  <!-- over-long zone: the wasted gap above the proportional line -->\n  <path d=\"M80 225 L560 87 L560 55 C420 45 220 55 80 75 Z\" fill=\"#8C6A7C\" opacity=\"0.22\"/>\n  <path d=\"M80 75 C220 55 420 45 700 58\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\" stroke-dasharray=\"9 8\" stroke-linecap=\"round\"/>\n\n  <!-- proportional line -->\n  <path d=\"M80 225 L700 47\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n\n  <!-- simple and complex questions -->\n  <g fill=\"#D8C546\">\n    <circle cx=\"170\" cy=\"199\" r=\"8\"/>\n    <circle cx=\"620\" cy=\"70\" r=\"8\"/>\n  </g>\n  <g stroke=\"#FCE4CF\" stroke-width=\"2\" stroke-dasharray=\"3 6\" fill=\"none\">\n    <path d=\"M170 207 V245\"/>\n    <path d=\"M620 78 V245\"/>\n  </g>\n\n  <!-- drift on a simple question -->\n  <path d=\"M170 188 V80 M163 92 L170 80 L177 92\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n\n  <g font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">\n    <text x=\"94\" y=\"36\">Response length</text>\n    <text x=\"170\" y=\"275\" text-anchor=\"middle\">Simple question</text>\n    <text x=\"620\" y=\"275\" text-anchor=\"middle\">Complex question</text>\n    <text x=\"188\" y=\"125\">Wasted attention, drift</text>\n    <text x=\"470\" y=\"185\" fill=\"#D8C546\" font-size=\"20\">Length fits complexity</text>\n    <text x=\"300\" y=\"45\" fill=\"#8C6A7C\">Always over-long</text>\n  </g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I believe the length of an AI response should be proportional to the complexity of the topic. Over-long answers tax my attention: I have to sift through polite filler to find the one insight I needed. The longer a response runs, the more it can drift from what I asked, adding plausible but irrelevant noise. If I ask for a critique of a sentence, a corrected sentence and a one-line reason are enough. The catch is that very short answers can give a conclusion without showing the reasoning."
+  }
+ ]
+}

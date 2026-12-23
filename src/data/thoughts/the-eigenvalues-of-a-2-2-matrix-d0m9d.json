@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3d0m9d",
+ "slug": "the-eigenvalues-of-a-2-2-matrix-d0m9d",
+ "title": "The eigenvalues of a 2×2 matrix can be calculated directly as λ = (T ±…",
+ "section": "Maths",
+ "date": "2026-05-13T00:00:00.000Z",
+ "updated": "2026-05-13T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/><g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\"><g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"><path d=\"M50 98H38V202H50M160 98H172V202H160\"/></g><g font-size=\"24\"><text x=\"74\" y=\"136\">a</text><text x=\"136\" y=\"136\">b</text><text x=\"74\" y=\"182\">c</text><text x=\"136\" y=\"182\">d</text></g><text x=\"105\" y=\"236\" font-size=\"18\">2×2 matrix</text><path d=\"M188 150H236M226 142L237 150L226 158\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2.5\"/><path d=\"M250 150L345 90L440 150L345 210Z\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\"/><text x=\"345\" y=\"157\" font-size=\"20\" fill=\"#D8C546\">(a−d)² + 4bc</text><text x=\"345\" y=\"60\" font-size=\"18\">sign decides</text><g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\"><path d=\"M395 119L520 60H555M440 150H555M395 181L520 240H555\"/></g><g stroke=\"#8C6A7C\" stroke-width=\"1.5\"><path d=\"M570 60H690M570 150H690M570 240H690M630 212V268\"/></g><g fill=\"#FCE4CF\"><circle cx=\"600\" cy=\"60\" r=\"7\"/><circle cx=\"662\" cy=\"60\" r=\"7\"/><circle cx=\"630\" cy=\"150\" r=\"7\"/><circle cx=\"630\" cy=\"150\" r=\"13\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\"/><circle cx=\"630\" cy=\"220\" r=\"7\"/><circle cx=\"630\" cy=\"260\" r=\"7\"/></g><g font-size=\"18\"><text x=\"480\" y=\"62\">&gt; 0</text><text x=\"480\" y=\"141\">= 0</text><text x=\"480\" y=\"253\">&lt; 0</text><text x=\"737\" y=\"66\">distinct</text><text x=\"737\" y=\"156\">repeated</text><text x=\"737\" y=\"246\">complex</text></g></g></svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "The eigenvalues of a 2×2 matrix can be calculated directly as λ = (T ± √((a−d)² + 4bc))/2, where T = a + d is the trace. These are the roots of λ² − Tλ + (ad − bc) = 0. The quantity under the square root, D, decides their nature. If D is positive and the entries are real, they are real and distinct. If D is zero they coincide, giving a multiple of the identity or a Jordan block. If D is negative they form a complex conjugate pair, meaning rotation with scaling."
+  }
+ ]
+}

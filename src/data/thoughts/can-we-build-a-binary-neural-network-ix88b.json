@@ -1,0 +1,84 @@
+{
+ "id": "incubation-idea-mpdix88b",
+ "slug": "can-we-build-a-binary-neural-network-ix88b",
+ "title": "Can we build a binary neural network, where each connection either…",
+ "section": "Deep Learning",
+ "date": "2026-05-20T00:00:00.000Z",
+ "updated": "2026-12-23T08:43:42.831Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"150\" y=\"36\">Big random network</text>\n<text x=\"650\" y=\"36\" fill=\"#D8C546\">Hidden good network</text>\n<text x=\"400\" y=\"125\">Keep or delete</text>\n<text x=\"400\" y=\"220\" font-size=\"16\" fill=\"#8C6A7C\">Weights never trained</text>\n<text x=\"400\" y=\"278\" font-size=\"16\" fill=\"#8C6A7C\">Signs: −1, 0, +1</text>\n</g>\n<g stroke=\"#8C6A7C\" stroke-width=\"2\" fill=\"none\">\n<path d=\"M60 80L150 70M60 80L150 130M60 80L150 190M60 80L150 250M60 160L150 70M60 160L150 130M60 160L150 190M60 160L150 250M60 240L150 70M60 240L150 130M60 240L150 190M60 240L150 250M150 70L240 110M150 70L240 210M150 130L240 110M150 130L240 210M150 190L240 110M150 190L240 210M150 250L240 110M150 250L240 210\"/>\n</g>\n<g stroke=\"#8C6A7C\" stroke-width=\"1.5\" stroke-dasharray=\"3 7\" opacity=\"0.5\" fill=\"none\">\n<path d=\"M560 80L650 190M560 160L650 70M560 240L650 130M650 70L740 210M650 130L740 210M650 250L740 110M560 80L650 250M560 240L650 70\"/>\n</g>\n<g stroke=\"#D8C546\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\">\n<path d=\"M560 80L650 130L740 110M560 160L650 130M560 160L650 190L740 210M560 240L650 250L740 210M650 190L740 110\"/>\n</g>\n<g fill=\"#19050F\" stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n<g id=\"n\">\n<circle cx=\"60\" cy=\"80\" r=\"9\"/><circle cx=\"60\" cy=\"160\" r=\"9\"/><circle cx=\"60\" cy=\"240\" r=\"9\"/>\n<circle cx=\"150\" cy=\"70\" r=\"9\"/><circle cx=\"150\" cy=\"130\" r=\"9\"/><circle cx=\"150\" cy=\"190\" r=\"9\"/><circle cx=\"150\" cy=\"250\" r=\"9\"/>\n<circle cx=\"240\" cy=\"110\" r=\"9\"/><circle cx=\"240\" cy=\"210\" r=\"9\"/>\n</g>\n<circle cx=\"560\" cy=\"80\" r=\"9\"/><circle cx=\"560\" cy=\"160\" r=\"9\"/><circle cx=\"560\" cy=\"240\" r=\"9\"/>\n<circle cx=\"650\" cy=\"70\" r=\"9\"/><circle cx=\"650\" cy=\"130\" r=\"9\"/><circle cx=\"650\" cy=\"190\" r=\"9\"/><circle cx=\"650\" cy=\"250\" r=\"9\"/>\n<circle cx=\"740\" cy=\"110\" r=\"9\"/><circle cx=\"740\" cy=\"210\" r=\"9\"/>\n</g>\n<path d=\"M290 160H500M482 146L504 160L482 174\" stroke=\"#FCE4CF\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Can we build a binary neural network, where each connection either exists or doesn't, instead of carrying a continuous weight? In other words, an edge is either there or it's not."
+  },
+  {
+   "role": "ai",
+   "text": "Yes. It has been built, and there is a proof that it works. A large enough random network already contains a good network inside it, so \"training\" can mean choosing which edges to keep. Learning becomes a matter of carving away edges, like sculpture, rather than turning dials.\n\n- **Training by deletion:** Ramanujan et al.'s *edge-popup* leaves every weight at its random starting value. It learns only a score for each edge, keeps the top-k%, and passes gradients through the hard cut with a straight-through estimator. A pruned, *untrained* Wide ResNet-50 matched a fully trained ResNet-34 on ImageNet [1]. That is your idea at full scale.\n- **Strip the weight, keep its sign:** Zhou et al. found \"supermasks\" on untrained networks reaching 86% on MNIST [2]. They also found that the sign of each weight matters more than its size. Pure {0,1} edges are all excitatory, so nothing can inhibit anything. You probably need {−1, 0, +1}, and ternary weights are exactly what BitNet b1.58 uses to match full-precision LLMs at the same size [5].\n- **A theorem, not a trick:** Malach et al. proved that a big enough random network contains, with high probability, a subnetwork that approximates any target network, and the size required is only polynomial [3]. Their slogan is \"pruning is all you need.\" In other words, a continuous weight can be imitated by many random edges added together.\n- **Drop randomness too:** Gaier & Ha went further and gave every edge the *same* shared weight. They searched only over wiring. A network with 44 connections did a BipedalWalker task that needed 2,760 trained weights in a hand-designed network [4]. Here the wiring itself is the knowledge, which is the purest form of your idea.\n- **Your N3, generalized:** Your two-stage attention note [9] is half of this already. Go one step further and drop stage 2. If the binary gate is learned well, gradient training on the kept connections may add little [1][3]. It would be worth testing whether stage 2 helps attention specifically, since attention weights are computed from the input rather than stored.\n- **Biology's own answer:** The fruit-fly connectome maps about 50 million synapses between 139,255 neurons [7]. Shiu et al. simulated the whole brain with weights roughly equal to synapse count × neurotransmitter sign, and it reproduced feeding and grooming circuits [8]. In the brain, a \"weight\" is a count of identical binary contacts. Your binary network may be what biology actually runs, just with many copies of each edge.\n- **Flip it around:** Kauffman's random Boolean networks (1969) make the *nodes* binary and keep the wiring fixed. Whether they behave in an ordered, critical or chaotic way depends mostly on how many inputs each node has [6]. Combine the two: binary edges *and* binary states give a network made entirely of logic gates, which could run on bit operations with no multiplication at all.\n- **Rosenblatt redux:** Your perceptron note [10] corrects a weight after each mistake. A binary perceptron would *toggle an edge* after each mistake. Learning then becomes a search over a graph instead of downhill movement on a smooth surface. Your ReLU note [11] matters here too: once weights carry no information, the choice of activation does more of the work. WANNs searched over activation functions for exactly this reason [4].\n- **Open problems:** Edge-popup needs a network much wider than the subnetwork it finds [1][3]. The straight-through estimator is a heuristic that works without a full theoretical justification. Nobody knows how to *grow* the right wiring cheaply instead of carving it out of a huge random network.\n\n**Chase next:** What if the network edited its own edges at inference time, toggling connections based on the input, so that attention becomes changing the wiring? Could a mask learned for one task, applied to a different random network, still work, meaning the knowledge lives in the pattern of edges rather than in the weights? And what is the smallest number of edges, in bits, that can solve MNIST?",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "What's Hidden in a Randomly Weighted Neural Network?",
+     "url": "https://arxiv.org/abs/1911.13299",
+     "year": 2020
+    },
+    {
+     "kind": "paper",
+     "title": "Deconstructing Lottery Tickets: Zeros, Signs, and the Supermask",
+     "url": "https://arxiv.org/abs/1905.01067",
+     "year": 2019
+    },
+    {
+     "kind": "paper",
+     "title": "Proving the Lottery Ticket Hypothesis: Pruning is All You Need",
+     "url": "https://arxiv.org/abs/2002.00585",
+     "year": 2020
+    },
+    {
+     "kind": "paper",
+     "title": "Weight Agnostic Neural Networks",
+     "url": "https://arxiv.org/abs/1906.04358",
+     "year": 2019
+    },
+    {
+     "kind": "paper",
+     "title": "The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits",
+     "url": "https://arxiv.org/abs/2402.17764",
+     "year": 2024
+    },
+    {
+     "kind": "wiki",
+     "title": "Boolean network",
+     "url": "https://en.wikipedia.org/wiki/Boolean_network"
+    },
+    {
+     "kind": "paper",
+     "title": "Neuronal wiring diagram of an adult brain",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39358518/",
+     "year": 2024
+    },
+    {
+     "kind": "paper",
+     "title": "A Drosophila computational brain model reveals sensorimotor processing",
+     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11446845/",
+     "year": 2024
+    },
+    {
+     "kind": "note",
+     "title": "Train attention in two stages: first a binary stage that decides whether each connection…",
+     "id": "ember-idea-1785943677783"
+    },
+    {
+     "kind": "note",
+     "title": "What is a perceptron? It is Rosenblatt's 1958 binary classifier, which learns by…",
+     "id": "incubation-idea-mp3hxlfx"
+    },
+    {
+     "kind": "note",
+     "title": "There are many non-linear functions, so why do neural networks use ReLU and sigmoid…",
+     "id": "incubation-idea-mp3fqx37"
+    }
+   ],
+   "model": "opus 5.5 · medium"
+  }
+ ]
+}

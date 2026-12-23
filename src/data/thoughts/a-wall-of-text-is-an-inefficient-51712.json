@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780458351712",
+ "slug": "a-wall-of-text-is-an-inefficient-51712",
+ "title": "A wall of text is an inefficient way to talk to AI.",
+ "section": "Neural Intelligence",
+ "date": "2026-06-03T00:00:00.000Z",
+ "updated": "2026-06-04T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g stroke=\"#8C6A7C\" stroke-width=\"5\" stroke-linecap=\"round\">\n<path d=\"M40 66H220M40 80H214M40 94H222M40 108H208M40 122H220M40 136H216M40 150H222M40 164H205M40 178H220M40 192H212M40 206H221M40 220H190\"/>\n</g>\n<text x=\"131\" y=\"44\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#FCE4CF\" text-anchor=\"middle\">Wall of text</text>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M232 143C258 120 268 170 296 143\"/><path d=\"M286 141L297 143L291 153\"/>\n</g>\n<text x=\"131\" y=\"260\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#8C6A7C\" text-anchor=\"middle\">Muddled, vague answer</text>\n<path d=\"M322 150H360\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"3 7\"/>\n<g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\" stroke-linecap=\"round\">\n<circle cx=\"394\" cy=\"92\" r=\"9\" fill=\"#D8C546\"/><path d=\"M416 92H510\"/>\n<circle cx=\"394\" cy=\"143\" r=\"9\" fill=\"#D8C546\"/><path d=\"M416 143H510\"/>\n<circle cx=\"394\" cy=\"194\" r=\"9\" fill=\"#D8C546\"/><path d=\"M416 194H510\"/>\n</g>\n<text x=\"450\" y=\"44\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#D8C546\" text-anchor=\"middle\">Clear points</text>\n<g stroke=\"#FCE4CF\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M522 92L572 130M522 143H572M522 194L572 156\"/>\n<rect x=\"578\" y=\"108\" width=\"70\" height=\"70\" rx=\"14\"/>\n<path d=\"M613 108V92M660 143H696M686 134L697 143L686 152\"/>\n<circle cx=\"613\" cy=\"87\" r=\"4\"/>\n<circle cx=\"735\" cy=\"143\" r=\"30\"/>\n<path d=\"M721 143L731 154L751 131\"/>\n</g>\n<text x=\"613\" y=\"151\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#FCE4CF\" text-anchor=\"middle\">AI</text>\n<text x=\"710\" y=\"220\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\" text-anchor=\"middle\">Accurate response</text>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "A wall of text is an inefficient way to talk to AI. If I want an accurate response, I need to give it clear points instead of one unbroken block."
+  }
+ ]
+}

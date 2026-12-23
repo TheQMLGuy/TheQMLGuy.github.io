@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1788598394084",
+ "slug": "git-for-lectures-version-control-that-lets-94084",
+ "title": "Git for lectures: version control that lets lectures be branched, compared and merged.",
+ "section": "Thoughts",
+ "date": "2026-09-05T00:00:00.000Z",
+ "updated": "2026-09-11T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<text x=\"40\" y=\"42\" font-family=\"sans-serif\" font-size=\"24\" fill=\"#FCE4CF\">Git for lectures</text>\n<g fill=\"none\" stroke-width=\"4\" stroke-linecap=\"round\">\n<path d=\"M70 160 H720\" stroke=\"#FCE4CF\"/>\n<path d=\"M190 160 C230 160 230 80 290 80 H480 C540 80 540 160 600 160\" stroke=\"#D8C546\"/>\n<path d=\"M230 160 C270 160 270 235 330 235 H470\" stroke=\"#8C6A7C\"/>\n</g>\n<g fill=\"#19050F\" stroke=\"#FCE4CF\" stroke-width=\"3\">\n<rect x=\"56\" y=\"142\" width=\"48\" height=\"36\" rx=\"5\"/>\n<rect x=\"166\" y=\"142\" width=\"48\" height=\"36\" rx=\"5\"/>\n<rect x=\"386\" y=\"142\" width=\"48\" height=\"36\" rx=\"5\"/>\n<rect x=\"696\" y=\"142\" width=\"48\" height=\"36\" rx=\"5\"/>\n<g stroke=\"#D8C546\">\n<rect x=\"311\" y=\"62\" width=\"48\" height=\"36\" rx=\"5\"/>\n<rect x=\"431\" y=\"62\" width=\"48\" height=\"36\" rx=\"5\"/>\n</g>\n<g stroke=\"#8C6A7C\">\n<rect x=\"341\" y=\"217\" width=\"48\" height=\"36\" rx=\"5\"/>\n<rect x=\"446\" y=\"217\" width=\"48\" height=\"36\" rx=\"5\"/>\n</g>\n</g>\n<circle cx=\"600\" cy=\"160\" r=\"17\" fill=\"#D8C546\"/>\n<g fill=\"#FCE4CF\">\n<path d=\"M73 152 L90 160 L73 168 Z\"/>\n<path d=\"M183 152 L200 160 L183 168 Z\"/>\n<path d=\"M403 152 L420 160 L403 168 Z\"/>\n<path d=\"M713 152 L730 160 L713 168 Z\"/>\n</g>\n<g stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"5 5\" fill=\"none\">\n<path d=\"M410 101 V139\"/>\n</g>\n<g font-family=\"sans-serif\" font-size=\"18\" text-anchor=\"middle\" fill=\"#FCE4CF\">\n<text x=\"110\" y=\"208\">Original lecture</text>\n<text x=\"395\" y=\"46\" fill=\"#D8C546\">Branch: new examples</text>\n<text x=\"420\" y=\"282\" fill=\"#8C6A7C\">Branch: exam version</text>\n<text x=\"480\" y=\"128\">Compare</text>\n<text x=\"630\" y=\"208\" fill=\"#D8C546\">Merge</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Git for lectures: version control that lets lectures be branched, compared and merged."
+  }
+ ]
+}

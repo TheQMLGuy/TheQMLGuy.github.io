@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3d6x8s",
+ "slug": "since-the-wave-function-is-related-to-d6x8s",
+ "title": "Since the wave function is related to probability, is it related to random variables?",
+ "section": "Maths",
+ "date": "2026-05-13T00:00:00.000Z",
+ "updated": "2026-05-13T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<text x=\"140\" y=\"42\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"19\" fill=\"#D8C546\">ψ: complex amplitude</text>\n<path d=\"M40 150H245\" stroke=\"#8C6A7C\" stroke-width=\"1.5\" fill=\"none\"/>\n<path d=\"M45 150C60 150 70 105 90 105S118 195 140 195S168 85 188 85S218 150 240 150\" stroke=\"#D8C546\" stroke-width=\"3.5\" fill=\"none\"/>\n<path d=\"M260 150H345M335 142L347 150L335 158\" stroke=\"#FCE4CF\" stroke-width=\"2.5\" fill=\"none\"/>\n<text x=\"303\" y=\"132\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#FCE4CF\">|ψ|²</text>\n<path d=\"M365 180H545\" stroke=\"#8C6A7C\" stroke-width=\"1.5\" fill=\"none\"/>\n<path d=\"M370 180C385 180 385 130 400 130S420 180 432 180S458 80 475 80S505 180 540 180\" stroke=\"#FCE4CF\" stroke-width=\"3\" fill=\"none\"/>\n<text x=\"455\" y=\"212\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">probability distribution</text>\n<path d=\"M560 150H610M600 142L612 150L600 158\" stroke=\"#FCE4CF\" stroke-width=\"2.5\" fill=\"none\"/>\n<g fill=\"#FCE4CF\"><circle cx=\"646\" cy=\"150\" r=\"5\"/><circle cx=\"696\" cy=\"150\" r=\"5\"/><circle cx=\"708\" cy=\"138\" r=\"5\"/><circle cx=\"710\" cy=\"160\" r=\"5\"/><circle cx=\"722\" cy=\"150\" r=\"5\"/><circle cx=\"658\" cy=\"142\" r=\"5\"/></g>\n<text x=\"690\" y=\"212\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">random outcome x</text>\n<text x=\"140\" y=\"250\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"17\" fill=\"#8C6A7C\">phases can interfere</text>\n<text x=\"690\" y=\"250\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"17\" fill=\"#8C6A7C\">the random variable</text>\n<text x=\"400\" y=\"282\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#D8C546\">ψ itself is not random</text>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Since the wave function is related to probability, is it related to random variables? The wave function itself is not a probability distribution. It is a probability amplitude, and its squared magnitude |ψ(x)|² gives the probability density, so it behaves like a square root of one. In quantum probability, the closer match to a random variable is an observable, represented by a self-adjoint operator. The wave function describes the state, and through the Born rule it assigns probabilities to each possible measurement outcome of that observable."
+  }
+ ]
+}

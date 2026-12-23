@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780763724238",
+ "slug": "deepmind-treats-delegating-to-ai-as-a-24238",
+ "title": "DeepMind treats delegating to AI as a chain of decisions: whether to…",
+ "section": "Neural Intelligence",
+ "date": "2026-06-06T00:00:00.000Z",
+ "updated": "2026-08-05T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" text-anchor=\"middle\" font-size=\"18\" fill=\"#FCE4CF\">\n<g stroke=\"#FCE4CF\" stroke-width=\"2\" fill=\"none\">\n<rect x=\"40\" y=\"55\" width=\"160\" height=\"56\" rx=\"10\"/>\n<rect x=\"290\" y=\"55\" width=\"160\" height=\"56\" rx=\"10\"/>\n<rect x=\"540\" y=\"55\" width=\"160\" height=\"56\" rx=\"10\"/>\n<path d=\"M200 83H282M274 77L284 83L274 89M450 83H532M524 77L534 83L524 89\"/>\n</g>\n<text x=\"120\" y=\"89\">Delegate?</text>\n<text x=\"370\" y=\"89\">Specify task</text>\n<text x=\"620\" y=\"89\">Verify result</text>\n<path d=\"M620 111V145H120V119M114 128L120 115L126 128\" stroke=\"#8C6A7C\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"6 5\"/>\n<text x=\"370\" y=\"171\" fill=\"#8C6A7C\" font-size=\"17\">Trust: difficulty + track record</text>\n<g stroke=\"#8C6A7C\" stroke-width=\"2\" fill=\"none\">\n<circle cx=\"180\" cy=\"236\" r=\"20\"/>\n<circle cx=\"390\" cy=\"236\" r=\"20\"/>\n<circle cx=\"600\" cy=\"236\" r=\"20\"/>\n<path d=\"M204 236H364M356 230L366 236L356 242M414 236H574M566 230L576 236L566 242\"/>\n</g>\n<text x=\"180\" y=\"242\">AI</text>\n<text x=\"390\" y=\"242\">AI</text>\n<text x=\"600\" y=\"242\">AI</text>\n<path d=\"M150 266H650M638 259L652 266L638 273\" stroke=\"#D8C546\" stroke-width=\"4\" fill=\"none\"/>\n<text x=\"400\" y=\"290\" fill=\"#D8C546\" font-size=\"19\">Accountability passes down</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "DeepMind treats delegating to AI as a chain of decisions: whether to hand a task over, how to explain it and how to check the result. Trust depends on task difficulty and past performance, which guards against both over-delegating and under-delegating. Outputs are accepted based on confidence, with backup plans for failure. When agents hire other agents, accountability and authority pass down the line. The researchers also propose a market where agents bid through smart contracts and prove skills with verifiable digital certificates, replacing rigid rules and simple ratings."
+  }
+ ]
+}

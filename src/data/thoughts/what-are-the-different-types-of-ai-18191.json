@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780583518191",
+ "slug": "what-are-the-different-types-of-ai-18191",
+ "title": "What are the different types of AI playgrounds I could create for…",
+ "section": "Neural Intelligence",
+ "date": "2026-06-04T00:00:00.000Z",
+ "updated": "2026-06-06T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<!-- attention grid -->\n<rect x=\"50\" y=\"42\" width=\"160\" height=\"70\" rx=\"10\"/>\n<path d=\"M70 60h12M94 60h12M118 60h12M70 77h12M118 77h12M94 94h12M118 94h12\" stroke=\"#8C6A7C\" stroke-width=\"9\"/>\n<!-- loss landscape -->\n<rect x=\"590\" y=\"42\" width=\"160\" height=\"70\" rx=\"10\"/>\n<path d=\"M606 58 C630 130 660 40 685 85 S720 105 736 56\"/>\n<!-- tiny training curve -->\n<rect x=\"50\" y=\"188\" width=\"160\" height=\"70\" rx=\"10\"/>\n<path d=\"M68 200V244H194M76 204C92 238 130 236 190 239\"/>\n<!-- agent gridworld -->\n<rect x=\"590\" y=\"188\" width=\"160\" height=\"70\" rx=\"10\"/>\n<path d=\"M610 242h35v-35h50v18h35\" stroke=\"#8C6A7C\" stroke-dasharray=\"5 7\"/>\n<circle cx=\"610\" cy=\"242\" r=\"6\" fill=\"#FCE4CF\"/>\n<path d=\"M730 225v-24l14 7-14 7\"/>\n</g>\n<!-- central loop -->\n<g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M343 122 A64 64 0 0 1 457 122\"/>\n<path d=\"M457 180 A64 64 0 0 1 343 180\"/>\n<path d=\"M459 107L457 123L442 117M341 195L343 179L358 185\"/>\n</g>\n<g font-family=\"sans-serif\" text-anchor=\"middle\" font-size=\"18\" fill=\"#FCE4CF\">\n<text x=\"400\" y=\"66\" fill=\"#D8C546\" font-size=\"20\">Poke it</text>\n<text x=\"400\" y=\"157\" fill=\"#D8C546\" font-size=\"22\">Intuition</text>\n<text x=\"400\" y=\"248\" fill=\"#D8C546\" font-size=\"20\">Predict, then see</text>\n<text x=\"130\" y=\"138\">Attention viewer</text>\n<text x=\"670\" y=\"138\">Loss landscapes</text>\n<text x=\"130\" y=\"284\">Tiny training lab</text>\n<text x=\"670\" y=\"284\">Agent worlds</text>\n</g>\n<g stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"4 6\" fill=\"none\">\n<path d=\"M214 85L328 131M586 85L472 131M214 218L328 171M586 218L472 171\"/>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "What are the different types of AI playgrounds I could create for myself that would help me gain the deepest possible form of intuition in the field?"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780938547717",
+ "slug": "all-my-sparks-could-have-two-states-47717",
+ "title": "All my sparks could have two states, active and archived.",
+ "section": "Organisation",
+ "date": "2026-06-08T00:00:00.000Z",
+ "updated": "2026-06-09T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<rect x=\"40\" y=\"70\" width=\"190\" height=\"160\" rx=\"14\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\"/>\n<text x=\"135\" y=\"55\" font-size=\"20\">Archived</text>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\">\n<rect x=\"65\" y=\"95\" width=\"140\" height=\"22\" rx=\"6\"/>\n<rect x=\"65\" y=\"128\" width=\"140\" height=\"22\" rx=\"6\"/>\n<rect x=\"65\" y=\"161\" width=\"140\" height=\"22\" rx=\"6\"/>\n<rect x=\"65\" y=\"194\" width=\"140\" height=\"22\" rx=\"6\"/>\n</g>\n<rect x=\"570\" y=\"70\" width=\"190\" height=\"160\" rx=\"14\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\"/>\n<text x=\"665\" y=\"55\" font-size=\"20\">Today's sparks</text>\n<g fill=\"#FCE4CF\">\n<rect x=\"595\" y=\"95\" width=\"140\" height=\"22\" rx=\"6\"/>\n<rect x=\"595\" y=\"128\" width=\"140\" height=\"22\" rx=\"6\"/>\n<rect x=\"595\" y=\"161\" width=\"140\" height=\"22\" rx=\"6\"/>\n<rect x=\"595\" y=\"194\" width=\"140\" height=\"22\" rx=\"6\"/>\n</g>\n<path d=\"M230 110 H562\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\"/>\n<path d=\"M570 110 l-16 -9 v18 z\" fill=\"#D8C546\"/>\n<circle cx=\"400\" cy=\"110\" r=\"38\" fill=\"#19050F\" stroke=\"#D8C546\" stroke-width=\"4\"/>\n<path d=\"M400 87 V110 L418 120\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n<text x=\"400\" y=\"55\" font-size=\"20\" fill=\"#D8C546\">After one week</text>\n<text x=\"400\" y=\"178\" font-size=\"18\">Max 10 per day</text>\n<path d=\"M570 210 C480 285 320 285 240 215\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\"/>\n<path d=\"M230 205 l5 18 l13 -13 z\" fill=\"#8C6A7C\"/>\n<text x=\"400\" y=\"240\" font-size=\"16\" fill=\"#8C6A7C\">Archive again</text>\n<path d=\"M665 230 V262\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/>\n<text x=\"665\" y=\"285\" font-size=\"16\" fill=\"#8C6A7C\">Extras wait till tomorrow</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "All my sparks could have two states, active and archived. The interesting part is that an archived idea would come back to active after a week and show up again in today's sparks. I would cap these returns at ten per day, so a large batch does not flood me at once. For example, if I archived 11 sparks, ten would reappear when the week is up and the 11th would show up the next day. Archiving then means setting an idea aside for a while, not losing it."
+  }
+ ]
+}

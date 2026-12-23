@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780929697181",
+ "slug": "neural-networks-can-gain-inspiration-from-a-97181",
+ "title": "Neural networks can gain inspiration from a whole lot of fields, such…",
+ "section": "Neural Intelligence",
+ "date": "2026-06-08T00:00:00.000Z",
+ "updated": "2026-06-09T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" font-size=\"17\" text-anchor=\"middle\">\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\">\n<rect x=\"20\" y=\"30\" width=\"150\" height=\"180\" rx=\"12\"/>\n<rect x=\"200\" y=\"30\" width=\"170\" height=\"180\" rx=\"12\" stroke-dasharray=\"6 5\"/>\n</g>\n<text x=\"95\" y=\"60\" fill=\"#8C6A7C\">Already tapped</text>\n<text x=\"95\" y=\"105\">Physics</text>\n<text x=\"95\" y=\"140\">Chemistry</text>\n<text x=\"95\" y=\"175\">Biology</text>\n<text x=\"285\" y=\"60\">Untapped sources</text>\n<text x=\"285\" y=\"105\">Economics, ecology</text>\n<text x=\"285\" y=\"140\">Linguistics</text>\n<text x=\"285\" y=\"175\">Control theory</text>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n<path d=\"M95 210 V255 H430 V175\"/>\n<path d=\"M370 120 H392\"/>\n<path d=\"M385 113 L394 120 L385 127\"/>\n<path d=\"M468 120 H535\"/>\n<path d=\"M527 113 L537 120 L527 127\"/>\n</g>\n<circle cx=\"430\" cy=\"120\" r=\"38\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\"/>\n<path d=\"M430 175 V162 M423 169 L430 159 L437 169\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<g stroke=\"#D8C546\" stroke-width=\"2\" fill=\"#D8C546\">\n<path d=\"M414 130 L430 104 L446 130 Z\" fill=\"none\"/>\n<circle cx=\"414\" cy=\"130\" r=\"4\"/><circle cx=\"430\" cy=\"104\" r=\"4\"/><circle cx=\"446\" cy=\"130\" r=\"4\"/>\n</g>\n<text x=\"440\" y=\"60\" fill=\"#D8C546\" font-size=\"20\">Shared mechanism</text>\n<g stroke=\"#8C6A7C\" stroke-width=\"1.5\">\n<path d=\"M565 80 L650 100 M565 80 L650 160 M565 160 L650 100 M565 160 L650 160 M650 100 L735 120 M650 160 L735 120\"/>\n</g>\n<g fill=\"#19050F\" stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n<circle cx=\"565\" cy=\"80\" r=\"13\"/><circle cx=\"565\" cy=\"160\" r=\"13\"/><circle cx=\"650\" cy=\"100\" r=\"13\"/><circle cx=\"650\" cy=\"160\" r=\"13\"/><circle cx=\"735\" cy=\"120\" r=\"13\"/>\n</g>\n<text x=\"650\" y=\"210\">New network design</text>\n<text x=\"585\" y=\"270\">Test against baseline</text>\n<path d=\"M650 222 V245 M643 237 L650 247 L657 237\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\"/>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Neural networks can gain inspiration from a whole lot of fields, such as physics, chemistry and biology. Which other fields could inspire them, and how should I approach making these connections?"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1785758265518",
+ "slug": "i-imagine-ai-as-a-project-s-65518",
+ "title": "I imagine AI as a project's maintainer and rule enforcer: an impartial…",
+ "section": "Neural Intelligence",
+ "date": "2026-08-03T00:00:00.000Z",
+ "updated": "2026-08-03T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" font-size=\"17\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<!-- contribution with flaws -->\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n<path d=\"M40 95 H105 L125 115 V205 H40 Z\"/>\n<path d=\"M105 95 V115 H125\"/>\n<path d=\"M55 132 H100 M55 152 L65 146 L75 156 L85 146 L95 154 M68 172 H112 M55 190 H85\"/>\n</g>\n<text x=\"83\" y=\"235\">Contribution</text>\n<path d=\"M140 150 H238 M226 142 L239 150 L226 158\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<!-- AI gate -->\n<path d=\"M335 62 L420 94 V165 C420 208 385 232 335 248 C285 232 250 208 250 165 V94 Z\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\"/>\n<text x=\"335\" y=\"42\" fill=\"#D8C546\" font-size=\"21\">AI maintainer</text>\n<g text-anchor=\"start\">\n<path d=\"M283 116 l7 7 l13 -15 M283 148 l7 7 l13 -15 M283 180 l7 7 l13 -15\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\"/>\n<text x=\"315\" y=\"123\">Style</text>\n<text x=\"315\" y=\"155\">Tests</text>\n<text x=\"315\" y=\"187\" font-size=\"16\">Design</text>\n</g>\n<!-- fix loop -->\n<path d=\"M302 240 C260 290 170 285 120 248 M122 263 L119 247 L136 247\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2.5\" stroke-dasharray=\"7 6\"/>\n<text x=\"335\" y=\"282\" fill=\"#8C6A7C\">Auto-fixes issues</text>\n<path d=\"M432 150 H528 M516 142 L529 150 L516 158\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<!-- clean file -->\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n<path d=\"M545 95 H610 L630 115 V205 H545 Z\"/>\n<path d=\"M610 95 V115 H630\"/>\n<path d=\"M560 132 H605 M560 152 H615 M573 172 H615 M560 190 H590\"/>\n</g>\n<text x=\"587\" y=\"235\">Clean code</text>\n<path d=\"M642 150 H688 M676 142 L689 150 L676 158\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2.5\"/>\n<!-- human -->\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n<circle cx=\"735\" cy=\"126\" r=\"18\"/>\n<path d=\"M702 195 C702 145 768 145 768 195 Z\"/>\n</g>\n<text x=\"728\" y=\"235\">Human review</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I imagine AI as a project's maintainer and rule enforcer: an impartial check on style, tests and architecture that never tires of pedantry and spares humans the friction of rejecting pull requests. It could even refactor a contribution to meet the standards before anyone reviews it, leaving the human maintainer to judge intent and logic. My concern would be that rules are often fossils of old problems. A contributor can argue with a person for an exception, but a rigid AI enforcer might kill the unusual ideas that drive progress."
+  }
+ ]
+}

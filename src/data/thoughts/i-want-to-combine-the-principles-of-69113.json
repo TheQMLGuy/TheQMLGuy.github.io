@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1785948769113",
+ "slug": "i-want-to-combine-the-principles-of-69113",
+ "title": "I want to combine the principles of building architecture with those of…",
+ "section": "Neural Intelligence",
+ "date": "2026-08-05T00:00:00.000Z",
+ "updated": "2026-08-05T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect x=\"0\" y=\"0\" width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n<path d=\"M40 110 L135 55 L230 110 Z\"/>\n<path d=\"M55 110 V205 M100 110 V205 M170 110 V205 M215 110 V205\"/>\n<path d=\"M40 205 H230 V222 H40 Z\"/>\n<circle cx=\"605\" cy=\"80\" r=\"11\"/><circle cx=\"695\" cy=\"80\" r=\"11\"/>\n<circle cx=\"580\" cy=\"140\" r=\"11\"/><circle cx=\"650\" cy=\"140\" r=\"11\"/><circle cx=\"720\" cy=\"140\" r=\"11\"/>\n<circle cx=\"605\" cy=\"200\" r=\"11\"/><circle cx=\"695\" cy=\"200\" r=\"11\"/>\n</g>\n<path d=\"M601 90 L584 130 M610 89 L645 130 M690 89 L655 130 M699 90 L716 130 M584 150 L601 190 M645 150 L610 191 M655 150 L690 191 M716 150 L699 190\" stroke=\"#8C6A7C\" stroke-width=\"2\" fill=\"none\"/>\n<g stroke=\"#8C6A7C\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M245 140 H320 M309 131 L321 140 L309 149\"/>\n<path d=\"M555 140 H480 M491 131 L479 140 L491 149\"/>\n</g>\n<g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\" stroke-linejoin=\"round\">\n<path d=\"M335 100 L400 62 L465 100\"/>\n<rect x=\"335\" y=\"100\" width=\"130\" height=\"110\"/>\n<rect x=\"351\" y=\"116\" width=\"40\" height=\"30\" rx=\"4\"/><rect x=\"409\" y=\"116\" width=\"40\" height=\"30\" rx=\"4\"/>\n<rect x=\"380\" y=\"166\" width=\"40\" height=\"30\" rx=\"4\"/>\n<path d=\"M371 146 L392 166 M429 146 L408 166 M391 131 H409\"/>\n</g>\n<g font-family=\"sans-serif\" font-size=\"18\" text-anchor=\"middle\" fill=\"#FCE4CF\">\n<text x=\"135\" y=\"252\">Building principles</text>\n<text x=\"650\" y=\"252\">AI architecture</text>\n<text x=\"400\" y=\"252\" fill=\"#D8C546\" font-size=\"20\">Shape of AI system</text>\n<text x=\"135\" y=\"277\" fill=\"#8C6A7C\" font-size=\"16\">load, flow, form</text>\n<text x=\"650\" y=\"277\" fill=\"#8C6A7C\" font-size=\"16\">layers, memory, routing</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I want to combine the principles of building architecture with those of AI architecture to decide the shape of AI systems. Buildings have load-bearing walls, circulation paths, a core and a skin. Models have layers, attention and tensors flowing through them. Could ideas like modularity and stability carry over? Adaptive reuse, turning an old factory into lofts, resembles fine-tuning a model for a new purpose on the same foundation. The analogy may break, though, because buildings obey gravity and stay fixed, while a model's weights keep shifting during training."
+  }
+ ]
+}

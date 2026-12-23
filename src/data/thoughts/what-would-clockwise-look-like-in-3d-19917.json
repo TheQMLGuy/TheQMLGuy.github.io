@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1782551819917",
+ "slug": "what-would-clockwise-look-like-in-3d-19917",
+ "title": "What would clockwise look like in 3D if all possible directions were covered?",
+ "section": "Maths",
+ "date": "2026-06-27T00:00:00.000Z",
+ "updated": "2026-06-27T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<!-- flat circle seen from two sides -->\n<ellipse cx=\"145\" cy=\"150\" rx=\"28\" ry=\"70\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<path d=\"M163 90 L175 114 L155 112 Z\" fill=\"#FCE4CF\"/>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\">\n<path d=\"M30 150 Q52 130 74 150 Q52 170 30 150 Z\"/>\n<path d=\"M216 150 Q238 130 260 150 Q238 170 216 150 Z\"/>\n<path d=\"M80 150 H108 M210 150 H182\" stroke-dasharray=\"4 6\"/>\n</g>\n<circle cx=\"58\" cy=\"150\" r=\"6\" fill=\"#8C6A7C\"/>\n<circle cx=\"232\" cy=\"150\" r=\"6\" fill=\"#8C6A7C\"/>\n<g font-family=\"sans-serif\" text-anchor=\"middle\">\n<text x=\"145\" y=\"46\" font-size=\"20\" fill=\"#FCE4CF\">Circle: viewpoint decides</text>\n<text x=\"52\" y=\"252\" font-size=\"18\" fill=\"#8C6A7C\">clockwise ↻</text>\n<text x=\"238\" y=\"252\" font-size=\"18\" fill=\"#8C6A7C\">anticlockwise ↺</text>\n</g>\n<!-- arrow -->\n<path d=\"M306 150 H372\" stroke=\"#8C6A7C\" stroke-width=\"4\" fill=\"none\"/>\n<path d=\"M386 150 L368 140 L368 160 Z\" fill=\"#8C6A7C\"/>\n<!-- right-handed helix, axis horizontal: front strands bold, back strands faint -->\n<g fill=\"none\" stroke=\"#D8C546\" stroke-linecap=\"round\">\n<path d=\"M450 100 C470 100 455 200 475 200 M500 100 C520 100 505 200 525 200 M550 100 C570 100 555 200 575 200 M600 100 C620 100 605 200 625 200\" stroke-width=\"2\" opacity=\"0.4\"/>\n<path d=\"M475 200 C495 200 480 100 500 100 M525 200 C545 200 530 100 550 100 M575 200 C595 200 580 100 600 100 M625 200 C645 200 630 100 650 100\" stroke-width=\"7\"/>\n</g>\n<path d=\"M660 150 H725\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<path d=\"M740 150 L720 140 L720 160 Z\" fill=\"#FCE4CF\"/>\n<g font-family=\"sans-serif\" text-anchor=\"middle\">\n<text x=\"580\" y=\"46\" font-size=\"22\" fill=\"#D8C546\">Screw: handedness</text>\n<text x=\"575\" y=\"252\" font-size=\"18\" fill=\"#FCE4CF\">same from either end</text>\n<text x=\"575\" y=\"279\" font-size=\"16\" fill=\"#8C6A7C\">turn + advance, any direction</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "What would clockwise look like in 3D if all possible directions were covered? On a wall clock it seems fixed, but seen from behind the wall, the same hands turn counter-clockwise. On a sphere, rotation that looks clockwise from above the North Pole looks counter-clockwise from below the South Pole. So I first need an axis and a viewing direction. The closest viewpoint-free idea may be handedness: a right-handed screw moves forward as it turns, tracing a helix, and stays right-handed however I rotate it."
+  }
+ ]
+}

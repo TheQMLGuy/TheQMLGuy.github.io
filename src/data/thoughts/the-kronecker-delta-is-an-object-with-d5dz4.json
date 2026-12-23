@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3d5dz4",
+ "slug": "the-kronecker-delta-is-an-object-with-d5dz4",
+ "title": "The Kronecker delta is an object with two indices: it equals 1 when…",
+ "section": "Maths",
+ "date": "2026-05-13T00:00:00.000Z",
+ "updated": "2026-05-13T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g stroke=\"#FCE4CF\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M70 220H207M195 212L209 220L195 228\"/>\n<path d=\"M70 220V83M62 95L70 81L78 95\"/>\n</g>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" font-size=\"20\">\n<text x=\"217\" y=\"227\">e₁</text>\n<text x=\"59\" y=\"68\">e₂</text>\n<text x=\"80\" y=\"270\" font-size=\"18\">unit vectors, perpendicular</text>\n</g>\n<path d=\"M70 195H95V220\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\"/>\n<g font-family=\"sans-serif\" font-size=\"22\" fill=\"#FCE4CF\">\n<text x=\"315\" y=\"100\">e₁ · e₁ = 1</text>\n<text x=\"315\" y=\"207\" fill=\"#8C6A7C\">e₁ · e₂ = 0</text>\n</g>\n<g stroke=\"#8C6A7C\" stroke-width=\"3\" fill=\"none\">\n<path d=\"M450 93H500M490 86L501 93L490 100\"/>\n<path d=\"M450 200H500M490 193L501 200L490 207\"/>\n</g>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\">\n<path d=\"M560 60H740V240H560ZM620 60V240M680 60V240M560 120H740M560 180H740\"/>\n</g>\n<g fill=\"#D8C546\">\n<rect x=\"564\" y=\"64\" width=\"52\" height=\"52\" rx=\"6\"/>\n<rect x=\"624\" y=\"124\" width=\"52\" height=\"52\" rx=\"6\"/>\n<rect x=\"684\" y=\"184\" width=\"52\" height=\"52\" rx=\"6\"/>\n</g>\n<g font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"middle\">\n<g fill=\"#19050F\"><text x=\"590\" y=\"98\">1</text><text x=\"650\" y=\"158\">1</text><text x=\"710\" y=\"218\">1</text></g>\n<g fill=\"#8C6A7C\"><text x=\"650\" y=\"98\">0</text><text x=\"710\" y=\"98\">0</text><text x=\"590\" y=\"158\">0</text><text x=\"710\" y=\"158\">0</text><text x=\"590\" y=\"218\">0</text><text x=\"650\" y=\"218\">0</text></g>\n<text x=\"650\" y=\"42\" fill=\"#D8C546\">δᵢⱼ: match → 1</text>\n<text x=\"650\" y=\"274\" fill=\"#FCE4CF\" font-size=\"18\">else → 0</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "The Kronecker delta is an object with two indices: it equals 1 when they match and 0 when they don't. It states something simple about unit vectors. The dot product of i with itself is 1, while its dot product with j or k is 0, so δ captures orthogonality in a discrete basis. Inside a summation, it picks out the matching index and discards the rest. Its continuous counterpart is the Dirac delta δ(x − y), which turns an integral into an evaluation at a point."
+  }
+ ]
+}

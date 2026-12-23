@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780391561661",
+ "slug": "say-i-build-an-app-for-both-61661",
+ "title": "Say I build an app for both Android and desktop, and the two share a…",
+ "section": "Software Eng.",
+ "date": "2026-06-02T00:00:00.000Z",
+ "updated": "2026-06-02T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\">\n<rect x=\"40\" y=\"70\" width=\"170\" height=\"140\" rx=\"12\"/>\n<rect x=\"590\" y=\"70\" width=\"170\" height=\"140\" rx=\"12\"/>\n<path d=\"M40 100H210M590 100H760\"/>\n<path d=\"M60 120H190V142H60zM60 154H118V192H60zM132 154H190V192H132z\"/>\n<path d=\"M610 120H740V142H610zM610 154H668V192H610zM682 154H740V192H682z\"/>\n</g>\n\n<rect x=\"132\" y=\"154\" width=\"58\" height=\"38\" fill=\"#D8C546\"/>\n<rect x=\"682\" y=\"154\" width=\"58\" height=\"38\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\" stroke-dasharray=\"6 4\"/>\n\n<g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\">\n<path d=\"M210 140H312M488 140H580\"/>\n<path d=\"M570 132L584 140L570 148M302 132L316 140L302 148\"/>\n<rect x=\"320\" y=\"90\" width=\"160\" height=\"100\" rx=\"14\"/>\n</g>\n\n<g fill=\"#D8C546\">\n<circle cx=\"354\" cy=\"140\" r=\"7\"/>\n<circle cx=\"400\" cy=\"118\" r=\"7\"/>\n<circle cx=\"400\" cy=\"162\" r=\"7\"/>\n<circle cx=\"446\" cy=\"140\" r=\"7\"/>\n</g>\n<path d=\"M354 140L400 118L446 140L400 162Z\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"2\"/>\n\n<path d=\"M675 214C650 262 150 262 125 214M118 228L125 214L138 222\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"7 6\"/>\n\n<g font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#FCE4CF\">\n<text x=\"125\" y=\"52\" font-size=\"20\">Android · Kotlin</text>\n<text x=\"675\" y=\"52\" font-size=\"20\">Desktop · Electron</text>\n<text x=\"400\" y=\"70\" font-size=\"22\" fill=\"#D8C546\">Rules, not AI?</text>\n<text x=\"400\" y=\"218\" font-size=\"17\" fill=\"#8C6A7C\">deterministic translator</text>\n<text x=\"262\" y=\"126\" font-size=\"16\">change</text>\n<text x=\"534\" y=\"126\" font-size=\"16\">mirrored?</text>\n<text x=\"400\" y=\"278\" font-size=\"16\" fill=\"#8C6A7C\">and back again</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Say I build an app for both Android and desktop, and the two share a lot of their interface: whatever is in the desktop version is also on mobile, much like Notion, for example. The catch is that they are written differently, one in Kotlin and one in Electron. Is it possible to have something that automatically takes the changes I make in Kotlin and applies them to the Electron version? I don't mean AI. I mean a definite, deterministic system that carries each change across reliably."
+  }
+ ]
+}

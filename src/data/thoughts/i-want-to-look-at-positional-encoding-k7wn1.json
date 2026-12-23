@@ -1,0 +1,15 @@
+{
+ "id": "mx52a3ek7wn1",
+ "slug": "i-want-to-look-at-positional-encoding-k7wn1",
+ "title": "I want to look at positional encoding through group theory and representation theory.",
+ "section": "Thoughts",
+ "date": "2026-12-01T18:59:48.284Z",
+ "updated": "2026-12-01T19:39:27.285Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" font-size=\"17\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"130\" y=\"36\">Positions add: shift k</text>\n<g stroke=\"#8C6A7C\" stroke-width=\"2\">\n<path d=\"M35 150H235\"/>\n</g>\n<g fill=\"#FCE4CF\">\n<circle cx=\"50\" cy=\"150\" r=\"6\"/><circle cx=\"90\" cy=\"150\" r=\"6\"/><circle cx=\"130\" cy=\"150\" r=\"6\"/><circle cx=\"170\" cy=\"150\" r=\"6\"/><circle cx=\"210\" cy=\"150\" r=\"6\"/>\n</g>\n<path d=\"M90 135Q130 90 170 135\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<path d=\"M171 136l-13-5 8-8z\"/>\n<text x=\"130\" y=\"100\">+k</text>\n<text x=\"130\" y=\"195\" fill=\"#8C6A7C\">group (ℤ, +)</text>\n\n<path d=\"M260 150H320\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<path d=\"M328 150l-14-7v14z\"/>\n<text x=\"293\" y=\"132\">ρ</text>\n\n<text x=\"460\" y=\"36\">Each shift rotates</text>\n<circle cx=\"460\" cy=\"150\" r=\"80\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\"/>\n<g stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n<path d=\"M460 150L534 120M460 150L490 76\"/>\n</g>\n<circle cx=\"534\" cy=\"120\" r=\"6\"/><circle cx=\"490\" cy=\"76\" r=\"6\"/>\n<path d=\"M509 130A53 53 0 0 0 480 101\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"5\"/>\n<path d=\"M472 98l15-3-5 13z\" fill=\"#D8C546\"/>\n<text x=\"460\" y=\"264\" fill=\"#D8C546\" font-size=\"20\">PE(p+k) = R(k) · PE(p)</text>\n\n<text x=\"687\" y=\"36\">Relative offset survives</text>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\">\n<circle cx=\"687\" cy=\"150\" r=\"64\"/>\n</g>\n<path d=\"M687 150L748 130M687 150L712 91\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<path d=\"M687 150L652 96M687 150L626 130\" stroke=\"#8C6A7C\" stroke-width=\"2.5\" stroke-dasharray=\"6 5\"/>\n<path d=\"M724 138A39 39 0 0 0 702 114M664 114A43 43 0 0 0 646 137\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\"/>\n<text x=\"687\" y=\"252\">same angle, same dot</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I want to look at positional encoding through group theory and representation theory. What algebraic structure does it have, can we convert it, and how does the translation invariance property fit in?"
+  }
+ ]
+}

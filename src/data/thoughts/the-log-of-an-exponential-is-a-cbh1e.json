@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3cbh1e",
+ "slug": "the-log-of-an-exponential-is-a-cbh1e",
+ "title": "The log of an exponential is a straight line: for y = a·e^(bx), ln y =…",
+ "section": "Maths",
+ "date": "2026-05-13T00:00:00.000Z",
+ "updated": "2026-05-13T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\" stroke-linecap=\"round\">\n<path d=\"M30 235H210M50 250V60\"/>\n<path d=\"M50 228C110 224 150 200 190 70\"/>\n<path d=\"M290 235H470M310 250V60\"/>\n<path d=\"M225 140H270M260 132L270 140L260 148\"/>\n<path d=\"M485 140H530M520 132L530 140L520 148\"/>\n</g>\n<path d=\"M305 222L455 80\" stroke=\"#D8C546\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\">\n<path d=\"M545 165H775M660 260V55\"/>\n</g>\n<path d=\"M575 215L745 115\" stroke=\"#D8C546\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n<path d=\"M575 215L625 235L795 135L745 115Z\" fill=\"#D8C546\" fill-opacity=\"0.18\" stroke=\"#D8C546\" stroke-width=\"1.5\" stroke-dasharray=\"5 5\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\">\n<ellipse cx=\"575\" cy=\"85\" rx=\"28\" ry=\"17\"/>\n<path d=\"M625 65Q650 130 675 65\"/>\n<path d=\"M700 65Q725 85 700 107M745 65Q720 85 745 107\"/>\n</g>\n<g font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"120\" y=\"280\">exponential</text>\n<text x=\"248\" y=\"122\" font-size=\"16\">log</text>\n<text x=\"385\" y=\"280\">straight line</text>\n<text x=\"660\" y=\"285\" fill=\"#D8C546\">complex line</text>\n<text x=\"660\" y=\"35\">studied like conics?</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "The log of an exponential is a straight line: for y = a·e^(bx), ln y = ln a + bx, where the slope b is the growth rate and the intercept carries the starting size. This is why radioactive decay, compound interest and population booms become easy to compare on log scales. What if we complexify that line too? By letting it be complex, we could see what more it holds and study the exponential function in extreme detail, the way we study parabolas, hyperbolas and other conic sections."
+  }
+ ]
+}

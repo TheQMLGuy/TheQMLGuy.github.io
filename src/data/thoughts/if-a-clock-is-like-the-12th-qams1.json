@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3d4qam-s1",
+ "slug": "if-a-clock-is-like-the-12th-qams1",
+ "title": "If a clock is like the 12th roots of unity, does this connect to…",
+ "section": "Maths",
+ "date": "2026-05-13T00:00:00.001Z",
+ "updated": "2026-05-13T00:00:00.001Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/><g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"1.5\"><path d=\"M45 150H335M190 28V272\"/><path d=\"M190 45L295 150L190 255L85 150Z\" stroke-dasharray=\"4 5\"/></g><circle cx=\"190\" cy=\"150\" r=\"105\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/><g fill=\"#FCE4CF\"><circle cx=\"295\" cy=\"150\" r=\"5\"/><circle cx=\"281\" cy=\"97.500\" r=\"5\"/><circle cx=\"242.500\" cy=\"59\" r=\"5\"/><circle cx=\"190\" cy=\"45\" r=\"5\"/><circle cx=\"137.500\" cy=\"59\" r=\"5\"/><circle cx=\"99\" cy=\"97.500\" r=\"5\"/><circle cx=\"85\" cy=\"150\" r=\"5\"/><circle cx=\"99\" cy=\"202.500\" r=\"5\"/><circle cx=\"137.500\" cy=\"241\" r=\"5\"/><circle cx=\"190\" cy=\"255\" r=\"5\"/><circle cx=\"242.500\" cy=\"241\" r=\"5\"/><circle cx=\"281\" cy=\"202.500\" r=\"5\"/></g><path d=\"M190 150L295 150A105 105 0 0 0 242.500 59Z\" fill=\"#D8C546\" fill-opacity=\"0.22\" stroke=\"#D8C546\" stroke-width=\"3\"/><path d=\"M225 150A35 35 0 0 0 207.500 119.700\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\"/><g font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\"><text x=\"229\" y=\"128\" fill=\"#D8C546\">θ = time</text><text x=\"375\" y=\"62\" font-size=\"24\">z = e^(iθ)</text><text x=\"375\" y=\"112\">one turn = one day</text><text x=\"375\" y=\"144\" fill=\"#8C6A7C\">orbit: one turn = year</text><text x=\"375\" y=\"203\" fill=\"#D8C546\" font-size=\"22\">∫ₐᵇ f(e^(iθ)) dθ</text><text x=\"375\" y=\"233\">integrate over an arc</text><text x=\"375\" y=\"271\" fill=\"#8C6A7C\">n prime: zⁿ = 1</text></g><path d=\"M279 87Q325 87 362 184\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"2\"/><path d=\"M362 184L350 173M362 184L362 168\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"2\"/></svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "If a clock is like the 12th roots of unity, does this connect to Earth's rotation about its axis, and can revolution also be understood with complex numbers? Time could be treated as the angle of a complex exponential, so that each full turn brings us back around the unit circle. I also wonder whether this could help prove something about circles divided into n parts, where n is prime, by extending the restricted domain into the complex plane. How would I integrate values over a particular range of angles?"
+  }
+ ]
+}

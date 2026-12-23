@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1781849842418",
+ "slug": "why-does-psychology-use-five-point-scales-42418",
+ "title": "Why does psychology use five-point scales when it's hard for people to…",
+ "section": "Philosophy",
+ "date": "2026-06-19T00:00:00.000Z",
+ "updated": "2026-06-19T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect x=\"0\" y=\"0\" width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/><text x=\"125\" y=\"40\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\" text-anchor=\"middle\">Complex feelings</text><g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\" stroke-linecap=\"round\"><path d=\"M60 130C55 70 150 65 170 110S120 190 90 160S110 90 150 130S200 200 130 205S50 180 80 140S190 120 190 165\"/></g><g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M70 100Q130 180 185 95M55 165Q110 110 175 195M100 80Q80 150 140 215\"/></g><path d=\"M215 140H285M273 130L287 140L273 150\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M300 80H380L352 130V175L328 188V130Z\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><text x=\"340\" y=\"220\" font-family=\"sans-serif\" font-size=\"17\" fill=\"#8C6A7C\" text-anchor=\"middle\">flattened</text><path d=\"M385 140H420M410 132L422 140L410 148\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M450 190H750\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linecap=\"round\"/><g fill=\"#19050F\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"><circle cx=\"460\" cy=\"190\" r=\"13\"/><circle cx=\"530\" cy=\"190\" r=\"13\"/><circle cx=\"670\" cy=\"190\" r=\"13\"/><circle cx=\"740\" cy=\"190\" r=\"13\"/></g><g font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\" text-anchor=\"middle\"><text x=\"460\" y=\"230\">1</text><text x=\"530\" y=\"230\">2</text><text x=\"670\" y=\"230\">4</text><text x=\"740\" y=\"230\">5</text></g><path d=\"M555 190C555 90 645 90 645 190Z\" fill=\"#D8C546\"/><circle cx=\"586\" cy=\"163\" r=\"4\" fill=\"#19050F\"/><circle cx=\"614\" cy=\"163\" r=\"4\" fill=\"#19050F\"/><path d=\"M590 178H610\" stroke=\"#19050F\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"600\" y=\"230\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#D8C546\" text-anchor=\"middle\">3</text><text x=\"600\" y=\"85\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#D8C546\" text-anchor=\"middle\">Safe hiding place</text><text x=\"600\" y=\"270\" font-family=\"sans-serif\" font-size=\"17\" fill=\"#8C6A7C\" text-anchor=\"middle\">What does each mean?</text></svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Why does psychology use five-point scales when it's hard for people to understand what those five points mean? The distance between a 3 and a 4 isn't a measurable unit, and the middle option is a safe place to avoid committing. Take trust in a stranger: you might give a 4 for holding your bag and a 1 for your house keys, so a single number is an invented average. The defence is that scales only need to show direction, toward 5 or back toward 1."
+  }
+ ]
+}

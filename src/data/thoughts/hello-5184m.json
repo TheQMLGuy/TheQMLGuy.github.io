@@ -1,0 +1,15 @@
+{
+ "id": "mwqrqf45184m",
+ "slug": "hello-5184m",
+ "title": "hello",
+ "section": "Thoughts",
+ "date": "2026-11-21T18:55:53.537Z",
+ "updated": "2026-11-21T18:55:53.537Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n  <rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n  <g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <circle cx=\"140\" cy=\"130\" r=\"34\"/>\n    <path d=\"M85 235 C90 188 112 172 140 172 C168 172 190 188 195 235\"/>\n    <circle cx=\"660\" cy=\"130\" r=\"34\"/>\n    <path d=\"M605 235 C610 188 632 172 660 172 C688 172 710 188 715 235\"/>\n  </g>\n  <path d=\"M234 55 H366 Q382 55 382 71 V109 Q382 125 366 125 H260 L210 142 L232 118 Q218 116 218 102 V71 Q218 55 234 55 Z\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\n  <text x=\"300\" y=\"99\" font-family=\"sans-serif\" font-size=\"24\" fill=\"#D8C546\" text-anchor=\"middle\">hello</text>\n  <g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M396 90 C460 70 530 80 598 120\" stroke-dasharray=\"8 9\"/>\n    <path d=\"M580 120 L598 120 L590 103\"/>\n    <path d=\"M590 195 C500 235 320 235 215 192\" stroke-dasharray=\"8 9\"/>\n    <path d=\"M222 210 L215 192 L234 190\"/>\n  </g>\n  <g font-family=\"sans-serif\" font-size=\"18\" text-anchor=\"middle\">\n    <text x=\"140\" y=\"270\" fill=\"#FCE4CF\">one person reaches out</text>\n    <text x=\"660\" y=\"270\" fill=\"#FCE4CF\">another notices</text>\n    <text x=\"402\" y=\"255\" fill=\"#8C6A7C\">a reply comes back</text>\n    <text x=\"495\" y=\"60\" fill=\"#8C6A7C\">connection opens</text>\n  </g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "hello"
+  }
+ ]
+}

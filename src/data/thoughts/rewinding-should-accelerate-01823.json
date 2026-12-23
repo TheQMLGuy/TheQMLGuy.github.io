@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1781347801823",
+ "slug": "rewinding-should-accelerate-01823",
+ "title": "Rewinding should accelerate.",
+ "section": "Software Eng.",
+ "date": "2026-06-13T00:00:00.000Z",
+ "updated": "2026-06-13T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<text x=\"40\" y=\"45\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#FCE4CF\">Hold longer, rewind faster</text>\n<!-- timeline: jumps grow leftward -->\n<g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M740 150 Q720 120 700 150\"/>\n<path d=\"M700 150 Q665 105 630 150\"/>\n<path d=\"M630 150 Q575 80 520 150\"/>\n<path d=\"M520 150 Q430 45 340 150\"/>\n<path d=\"M340 150 Q200 10 60 150\"/>\n<path d=\"M62 134 L60 150 L76 147\"/>\n</g>\n<path d=\"M60 150 H740\" stroke=\"#FCE4CF\" stroke-width=\"3\" fill=\"none\"/>\n<g fill=\"#FCE4CF\">\n<circle cx=\"740\" cy=\"150\" r=\"8\"/>\n<circle cx=\"700\" cy=\"150\" r=\"4\"/>\n<circle cx=\"630\" cy=\"150\" r=\"4\"/>\n<circle cx=\"520\" cy=\"150\" r=\"4\"/>\n<circle cx=\"340\" cy=\"150\" r=\"4\"/>\n<rect x=\"54\" y=\"138\" width=\"6\" height=\"24\"/>\n</g>\n<g font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"60\" y=\"188\">Start</text>\n<text x=\"725\" y=\"188\">Press back</text>\n</g>\n<text x=\"200\" y=\"65\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#D8C546\" text-anchor=\"middle\">Bigger jumps</text>\n<!-- constant speed comparison -->\n<g stroke=\"#8C6A7C\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"6 6\">\n<path d=\"M740 240 H450\"/>\n</g>\n<path d=\"M462 232 L450 240 L462 248\" stroke=\"#8C6A7C\" stroke-width=\"2\" fill=\"none\"/>\n<g stroke=\"#8C6A7C\" stroke-width=\"2\">\n<path d=\"M740 232 V248 M682 234 V246 M624 234 V246 M566 234 V246 M508 234 V246\"/>\n<path d=\"M60 232 V248\"/>\n</g>\n<text x=\"595\" y=\"278\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#8C6A7C\" text-anchor=\"middle\">Constant speed: still going</text>\n<text x=\"250\" y=\"246\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#8C6A7C\" text-anchor=\"middle\">Same hold time</text>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Rewinding should accelerate. When I hold the back button, the rewind should not move at one steady pace. The longer I keep holding it continuously, the more time it should rewind, so that reaching the start becomes much faster. The idea of acceleration should apply to going backwards too: a short hold moves back a little, while a long hold builds up speed and covers more and more of the timeline."
+  }
+ ]
+}

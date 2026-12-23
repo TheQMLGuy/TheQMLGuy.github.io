@@ -150,5 +150,13 @@
     "deck": "Let the model decide its own next step, or write the steps in code and let the model fill in the blanks? One side says autonomy is the whole point of AI. The other says a 95% reliable step, twenty times in a row, works about a third of the time.",
     "draft": "0.1",
     "category": "AI engineering"
+  },
+  {
+    "num": "020",
+    "file": "debate-020-batch-norm-vs-activations.html",
+    "title": "Doesn't tanh already do batch norm's job?",
+    "deck": "Sigmoid and tanh squash every layer's output into a fixed range, so why normalise as well? One side says the two are fighting over the same numbers. The other says a squashed output tells you nothing about the input that was squashed, and three inputs of 8, 10 and 12 all come out as 1.",
+    "draft": "0.1",
+    "category": "Neural network basics"
   }
 ]

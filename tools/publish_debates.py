@@ -5,7 +5,7 @@ from build_debate import build
 
 SITE = sys.argv[1]
 SRC = f'{SITE}/artificial-intelligence-exploration/debates'
-OUT = f'{SITE}/public/knowledge-base/debates'
+OUT = f'{SITE}/public/debates'
 TPL = f'{SITE}/tools/page-head.html'
 old = {d['num']: d for d in json.load(open(f'{SITE}/src/data/debates.json'))}
 mds = sorted(glob.glob(f'{SRC}/[0-9][0-9][0-9]-*.md'))
@@ -23,7 +23,7 @@ json.dump(data, open(f'{SITE}/src/data/debates.json', 'w'), indent=2, ensure_asc
 # a hero, three Tiles on how a debate works, then one Tile per debate (the newest in gilt).
 from codex_parts import LAYER, PLAY_LAYER, nav, FOOT, glyph, state, ket, arrow, hero_door
 tpl = open(TPL, encoding='utf-8').read()
-head = tpl.replace('<style>\n</style>\n', '') .replace('<title>AI debates &middot; TheQMLGuy</title>', '<title>AI debates &middot; Knowledge Base &middot; TheQMLGuy</title>')
+head = tpl.replace('<style>\n</style>\n', '') .replace('<title>AI debates &middot; TheQMLGuy</title>', '<title>AI debates &middot; TheQMLGuy</title>')
 def tile(d, gilt=False):
     tone = 'gilt' if gilt else 'raised'
     kicker = 'Newest' if gilt else html.escape(d['category'])
@@ -42,7 +42,7 @@ idx = head + f'''<meta name="description" content="Simple questions in AI, argue
 
 <div class="page" id="main">
   <section class="hero">
-    <p class="label">{glyph("relationship")} <a href="/knowledge-base/">Knowledge Base</a> &middot; AI debates</p>
+    <p class="label">{glyph("relationship")} AI debates</p>
     <h1 class="display-l">Simple questions in AI, argued to win.</h1>
     <p class="lede">A living archive. An AI writes every debate; I set the direction, the scope, and when it ends. Nothing here is settled until I say so.</p>
     {hero_door('argue', 'pearl', 'Pick a side.')}

@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import Glyph from '../../components/Glyph.astro';
+import HeroDoor from '../../components/HeroDoor.astro';
+import { url } from '../../lib/url';
+import { thoughts, fmt, svgSrc, md, noteHref, type Thought } from '../../lib/thoughts';
+
+export function getStaticPaths() {
+  return thoughts.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+}
+const { t } = Astro.props as { t: Thought };
+const blocks = t.blocks.filter((b) => b.text && b.text.trim());
+const first = blocks.find((b) => b.role === 'user');
+const KIND = { wiki: 'Wikipedia', paper: 'Paper', note: 'My note' } as const;
+---
+<Base title={`${t.title} · Thoughts`} description={first?.text.slice(0, 160)} active="read" reading>
+  <section class="hero">
+    <p class="label"><Glyph name="motivation" size={16} /> Thoughts · {t.section}</p>
+    <h1 class="display-l">{t.title}</h1>
+    <div class="meta">
+      <span class="numeral">written <b>{fmt(t.date)}</b></span>
+      <a class="q-btn q-btn-plain q-btn-s" href={url('thoughts/')}>all thoughts</a>
+    </div>
+    <HeroDoor verb="read" tone="gilt" note="Branched out by Claude." />
+  </section>
+  <article class="prose thought">
+    {t.svg && <figure class="thought-svg"><img src={svgSrc(t.svg)} alt={`A sketch that summarises: ${t.title}`} /></figure>}
+    {blocks.map((b, k) => b.role === 'user'
+      ? <div class="mine" set:html={md(b.text)} />
+      : (
+        <section class="ai">
+          <p class="who">Claude{b.model ? ` · ${b.model}` : ''}</p>
+          <div set:html={md(b.text, b.sources, `b${k}`)} />
+          {(b.sources ?? []).some((s) => !s.gone) && (
+            <ol class="sources">
+              {(b.sources ?? []).map((s, i) => !s.gone && (
+                <li id={`b${k}s${i + 1}`} value={i + 1}>
+                  <span class="kind">{KIND[s.kind] ?? s.kind}</span>
+                  {s.kind === 'note'
+                    ? (noteHref(s.id) ? <a href={url(`thoughts/${noteHref(s.id)}/`)}>{s.title}</a> : <span>{s.title}</span>)
+                    : <a href={s.url} rel="noopener">{s.title}</a>}
+                  {s.year && <span class="year"> ({s.year})</span>}
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
+      ))}
+  </article>
+</Base>
+
+<style>
+  .thought-svg { margin: 0 0 var(--space-6); }
+  .thought-svg img { display: block; width: 100%; height: auto; border-radius: var(--radius-2); background: var(--ground-sunk); box-shadow: var(--well); }
+  .mine { font-size: 21px; line-height: 1.55; }
+  .ai { margin: var(--space-5) 0 var(--space-6); padding-left: var(--space-4); border-left: var(--stroke-edge) solid var(--line); color: var(--ink-muted); font-size: 17px; }
+  .ai :global(strong) { color: var(--ink); }
+  .ai :global(.cite) { text-decoration: none; font-family: var(--font-sans); font-size: 12px; padding: 0 1px; }
+  .who { font: 720 11px/14px var(--font-sans); letter-spacing: 0.09em; text-transform: uppercase; color: var(--gilt-ink); margin-bottom: var(--space-2); }
+  .sources { font-family: var(--font-sans); font-size: 14px; line-height: 1.45; padding-left: 1.6em; margin-top: var(--space-4); }
+  .sources li { margin-bottom: var(--space-1); }
+  .kind { font: 720 10px/14px var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); margin-right: 6px; }
+</style>

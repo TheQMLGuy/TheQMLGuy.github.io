@@ -10,9 +10,9 @@ PLAY_LAYER = '\n<link rel="stylesheet" href="/codex/debates-play.css">\n<script 
 
 # The worlds, as lowercase verbs (same order and targets as src/components/actions.ts).
 VERBS = [
-    ('read', 'Knowledge Base', '/knowledge-base/'),
-    ('argue', 'AI Debates', '/knowledge-base/debates/'),
-    ('play', 'Logic Lab', '/logic-lab/'),
+    ('read', 'Thoughts', '/thoughts/'),
+    ('argue', 'AI Debates', '/debates/'),
+    ('ask', 'Catalogue', '/catalogue/'),
     ('tinker', 'Tools', '/Tools/'),
 ]
 

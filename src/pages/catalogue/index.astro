@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import Glyph from '../../components/Glyph.astro';
+import HeroDoor from '../../components/HeroDoor.astro';
+import { ARROW } from '../../components/ds-icons';
+import { url } from '../../lib/url';
+import { catalogues } from '../../lib/catalogues';
+const total = catalogues.reduce((n, c) => n + c.items.length, 0);
+---
+<Base title="Catalogue · TheQMLGuy" description="Everything I know about AI, in lists, each item in my own words. Ask me about any of it." active="ask">
+  <section class="hero">
+    <p class="label"><Glyph name="entity" size={16} /> Catalogue</p>
+    <h1 class="display-l">Ask me anything on these lists.</h1>
+    <p class="lede">Lists of what I know, {total} {total === 1 ? 'item' : 'items'} so far. An item only goes in once I can explain it in my own words, so it is a map of what you can ask me, and a reference anyone can use.</p>
+    <HeroDoor verb="ask" tone="night" note="Every line is mine." />
+  </section>
+  <section class="section">
+    <ul class="tiles">
+      {catalogues.map((c) => (
+        <li>
+          <a class="q-tile q-tile-raised is-link" href={url(`catalogue/${c.slug}/`)}>
+            <div class="q-tile-kicker"><Glyph name="entity" size={16} /><span>Catalogue</span></div>
+            <div class="q-tile-figure figure is-num">{c.items.length}</div>
+            <h3 class="q-tile-title">{c.name}</h3>
+            <div class="q-tile-body">{c.desc || c.items.slice(0, 4).map((i) => i.text).join(' · ')}</div>
+            <div class="q-tile-meta"><span class="numeral">{c.items.slice(0, 3).map((i) => i.text).join(', ')}</span>
+              <span class="go">open <svg viewBox="0 0 24 24" aria-hidden="true" set:html={ARROW} /></span></div>
+          </a>
+        </li>
+      ))}
+    </ul>
+    {!catalogues.length && <p class="lede">The first catalogue is on its way.</p>}
+  </section>
+</Base>

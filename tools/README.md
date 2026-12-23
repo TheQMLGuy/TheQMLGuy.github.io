@@ -4,7 +4,7 @@ The debates are written in Markdown under `artificial-intelligence-exploration/d
 Every debate is built into a page with these scripts:
 
 ```bash
-python3 tools/publish_debates.py .            # builds every debate, rebuilds the debates index, updates the Knowledge Base list and the README table
+python3 tools/publish_debates.py .            # builds every debate, rebuilds the debates index, updates src/data/debates.json and the README table
 ```
 
 ## Visual blocks

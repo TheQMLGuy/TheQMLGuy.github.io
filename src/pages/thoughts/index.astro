@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import Glyph from '../../components/Glyph.astro';
+import HeroDoor from '../../components/HeroDoor.astro';
+import { ARROW } from '../../components/ds-icons';
+import { url } from '../../lib/url';
+import { thoughts, fmt, svgSrc, firstText, aiCount } from '../../lib/thoughts';
+
+const sections = new Map<string, typeof thoughts>();
+for (const t of thoughts) sections.set(t.section || 'Thoughts', [...(sections.get(t.section || 'Thoughts') ?? []), t]);
+const order = [...sections].sort((a, b) => b[1].length - a[1].length);
+---
+<Base title="Thoughts · TheQMLGuy" description="Raw ideas about AI and everything around it, each branched out by Claude." active="read">
+  <section class="hero">
+    <p class="label"><Glyph name="motivation" size={16} /> Thoughts</p>
+    <h1 class="display-l">Ideas, before they are ready.</h1>
+    <p class="lede">Short notes I write on my phone. Claude takes each one and branches it out: Wikipedia, research papers, and my other notes. {thoughts.length} so far.</p>
+    <HeroDoor verb="read" tone="gilt" note="Pick one and follow it." />
+  </section>
+
+  {order.map(([name, list]) => (
+    <section class="section">
+      <div class="section-head">
+        <h2 class="heading-1">{name}</h2>
+        <span class="ui-s">{list.length} {list.length === 1 ? 'thought' : 'thoughts'}</span>
+      </div>
+      <ul class="tiles">
+        {list.map((t) => (
+          <li>
+            <a class="q-tile q-tile-raised is-link" href={url(`thoughts/${t.slug}/`)}>
+              {t.svg && <img class="thought-pic" src={svgSrc(t.svg)} alt="" loading="lazy" />}
+              <div class="q-tile-kicker"><Glyph name="motivation" size={16} /><span>{name}</span></div>
+              <h3 class="q-tile-title">{t.title}</h3>
+              {firstText(t) !== t.title && <div class="q-tile-body">{firstText(t).slice(0, 160)}{firstText(t).length > 160 ? '…' : ''}</div>}
+              <div class="q-tile-meta">
+                <span class="numeral">{fmt(t.date)}{aiCount(t) ? ` · ${aiCount(t)} ${aiCount(t) === 1 ? 'reply' : 'replies'}` : ''}</span>
+                <span class="go">read <svg viewBox="0 0 24 24" aria-hidden="true" set:html={ARROW} /></span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  {!thoughts.length && <p class="lede">Nothing published yet.</p>}
+</Base>
+
+<style>
+  .thought-pic { display: block; width: 100%; aspect-ratio: 8 / 3; object-fit: contain; margin-bottom: var(--space-3);
+    border-radius: var(--radius-2); background: var(--ground-sunk); }
+</style>

@@ -1,12 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
 import Avatar from '../components/Avatar.astro';
+import { url } from '../lib/url';
 ---
 <Base title="TheQMLGuy" description="TheQMLGuy's World: a world, not a portfolio.">
   <section class="hero">
     <p class="label">TheQMLGuy's World</p>
     <h1 class="display-xl">Think in worlds.</h1>
-    <p class="lede">I'm Divyansh. I build AI systems that do their reasoning in code before the model ever runs. Everything I think is written down here, by hand.</p>
+    <div class="hero-intro">
+      <!-- The codex Avatar (size l, 104px), served at 2x and 3x for sharp phone screens. -->
+      <span class="q-avatar q-avatar-l hero-photo">
+        <picture>
+          <source type="image/webp" srcset={`${url('images/divyansh-208.webp')} 208w, ${url('images/divyansh-312.webp')} 312w`} sizes="104px" />
+          <img src={url('images/divyansh-208.jpg')} alt="Divyansh Tripathi" width="104" height="104" decoding="async" />
+        </picture>
+      </span>
+      <p class="lede">I'm Divyansh. I build AI systems that do their reasoning in code before the model ever runs. Everything I think is written down here, by hand.</p>
+    </div>
   </section>
   <Avatar />
 </Base>

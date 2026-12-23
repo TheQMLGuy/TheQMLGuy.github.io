@@ -28,6 +28,14 @@ The debates live in `artificial-intelligence-exploration/` (sources, protocol an
 
 Every catalogue is one JSON file in `src/data/catalogues/<slug>.json` (`name`, `desc`, `items`: `text`, `note`, `links`), published from Think Notes with its Publish button. The app only publishes items I have explained in my own words. Pages: `src/pages/catalogue/`, loader: `src/lib/catalogues.ts`.
 
+## Ask the site (on-device GPT-2)
+
+`/assistant/` answers questions about this site with GPT-2 running in the visitor's own browser (Transformers.js, WebGPU or WebAssembly), after checking the device can take it. It retrieves passages from the site (BM25), refuses when the site doesn't cover the question, fits the passages into GPT-2's 1,024 tokens, quotes the answering sentence with its source, and marks how much of GPT-2's own answer the passages support. `/assistant/how-it-works/` has the design notes and runs the eval on the visitor's device.
+
+- Source: `public/assistant/` (`rag.js` retrieval and budgeting, `device.js`, `worker.js` the model, `evals.json` the eval set) and `tools/assistant/` (page templates).
+- Build: `python3 tools/build_assistant.py .` writes the index (`site-index.json`) and the two pages; the deploy action runs it.
+- Eval: `node tools/assistant_eval.mjs` (add `--sweep` for the refusal thresholds).
+
 ## The Logic Lab (inside Tools)
 
 Served as-is from `public/logic-lab/`: `logic-lab.html` (the ten experiments) and `studio.html` (every Boolean function, in every form). Its front door, `/logic-lab/`, is an Astro page, `src/pages/logic-lab/index.astro`. The old `/My-Experiments-with-Logic-gates/` addresses redirect there.

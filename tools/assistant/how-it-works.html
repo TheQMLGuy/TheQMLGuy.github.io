@@ -1,0 +1,68 @@
+{{HEAD}}
+<title>How the on-device assistant works · TheQMLGuy</title>
+<meta name="description" content="Design notes for the GPT-2 assistant that runs in your browser: retrieval, the 1,024-token budget, refusal, grounding, and an eval you can run on your own device.">
+<link rel="stylesheet" href="/assistant/assistant.css">
+</head>
+<body class="is-reading">
+<a class="skip" href="#main">skip to the page</a>
+{{NAV}}
+<div class="sheet"><div class="page" id="main">
+  <section class="hero">
+    <p class="label">ask the site · design notes</p>
+    <h1 class="display-l">A 2019 model, made honest by engineering.</h1>
+    <p class="lede">GPT-2 small can't follow instructions and will invent anything. Everything around it decides what it reads, when it may speak, and whether to believe it. Here is each decision, and the numbers, measured on your device as this page loaded.</p>
+    {{DOOR}}
+  </section>
+
+  <div class="prose-n">
+    <h2 class="heading-2">One question, seven steps</h2>
+    <div class="flow">
+      <div><b>Check the device</b>WebAssembly, WebGPU, memory, storage, data saver. Decided before a single byte of the model is downloaded.</div>
+      <div><b>Retrieve</b>BM25 over <span id="n-chunks">…</span> passages cut from <span id="n-docs">…</span> pages of this site.</div>
+      <div><b>Decide</b>If the site doesn't cover it, refuse here, before GPT-2 can make something up.</div>
+      <div><b>Budget</b>Fit the best passages into GPT-2's 1,024 tokens, with room kept for the answer.</div>
+      <div><b>Quote</b>Pick the sentences on the site that answer the question, with their source.</div>
+      <div class="is-model"><b>Generate</b>GPT-2 writes its own answer from the passages, on your CPU or graphics chip.</div>
+      <div><b>Check</b>Measure how much of GPT-2's answer the passages support. Below 70%, it's struck through.</div>
+    </div>
+
+    <h2 class="heading-2">How well it does, measured here</h2>
+    <p>47 questions, written by hand and phrased unlike the page titles: 35 the site answers, each with the page that holds the answer and the words a right answer contains, and 12 it doesn't (the weather, a poem, a film plot), which it should refuse.</p>
+    <div class="nums" id="nums"></div>
+    <p>The refusal rules were tuned on the first 35 questions ("dev"). The last 12 ("test") were written afterwards and never used for tuning. The gap between the two rows is the honest result:</p>
+    <div class="scroll"><table class="evt"><thead><tr><th>questions</th><th>right page first</th><th>in top 3</th><th>wrongly refused</th><th>off-topic refused</th><th>quote has the fact</th></tr></thead><tbody id="split"></tbody></table></div>
+    <p>Retrieval holds up on new questions. Refusal doesn't: a laptop recommendation and a film plot share enough words with the site's pages to slip through. When that happens the visitor gets a quoted passage that doesn't answer them, with its source, rather than an invented answer.</p>
+
+    <h2 class="heading-2">The decisions, and what each one costs</h2>
+    <ul>
+      <li><b>GPT-2 speaks second.</b> It is a base model from 2019: it continues documents and never learned to answer questions.
+        <ul><li>So the first answer is a sentence quoted from the site, which can't be wrong about what the site says.</li><li>GPT-2's sentence comes after, with the share of its words the passages support. Cost: answers read like quotes, not conversation.</li></ul></li>
+      <li><b>Keyword search, not embeddings.</b> BM25 scores a passage by the rare words of the question it contains.
+        <ul><li>It needs no second model to download, runs in milliseconds, and every ranking can be explained word by word.</li><li>Cost: it misses synonyms. "Combine language models" doesn't find the note that says "merge", and "natural selection" doesn't find "survival of the fittest". Both are in the eval, and both fail.</li></ul></li>
+      <li><b>The 1,024-token budget is planned, not hoped for.</b> GPT-2's window holds the instructions, the passages, the question and its own answer together.
+        <ul><li>80 tokens are kept for the answer first, the question is capped at 64, and the passages get the rest, best first, the last one cut to fit.</li><li>Before the tokenizer loads, tokens are estimated at 3.6 characters each. On this site's text the real median is 4.15, but dense tables drop to 3.1, so once GPT-2 loads every prompt is measured with its own tokenizer and trimmed until it fits.</li><li>On the eval set, the longest prompt is 941 tokens against a limit of 944.</li></ul></li>
+      <li><b>Refuse before generating.</b> Three signals: question words that appear nowhere on the site, how much of the question the best passage covers, and questions about right now (weather, prices, "today").
+        <ul><li>Cost: the rules were fitted to 35 questions and generalise badly, as the test row shows. A small classifier or embedding similarity would do better.</li></ul></li>
+      <li><b>Two runtimes, chosen per device.</b> WebGPU with 16-bit weights (251 MB) on laptops and desktops with a capable graphics chip; WebAssembly with 8-bit weights (128 MB) everywhere else.
+        <ul><li>Phones, data saver and small memory get the CPU and the smaller download. Devices that can't run it at all still get quoted answers, with no download.</li><li>If WebGPU fails while loading, it falls back to the CPU by itself.</li><li>Cost: GitHub Pages can't send the headers that allow multi-threaded WebAssembly, so the CPU path uses one thread.</li></ul></li>
+      <li><b>Downloaded once.</b> The weights are kept in the browser's Cache Storage, so the second visit starts without a download.</li>
+      <li><b>Private by construction.</b> Search, prompt and generation all run on the device. The only network requests are for the model files (Hugging Face) and the runtime (jsDelivr, pinned to Transformers.js 4.3.2). The question is never sent anywhere.</li>
+      <li><b>Repeatable.</b> Greedy decoding, so the same question gets the same answer and the eval below gives the same numbers twice. A repetition penalty and a ban on repeated three-word phrases stop GPT-2 from looping.</li>
+      <li><b>The index rebuilds itself.</b> Every deploy rebuilds it from the Thoughts, the AI debates and the Logic Lab, so a note published from my notes app is searchable minutes later.</li>
+    </ul>
+
+    <h2 class="heading-2">Run GPT-2 on the eval, here</h2>
+    <p>This loads GPT-2 (or uses the copy already saved in this browser) and asks it every question the site covers. It takes a minute or two.</p>
+    <p><button class="q-btn q-btn-act" id="run-gen" type="button">run the eval on this device</button></p>
+    <p class="fine" id="gen-status" aria-live="polite"></p>
+    <div class="scroll"><table class="evt"><thead><tr><th>question</th><th>GPT-2's answer</th><th>supported</th><th>has the fact</th></tr></thead><tbody id="gen-rows"></tbody></table></div>
+
+    <h2 class="heading-2">Every retrieval result</h2>
+    <div class="scroll"><table class="evt"><thead><tr><th>set</th><th>question</th><th>right page</th><th>quote has the fact</th></tr></thead><tbody id="ret-rows"></tbody></table></div>
+    <p class="fine">The same eval runs from the command line with <code>node tools/assistant_eval.mjs</code>. <a href="/assistant/">Back to the assistant</a>.</p>
+  </div>
+</div></div>
+{{FOOT}}
+<script type="module" src="/assistant/howto.js"></script>
+</body>
+</html>

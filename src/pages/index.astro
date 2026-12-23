@@ -17,6 +17,8 @@ import { url } from '../lib/url';
       </span>
       <p class="lede">I'm Divyansh. I build AI systems that do their reasoning in code before the model ever runs. Everything I think is written down here, by hand.</p>
     </div>
+    <!-- A plain HTML page outside the router (it hosts a model worker), so it loads normally. -->
+    <p><a class="q-btn q-btn-plain q-btn-s" href={url('assistant/')} data-astro-reload>ask this site anything, answered on your device</a></p>
   </section>
   <Avatar />
 </Base>

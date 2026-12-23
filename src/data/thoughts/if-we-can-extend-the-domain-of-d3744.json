@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3d3744",
+ "slug": "if-we-can-extend-the-domain-of-d3744",
+ "title": "If we can extend the domain of factorial, which is analytic…",
+ "section": "Maths",
+ "date": "2026-05-13T00:00:00.000Z",
+ "updated": "2026-05-13T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/><g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\"><text x=\"145\" y=\"36\" font-size=\"20\">Whole numbers only</text><g stroke=\"#8C6A7C\" stroke-width=\"2\" fill=\"none\"><path d=\"M45 235H255M55 245V65\"/></g><g fill=\"#FCE4CF\"><circle cx=\"75\" cy=\"220\" r=\"6\"/><circle cx=\"115\" cy=\"208\" r=\"6\"/><circle cx=\"155\" cy=\"183\" r=\"6\"/><circle cx=\"195\" cy=\"139\" r=\"6\"/><circle cx=\"235\" cy=\"73\" r=\"6\"/></g><text x=\"145\" y=\"275\" font-size=\"18\">n!, nPr, nCr</text><path d=\"M282 150H366M354 139L368 150L354 161\" stroke=\"#D8C546\" stroke-width=\"4\" fill=\"none\"/><text x=\"325\" y=\"125\" font-size=\"22\" fill=\"#D8C546\">Γ(n+1) = n!</text><text x=\"325\" y=\"188\" font-size=\"16\" fill=\"#8C6A7C\">analytic continuation</text><text x=\"595\" y=\"36\" font-size=\"20\">Continuous surfaces</text><g stroke=\"#8C6A7C\" stroke-width=\"2\" fill=\"none\"><path d=\"M430 235H715M430 235V65M430 235L495 185\"/></g><g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\"><path d=\"M440 220C520 215 570 180 650 80M470 198C550 193 605 155 680 65M500 176C575 172 640 135 710 60\"/><path d=\"M440 220L500 176M510 207L572 164M575 168L642 126M650 80L710 60\"/></g><circle cx=\"572\" cy=\"164\" r=\"7\" fill=\"#D8C546\"/><text x=\"760\" y=\"240\" font-size=\"18\" fill=\"#8C6A7C\">n</text><text x=\"505\" y=\"175\" font-size=\"18\" fill=\"#8C6A7C\">r</text><text x=\"590\" y=\"275\" font-size=\"18\">C(n,r) = Γ(n+1) / Γ(r+1)Γ(n−r+1)</text></g></svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "If we can extend the domain of factorial, which is analytic continuation through the Gamma function, then we can also extend nCr and nPr and treat them as multivariable functions. Both are just ratios of factorials, so nCr becomes Γ(z+1) divided by Γ(w+1)Γ(z−w+1), and nPr becomes Γ(z+1) divided by Γ(z−w+1), defined for complex z and w away from the poles. The open question is what choosing a fractional number of things means, and whether identities like the binomial theorem or Vandermonde's convolution carry over."
+  }
+ ]
+}

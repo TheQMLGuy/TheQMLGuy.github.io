@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1779822234205",
+ "slug": "why-does-fake-it-till-you-make-34205",
+ "title": "Why does \"fake it till you make it\" feel so wrong when it comes to confidence?",
+ "section": "Philosophy",
+ "date": "2026-05-26T00:00:00.000Z",
+ "updated": "2026-05-26T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect x=\"0\" y=\"0\" width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n<rect x=\"60\" y=\"111\" width=\"170\" height=\"60\" rx=\"12\"/>\n<rect x=\"315\" y=\"111\" width=\"170\" height=\"60\" rx=\"12\"/>\n<rect x=\"570\" y=\"111\" width=\"170\" height=\"60\" rx=\"12\"/>\n<path d=\"M232 141H311M299 133L312 141L299 149\"/>\n<path d=\"M487 141H566M554 133L567 141L554 149\"/>\n</g>\n<text x=\"145\" y=\"148\" font-size=\"20\">Act confident</text>\n<text x=\"400\" y=\"148\" font-size=\"20\">Small wins</text>\n<text x=\"655\" y=\"148\" font-size=\"20\">Real confidence</text>\n<path d=\"M655 109C630 25 210 20 150 105\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\"/>\n<path d=\"M148 90L148 108L165 102\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\"/>\n<text x=\"400\" y=\"30\" font-size=\"20\" fill=\"#D8C546\">The act becomes true</text>\n<path d=\"M145 173V218\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2.5\" stroke-dasharray=\"6 6\"/>\n<text x=\"145\" y=\"245\" font-size=\"18\" fill=\"#8C6A7C\">Feels like lying</text>\n<text x=\"145\" y=\"272\" font-size=\"16\" fill=\"#8C6A7C\">Inside ≠ outside</text>\n<text x=\"528\" y=\"245\" font-size=\"18\">Rehearsal, not deception</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Why does \"fake it till you make it\" feel so wrong when it comes to confidence? Faking confidence may be the fastest way to build the real thing, yet the act of faking it still feels deeply wrong. I want to understand why both seem true at once."
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1787172729923",
+ "slug": "my-four-loop-system-starts-with-an-29923",
+ "title": "My four-loop system starts with an original photo.",
+ "section": "Neural Intelligence",
+ "date": "2026-08-19T00:00:00.000Z",
+ "updated": "2026-08-19T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<rect x=\"30\" y=\"102\" width=\"100\" height=\"80\" rx=\"6\"/>\n<path d=\"M38 170 L65 138 L84 158 L100 144 L122 170\"/>\n<circle cx=\"105\" cy=\"122\" r=\"8\"/>\n<path d=\"M136 142 H180 M171 135 L181 142 L171 149\"/>\n<rect x=\"188\" y=\"112\" width=\"112\" height=\"60\" rx=\"30\"/>\n<path d=\"M306 142 H350 M341 135 L351 142 L341 149\"/>\n<rect x=\"358\" y=\"112\" width=\"112\" height=\"60\" rx=\"10\"/>\n<path d=\"M476 142 H520 M511 135 L521 142 L511 149\"/>\n<rect x=\"528\" y=\"102\" width=\"100\" height=\"80\" rx=\"6\" stroke-dasharray=\"7 6\"/>\n<path d=\"M536 170 L563 140 L582 156 L598 146 L620 170\"/>\n<circle cx=\"603\" cy=\"122\" r=\"8\"/>\n<path d=\"M634 142 H668 M659 135 L669 142 L659 149\"/>\n<path d=\"M724 96 L772 142 L724 188 L676 142 Z\"/>\n<path d=\"M80 96 C80 30 724 30 724 90 M716 80 L724 92 L732 80\"/>\n</g>\n<g stroke=\"#8C6A7C\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\">\n<path d=\"M214 134 H274 M214 146 H264 M222 158 H256\"/>\n<path d=\"M394 142 H434 M414 122 V162 M400 128 L428 156 M428 128 L400 156\"/>\n</g>\n<g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M724 194 C724 262 244 262 244 182\"/>\n<path d=\"M235 193 L244 179 L253 193\"/>\n<path d=\"M414 243 V182 M405 193 L414 179 L423 193\"/>\n</g>\n<g font-family=\"sans-serif\" font-size=\"18\" text-anchor=\"middle\" fill=\"#FCE4CF\">\n<text x=\"80\" y=\"206\">Original photo</text>\n<text x=\"244\" y=\"100\">Explainer</text>\n<text x=\"414\" y=\"100\">Generator</text>\n<text x=\"578\" y=\"206\">Recreated copy</text>\n<text x=\"724\" y=\"220\">Classifier</text>\n<text x=\"402\" y=\"37\">Original vs. copy</text>\n<text x=\"570\" y=\"278\" fill=\"#D8C546\">Feedback improves all</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "My four-loop system starts with an original photo. An explainer AI works in a loop with a generator AI: the explainer has to describe the photo so well that the generator can create a copy of it from that description. Once the explainer is trained, I train a classifier to tell which image is real and which is fake, comparing the generated one with the original. Then everything runs as one loop, so describing, recreating and spotting differences keep pushing each other to improve."
+  }
+ ]
+}

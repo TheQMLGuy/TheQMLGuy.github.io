@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780939300817",
+ "slug": "what-is-the-most-optimised-form-of-00817",
+ "title": "What is the most optimised form of communication between two AIs, one…",
+ "section": "Neural Intelligence",
+ "date": "2026-06-08T00:00:00.000Z",
+ "updated": "2026-06-08T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/><g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\"><g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"><circle cx=\"100\" cy=\"150\" r=\"52\"/><circle cx=\"700\" cy=\"150\" r=\"52\"/></g><text x=\"100\" y=\"157\" font-size=\"20\">AI A</text><text x=\"700\" y=\"157\" font-size=\"20\">AI B</text><g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\"><path d=\"M140 112 C260 25 540 25 660 112\" stroke-dasharray=\"7 7\"/><path d=\"M646 102 L660 112 L657 95\"/></g><text x=\"400\" y=\"34\" font-size=\"18\" fill=\"#8C6A7C\">full words: long, redundant</text><path d=\"M154 150 H355 M445 150 H639\" stroke=\"#D8C546\" stroke-width=\"3\" fill=\"none\"/><path d=\"M627 141 L642 150 L627 159\" stroke=\"#D8C546\" stroke-width=\"3\" fill=\"none\"/><path d=\"M400 118 L432 150 L400 182 L368 150 Z\" fill=\"#D8C546\"/><text x=\"400\" y=\"107\" font-size=\"20\" fill=\"#D8C546\">only the surprise</text><g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\"><rect x=\"200\" y=\"220\" width=\"400\" height=\"44\" rx=\"10\"/><path d=\"M200 242 H100 V208 M600 242 H700 V208\"/></g><text x=\"400\" y=\"248\" font-size=\"19\">shared model: what both know</text><text x=\"250\" y=\"138\" font-size=\"17\">compress</text><text x=\"546\" y=\"138\" font-size=\"17\">predict + rebuild</text></g></svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "What is the most optimised form of communication between two AIs, one that would give maximal efficiency?"
+  }
+ ]
+}

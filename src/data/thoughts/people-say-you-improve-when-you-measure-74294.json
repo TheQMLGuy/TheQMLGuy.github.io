@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1779815774294",
+ "slug": "people-say-you-improve-when-you-measure-74294",
+ "title": "People say you improve when you measure.",
+ "section": "Philosophy",
+ "date": "2026-05-26T00:00:00.000Z",
+ "updated": "2026-05-26T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n  <rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n\n  <text x=\"140\" y=\"42\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#8C6A7C\">Waiting for perfect</text>\n  <rect x=\"80\" y=\"100\" width=\"120\" height=\"100\" rx=\"8\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"7 7\"/>\n  <text x=\"140\" y=\"162\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"36\" fill=\"#8C6A7C\">?</text>\n  <text x=\"140\" y=\"250\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#8C6A7C\">Nothing to measure</text>\n\n  <line x1=\"280\" y1=\"40\" x2=\"280\" y2=\"260\" stroke=\"#8C6A7C\" stroke-width=\"1.5\"/>\n\n  <text x=\"540\" y=\"42\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#FCE4CF\">Build it rough</text>\n\n  <path d=\"M350 122 L398 112 L440 128 L434 176 L392 188 L346 174 Z\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n  <text x=\"393\" y=\"220\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">Rough system</text>\n\n  <circle cx=\"680\" cy=\"150\" r=\"42\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n  <path d=\"M652 162 A30 30 0 0 1 708 162\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\"/>\n  <line x1=\"680\" y1=\"163\" x2=\"696\" y2=\"135\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  <circle cx=\"680\" cy=\"163\" r=\"4\" fill=\"#FCE4CF\"/>\n  <text x=\"680\" y=\"220\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">Measure</text>\n\n  <path d=\"M430 100 C490 62 590 62 648 112\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <path d=\"M654 118 L632 112 L647 96 Z\" fill=\"#D8C546\"/>\n  <path d=\"M648 188 C590 240 500 240 442 196\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <path d=\"M434 190 L457 195 L443 212 Z\" fill=\"#D8C546\"/>\n\n  <text x=\"543\" y=\"157\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#D8C546\">Self-improving loop</text>\n  <text x=\"543\" y=\"264\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">Improve, repeat</text>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "People say you improve when you measure. But most of the time there is nothing to measure in the first place, because people resent systems or aim to get a perfect one from the start. To improve you must measure, and to measure you need to create a system. So the system has to exist first, even before it is perfect, and it should be one that improves by measuring."
+  }
+ ]
+}

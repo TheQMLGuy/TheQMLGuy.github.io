@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1789115664883",
+ "slug": "i-want-games-as-loading-screens-like-64883",
+ "title": "I want games as loading screens, like Snake running while something loads.",
+ "section": "Software Eng.",
+ "date": "2026-09-11T00:00:00.000Z",
+ "updated": "2026-09-11T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect x=\"0\" y=\"0\" width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n\n<text x=\"185\" y=\"40\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#8C6A7C\">Before: just waiting</text>\n<rect x=\"60\" y=\"58\" width=\"250\" height=\"180\" rx=\"14\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\"/>\n<circle cx=\"185\" cy=\"128\" r=\"28\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"5\" stroke-dasharray=\"125 51\" stroke-linecap=\"round\"/>\n<rect x=\"90\" y=\"200\" width=\"190\" height=\"10\" rx=\"5\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"1.5\"/>\n<rect x=\"90\" y=\"200\" width=\"80\" height=\"10\" rx=\"5\" fill=\"#8C6A7C\"/>\n\n<path d=\"M335 148 H450\" stroke=\"#FCE4CF\" stroke-width=\"3\" fill=\"none\"/>\n<path d=\"M438 138 L452 148 L438 158\" stroke=\"#FCE4CF\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n\n<text x=\"605\" y=\"40\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#FCE4CF\">After: play Snake</text>\n<rect x=\"480\" y=\"58\" width=\"250\" height=\"180\" rx=\"14\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<path d=\"M515 160 H565 V100 H625 V140 H665\" stroke=\"#D8C546\" stroke-width=\"14\" fill=\"none\" stroke-linejoin=\"round\"/>\n<rect x=\"658\" y=\"132\" width=\"18\" height=\"16\" rx=\"5\" fill=\"#D8C546\"/>\n<circle cx=\"670\" cy=\"137\" r=\"2.5\" fill=\"#19050F\"/>\n<rect x=\"697\" y=\"134\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#FCE4CF\"/>\n<rect x=\"510\" y=\"200\" width=\"190\" height=\"10\" rx=\"5\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"1.5\"/>\n<rect x=\"510\" y=\"200\" width=\"125\" height=\"10\" rx=\"5\" fill=\"#FCE4CF\"/>\n\n<text x=\"400\" y=\"278\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#FCE4CF\">Same load time, feels shorter</text>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I want games as loading screens, like Snake running while something loads. Waiting is dead time that often feels longer than it is, and a micro-game turns it into something I actively do. It could even warm me up for what comes next, like a quick logic puzzle before a strategy game, or balancing a scale while a banking app authenticates. The risk is that the game reminds people the system is slow, or yanks them out of it just as they get absorbed."
+  }
+ ]
+}

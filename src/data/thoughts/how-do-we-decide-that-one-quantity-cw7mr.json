@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3cw7mr",
+ "slug": "how-do-we-decide-that-one-quantity-cw7mr",
+ "title": "How do we decide that one quantity depends on another, and not the other way round?",
+ "section": "Maths",
+ "date": "2026-05-13T00:00:00.000Z",
+ "updated": "2026-05-13T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"145\" y=\"42\" font-size=\"20\">Correlation</text>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n<circle cx=\"75\" cy=\"150\" r=\"32\"/>\n<circle cx=\"215\" cy=\"150\" r=\"32\"/>\n</g>\n<path d=\"M112 150H178\" stroke=\"#8C6A7C\" stroke-width=\"3\" stroke-dasharray=\"7 6\"/>\n<text x=\"75\" y=\"157\" font-size=\"20\">X</text>\n<text x=\"215\" y=\"157\" font-size=\"20\">Y</text>\n<text x=\"145\" y=\"232\" font-size=\"18\" fill=\"#8C6A7C\">which way?</text>\n\n<path d=\"M285 150H365\" stroke=\"#D8C546\" stroke-width=\"4\"/>\n<path d=\"M378 150L362 141V159Z\" fill=\"#D8C546\"/>\n<text x=\"332\" y=\"128\" font-size=\"18\" fill=\"#D8C546\">causal reasoning</text>\n\n<text x=\"590\" y=\"42\" font-size=\"20\">Chosen model</text>\n<rect x=\"405\" y=\"60\" width=\"370\" height=\"210\" rx=\"14\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n<circle cx=\"590\" cy=\"105\" r=\"27\"/>\n<circle cx=\"475\" cy=\"208\" r=\"32\"/>\n<circle cx=\"705\" cy=\"208\" r=\"32\"/>\n</g>\n<path d=\"M568 124L504 181M612 124L676 181\" stroke=\"#8C6A7C\" stroke-width=\"2.5\"/>\n<path d=\"M498 187L504 172L514 183ZM682 187L666 183L676 172Z\" fill=\"#8C6A7C\"/>\n<path d=\"M511 208H655\" stroke=\"#D8C546\" stroke-width=\"5\"/>\n<path d=\"M670 208L652 198V218Z\" fill=\"#D8C546\"/>\n<text x=\"590\" y=\"112\" font-size=\"20\">Z</text>\n<text x=\"475\" y=\"215\" font-size=\"20\">X</text>\n<text x=\"705\" y=\"215\" font-size=\"20\">Y</text>\n<text x=\"590\" y=\"240\" font-size=\"18\" fill=\"#D8C546\">real influence</text>\n<text x=\"660\" y=\"102\" font-size=\"16\" fill=\"#8C6A7C\">confounder</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "How do we decide that one quantity depends on another, and not the other way round? First I have to choose a model, such as a function, a differential equation or a stochastic process, and a test of fit. Then I can check whether swapping the two roles still fits. Correlation alone cannot settle direction, and mutual information is symmetric: I(X;Y) = I(Y;X). Causal tools help. Pearl's do-calculus asks what happens under intervention, and Granger causality asks whether X's past improves predictions of Y beyond what Y's own past gives."
+  }
+ ]
+}

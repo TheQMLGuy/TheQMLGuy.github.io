@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1786175571318",
+ "slug": "our-thl-holds-many-small-projects-and-71318",
+ "title": "Our THL holds many small projects, and I want proper standards for building them.",
+ "section": "Software Eng.",
+ "date": "2026-08-08T00:00:00.000Z",
+ "updated": "2026-08-08T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/><g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\"><text x=\"105\" y=\"38\" font-size=\"18\">Many THL projects</text><g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\"><rect x=\"40\" y=\"62\" width=\"54\" height=\"44\" rx=\"4\" transform=\"rotate(-12 67 84)\"/><rect x=\"118\" y=\"76\" width=\"62\" height=\"36\" rx=\"18\" transform=\"rotate(14 149 94)\"/><circle cx=\"68\" cy=\"158\" r=\"25\"/><path d=\"M125 182L153 133L181 182Z\"/><rect x=\"48\" y=\"212\" width=\"66\" height=\"48\" rx=\"2\" transform=\"rotate(9 81 236)\"/><path d=\"M142 220l26-10 20 25-18 26-30-12z\"/></g><path d=\"M208 160H262M250 150l12 10-12 10\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/><rect x=\"278\" y=\"62\" width=\"180\" height=\"200\" rx=\"14\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\"/><text x=\"368\" y=\"38\" font-size=\"22\" fill=\"#D8C546\">AI-first standard</text><g font-size=\"18\"><text x=\"368\" y=\"111\">Fonts</text><text x=\"368\" y=\"168\">File structure</text><text x=\"368\" y=\"225\">Code format</text></g><path d=\"M300 137H436M300 194H436\" stroke=\"#8C6A7C\" stroke-width=\"1.5\"/><path d=\"M474 160H528M516 150l12 10-12 10\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/><g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\"><rect x=\"546\" y=\"72\" width=\"62\" height=\"46\" rx=\"6\"/><rect x=\"626\" y=\"72\" width=\"62\" height=\"46\" rx=\"6\"/><rect x=\"546\" y=\"137\" width=\"62\" height=\"46\" rx=\"6\"/><rect x=\"626\" y=\"137\" width=\"62\" height=\"46\" rx=\"6\"/><rect x=\"546\" y=\"202\" width=\"62\" height=\"46\" rx=\"6\"/><rect x=\"626\" y=\"202\" width=\"62\" height=\"46\" rx=\"6\"/><path d=\"M557 87h40M557 101h28M637 87h40M637 101h28M557 152h40M557 166h28M637 152h40M637 166h28M557 217h40M557 231h28M637 217h40M637 231h28\"/></g><text x=\"617\" y=\"38\" font-size=\"18\">AI builds faster</text><path d=\"M742 74l6 17 17 6-17 6-6 17-6-17-17-6 17-6z\" fill=\"#D8C546\"/><path d=\"M368 264V276\" stroke=\"#8C6A7C\" stroke-width=\"2\"/><text x=\"368\" y=\"293\" font-size=\"16\" fill=\"#8C6A7C\">Maps to global standards</text></g></svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Our THL holds many small projects, and I want proper standards for building them. These would cover basics like font type and size, where to place hyperlinks to the project structure, file structure, code writing format and more. I want to map each one to existing global standards and software engineering practice, adapted for this new AI era. The aim is to make working with AI, understanding it and developing it very efficient. Eventually we will have our own AI-first standards comparable to world standards, which we can debate and iterate."
+  }
+ ]
+}

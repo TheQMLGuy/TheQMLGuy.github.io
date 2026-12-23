@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780552383839",
+ "slug": "why-don-t-railway-stations-have-underground-83839",
+ "title": "Why don't railway stations have underground tunnels for getting across between platforms?",
+ "section": "raw ideas",
+ "date": "2026-06-04T00:00:00.000Z",
+ "updated": "2026-06-04T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n<path d=\"M30 80H110V140H190V80H270\"/>\n<path d=\"M110 80L124 92H134L148 110H158L172 128H180L190 140\" stroke=\"#8C6A7C\"/>\n</g>\n<text x=\"150\" y=\"38\" fill=\"#FCE4CF\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"middle\">Stairs: lift every bag</text>\n<g transform=\"translate(62 46)\" stroke=\"#FCE4CF\" stroke-width=\"3\" fill=\"none\">\n<circle cx=\"0\" cy=\"0\" r=\"6\"/><path d=\"M0 6V22L-7 33M0 22L7 33M0 11L14 18\"/><rect x=\"13\" y=\"18\" width=\"13\" height=\"16\" rx=\"2\"/>\n</g>\n<path d=\"M335 80H375L515 150H575L715 80H775\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\n<text x=\"555\" y=\"38\" fill=\"#D8C546\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"middle\">Ramps: just roll it</text>\n<g transform=\"translate(410 58) rotate(26.5)\" stroke=\"#FCE4CF\" stroke-width=\"3\" fill=\"none\">\n<circle cx=\"0\" cy=\"0\" r=\"6\"/><path d=\"M0 6V22L-7 34M0 22L7 34M0 11L18 20\"/><rect x=\"18\" y=\"17\" width=\"14\" height=\"17\" rx=\"2\"/><circle cx=\"21\" cy=\"37\" r=\"3\"/><circle cx=\"29\" cy=\"37\" r=\"3\"/>\n</g>\n<g stroke=\"#8C6A7C\" stroke-width=\"3\" fill=\"none\">\n<path d=\"M495 80H595M495 92H595M515 80V92M575 80V92\"/>\n<path d=\"M375 80H495M595 80H715\" stroke-dasharray=\"3 8\"/>\n<path d=\"M375 185H515M375 176V194M515 176V194\"/>\n</g>\n<text x=\"545\" y=\"115\" fill=\"#8C6A7C\" font-family=\"sans-serif\" font-size=\"16\" text-anchor=\"middle\">tracks</text>\n<text x=\"445\" y=\"217\" fill=\"#FCE4CF\" font-family=\"sans-serif\" font-size=\"18\" text-anchor=\"middle\">gentle = very long</text>\n<text x=\"400\" y=\"267\" fill=\"#8C6A7C\" font-family=\"sans-serif\" font-size=\"19\" text-anchor=\"middle\">The catch: space, cost, flooding</text>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Why don't railway stations have underground tunnels for getting across between platforms? They could have one lane going down and another coming up as ramps, with no stairs. That would make it much easier to carry luggage from one platform to another."
+  }
+ ]
+}

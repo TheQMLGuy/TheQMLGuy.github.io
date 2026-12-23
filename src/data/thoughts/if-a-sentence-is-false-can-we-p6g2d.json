@@ -1,0 +1,15 @@
+{
+ "id": "my02615p6g2d",
+ "slug": "if-a-sentence-is-false-can-we-p6g2d",
+ "title": "If a sentence is false, can we calculate how far it is from the truth?",
+ "section": "Thoughts",
+ "date": "2026-12-23T11:37:30.212Z",
+ "updated": "2026-12-23T11:37:30.212Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect x=\"0\" y=\"0\" width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<text x=\"40\" y=\"42\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#FCE4CF\">How far from true?</text>\n<ellipse cx=\"170\" cy=\"165\" rx=\"125\" ry=\"85\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\"/>\n<text x=\"170\" y=\"277\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#8C6A7C\" text-anchor=\"middle\">where it is true</text>\n<circle cx=\"130\" cy=\"135\" r=\"5\" fill=\"#FCE4CF\"/>\n<circle cx=\"180\" cy=\"195\" r=\"5\" fill=\"#FCE4CF\"/>\n<circle cx=\"230\" cy=\"165\" r=\"7\" fill=\"#FCE4CF\"/>\n<circle cx=\"450\" cy=\"165\" r=\"8\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<text x=\"450\" y=\"199\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\" text-anchor=\"middle\">nearly true</text>\n<circle cx=\"710\" cy=\"165\" r=\"8\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<text x=\"710\" y=\"199\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\" text-anchor=\"middle\">wildly false</text>\n<path d=\"M238 165 H440 M238 157 V173 M440 157 V173\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\"/>\n<text x=\"340\" y=\"148\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#D8C546\" text-anchor=\"middle\">distance = ?</text>\n<path d=\"M238 165 C300 75 620 65 704 154\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"7 7\"/>\n<path d=\"M704 154 L690 148 M704 154 L701 139\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\"/>\n<text x=\"500\" y=\"78\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#8C6A7C\" text-anchor=\"middle\">farther</text>\n<text x=\"580\" y=\"270\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#8C6A7C\" text-anchor=\"middle\">not just “wrong”</text>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "If a sentence is false, can we calculate how far it is from the truth? I want to know whether falsehood can be measured as a distance, so that a statement is not only marked wrong but also placed some amount away from being true."
+  }
+ ]
+}

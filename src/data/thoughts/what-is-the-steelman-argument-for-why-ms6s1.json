@@ -1,0 +1,15 @@
+{
+ "id": "mx8ogclx7ms6-s1",
+ "slug": "what-is-the-steelman-argument-for-why-ms6s1",
+ "title": "What is the steelman argument for why something exists?",
+ "section": "Thoughts",
+ "date": "2026-12-04T07:43:50.230Z",
+ "updated": "2026-12-04T14:11:45.575Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/><text x=\"400\" y=\"34\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#FCE4CF\">Why is there something?</text><g stroke=\"#8C6A7C\" stroke-width=\"2\" fill=\"none\"><circle cx=\"100\" cy=\"155\" r=\"54\" stroke-dasharray=\"7 7\"/><path d=\"M170 155H288\"/><path d=\"M276 147L290 155L276 163\"/></g><text x=\"100\" y=\"240\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#8C6A7C\">Nothing: just one</text><g fill=\"#FCE4CF\"><circle cx=\"360\" cy=\"90\" r=\"5\"/><circle cx=\"410\" cy=\"80\" r=\"8\"/><circle cx=\"455\" cy=\"105\" r=\"4\"/><circle cx=\"335\" cy=\"135\" r=\"7\"/><circle cx=\"390\" cy=\"130\" r=\"5\"/><circle cx=\"440\" cy=\"150\" r=\"9\"/><circle cx=\"480\" cy=\"145\" r=\"5\"/><circle cx=\"345\" cy=\"185\" r=\"4\"/><circle cx=\"395\" cy=\"175\" r=\"8\"/><circle cx=\"470\" cy=\"190\" r=\"7\"/><circle cx=\"370\" cy=\"217\" r=\"7\"/><circle cx=\"430\" cy=\"212\" r=\"5\"/></g><text x=\"408\" y=\"254\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">Somethings: countless ways</text><path d=\"M505 155H585\" stroke=\"#D8C546\" stroke-width=\"4\" fill=\"none\"/><path d=\"M572 145L588 155L572 165\" stroke=\"#D8C546\" stroke-width=\"4\" fill=\"none\"/><circle cx=\"665\" cy=\"155\" r=\"62\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\"/><text x=\"665\" y=\"151\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#D8C546\">Something</text><text x=\"665\" y=\"176\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#D8C546\">wins the odds</text><text x=\"665\" y=\"254\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#8C6A7C\">if all equally likely</text></svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "What is the steelman argument for why something exists?"
+  }
+ ]
+}

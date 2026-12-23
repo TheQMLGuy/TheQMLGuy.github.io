@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780552800204",
+ "slug": "a-wall-of-text-in-a-prompt-00204",
+ "title": "A wall of text in a prompt is a big problem for me.",
+ "section": "Neural Intelligence",
+ "date": "2026-06-04T00:00:00.000Z",
+ "updated": "2026-06-04T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#FCE4CF\">\n<text x=\"117\" y=\"40\" font-size=\"20\">Wall of text</text>\n<text x=\"200\" y=\"282\" font-size=\"18\" fill=\"#8C6A7C\">Key points missed</text>\n<text x=\"390\" y=\"134\" font-size=\"17\">Strip filler</text>\n<text x=\"555\" y=\"40\" font-size=\"20\">Key points only</text>\n<text x=\"620\" y=\"282\" font-size=\"18\">All points read</text>\n<text x=\"295\" y=\"162\" font-size=\"20\">AI</text>\n<text x=\"720\" y=\"162\" font-size=\"20\">AI</text>\n</g>\n<g stroke=\"#8C6A7C\" stroke-width=\"5\" stroke-linecap=\"round\" fill=\"none\">\n<path d=\"M32 64H200M32 76H194M32 88H202M32 100H72M134 100H198M32 112H201M32 124H190M32 136H202M32 148H196M32 160H104M168 160H200M32 172H192M32 184H202M32 196H197M32 208H201M32 220H52M116 220H194M32 232H202M32 244H156\"/>\n</g>\n<g stroke=\"#D8C546\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\"0.75\">\n<path d=\"M82 100H124M114 160H158M62 220H106\"/>\n</g>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\" stroke-linecap=\"round\">\n<path d=\"M212 155H236\" stroke-dasharray=\"4 7\"/>\n<path d=\"M240 148L254 162M254 148L240 162\"/>\n<circle cx=\"295\" cy=\"155\" r=\"32\"/>\n</g>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M346 155H432M420 144L433 155L420 166\"/>\n<circle cx=\"720\" cy=\"155\" r=\"36\"/>\n<path d=\"M626 100L678 138M626 155H674M626 210L678 172\" stroke-width=\"2.5\"/>\n<path d=\"M667 123L678 138L660 136M664 149L675 155L664 161M660 174L678 172L667 187\" stroke-width=\"2.5\"/>\n</g>\n<g fill=\"#D8C546\">\n<rect x=\"470\" y=\"93\" width=\"145\" height=\"14\" rx=\"7\"/>\n<rect x=\"470\" y=\"148\" width=\"145\" height=\"14\" rx=\"7\"/>\n<rect x=\"470\" y=\"203\" width=\"145\" height=\"14\" rx=\"7\"/>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "A wall of text in a prompt is a big problem for me. The AI ignores the key points I wanted to make, often overrules them, or maybe never reads them at all. I want to fight this by stripping out filler words, which would increase the signal the AI receives and give my important points a better chance of being followed."
+  }
+ ]
+}

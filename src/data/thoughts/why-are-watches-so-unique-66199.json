@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1781282466199",
+ "slug": "why-are-watches-so-unique-66199",
+ "title": "Why are watches so unique?",
+ "section": "Thoughts",
+ "date": "2026-06-12T00:00:00.000Z",
+ "updated": "2026-06-12T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect x=\"0\" y=\"0\" width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\" stroke-linecap=\"round\">\n<circle cx=\"180\" cy=\"145\" r=\"88\"/>\n<circle cx=\"180\" cy=\"145\" r=\"77\" stroke=\"#8C6A7C\" stroke-width=\"6\" stroke-dasharray=\"2 38.3\"/>\n<path d=\"M163 58 L167 38 H193 L197 58 M163 232 L167 252 H193 L197 232\"/>\n<path d=\"M180 145 L146 112 M180 145 L231 119\"/>\n<rect x=\"268\" y=\"138\" width=\"9\" height=\"14\" rx=\"2\"/>\n<circle cx=\"620\" cy=\"145\" r=\"88\" stroke=\"#8C6A7C\" stroke-dasharray=\"3 9\"/>\n<path d=\"M620 92 C595 115 588 150 602 172 C610 186 630 186 638 172 C652 150 645 115 620 92 Z\"/>\n</g>\n<path d=\"M282 145 H334 L344 145 L354 119 L368 171 L380 145 H420 L430 119 L444 171 L456 145 H532\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<circle cx=\"180\" cy=\"145\" r=\"6\" fill=\"#D8C546\"/>\n<circle cx=\"620\" cy=\"150\" r=\"9\" fill=\"#D8C546\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" font-size=\"18\" text-anchor=\"middle\">\n<text x=\"400\" y=\"92\" fill=\"#D8C546\" font-size=\"22\">The shared beat</text>\n<text x=\"180\" y=\"283\">Watch: counts time</text>\n<text x=\"620\" y=\"283\">Soul: feels time</text>\n<text x=\"400\" y=\"207\">tick ↔ heartbeat</text>\n<text x=\"400\" y=\"240\" fill=\"#8C6A7C\" font-size=\"16\">worn on the pulse</text>\n<text x=\"400\" y=\"38\" font-size=\"20\">Wound by hand, running down</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Why are watches so unique? I want to understand what makes them special, and the deep connection between time and the human soul."
+  }
+ ]
+}

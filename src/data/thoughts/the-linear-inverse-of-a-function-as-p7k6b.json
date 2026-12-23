@@ -1,0 +1,15 @@
+{
+ "id": "my02615p7k6b",
+ "slug": "the-linear-inverse-of-a-function-as-p7k6b",
+ "title": "The linear inverse of a function, as I have it, is an operator that…",
+ "section": "Thoughts",
+ "date": "2026-12-23T11:37:30.213Z",
+ "updated": "2026-12-23T11:37:30.213Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" text-anchor=\"middle\">\n<path d=\"M50 220 H230 M50 220 V70\" stroke=\"#8C6A7C\" stroke-width=\"2\" fill=\"none\"/>\n<path d=\"M58 200 C90 40 120 70 140 150 S190 230 222 80\" stroke=\"#FCE4CF\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/>\n<text x=\"140\" y=\"260\" font-size=\"20\" fill=\"#FCE4CF\">any nonlinear function</text>\n<path d=\"M254 145 H302\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<path d=\"M314 145 L300 137 V153 Z\" fill=\"#FCE4CF\"/>\n<rect x=\"324\" y=\"90\" width=\"152\" height=\"110\" rx=\"16\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\"/>\n<text x=\"400\" y=\"156\" font-size=\"24\" fill=\"#D8C546\">linear inverse</text>\n<text x=\"400\" y=\"232\" font-size=\"18\" fill=\"#8C6A7C\">an operator</text>\n<path d=\"M486 145 H534\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<path d=\"M546 145 L532 137 V153 Z\" fill=\"#FCE4CF\"/>\n<path d=\"M570 220 H750 M570 220 V70\" stroke=\"#8C6A7C\" stroke-width=\"2\" fill=\"none\"/>\n<path d=\"M578 204 L740 84\" stroke=\"#FCE4CF\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n<text x=\"660\" y=\"260\" font-size=\"20\" fill=\"#FCE4CF\">a linear function</text>\n<text x=\"400\" y=\"50\" font-size=\"18\" fill=\"#8C6A7C\">next: the theorem</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "The linear inverse of a function, as I have it, is an operator that takes any nonlinear function and turns it into a linear one. Next comes the theorem."
+  }
+ ]
+}

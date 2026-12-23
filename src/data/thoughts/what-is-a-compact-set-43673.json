@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1782488543673",
+ "slug": "what-is-a-compact-set-43673",
+ "title": "What is a compact set?",
+ "section": "Maths",
+ "date": "2026-06-26T00:00:00.000Z",
+ "updated": "2026-06-26T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"160\" y=\"36\" font-size=\"20\">Infinitely many open sets</text>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\">\n<circle cx=\"85\" cy=\"150\" r=\"40\"/>\n<circle cx=\"120\" cy=\"125\" r=\"44\"/>\n<circle cx=\"165\" cy=\"115\" r=\"42\"/>\n<circle cx=\"210\" cy=\"132\" r=\"45\"/>\n<circle cx=\"235\" cy=\"170\" r=\"39\"/>\n<circle cx=\"195\" cy=\"185\" r=\"44\"/>\n<circle cx=\"145\" cy=\"190\" r=\"41\"/>\n<circle cx=\"105\" cy=\"178\" r=\"36\"/>\n<circle cx=\"160\" cy=\"150\" r=\"33\"/>\n<circle cx=\"70\" cy=\"125\" r=\"22\"/>\n<circle cx=\"255\" cy=\"125\" r=\"18\"/>\n<circle cx=\"265\" cy=\"200\" r=\"11\"/>\n</g>\n<path d=\"M95 150 C95 105 150 100 190 118 C245 135 240 190 190 195 C140 205 95 190 95 150 Z\" fill=\"#D8C546\" fill-opacity=\"0.3\" stroke=\"#D8C546\" stroke-width=\"4\"/>\n<path d=\"M325 150 H465 M450 139 L467 150 L450 161\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<text x=\"395\" y=\"132\" font-size=\"18\">keep finitely many</text>\n<text x=\"640\" y=\"36\" font-size=\"20\">A few still cover it</text>\n<path d=\"M575 150 C575 105 630 100 670 118 C725 135 720 190 670 195 C620 205 575 190 575 150 Z\" fill=\"#D8C546\" fill-opacity=\"0.3\" stroke=\"#D8C546\" stroke-width=\"4\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n<circle cx=\"610\" cy=\"140\" r=\"55\"/>\n<circle cx=\"682\" cy=\"146\" r=\"55\"/>\n<circle cx=\"640\" cy=\"180\" r=\"50\"/>\n</g>\n<text x=\"160\" y=\"270\" font-size=\"20\" fill=\"#D8C546\">compact set</text>\n<text x=\"395\" y=\"185\" font-size=\"16\" fill=\"#8C6A7C\">infinite → finite</text>\n<text x=\"640\" y=\"270\" font-size=\"18\">in ℝⁿ: closed + bounded</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "What is a compact set? Intuitively it is closed and bounded, so nothing can escape to infinity or leak through an open boundary. Formally, every covering by open sets can be reduced to finitely many, which gives an infinite set of points a kind of finite essence. The open interval (0, 1) fails: the points 0.1, 0.01, 0.001 rush towards 0, which isn't in the set. The closed interval [0, 1] has 0 waiting. In infinite dimensions, though, closed and bounded is no longer enough."
+  }
+ ]
+}

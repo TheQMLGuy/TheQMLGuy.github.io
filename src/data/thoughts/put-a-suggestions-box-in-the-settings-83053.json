@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780682083053",
+ "slug": "put-a-suggestions-box-in-the-settings-83053",
+ "title": "Put a suggestions box in the settings bar itself, so it is easy to add…",
+ "section": "Software Eng.",
+ "date": "2026-06-05T00:00:00.000Z",
+ "updated": "2026-06-05T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<defs>\n<marker id=\"g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#D8C546\"/></marker>\n<marker id=\"m\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#8C6A7C\"/></marker>\n</defs>\n<text x=\"40\" y=\"38\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#8C6A7C\">Settings bar</text>\n<rect x=\"40\" y=\"50\" width=\"720\" height=\"64\" rx=\"14\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<g stroke=\"#8C6A7C\" stroke-width=\"2.5\" fill=\"none\">\n<circle cx=\"76\" cy=\"82\" r=\"11\"/>\n<circle cx=\"76\" cy=\"82\" r=\"3\"/>\n<path d=\"M112 74h40M112 82h40M112 90h40\"/>\n<rect x=\"176\" y=\"71\" width=\"44\" height=\"22\" rx=\"11\"/>\n<circle cx=\"187\" cy=\"82\" r=\"6\"/>\n</g>\n<rect x=\"420\" y=\"61\" width=\"322\" height=\"42\" rx=\"10\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\"/>\n<text x=\"436\" y=\"89\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#D8C546\">+ Add a suggestion…</text>\n<path d=\"M581 114V150H170V174\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\" marker-end=\"url(#g)\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n<rect x=\"80\" y=\"180\" width=\"180\" height=\"70\" rx=\"10\"/>\n<rect x=\"310\" y=\"180\" width=\"180\" height=\"70\" rx=\"10\"/>\n<rect x=\"540\" y=\"180\" width=\"180\" height=\"70\" rx=\"10\"/>\n<path d=\"M264 215H302\" marker-end=\"url(#g)\"/>\n<path d=\"M494 215H532\" marker-end=\"url(#g)\"/>\n</g>\n<g stroke=\"#8C6A7C\" stroke-width=\"3\" fill=\"none\">\n<path d=\"M104 200h132M104 215h100M104 230h118\"/>\n<path d=\"M572 215l12 12l22-24\" stroke=\"#FCE4CF\"/>\n<path d=\"M630 30\" />\n</g>\n<g font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"170\" y=\"278\">Collect ideas</text>\n<text x=\"400\" y=\"221\">Work on it</text>\n<text x=\"400\" y=\"278\">As we go</text>\n<text x=\"646\" y=\"221\">Done</text>\n</g>\n<path d=\"M630 254V264Q630 272 620 272H460\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"5 6\" marker-end=\"url(#m)\"/>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Put a suggestions box in the settings bar itself, so it is easy to add suggestions and work on them as we go."
+  }
+ ]
+}

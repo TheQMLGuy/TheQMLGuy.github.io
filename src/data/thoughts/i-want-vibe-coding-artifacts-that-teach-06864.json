@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780683806864",
+ "slug": "i-want-vibe-coding-artifacts-that-teach-06864",
+ "title": "I want vibe-coding artifacts that teach.",
+ "section": "Neural Intelligence",
+ "date": "2026-06-05T00:00:00.000Z",
+ "updated": "2026-06-05T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"90\" y=\"46\" font-size=\"20\">Vibe prompt</text>\n<path d=\"M35 115h110a12 12 0 0 1 12 12v40a12 12 0 0 1-12 12H80l-24 20v-20H35a12 12 0 0 1-12-12v-40a12 12 0 0 1 12-12z\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<path d=\"M45 137q12-12 24 0t24 0t24 0t20 0M45 157h70\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\"/>\n<path d=\"M168 147h42m-10-8l10 8l-10 8\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<text x=\"405\" y=\"46\" font-size=\"20\">Every version explains</text>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\">\n<rect x=\"222\" y=\"90\" width=\"100\" height=\"130\" rx=\"8\"/>\n<rect x=\"355\" y=\"80\" width=\"100\" height=\"150\" rx=\"8\"/>\n<rect x=\"488\" y=\"70\" width=\"100\" height=\"170\" rx=\"8\"/>\n<path d=\"M236 112h60M236 128h45M369 102h60M369 118h45M502 92h60M502 108h45\"/>\n<path d=\"M325 155h25m-8-6l8 6l-8 6M458 155h25m-8-6l8 6l-8 6\"/>\n</g>\n<g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"2.5\">\n<rect x=\"232\" y=\"145\" width=\"80\" height=\"60\" rx=\"6\"/>\n<rect x=\"365\" y=\"140\" width=\"80\" height=\"75\" rx=\"6\"/>\n<rect x=\"498\" y=\"135\" width=\"80\" height=\"90\" rx=\"6\"/>\n<path d=\"M242 163h38M252 176h48M242 189h30M375 158h50M385 172h35M385 186h45M375 200h25M508 153h40M518 168h48M518 183h35M518 198h45M508 213h30\"/>\n</g>\n<text x=\"272\" y=\"248\" font-size=\"16\">v1</text>\n<text x=\"405\" y=\"258\" font-size=\"16\">v2</text>\n<text x=\"538\" y=\"268\" font-size=\"16\">v3</text>\n<text x=\"330\" y=\"286\" font-size=\"18\" fill=\"#D8C546\">Code snapshot + why</text>\n<path d=\"M598 147h38m-10-8l10 8l-10 8\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<path d=\"M650 220v-35h40v-35h40v-35h40v105z\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<circle cx=\"750\" cy=\"82\" r=\"10\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<path d=\"M750 92v13m0 0l-8 10m8-10l8 10m-20-20l12 5l12-10\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<text x=\"710\" y=\"248\" font-size=\"18\">Real engineering</text>\n<text x=\"710\" y=\"270\" font-size=\"18\">understanding</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I want vibe-coding artifacts that teach. While the AI does the vibe coding and generates the artifact, every version should come with a detailed change log that explains all the changes and additions, with code snapshots showing them. The code would use small function workers, which helps teach engineering. The point is that even if we are vibe coding, we can still gain a deeper understanding of the software engineering world by following how each version was built."
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780732554239",
+ "slug": "most-of-the-time-the-absence-of-54239",
+ "title": "Most of the time, the absence of standardised transport fares badly…",
+ "section": "World",
+ "date": "2026-06-06T00:00:00.000Z",
+ "updated": "2026-06-06T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n  <rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n  <text x=\"200\" y=\"36\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#D8C546\">No standard fare</text>\n  <g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n    <path d=\"M70 160 Q200 0 330 160\"/>\n    <path d=\"M70 160 H330\"/>\n    <path d=\"M70 160 Q200 320 330 160\"/>\n  </g>\n  <circle cx=\"70\" cy=\"160\" r=\"10\" fill=\"#FCE4CF\"/>\n  <circle cx=\"330\" cy=\"160\" r=\"10\" fill=\"#FCE4CF\"/>\n  <g fill=\"#19050F\" stroke=\"#D8C546\" stroke-width=\"2.5\">\n    <rect x=\"155\" y=\"63\" width=\"90\" height=\"34\" rx=\"8\"/>\n    <rect x=\"155\" y=\"143\" width=\"90\" height=\"34\" rx=\"8\"/>\n    <rect x=\"155\" y=\"223\" width=\"90\" height=\"34\" rx=\"8\"/>\n  </g>\n  <g font-family=\"sans-serif\" font-size=\"20\" fill=\"#D8C546\" text-anchor=\"middle\">\n    <text x=\"200\" y=\"87\">₹300</text>\n    <text x=\"200\" y=\"167\">₹700</text>\n    <text x=\"200\" y=\"247\">₹1200</text>\n  </g>\n  <text x=\"200\" y=\"287\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#8C6A7C\">Same ride</text>\n  <path d=\"M352 160 H400 M390 151 L401 160 L390 169\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\"/>\n  <g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linecap=\"round\">\n    <circle cx=\"455\" cy=\"122\" r=\"18\"/>\n    <path d=\"M455 140 V190 M455 190 L437 224 M455 190 L473 224 M430 170 L455 153 L480 170\"/>\n    <rect x=\"480\" y=\"170\" width=\"24\" height=\"30\" rx=\"4\"/>\n  </g>\n  <text x=\"488\" y=\"112\" font-family=\"sans-serif\" font-size=\"24\" fill=\"#FCE4CF\">?</text>\n  <text x=\"458\" y=\"262\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">Tourist distrusts</text>\n  <path d=\"M528 160 H576 M566 151 L577 160 L566 169\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\"/>\n  <g fill=\"#8C6A7C\">\n    <rect x=\"605\" y=\"100\" width=\"30\" height=\"124\"/>\n    <rect x=\"650\" y=\"137\" width=\"30\" height=\"87\"/>\n    <rect x=\"695\" y=\"175\" width=\"30\" height=\"49\"/>\n  </g>\n  <path d=\"M598 224 H740\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n  <path d=\"M615 76 L720 148 M704 147 L721 149 L715 133\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n  <text x=\"668\" y=\"262\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">Goa tourism suffers</text>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Most of the time, the absence of standardised transport fares badly damages a place's tourism. Goa is one example."
+  }
+ ]
+}

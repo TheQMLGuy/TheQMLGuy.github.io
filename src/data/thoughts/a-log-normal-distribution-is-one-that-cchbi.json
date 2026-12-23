@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3cchbi",
+ "slug": "a-log-normal-distribution-is-one-that-cchbi",
+ "title": "A log-normal distribution is one that turns normal when you take its…",
+ "section": "Maths",
+ "date": "2026-05-13T00:00:00.000Z",
+ "updated": "2026-05-13T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n  <rect x=\"0\" y=\"0\" width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n\n  <g font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#FCE4CF\">\n    <text x=\"180\" y=\"38\" font-size=\"20\">Log-normal: long tail</text>\n    <text x=\"620\" y=\"38\" font-size=\"20\">Normal: symmetric bell</text>\n  </g>\n\n  <g stroke=\"#8C6A7C\" stroke-width=\"2\" fill=\"none\">\n    <path d=\"M40 188H330\"/>\n    <path d=\"M470 188H770\"/>\n    <path d=\"M620 68V188\" stroke-dasharray=\"4 5\"/>\n  </g>\n\n  <g stroke=\"#FCE4CF\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\">\n    <path d=\"M45 187C62 186 66 66 94 66C122 66 128 124 164 150C204 178 260 183 326 185\"/>\n    <path d=\"M480 186C555 184 570 68 620 68C670 68 685 184 760 186\"/>\n  </g>\n\n  <g stroke=\"#D8C546\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M345 125H450\"/>\n    <path d=\"M434 111L452 125L434 139\"/>\n  </g>\n  <text x=\"397\" y=\"103\" font-family=\"sans-serif\" font-size=\"24\" text-anchor=\"middle\" fill=\"#D8C546\">take log</text>\n\n  <g font-family=\"sans-serif\" text-anchor=\"middle\">\n    <text x=\"180\" y=\"232\" font-size=\"22\" fill=\"#FCE4CF\">×1.2 × 0.9 × 1.5</text>\n    <text x=\"620\" y=\"232\" font-size=\"22\" fill=\"#FCE4CF\">log 1.2 + log 0.9 + log 1.5</text>\n    <text x=\"180\" y=\"272\" font-size=\"18\" fill=\"#8C6A7C\">wealth, city sizes</text>\n    <text x=\"620\" y=\"272\" font-size=\"18\" fill=\"#8C6A7C\">many small sums → bell</text>\n  </g>\n\n  <g stroke=\"#8C6A7C\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M335 225H450\"/>\n    <path d=\"M440 217L451 225L440 233\"/>\n  </g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "A log-normal distribution is one that turns normal when you take its logarithm, and that shows how powerful the log is. It turns multiplication into addition, so a product of many small random factors becomes a sum, which the central limit theorem pulls into a bell curve. That is why things that grow multiplicatively, like wealth, city sizes or stock prices, end up skewed with a heavy right tail. Does taking the log lose information about the original multiplicative process, or only restate it in additive language?"
+  }
+ ]
+}

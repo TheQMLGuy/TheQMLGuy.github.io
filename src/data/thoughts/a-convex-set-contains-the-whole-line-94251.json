@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1782540194251",
+ "slug": "a-convex-set-contains-the-whole-line-94251",
+ "title": "A convex set contains the whole line segment between any two of its points.",
+ "section": "Maths",
+ "date": "2026-06-27T00:00:00.000Z",
+ "updated": "2026-06-27T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<line x1=\"400\" y1=\"25\" x2=\"400\" y2=\"215\" stroke=\"#8C6A7C\" stroke-width=\"1.5\" stroke-dasharray=\"5 6\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linejoin=\"round\">\n<circle cx=\"200\" cy=\"130\" r=\"80\"/>\n<path d=\"M620 45 C540 45 490 90 490 135 C490 185 540 220 620 220 C575 200 555 170 555 133 C555 95 575 65 620 45 Z\"/>\n</g>\n<line x1=\"145\" y1=\"100\" x2=\"255\" y2=\"165\" stroke=\"#D8C546\" stroke-width=\"5\"/>\n<g fill=\"#D8C546\">\n<circle cx=\"145\" cy=\"100\" r=\"7\"/><circle cx=\"255\" cy=\"165\" r=\"7\"/>\n<circle cx=\"590\" cy=\"58\" r=\"7\"/><circle cx=\"590\" cy=\"207\" r=\"7\"/>\n</g>\n<line x1=\"590\" y1=\"58\" x2=\"590\" y2=\"207\" stroke=\"#D8C546\" stroke-width=\"5\" stroke-dasharray=\"10 7\"/>\n<path d=\"M580 123 L600 143 M600 123 L580 143\" stroke=\"#FCE4CF\" stroke-width=\"4\"/>\n<g font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#FCE4CF\" font-size=\"20\">\n<text x=\"200\" y=\"245\">Convex: segment stays inside</text>\n<text x=\"600\" y=\"245\">Not convex: it escapes</text>\n<text x=\"400\" y=\"283\" fill=\"#8C6A7C\" font-size=\"18\">Convex optimisation: local minimum = global</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "A convex set contains the whole line segment between any two of its points. Algebraically, for x and y in the set, (1-t)x + ty is also inside for every t from 0 to 1. A circle, square or cube qualifies; a crescent or star doesn't. At a round table, the line of sight between two friends stays over the table, but between the ends of a C-shaped banquet table it crosses empty air. This helps optimisation: for a convex function on a convex set, any local minimum is global."
+  }
+ ]
+}

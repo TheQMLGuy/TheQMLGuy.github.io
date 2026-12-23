@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1779953058784",
+ "slug": "i-want-a-new-sign-in-system-58784",
+ "title": "I want a new sign-in system for companies whose databases are filled with bot accounts.",
+ "section": "raw ideas",
+ "date": "2026-05-28T00:00:00.000Z",
+ "updated": "2026-05-28T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n  <rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n  <g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linecap=\"round\">\n    <ellipse cx=\"75\" cy=\"85\" rx=\"30\" ry=\"38\"/>\n    <path d=\"M63 78h2M85 78h2M75 82v13h-5M64 106q11 7 22 0\"/>\n    <path d=\"M55 215v-12a20 24 0 0 1 40 0v18M64 228v-25a11 14 0 0 1 22 0v28M75 205v30M46 220v-17a29 34 0 0 1 58 0v10\"/>\n    <path d=\"M120 88C190 88 210 140 270 140M120 205C190 205 210 160 270 160\"/>\n    <path d=\"M258 132l14 8-13 9M259 151l13 9-14 8\"/>\n  </g>\n  <g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <circle cx=\"320\" cy=\"150\" r=\"27\"/>\n    <path d=\"M347 150h83M405 150v22M427 150v16\"/>\n  </g>\n  <path d=\"M450 150h50m-12-8l12 8-12 8\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n  <g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\">\n    <rect x=\"515\" y=\"105\" width=\"70\" height=\"100\" rx=\"5\"/>\n    <circle cx=\"571\" cy=\"157\" r=\"4\"/>\n  </g>\n  <line x1=\"610\" y1=\"35\" x2=\"610\" y2=\"265\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"6 7\"/>\n  <g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\">\n    <rect x=\"655\" y=\"62\" width=\"60\" height=\"48\" rx=\"10\"/>\n    <path d=\"M685 62V47M671 98h28\"/>\n    <circle cx=\"673\" cy=\"80\" r=\"4\"/>\n    <circle cx=\"697\" cy=\"80\" r=\"4\"/>\n  </g>\n  <path d=\"M640 45l90 80M730 45l-90 80\" stroke=\"#FCE4CF\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n  <g font-family=\"sans-serif\" font-size=\"17\" text-anchor=\"middle\" fill=\"#FCE4CF\">\n    <text x=\"75\" y=\"35\">Face</text>\n    <text x=\"75\" y=\"265\">Fingerprint</text>\n    <text x=\"370\" y=\"110\" fill=\"#D8C546\" font-size=\"21\">Unique key</text>\n    <text x=\"300\" y=\"240\" fill=\"#8C6A7C\">Biometrics never stored</text>\n    <text x=\"550\" y=\"235\">Sign in</text>\n    <text x=\"700\" y=\"155\">Bots kept out</text>\n    <text x=\"700\" y=\"225\" fill=\"#8C6A7C\">Right face,</text>\n    <text x=\"700\" y=\"250\" fill=\"#8C6A7C\">wrong finger: rejected</text>\n  </g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I want a new sign-in system for companies whose databases are filled with bot accounts. A person verifies with their face and thumbprint, and neither one is stored. It works like an encryption key: only that particular face and thumbprint together will produce that specific key, and an ID is created for them. Because face and thumbprint are independent of each other, they act as two-step verification. If someone uses the same face with a different fingerprint, the system throws an error."
+  }
+ ]
+}

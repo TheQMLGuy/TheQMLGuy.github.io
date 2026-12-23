@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp504vy4",
+ "slug": "if-group-theory-is-about-symmetry-it-04vy4",
+ "title": "If group theory is about symmetry, it might be very closely related to…",
+ "section": "Maths",
+ "date": "2026-05-14T00:00:00.000Z",
+ "updated": "2026-09-09T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/><g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\"><text x=\"140\" y=\"36\" font-size=\"18\">All DP states</text><g stroke=\"#FCE4CF\" stroke-width=\"2\" fill=\"none\"><g transform=\"translate(65,95)\"><circle r=\"24\"/><circle cy=\"-24\" r=\"7\" fill=\"#FCE4CF\"/></g><g transform=\"translate(140,95)\"><circle r=\"24\"/><circle cx=\"24\" r=\"7\" fill=\"#FCE4CF\"/></g><g transform=\"translate(215,95)\"><circle r=\"24\"/><circle cy=\"24\" r=\"7\" fill=\"#FCE4CF\"/></g><g transform=\"translate(65,165)\"><circle r=\"24\"/><circle cx=\"-24\" r=\"7\" fill=\"#FCE4CF\"/></g><g transform=\"translate(140,165)\"><circle r=\"24\"/><circle cy=\"-24\" r=\"7\" fill=\"#FCE4CF\"/><circle cy=\"24\" r=\"7\" fill=\"#FCE4CF\"/></g><g transform=\"translate(215,165)\"><circle r=\"24\"/><circle cx=\"-24\" r=\"7\" fill=\"#FCE4CF\"/><circle cx=\"24\" r=\"7\" fill=\"#FCE4CF\"/></g></g><text x=\"140\" y=\"232\" font-size=\"16\" fill=\"#8C6A7C\">rotations repeat work</text><path d=\"M275 130H505\" stroke=\"#D8C546\" stroke-width=\"4\" fill=\"none\"/><path d=\"M520 130L500 119V141Z\" fill=\"#D8C546\"/><g stroke=\"#8C6A7C\" stroke-width=\"2\" fill=\"none\"><path d=\"M370 112C370 70 425 70 425 108\"/><path d=\"M417 98L425 110L432 97\"/></g><text x=\"397\" y=\"62\" font-size=\"18\">symmetry group</text><text x=\"397\" y=\"166\" font-size=\"20\" fill=\"#D8C546\">Burnside's lemma</text><text x=\"397\" y=\"194\" font-size=\"16\" fill=\"#8C6A7C\">counts the orbits</text><text x=\"660\" y=\"36\" font-size=\"18\">One per orbit</text><g stroke=\"#D8C546\" stroke-width=\"3\" fill=\"none\"><g transform=\"translate(620,130)\"><circle r=\"30\"/><circle cy=\"-30\" r=\"8\" fill=\"#D8C546\"/></g><g transform=\"translate(710,130)\"><circle r=\"30\"/><circle cy=\"-30\" r=\"8\" fill=\"#D8C546\"/><circle cy=\"30\" r=\"8\" fill=\"#D8C546\"/></g></g><text x=\"660\" y=\"212\" font-size=\"20\">6 states → 2</text><text x=\"400\" y=\"272\" font-size=\"18\">Smaller table, if transitions respect symmetry</text></g></svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "If group theory is about symmetry, it might be very closely related to combinatorics and dynamic programming. When a group acts on colourings, tilings or words, equivalent configurations collapse into orbits, and Burnside's lemma counts them by averaging the fixed points of each group element. Dynamic programming reuses sub-solutions, so if states are symmetric, I could keep one representative per orbit and shrink a table of size 2^n. A thread worth pulling is combining Polya's cycle index with DP to count necklaces, bracelets or chemical isomers."
+  }
+ ]
+}

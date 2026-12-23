@@ -1,0 +1,15 @@
+{
+ "id": "my02615p41mo",
+ "slug": "what-was-charles-babbage-s-idea-of-p41mo",
+ "title": "What was Charles Babbage's idea of a computer, and how did it evolve over time?",
+ "section": "Thoughts",
+ "date": "2026-12-23T11:37:30.210Z",
+ "updated": "2026-12-23T11:37:30.210Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"400\" y=\"38\" font-size=\"22\" fill=\"#D8C546\">Same blueprint, faster switches</text>\n<g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"2.5\">\n<rect x=\"250\" y=\"62\" width=\"130\" height=\"50\" rx=\"8\"/><rect x=\"420\" y=\"62\" width=\"130\" height=\"50\" rx=\"8\"/>\n<path d=\"M382 78H416M408 72L417 78L408 84M418 98H384M392 92L383 98L392 104\"/>\n</g>\n<text x=\"315\" y=\"93\" font-size=\"18\">Memory</text><text x=\"485\" y=\"93\" font-size=\"18\">Processor</text>\n<path d=\"M30 190H770M758 182L772 190L758 198\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2.5\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n<circle cx=\"100\" cy=\"166\" r=\"22\"/><circle cx=\"100\" cy=\"166\" r=\"7\"/><path d=\"M100 136V144M100 188V196M70 166H78M122 166H130M79 145L85 151M115 181L121 187M121 145L115 151M85 181L79 187\"/>\n<circle cx=\"136\" cy=\"151\" r=\"12\"/><path d=\"M136 133V139M136 163V169M118 151H124M148 151H154\"/>\n<path d=\"M266 190V176M294 190V176M260 176H300M264 172L294 152\"/><circle cx=\"264\" cy=\"172\" r=\"4\"/><circle cx=\"298\" cy=\"172\" r=\"4\"/>\n<path d=\"M425 180V152C425 130 465 130 465 152V180ZM434 180V190M445 180V190M456 180V190M436 164L445 152L454 164\"/>\n<path d=\"M573 190V180M589 190V180M605 190V180\"/><rect x=\"564\" y=\"142\" width=\"50\" height=\"38\" rx=\"4\"/>\n<rect x=\"698\" y=\"142\" width=\"44\" height=\"44\" rx=\"4\"/><rect x=\"710\" y=\"154\" width=\"20\" height=\"20\"/><path d=\"M698 153H688M698 175H688M742 153H752M742 175H752\"/>\n</g>\n<g font-size=\"18\">\n<text x=\"110\" y=\"226\">Babbage's gears</text><text x=\"280\" y=\"226\">Relays</text><text x=\"445\" y=\"226\">Vacuum tubes</text><text x=\"589\" y=\"226\">Transistors</text><text x=\"720\" y=\"226\">Chips</text>\n</g>\n<g stroke=\"#8C6A7C\" stroke-width=\"2\" fill=\"none\">\n<path d=\"M40 244V252H190V244M230 244V252H330V244M380 244V252H760V244\"/>\n</g>\n<g font-size=\"16\" fill=\"#8C6A7C\"><text x=\"115\" y=\"278\">1830s: mechanical</text><text x=\"280\" y=\"278\">electromechanical</text><text x=\"570\" y=\"278\">electronic: 1940s on</text></g>\n</g></svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "What was Charles Babbage's idea of a computer, and how did it evolve over time? In particular, how did we go from mechanical computers to electronic ones?"
+  }
+ ]
+}

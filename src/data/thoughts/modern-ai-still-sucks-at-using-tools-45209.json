@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780581945209",
+ "slug": "modern-ai-still-sucks-at-using-tools-45209",
+ "title": "Modern AI still sucks at using tools.",
+ "section": "Neural Intelligence",
+ "date": "2026-06-04T00:00:00.000Z",
+ "updated": "2026-06-04T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n  <rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n\n  <rect x=\"30\" y=\"105\" width=\"150\" height=\"70\" rx=\"12\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n  <text x=\"105\" y=\"147\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#FCE4CF\" text-anchor=\"middle\">Question</text>\n\n  <path d=\"M180 140 H300\" stroke=\"#FCE4CF\" stroke-width=\"2.5\" fill=\"none\"/>\n  <path d=\"M300 140 l-12 -7 v14 z\" fill=\"#FCE4CF\"/>\n\n  <rect x=\"305\" y=\"95\" width=\"160\" height=\"90\" rx=\"18\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n  <text x=\"385\" y=\"147\" font-family=\"sans-serif\" font-size=\"24\" fill=\"#FCE4CF\" text-anchor=\"middle\">AI</text>\n\n  <path d=\"M465 140 H600\" stroke=\"#FCE4CF\" stroke-width=\"2.5\" fill=\"none\"/>\n  <path d=\"M600 140 l-12 -7 v14 z\" fill=\"#FCE4CF\"/>\n\n  <rect x=\"605\" y=\"105\" width=\"165\" height=\"70\" rx=\"12\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n  <text x=\"687\" y=\"147\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#FCE4CF\" text-anchor=\"middle\">Stale answer</text>\n\n  <path d=\"M385 185 V232 H505\" stroke=\"#8C6A7C\" stroke-width=\"2.5\" stroke-dasharray=\"7 7\" fill=\"none\"/>\n  <path d=\"M439 221 l22 22 M461 221 l-22 22\" stroke=\"#FCE4CF\" stroke-width=\"3.5\"/>\n\n  <circle cx=\"555\" cy=\"232\" r=\"42\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\"/>\n  <path d=\"M555 232 V204 M555 232 L576 242\" stroke=\"#D8C546\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\"/>\n  <circle cx=\"555\" cy=\"232\" r=\"4\" fill=\"#D8C546\"/>\n\n  <text x=\"615\" y=\"240\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#D8C546\">Current time</text>\n  <text x=\"450\" y=\"272\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#8C6A7C\" text-anchor=\"middle\">Never checked</text>\n  <text x=\"400\" y=\"48\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#FCE4CF\" text-anchor=\"middle\">Tool right there, unused</text>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Modern AI still sucks at using tools. It can't grasp something as basic as fetching the current time before it responds, or checking what is true right now before giving an answer."
+  }
+ ]
+}

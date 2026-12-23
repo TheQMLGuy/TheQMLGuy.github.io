@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1779821271801",
+ "slug": "inspiration-is-a-big-part-of-creativity-71801",
+ "title": "Inspiration is a big part of creativity.",
+ "section": "Philosophy",
+ "date": "2026-05-26T00:00:00.000Z",
+ "updated": "2026-05-26T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\">\n<rect x=\"60\" y=\"60\" width=\"200\" height=\"180\" rx=\"8\"/>\n<path d=\"M85 100H235M85 135H235M85 170H235M85 205H235\" stroke-dasharray=\"3 8\"/>\n</g>\n<path d=\"M290 150H505\" stroke=\"#FCE4CF\" stroke-width=\"2.5\" fill=\"none\"/>\n<path d=\"M505 150L491 142M505 150L491 158\" stroke=\"#FCE4CF\" stroke-width=\"2.5\" fill=\"none\"/>\n<g stroke=\"#D8C546\" stroke-width=\"3\" stroke-linecap=\"round\">\n<circle cx=\"392\" cy=\"90\" r=\"9\" fill=\"#D8C546\"/>\n<path d=\"M392 68V56M392 112V124M370 90H358M414 90H426M377 75L368 66M407 75L416 66M377 105L368 114M407 105L416 114\" fill=\"none\"/>\n<path d=\"M400 120L422 144\" stroke-dasharray=\"2 7\" fill=\"none\"/>\n</g>\n<rect x=\"540\" y=\"60\" width=\"200\" height=\"180\" rx=\"8\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\" stroke-linecap=\"round\">\n<path d=\"M565 210C590 160 620 215 645 170S690 120 715 90\"/>\n<path d=\"M645 170C625 140 600 135 585 105\"/>\n<path d=\"M666 148C690 165 710 160 722 185\"/>\n</g>\n<g fill=\"#FCE4CF\">\n<circle cx=\"585\" cy=\"105\" r=\"6\"/>\n<circle cx=\"715\" cy=\"90\" r=\"6\"/>\n<circle cx=\"722\" cy=\"185\" r=\"6\"/>\n</g>\n<circle cx=\"645\" cy=\"170\" r=\"8\" fill=\"#D8C546\"/>\n<g font-family=\"sans-serif\" font-size=\"18\" text-anchor=\"middle\">\n<text x=\"160\" y=\"270\" fill=\"#8C6A7C\">Blank page</text>\n<text x=\"392\" y=\"36\" fill=\"#D8C546\">A flicker from outside</text>\n<text x=\"640\" y=\"270\" fill=\"#FCE4CF\">Page comes alive</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Inspiration is a big part of creativity. Even a flicker of it from outside can make a blank page suddenly feel alive."
+  }
+ ]
+}

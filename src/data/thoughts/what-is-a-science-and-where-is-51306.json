@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1782281951306",
+ "slug": "what-is-a-science-and-where-is-51306",
+ "title": "What is a science, and where is the boundary with pseudoscience?",
+ "section": "Thoughts",
+ "date": "2026-06-24T00:00:00.000Z",
+ "updated": "2026-06-24T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<circle cx=\"90\" cy=\"135\" r=\"38\"/>\n<path d=\"M132 135H188M178 127L188 135L178 143\"/>\n<path d=\"M350 135H386M376 127L386 135L376 143\"/>\n</g>\n<path d=\"M270 70L340 135L270 200L200 135Z\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\n<g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"5\" stroke-linecap=\"round\">\n<path d=\"M258 123L282 147M282 123L258 147\"/>\n</g>\n<path d=\"M270 66C270 20 90 25 90 89M82 78L90 91L99 79\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<path d=\"M430 35V265\" stroke=\"#8C6A7C\" stroke-width=\"3\" stroke-dasharray=\"8 9\"/>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<circle cx=\"600\" cy=\"140\" r=\"38\"/>\n<path d=\"M600 68C665 68 690 105 680 145C668 215 565 235 525 180C490 130 525 72 590 68M579 59L592 68L580 78\"/>\n<path d=\"M735 90L680 120M735 190L680 160\"/>\n<path d=\"M692 103L678 121L701 123M701 157L678 159L692 177\"/>\n</g>\n<g font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"90\" y=\"141\">Claim</text>\n<text x=\"270\" y=\"232\" fill=\"#D8C546\">Try to disprove it</text>\n<text x=\"180\" y=\"30\">Fails? Revise</text>\n<text x=\"270\" y=\"270\" font-size=\"22\">Science</text>\n<text x=\"600\" y=\"146\" fill=\"#8C6A7C\">Belief</text>\n<text x=\"735\" y=\"75\" fill=\"#8C6A7C\">Evidence</text>\n<text x=\"600\" y=\"270\" font-size=\"22\">Pseudoscience</text>\n<text x=\"600\" y=\"40\" fill=\"#8C6A7C\">Nothing changes it</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "What is a science, and where is the boundary with pseudoscience? I see science less as the facts in textbooks and more as a practice of trying to prove yourself wrong. If no evidence could make you abandon a hypothesis, you are practicing conviction. Noticing that plants seem to grow better near a window is only an observation. It becomes science when you isolate variables, asking whether it's the light, temperature or humidity, set up a control group, and test whether the effect reliably follows."
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1784480423142",
+ "slug": "i-want-an-ai-that-excels-at-23142",
+ "title": "I want an AI that excels at recognising key words while using minimal resources.",
+ "section": "Neural Intelligence",
+ "date": "2026-07-19T00:00:00.000Z",
+ "updated": "2026-07-30T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g stroke=\"#8C6A7C\" stroke-width=\"6\" stroke-linecap=\"round\">\n<path d=\"M40 82H100M112 82H150M162 82H214M40 110H74M86 110H146M158 110H214M40 138H96M162 138H214M40 166H58M70 166H134M146 166H214M40 194H110M122 194H170M182 194H214M40 222H82M94 222H160\"/>\n</g>\n<path d=\"M108 138H150\" stroke=\"#D8C546\" stroke-width=\"10\" stroke-linecap=\"round\"/>\n<text x=\"127\" y=\"50\" fill=\"#FCE4CF\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"middle\">Stream of words</text>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M236 150H312M300 140L314 150L300 160\"/>\n<path d=\"M330 80L470 135V165L330 220Z\"/>\n<path d=\"M486 150H570M558 140L572 150L558 160\"/>\n</g>\n<text x=\"380\" y=\"157\" fill=\"#FCE4CF\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"middle\">Tiny AI</text>\n<text x=\"400\" y=\"50\" fill=\"#FCE4CF\" font-family=\"sans-serif\" font-size=\"18\" text-anchor=\"middle\">Filters out the rest</text>\n<rect x=\"590\" y=\"122\" width=\"170\" height=\"56\" rx=\"28\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\"/>\n<text x=\"675\" y=\"157\" fill=\"#D8C546\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"middle\">Keyword!</text>\n<text x=\"675\" y=\"100\" fill=\"#FCE4CF\" font-family=\"sans-serif\" font-size=\"18\" text-anchor=\"middle\">Precise hit</text>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\">\n<rect x=\"330\" y=\"246\" width=\"140\" height=\"22\" rx=\"6\"/>\n<path d=\"M474 252V262\"/>\n</g>\n<rect x=\"335\" y=\"251\" width=\"16\" height=\"12\" rx=\"2\" fill=\"#FCE4CF\"/>\n<text x=\"486\" y=\"263\" fill=\"#FCE4CF\" font-family=\"sans-serif\" font-size=\"18\">Minimal power</text>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I want an AI that excels at recognising key words while using minimal resources."
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780662763564",
+ "slug": "why-is-cold-generally-more-valuable-and-63564",
+ "title": "Why is cold generally more valuable and costly than heat, from data centres to qubits?",
+ "section": "raw ideas",
+ "date": "2026-06-05T00:00:00.000Z",
+ "updated": "2026-06-05T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect x=\"0\" y=\"0\" width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"190\" y=\"38\" font-size=\"22\">Heating: one-way, easy</text>\n<text x=\"590\" y=\"38\" font-size=\"22\">Cooling: pump uphill</text>\n</g>\n<line x1=\"380\" y1=\"30\" x2=\"380\" y2=\"270\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"4 8\"/>\n\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M45 150H135\"/>\n<path d=\"M122 139L137 150L122 161\"/>\n<rect x=\"145\" y=\"105\" width=\"90\" height=\"90\" rx=\"10\"/>\n<path d=\"M245 125q18 -14 36 0t36 0M245 150q18 -14 36 0t36 0M245 175q18 -14 36 0t36 0\"/>\n<path d=\"M310 116L322 125L309 132M310 141L322 150L309 157M310 166L322 175L309 182\"/>\n</g>\n<g font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"80\" y=\"135\">Work</text>\n<text x=\"190\" y=\"156\">Heat</text>\n<text x=\"190\" y=\"235\">All work becomes heat</text>\n</g>\n\n<rect x=\"420\" y=\"100\" width=\"90\" height=\"100\" rx=\"10\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<circle cx=\"600\" cy=\"150\" r=\"34\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"5\"/>\n<path d=\"M587 162L600 134L613 162\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M510 150H560M548 141L562 150L548 159\"/>\n<path d=\"M636 150H720M706 138L722 150L706 162\" stroke-width=\"8\"/>\n<path d=\"M600 236V192M591 204L600 190L609 204\"/>\n</g>\n<g font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"465\" y=\"156\">Cold</text>\n<text x=\"700\" y=\"120\">More heat out</text>\n<text x=\"600\" y=\"262\" fill=\"#D8C546\">Paid work</text>\n</g>\n<text x=\"465\" y=\"232\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#8C6A7C\" text-anchor=\"middle\">Colder = costlier</text>\n<path d=\"M420 100q-14 -20 8 -36M465 98V66M510 100q14 -20 -8 -36\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\" opacity=\"0\"/>\n<path d=\"M392 120H414M404 113L415 120L404 127M392 180H414M404 173L415 180L404 187\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\"/>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Why is cold generally more valuable and costly than heat, from data centres to qubits? Put another way, why is creating cold so much harder than creating heat?"
+  }
+ ]
+}

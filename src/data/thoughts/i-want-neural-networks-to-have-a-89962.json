@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780656689962",
+ "slug": "i-want-neural-networks-to-have-a-89962",
+ "title": "I want neural networks to have a dedicated section for facts and rules,…",
+ "section": "Neural Intelligence",
+ "date": "2026-06-05T00:00:00.000Z",
+ "updated": "2026-06-06T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/><g font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#FCE4CF\"><rect x=\"60\" y=\"80\" width=\"220\" height=\"150\" rx=\"75\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/><path d=\"M100 160 C120 120 140 120 160 155 S200 190 220 150 S240 135 245 150\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2.5\"/><text x=\"170\" y=\"262\" font-size=\"20\">Generative reasoning</text><rect x=\"520\" y=\"80\" width=\"220\" height=\"150\" rx=\"6\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\"/><path d=\"M548 118H712M548 155H712M548 192H712\" stroke=\"#D8C546\" stroke-width=\"3\"/><g fill=\"#D8C546\"><circle cx=\"560\" cy=\"103\" r=\"5\"/><circle cx=\"560\" cy=\"140\" r=\"5\"/><circle cx=\"560\" cy=\"177\" r=\"5\"/></g><path d=\"M576 103H690M576 140H670M576 177H700\" stroke=\"#8C6A7C\" stroke-width=\"3\"/><text x=\"630\" y=\"262\" font-size=\"20\" fill=\"#D8C546\">Stable facts &amp; rules</text><path d=\"M292 120H506\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/><path d=\"M506 120l-13-7v14z\"/><text x=\"400\" y=\"106\" font-size=\"17\">proposes claim</text><path d=\"M508 190H296\" stroke=\"#D8C546\" stroke-width=\"4\"/><path d=\"M294 190l15-9v18z\" fill=\"#D8C546\"/><path d=\"M391 181l18 18M409 181l-18 18\" stroke=\"#FCE4CF\" stroke-width=\"3.5\"/><text x=\"400\" y=\"224\" font-size=\"17\" fill=\"#D8C546\">rule violated: push back</text><path d=\"M630 46V72\" stroke=\"#8C6A7C\" stroke-width=\"2.5\" stroke-dasharray=\"6 5\"/><path d=\"M630 78l-7-12h14z\" fill=\"#8C6A7C\"/><text x=\"630\" y=\"34\" font-size=\"20\">Who may update?</text></g></svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I want neural networks to have a dedicated section for facts and rules, inside the architecture itself. Think of it as a partner that excels at remembering: a 'Clerk' holding facts while an 'Orator' does the reasoning, and the two converse. The Orator proposes a direction and the Clerk pushes back: 'You're suggesting X, but Rule Y forbids that here.' In a shared latent space they could develop a high-bandwidth shorthand. The open problem is updates: when a rule changes, can the Orator convince the Clerk, or must a third supervisory process audit them?"
+  }
+ ]
+}

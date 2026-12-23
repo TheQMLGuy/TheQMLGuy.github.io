@@ -1,0 +1,15 @@
+{
+ "id": "mwvxm4rmgh7g",
+ "slug": "1-unit-10-db-or-10-units-mgh7g",
+ "title": "1 unit = +10 dB, or *10 units: adding 10 dB on one scale corresponds to…",
+ "section": "Thoughts",
+ "date": "2026-11-25T09:39:16.258Z",
+ "updated": "2026-11-25T09:39:38.009Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<text x=\"400\" y=\"42\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#FCE4CF\">1 unit = +10 dB</text>\n<g stroke=\"#8C6A7C\" stroke-width=\"2\" fill=\"none\">\n<path d=\"M80 240H730\"/>\n</g>\n<g fill=\"#FCE4CF\">\n<rect x=\"140\" y=\"234\" width=\"50\" height=\"6\"/>\n<rect x=\"290\" y=\"222\" width=\"50\" height=\"18\"/>\n<rect x=\"440\" y=\"186\" width=\"50\" height=\"54\"/>\n</g>\n<rect x=\"590\" y=\"78\" width=\"50\" height=\"162\" fill=\"#D8C546\"/>\n<g stroke=\"#8C6A7C\" stroke-width=\"2\" fill=\"none\">\n<path d=\"M172 222Q235 180 305 210M322 210Q385 150 455 174M472 174Q535 60 605 68\"/>\n<path d=\"M295 204L305 210L305 198M445 167L455 174L456 162M594 60L605 68L592 72\"/>\n</g>\n<g font-family=\"sans-serif\" font-size=\"18\" text-anchor=\"middle\" fill=\"#FCE4CF\">\n<text x=\"165\" y=\"266\">0 units</text>\n<text x=\"315\" y=\"266\">1 unit</text>\n<text x=\"465\" y=\"266\">2 units</text>\n<text x=\"615\" y=\"266\" fill=\"#D8C546\">3 units</text>\n<text x=\"238\" y=\"172\">+10 dB</text>\n<text x=\"385\" y=\"135\">+10 dB</text>\n<text x=\"530\" y=\"72\" fill=\"#D8C546\">×10 each step</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "1 unit = +10 dB, or *10 units: adding 10 dB on one scale corresponds to multiplying the units by 10."
+  }
+ ]
+}

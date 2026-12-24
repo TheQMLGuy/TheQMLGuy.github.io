@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1779947548315",
+ "slug": "how-does-the-gating-mechanism-in-mixture-48315",
+ "title": "How does the gating mechanism in Mixture of Experts models decide which…",
+ "section": "Neural Intelligence",
+ "date": "2026-05-28T00:00:00.000Z",
+ "updated": "2026-05-28T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" font-size=\"17\" fill=\"#FCE4CF\">\n<text x=\"30\" y=\"128\">Input token</text>\n<rect x=\"45\" y=\"140\" width=\"70\" height=\"34\" rx=\"8\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\"/>\n<path d=\"M115 157H202M193 151L203 157L193 163\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\"/>\n<path d=\"M210 157L260 107L310 157L260 207Z\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\"/>\n<text x=\"260\" y=\"163\" text-anchor=\"middle\" fill=\"#D8C546\" font-size=\"18\">Gate</text>\n<text x=\"260\" y=\"238\" text-anchor=\"middle\" fill=\"#D8C546\">Scores every expert</text>\n\n<g fill=\"none\">\n<path d=\"M310 157C380 157 390 55 490 55\" stroke=\"#D8C546\" stroke-width=\"8\"/>\n<path d=\"M310 157C390 157 400 125 490 125\" stroke=\"#D8C546\" stroke-width=\"4\"/>\n<path d=\"M310 157C390 157 400 195 490 195M310 157C380 157 390 265 490 265\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"5 6\"/>\n</g>\n<text x=\"387\" y=\"62\" fill=\"#D8C546\">0.7</text>\n<text x=\"432\" y=\"115\" fill=\"#D8C546\">0.3</text>\n\n<g stroke-width=\"2\" fill=\"none\">\n<g stroke=\"#FCE4CF\"><rect x=\"490\" y=\"33\" width=\"110\" height=\"44\" rx=\"8\"/><rect x=\"490\" y=\"103\" width=\"110\" height=\"44\" rx=\"8\"/></g>\n<g stroke=\"#8C6A7C\"><rect x=\"490\" y=\"173\" width=\"110\" height=\"44\" rx=\"8\"/><rect x=\"490\" y=\"243\" width=\"110\" height=\"44\" rx=\"8\"/></g>\n</g>\n<g text-anchor=\"middle\">\n<text x=\"545\" y=\"61\">Expert A</text>\n<text x=\"545\" y=\"131\">Expert B</text>\n<g fill=\"#8C6A7C\"><text x=\"545\" y=\"201\">Expert C</text><text x=\"545\" y=\"271\">Expert D</text></g>\n</g>\n\n<path d=\"M600 55C650 55 650 90 688 90M600 125C650 125 650 90 688 90\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\"/>\n<circle cx=\"710\" cy=\"90\" r=\"22\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\"/>\n<text x=\"710\" y=\"97\" text-anchor=\"middle\" font-size=\"22\">Σ</text>\n<text x=\"710\" y=\"140\" text-anchor=\"middle\">Weighted mix</text>\n<text x=\"630\" y=\"240\" fill=\"#8C6A7C\">Skipped (top-2)</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "How does the gating mechanism in Mixture of Experts models decide which specialised sub-network should handle each task?"
+  }
+ ]
+}

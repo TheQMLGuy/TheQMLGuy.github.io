@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp9q63ho",
+ "slug": "what-makes-humans-lie-and-is-it-q63ho",
+ "title": "What makes humans lie, and is it uncommon in other species?",
+ "section": "general scenarios",
+ "date": "2026-05-17T00:00:00.000Z",
+ "updated": "2026-05-18T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<circle cx=\"90\" cy=\"135\" r=\"30\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<path d=\"M50 225 Q90 150 130 225\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<text x=\"90\" y=\"260\" font-size=\"18\">Theory of mind</text>\n<path d=\"M135 150 H205\" stroke=\"#FCE4CF\" stroke-width=\"3\" fill=\"none\"/>\n<path d=\"M205 142 L220 150 L205 158 Z\"/>\n<circle cx=\"300\" cy=\"150\" r=\"72\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\"/>\n<text x=\"300\" y=\"145\" font-size=\"18\">Deceive</text>\n<text x=\"300\" y=\"172\" font-size=\"16\" fill=\"#8C6A7C\">here and now</text>\n<text x=\"300\" y=\"260\" font-size=\"16\" fill=\"#8C6A7C\">crows, cuttlefish, primates</text>\n<path d=\"M380 150 H450\" stroke=\"#D8C546\" stroke-width=\"3\" fill=\"none\"/>\n<path d=\"M450 142 L465 150 L450 158 Z\" fill=\"#D8C546\"/>\n<text x=\"422\" y=\"132\" font-size=\"18\" fill=\"#D8C546\">+ language</text>\n<path d=\"M500 70 H730 Q750 70 750 90 V190 Q750 210 730 210 H560 L520 240 L530 210 H500 Q480 210 480 190 V90 Q480 70 500 70 Z\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\"/>\n<text x=\"615\" y=\"120\" font-size=\"22\" fill=\"#D8C546\">Only humans lie</text>\n<text x=\"615\" y=\"160\" font-size=\"18\">about the abstract</text>\n<text x=\"615\" y=\"190\" font-size=\"18\">and the future</text>\n<text x=\"640\" y=\"260\" font-size=\"16\" fill=\"#8C6A7C\">fits intelligence, ≠ measure</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "What makes humans lie, and is it uncommon in other species? Deception is not unique to us: crows, cuttlefish, primates and even some insects misdirect, through camouflage or false alarm calls. What sets human lies apart is language, which lets us fabricate claims about abstract or future things, like \"I'll be there tomorrow.\" Lying also weighs personal payoff, such as avoiding a penalty, against the group cost of lost trust and the risk of being caught. It needs theory of mind, so it fits with intelligence without measuring it."
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "my02615p3u2t",
+ "slug": "i-want-to-study-the-complexity-that-p3u2t",
+ "title": "I want to study the complexity that emerges from axioms.",
+ "section": "Thoughts",
+ "date": "2026-12-23T11:37:30.209Z",
+ "updated": "2026-12-23T11:37:30.209Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"95\" y=\"42\" font-size=\"20\">Random axioms</text>\n<text x=\"335\" y=\"42\" font-size=\"20\">Logic</text>\n<text x=\"630\" y=\"42\" font-size=\"20\">Emerging world</text>\n</g>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n<rect x=\"55\" y=\"80\" width=\"42\" height=\"42\" rx=\"6\" transform=\"rotate(-12 76 101)\"/>\n<circle cx=\"125\" cy=\"155\" r=\"22\"/>\n<path d=\"M72 188 L97 232 L47 232 Z\"/>\n<path d=\"M165 155 H250 M237 147 L251 155 L237 163\"/>\n<path d=\"M405 155 H455 M442 147 L456 155 L442 163\"/>\n</g>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\">\n<circle cx=\"335\" cy=\"155\" r=\"60\" stroke-dasharray=\"6 7\"/>\n<path d=\"M310 125 L335 155 L360 125 M335 155 V190\"/>\n<path d=\"M480 155 L535 105 M480 155 L535 205 M535 105 L600 80 M535 105 L600 135 M535 205 L600 180 M535 205 L600 232 M600 80 L675 105 M600 135 L675 105 M600 135 L675 175 M600 180 L675 175 M600 232 L675 215 M675 105 L740 145 M675 175 L740 145 M675 215 L740 145 M675 105 L735 80 M675 215 L740 230\"/>\n</g>\n<g fill=\"#FCE4CF\">\n<circle cx=\"310\" cy=\"125\" r=\"6\"/><circle cx=\"360\" cy=\"125\" r=\"6\"/><circle cx=\"335\" cy=\"155\" r=\"6\"/><circle cx=\"335\" cy=\"190\" r=\"6\"/>\n<circle cx=\"480\" cy=\"155\" r=\"9\"/><circle cx=\"535\" cy=\"105\" r=\"7\"/><circle cx=\"535\" cy=\"205\" r=\"7\"/><circle cx=\"600\" cy=\"80\" r=\"6\"/><circle cx=\"600\" cy=\"135\" r=\"6\"/><circle cx=\"600\" cy=\"180\" r=\"6\"/><circle cx=\"600\" cy=\"232\" r=\"6\"/><circle cx=\"675\" cy=\"105\" r=\"6\"/><circle cx=\"675\" cy=\"175\" r=\"6\"/><circle cx=\"675\" cy=\"215\" r=\"6\"/><circle cx=\"735\" cy=\"80\" r=\"5\"/><circle cx=\"740\" cy=\"230\" r=\"5\"/>\n</g>\n<circle cx=\"740\" cy=\"145\" r=\"12\" fill=\"#D8C546\"/>\n<circle cx=\"740\" cy=\"145\" r=\"22\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"2\"/>\n<g font-family=\"sans-serif\" font-size=\"17\" text-anchor=\"middle\">\n<text x=\"335\" y=\"248\" fill=\"#8C6A7C\">derive, step by step</text>\n<text x=\"697\" y=\"272\" fill=\"#D8C546\">surprise to observe</text>\n<text x=\"95\" y=\"272\" fill=\"#8C6A7C\">simple seeds</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I want to study the complexity that emerges from axioms. The idea is to take random axioms, then use logic to build a world on top of them and observe what comes out of it. I want to play this out with Claude."
+  }
+ ]
+}

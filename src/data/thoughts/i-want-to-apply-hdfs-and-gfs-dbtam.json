@@ -1,0 +1,15 @@
+{
+ "id": "ember-spark-mq2a9xqd-btam",
+ "slug": "i-want-to-apply-hdfs-and-gfs-dbtam",
+ "title": "I want to apply HDFS and GFS principles to RAG and context engineering.",
+ "section": "Neural Intelligence",
+ "date": "2026-06-07T00:00:00.000Z",
+ "updated": "2026-06-07T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" font-size=\"17\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"130\" y=\"36\" font-size=\"19\">Files on disk</text>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\">\n<rect x=\"50\" y=\"62\" width=\"70\" height=\"46\" rx=\"6\"/>\n<rect x=\"140\" y=\"62\" width=\"70\" height=\"46\" rx=\"6\"/>\n<rect x=\"50\" y=\"124\" width=\"70\" height=\"46\" rx=\"6\"/>\n<rect x=\"140\" y=\"124\" width=\"70\" height=\"46\" rx=\"6\"/>\n<path d=\"M62 76h46M62 90h32M152 76h46M152 90h32M62 138h46M62 152h32M152 138h46M152 152h32\"/>\n</g>\n<text x=\"130\" y=\"202\" fill=\"#8C6A7C\">HDFS / GFS chunks</text>\n<path d=\"M232 116H292M280 107l13 9-13 9\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<text x=\"540\" y=\"36\" font-size=\"19\" fill=\"#D8C546\">Context stays hot</text>\n<rect x=\"310\" y=\"56\" width=\"460\" height=\"128\" rx=\"14\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n<rect x=\"334\" y=\"96\" width=\"86\" height=\"48\" rx=\"8\"/>\n<rect x=\"497\" y=\"96\" width=\"86\" height=\"48\" rx=\"8\"/>\n<rect x=\"660\" y=\"96\" width=\"86\" height=\"48\" rx=\"8\"/>\n<path d=\"M424 120H491M480 112l12 8-12 8M587 120H654M643 112l12 8-12 8\"/>\n</g>\n<text x=\"377\" y=\"126\">step 1</text>\n<text x=\"540\" y=\"126\">step 2</text>\n<text x=\"703\" y=\"126\">step 3</text>\n<path d=\"M703 148C703 242 377 242 377 152M369 164l8-14 8 14\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"2.5\" stroke-dasharray=\"8 6\"/>\n<text x=\"540\" y=\"254\" fill=\"#D8C546\">lineage: how it was built</text>\n<text x=\"540\" y=\"282\" fill=\"#8C6A7C\">lost? rebuild it</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I want to apply HDFS and GFS principles to RAG and context engineering. Apache Spark's big move suggests how. With MapReduce on HDFS, every step wrote to disk and read it back, which was safe but agonisingly slow. Spark's RDDs kept data in RAM across the cluster, and if a node crashed it reran the recipe, its lineage. Context could likewise stay hot across operations and remember how each window was built, so a lost piece of a prompt could be re-synthesised without re-fetching the entire vector database."
+  }
+ ]
+}

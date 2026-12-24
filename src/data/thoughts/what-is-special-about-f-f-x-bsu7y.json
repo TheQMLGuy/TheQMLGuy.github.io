@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3bsu7y",
+ "slug": "what-is-special-about-f-f-x-bsu7y",
+ "title": "What is special about f(f(x))?",
+ "section": "Maths",
+ "date": "2026-05-13T00:00:00.000Z",
+ "updated": "2026-05-13T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect x=\"0\" y=\"0\" width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n<rect x=\"175\" y=\"65\" width=\"70\" height=\"55\" rx=\"10\"/>\n<path d=\"M62 150 C100 150 100 92 172 92\"/>\n<path d=\"M162 86 L173 92 L162 98\"/>\n<path d=\"M245 92 H375\"/>\n<path d=\"M364 86 L375 92 L364 98\"/>\n<path d=\"M62 162 C90 162 90 230 122 230\"/>\n<path d=\"M111 224 L122 230 L111 236\"/>\n<rect x=\"125\" y=\"205\" width=\"60\" height=\"50\" rx=\"10\" stroke=\"#8C6A7C\"/>\n<path d=\"M185 230 H262\"/>\n<path d=\"M251 224 L262 230 L251 236\"/>\n<rect x=\"265\" y=\"205\" width=\"60\" height=\"50\" rx=\"10\"/>\n<path d=\"M325 230 H375\"/>\n<path d=\"M364 224 L375 230 L364 236\"/>\n</g>\n<g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\">\n<path d=\"M245 78 C300 70 290 30 210 30 C160 30 150 70 172 76\"/>\n<path d=\"M160 77 L173 77 L167 65\"/>\n</g>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\">\n<path d=\"M495 25 V275\"/>\n<path d=\"M540 40 V250 H755\"/>\n<path d=\"M540 250 L740 50\" stroke-dasharray=\"6 6\"/>\n</g>\n<path d=\"M540 210 Q640 120 740 118\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<path d=\"M550 250 V201 H589 V171 H619 V153 H637 V143 H647 V139 H652\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"2.5\"/>\n<circle cx=\"654\" cy=\"136\" r=\"6\" fill=\"#D8C546\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"45\" y=\"163\" font-size=\"24\">x</text>\n<text x=\"210\" y=\"101\" font-size=\"24\">f</text>\n<text x=\"430\" y=\"99\" font-size=\"22\">f(f(x))</text>\n<text x=\"347\" y=\"42\" font-size=\"18\" fill=\"#D8C546\">fed back in</text>\n<text x=\"155\" y=\"238\" font-size=\"22\">f′</text>\n<text x=\"295\" y=\"238\" font-size=\"22\">f</text>\n<text x=\"430\" y=\"237\" font-size=\"22\">f(f′(x))</text>\n<text x=\"665\" y=\"185\" font-size=\"18\">fixed point</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "What is special about f(f(x))? I want to understand how composing functions changes their behaviour, especially when the inner function is the derivative of the outer one, or when both are the same. With identical copies, f∘f can return the input (an involution) or equal f itself (idempotence), and we can ask which g satisfies g(g(x)) = f(x). With the derivative inside, e^x gives e^(e^x), while the equation f′(x) = f(f(x)) makes a function's rate of change refer back to itself."
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3fjdid-s1",
+ "slug": "what-do-differentiability-and-continuity-really-offer-dids1",
+ "title": "What do differentiability and continuity really offer an activation function?",
+ "section": "Deep Learning",
+ "date": "2026-05-13T00:00:00.001Z",
+ "updated": "2026-05-13T00:00:00.001Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" font-size=\"18\" text-anchor=\"middle\">\n<text x=\"200\" y=\"35\" font-size=\"21\">Sigmoid: smooth everywhere</text>\n<text x=\"600\" y=\"35\" font-size=\"21\">ReLU: kinked at zero</text>\n</g>\n<line x1=\"400\" y1=\"25\" x2=\"400\" y2=\"275\" stroke=\"#8C6A7C\" stroke-width=\"1.5\" stroke-dasharray=\"4 6\"/>\n<g stroke=\"#8C6A7C\" stroke-width=\"1.5\" fill=\"none\">\n<path d=\"M45 180H355M200 60V190M445 180H755M600 60V190\"/>\n</g>\n<g stroke=\"#FCE4CF\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M45 178C130 177 165 165 200 125S270 73 355 72\"/>\n<path d=\"M445 180H600L710 70\"/>\n</g>\n<circle cx=\"600\" cy=\"180\" r=\"5\" fill=\"#FCE4CF\"/>\n<g stroke=\"#8C6A7C\" stroke-width=\"3\" fill=\"none\">\n<path d=\"M55 165H100M300 60H345\"/>\n</g>\n<g stroke=\"#8C6A7C\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"6 7\">\n<path d=\"M335 235H65\"/>\n</g>\n<path d=\"M65 235l12 -6v12z\" fill=\"#8C6A7C\"/>\n<path d=\"M735 235H465\" stroke=\"#D8C546\" stroke-width=\"8\" fill=\"none\"/>\n<path d=\"M450 235l22 -13v26z\" fill=\"#D8C546\"/>\n<g font-family=\"sans-serif\" font-size=\"18\" text-anchor=\"middle\">\n<text x=\"92\" y=\"145\" fill=\"#8C6A7C\">flat tail</text>\n<text x=\"200\" y=\"272\" fill=\"#8C6A7C\">gradient fades away</text>\n<text x=\"600\" y=\"272\" fill=\"#D8C546\" font-size=\"21\">gradient stays 1</text>\n<text x=\"715\" y=\"125\" fill=\"#D8C546\">active side</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "What do differentiability and continuity really offer an activation function? Gradient learning only needs a derivative, or subgradient, almost everywhere. Sigmoid is smooth everywhere and squashes outputs into 0 to 1, so it could be trained, but for large positive or negative inputs its derivative shrinks toward zero and starves the weight updates. ReLU, max(0, x), is continuous with a kink at zero, yet keeps a gradient of 1 on its active side. So the improvement came from better gradient flow, not from greater smoothness."
+  }
+ ]
+}

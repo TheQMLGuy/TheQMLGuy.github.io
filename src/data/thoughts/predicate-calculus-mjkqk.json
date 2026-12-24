@@ -1,0 +1,15 @@
+{
+ "id": "mxc5ctvmjkqk",
+ "slug": "predicate-calculus-mjkqk",
+ "title": "Predicate calculus.",
+ "section": "Thoughts",
+ "date": "2026-12-06T18:00:17.986Z",
+ "updated": "2026-12-23T11:36:59.022Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<rect x=\"30\" y=\"72\" width=\"120\" height=\"60\" rx=\"12\"/>\n<path d=\"M150 102H228M216 94L228 102L216 110\"/>\n<path d=\"M430 102H492M480 94L492 102L480 110\"/>\n<path d=\"M556 102H640M628 94L640 102L628 110\"/>\n<path d=\"M524 134V218H430M442 210L430 218L442 226\"/>\n</g>\n<g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\" stroke-linejoin=\"round\">\n<path d=\"M240 58H390L420 88V166H240Z\"/>\n<path d=\"M390 58V88H420\"/>\n<path d=\"M262 92H368M262 114H396M262 136H346\" stroke-linecap=\"round\"/>\n</g>\n<path d=\"M524 70L556 102L524 134L492 102Z\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<rect x=\"290\" y=\"194\" width=\"140\" height=\"48\" rx=\"12\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2.5\" stroke-dasharray=\"7 6\"/>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\">\n<circle cx=\"680\" cy=\"102\" r=\"30\"/>\n<path d=\"M666 103L676 113L695 91\" stroke-linecap=\"round\"/>\n</g>\n<g font-family=\"sans-serif\" font-size=\"18\" text-anchor=\"middle\" fill=\"#FCE4CF\">\n<text x=\"90\" y=\"108\">Question</text>\n<text x=\"330\" y=\"194\" fill=\"#D8C546\" font-size=\"20\" dy=\"-6\">Cache file first</text>\n<text x=\"524\" y=\"54\">Good enough?</text>\n<text x=\"598\" y=\"90\">yes</text>\n<text x=\"546\" y=\"178\">no</text>\n<text x=\"680\" y=\"162\">Instant answer</text>\n<text x=\"360\" y=\"224\">New response</text>\n<text x=\"360\" y=\"276\" fill=\"#8C6A7C\">Like an FAQ</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Predicate calculus."
+  }
+ ]
+}

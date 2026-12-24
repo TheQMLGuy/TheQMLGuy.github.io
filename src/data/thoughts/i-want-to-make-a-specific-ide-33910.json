@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1779888133910",
+ "slug": "i-want-to-make-a-specific-ide-33910",
+ "title": "I want to make a specific IDE for each layer of software engineering…",
+ "section": "Software Eng.",
+ "date": "2026-05-27T00:00:00.000Z",
+ "updated": "2026-05-27T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\">\n<rect x=\"40\" y=\"62\" width=\"230\" height=\"44\" rx=\"8\"/>\n<rect x=\"40\" y=\"114\" width=\"230\" height=\"44\" rx=\"8\"/>\n<rect x=\"40\" y=\"166\" width=\"230\" height=\"44\" rx=\"8\"/>\n<rect x=\"40\" y=\"218\" width=\"230\" height=\"44\" rx=\"8\"/>\n</g>\n<text x=\"155\" y=\"90\" text-anchor=\"middle\">UI</text>\n<text x=\"155\" y=\"142\" text-anchor=\"middle\">API</text>\n<text x=\"155\" y=\"194\" text-anchor=\"middle\">Cache</text>\n<text x=\"155\" y=\"246\" text-anchor=\"middle\">Database</text>\n<text x=\"40\" y=\"38\" fill=\"#8C6A7C\">One IDE per layer</text>\n<path d=\"M270 84 L360 62 M270 84 L360 238\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/>\n<rect x=\"360\" y=\"62\" width=\"150\" height=\"176\" rx=\"10\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\"/>\n<rect x=\"378\" y=\"96\" width=\"114\" height=\"22\" rx=\"4\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\"/>\n<rect x=\"378\" y=\"132\" width=\"52\" height=\"68\" rx=\"4\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\"/>\n<rect x=\"440\" y=\"132\" width=\"52\" height=\"68\" rx=\"4\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\"/>\n<text x=\"435\" y=\"265\" text-anchor=\"middle\">Visual editor</text>\n<rect x=\"610\" y=\"62\" width=\"150\" height=\"176\" rx=\"10\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\"/>\n<path d=\"M630 96 h60 M646 120 h88 M646 144 h64 M662 168 h70 M646 192 h50 M630 216 h36\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n<text x=\"685\" y=\"265\" text-anchor=\"middle\">Code</text>\n<g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M522 128 H598 M584 116 L598 128 L584 140\"/>\n<path d=\"M598 174 H522 M536 162 L522 174 L536 186\"/>\n</g>\n<text x=\"560\" y=\"38\" text-anchor=\"middle\" fill=\"#D8C546\">Two-way sync</text>\n<text x=\"370\" y=\"38\" text-anchor=\"middle\" fill=\"#8C6A7C\">Which layers?</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I want to make a specific IDE for each layer of software engineering while building a whole app. The database would have its own interface, Redis and the other parts would have different ones, and each would work two ways: changing the UI changes the code, and changing the code changes the UI. The goal is to build and understand the whole system design stack. Which layers do I need to take into consideration for that to be complete?"
+  }
+ ]
+}

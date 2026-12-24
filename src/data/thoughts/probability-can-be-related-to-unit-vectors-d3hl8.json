@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3d3hl8",
+ "slug": "probability-can-be-related-to-unit-vectors-d3hl8",
+ "title": "Probability can be related to unit vectors.",
+ "section": "Maths",
+ "date": "2026-05-13T00:00:00.000Z",
+ "updated": "2026-05-13T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n  <rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n\n  <text x=\"125\" y=\"40\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\" text-anchor=\"middle\">Probabilities sum to 1</text>\n  <g fill=\"#8C6A7C\">\n    <rect x=\"60\" y=\"150\" width=\"34\" height=\"80\"/>\n    <rect x=\"108\" y=\"102\" width=\"34\" height=\"128\"/>\n    <rect x=\"156\" y=\"198\" width=\"34\" height=\"32\"/>\n  </g>\n  <path d=\"M45 230H205\" stroke=\"#FCE4CF\" stroke-width=\"2\" fill=\"none\"/>\n  <g font-family=\"sans-serif\" font-size=\"16\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n    <text x=\"77\" y=\"256\">.3</text>\n    <text x=\"125\" y=\"256\">.6</text>\n    <text x=\"173\" y=\"256\">.1</text>\n  </g>\n\n  <path d=\"M240 160H372\" stroke=\"#FCE4CF\" stroke-width=\"3\" fill=\"none\"/>\n  <path d=\"M372 152L388 160L372 168Z\" fill=\"#FCE4CF\"/>\n  <text x=\"312\" y=\"142\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#FCE4CF\" text-anchor=\"middle\">square root</text>\n\n  <!-- unit sphere, positive octant: radius 170, origin (465,235) -->\n  <g stroke=\"#8C6A7C\" stroke-width=\"2\" fill=\"none\">\n    <path d=\"M465 235V45M465 235H665M465 235L390 285\"/>\n    <path d=\"M465 65A170 170 0 0 1 635 235\"/>\n    <path d=\"M465 65Q390 140 412 270\"/>\n    <path d=\"M412 270Q560 290 635 235\"/>\n  </g>\n\n  <path d=\"M465 235L564 120\" stroke=\"#D8C546\" stroke-width=\"5\" fill=\"none\"/>\n  <path d=\"M575 107L569.5 129L555 116.5Z\" fill=\"#D8C546\"/>\n  <circle cx=\"575\" cy=\"107\" r=\"6\" fill=\"#D8C546\"/>\n\n  <text x=\"592\" y=\"100\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#D8C546\">unit vector √p</text>\n  <text x=\"592\" y=\"148\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">length = 1</text>\n  <text x=\"648\" y=\"262\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#8C6A7C\">unit sphere</text>\n  <text x=\"648\" y=\"200\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#8C6A7C\">like quantum states</text>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Probability can be related to unit vectors. A distribution is a list of non-negative numbers summing to 1, so taking the square root of each gives a vector of length 1, a point on a unit sphere. Angles then measure how distinguishable two distributions are, and their inner product is the Bhattacharyya coefficient. It parallels quantum mechanics, where squared components of a unit state vector give probabilities. I want to ask what rotating such a vector would mean, and whether Bayesian updating could be written as an orthogonal transformation."
+  }
+ ]
+}

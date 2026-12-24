@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1783285561926",
+ "slug": "i-believe-ai-response-length-should-follow-61926",
+ "title": "I believe AI response length should follow the complexity of the…",
+ "section": "Neural Intelligence",
+ "date": "2026-07-05T00:00:00.000Z",
+ "updated": "2026-07-30T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<text x=\"40\" y=\"44\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#FCE4CF\">Shortest complete answer</text>\n<rect x=\"40\" y=\"62\" width=\"300\" height=\"52\" rx=\"10\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\"/>\n<path d=\"M60 88H280\" stroke=\"#D8C546\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n<path d=\"M305 82l8 8 8-8\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"6 5\">\n<rect x=\"68\" y=\"138\" width=\"272\" height=\"56\" rx=\"10\"/>\n<rect x=\"96\" y=\"218\" width=\"244\" height=\"60\" rx=\"10\"/>\n<path d=\"M52 114V166H68M80 194V248H96\"/>\n</g>\n<path d=\"M88 158H310M88 175H260M116 236H318M116 250H290M116 264H305\" stroke=\"#8C6A7C\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n<text x=\"356\" y=\"172\" font-family=\"sans-serif\" font-size=\"17\" fill=\"#8C6A7C\">expand if wanted</text>\n<text x=\"356\" y=\"254\" font-family=\"sans-serif\" font-size=\"17\" fill=\"#8C6A7C\">deeper still</text>\n<path d=\"M535 30V270\" stroke=\"#8C6A7C\" stroke-width=\"1\"/>\n<text x=\"560\" y=\"44\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#FCE4CF\">Length fits question</text>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<circle cx=\"580\" cy=\"108\" r=\"10\"/>\n<path d=\"M608 108H652M644 101l8 7-8 7\"/>\n<path d=\"M672 108H702\"/>\n<path d=\"M580 180l18 30h-36zM608 198H652M644 191l8 7-8 7M672 176H760M672 191H750M672 206H760M672 221H730\"/>\n</g>\n<text x=\"560\" y=\"146\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#8C6A7C\">simple → short</text>\n<text x=\"560\" y=\"256\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#8C6A7C\">complex → longer</text>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I believe AI response length should follow the complexity of the question instead of defaulting to a wall of text. An answer should start with the shortest complete version and let me expand into deeper layers only where something is still unclear, like zooming into a map instead of skimming a document for the gold. For cognitive dissonance, that means a few sentences of definition first, then examples if I want them. The risk is that brevity teaches me to value the snippet over the argument."
+  }
+ ]
+}

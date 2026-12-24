@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780150498358",
+ "slug": "i-don-t-believe-people-stop-writing-98358",
+ "title": "I don't believe people stop writing essays because they are lazy or…",
+ "section": "Philosophy",
+ "date": "2026-05-30T00:00:00.000Z",
+ "updated": "2026-06-08T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/><text x=\"400\" y=\"42\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#FCE4CF\" text-anchor=\"middle\">Not laziness: a pricing problem</text><g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M95 100H155L175 120V210H95Z M155 100V120H175\"/><path d=\"M112 138H158 M112 156H158 M112 174H158 M112 192H140\"/></g><g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M188 125C222 140 222 185 188 200M197 185L188 200L206 203\"/><path d=\"M82 200C48 185 48 140 82 125M73 140L82 125L64 122\"/></g><g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M235 160H290M278 150L290 160L278 170\"/><path d=\"M505 160H560M548 150L560 160L548 170\"/></g><path d=\"M400 155C375 110 315 110 315 155C315 200 375 200 400 155C425 110 485 110 485 155C485 200 425 200 400 155Z\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"9\" stroke-linejoin=\"round\"/><g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M625 195C595 198 580 175 593 157C580 135 600 112 624 117C632 95 670 93 682 112C708 103 732 125 720 147C740 165 725 195 698 190C690 210 660 212 650 196C642 202 630 202 625 195Z\"/><path d=\"M624 117C640 125 640 142 628 150M682 112C672 122 674 138 688 142M593 157C608 152 620 162 620 172M720 147C708 144 696 152 696 164M650 196C648 182 656 172 668 172\"/></g><g stroke=\"#8C6A7C\" stroke-width=\"7\" stroke-linecap=\"round\"><path d=\"M575 108L745 208\"/></g><g font-family=\"sans-serif\" font-size=\"19\" fill=\"#FCE4CF\" text-anchor=\"middle\"><text x=\"135\" y=\"250\">Always improvable</text><text x=\"400\" y=\"250\" fill=\"#D8C546\">Cost feels infinite</text><text x=\"660\" y=\"250\">Brain refuses to pay</text></g><text x=\"400\" y=\"278\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#8C6A7C\" text-anchor=\"middle\">no finish line</text></svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I don't believe people stop writing essays because they are lazy or have lost the talent for it. The problem is that an essay can be improved infinitely. When I think about a task that has no natural end, its cost starts to look enormous, because there is always one more improvement to make. Faced with a price that high, the brain just won't give resources to it. So it shuts down essay writing, since the cost of infinite improvement is too high to accept."
+  }
+ ]
+}

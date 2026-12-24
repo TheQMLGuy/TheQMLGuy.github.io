@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp8lzk5u",
+ "slug": "i-am-thinking-about-a-claude-ui-lzk5u",
+ "title": "I am thinking about a Claude UI where the model is not just a backend…",
+ "section": "duochat",
+ "date": "2026-05-16T00:00:00.000Z",
+ "updated": "2026-05-17T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"95\" y=\"42\" font-size=\"18\">What you're doing</text>\n<text x=\"368\" y=\"42\" font-size=\"18\" fill=\"#D8C546\">Model infers intent</text>\n<text x=\"646\" y=\"42\" font-size=\"18\">UI reshapes itself</text>\n</g>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<rect x=\"30\" y=\"120\" width=\"130\" height=\"70\" rx=\"10\"/>\n<path d=\"M46 142h80M46 156h96M46 170h50\"/>\n<path d=\"M102 161v18\"/>\n<path d=\"M170 155h120M280 147l10 8-10 8\"/>\n<path d=\"M448 155h55M493 147l10 8-10 8\"/>\n<rect x=\"516\" y=\"66\" width=\"260\" height=\"178\" rx=\"12\"/>\n<rect x=\"532\" y=\"82\" width=\"162\" height=\"102\" rx=\"8\"/>\n<path d=\"M546 104h110M546 124h132M546 144h88\"/>\n<rect x=\"532\" y=\"198\" width=\"228\" height=\"30\" rx=\"15\"/>\n<rect x=\"708\" y=\"82\" width=\"52\" height=\"44\" rx=\"8\" stroke=\"#D8C546\"/>\n<path d=\"M718 116v-12M734 116v-22M750 116v-16\" stroke=\"#D8C546\"/>\n<rect x=\"708\" y=\"138\" width=\"52\" height=\"46\" rx=\"8\" stroke=\"#8C6A7C\" stroke-dasharray=\"5 6\"/>\n</g>\n<g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\">\n<circle cx=\"368\" cy=\"155\" r=\"62\"/>\n<circle cx=\"368\" cy=\"155\" r=\"44\" stroke-width=\"1.5\" stroke-dasharray=\"3 7\"/>\n</g>\n<path d=\"M368 127l7 21 21 7-21 7-7 21-7-21-21-7 21-7z\" fill=\"#D8C546\"/>\n<path d=\"M646 250C620 292 420 290 372 228\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"6 6\"/>\n<path d=\"M370 240l2-13 11 7\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\"/>\n<g font-family=\"sans-serif\" font-size=\"16\" fill=\"#8C6A7C\" text-anchor=\"middle\">\n<text x=\"95\" y=\"215\">typing, pausing</text>\n<text x=\"230\" y=\"140\">signals</text>\n<text x=\"250\" y=\"270\">your next move</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I am thinking about a Claude UI where the model is not just a backend engine but the front end itself. Imagine a canvas where widgets, dashboards and code snippets appear, disappear and rearrange as Claude infers my intent, skill level and emotional state. It would show just enough controls to keep me in flow, then offer higher-level actions, like a one-click button to summarise a data set. My corrections would teach it over time, mixing the predictability of buttons and menus with the freedom of natural language."
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1788618041195",
+ "slug": "there-should-be-a-filter-that-tries-41195",
+ "title": "There should be a filter that tries to understand what a prompt is…",
+ "section": "Neural Intelligence",
+ "date": "2026-09-05T00:00:00.000Z",
+ "updated": "2026-09-05T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" font-size=\"17\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"105\" y=\"42\">Noisy prompt</text>\n<text x=\"375\" y=\"42\" fill=\"#D8C546\" font-size=\"20\">Intent filter</text>\n<text x=\"683\" y=\"42\">Focused prompt</text>\n</g>\n<g stroke-width=\"6\" stroke-linecap=\"round\" fill=\"none\">\n<path stroke=\"#8C6A7C\" d=\"M40 72H150M62 92H178M36 132H122M138 132H172M50 152H160M40 192H95M112 192H180M58 212H142M36 232H168\"/>\n<path stroke=\"#FCE4CF\" d=\"M42 112H172M54 172H150\"/>\n</g>\n<path d=\"M200 150H285M275 142L287 150L275 158\" stroke=\"#FCE4CF\" stroke-width=\"3\" fill=\"none\"/>\n<path d=\"M300 70H450L398 160V220L352 240V160Z\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\n<circle cx=\"375\" cy=\"108\" r=\"17\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\"/>\n<circle cx=\"375\" cy=\"108\" r=\"5\" fill=\"#D8C546\"/>\n<path d=\"M410 190L470 225M420 175L490 188\" stroke=\"#8C6A7C\" stroke-width=\"3\" stroke-dasharray=\"6 7\" fill=\"none\"/>\n<text x=\"480\" y=\"252\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#8C6A7C\" text-anchor=\"middle\">clutter pruned</text>\n<path d=\"M440 118H575M565 110L577 118L565 126\" stroke=\"#FCE4CF\" stroke-width=\"3\" fill=\"none\"/>\n<circle cx=\"505\" cy=\"118\" r=\"19\" fill=\"#19050F\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<path d=\"M496 118L502 125L515 111\" stroke=\"#FCE4CF\" stroke-width=\"3\" fill=\"none\"/>\n<text x=\"505\" y=\"83\" font-family=\"sans-serif\" font-size=\"17\" fill=\"#FCE4CF\" text-anchor=\"middle\">You confirm</text>\n<rect x=\"595\" y=\"75\" width=\"175\" height=\"86\" rx=\"10\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\"/>\n<path d=\"M615 103H750M615 133H720\" stroke=\"#FCE4CF\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n<path d=\"M683 165V196M676 188L683 198L690 188\" stroke=\"#FCE4CF\" stroke-width=\"3\" fill=\"none\"/>\n<rect x=\"628\" y=\"204\" width=\"110\" height=\"46\" rx=\"8\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\"/>\n<text x=\"683\" y=\"233\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\" text-anchor=\"middle\">Small LLM</text>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "There should be a filter that tries to understand what a prompt is really asking for, then goes through it piece by piece and prunes whatever is unnecessary. It shouldn't cut things silently: it would consult the user before removing them, so nothing that matters is lost to a wrong guess. What comes out is a highly focused prompt. That could be especially useful with a small LLM, helping it concentrate on the actual intent instead of spending its limited ability sorting through clutter."
+  }
+ ]
+}

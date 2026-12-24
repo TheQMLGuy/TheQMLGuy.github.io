@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3czgpb",
+ "slug": "can-x-y-be-an-integer-when-czgpb",
+ "title": "Can x + √y be an integer when (x−1)² < y < x²?",
+ "section": "Maths",
+ "date": "2026-05-13T00:00:00.000Z",
+ "updated": "2026-05-13T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n  <rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n  <text x=\"400\" y=\"38\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#FCE4CF\">(x−1)² &lt; y &lt; x²</text>\n\n  <line x1=\"120\" y1=\"100\" x2=\"680\" y2=\"100\" stroke=\"#8C6A7C\" stroke-width=\"2\"/>\n  <line x1=\"250\" y1=\"100\" x2=\"550\" y2=\"100\" stroke=\"#FCE4CF\" stroke-width=\"4\"/>\n  <circle cx=\"250\" cy=\"100\" r=\"7\" fill=\"#19050F\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n  <circle cx=\"550\" cy=\"100\" r=\"7\" fill=\"#19050F\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n  <circle cx=\"434\" cy=\"100\" r=\"8\" fill=\"#D8C546\"/>\n  <text x=\"434\" y=\"80\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#D8C546\">√y</text>\n  <text x=\"250\" y=\"132\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#FCE4CF\">x−1</text>\n  <text x=\"550\" y=\"132\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#FCE4CF\">x</text>\n\n  <g stroke=\"#8C6A7C\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"5 5\">\n    <path d=\"M250 142 V190\"/>\n    <path d=\"M550 142 V190\"/>\n  </g>\n  <path d=\"M400 130 V180 M391 170 L400 182 L409 170\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n  <text x=\"418\" y=\"163\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#8C6A7C\">add x</text>\n\n  <line x1=\"120\" y1=\"205\" x2=\"680\" y2=\"205\" stroke=\"#8C6A7C\" stroke-width=\"2\"/>\n  <line x1=\"250\" y1=\"205\" x2=\"550\" y2=\"205\" stroke=\"#FCE4CF\" stroke-width=\"4\"/>\n  <line x1=\"250\" y1=\"191\" x2=\"250\" y2=\"219\" stroke=\"#FCE4CF\" stroke-width=\"4\"/>\n  <line x1=\"550\" y1=\"191\" x2=\"550\" y2=\"219\" stroke=\"#FCE4CF\" stroke-width=\"4\"/>\n  <circle cx=\"434\" cy=\"205\" r=\"9\" fill=\"#D8C546\"/>\n  <text x=\"250\" y=\"244\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#FCE4CF\">2x−1</text>\n  <text x=\"550\" y=\"244\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#FCE4CF\">2x</text>\n  <text x=\"400\" y=\"278\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#D8C546\">x + √y: never an integer</text>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Can x + √y be an integer when (x−1)² < y < x²? Taking x and y as integers with x at least 1, the inequality gives x−1 < √y < x. Adding x puts the sum strictly between 2x−1 and 2x, two consecutive integers, so it can never be an integer. If the bounds are inclusive, y = (x−1)² or y = x² gives 2x−1 or 2x. The next variation is to let x be non-integral, so that √y has to make up its fractional part."
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3d7ptx",
+ "slug": "do-colours-follow-the-rules-of-a-d7ptx",
+ "title": "Do colours follow the rules of a vector space?",
+ "section": "Maths",
+ "date": "2026-05-13T00:00:00.000Z",
+ "updated": "2026-05-13T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/><text x=\"190\" y=\"36\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#FCE4CF\">Light: add and scale</text><text x=\"600\" y=\"36\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#FCE4CF\">Seen colour: bounded</text><g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M80 240H330M80 240V60\"/><path d=\"M80 240L220 210M212 205L220 210L212 217\"/><path d=\"M80 240L130 130M121 135L130 130L131 140\"/><path d=\"M80 240L270 100M260 101L270 100L266 109\"/></g><path d=\"M130 130L270 100L220 210\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"6 6\"/><path d=\"M80 240L30 270\" stroke=\"#8C6A7C\" stroke-width=\"2.5\" stroke-dasharray=\"5 6\"/><path d=\"M45 251L65 271M65 251L45 271\" stroke=\"#D8C546\" stroke-width=\"3\"/><text x=\"82\" y=\"281\" font-family=\"sans-serif\" font-size=\"17\" fill=\"#8C6A7C\">no negative light</text><path d=\"M355 150H420M408 140L421 150L408 160\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\"/><path d=\"M520 250C490 200 500 70 555 60C610 55 720 150 730 190Z\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M520 250L660 135\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/><path d=\"M660 135L730 78\" stroke=\"#8C6A7C\" stroke-width=\"2.5\" stroke-dasharray=\"6 6\"/><circle cx=\"660\" cy=\"135\" r=\"6\" fill=\"#FCE4CF\"/><circle cx=\"730\" cy=\"78\" r=\"7\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2.5\"/><text x=\"708\" y=\"60\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"17\" fill=\"#8C6A7C\">no such colour</text><text x=\"605\" y=\"282\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#D8C546\">perception is nonlinear</text></svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Do colours follow the rules of a vector space? It depends on what I mean by colour. Physical light spectra are functions of wavelength that can be added and scaled, forming an infinite-dimensional space. Our L, M and S cones project each spectrum down to three numbers, and additive mixing in linear RGB or CIE XYZ behaves like vector addition. The colour spaces we usually work with, such as sRGB or Lab, are not purely linear. Gamma curves, gamut limits and the absence of negative light break the rules."
+  }
+ ]
+}

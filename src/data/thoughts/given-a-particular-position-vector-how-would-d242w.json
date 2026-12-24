@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3d242w",
+ "slug": "given-a-particular-position-vector-how-would-d242w",
+ "title": "Given a particular position vector, how would we determine all the…",
+ "section": "Maths",
+ "date": "2026-05-13T00:00:00.000Z",
+ "updated": "2026-05-13T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g stroke=\"#8C6A7C\" stroke-width=\"1.5\" fill=\"none\">\n<path d=\"M40 150H260M150 45V260\"/>\n<path d=\"M310 150H490M400 60V240\"/>\n</g>\n<circle cx=\"150\" cy=\"150\" r=\"85\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<g stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"4 5\">\n<path d=\"M150 150L90 90M150 150L76 193M150 150L193 224\"/>\n</g>\n<path d=\"M150 150L215 95\" stroke=\"#D8C546\" stroke-width=\"4\" fill=\"none\"/>\n<path d=\"M223 88L217 104L207 92Z\" fill=\"#D8C546\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n<circle cx=\"400\" cy=\"150\" r=\"75\"/>\n<ellipse cx=\"400\" cy=\"150\" rx=\"75\" ry=\"24\" stroke=\"#8C6A7C\" stroke-width=\"1.5\"/>\n<ellipse cx=\"400\" cy=\"150\" rx=\"28\" ry=\"75\" stroke=\"#8C6A7C\" stroke-width=\"1.5\"/>\n</g>\n<path d=\"M400 150L445 103\" stroke=\"#D8C546\" stroke-width=\"4\"/>\n<path d=\"M452 96L447 112L437 102Z\" fill=\"#D8C546\"/>\n<path d=\"M515 45V260\" stroke=\"#8C6A7C\" stroke-width=\"1.5\" stroke-dasharray=\"3 6\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n<path d=\"M600 100L650 150L600 200L550 150Z\"/>\n<rect x=\"690\" y=\"105\" width=\"90\" height=\"90\"/>\n</g>\n<path d=\"M655 150H683M675 143L684 150L675 157\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"150\" y=\"35\" font-size=\"20\">2D: circle</text>\n<text x=\"400\" y=\"35\" font-size=\"20\">3D: sphere</text>\n<text x=\"660\" y=\"35\" font-size=\"20\">New distance, new shape</text>\n<text x=\"150\" y=\"285\" font-size=\"18\" fill=\"#D8C546\">fixed length r</text>\n<text x=\"400\" y=\"285\" font-size=\"18\">x² + y² + z² = r²</text>\n<text x=\"600\" y=\"240\" font-size=\"16\">|x| + |y| = r</text>\n<text x=\"735\" y=\"240\" font-size=\"16\">max(|x|,|y|) = r</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Given a particular position vector, how would we determine all the points it could take, like the circle it forms? If we keep its length fixed and anchor it at the origin, we get a circle in 2D and a sphere in 3D. Find the radius, then the equation, and we have every possible value. The shape depends on how length is measured: under the ℓ₁ norm the circle becomes a diamond. If the tail can also move along a path, the tips sweep out tubes or cylinders."
+  }
+ ]
+}

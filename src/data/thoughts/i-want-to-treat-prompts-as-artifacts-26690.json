@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780459326690",
+ "slug": "i-want-to-treat-prompts-as-artifacts-26690",
+ "title": "I want to treat prompts as artifacts, not as disposable keys that I use…",
+ "section": "Neural Intelligence",
+ "date": "2026-06-03T00:00:00.000Z",
+ "updated": "2026-06-03T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect x=\"0\" y=\"0\" width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/><g font-family=\"sans-serif\" text-anchor=\"middle\"><text x=\"170\" y=\"40\" font-size=\"20\" fill=\"#8C6A7C\">Disposable key</text><text x=\"580\" y=\"40\" font-size=\"22\" fill=\"#FCE4CF\">Lasting artifact</text></g><line x1=\"345\" y1=\"30\" x2=\"345\" y2=\"270\" stroke=\"#8C6A7C\" stroke-width=\"1.5\" stroke-dasharray=\"3 7\"/><g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"58\" cy=\"105\" r=\"17\"/><path d=\"M75 105H145M128 105V119M142 105V116\"/><path d=\"M165 105H205M195 96L206 105L195 114\"/><rect x=\"227\" y=\"90\" width=\"66\" height=\"48\" rx=\"6\"/><path d=\"M238 90V78Q238 62 254 62Q270 62 270 76\"/><path d=\"M75 135Q95 190 135 205\" stroke-dasharray=\"5 9\"/><path d=\"M122 207L137 206L130 193\"/><path d=\"M148 205H202M155 205L161 255H189L195 205M166 196H184\"/></g><g font-family=\"sans-serif\" font-size=\"17\" text-anchor=\"middle\" fill=\"#8C6A7C\"><text x=\"260\" y=\"162\">one answer</text><text x=\"175\" y=\"282\">thrown away</text></g><g fill=\"#19050F\" stroke-width=\"3\" stroke-linejoin=\"round\"><path d=\"M408 130H468V220H408Z\" stroke=\"#8C6A7C\"/><path d=\"M500 108H572V220H500Z\" stroke=\"#FCE4CF\"/><path d=\"M606 76H674L696 98V220H606Z\" stroke=\"#D8C546\" stroke-width=\"5\"/></g><g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\"><path d=\"M420 150H456M420 168H444\" stroke=\"#8C6A7C\"/><path d=\"M513 130H559M513 148H559M513 166H541\" stroke=\"#FCE4CF\"/><path d=\"M621 112H664M621 132H681M621 152H681M621 172H681M621 192H657\" stroke=\"#D8C546\"/><path d=\"M474 175H492M485 168L493 175L485 182M578 165H598M591 158L599 165L591 172\" stroke=\"#FCE4CF\"/><path d=\"M710 115C770 115 770 195 712 195M724 184L711 195L724 206\" stroke=\"#FCE4CF\"/></g><g font-family=\"sans-serif\" font-size=\"17\" text-anchor=\"middle\" fill=\"#FCE4CF\"><text x=\"438\" y=\"246\">v1</text><text x=\"536\" y=\"246\">v2</text><text x=\"651\" y=\"246\" fill=\"#D8C546\">v3</text><text x=\"742\" y=\"234\">refine</text><text x=\"580\" y=\"281\" font-size=\"19\">keep, reuse, improve</text></g></svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I want to treat prompts as artifacts, not as disposable keys that I use to unlock a piece of information and then throw away. A prompt can be something in its own right, worth keeping."
+  }
+ ]
+}

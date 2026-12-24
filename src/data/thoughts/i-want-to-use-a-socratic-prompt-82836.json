@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1779887882836",
+ "slug": "i-want-to-use-a-socratic-prompt-82836",
+ "title": "I want to use a Socratic prompt to explore Docker, working through…",
+ "section": "Software Eng.",
+ "date": "2026-05-27T00:00:00.000Z",
+ "updated": "2026-05-27T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect x=\"0\" y=\"0\" width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/><g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M45 110 C25 80 80 55 95 90 C100 65 160 75 140 108 C180 105 185 160 145 158 C165 190 110 215 100 180 C85 215 30 195 55 165 C20 165 15 115 45 110 Z\" stroke=\"#8C6A7C\"/><path d=\"M55 120 C110 90 150 160 90 165 C40 170 60 100 115 115 C160 130 90 195 70 145 C60 115 130 130 125 150\" stroke=\"#8C6A7C\"/><path d=\"M190 137 H290\"/><path d=\"M279 128 L290 137 L279 146\"/><path d=\"M500 137 H585\"/><path d=\"M574 128 L585 137 L574 146\"/></g><g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\" stroke-linejoin=\"round\"><rect x=\"305\" y=\"75\" width=\"180\" height=\"125\" rx=\"8\"/><path d=\"M335 90 V185 M365 90 V185 M395 90 V185 M425 90 V185 M455 90 V185\" stroke-width=\"2\"/></g><g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\"><rect x=\"600\" y=\"55\" width=\"150\" height=\"46\" rx=\"6\"/><rect x=\"600\" y=\"114\" width=\"150\" height=\"46\" rx=\"6\"/><rect x=\"600\" y=\"173\" width=\"150\" height=\"46\" rx=\"6\"/><path d=\"M660 78 l10 10 l20 -20 M660 137 l10 10 l20 -20 M660 196 l10 10 l20 -20\"/></g><g font-family=\"sans-serif\" text-anchor=\"middle\" font-size=\"18\"><text x=\"400\" y=\"42\" fill=\"#FCE4CF\" font-size=\"22\">Why does it break?</text><text x=\"100\" y=\"245\" fill=\"#8C6A7C\">Configuration hell</text><text x=\"395\" y=\"232\" fill=\"#D8C546\">Docker container</text><text x=\"675\" y=\"245\" fill=\"#FCE4CF\">Runs the same</text><text x=\"240\" y=\"122\" fill=\"#8C6A7C\" font-size=\"16\">Ask why</text><text x=\"400\" y=\"272\" fill=\"#8C6A7C\" font-size=\"16\">App + dependencies together</text></g></svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I want to use a Socratic prompt to explore Docker, working through questions to understand how it liberates developers from configuration hell."
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1779801762037",
+ "slug": "supermarket-guards-check-hundreds-of-customers-and-62037",
+ "title": "Supermarket guards check hundreds of customers, and by the 50th or…",
+ "section": "raw ideas",
+ "date": "2026-05-26T00:00:00.000Z",
+ "updated": "2026-06-06T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/><g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M40 110H130V190H40Z\"/><path d=\"M40 110L58 90H112L130 110\"/><circle cx=\"56\" cy=\"128\" r=\"3\"/><path d=\"M175 140H215M205 131L216 140L205 149\"/><path d=\"M240 70H340V220L327.500 210L315 220L302.500 210L290 220L277.500 210L265 220L252.500 210L240 220Z\"/><path d=\"M256 98H324M256 116H310M256 134H318\"/><path d=\"M360 140H400M390 131L401 140L390 149\"/></g><rect x=\"250\" y=\"155\" width=\"80\" height=\"34\" rx=\"6\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"2\"/><text x=\"290\" y=\"178\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#D8C546\">2.45 kg</text><g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M448 120Q448 95 470 95Q492 95 492 120\"/><path d=\"M430 120H510L500 180H440Z\"/><path d=\"M420 188H520V225H420Z\"/></g><circle cx=\"470\" cy=\"207\" r=\"7\" fill=\"#D8C546\"/><g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M535 165L595 98M582 99L596 97L595 112\"/><circle cx=\"630\" cy=\"80\" r=\"28\"/><path d=\"M617 80L627 90L645 69\"/></g><g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M535 185L595 222M581 222L596 223L589 209\"/><circle cx=\"630\" cy=\"220\" r=\"28\"/><circle cx=\"627\" cy=\"217\" r=\"10\"/><path d=\"M634 225L645 236\"/></g><g font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\"><text x=\"85\" y=\"225\" text-anchor=\"middle\">Tagged weights</text><text x=\"290\" y=\"250\" text-anchor=\"middle\">Bill: expected weight</text><text x=\"470\" y=\"256\" text-anchor=\"middle\" fill=\"#D8C546\">Exit scale</text><text x=\"670\" y=\"77\">Match:</text><text x=\"670\" y=\"100\">walk through</text><text x=\"670\" y=\"217\">Mismatch:</text><text x=\"670\" y=\"240\" fill=\"#8C6A7C\">guard checks</text></g></svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Supermarket guards check hundreds of customers, and by the 50th or 100th bag the brain starts auto-approving. So I would weigh each item when it arrives and paste on a weight tag. The bill adds those real weights to the known weight of our own bag and prints the expected total. At the exit, a scale reads the bill's QR code and compares. Green, within a small tolerance, means walk through. Red means the guard checks with full attention. No RFID, no cameras, just a scale, scanner and light."
+  }
+ ]
+}

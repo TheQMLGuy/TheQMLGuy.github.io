@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1782488553252",
+ "slug": "what-is-a-convex-set-and-how-53252",
+ "title": "What is a convex set, and how can I tell?",
+ "section": "Maths",
+ "date": "2026-06-26T00:00:00.000Z",
+ "updated": "2026-06-26T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/><g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\"><ellipse cx=\"120\" cy=\"140\" rx=\"85\" ry=\"72\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/><path d=\"M75 165 L165 110\" stroke=\"#D8C546\" stroke-width=\"4\"/><circle cx=\"75\" cy=\"165\" r=\"6\"/><circle cx=\"165\" cy=\"110\" r=\"6\"/><text x=\"120\" y=\"40\" font-size=\"22\">Convex</text><text x=\"120\" y=\"252\" font-size=\"17\">line stays inside</text><path d=\"M305 80 C345 55 370 120 385 125 C400 120 425 55 465 80 C500 120 475 215 385 212 C295 215 270 120 305 80 Z\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/><path d=\"M320 98 L450 98\" stroke=\"#D8C546\" stroke-width=\"4\" stroke-dasharray=\"9 7\"/><circle cx=\"320\" cy=\"98\" r=\"6\"/><circle cx=\"450\" cy=\"98\" r=\"6\"/><text x=\"385\" y=\"40\" font-size=\"22\">Not convex</text><text x=\"385\" y=\"252\" font-size=\"17\">line escapes</text><path d=\"M530 50 V270\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"4 6\"/><path d=\"M570 75 Q665 345 760 75\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/><circle cx=\"665\" cy=\"210\" r=\"9\" fill=\"#D8C546\"/><path d=\"M596 135 Q620 188 646 203\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\"/><path d=\"M652 206 L636 204 L645 192 Z\" fill=\"#8C6A7C\"/><text x=\"665\" y=\"40\" font-size=\"22\">Why it matters</text><text x=\"665\" y=\"252\" font-size=\"17\">local min = global min</text><text x=\"665\" y=\"278\" font-size=\"16\" fill=\"#8C6A7C\">(convex function too)</text></g></svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "What is a convex set, and how can I tell? I pick any two points inside it and draw the straight line between them. If that segment ever dips outside, the set isn't convex, so no dents or holes. A circle or solid cube passes. Convexity matters because for a convex function, any local minimum is also the global one, so I can roll downhill without getting trapped. Scattered points also have a convex hull, the smallest convex set containing them, like a rubber band stretched around nails."
+  }
+ ]
+}

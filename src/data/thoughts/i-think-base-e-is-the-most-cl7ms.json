@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3cl7ms",
+ "slug": "i-think-base-e-is-the-most-cl7ms",
+ "title": "I think base e is the most economical number base.",
+ "section": "Maths",
+ "date": "2026-05-13T00:00:00.000Z",
+ "updated": "2026-05-13T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/><text x=\"40\" y=\"42\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#FCE4CF\">Cost per number, by base</text><path d=\"M70 60V240H750\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\"/><path d=\"M110 80C150 144 230 214 331 214C440 214 570 172 730 96\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M331 214V240\" stroke=\"#D8C546\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"331\" cy=\"214\" r=\"9\" fill=\"#D8C546\"/><text x=\"331\" y=\"190\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#D8C546\">e ≈ 2.718: cheapest</text><circle cx=\"240\" cy=\"200\" r=\"6\" fill=\"#FCE4CF\"/><text x=\"236\" y=\"150\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">base 2: 2.89</text><path d=\"M238 158L240 190\" stroke=\"#8C6A7C\" stroke-width=\"1.5\"/><circle cx=\"367\" cy=\"215\" r=\"6\" fill=\"#FCE4CF\"/><text x=\"440\" y=\"164\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">base 3: 2.73, lower</text><path d=\"M428 173L373 208\" stroke=\"#8C6A7C\" stroke-width=\"1.5\"/><text x=\"90\" y=\"274\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#8C6A7C\">more digits</text><text x=\"730\" y=\"274\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#8C6A7C\">more symbols per digit</text></svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I think base e is the most economical number base. The idea is a balance: a larger base needs fewer digits to write a number, but each digit must distinguish more symbols. The best trade-off falls at e, which is also the value of b that maximizes b^(1/b). That is why base 3 is slightly more efficient than base 2. One way to test this is to convert large integers into base e, compare digit counts with bases 2 and 10, and look for hidden costs such as round-off."
+  }
+ ]
+}

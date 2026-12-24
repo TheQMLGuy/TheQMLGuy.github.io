@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3daluq",
+ "slug": "i-picture-conditional-probability-like-length-breadth-daluq",
+ "title": "I picture conditional probability like length, breadth and height.",
+ "section": "Maths",
+ "date": "2026-05-13T00:00:00.000Z",
+ "updated": "2026-05-13T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<line x1=\"40\" y1=\"180\" x2=\"220\" y2=\"180\" stroke=\"#FCE4CF\" stroke-width=\"5\"/>\n<path d=\"M40 170v20M220 170v20\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<text x=\"130\" y=\"215\">P(A): a length</text>\n<path d=\"M244 150h40m-10-7l10 7-10 7\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\"/>\n<rect x=\"320\" y=\"70\" width=\"180\" height=\"110\" fill=\"#D8C546\" fill-opacity=\"0.3\" stroke=\"#D8C546\" stroke-width=\"3\"/>\n<line x1=\"320\" y1=\"180\" x2=\"500\" y2=\"180\" stroke=\"#FCE4CF\" stroke-width=\"5\"/>\n<line x1=\"320\" y1=\"180\" x2=\"320\" y2=\"70\" stroke=\"#D8C546\" stroke-width=\"5\"/>\n<text x=\"410\" y=\"131\" fill=\"#D8C546\" font-size=\"20\">P(A and B)</text>\n<text x=\"410\" y=\"215\">P(A)</text>\n<text x=\"410\" y=\"52\" fill=\"#D8C546\">× width P(B|A)</text>\n<text x=\"410\" y=\"260\" fill=\"#8C6A7C\">product = area</text>\n<path d=\"M524 150h40m-10-7l10 7-10 7\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\"/>\n<path d=\"M603 75h-12v110h12M747 75h12v110h-12\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\">\n<path d=\"M610 85h130v90H610zM675 85v90M610 130h130\"/>\n</g>\n<text x=\"642\" y=\"114\">.9</text><text x=\"707\" y=\"114\">.2</text><text x=\"642\" y=\"160\">.1</text><text x=\"707\" y=\"160\">.8</text>\n<text x=\"675\" y=\"230\">linear algebra</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I picture conditional probability like length, breadth and height. The length is the probability of getting what we want within a segment, the width is the probability of choosing that segment, and their product is an area, the joint probability. A third variable adds height, turning areas into volumes, and marginalising projects them onto a face. Because this involves dimensions, I can bring in linear algebra: marginals as vectors, conditionals as stochastic matrices and joints as tensor products. When does such a high-dimensional distribution have a simpler low-rank form?"
+  }
+ ]
+}

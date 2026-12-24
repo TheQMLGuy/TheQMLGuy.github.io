@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780553936750",
+ "slug": "i-think-the-observer-is-a-hugely-36750",
+ "title": "I think the observer is a hugely underrated entity in physics.",
+ "section": "raw ideas",
+ "date": "2026-06-04T00:00:00.000Z",
+ "updated": "2026-06-05T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/><g font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#FCE4CF\"><text x=\"180\" y=\"42\" font-size=\"20\" fill=\"#8C6A7C\">Passive witness</text><text x=\"575\" y=\"42\" font-size=\"22\" fill=\"#D8C546\">Active participant</text><line x1=\"355\" y1=\"30\" x2=\"355\" y2=\"270\" stroke=\"#8C6A7C\" stroke-width=\"1.5\" stroke-dasharray=\"4 7\"/><circle cx=\"95\" cy=\"150\" r=\"55\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\"/><path d=\"M55 150 q10 -28 20 0 t20 0 t20 0 t20 0\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2.5\"/><path d=\"M160 150 H235\" stroke=\"#8C6A7C\" stroke-width=\"2\" fill=\"none\"/><path d=\"M245 150 l-13 -7 v14 z\" fill=\"#8C6A7C\"/><path d=\"M255 150 Q290 122 325 150 Q290 178 255 150 Z\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\"/><circle cx=\"290\" cy=\"150\" r=\"8\" fill=\"#8C6A7C\"/><text x=\"95\" y=\"240\" font-size=\"17\" fill=\"#8C6A7C\">world</text><text x=\"290\" y=\"240\" font-size=\"17\" fill=\"#8C6A7C\">just looks</text><path d=\"M405 150 Q455 105 505 150 Q455 195 405 150 Z\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\"/><circle cx=\"455\" cy=\"150\" r=\"14\" fill=\"#D8C546\"/><circle cx=\"695\" cy=\"150\" r=\"58\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/><path d=\"M653 150 q10 -26 21 0 t21 0 t21 0 t21 0\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"1.5\" stroke-dasharray=\"3 4\"/><circle cx=\"695\" cy=\"150\" r=\"9\" fill=\"#FCE4CF\"/><path d=\"M475 117 Q560 55 647 107\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3.5\"/><path d=\"M657 114 l-17 -3 l10 -13 z\" fill=\"#D8C546\"/><path d=\"M645 193 Q560 245 481 188\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/><path d=\"M472 181 l17 4 l-10 12 z\" fill=\"#FCE4CF\"/><text x=\"565\" y=\"103\" font-size=\"18\">asks a question</text><text x=\"565\" y=\"197\" font-size=\"18\">gets an answer</text><text x=\"455\" y=\"265\" font-size=\"18\" fill=\"#D8C546\">observer</text><text x=\"695\" y=\"265\" font-size=\"18\">outcome takes shape</text></g></svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I think the observer is a hugely underrated entity in physics. It is an active actor, not just a passive witness, and I want to work out why it deserves far more attention than it gets."
+  }
+ ]
+}

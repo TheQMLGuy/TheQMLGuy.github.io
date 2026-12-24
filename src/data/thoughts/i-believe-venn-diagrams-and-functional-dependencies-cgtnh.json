@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3cgtnh",
+ "slug": "i-believe-venn-diagrams-and-functional-dependencies-cgtnh",
+ "title": "I believe Venn diagrams and functional dependencies both point to one…",
+ "section": "Maths",
+ "date": "2026-05-13T00:00:00.000Z",
+ "updated": "2026-05-13T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/><g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\"><circle cx=\"100\" cy=\"105\" r=\"48\"/><circle cx=\"152\" cy=\"105\" r=\"48\"/></g><text x=\"126\" y=\"183\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\" text-anchor=\"middle\">Venn diagrams</text><g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\"><circle cx=\"72\" cy=\"235\" r=\"10\"/><circle cx=\"180\" cy=\"235\" r=\"10\"/><path d=\"M86 235H162M152 228L164 235L152 242\"/></g><text x=\"126\" y=\"275\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\" text-anchor=\"middle\">Functional dependencies</text><g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2.5\"><path d=\"M220 105C275 105 300 140 355 145M342 137L356 145L342 151\"/><path d=\"M230 235C290 230 305 165 355 155M341 152L356 155L346 165\"/></g><g stroke=\"#D8C546\" stroke-width=\"2.5\" fill=\"none\"><path d=\"M520 55L440 115M520 55V115M520 55L600 115M440 115V185M440 115L520 185M520 115L440 185M520 115L600 185M600 115L520 185M600 115V185M440 185L520 245M520 185V245M600 185L520 245\"/></g><g fill=\"#D8C546\"><circle cx=\"520\" cy=\"55\" r=\"8\"/><circle cx=\"440\" cy=\"115\" r=\"8\"/><circle cx=\"520\" cy=\"115\" r=\"8\"/><circle cx=\"600\" cy=\"115\" r=\"8\"/><circle cx=\"440\" cy=\"185\" r=\"8\"/><circle cx=\"520\" cy=\"185\" r=\"8\"/><circle cx=\"600\" cy=\"185\" r=\"8\"/><circle cx=\"520\" cy=\"245\" r=\"8\"/></g><g font-family=\"sans-serif\" font-size=\"16\" fill=\"#FCE4CF\"><text x=\"534\" y=\"49\">{a,b,c}</text><text x=\"534\" y=\"262\">∅</text><text x=\"626\" y=\"145\" font-size=\"18\">Lattice of</text><text x=\"626\" y=\"170\" font-size=\"18\">all subsets</text><text x=\"626\" y=\"214\" fill=\"#8C6A7C\">rules: ∪ and ∩</text></g></svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I believe Venn diagrams and functional dependencies both point to one abstract concept in combinatorics. A Venn diagram pictures how sets overlap, while a functional dependency is a rule saying when one set of attributes determines another. The shared structure seems to be the lattice of all subsets, joined by unions and intersections: each Venn region sits in it, and each dependency defines a closure on it, meaning which things must go together. Formal concept analysis and matroids, which abstract independence, could be ways to make this connection precise."
+  }
+ ]
+}

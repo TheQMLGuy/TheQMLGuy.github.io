@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1783285476548",
+ "slug": "i-believe-ai-response-length-should-match-76548",
+ "title": "I believe AI response length should match the complexity of the topic,…",
+ "section": "Neural Intelligence",
+ "date": "2026-07-05T00:00:00.000Z",
+ "updated": "2026-07-05T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<text x=\"140\" y=\"40\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#8C6A7C\">Question</text>\n<text x=\"640\" y=\"40\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#8C6A7C\">Answer</text>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<circle cx=\"140\" cy=\"95\" r=\"14\"/>\n<path d=\"M112 215 L140 180 L175 195 L160 235 L125 248 L105 225 L170 248 L112 215 L160 235 L140 180 L125 248 L175 195 L105 225 L140 180\"/>\n<path d=\"M205 95 H510 M498 87 L510 95 L498 103\"/>\n<path d=\"M205 215 H510 M498 207 L510 215 L498 223\"/>\n<rect x=\"530\" y=\"75\" width=\"90\" height=\"40\" rx=\"8\"/>\n<rect x=\"530\" y=\"150\" width=\"220\" height=\"125\" rx=\"8\"/>\n<path d=\"M546 95 H600\"/>\n<path d=\"M548 172 H730 M548 192 H712 M548 212 H732 M548 232 H700 M548 252 H665\"/>\n</g>\n<path d=\"M358 60 V250\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\" stroke-dasharray=\"8 8\"/>\n<rect x=\"278\" y=\"134\" width=\"160\" height=\"40\" rx=\"20\" fill=\"#D8C546\"/>\n<text x=\"358\" y=\"161\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"20\" font-weight=\"bold\" fill=\"#19050F\">Strict rule</text>\n<text x=\"240\" y=\"80\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">Simple</text>\n<text x=\"230\" y=\"244\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">Complex</text>\n<text x=\"496\" y=\"80\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">Short</text>\n<text x=\"496\" y=\"244\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">Detailed</text>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I believe AI response length should match the complexity of the topic, as a very strict rule. A yes-or-no factual question deserves a short answer, because a paragraph is waste. A request to architect a system deserves detail, because a few bullet points would be an insult. Models that aim for a comfortable middle length miss both. One objection I should weigh is that strict proportionality can fail: a single sharp sentence contradicting a complex theory can be worth more than ten pages of analysis."
+  }
+ ]
+}

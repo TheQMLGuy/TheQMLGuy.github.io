@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp8c6lml",
+ "slug": "what-is-hacktoberbest-c6lml",
+ "title": "What is Hacktoberbest?",
+ "section": "Club",
+ "date": "2026-05-16T00:00:00.000Z",
+ "updated": "2026-05-16T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"140\" y=\"40\" font-size=\"20\" fill=\"#8C6A7C\">Counting pull requests</text>\n<text x=\"560\" y=\"40\" font-size=\"22\">Weighing real impact</text>\n\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\">\n<rect x=\"60\" y=\"220\" width=\"46\" height=\"22\" rx=\"4\"/><rect x=\"115\" y=\"220\" width=\"46\" height=\"22\" rx=\"4\"/><rect x=\"170\" y=\"220\" width=\"46\" height=\"22\" rx=\"4\"/>\n<rect x=\"60\" y=\"192\" width=\"46\" height=\"22\" rx=\"4\"/><rect x=\"115\" y=\"192\" width=\"46\" height=\"22\" rx=\"4\"/><rect x=\"170\" y=\"192\" width=\"46\" height=\"22\" rx=\"4\"/>\n<rect x=\"60\" y=\"164\" width=\"46\" height=\"22\" rx=\"4\"/><rect x=\"115\" y=\"164\" width=\"46\" height=\"22\" rx=\"4\"/><rect x=\"170\" y=\"164\" width=\"46\" height=\"22\" rx=\"4\"/>\n<rect x=\"115\" y=\"136\" width=\"46\" height=\"22\" rx=\"4\"/><rect x=\"115\" y=\"108\" width=\"46\" height=\"22\" rx=\"4\"/><rect x=\"170\" y=\"136\" width=\"46\" height=\"22\" rx=\"4\"/>\n</g>\n<text x=\"140\" y=\"275\" font-size=\"18\" fill=\"#8C6A7C\">most PRs wins</text>\n\n<path d=\"M255 165 H325\" stroke=\"#FCE4CF\" stroke-width=\"3\" fill=\"none\"/>\n<path d=\"M325 156 L342 165 L325 174 Z\"/>\n\n<g stroke=\"#FCE4CF\" stroke-width=\"2\" fill=\"none\">\n<rect x=\"370\" y=\"70\" width=\"190\" height=\"44\" rx=\"8\"/>\n<rect x=\"370\" y=\"143\" width=\"190\" height=\"44\" rx=\"8\"/>\n<rect x=\"370\" y=\"216\" width=\"190\" height=\"44\" rx=\"8\"/>\n<path d=\"M560 92 C610 92 605 150 648 155 M560 165 H648 M560 238 C610 238 605 180 648 175\"/>\n</g>\n<text x=\"465\" y=\"98\" font-size=\"18\">Issues solved</text>\n<text x=\"465\" y=\"171\" font-size=\"18\">Docs improved</text>\n<text x=\"465\" y=\"244\" font-size=\"18\">Tests added</text>\n\n<path d=\"M700 105 L716 144 L758 147 L726 174 L736 215 L700 193 L664 215 L674 174 L642 147 L684 144 Z\" fill=\"#D8C546\"/>\n<text x=\"700\" y=\"252\" font-size=\"20\" fill=\"#D8C546\">Best contribution</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "What is Hacktoberbest? I picture it as an evolution of Hacktoberfest that rewards the best contributions instead of padding pull request counts. It would keep the badges and fun of a month-long sprint, but add a peer-reviewed, data-backed leaderboard. The score could combine technical merit and community value, using measures like issue resolution time, better documentation and test coverage gained. The strongest submissions could become case studies for maintainers, showing which onboarding and mentorship practices work and where the bottlenecks are, so the gains last beyond October."
+  }
+ ]
+}

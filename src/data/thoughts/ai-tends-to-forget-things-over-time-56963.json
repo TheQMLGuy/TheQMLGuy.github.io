@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780582956963",
+ "slug": "ai-tends-to-forget-things-over-time-56963",
+ "title": "AI tends to forget things over time, even the ones I specifically flagged as important.",
+ "section": "Neural Intelligence",
+ "date": "2026-06-04T00:00:00.000Z",
+ "updated": "2026-06-04T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/><text x=\"40\" y=\"42\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#FCE4CF\">I flag it</text><text x=\"400\" y=\"42\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#8C6A7C\">time passes</text><text x=\"760\" y=\"42\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#FCE4CF\">AI forgets</text><g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linejoin=\"round\"><rect x=\"40\" y=\"65\" width=\"150\" height=\"180\" rx=\"12\"/><rect x=\"325\" y=\"65\" width=\"150\" height=\"180\" rx=\"12\" stroke=\"#8C6A7C\"/><rect x=\"610\" y=\"65\" width=\"150\" height=\"180\" rx=\"12\"/></g><g stroke=\"#8C6A7C\" stroke-width=\"6\" stroke-linecap=\"round\"><path d=\"M60 95H170M60 185H150M60 215H165\"/><path d=\"M345 95H455M345 125H430M345 185H455M345 215H420\" opacity=\"0.8\"/><path d=\"M630 95H740M630 125H720M630 185H740M630 215H710\"/></g><path d=\"M62 125V165M62 127H92L84 137L92 147H62\" fill=\"#D8C546\" stroke=\"#D8C546\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M102 145H168\" stroke=\"#D8C546\" stroke-width=\"10\" stroke-linecap=\"round\"/><g opacity=\"0.45\"><path d=\"M347 135V175M347 137H377L369 147L377 157H347\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\" stroke-dasharray=\"6 5\"/><path d=\"M387 155H453\" stroke=\"#D8C546\" stroke-width=\"10\" stroke-dasharray=\"10 12\"/></g><rect x=\"628\" y=\"138\" width=\"114\" height=\"34\" rx=\"6\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"2.5\" stroke-dasharray=\"7 7\"/><text x=\"685\" y=\"162\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#D8C546\">?</text><g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M212 155H300M288 145L302 155L288 165\"/><path d=\"M497 155H585M573 145L587 155L573 165\"/></g><text x=\"115\" y=\"278\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#D8C546\">important</text><text x=\"400\" y=\"278\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#8C6A7C\">fading</text><text x=\"685\" y=\"278\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">gone</text></svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "AI tends to forget things over time, even the ones I specifically flagged as important."
+  }
+ ]
+}

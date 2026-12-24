@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780928174214",
+ "slug": "i-imagine-an-ai-surveillance-system-that-74214",
+ "title": "I imagine an AI surveillance system that actively watches and describes…",
+ "section": "Software Eng.",
+ "date": "2026-06-08T00:00:00.000Z",
+ "updated": "2026-06-09T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M42 112 L112 126 L104 164 L34 150 Z\"/>\n<path d=\"M112 134 L130 130 L126 164 L106 156\"/>\n<path d=\"M66 157 L60 190 L30 190 M30 174 L30 206\"/>\n<circle cx=\"54\" cy=\"134\" r=\"9\"/>\n<path d=\"M140 145 H198 M188 137 L198 145 L188 153\"/>\n<rect x=\"210\" y=\"105\" width=\"150\" height=\"80\" rx=\"12\"/>\n<path d=\"M228 127 H342 M228 145 H320 M228 163 H334\" stroke=\"#8C6A7C\"/>\n<path d=\"M370 130 C410 115 420 75 468 70 M457 64 L468 70 L459 79\" stroke=\"#D8C546\" stroke-width=\"3.5\"/>\n<path d=\"M370 162 C410 175 420 218 468 222 M459 213 L468 222 L457 228\"/>\n</g>\n<g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M510 38 L544 98 H476 Z\"/>\n<path d=\"M510 59 V76 M510 86 V87\"/>\n<path d=\"M554 70 H640 M630 62 L640 70 L630 78\"/>\n</g>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\" stroke-linecap=\"round\">\n<rect x=\"655\" y=\"35\" width=\"44\" height=\"72\" rx=\"8\"/>\n<path d=\"M669 96 H685\"/>\n<rect x=\"480\" y=\"190\" width=\"230\" height=\"34\" rx=\"17\"/>\n<circle cx=\"501\" cy=\"206\" r=\"7\"/>\n<path d=\"M506 211 L512 217\"/>\n</g>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2.5\">\n<rect x=\"480\" y=\"234\" width=\"68\" height=\"24\" rx=\"4\"/>\n<rect x=\"561\" y=\"234\" width=\"68\" height=\"24\" rx=\"4\"/>\n<rect x=\"642\" y=\"234\" width=\"68\" height=\"24\" rx=\"4\"/>\n</g>\n<rect x=\"561\" y=\"234\" width=\"68\" height=\"24\" rx=\"4\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"80\" y=\"236\" font-size=\"18\">Camera watches</text>\n<text x=\"285\" y=\"218\" font-size=\"18\">Describes it live</text>\n<text x=\"510\" y=\"128\" font-size=\"18\" fill=\"#D8C546\">Unusual activity</text>\n<text x=\"677\" y=\"134\" font-size=\"18\">Owner alerted</text>\n<text x=\"608\" y=\"212\" font-size=\"16\">“red van at gate”</text>\n<text x=\"595\" y=\"286\" font-size=\"18\">Search all footage</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I imagine an AI surveillance system that actively watches and describes actions as they happen. It would summarise what it sees in real time, tag anything unusual and inform the owner about it. Because every action gets described and tagged in words, the footage becomes searchable, so I could find a moment by saying what happened instead of scrubbing through hours of video. The two jobs work together: alerting me to unusual activity right away, and keeping a record I can easily search while things are still unfolding."
+  }
+ ]
+}

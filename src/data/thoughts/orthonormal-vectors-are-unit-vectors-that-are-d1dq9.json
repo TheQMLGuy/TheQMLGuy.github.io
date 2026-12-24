@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3d1dq9",
+ "slug": "orthonormal-vectors-are-unit-vectors-that-are-d1dq9",
+ "title": "Orthonormal vectors are unit vectors that are orthogonal to each other.",
+ "section": "Maths",
+ "date": "2026-05-13T00:00:00.000Z",
+ "updated": "2026-05-14T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<!-- before -->\n<g stroke=\"#8C6A7C\" stroke-width=\"1.5\" fill=\"none\" stroke-dasharray=\"4 5\">\n<path d=\"M190 220 A80 80 0 0 0 110 140\"/>\n</g>\n<g stroke=\"#FCE4CF\" stroke-width=\"4\" fill=\"#FCE4CF\" stroke-linecap=\"round\">\n<path d=\"M110 220H180\"/><path d=\"M190 220l-14-7v14z\" stroke=\"none\"/>\n<path d=\"M110 220V150\"/><path d=\"M110 140l-7 14h14z\" stroke=\"none\"/>\n</g>\n<path d=\"M110 204h16v16\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"150\" y=\"248\" font-size=\"18\">length 1</text>\n<text x=\"150\" y=\"50\" font-size=\"22\">Orthonormal</text>\n</g>\n<!-- transform -->\n<path d=\"M270 160H385\" stroke=\"#D8C546\" stroke-width=\"4\" fill=\"none\"/>\n<path d=\"M398 160l-16-9v18z\" fill=\"#D8C546\"/>\n<text x=\"332\" y=\"140\" font-family=\"sans-serif\" font-size=\"24\" fill=\"#D8C546\" text-anchor=\"middle\">× k</text>\n<!-- after -->\n<path d=\"M620 240 A80 80 0 0 0 540 160\" stroke=\"#8C6A7C\" stroke-width=\"1.5\" stroke-dasharray=\"4 5\" fill=\"none\"/>\n<g stroke=\"#FCE4CF\" stroke-width=\"4\" fill=\"#FCE4CF\" stroke-linecap=\"round\">\n<path d=\"M540 240H690\"/><path d=\"M700 240l-14-7v14z\" stroke=\"none\"/>\n<path d=\"M540 240V90\"/><path d=\"M540 80l-7 14h14z\" stroke=\"none\"/>\n</g>\n<path d=\"M540 222h18v18\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\"/>\n<g font-family=\"sans-serif\" text-anchor=\"middle\">\n<text x=\"620\" y=\"272\" font-size=\"18\" fill=\"#FCE4CF\">length |k| ≠ 1</text>\n<text x=\"660\" y=\"50\" font-size=\"22\" fill=\"#FCE4CF\">Only orthogonal</text>\n<text x=\"640\" y=\"200\" font-size=\"18\" fill=\"#D8C546\">still 90°</text>\n<text x=\"332\" y=\"190\" font-size=\"16\" fill=\"#8C6A7C\">|k| ≠ 1</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Orthonormal vectors are unit vectors that are orthogonal to each other. If I multiply all of them by the same non-zero constant k, every inner product between different vectors stays zero, so they remain orthogonal, but each now has length |k| instead of 1. So k times an orthonormal set gives an orthogonal set. In matrix terms, QᵀQ = I becomes (kQ)ᵀ(kQ) = k²I. This uniform scaling keeps angles but changes distances, while using a different scalar for each vector still keeps them orthogonal with different lengths."
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780543234625",
+ "slug": "i-propose-a-behind-the-scenes-counterpart-34625",
+ "title": "I propose a behind-the-scenes counterpart for any formal document, such as a constitution.",
+ "section": "World",
+ "date": "2026-06-04T00:00:00.000Z",
+ "updated": "2026-06-05T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/><g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\" stroke-linejoin=\"round\"><path d=\"M40 82 H144 Q154 82 154 92 V128 Q154 138 144 138 H78 L60 156 V138 H40 Q30 138 30 128 V92 Q30 82 40 82 Z\"/><path d=\"M80 164 H166 Q176 164 176 174 V200 Q176 210 166 210 H160 V226 L142 210 H80 Q70 210 70 200 V174 Q70 164 80 164 Z\"/><path d=\"M50 101 H132 M50 119 H112 M90 180 H156 M90 195 H134\"/></g><path d=\"M178 132 H244 M234 123 L246 132 L234 141\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/><path d=\"M258 64 H366 L394 92 V232 H258 Z M366 64 V92 H394\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M278 112 H372 M278 152 H372 M278 192 H372\" stroke=\"#FCE4CF\" stroke-width=\"5\" stroke-linecap=\"round\"/><g stroke=\"#D8C546\" stroke-width=\"2.5\" fill=\"#D8C546\"><path d=\"M380 112 H530 M380 152 H530 M380 192 H530\" fill=\"none\"/><circle cx=\"380\" cy=\"112\" r=\"4\"/><circle cx=\"380\" cy=\"152\" r=\"4\"/><circle cx=\"380\" cy=\"192\" r=\"4\"/></g><rect x=\"530\" y=\"64\" width=\"230\" height=\"190\" rx=\"10\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\"/><path d=\"M558 64 V254\" stroke=\"#D8C546\" stroke-width=\"3\"/><g stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M576 105 H736 M576 119 H704 M576 145 H722 M576 159 H740 M576 185 H738 M576 199 H688\"/></g><path d=\"M576 228 H730\" stroke=\"#8C6A7C\" stroke-width=\"4\" stroke-dasharray=\"8 9\"/><path d=\"M122 232 Q130 274 220 274 H470 Q510 274 524 242 M510 250 L525 240 L529 258\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\"/><g font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#FCE4CF\"><text x=\"102\" y=\"52\" font-size=\"18\">Debates and reasons</text><text x=\"326\" y=\"46\" font-size=\"20\">Law text</text><text x=\"645\" y=\"46\" font-size=\"22\" fill=\"#D8C546\">Story ledger</text><text x=\"462\" y=\"94\" font-size=\"16\">Each law linked</text><text x=\"330\" y=\"262\" font-size=\"17\">Intention preserved</text><text x=\"645\" y=\"282\" font-size=\"17\" fill=\"#8C6A7C\">Keeps evolving</text></g></svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I propose a behind-the-scenes counterpart for any formal document, such as a constitution. It's fine to have rules written down, but where they miss the mark is intention, which I believe is a key part missing from the law. The behind-the-scenes record would carry it: all the debates, all the intentions, everything that happened to make that law alive. It would evolve through a ledger, so the story of why a rule exists stays with the rule itself."
+  }
+ ]
+}

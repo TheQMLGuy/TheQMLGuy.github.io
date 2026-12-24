@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780655229454",
+ "slug": "i-have-a-very-wild-idea-29454",
+ "title": "I have a very wild idea.",
+ "section": "raw ideas",
+ "date": "2026-06-05T00:00:00.000Z",
+ "updated": "2026-09-01T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<text x=\"200\" y=\"38\" fill=\"#FCE4CF\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"middle\">Term time: school up</text>\n<text x=\"600\" y=\"38\" fill=\"#FCE4CF\" font-family=\"sans-serif\" font-size=\"22\" text-anchor=\"middle\">Holidays: farm on top</text>\n<line x1=\"400\" y1=\"60\" x2=\"400\" y2=\"280\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"4 8\"/>\n<g stroke=\"#8C6A7C\" stroke-width=\"2\" fill=\"none\">\n<path d=\"M30 170H90M310 170H370\"/>\n<path d=\"M430 170H490M710 170H770\"/>\n<path d=\"M90 170V270H310V170\" stroke-dasharray=\"6 6\"/>\n</g>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linejoin=\"round\">\n<path d=\"M90 170H310\"/>\n<path d=\"M115 170V105H285V170M105 105L200 65L295 105Z\"/>\n<path d=\"M185 170V140H215V170\"/>\n<path d=\"M135 122H160V143H135ZM240 122H265V143H240Z\"/>\n</g>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-linejoin=\"round\">\n<path d=\"M515 260V215H685V260ZM505 215L600 188L695 215Z\"/>\n<path d=\"M585 260V238H615V260\"/>\n<path d=\"M490 170V270H710V170\"/>\n</g>\n<path d=\"M490 170H710\" stroke=\"#D8C546\" stroke-width=\"8\"/>\n<g stroke=\"#D8C546\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\">\n<path d=\"M515 166V130M515 148l-12-12M515 148l12-12M558 166V130M558 148l-12-12M558 148l12-12M600 166V130M600 148l-12-12M600 148l12-12M642 166V130M642 148l-12-12M642 148l12-12M685 166V130M685 148l-12-12M685 148l12-12\"/>\n</g>\n<path d=\"M742 195V250M732 238L742 252L752 238\" stroke=\"#FCE4CF\" stroke-width=\"3\" fill=\"none\"/>\n<path d=\"M58 250V195M48 207L58 193L68 207\" stroke=\"#FCE4CF\" stroke-width=\"3\" fill=\"none\"/>\n<text x=\"200\" y=\"230\" fill=\"#8C6A7C\" font-family=\"sans-serif\" font-size=\"18\" text-anchor=\"middle\">Empty shaft below</text>\n<text x=\"600\" y=\"100\" fill=\"#D8C546\" font-family=\"sans-serif\" font-size=\"20\" text-anchor=\"middle\">Freed land grows crops</text>\n<text x=\"600\" y=\"294\" fill=\"#FCE4CF\" font-family=\"sans-serif\" font-size=\"17\" text-anchor=\"middle\">School sinks underground</text>\n<text x=\"200\" y=\"294\" fill=\"#FCE4CF\" font-family=\"sans-serif\" font-size=\"17\" text-anchor=\"middle\">Rises when classes resume</text>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I have a very wild idea. Big buildings like schools and colleges take up a lot of land, yet they sit inactive during holidays. What if we could make them go underground then, and use the freed land for farming?"
+  }
+ ]
+}

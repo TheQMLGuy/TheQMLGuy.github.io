@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3cx31d",
+ "slug": "a-circle-seems-to-have-no-asymptotes-cx31d",
+ "title": "A circle seems to have no asymptotes, since in the real plane it never…",
+ "section": "Maths",
+ "date": "2026-05-13T00:00:00.000Z",
+ "updated": "2026-05-13T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\">\n<path d=\"M82 243L270 55M258 243L70 55\" stroke-dasharray=\"6 6\"/>\n<path d=\"M271 70Q179 155 271 240M69 70Q161 155 69 240\"/>\n</g>\n<circle cx=\"170\" cy=\"155\" r=\"55\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<circle cx=\"270\" cy=\"55\" r=\"9\" fill=\"#D8C546\"/>\n<circle cx=\"70\" cy=\"55\" r=\"7\" fill=\"#19050F\" stroke=\"#FCE4CF\" stroke-width=\"2\"/>\n<g font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">\n<text x=\"286\" y=\"50\" fill=\"#D8C546\" font-size=\"22\">I</text>\n<text x=\"48\" y=\"50\" text-anchor=\"end\" font-size=\"22\">J</text>\n<text x=\"170\" y=\"36\" text-anchor=\"middle\">points at infinity</text>\n<text x=\"170\" y=\"280\" text-anchor=\"middle\">circle + its asymptotes</text>\n</g>\n<path d=\"M335 155H455\" stroke=\"#D8C546\" stroke-width=\"3\" fill=\"none\"/>\n<path d=\"M466 155L450 146V164Z\" fill=\"#D8C546\"/>\n<text x=\"398\" y=\"136\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#D8C546\">send I to ∞</text>\n<g stroke=\"#FCE4CF\" stroke-width=\"3\" fill=\"none\">\n<path d=\"M510 195L700 62M540 232L750 85M580 259L770 126\"/>\n</g>\n<text x=\"640\" y=\"290\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">circles become straight lines</text>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "A circle seems to have no asymptotes, since in the real plane it never leans toward a line. Once I allow complex coordinates, that changes. Every circle, closed up projectively, meets the line at infinity at two isotropic points, (1:i:0) and (1:−i:0). These give the directions in which a line would touch the circle at infinity, so the circle does have asymptotes, only imaginary ones. The same pair is tied to the form x²+y², which links circles to the null cone of special relativity."
+  }
+ ]
+}

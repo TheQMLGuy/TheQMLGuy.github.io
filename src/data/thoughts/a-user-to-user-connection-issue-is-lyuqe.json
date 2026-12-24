@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp8lyuqe",
+ "slug": "a-user-to-user-connection-issue-is-lyuqe",
+ "title": "A user-to-user connection issue is not always just a broken link or a flaky chat session.",
+ "section": "duochat",
+ "date": "2026-05-16T00:00:00.000Z",
+ "updated": "2026-05-17T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n\n<circle cx=\"80\" cy=\"130\" r=\"30\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<circle cx=\"720\" cy=\"130\" r=\"30\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n\n<rect x=\"132\" y=\"54\" width=\"92\" height=\"52\" rx=\"12\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\"/>\n<rect x=\"163\" y=\"65\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<rect x=\"576\" y=\"54\" width=\"92\" height=\"52\" rx=\"12\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\"/>\n<path d=\"M622 64 L640 96 L604 96 Z\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n\n<path d=\"M115 130 H340 M460 130 H685\" stroke=\"#FCE4CF\" stroke-width=\"3\" fill=\"none\"/>\n<path d=\"M340 130 L375 108 M460 130 L425 152\" stroke=\"#D8C546\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/>\n<circle cx=\"400\" cy=\"130\" r=\"42\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\" stroke-dasharray=\"7 7\"/>\n<text x=\"400\" y=\"52\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#D8C546\">Mismatched expectations</text>\n\n<path d=\"M400 178 C400 248 150 270 92 172\" stroke=\"#FCE4CF\" stroke-width=\"2.5\" fill=\"none\"/>\n<path d=\"M90 166 L90 186 L106 176 Z\" fill=\"#FCE4CF\"/>\n<path d=\"M710 172 C650 280 420 280 402 182\" stroke=\"#8C6A7C\" stroke-width=\"8\" fill=\"none\" opacity=\"0.9\"/>\n<path d=\"M401 172 L391 192 L414 190 Z\" fill=\"#8C6A7C\"/>\n\n<text x=\"215\" y=\"201\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">Re-send, over-explain</text>\n<text x=\"580\" y=\"212\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">Switch platforms</text>\n<text x=\"400\" y=\"284\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#8C6A7C\">More load, worse link</text>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "A user-to-user connection issue is not always just a broken link or a flaky chat session. It can come from mismatched expectations, different mental models, interface choices or cognitive load, so what gets lost may be meaning or trust as much as data. There is also a feedback loop: when people see lag or lost messages, they re-send, over-communicate or switch platforms, which adds traffic and server load and makes things worse. Small degradations could cascade into outages. Adaptive back-off and clearer status cues might break the loop."
+  }
+ ]
+}

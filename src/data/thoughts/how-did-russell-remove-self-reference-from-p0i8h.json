@@ -1,0 +1,15 @@
+{
+ "id": "my02615p0i8h",
+ "slug": "how-did-russell-remove-self-reference-from-p0i8h",
+ "title": "How did Russell remove self-reference from mathematics in Principia…",
+ "section": "Thoughts",
+ "date": "2026-12-23T11:37:30.206Z",
+ "updated": "2026-12-23T11:37:30.206Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" font-size=\"17\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"150\" y=\"38\" font-size=\"20\">Before: self-membership</text>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n<circle cx=\"150\" cy=\"160\" r=\"58\"/>\n<path d=\"M192 120 C270 50 290 220 213 181\"/>\n<path d=\"M226 178 L211 180 L219 194\"/>\n</g>\n<text x=\"150\" y=\"167\" font-size=\"22\">R ∈ R ?</text>\n<text x=\"150\" y=\"268\" fill=\"#8C6A7C\">paradox loops forever</text>\n<path d=\"M300 160 H380 M368 150 L382 160 L368 170\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\"/>\n<text x=\"590\" y=\"38\" font-size=\"20\">After: ladder of types</text>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n<rect x=\"430\" y=\"210\" width=\"240\" height=\"40\" rx=\"8\"/>\n<rect x=\"460\" y=\"140\" width=\"180\" height=\"40\" rx=\"8\"/>\n<rect x=\"490\" y=\"70\" width=\"120\" height=\"40\" rx=\"8\"/>\n</g>\n<text x=\"550\" y=\"236\">type 0: things</text>\n<text x=\"550\" y=\"166\">type 1: sets</text>\n<text x=\"550\" y=\"96\">type 2</text>\n<g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3.5\">\n<path d=\"M695 235 V80 M685 94 L695 78 L705 94\"/>\n</g>\n<text x=\"720\" y=\"150\" fill=\"#D8C546\" font-size=\"20\" transform=\"rotate(90 720 150)\">members only below</text>\n<text x=\"550\" y=\"284\" fill=\"#8C6A7C\">“x ∈ x” is meaningless</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "How did Russell remove self-reference from mathematics in Principia Mathematica in order to eliminate paradoxes?"
+  }
+ ]
+}

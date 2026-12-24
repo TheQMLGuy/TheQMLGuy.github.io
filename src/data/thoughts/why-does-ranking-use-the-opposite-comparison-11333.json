@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1779802411333",
+ "slug": "why-does-ranking-use-the-opposite-comparison-11333",
+ "title": "Why does ranking use the opposite comparison to counting?",
+ "section": "Maths",
+ "date": "2026-05-26T00:00:00.000Z",
+ "updated": "2026-05-26T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect x=\"0\" y=\"0\" width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"200\" y=\"40\" font-size=\"22\">Counting: how many</text>\n<text x=\"600\" y=\"40\" font-size=\"22\">Ranking: how many ahead</text>\n<line x1=\"400\" y1=\"30\" x2=\"400\" y2=\"250\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/>\n<g fill=\"#FCE4CF\">\n<circle cx=\"90\" cy=\"210\" r=\"12\"/>\n<circle cx=\"180\" cy=\"210\" r=\"12\"/><circle cx=\"180\" cy=\"182\" r=\"12\"/>\n<circle cx=\"270\" cy=\"210\" r=\"12\"/><circle cx=\"270\" cy=\"182\" r=\"12\"/><circle cx=\"270\" cy=\"154\" r=\"12\"/>\n</g>\n<text x=\"90\" y=\"250\" font-size=\"20\">1</text>\n<text x=\"180\" y=\"250\" font-size=\"20\">2</text>\n<text x=\"270\" y=\"250\" font-size=\"20\">3</text>\n<path d=\"M70 130 L285 85\" stroke=\"#8C6A7C\" stroke-width=\"3\" fill=\"none\"/>\n<path d=\"M285 85 L270 81 M285 85 L274 96\" stroke=\"#8C6A7C\" stroke-width=\"3\" fill=\"none\"/>\n<text x=\"160\" y=\"82\" font-size=\"18\" fill=\"#8C6A7C\">bigger = more</text>\n<rect x=\"565\" y=\"120\" width=\"70\" height=\"110\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\"/>\n<rect x=\"495\" y=\"160\" width=\"70\" height=\"70\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<rect x=\"635\" y=\"185\" width=\"70\" height=\"45\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<circle cx=\"600\" cy=\"100\" r=\"13\" fill=\"#D8C546\"/>\n<circle cx=\"530\" cy=\"140\" r=\"13\"/>\n<circle cx=\"670\" cy=\"165\" r=\"13\"/>\n<text x=\"600\" y=\"185\" font-size=\"24\" fill=\"#D8C546\">1st</text>\n<text x=\"530\" y=\"203\" font-size=\"20\">2nd</text>\n<text x=\"670\" y=\"214\" font-size=\"20\">3rd</text>\n<text x=\"600\" y=\"72\" font-size=\"18\" fill=\"#D8C546\">0 people ahead</text>\n<text x=\"600\" y=\"265\" font-size=\"18\" fill=\"#8C6A7C\">smaller number = higher place</text>\n</g>\n<text x=\"400\" y=\"287\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\" text-anchor=\"middle\">Rank counts from the top</text>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Why does ranking use the opposite comparison to counting? In ranking, 1 is higher than 2. In counting, it is completely the opposite, and 2 is higher than 1. The numbers are the same, so why does the direction of \"higher\" flip?"
+  }
+ ]
+}

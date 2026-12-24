@@ -1,0 +1,15 @@
+{
+ "id": "mx8ogclx7ms6",
+ "slug": "mapping-an-unknown-scale-to-a-known-x7ms6",
+ "title": "Mapping an unknown scale to a known scale.",
+ "section": "Thoughts",
+ "date": "2026-12-04T07:43:50.229Z",
+ "updated": "2026-12-04T14:11:45.574Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"400\" y=\"36\" font-size=\"20\">Unknown scale</text>\n<line x1=\"100\" y1=\"80\" x2=\"700\" y2=\"80\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<path d=\"M100 68V92 M250 72V88 M400 72V88 M550 72V88 M700 68V92\" stroke=\"#FCE4CF\" stroke-width=\"2\"/>\n<text x=\"100\" y=\"60\" font-size=\"18\">?</text>\n<text x=\"700\" y=\"60\" font-size=\"18\">?</text>\n<line x1=\"100\" y1=\"220\" x2=\"700\" y2=\"220\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<path d=\"M100 208V232 M160 213V227 M220 213V227 M280 213V227 M340 213V227 M400 213V227 M460 213V227 M520 213V227 M580 213V227 M640 213V227 M700 208V232\" stroke=\"#FCE4CF\" stroke-width=\"2\"/>\n<text x=\"100\" y=\"255\" font-size=\"18\">0</text>\n<text x=\"700\" y=\"255\" font-size=\"18\">100</text>\n<text x=\"400\" y=\"282\" font-size=\"20\">Known scale</text>\n<path d=\"M100 96L100 204 M700 96L700 204\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"6 6\" fill=\"none\"/>\n<text x=\"180\" y=\"156\" font-size=\"16\" fill=\"#8C6A7C\">match anchors</text>\n<line x1=\"490\" y1=\"88\" x2=\"490\" y2=\"204\" stroke=\"#D8C546\" stroke-width=\"4\"/>\n<path d=\"M480 200L490 216L500 200Z\" fill=\"#D8C546\"/>\n<circle cx=\"490\" cy=\"80\" r=\"9\" fill=\"#D8C546\"/>\n<circle cx=\"490\" cy=\"220\" r=\"7\" fill=\"#D8C546\"/>\n<text x=\"508\" y=\"156\" font-size=\"20\" fill=\"#D8C546\" text-anchor=\"start\">mapping</text>\n<text x=\"490\" y=\"60\" font-size=\"18\" fill=\"#D8C546\">reading</text>\n<text x=\"490\" y=\"255\" font-size=\"18\" fill=\"#D8C546\">value: 65</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Mapping an unknown scale to a known scale."
+  }
+ ]
+}

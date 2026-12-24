@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3d8rb2",
+ "slug": "can-sin-x-be-seen-as-a-d8rb2",
+ "title": "Can sin x be seen as a gateway function between a circle and an ellipse?",
+ "section": "Maths",
+ "date": "2026-05-13T00:00:00.000Z",
+ "updated": "2026-05-13T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/><g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"><circle cx=\"95\" cy=\"145\" r=\"60\"/><ellipse cx=\"385\" cy=\"145\" rx=\"90\" ry=\"48\"/></g><g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\"><path d=\"M170 145 C185 105 200 105 215 145 S245 185 260 145\"/><path d=\"M260 145 H283\"/><path d=\"M275 137 L285 145 L275 153\"/></g><g stroke=\"#8C6A7C\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"6 6\"><path d=\"M485 145 H555\"/><path d=\"M620 40 Q545 110 620 180\"/><path d=\"M660 40 Q735 110 660 180\"/><path d=\"M575 235 C575 190 630 205 650 230 C675 260 725 260 725 225 C725 195 680 200 650 230 C620 265 575 265 575 235 Z\"/></g><path d=\"M546 137 L556 145 L546 153\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\"/><g font-family=\"sans-serif\" text-anchor=\"middle\" font-size=\"18\" fill=\"#FCE4CF\"><text x=\"95\" y=\"240\">circle</text><text x=\"385\" y=\"240\">ellipse</text><text x=\"215\" y=\"75\" fill=\"#D8C546\" font-size=\"22\">sine gateway</text><text x=\"215\" y=\"210\" fill=\"#8C6A7C\" font-size=\"16\">from y″ = −y</text><text x=\"520\" y=\"120\" fill=\"#D8C546\" font-size=\"24\">?</text><text x=\"640\" y=\"115\">other conics</text><text x=\"650\" y=\"288\">higher-degree curves</text></g></svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Can sin x be seen as a gateway function between a circle and an ellipse? Differential equations help us find functions, and sine solves y'' + y = 0, whose plot of y against y' is a circle. Changing it to y'' + λy = 0 stretches that circle into an ellipse, with λ setting the shape. I want to use this to find more gateway functions, linking other conic sections and the higher-degree curves from equations in two variables. Nonlinear equations, whose solutions include Jacobi elliptic functions, might be one route."
+  }
+ ]
+}

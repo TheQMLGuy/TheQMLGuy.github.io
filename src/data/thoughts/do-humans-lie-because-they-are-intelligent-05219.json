@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1779822505219",
+ "slug": "do-humans-lie-because-they-are-intelligent-05219",
+ "title": "Do humans lie because they are intelligent, or is lying what shows that…",
+ "section": "Neural Intelligence",
+ "date": "2026-05-26T00:00:00.000Z",
+ "updated": "2026-05-26T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"400\" y=\"40\" font-size=\"22\">Which way does the arrow point?</text>\n\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n<rect x=\"70\" y=\"115\" width=\"200\" height=\"70\" rx=\"14\"/>\n<rect x=\"530\" y=\"115\" width=\"200\" height=\"70\" rx=\"14\"/>\n<path d=\"M270 128 C345 70 455 70 526 125\"/>\n<path d=\"M530 172 C455 230 345 230 274 175\"/>\n</g>\n<path d=\"M530 128 L514 123 L523 112 Z\"/>\n<path d=\"M270 172 L286 177 L277 188 Z\"/>\n\n<text x=\"170\" y=\"158\" font-size=\"24\">Intelligence</text>\n<text x=\"630\" y=\"158\" font-size=\"24\">Lying</text>\n\n<text x=\"400\" y=\"72\" font-size=\"18\">cause: smart, so lies?</text>\n<text x=\"400\" y=\"240\" font-size=\"18\">evidence: lies, so smart?</text>\n\n<circle cx=\"400\" cy=\"150\" r=\"36\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\"/>\n<text x=\"400\" y=\"163\" font-size=\"36\" fill=\"#D8C546\">?</text>\n\n<text x=\"400\" y=\"281\" font-size=\"18\" fill=\"#8C6A7C\">Same puzzle in AI</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Do humans lie because they are intelligent, or is lying what shows that they are intelligent? The question is whether lying is a result of intelligence or a sign we read it from. I see the same consequence versus causation problem in AI."
+  }
+ ]
+}

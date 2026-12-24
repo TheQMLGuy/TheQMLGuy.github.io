@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp9xcj1o",
+ "slug": "why-do-people-keep-creating-great-things-xcj1o",
+ "title": "Why do people keep creating great things even when something similar…",
+ "section": "general scenarios",
+ "date": "2026-05-17T00:00:00.000Z",
+ "updated": "2026-05-17T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<text x=\"40\" y=\"44\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#FCE4CF\">Same destination</text>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\" stroke-linecap=\"round\">\n<path d=\"M80 100 C220 80 380 95 600 145\"/>\n<path d=\"M80 150 C230 165 380 130 600 150\"/>\n</g>\n<g fill=\"#8C6A7C\">\n<circle cx=\"80\" cy=\"100\" r=\"7\"/>\n<circle cx=\"80\" cy=\"150\" r=\"7\"/>\n</g>\n<circle cx=\"625\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\"/>\n<text x=\"625\" y=\"107\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#8C6A7C\">Already done</text>\n<circle cx=\"80\" cy=\"230\" r=\"10\" fill=\"#FCE4CF\"/>\n<text x=\"60\" y=\"270\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">A different person</text>\n<path d=\"M80 230 C190 180 260 285 370 235 S530 200 670 225\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n<path d=\"M660 213 L679 226 L659 235\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<text x=\"360\" y=\"275\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">Their own path</text>\n<path d=\"M721 197 L729 217 L750 225 L729 233 L721 253 L713 233 L692 225 L713 217 Z\" fill=\"#D8C546\"/>\n<text x=\"780\" y=\"279\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#D8C546\">Something only theirs</text>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Why do people keep creating great things even when something similar has already been done?"
+  }
+ ]
+}

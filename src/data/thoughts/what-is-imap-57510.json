@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780469057510",
+ "slug": "what-is-imap-57510",
+ "title": "What is IMAP?",
+ "section": "Software Eng.",
+ "date": "2026-06-03T00:00:00.000Z",
+ "updated": "2026-06-03T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<text x=\"400\" y=\"34\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#FCE4CF\">IMAP: your mail stays put</text>\n<rect x=\"44\" y=\"80\" width=\"200\" height=\"160\" rx=\"12\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\">\n<path d=\"M104 104h80v34h-80zM104 104l40 20 40-20M104 148h80v34h-80zM104 148l40 20 40-20M104 192h80v34h-80zM104 192l40 20 40-20\"/>\n</g>\n<text x=\"144\" y=\"270\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#D8C546\">Server holds the originals</text>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\">\n<rect x=\"592\" y=\"66\" width=\"150\" height=\"80\" rx=\"8\"/><path d=\"M574 156h186\"/>\n<rect x=\"636\" y=\"180\" width=\"62\" height=\"96\" rx=\"10\"/><path d=\"M657 265h20\"/>\n<path d=\"M614 88h106M614 106h106M614 124h70M648 200h38M648 218h38M648 236h24\"/>\n</g>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n<path d=\"M254 122C360 92 470 90 566 100M554 90l14 10-14 9\"/>\n<path d=\"M626 228C500 244 360 234 254 204M265 198l-13 6 11 10\"/>\n</g>\n<text x=\"410\" y=\"80\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"17\" fill=\"#FCE4CF\">fetches copies to view</text>\n<text x=\"430\" y=\"262\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"17\" fill=\"#FCE4CF\">\"mark as read\"</text>\n<path d=\"M254 160C380 156 500 172 624 208M612 198l14 11-17 3\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"7 6\"/>\n<text x=\"420\" y=\"149\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"17\" fill=\"#8C6A7C\">every device stays synced</text>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "What is IMAP? I want to understand what it is and how it works as the invisible plumbing behind email."
+  }
+ ]
+}

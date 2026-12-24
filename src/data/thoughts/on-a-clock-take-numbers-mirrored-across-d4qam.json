@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3d4qam",
+ "slug": "on-a-clock-take-numbers-mirrored-across-d4qam",
+ "title": "On a clock, take numbers mirrored across the vertical axis, like 1 and 11 or 2 and 10.",
+ "section": "Maths",
+ "date": "2026-05-13T00:00:00.000Z",
+ "updated": "2026-05-13T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect x=\"0\" y=\"0\" width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\">\n<circle cx=\"170\" cy=\"150\" r=\"95\"/>\n<circle cx=\"540\" cy=\"150\" r=\"95\"/>\n</g>\n<g stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"6 6\">\n<path d=\"M170 35V268M540 35V268\"/>\n</g>\n<g stroke=\"#8C6A7C\" stroke-width=\"2\">\n<path d=\"M122.5 67.7H217.5M465.7 90.8H614.3M498.8 235.6H581.2\"/>\n</g>\n<g stroke=\"#D8C546\" stroke-width=\"5\" stroke-linecap=\"round\">\n<path d=\"M87.7 102.5H252.3M447.4 171.1H632.6\"/>\n</g>\n<g fill=\"#FCE4CF\">\n<circle cx=\"170\" cy=\"55\" r=\"4\"/><circle cx=\"217.5\" cy=\"67.7\" r=\"4\"/><circle cx=\"252.3\" cy=\"102.5\" r=\"6\"/><circle cx=\"265\" cy=\"150\" r=\"4\"/><circle cx=\"252.3\" cy=\"197.5\" r=\"4\"/><circle cx=\"217.5\" cy=\"232.3\" r=\"4\"/><circle cx=\"170\" cy=\"245\" r=\"4\"/><circle cx=\"122.5\" cy=\"232.3\" r=\"4\"/><circle cx=\"87.7\" cy=\"197.5\" r=\"4\"/><circle cx=\"75\" cy=\"150\" r=\"4\"/><circle cx=\"87.7\" cy=\"102.5\" r=\"6\"/><circle cx=\"122.5\" cy=\"67.7\" r=\"4\"/>\n<circle cx=\"540\" cy=\"55\" r=\"5\"/><circle cx=\"614.3\" cy=\"90.8\" r=\"5\"/><circle cx=\"632.6\" cy=\"171.1\" r=\"6\"/><circle cx=\"581.2\" cy=\"235.6\" r=\"5\"/><circle cx=\"498.8\" cy=\"235.6\" r=\"5\"/><circle cx=\"447.4\" cy=\"171.1\" r=\"6\"/><circle cx=\"465.7\" cy=\"90.8\" r=\"5\"/>\n</g>\n<path d=\"M306 150H398M386 141L399 150L386 159\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<g font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"270\" y=\"98\">2</text>\n<text x=\"68\" y=\"98\">10</text>\n<text x=\"352\" y=\"134\">12 → n</text>\n<text x=\"649\" y=\"177\">k</text>\n<text x=\"420\" y=\"177\">n−k</text>\n<text x=\"170\" y=\"286\" fill=\"#8C6A7C\" font-size=\"16\">mirror pairs</text>\n<text x=\"540\" y=\"286\" fill=\"#8C6A7C\" font-size=\"16\">nth roots of unity</text>\n<text x=\"718\" y=\"60\" fill=\"#D8C546\" font-size=\"20\">gap = 60|a−b|/n min</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "On a clock, take numbers mirrored across the vertical axis, like 1 and 11 or 2 and 10. Their difference in minutes is 5 times the absolute difference between the numbers, and this seems true whichever mirror axis I choose. I can view the clock as a unit circle in the Cartesian or Argand plane, with the twelve numbers as the 12th roots of unity. Mirroring across the horizontal axis, for instance, is complex conjugation. What would an arbitrary clock look like, with its numbers placed at the nth roots of unity?"
+  }
+ ]
+}

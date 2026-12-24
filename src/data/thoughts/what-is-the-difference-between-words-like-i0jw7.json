@@ -1,0 +1,15 @@
+{
+ "id": "my025d3i0jw7",
+ "slug": "what-is-the-difference-between-words-like-i0jw7",
+ "title": "What is the difference between words like whatever, but and…",
+ "section": "Thoughts",
+ "date": "2026-12-23T11:36:59.023Z",
+ "updated": "2026-12-23T11:36:59.023Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"400\" y=\"38\" font-size=\"22\">Words that handle earlier ideas</text>\n\n<rect x=\"40\" y=\"128\" width=\"120\" height=\"50\" rx=\"10\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\"/>\n<text x=\"100\" y=\"160\" font-size=\"18\">Idea A</text>\n\n<path d=\"M160 153 H250\" stroke=\"#FCE4CF\" stroke-width=\"3\" fill=\"none\"/>\n<path d=\"M250 153 C300 153 300 90 360 90 H600\" stroke=\"#FCE4CF\" stroke-width=\"3\" fill=\"none\"/>\n<path d=\"M590 82 L606 90 L590 98 Z\"/>\n<path d=\"M250 153 H600\" stroke=\"#D8C546\" stroke-width=\"5\" fill=\"none\"/>\n<path d=\"M590 143 L610 153 L590 163 Z\" fill=\"#D8C546\"/>\n<path d=\"M250 153 C300 153 300 228 360 228 H470\" stroke=\"#8C6A7C\" stroke-width=\"3\" fill=\"none\"/>\n<path d=\"M480 210 L516 246 M516 210 L480 246\" stroke=\"#8C6A7C\" stroke-width=\"4\" fill=\"none\"/>\n<circle cx=\"250\" cy=\"153\" r=\"7\"/>\n\n<text x=\"440\" y=\"78\" font-size=\"20\">but: turns away</text>\n<text x=\"440\" y=\"140\" font-size=\"20\" fill=\"#D8C546\">nonetheless: holds anyway</text>\n<text x=\"420\" y=\"216\" font-size=\"20\">whatever: drops it</text>\n\n<text x=\"690\" y=\"96\" font-size=\"18\">new point wins</text>\n<text x=\"690\" y=\"159\" font-size=\"18\" fill=\"#D8C546\">both stand</text>\n<text x=\"600\" y=\"234\" font-size=\"18\" fill=\"#8C6A7C\">who cares</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "What is the difference between words like whatever, but and nonetheless, and other words of this kind?"
+  }
+ ]
+}

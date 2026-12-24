@@ -1,0 +1,15 @@
+{
+ "id": "mx53p3snnf1n",
+ "slug": "what-happens-when-the-transpose-of-one-nnf1n",
+ "title": "What happens when the transpose of one matrix is the inverse of the other?",
+ "section": "Thoughts",
+ "date": "2026-12-01T19:39:28.247Z",
+ "updated": "2026-12-01T19:39:49.674Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"400\" y=\"42\" font-size=\"24\" fill=\"#D8C546\">Aᵀ = A⁻¹ : orthogonal matrix</text>\n\n<g stroke=\"#8C6A7C\" stroke-width=\"1.5\" fill=\"none\">\n<circle cx=\"170\" cy=\"165\" r=\"80\"/>\n<circle cx=\"630\" cy=\"165\" r=\"80\"/>\n<path d=\"M80 165H260M170 75V255M540 165H720M630 75V255\"/>\n</g>\n\n<g stroke=\"#FCE4CF\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M170 165H250M238 158L250 165L238 172\"/>\n<path d=\"M170 165V85M163 97L170 85L177 97\"/>\n<path d=\"M630 165L699 125M685 125L699 125L692 137\"/>\n<path d=\"M630 165L590 96M590 110L590 96L602 103\"/>\n</g>\n<path d=\"M170 145H190V165M620 148L637 138L647 155\" stroke=\"#8C6A7C\" stroke-width=\"2\" fill=\"none\"/>\n\n<g stroke=\"#D8C546\" stroke-width=\"3\" fill=\"none\">\n<path d=\"M290 135Q400 85 510 135M496 133L510 135L505 122\"/>\n</g>\n<path d=\"M510 200Q400 250 290 200M304 202L290 200L295 213\" stroke=\"#FCE4CF\" stroke-width=\"3\" fill=\"none\"/>\n\n<text x=\"400\" y=\"96\" font-size=\"20\" fill=\"#D8C546\">A rotates/reflects</text>\n<text x=\"400\" y=\"255\" font-size=\"20\">Aᵀ undoes it</text>\n<text x=\"400\" y=\"171\" font-size=\"18\" fill=\"#8C6A7C\">AᵀA = I</text>\n<text x=\"170\" y=\"285\" font-size=\"17\">perpendicular unit vectors</text>\n<text x=\"630\" y=\"285\" font-size=\"17\">lengths, angles unchanged</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "What happens when the transpose of one matrix is the inverse of the other?"
+  }
+ ]
+}

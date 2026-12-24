@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1782546066103",
+ "slug": "i-want-to-use-ai-to-find-66103",
+ "title": "I want to use AI to find tactical rules that give us an advantage.",
+ "section": "Neural Intelligence",
+ "date": "2026-06-27T00:00:00.000Z",
+ "updated": "2026-06-27T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/><g font-family=\"sans-serif\" fill=\"#FCE4CF\" font-size=\"17\" text-anchor=\"middle\"><text x=\"105\" y=\"40\">AI proposes rules</text><text x=\"370\" y=\"40\">RL self-play tests</text><text x=\"667\" y=\"40\" fill=\"#D8C546\" font-size=\"20\">Winning tactical rule</text><text x=\"105\" y=\"250\" fill=\"#8C6A7C\">many, fast</text><text x=\"370\" y=\"284\" fill=\"#8C6A7C\">rewards guide next guesses</text><text x=\"667\" y=\"250\">control the centre</text></g><g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\"><rect x=\"50\" y=\"70\" width=\"90\" height=\"32\" rx=\"6\"/><rect x=\"65\" y=\"114\" width=\"90\" height=\"32\" rx=\"6\" stroke=\"#D8C546\"/><rect x=\"45\" y=\"158\" width=\"90\" height=\"32\" rx=\"6\"/><rect x=\"70\" y=\"202\" width=\"90\" height=\"26\" rx=\"6\" stroke=\"#8C6A7C\"/><path d=\"M178 148H262M250 140L264 148L250 156\"/><rect x=\"290\" y=\"70\" width=\"160\" height=\"160\"/><path d=\"M330 70V230M370 70V230M410 70V230M290 110H450M290 150H450M290 190H450\" stroke=\"#8C6A7C\"/><path d=\"M478 148H562M550 140L564 148L550 156\"/><path d=\"M370 236V262H105V241M97 252L105 238L113 252\" stroke=\"#8C6A7C\" stroke-dasharray=\"6 5\"/></g><g fill=\"#FCE4CF\"><circle cx=\"310\" cy=\"90\" r=\"11\"/><circle cx=\"430\" cy=\"210\" r=\"11\" fill=\"#8C6A7C\"/><circle cx=\"390\" cy=\"90\" r=\"11\" fill=\"#8C6A7C\"/><circle cx=\"310\" cy=\"210\" r=\"11\"/></g><rect x=\"587\" y=\"70\" width=\"160\" height=\"160\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\"/><path d=\"M627 70V230M667 70V230M707 70V230M587 110H747M587 150H747M587 190H747\" stroke=\"#8C6A7C\" stroke-width=\"1.5\"/><rect x=\"627\" y=\"110\" width=\"80\" height=\"80\" fill=\"#D8C546\" fill-opacity=\"0.35\" stroke=\"#D8C546\" stroke-width=\"4\"/><g fill=\"#D8C546\"><circle cx=\"647\" cy=\"130\" r=\"12\"/><circle cx=\"687\" cy=\"170\" r=\"12\"/></g></svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I want to use AI to find tactical rules that give us an advantage. In chess, having your pawn in the centre is an advantage. We may not know exactly when it will pay off, but it does. Those are the rules I want to fetch, by combining reinforcement learning with an AI that hypothesises fast and a lot. It could also study failures and near-wins, say in Clash Royale matches. The catch is that once a rule becomes common knowledge, its edge fades."
+  }
+ ]
+}

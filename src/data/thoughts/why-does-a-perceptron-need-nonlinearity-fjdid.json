@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3fjdid",
+ "slug": "why-does-a-perceptron-need-nonlinearity-fjdid",
+ "title": "Why does a perceptron need nonlinearity?",
+ "section": "Deep Learning",
+ "date": "2026-05-13T00:00:00.000Z",
+ "updated": "2026-05-13T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/><g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\"><text x=\"140\" y=\"38\" font-size=\"20\">One flat cut</text><g stroke=\"#FCE4CF\" stroke-width=\"2\"><rect x=\"45\" y=\"55\" width=\"190\" height=\"180\" rx=\"8\" fill=\"none\" stroke=\"#8C6A7C\"/><path d=\"M55 205 L225 95\" fill=\"none\" stroke-width=\"3\"/></g><g fill=\"#FCE4CF\"><circle cx=\"135\" cy=\"140\" r=\"6\"/><circle cx=\"153\" cy=\"152\" r=\"6\"/><circle cx=\"130\" cy=\"163\" r=\"6\"/></g><g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\"><circle cx=\"75\" cy=\"90\" r=\"6\"/><circle cx=\"135\" cy=\"75\" r=\"6\"/><circle cx=\"208\" cy=\"140\" r=\"6\"/><circle cx=\"185\" cy=\"210\" r=\"6\"/><circle cx=\"85\" cy=\"160\" r=\"6\"/></g><text x=\"140\" y=\"265\" font-size=\"17\">Linear + linear = linear</text><g stroke=\"#FCE4CF\" stroke-width=\"2\" fill=\"none\"><path d=\"M260 145 H525\"/><path d=\"M513 137 L527 145 L513 153\"/></g><circle cx=\"395\" cy=\"145\" r=\"44\" fill=\"#19050F\" stroke=\"#D8C546\" stroke-width=\"4\"/><path d=\"M368 164 C395 164 395 126 422 126\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"5\" stroke-linecap=\"round\"/><text x=\"395\" y=\"75\" font-size=\"20\" fill=\"#D8C546\">Nonlinear activation</text><text x=\"395\" y=\"222\" font-size=\"17\">Stops the collapse</text><text x=\"660\" y=\"38\" font-size=\"20\">Bent boundary</text><rect x=\"565\" y=\"55\" width=\"190\" height=\"180\" rx=\"8\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\"/><path d=\"M655 108 C695 100 708 135 692 160 C680 188 635 195 620 168 C602 138 620 112 655 108 Z\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\"/><g fill=\"#FCE4CF\"><circle cx=\"655\" cy=\"140\" r=\"6\"/><circle cx=\"673\" cy=\"152\" r=\"6\"/><circle cx=\"650\" cy=\"163\" r=\"6\"/></g><g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\"><circle cx=\"595\" cy=\"90\" r=\"6\"/><circle cx=\"655\" cy=\"75\" r=\"6\"/><circle cx=\"728\" cy=\"140\" r=\"6\"/><circle cx=\"705\" cy=\"210\" r=\"6\"/><circle cx=\"592\" cy=\"185\" r=\"6\"/></g><text x=\"660\" y=\"265\" font-size=\"17\">Universal approximation</text></g></svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Why does a perceptron need nonlinearity? A single linear unit can only cut space with a flat hyperplane, however many inputs it gets. Stacking linear layers does not help, because the composition collapses back into one linear transform, essentially linear regression. A nonlinear activation between layers prevents this collapse and lets each layer reshape the data before the next one sees it. That is what gives a deep enough or wide enough network universal approximation power, a result associated with Cybenko and Hornik around 1990."
+  }
+ ]
+}

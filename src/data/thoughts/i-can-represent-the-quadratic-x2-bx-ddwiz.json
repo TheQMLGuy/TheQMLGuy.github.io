@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3ddwiz",
+ "slug": "i-can-represent-the-quadratic-x2-bx-ddwiz",
+ "title": "I can represent the quadratic x² + bx + c with the matrix [x 1; −c…",
+ "section": "Maths",
+ "date": "2026-05-13T00:00:00.000Z",
+ "updated": "2026-05-13T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<text x=\"120\" y=\"157\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#FCE4CF\" text-anchor=\"middle\">x² + bx + c = 0</text>\n<path d=\"M222 150H272M262 142L274 150L262 158\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\"/>\n<path d=\"M314 100H298V200H314M422 100H438V200H422\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<g font-family=\"sans-serif\" font-size=\"24\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"337\" y=\"137\">0</text>\n<text x=\"399\" y=\"137\">1</text>\n<text x=\"337\" y=\"180\">−c</text>\n<text x=\"399\" y=\"180\">−b</text>\n</g>\n<text x=\"368\" y=\"80\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#8C6A7C\" text-anchor=\"middle\">companion matrix</text>\n<text x=\"368\" y=\"232\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#8C6A7C\" text-anchor=\"middle\">diagonal 0, −b (not x)</text>\n<path d=\"M456 150H506M496 142L508 150L496 158\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\"/>\n<path d=\"M525 150H735M630 45V250\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"1.5\"/>\n<path d=\"M575 232L685 68M540 96L720 204\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"1.5\" stroke-dasharray=\"5 6\"/>\n<g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"5\" stroke-linecap=\"round\">\n<path d=\"M630 150L674 84M661 89L674 84L675 98\"/>\n<path d=\"M630 150L580 180M586 167L580 180L594 181\"/>\n</g>\n<circle cx=\"630\" cy=\"150\" r=\"5\" fill=\"#FCE4CF\"/>\n<text x=\"694\" y=\"70\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">× r₁</text>\n<text x=\"538\" y=\"207\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">× r₂</text>\n<text x=\"630\" y=\"280\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#D8C546\" text-anchor=\"middle\">eigenvalues = roots</text>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I can represent the quadratic x² + bx + c with the matrix [x 1; −c x+b], and its eigenvalues give the factors of the polynomial. Their product is the determinant, which is exactly x² + bx + c, and their sum is the trace, 2x + b. Factorising then becomes a question about a two-dimensional linear transformation, closely related to the companion matrix. What does this transformation mean geometrically: a shear, rotation or scaling? And do larger n×n matrices reveal similar structure for higher-degree polynomials?"
+  }
+ ]
+}

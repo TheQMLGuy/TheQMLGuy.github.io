@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1779818933002",
+ "slug": "life-is-better-when-nobody-knows-what-33002",
+ "title": "Life is better when nobody knows what you are doing.",
+ "section": "Philosophy",
+ "date": "2026-05-26T00:00:00.000Z",
+ "updated": "2026-05-26T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<line x1=\"400\" y1=\"28\" x2=\"400\" y2=\"272\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"6 8\"/>\n\n<g font-family=\"sans-serif\" text-anchor=\"middle\">\n<text x=\"200\" y=\"44\" font-size=\"22\" fill=\"#FCE4CF\">Watched</text>\n<text x=\"600\" y=\"44\" font-size=\"22\" fill=\"#D8C546\">Unwatched</text>\n\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\">\n<path d=\"M52 92 Q72 76 92 92 Q72 108 52 92 Z\"/>\n<path d=\"M308 92 Q328 76 348 92 Q328 108 308 92 Z\"/>\n<path d=\"M44 196 Q64 180 84 196 Q64 212 44 196 Z\"/>\n<path d=\"M316 196 Q336 180 356 196 Q336 212 316 196 Z\"/>\n<path d=\"M90 101 L162 143 M310 101 L238 143 M86 191 L160 170 M314 191 L240 170\" stroke-dasharray=\"4 5\"/>\n</g>\n<g fill=\"#8C6A7C\">\n<circle cx=\"72\" cy=\"92\" r=\"5\"/><circle cx=\"328\" cy=\"92\" r=\"5\"/><circle cx=\"64\" cy=\"196\" r=\"5\"/><circle cx=\"336\" cy=\"196\" r=\"5\"/>\n</g>\n<rect x=\"162\" y=\"100\" width=\"76\" height=\"120\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"4\" stroke-linecap=\"round\">\n<circle cx=\"200\" cy=\"140\" r=\"14\"/>\n<path d=\"M200 154 V188 M200 164 L182 180 M200 164 L218 180 M200 188 L188 212 M200 188 L212 212\"/>\n</g>\n<text x=\"200\" y=\"258\" font-size=\"18\" fill=\"#8C6A7C\">performing for others</text>\n\n<g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<circle cx=\"600\" cy=\"114\" r=\"16\"/>\n<path d=\"M600 130 L596 174 M598 142 L562 116 M598 142 L638 110 M596 174 L566 204 M596 174 L634 194 L648 172\"/>\n</g>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\" stroke-linecap=\"round\">\n<path d=\"M510 120 q14 -14 28 0 t28 0\" opacity=\"0.7\"/>\n<path d=\"M660 148 q14 -14 28 0 t28 0\" opacity=\"0.7\"/>\n<path d=\"M522 176 v-22 l16 -5 v22\"/>\n<path d=\"M676 96 v-22 l16 -5 v22\"/>\n</g>\n<g fill=\"#FCE4CF\">\n<circle cx=\"518\" cy=\"176\" r=\"5\"/><circle cx=\"534\" cy=\"171\" r=\"5\"/><circle cx=\"672\" cy=\"96\" r=\"5\"/><circle cx=\"688\" cy=\"91\" r=\"5\"/>\n</g>\n<path d=\"M530 214 H670\" stroke=\"#8C6A7C\" stroke-width=\"2\"/>\n<text x=\"600\" y=\"258\" font-size=\"18\" fill=\"#FCE4CF\">free to be yourself</text>\n</g>\n\n<path d=\"M372 150 H426 M414 138 L428 150 L414 162\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Life is better when nobody knows what you are doing."
+  }
+ ]
+}

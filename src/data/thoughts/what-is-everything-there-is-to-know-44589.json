@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780336144589",
+ "slug": "what-is-everything-there-is-to-know-44589",
+ "title": "What is everything there is to know about anything?",
+ "section": "Philosophy",
+ "date": "2026-06-01T00:00:00.000Z",
+ "updated": "2026-06-06T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<text x=\"140\" y=\"38\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#FCE4CF\">Endless facts about TV</text>\n<g fill=\"#8C6A7C\">\n<circle cx=\"40\" cy=\"70\" r=\"3\"/><circle cx=\"80\" cy=\"95\" r=\"4\"/><circle cx=\"125\" cy=\"65\" r=\"2\"/><circle cx=\"170\" cy=\"90\" r=\"3\"/><circle cx=\"220\" cy=\"68\" r=\"4\"/><circle cx=\"250\" cy=\"110\" r=\"2\"/><circle cx=\"55\" cy=\"130\" r=\"2\"/><circle cx=\"105\" cy=\"135\" r=\"3\"/><circle cx=\"155\" cy=\"125\" r=\"4\"/><circle cx=\"205\" cy=\"140\" r=\"3\"/><circle cx=\"35\" cy=\"175\" r=\"4\"/><circle cx=\"85\" cy=\"185\" r=\"2\"/><circle cx=\"135\" cy=\"170\" r=\"3\"/><circle cx=\"185\" cy=\"190\" r=\"2\"/><circle cx=\"240\" cy=\"175\" r=\"4\"/><circle cx=\"60\" cy=\"230\" r=\"3\"/><circle cx=\"115\" cy=\"220\" r=\"4\"/><circle cx=\"165\" cy=\"240\" r=\"2\"/><circle cx=\"215\" cy=\"220\" r=\"3\"/><circle cx=\"90\" cy=\"265\" r=\"2\"/><circle cx=\"195\" cy=\"265\" r=\"4\"/><circle cx=\"250\" cy=\"248\" r=\"2\"/>\n</g>\n<path d=\"M275 75 L385 130 L385 170 L275 245 Z\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\n<text x=\"345\" y=\"272\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#D8C546\">Your question</text>\n<path d=\"M388 150 H450\" stroke=\"#D8C546\" stroke-width=\"4\" fill=\"none\"/>\n<path d=\"M462 150 L446 141 V159 Z\" fill=\"#D8C546\"/>\n<g stroke=\"#FCE4CF\" stroke-width=\"2.5\" fill=\"none\">\n<path d=\"M480 150 H520 M520 60 V240 M520 60 H555 M520 120 H555 M520 180 H555 M520 240 H555\"/>\n<rect x=\"555\" y=\"42\" width=\"200\" height=\"36\" rx=\"8\"/>\n<rect x=\"555\" y=\"102\" width=\"200\" height=\"36\" rx=\"8\"/>\n<rect x=\"555\" y=\"162\" width=\"200\" height=\"36\" rx=\"8\"/>\n<rect x=\"555\" y=\"222\" width=\"200\" height=\"36\" rx=\"8\" stroke=\"#8C6A7C\" stroke-dasharray=\"6 5\"/>\n</g>\n<circle cx=\"480\" cy=\"150\" r=\"7\" fill=\"#FCE4CF\"/>\n<g font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"655\" y=\"66\">How it works</text>\n<text x=\"655\" y=\"126\">Who it changed</text>\n<text x=\"655\" y=\"186\">What comes next</text>\n<text x=\"655\" y=\"246\" fill=\"#8C6A7C\">Skip the rest</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "What is everything there is to know about anything? I keep asking this especially now, in an era of AI, where data is extremely accessible and the whole web is open to me. With so much within reach, how do I decide what to learn, what to search and what to ask? Take any topic I might talk about, say television. What is all there is to know about it? I want a way to see the full extent of a subject, so I can choose where to go within it."
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1781355046495",
+ "slug": "what-is-a-dev-script-and-how-46495",
+ "title": "What is a dev script, and how does it differ from a production script?",
+ "section": "Software Eng.",
+ "date": "2026-06-13T00:00:00.000Z",
+ "updated": "2026-06-13T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<!-- scaffolding around a building -->\n<g stroke=\"#D8C546\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\">\n<path d=\"M80 244V70M130 244V70M290 244V70M340 244V70\"/>\n<path d=\"M80 90H130M80 140H130M80 190H130M290 90H340M290 140H340M290 190H340\"/>\n<path d=\"M80 140L130 90M80 190L130 140M80 244L130 190M340 140L290 90M340 190L290 140M340 244L290 190\"/>\n</g>\n<g stroke=\"#8C6A7C\" stroke-width=\"3\" fill=\"none\" stroke-dasharray=\"8 7\">\n<rect x=\"145\" y=\"90\" width=\"130\" height=\"154\"/>\n</g>\n<text x=\"210\" y=\"45\" font-size=\"24\" fill=\"#D8C546\">Dev script: scaffolding</text>\n<text x=\"210\" y=\"145\" font-size=\"17\">seed database</text>\n<text x=\"210\" y=\"190\" font-size=\"17\">start local servers</text>\n<!-- arrow -->\n<path d=\"M372 165H434M420 153L436 165L420 177\" stroke=\"#8C6A7C\" stroke-width=\"3\" fill=\"none\"/>\n<!-- finished product -->\n<g stroke=\"#FCE4CF\" stroke-width=\"3\" fill=\"none\" stroke-linejoin=\"round\">\n<path d=\"M485 244V100L590 70L695 100V244Z\"/>\n<path d=\"M515 130h35v30h-35zM630 130h35v30h-35zM570 244v-45h40v45\"/>\n</g>\n<text x=\"590\" y=\"45\" font-size=\"24\">Production script</text>\n<text x=\"590\" y=\"185\" font-size=\"18\">runs real product</text>\n<path d=\"M50 245H750\" stroke=\"#8C6A7C\" stroke-width=\"3\"/>\n<text x=\"210\" y=\"277\" font-size=\"17\" fill=\"#8C6A7C\">for developers</text>\n<text x=\"590\" y=\"277\" font-size=\"17\" fill=\"#8C6A7C\">for users</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "What is a dev script, and how does it differ from a production script? A dev script is scaffolding: code written for the developer to help build the product, while the main application is meant for the end user. A single `dev.sh` can run a migration and start a local server, replacing tedious manual commands. Some are deliberately disposable, like parsing a messy CSV once. The risks are scaffold creep, where temporary scripts become undocumented \"magic\", and spending four hours of tooling to save ten minutes."
+  }
+ ]
+}

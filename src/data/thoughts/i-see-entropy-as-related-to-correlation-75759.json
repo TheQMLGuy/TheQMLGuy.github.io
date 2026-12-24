@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1788959175759",
+ "slug": "i-see-entropy-as-related-to-correlation-75759",
+ "title": "I see entropy as related to correlation.",
+ "section": "Maths",
+ "date": "2026-09-09T00:00:00.000Z",
+ "updated": "2026-09-09T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"180\" y=\"40\" font-size=\"20\">Uncertainty about Y</text>\n<rect x=\"60\" y=\"65\" width=\"240\" height=\"36\" rx=\"6\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<text x=\"180\" y=\"145\" font-size=\"18\" fill=\"#8C6A7C\">then learn X</text>\n<path d=\"M180 160 V190 M172 181 L180 192 L188 181\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<rect x=\"60\" y=\"205\" width=\"140\" height=\"36\" rx=\"6\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<rect x=\"200\" y=\"205\" width=\"100\" height=\"36\" rx=\"6\" fill=\"#D8C546\"/>\n<path d=\"M200 101 V205 M300 101 V205\" stroke=\"#8C6A7C\" stroke-width=\"1.5\" stroke-dasharray=\"4 5\" fill=\"none\" opacity=\"0.6\"/>\n<text x=\"130\" y=\"272\" font-size=\"17\">what's left</text>\n<text x=\"250\" y=\"272\" font-size=\"17\" fill=\"#D8C546\">removed</text>\n<circle cx=\"520\" cy=\"145\" r=\"95\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<circle cx=\"640\" cy=\"145\" r=\"95\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<path d=\"M580 71.3 A95 95 0 0 1 580 218.7 A95 95 0 0 1 580 71.3 Z\" fill=\"#D8C546\"/>\n<text x=\"480\" y=\"152\" font-size=\"22\">X</text>\n<text x=\"680\" y=\"152\" font-size=\"22\">Y</text>\n<text x=\"580\" y=\"274\" font-size=\"19\" fill=\"#D8C546\">mutual information</text>\n<path d=\"M580 252 V190\" stroke=\"#D8C546\" stroke-width=\"2\" fill=\"none\"/>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I see entropy as related to correlation. Entropy measures my uncertainty about a variable, and when two things are correlated, knowing one reduces my uncertainty about the other. Mutual information says by exactly how many bits. It also goes further than ordinary correlation, which mostly captures linear relationships, because it picks up any kind of dependence, however non-linear. Picture two fair dice glued to always show the same face: each one is still just as unpredictable on its own, yet seeing one tells me the other completely."
+  }
+ ]
+}

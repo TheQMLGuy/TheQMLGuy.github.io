@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp9qv0iz",
+ "slug": "i-want-to-explore-nuclear-pulse-propulsion-qv0iz",
+ "title": "I want to explore nuclear pulse propulsion: pushing a spacecraft…",
+ "section": "general scenarios",
+ "date": "2026-05-17T00:00:00.000Z",
+ "updated": "2026-05-17T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n  <rect x=\"0\" y=\"0\" width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n\n  <g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\">\n    <circle cx=\"85\" cy=\"150\" r=\"58\" stroke-dasharray=\"3 9\" opacity=\"0.6\"/>\n    <circle cx=\"85\" cy=\"150\" r=\"36\" stroke-dasharray=\"3 9\" opacity=\"0.4\"/>\n    <circle cx=\"200\" cy=\"150\" r=\"42\" stroke-dasharray=\"6 6\"/>\n    <circle cx=\"200\" cy=\"150\" r=\"22\" stroke-dasharray=\"6 6\" opacity=\"0.7\"/>\n  </g>\n\n  <path d=\"M345 92 L357 127 L388 108 L377 139 L412 150 L377 161 L388 192 L357 173 L345 208 L333 173 L302 192 L313 161 L278 150 L313 139 L302 108 L333 127 Z\" fill=\"#D8C546\"/>\n  <circle cx=\"345\" cy=\"150\" r=\"12\" fill=\"#FCE4CF\"/>\n\n  <g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M405 120 L468 106 M456 101 L468 106 L459 115\"/>\n    <path d=\"M422 150 L468 150 M458 143 L468 150 L458 157\"/>\n    <path d=\"M405 180 L468 194 M459 185 L468 194 L456 199\"/>\n  </g>\n\n  <rect x=\"478\" y=\"72\" width=\"16\" height=\"156\" rx=\"7\" fill=\"#FCE4CF\"/>\n\n  <g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linejoin=\"round\">\n    <path d=\"M494 118 H504 L510 108 L520 128 L530 108 L540 128 L550 108 L556 118 H570\"/>\n    <path d=\"M494 182 H504 L510 172 L520 192 L530 172 L540 192 L550 172 L556 182 H570\"/>\n    <path d=\"M570 103 H680 Q730 118 748 150 Q730 182 680 197 H570 Z\"/>\n    <path d=\"M620 103 V197\" stroke=\"#8C6A7C\"/>\n  </g>\n  <circle cx=\"680\" cy=\"150\" r=\"13\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n\n  <path d=\"M570 150 H430\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"4 6\"/>\n  <circle cx=\"528\" cy=\"150\" r=\"7\" fill=\"#8C6A7C\"/>\n\n  <path d=\"M610 62 H744 M728 50 L746 62 L728 74\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n\n  <g font-family=\"sans-serif\" font-size=\"17\" text-anchor=\"middle\" fill=\"#FCE4CF\">\n    <text x=\"674\" y=\"38\" font-size=\"20\">Thrust</text>\n    <text x=\"486\" y=\"56\">Pusher plate</text>\n    <text x=\"345\" y=\"56\" fill=\"#D8C546\" font-size=\"20\">Nuclear blast</text>\n    <text x=\"345\" y=\"250\">Plasma hits plate</text>\n    <text x=\"140\" y=\"250\" fill=\"#8C6A7C\">Earlier pulses</text>\n    <text x=\"532\" y=\"276\">Shock absorbers</text>\n    <text x=\"668\" y=\"228\">Crew and cargo</text>\n  </g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I want to explore nuclear pulse propulsion: pushing a spacecraft forward with a series of small nuclear explosions behind it."
+  }
+ ]
+}

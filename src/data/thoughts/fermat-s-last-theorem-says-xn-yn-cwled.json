@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3cwled",
+ "slug": "fermat-s-last-theorem-says-xn-yn-cwled",
+ "title": "Fermat's Last Theorem says xⁿ + yⁿ = zⁿ has no non-zero whole-number solutions when n > 2.",
+ "section": "Maths",
+ "date": "2026-05-13T00:00:00.000Z",
+ "updated": "2026-05-13T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"400\" y=\"42\" font-size=\"24\">xⁿ + yⁿ = zⁿ</text>\n<text x=\"400\" y=\"70\" font-size=\"17\" fill=\"#8C6A7C\">no whole solutions, n &gt; 2</text>\n\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\" stroke-linecap=\"round\">\n<path d=\"M30 230H250M550 230H770\" stroke=\"#8C6A7C\"/>\n<path d=\"M150 134C120 138 95 160 95 175C95 190 120 212 150 216C185 220 185 180 150 175C185 170 185 130 150 134Z\" opacity=\"0\"/>\n<ellipse cx=\"100\" cy=\"174\" rx=\"27\" ry=\"37\"/>\n<path d=\"M215 122C192 140 180 160 160 174C180 188 192 208 215 226\"/>\n<circle cx=\"660\" cy=\"174\" r=\"55\"/>\n<path d=\"M605 174H715M660 119V229\" stroke=\"#8C6A7C\" stroke-width=\"1.5\"/>\n<path d=\"M621 135Q660 174 699 135M621 213Q660 174 699 213M621 135Q660 174 621 213M699 135Q660 174 699 213\"/>\n</g>\n\n<g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"5\" stroke-linecap=\"round\">\n<path d=\"M235 190Q400 75 565 190\"/>\n<path d=\"M235 205H565\"/>\n<path d=\"M290 160V205M345 140V205M400 133V205M455 140V205M510 160V205\" stroke-width=\"2\"/>\n</g>\n<text x=\"400\" y=\"112\" font-size=\"22\" fill=\"#D8C546\">Wiles's bridge</text>\n\n<text x=\"140\" y=\"262\" font-size=\"19\">elliptic curves</text>\n<text x=\"660\" y=\"262\" font-size=\"19\">modular forms</text>\n\n<path d=\"M400 214V248M392 239L400 249L408 239\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<text x=\"400\" y=\"278\" font-size=\"18\">drives modern number theory</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Fermat's Last Theorem says xⁿ + yⁿ = zⁿ has no non-zero whole-number solutions when n > 2. The statement is simple, but the centuries-long struggle to prove it forced number theorists to invent or sharpen tools such as modular forms, elliptic curves and Galois representations. Wiles settled it by proving a special case of the Taniyama-Shimura-Weil conjecture, now the modularity theorem. The full result, that every rational elliptic curve is modular, reaches into the Langlands program and cryptography. A concrete equation ended up joining fields that had spoken different languages."
+  }
+ ]
+}

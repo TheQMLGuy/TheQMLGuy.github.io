@@ -1,0 +1,15 @@
+{
+ "id": "mx55wcnd9y18",
+ "slug": "i-have-got-wild-ideas-i-can-d9y18",
+ "title": "I have got wild ideas: I can use my reMarkable to explore different…",
+ "section": "Thoughts",
+ "date": "2026-12-01T20:41:05.545Z",
+ "updated": "2026-12-01T21:47:12.395Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/><g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"50\" y=\"80\" width=\"110\" height=\"145\" rx=\"10\"/><rect x=\"62\" y=\"92\" width=\"86\" height=\"112\" rx=\"3\"/><path d=\"M76 122q12-14 22 0t24-2M76 148h52M76 170q20 14 34-4\"/><path d=\"M175 150h62M227 141l11 9-11 9\"/><path d=\"M255 90h105v130H255zM273 90v130M290 122h52M290 145h52M290 168h34\"/><path d=\"M375 150h62M427 141l11 9-11 9\"/><path d=\"M533 150h62M585 141l11 9-11 9\"/></g><g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M70 66L55 40M105 62V34M140 66l17-26\"/><circle cx=\"52\" cy=\"33\" r=\"6\"/><circle cx=\"105\" cy=\"27\" r=\"6\"/><circle cx=\"160\" cy=\"33\" r=\"6\"/><circle cx=\"485\" cy=\"150\" r=\"40\"/></g><path d=\"M485 122q4 24 28 28-24 4-28 28-4-24-28-28 24-4 28-28z\" fill=\"#FCE4CF\"/><g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\" stroke-linejoin=\"round\"><rect x=\"610\" y=\"85\" width=\"145\" height=\"125\" rx=\"10\"/><path d=\"M665 122l40 26-40 26z\" fill=\"#D8C546\"/><path d=\"M628 192h110\"/></g><g font-family=\"sans-serif\" font-size=\"18\" text-anchor=\"middle\" fill=\"#FCE4CF\"><text x=\"105\" y=\"258\">Explore on reMarkable</text><text x=\"307\" y=\"258\">Write it up</text><text x=\"485\" y=\"258\">Hand to Claude</text><text x=\"682\" y=\"258\" fill=\"#D8C546\">A rich video</text><text x=\"250\" y=\"40\" fill=\"#8C6A7C\">Wild ideas</text></g></svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I have got wild ideas: I can use my reMarkable to explore different stuff, write it all up in a notebook, and then hand it off to Claude to make a video about it. The video would be so rich."
+  }
+ ]
+}

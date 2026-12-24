@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3cv59h",
+ "slug": "once-i-have-one-root-of-a-cv59h",
+ "title": "Once I have one root of a cubic, I can get the other two without dividing.",
+ "section": "Maths",
+ "date": "2026-05-13T00:00:00.000Z",
+ "updated": "2026-05-13T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<text x=\"400\" y=\"42\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#FCE4CF\">x³ − 6x² + 11x − 6 = 0</text>\n\n<circle cx=\"115\" cy=\"158\" r=\"44\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\"/>\n<text x=\"115\" y=\"166\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"24\" fill=\"#D8C546\">1</text>\n<text x=\"115\" y=\"232\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"17\" fill=\"#D8C546\">one known root</text>\n\n<g stroke=\"#FCE4CF\" stroke-width=\"2.5\" fill=\"none\">\n<path d=\"M170 158 H262\"/>\n<path d=\"M250 150 L264 158 L250 166\"/>\n<path d=\"M530 143 L616 112\"/>\n<path d=\"M602 109 L618 111 L608 124\"/>\n<path d=\"M530 173 L616 204\"/>\n<path d=\"M608 192 L618 205 L602 207\"/>\n</g>\n\n<rect x=\"274\" y=\"94\" width=\"246\" height=\"128\" rx=\"14\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\"/>\n<text x=\"397\" y=\"130\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#FCE4CF\">sum: 6 − 1 = 5</text>\n<text x=\"397\" y=\"164\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#FCE4CF\">product: 6 ÷ 1 = 6</text>\n<path d=\"M300 180 H494\" stroke=\"#8C6A7C\" stroke-width=\"1.5\"/>\n<text x=\"397\" y=\"208\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#FCE4CF\">x² − 5x + 6 = 0</text>\n\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\">\n<circle cx=\"665\" cy=\"100\" r=\"36\"/>\n<circle cx=\"665\" cy=\"216\" r=\"36\"/>\n</g>\n<g text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"24\" fill=\"#FCE4CF\">\n<text x=\"665\" y=\"108\">2</text>\n<text x=\"665\" y=\"224\">3</text>\n</g>\n\n<text x=\"397\" y=\"270\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#8C6A7C\">no division of polynomials</text>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Once I have one root of a cubic, I can get the other two without dividing. Take x³ − 6x² + 11x − 6, where 1 is a root. Vieta's formulas say the three roots add to 6, so the other two add to 5. All three also multiply to 6, so the other two multiply to 6. That gives x² − 5x + 6 = (x − 2)(x − 3) = 0, so the remaining roots are 2 and 3. Knowing one root similarly lowers the degree for quartics and quintics."
+  }
+ ]
+}

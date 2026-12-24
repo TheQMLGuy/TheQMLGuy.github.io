@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3fqx37",
+ "slug": "there-are-many-nonlinear-functions-so-why-fqx37",
+ "title": "There are many nonlinear functions, so why ReLU and sigmoid rather than sin, cos or eˣ?",
+ "section": "Deep Learning",
+ "date": "2026-05-13T00:00:00.000Z",
+ "updated": "2026-05-13T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"400\" y=\"34\" font-size=\"20\">Signal through many layers</text>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\">\n<path d=\"M190 60V250M300 60V250M410 60V250M520 60V250M630 60V250\" stroke-dasharray=\"4 7\"/>\n</g>\n<circle cx=\"80\" cy=\"155\" r=\"9\"/>\n<path d=\"M90 155H710\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n<path d=\"M724 155L704 144V166Z\" fill=\"#D8C546\"/>\n<path d=\"M90 148C190 130 250 100 360 92C470 80 580 74 690 52\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<path d=\"M695 51L678 48L683 63Z\"/>\n<path d=\"M90 163C200 190 300 230 420 241C520 249 620 250 700 250\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\" stroke-dasharray=\"9 7\" opacity=\"0.8\"/>\n<text x=\"600\" y=\"50\" font-size=\"18\">eˣ: explodes</text>\n<text x=\"600\" y=\"140\" font-size=\"20\" fill=\"#D8C546\">ReLU: stays stable</text>\n<text x=\"600\" y=\"235\" font-size=\"18\">signal vanishes</text>\n<g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\">\n<path d=\"M40 100H80L120 65\"/>\n</g>\n<path d=\"M40 235C52 205 64 205 76 235S100 265 112 235S136 205 148 235\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\"/>\n<text x=\"95\" y=\"285\" font-size=\"16\">sin, cos: periodic</text>\n<text x=\"410\" y=\"285\" font-size=\"16\" fill=\"#8C6A7C\">layer after layer</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "There are many nonlinear functions, so why ReLU and sigmoid rather than sin, cos or eˣ? A useful activation must break linearity, keep gradients usable and be cheap to compute. Oscillating or explosive derivatives can cancel or blow up signals across layers. The classics are imperfect too: sigmoid squashes values and causes vanishing gradients, while ReLU acts like a mask that preserves variance. I want to view activation design as controlling the singular values of the forward-backward Jacobian, which might also suggest new hybrids such as smoother gates like GELU."
+  }
+ ]
+}

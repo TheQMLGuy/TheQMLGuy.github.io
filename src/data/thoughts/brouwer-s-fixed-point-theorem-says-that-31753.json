@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1782488531753",
+ "slug": "brouwer-s-fixed-point-theorem-says-that-31753",
+ "title": "Brouwer's fixed-point theorem says that a continuous function f from a…",
+ "section": "Maths",
+ "date": "2026-06-26T00:00:00.000Z",
+ "updated": "2026-06-26T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n<rect x=\"40\" y=\"55\" width=\"190\" height=\"190\"/>\n<path d=\"M40 245L230 55\" stroke=\"#8C6A7C\" stroke-dasharray=\"6 6\"/>\n<path d=\"M40 100C90 105 100 130 135 150S190 215 230 220\"/>\n</g>\n<circle cx=\"135\" cy=\"150\" r=\"8\" fill=\"#D8C546\"/>\n<g font-family=\"sans-serif\" font-size=\"17\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"135\" y=\"35\">Curve must cross</text>\n<text x=\"135\" y=\"275\" fill=\"#D8C546\">f(x) = x</text>\n<text x=\"400\" y=\"35\">Convex: no hole</text>\n<text x=\"660\" y=\"35\">Compact: no escape</text>\n<text x=\"400\" y=\"275\" fill=\"#8C6A7C\">Ring rotates: none fixed</text>\n<text x=\"660\" y=\"275\" fill=\"#8C6A7C\">Open end: never reached</text>\n</g>\n<path fill=\"#8C6A7C\" fill-opacity=\"0.25\" fill-rule=\"evenodd\" stroke=\"#FCE4CF\" stroke-width=\"2.5\" d=\"M320 150a80 80 0 1 0 160 0a80 80 0 1 0-160 0ZM365 150a35 35 0 1 0 70 0a35 35 0 1 0-70 0Z\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n<path d=\"M400 92A58 58 0 0 1 458 150\"/>\n<path d=\"M450 139L458 151L466 139\"/>\n<path d=\"M400 208A58 58 0 0 1 342 150\"/>\n<path d=\"M334 161L342 149L350 161\"/>\n<path d=\"M565 150H750\"/>\n<path d=\"M580 140V160\"/>\n<path d=\"M590 135Q620 100 650 140M650 140Q675 108 700 141M700 141Q718 118 733 143\"/>\n<path d=\"M643 129L650 140L652 127M693 130L700 141L702 128M724 135L733 143L733 131\"/>\n</g>\n<circle cx=\"755\" cy=\"150\" r=\"7\" fill=\"#19050F\" stroke=\"#D8C546\" stroke-width=\"3\"/>\n<g font-family=\"sans-serif\" font-size=\"17\" fill=\"#8C6A7C\" text-anchor=\"middle\">\n<text x=\"660\" y=\"200\">x → (x+1)/2</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Brouwer's fixed-point theorem says that a continuous function f from a non-empty, compact, convex set to itself has some point x with f(x) = x. I want to understand why compactness and convexity make this true. Compactness, meaning closed and bounded in Euclidean space, stops things from running off to infinity or towards an edge the set doesn't include, like 0 or 1 for the open interval (0, 1). Convexity means the straight line between any two points stays inside. This isn't the Extreme Value Theorem, which guarantees maxima and minima."
+  }
+ ]
+}

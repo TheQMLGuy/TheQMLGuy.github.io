@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import Glyph from '../../components/Glyph.astro';
+import HeroDoor from '../../components/HeroDoor.astro';
+import { url } from '../../lib/url';
+import { catalogues, thoughtSlug, itemId, type Catalogue } from '../../lib/catalogues';
+import { fmt } from '../../lib/thoughts';
+export function getStaticPaths() { return catalogues.map((c) => ({ params: { slug: c.slug }, props: { c } })); }
+const { c } = Astro.props as { c: Catalogue };
+const items = [...c.items].sort((a, b) => a.text.localeCompare(b.text));
+---
+<Base title={`${c.name} · Catalogue`} description={c.desc || `${c.items.length} items, each explained in my own words.`} active="ask" reading>
+  <section class="hero">
+    <p class="label"><Glyph name="entity" size={16} /> Catalogue</p>
+    <h1 class="display-l">{c.name}</h1>
+    <p class="lede">{c.desc || `${c.items.length} items I can explain in my own words. Ask me about any of them.`}</p>
+    <div class="meta">
+      <span class="numeral"><b>{c.items.length}</b> items · updated <b>{fmt(c.updated)}</b></span>
+      <a class="q-btn q-btn-plain q-btn-s" href={url('catalogue/')}>all catalogues</a>
+    </div>
+    <HeroDoor verb="ask" tone="night" note="In my own words." />
+  </section>
+  <article class="prose">
+    <nav class="index" aria-label="Items">{items.map((i) => <a href={`#${itemId(i.text)}`}>{i.text}</a>)}</nav>
+    <dl class="items">
+      {items.map((i) => (
+        <div class="item" id={itemId(i.text)}>
+          <dt>{i.text}</dt>
+          <dd>
+            <p>{i.note}</p>
+            {i.links?.length ? (
+              <p class="links">Related thoughts: {i.links.map((l, k) => <>{k ? ', ' : ''}{thoughtSlug(l.id) ? <a href={url(`thoughts/${thoughtSlug(l.id)}/`)} title={l.why}>{l.title}</a> : <span title={l.why}>{l.title}</span>}</>)}</p>
+            ) : null}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </article>
+</Base>
+<style>
+  .index { display: flex; flex-wrap: wrap; gap: 6px 14px; font-family: var(--font-sans); font-size: 14px; margin-bottom: var(--space-6); }
+  .index a { text-decoration: none; }
+  .items { margin: 0; }
+  .item { padding: var(--space-4) 0; border-top: var(--stroke-hair) solid var(--line); scroll-margin-top: 90px; }
+  .item dt { font-family: var(--font-display); font-weight: 680; font-size: 22px; color: var(--ink); margin-bottom: var(--space-2); }
+  .item dd { margin: 0; }
+  .item dd p { margin: 0 0 var(--space-2); }
+  .links { font-family: var(--font-sans); font-size: 14px; color: var(--ink-muted); }
+</style>

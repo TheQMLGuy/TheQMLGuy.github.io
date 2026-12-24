@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3cm4m3",
+ "slug": "the-vandermonde-matrix-has-successive-powers-of-cm4m3",
+ "title": "The Vandermonde matrix has successive powers of the input (1, x, x²,…",
+ "section": "Maths",
+ "date": "2026-05-13T00:00:00.000Z",
+ "updated": "2026-05-13T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" font-size=\"18\" text-anchor=\"middle\">\n<text x=\"105\" y=\"42\">coefficients c</text>\n<text x=\"695\" y=\"42\">values y</text>\n\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\">\n<rect x=\"80\" y=\"70\" width=\"50\" height=\"132\" rx=\"6\"/>\n<rect x=\"670\" y=\"70\" width=\"50\" height=\"132\" rx=\"6\"/>\n<path d=\"M145 136H275M525 136H655\"/>\n</g>\n<path d=\"M287 136l-14-7v14zM667 136l-14-7v14z\"/>\n<g font-size=\"17\">\n<text x=\"105\" y=\"96\">c₀</text><text x=\"105\" y=\"141\">c₁</text><text x=\"105\" y=\"186\">c₂</text>\n<text x=\"695\" y=\"96\">y₁</text><text x=\"695\" y=\"141\">y₂</text><text x=\"695\" y=\"186\">y₃</text>\n</g>\n\n<rect x=\"292\" y=\"66\" width=\"216\" height=\"140\" rx=\"10\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\"/>\n<g stroke=\"#8C6A7C\" stroke-width=\"1\">\n<path d=\"M364 72V200M436 72V200M298 113H502M298 159H502\"/>\n</g>\n<g font-size=\"18\" fill=\"#D8C546\">\n<text x=\"328\" y=\"96\">1</text><text x=\"400\" y=\"96\">x₁</text><text x=\"472\" y=\"96\">x₁²</text>\n<text x=\"328\" y=\"142\">1</text><text x=\"400\" y=\"142\">x₂</text><text x=\"472\" y=\"142\">x₂²</text>\n<text x=\"328\" y=\"188\">1</text><text x=\"400\" y=\"188\">x₃</text><text x=\"472\" y=\"188\">x₃²</text>\n</g>\n\n<text x=\"400\" y=\"42\" fill=\"#D8C546\" font-size=\"20\">Vandermonde V</text>\n<text x=\"400\" y=\"238\" font-size=\"22\">y = V c</text>\n<text x=\"400\" y=\"276\" fill=\"#D8C546\" font-size=\"22\">V = ∂y / ∂c</text>\n<text x=\"160\" y=\"276\" fill=\"#8C6A7C\" font-size=\"16\">interpolation: solve back</text>\n<text x=\"650\" y=\"276\" fill=\"#8C6A7C\" font-size=\"16\">it is the Jacobian</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "The Vandermonde matrix has successive powers of the input (1, x, x², x³) as columns and is used in polynomial interpolation. A Jacobian instead holds partial derivatives of several output functions with respect to several inputs. Surprisingly, the two meet: if I map polynomial coefficients to the polynomial's values at fixed nodes, the Jacobian of that map is exactly the Vandermonde matrix. So interpolation means inverting this map, and the matrix's condition number tells me how strongly a small change in the data can disturb the coefficients."
+  }
+ ]
+}

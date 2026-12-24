@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3cyxik",
+ "slug": "interpolation-recursive-relations-and-generating-functions-can-cyxik",
+ "title": "Interpolation, recursive relations and generating functions can help me…",
+ "section": "Maths",
+ "date": "2026-05-13T00:00:00.000Z",
+ "updated": "2026-05-13T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\">\n<text x=\"30\" y=\"34\" font-size=\"18\" fill=\"#8C6A7C\">Three tools</text>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\">\n<rect x=\"24\" y=\"52\" width=\"200\" height=\"50\" rx=\"10\"/>\n<rect x=\"24\" y=\"132\" width=\"200\" height=\"50\" rx=\"10\"/>\n<rect x=\"24\" y=\"212\" width=\"200\" height=\"50\" rx=\"10\"/>\n<path d=\"M224 77 C270 77 270 157 312 157 M224 157 H312 M224 237 C270 237 270 157 312 157\"/>\n<path d=\"M302 150 L314 157 L302 164\"/>\n</g>\n<g font-size=\"18\" text-anchor=\"middle\">\n<text x=\"124\" y=\"83\">Interpolation</text>\n<text x=\"124\" y=\"163\">Recurrences</text>\n<text x=\"124\" y=\"243\">Generating functions</text>\n</g>\n<path d=\"M330 225 C420 215 450 75 540 90\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"6 5\">\n<path d=\"M330 215 L540 110\"/>\n<path d=\"M330 250 C400 200 455 60 540 130\"/>\n</g>\n<path d=\"M330 225 C385 220 415 165 435 145 C465 110 495 82 540 90\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\" stroke-dasharray=\"10 6\"/>\n<text x=\"435\" y=\"50\" font-size=\"22\" text-anchor=\"middle\" fill=\"#D8C546\">All approximation</text>\n<text x=\"435\" y=\"280\" font-size=\"16\" text-anchor=\"middle\" fill=\"#8C6A7C\">closer, step by step</text>\n<g stroke=\"#8C6A7C\" stroke-width=\"2\">\n<path d=\"M545 90 L585 77 M545 90 L585 157 M545 90 L585 237\" fill=\"none\"/>\n</g>\n<g font-size=\"18\">\n<text x=\"595\" y=\"83\">Arithmetic series</text>\n<text x=\"595\" y=\"163\">Taylor, Maclaurin</text>\n<text x=\"595\" y=\"243\">Continued fractions</text>\n</g>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Interpolation, recursive relations and generating functions can help me understand arithmetic progressions, Taylor and Maclaurin series, and continued fractions, since technically we are dealing with approximations. An arithmetic progression has a rational generating function, a/(1−x) + dx/(1−x)², and its terms follow a simple recurrence. A Taylor series is a generating function for a function's derivatives. Padé approximants, rational functions matching the first terms of a series, connect to continued fractions, whose truncations give successive approximations. I want to trace that link with Catalan numbers or sin x."
+  }
+ ]
+}

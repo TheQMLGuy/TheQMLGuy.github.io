@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780948797517",
+ "slug": "the-core-thing-i-am-hunting-for-97517",
+ "title": "The core thing I am hunting for between two events is despite versus because.",
+ "section": "Philosophy",
+ "date": "2026-06-08T00:00:00.000Z",
+ "updated": "2026-06-09T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<circle cx=\"90\" cy=\"150\" r=\"42\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<text x=\"90\" y=\"158\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#FCE4CF\">E1</text>\n<circle cx=\"710\" cy=\"150\" r=\"42\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<text x=\"710\" y=\"158\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#FCE4CF\">E2</text>\n<path d=\"M122 120 C230 20 560 20 672 115\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<path d=\"M678 121 L654 114 L668 98 Z\" fill=\"#FCE4CF\"/>\n<text x=\"400\" y=\"32\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#FCE4CF\">Because: E1 pushes</text>\n<path d=\"M122 180 C230 280 560 280 672 185\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<path d=\"M678 179 L668 202 L654 186 Z\" fill=\"#FCE4CF\"/>\n<path d=\"M400 212 L400 292\" stroke=\"#8C6A7C\" stroke-width=\"10\"/>\n<text x=\"400\" y=\"200\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#FCE4CF\">Despite: E1 resists</text>\n<text x=\"420\" y=\"286\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#8C6A7C\">obstacle overcome</text>\n<circle cx=\"400\" cy=\"120\" r=\"44\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\"/>\n<text x=\"400\" y=\"134\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"24\" fill=\"#D8C546\">?</text>\n<text x=\"400\" y=\"108\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#D8C546\">which?</text>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "The core thing I am hunting for between two events is despite versus because. Given event 1 and event 2, did event 2 happen despite event 1, or because of it?"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1781409843715",
+ "slug": "instead-of-deciding-in-advance-what-to-43715",
+ "title": "Instead of deciding in advance what to sell, suggest in-app purchases…",
+ "section": "Software Eng.",
+ "date": "2026-06-14T00:00:00.000Z",
+ "updated": "2026-06-14T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<circle cx=\"65\" cy=\"70\" r=\"13\"/><path d=\"M45 107q20-34 40 0\"/>\n<circle cx=\"65\" cy=\"145\" r=\"13\"/><path d=\"M45 182q20-34 40 0\"/>\n<circle cx=\"65\" cy=\"220\" r=\"13\"/><path d=\"M45 257q20-34 40 0\"/>\n<path d=\"M100 85C160 85 165 145 222 145M100 160H222M100 235C160 235 165 175 222 175\"/>\n<path d=\"M212 137L224 145L212 154M212 167L224 175L212 184\"/>\n<rect x=\"232\" y=\"120\" width=\"120\" height=\"80\" rx=\"12\"/>\n<path d=\"M360 160H430M418 150L432 160L418 170\"/>\n</g>\n<path d=\"M250 182l20-24 18 10 18-30 26 14\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\">\n<path d=\"M445 125h70l25 35-25 35h-70z\"/>\n<circle cx=\"515\" cy=\"160\" r=\"6\"/>\n</g>\n<g stroke=\"#8C6A7C\" stroke-width=\"3\" fill=\"none\">\n<path d=\"M580 250H770M580 250V60\"/>\n</g>\n<g fill=\"#FCE4CF\">\n<rect x=\"600\" y=\"160\" width=\"36\" height=\"90\"/>\n<rect x=\"657\" y=\"115\" width=\"36\" height=\"135\"/>\n<rect x=\"714\" y=\"100\" width=\"36\" height=\"150\"/>\n</g>\n<rect x=\"714\" y=\"55\" width=\"36\" height=\"42\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/>\n<path d=\"M575 98H775\" stroke=\"#D8C546\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n<g font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"70\" y=\"35\">Players</text>\n<text x=\"292\" y=\"105\">Behaviour data</text>\n<text x=\"492\" y=\"105\">Tailored offer</text>\n<text x=\"492\" y=\"225\">Fair price</text>\n<text x=\"655\" y=\"80\" fill=\"#D8C546\" font-size=\"20\">Advantage cap</text>\n<text x=\"675\" y=\"280\">Fair competition</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Instead of deciding in advance what to sell, suggest in-app purchases based on each user's behaviour. These customised offers would give the user exactly what they want, at a price that is both reasonable for them and profitable. The catch is that personalisation needs a limit. What one player can buy should be capped in a way that does not underwhelm other players, so that everyone still has a fair chance. The goal is tailored purchases that satisfy the buyer without tilting the game against the rest."
+  }
+ ]
+}

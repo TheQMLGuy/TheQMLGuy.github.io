@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780745500650",
+ "slug": "what-is-context-engineering-00650",
+ "title": "What is context engineering?",
+ "section": "Neural Intelligence",
+ "date": "2026-06-06T00:00:00.000Z",
+ "updated": "2026-06-08T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n  <rect x=\"0\" y=\"0\" width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n\n  <text x=\"60\" y=\"34\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#FCE4CF\">Context engineering</text>\n  <rect x=\"60\" y=\"46\" width=\"540\" height=\"110\" rx=\"12\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n\n  <rect x=\"78\" y=\"64\" width=\"220\" height=\"74\" rx=\"8\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\"/>\n  <text x=\"188\" y=\"107\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">Prompt engineering</text>\n\n  <g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\">\n    <rect x=\"314\" y=\"64\" width=\"82\" height=\"74\" rx=\"8\"/>\n    <rect x=\"410\" y=\"64\" width=\"82\" height=\"74\" rx=\"8\"/>\n    <rect x=\"506\" y=\"64\" width=\"76\" height=\"74\" rx=\"8\"/>\n    <path d=\"M328 82h54M328 94h40M424 82h54M424 94h32M520 82h48M520 94h34\"/>\n  </g>\n  <text x=\"448\" y=\"126\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#8C6A7C\">memory · docs · tools</text>\n\n  <path d=\"M606 101H668\" stroke=\"#FCE4CF\" stroke-width=\"3\" fill=\"none\"/>\n  <path d=\"M680 101l-16-8v16z\" fill=\"#FCE4CF\"/>\n  <circle cx=\"728\" cy=\"101\" r=\"44\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n  <text x=\"728\" y=\"108\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#FCE4CF\">Model</text>\n\n  <g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\" stroke-dasharray=\"8 6\">\n    <rect x=\"86\" y=\"160\" width=\"140\" height=\"86\" rx=\"4\"/>\n    <rect x=\"260\" y=\"160\" width=\"140\" height=\"86\" rx=\"4\"/>\n    <rect x=\"434\" y=\"160\" width=\"140\" height=\"86\" rx=\"4\"/>\n  </g>\n  <g font-family=\"sans-serif\" font-size=\"19\" fill=\"#D8C546\" text-anchor=\"middle\">\n    <text x=\"156\" y=\"210\">Modularity</text>\n    <text x=\"330\" y=\"210\">Testing</text>\n    <text x=\"504\" y=\"210\">Versioning</text>\n  </g>\n\n  <path d=\"M60 248H600\" stroke=\"#8C6A7C\" stroke-width=\"3\" fill=\"none\"/>\n  <text x=\"330\" y=\"280\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#D8C546\">Missing software-engineering foundations</text>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "What is context engineering? I want to look at context engineering and prompt engineering through the lens of the software engineering principles they are missing."
+  }
+ ]
+}

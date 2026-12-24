@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780549027750",
+ "slug": "one-thing-i-have-realised-is-that-27750",
+ "title": "One thing I have realised is that creating things for yourself teaches…",
+ "section": "Software Eng.",
+ "date": "2026-06-04T00:00:00.000Z",
+ "updated": "2026-06-04T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/><g font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#FCE4CF\">\n<text x=\"190\" y=\"40\" font-size=\"22\" fill=\"#D8C546\">1. Start: for yourself</text>\n<text x=\"610\" y=\"40\" font-size=\"22\">2. Then: for others</text>\n<g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\" stroke-linecap=\"round\">\n<circle cx=\"190\" cy=\"115\" r=\"14\"/>\n<path d=\"M190 130V168M190 168L176 192M190 168L204 192M172 148H208\"/>\n<path d=\"M142 120C105 140 115 210 180 214C250 220 282 160 252 112C238 90 215 75 188 76C165 77 148 87 138 100\"/>\n<path d=\"M139 82L137 102L157 103\"/>\n</g>\n<text x=\"190\" y=\"248\" font-size=\"18\">fast, honest feedback</text>\n<text x=\"190\" y=\"277\" font-size=\"20\" fill=\"#D8C546\">learn more</text>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linecap=\"round\">\n<circle cx=\"535\" cy=\"135\" r=\"11\"/><path d=\"M535 147V178M535 178L524 198M535 178L546 198M521 160H549\"/>\n</g>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\" stroke-linecap=\"round\">\n<circle cx=\"650\" cy=\"90\" r=\"9\"/><path d=\"M635 122Q650 92 665 122\"/>\n<circle cx=\"710\" cy=\"140\" r=\"9\"/><path d=\"M695 172Q710 142 725 172\"/>\n<circle cx=\"650\" cy=\"190\" r=\"9\"/><path d=\"M635 222Q650 192 665 222\"/>\n<path d=\"M557 140L626 108M563 158H682M557 177L626 205\" stroke-dasharray=\"6 8\"/>\n</g>\n<text x=\"610\" y=\"248\" font-size=\"18\" fill=\"#8C6A7C\">slower, filtered feedback</text>\n<text x=\"610\" y=\"277\" font-size=\"20\">learn too</text>\n<path d=\"M312 145H470M455 133L472 145L455 157\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<text x=\"391\" y=\"128\" font-size=\"18\">practise both</text>\n</g></svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "One thing I have realised is that creating things for yourself teaches you more than creating things for the general public. We do have to practise building for others too. My point is about the order: we should start by creating things for ourselves."
+  }
+ ]
+}

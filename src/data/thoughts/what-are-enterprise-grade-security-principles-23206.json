@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780541123206",
+ "slug": "what-are-enterprise-grade-security-principles-23206",
+ "title": "What are enterprise-grade security principles?",
+ "section": "Software Eng.",
+ "date": "2026-06-04T00:00:00.000Z",
+ "updated": "2026-06-04T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"130\" y=\"45\" font-size=\"22\">It works</text>\n<text x=\"640\" y=\"45\" font-size=\"22\">Resilient at scale</text>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n<rect x=\"90\" y=\"125\" width=\"80\" height=\"70\" rx=\"8\"/>\n<rect x=\"610\" y=\"125\" width=\"60\" height=\"70\" rx=\"8\"/>\n<path d=\"M170 210 H320 M470 210 H535\" stroke=\"#8C6A7C\"/>\n</g>\n<path d=\"M45 160 H84 M76 153 L85 160 L76 167\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2.5\">\n<circle cx=\"640\" cy=\"160\" r=\"60\" stroke-dasharray=\"30 8\"/>\n<circle cx=\"640\" cy=\"160\" r=\"85\"/>\n<path d=\"M520 105 L566 132 M520 215 L566 188 M510 160 H552\"/>\n<path d=\"M548 150 L566 170 M566 150 L548 170\" stroke=\"#FCE4CF\"/>\n</g>\n<text x=\"130\" y=\"240\" font-size=\"18\" fill=\"#8C6A7C\">one trusted path</text>\n<path d=\"M200 160 H470 M455 149 L472 160 L455 171\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"5\"/>\n<text x=\"330\" y=\"138\" font-size=\"22\" fill=\"#D8C546\">security principles</text>\n<text x=\"330\" y=\"190\" font-size=\"17\">least privilege</text>\n<text x=\"330\" y=\"232\" font-size=\"17\">assume breach</text>\n<text x=\"640\" y=\"272\" font-size=\"18\" fill=\"#8C6A7C\">layered defence</text>\n<text x=\"500\" y=\"82\" font-size=\"17\" fill=\"#8C6A7C\">attacks, failures</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "What are enterprise-grade security principles? Behind that question is a gap I want to bridge: the difference between making something work and making it resilient at scale."
+  }
+ ]
+}

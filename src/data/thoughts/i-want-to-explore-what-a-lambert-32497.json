@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780984532497",
+ "slug": "i-want-to-explore-what-a-lambert-32497",
+ "title": "I want to explore what a Lambert series is and how it relates to modular forms.",
+ "section": "Maths",
+ "date": "2026-06-09T00:00:00.000Z",
+ "updated": "2026-06-09T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"150\" y=\"42\" font-size=\"20\">Lambert series</text>\n<text x=\"150\" y=\"140\" font-size=\"24\">Σ aₙ qⁿ/(1−qⁿ)</text>\n<path d=\"M285 132 H365\" stroke=\"#8C6A7C\" stroke-width=\"3\" fill=\"none\"/>\n<path d=\"M365 124 L380 132 L365 140 Z\" fill=\"#8C6A7C\"/>\n<text x=\"332\" y=\"112\" font-size=\"16\" fill=\"#8C6A7C\">expand</text>\n<text x=\"485\" y=\"140\" font-size=\"22\">Σ (Σ<tspan font-size=\"16\" dy=\"6\">d|n</tspan><tspan dy=\"-6\"> a</tspan><tspan font-size=\"16\" dy=\"6\">d</tspan><tspan dy=\"-6\">) qⁿ</tspan></text>\n<text x=\"485\" y=\"180\" font-size=\"16\" fill=\"#8C6A7C\">divisor sums</text>\n<path d=\"M590 132 H625\" stroke=\"#D8C546\" stroke-width=\"3\" fill=\"none\"/>\n<path d=\"M625 124 L640 132 L625 140 Z\" fill=\"#D8C546\"/>\n<circle cx=\"710\" cy=\"132\" r=\"62\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\"/>\n<text x=\"710\" y=\"140\" font-size=\"24\" fill=\"#D8C546\">E₄, E₆…</text>\n<text x=\"710\" y=\"42\" font-size=\"20\" fill=\"#D8C546\">Modular forms</text>\n<text x=\"400\" y=\"255\" font-size=\"20\">aₙ = nᵏ⁻¹ gives Eisenstein series</text>\n<text x=\"400\" y=\"283\" font-size=\"16\" fill=\"#8C6A7C\">(even k ≥ 4, plus constant)</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I want to explore what a Lambert series is and how it relates to modular forms."
+  }
+ ]
+}

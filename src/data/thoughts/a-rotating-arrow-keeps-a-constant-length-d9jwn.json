@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp3d9jwn",
+ "slug": "a-rotating-arrow-keeps-a-constant-length-d9jwn",
+ "title": "A rotating arrow keeps a constant length inside a circle, but any other…",
+ "section": "Maths",
+ "date": "2026-05-13T00:00:00.000Z",
+ "updated": "2026-05-13T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<circle cx=\"120\" cy=\"140\" r=\"80\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<line x1=\"120\" y1=\"140\" x2=\"177\" y2=\"83\" stroke=\"#D8C546\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n<path d=\"M177 83 L171 101 L159 89 Z\" fill=\"#D8C546\"/>\n<path d=\"M120 90 A50 50 0 0 1 170 140\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/>\n<circle cx=\"120\" cy=\"140\" r=\"5\" fill=\"#FCE4CF\"/>\n<text x=\"120\" y=\"262\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\" text-anchor=\"middle\">Circle: constant length</text>\n<path d=\"M370 45 L270 215 L470 215 Z\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<g stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"5 5\">\n<line x1=\"370\" y1=\"158\" x2=\"270\" y2=\"215\"/>\n<line x1=\"370\" y1=\"158\" x2=\"470\" y2=\"215\"/>\n<line x1=\"370\" y1=\"158\" x2=\"370\" y2=\"215\"/>\n</g>\n<line x1=\"370\" y1=\"158\" x2=\"370\" y2=\"52\" stroke=\"#D8C546\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n<path d=\"M370 45 L361 64 L379 64 Z\" fill=\"#D8C546\"/>\n<circle cx=\"370\" cy=\"158\" r=\"5\" fill=\"#FCE4CF\"/>\n<text x=\"370\" y=\"262\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\" text-anchor=\"middle\">Others: stretch, shrink</text>\n<text x=\"640\" y=\"48\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#D8C546\" text-anchor=\"middle\">Restriction factor?</text>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linejoin=\"round\">\n<path d=\"M510 160 L540 105 L605 160 Z\"/>\n<path d=\"M625 160 L655 80 L685 160 Z\"/>\n<path d=\"M700 160 L735 99 L770 160 Z\"/>\n</g>\n<g font-family=\"sans-serif\" font-size=\"16\" fill=\"#8C6A7C\" text-anchor=\"middle\">\n<text x=\"557\" y=\"188\">Scalene</text>\n<text x=\"655\" y=\"188\">Isosceles</text>\n<text x=\"735\" y=\"188\">Equilateral</text>\n</g>\n<text x=\"645\" y=\"240\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#FCE4CF\" text-anchor=\"middle\">Which restricts most?</text>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "A rotating arrow keeps a constant length inside a circle, but any other shape acts as a constraint and forces it to stretch and shrink. Since a circle is like a polygon with infinite sides, I suspect more sides means less restriction. One way to measure this is a restriction factor, the longest radius divided by the shortest from a fixed centre. A circle gives 1 and a square gives √2. Which triangle is most restrictive, scalene, isosceles or equilateral, and what could this factor help us do?"
+  }
+ ]
+}

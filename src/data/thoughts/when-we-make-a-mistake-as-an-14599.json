@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1779818314599",
+ "slug": "when-we-make-a-mistake-as-an-14599",
+ "title": "When we make a mistake as an adult, who is responsible?",
+ "section": "Philosophy",
+ "date": "2026-05-26T00:00:00.000Z",
+ "updated": "2026-05-26T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\">\n<circle cx=\"80\" cy=\"150\" r=\"34\"/>\n<path d=\"M118 150H184M174 143L186 150L174 157\"/>\n<circle cx=\"220\" cy=\"150\" r=\"20\"/>\n<circle cx=\"258\" cy=\"150\" r=\"24\"/>\n<circle cx=\"300\" cy=\"150\" r=\"28\"/>\n<path d=\"M332 150H416\"/>\n</g>\n<circle cx=\"80\" cy=\"138\" r=\"8\" fill=\"#8C6A7C\"/>\n<path d=\"M68 169Q80 137 92 169\" fill=\"#8C6A7C\"/>\n<path d=\"M406 143L418 150L406 157\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linecap=\"round\">\n<circle cx=\"466\" cy=\"108\" r=\"16\"/>\n<path d=\"M466 124V180M466 180L446 218M466 180L486 218M466 140L440 164M466 140L512 152\"/>\n<path d=\"M530 138L558 166M558 138L530 166\"/>\n</g>\n<path d=\"M544 122C540 40 660 30 670 98\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\" stroke-dasharray=\"7 6\"/>\n<text x=\"670\" y=\"175\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"84\" font-weight=\"bold\" fill=\"#D8C546\">?</text>\n<g font-family=\"sans-serif\" text-anchor=\"middle\" font-size=\"18\">\n<text x=\"80\" y=\"220\" fill=\"#8C6A7C\">Childhood</text>\n<text x=\"260\" y=\"220\" fill=\"#8C6A7C\">Lifelong habits</text>\n<text x=\"466\" y=\"257\" fill=\"#FCE4CF\">Adult self</text>\n<text x=\"545\" y=\"200\" fill=\"#FCE4CF\">Mistake</text>\n<text x=\"670\" y=\"220\" fill=\"#D8C546\">Who is responsible?</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "When we make a mistake as an adult, who is responsible? Is it the habits we have built over our whole life, or just ourselves, the person acting right now? Childhood plays an important role in who we become, doesn't it? I wonder how much of an adult's mistake traces back to it."
+  }
+ ]
+}

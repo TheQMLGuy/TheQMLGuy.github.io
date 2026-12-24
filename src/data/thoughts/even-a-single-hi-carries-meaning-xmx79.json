@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp9xmx79",
+ "slug": "even-a-single-hi-carries-meaning-xmx79",
+ "title": "Even a single \"hi\" carries meaning.",
+ "section": "general scenarios",
+ "date": "2026-05-17T00:00:00.000Z",
+ "updated": "2026-05-17T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linecap=\"round\">\n<circle cx=\"80\" cy=\"140\" r=\"30\"/>\n<path d=\"M40 225 Q80 160 120 225\"/>\n<circle cx=\"500\" cy=\"140\" r=\"30\"/>\n<path d=\"M460 225 Q500 160 540 225\"/>\n</g>\n<g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<rect x=\"185\" y=\"90\" width=\"90\" height=\"56\" rx=\"18\"/>\n<path d=\"M200 146 L190 164 L220 146\"/>\n<path d=\"M285 118 H430 M417 108 L432 118 L417 128\"/>\n</g>\n<text x=\"230\" y=\"127\" font-family=\"sans-serif\" font-size=\"24\" fill=\"#D8C546\" text-anchor=\"middle\">hi</text>\n<path d=\"M445 90 Q430 140 445 190\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\" stroke-dasharray=\"6 7\"/>\n<path d=\"M455 190 H140 M155 180 L138 190 L155 200\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\" stroke-dasharray=\"8 7\"/>\n<g font-family=\"sans-serif\" text-anchor=\"middle\" fill=\"#FCE4CF\">\n<text x=\"350\" y=\"92\" font-size=\"18\">a low-stakes probe</text>\n<text x=\"490\" y=\"62\" font-size=\"18\">attention open?</text>\n<text x=\"297\" y=\"220\" font-size=\"18\">mirrored back?</text>\n<text x=\"297\" y=\"272\" font-size=\"18\" fill=\"#8C6A7C\">tone + timing</text>\n</g>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\">\n<path d=\"M370 265 C450 265 540 260 590 150 M590 150 L640 75 M590 150 H640 M590 150 L640 225\"/>\n</g>\n<g font-family=\"sans-serif\" font-size=\"20\" fill=\"#FCE4CF\">\n<text x=\"655\" y=\"82\">friendly</text>\n<text x=\"655\" y=\"157\">curious</text>\n<text x=\"655\" y=\"232\">power play</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Even a single \"hi\" carries meaning. It works as a low-stakes probe that tests whether the other person's attention is open, and it leaves tone, timing and context to decide whether it reads as friendly, curious, annoyed or a quiet power play. How fast someone replies and whether they mirror its formality are worth watching. The medium matters too: a handwritten \"hi\" on a postcard, a Slack \"hi…\", a text \"hi :)\" and a smart speaker's \"Hi, Alexa\" each carry different expectations, power dynamics and cultural scripts."
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1779818253608",
+ "slug": "people-say-that-if-you-want-to-53608",
+ "title": "People say that if you want to do something, you can do it in any condition.",
+ "section": "Philosophy",
+ "date": "2026-05-26T00:00:00.000Z",
+ "updated": "2026-06-04T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<!-- two different starting floors, same goal -->\n<path d=\"M40 250 H250 V210 H330\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/>\n<path d=\"M40 250 H350\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<path d=\"M450 160 H760\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<path d=\"M450 160 V250 H760\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/>\n\n<!-- left: studying in the heat -->\n<circle cx=\"80\" cy=\"78\" r=\"18\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<path d=\"M80 48 V40 M80 108 V116 M50 78 H42 M110 78 H118 M59 57 L53 51 M101 57 L107 51 M59 99 L53 105 M101 99 L107 105\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<circle cx=\"160\" cy=\"175\" r=\"14\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<path d=\"M160 189 V225 L185 250 M160 225 L140 250 M160 200 L195 212 M185 212 H225\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"195\" y=\"280\">Some can do it</text>\n\n<!-- right: grew up with AC -->\n<rect x=\"640\" y=\"50\" width=\"110\" height=\"34\" rx=\"8\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<path d=\"M652 74 H738\" stroke=\"#FCE4CF\" stroke-width=\"2\"/>\n<path d=\"M660 94 q-10 10 0 20 M695 94 q-10 10 0 20 M730 94 q-10 10 0 20\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<circle cx=\"560\" cy=\"85\" r=\"14\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<path d=\"M560 99 V135 L585 160 M560 135 L540 160 M560 110 L595 122 M585 122 H625\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<text x=\"605\" y=\"200\">Grew up with AC</text>\n<text x=\"605\" y=\"280\" fill=\"#8C6A7C\">Is that my fault?</text>\n\n<!-- key element: can does not imply should or everyone -->\n<g fill=\"#D8C546\" font-size=\"24\">\n<text x=\"385\" y=\"60\">\"Can\" ≠ \"should\"</text>\n<text x=\"385\" y=\"96\">≠ \"everyone can\"</text>\n</g>\n<path d=\"M385 120 V250\" stroke=\"#D8C546\" stroke-width=\"3\" stroke-dasharray=\"3 9\" stroke-linecap=\"round\"/>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "People say that if you want to do something, you can do it in any condition. Take studying: studious people can study anywhere and everywhere. That is true, but it does not mean they should, or that everyone should have to. I think the saying becomes a fallacy there. What one person can manage is not a fair demand on everyone. I have been in AC since childhood. Is that my fault?"
+  }
+ ]
+}

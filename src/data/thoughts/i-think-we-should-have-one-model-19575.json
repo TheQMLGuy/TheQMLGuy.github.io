@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1785739319575",
+ "slug": "i-think-we-should-have-one-model-19575",
+ "title": "I think we should have one model for the general cases and a separate…",
+ "section": "Neural Intelligence",
+ "date": "2026-08-03T00:00:00.000Z",
+ "updated": "2026-08-03T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\" font-family=\"sans-serif\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g fill=\"#FCE4CF\">\n<circle cx=\"70\" cy=\"140\" r=\"5\"/><circle cx=\"86\" cy=\"128\" r=\"5\"/><circle cx=\"92\" cy=\"150\" r=\"5\"/><circle cx=\"74\" cy=\"162\" r=\"5\"/><circle cx=\"104\" cy=\"138\" r=\"5\"/><circle cx=\"58\" cy=\"152\" r=\"5\"/><circle cx=\"88\" cy=\"170\" r=\"5\"/><circle cx=\"106\" cy=\"160\" r=\"5\"/><circle cx=\"62\" cy=\"126\" r=\"5\"/>\n</g>\n<g fill=\"#D8C546\">\n<circle cx=\"132\" cy=\"72\" r=\"6\"/><circle cx=\"48\" cy=\"224\" r=\"6\"/><circle cx=\"142\" cy=\"214\" r=\"6\"/>\n</g>\n<g fill=\"none\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g stroke=\"#FCE4CF\">\n<path d=\"M126 144 C170 144 200 95 268 95\"/><path d=\"M257 88 L269 95 L257 102\"/>\n<rect x=\"276\" y=\"62\" width=\"180\" height=\"66\" rx=\"12\"/>\n<path d=\"M456 95 C515 95 525 150 571 150\"/>\n</g>\n<g stroke=\"#D8C546\">\n<path d=\"M150 214 C190 214 210 215 268 215\"/><path d=\"M257 208 L269 215 L257 222\"/>\n<rect x=\"276\" y=\"182\" width=\"180\" height=\"66\" rx=\"12\" stroke-width=\"3.5\"/>\n<path d=\"M456 215 C515 215 525 160 571 160\"/>\n</g>\n<g stroke=\"#FCE4CF\">\n<circle cx=\"598\" cy=\"155\" r=\"26\"/><path d=\"M598 143 V167 M586 155 H610\"/>\n<path d=\"M624 155 H674\"/><path d=\"M663 148 L675 155 L663 162\"/>\n<rect x=\"682\" y=\"125\" width=\"88\" height=\"60\" rx=\"12\"/>\n<path d=\"M710 155 L721 166 L743 143\"/>\n</g>\n</g>\n<g text-anchor=\"middle\" font-size=\"18\" fill=\"#FCE4CF\">\n<text x=\"366\" y=\"101\">General model</text>\n<text x=\"366\" y=\"221\" fill=\"#D8C546\">Outlier model</text>\n<text x=\"82\" y=\"200\" fill=\"#8C6A7C\">Data</text>\n<text x=\"200\" y=\"85\" fill=\"#8C6A7C\">typical cases</text>\n<text x=\"205\" y=\"244\" fill=\"#D8C546\">rare outliers</text>\n<text x=\"598\" y=\"208\">Combine</text>\n<text x=\"726\" y=\"212\">Result</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I think we should have one model for the general cases and a separate one for outliers, then combine their results. A single model serving both gets pulled away from the dense centre by the extremes. Outliers are not always noise; they can be a different regime of behaviour. In predicting courier delivery times, a general model can handle usual traffic and distance, but a massive blizzard needs its own logic. The danger is the hand-off, where a point is too weird for one model yet misses the other."
+  }
+ ]
+}

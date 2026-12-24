@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1783889723288",
+ "slug": "kl-divergence-measures-how-different-one-probability-23288",
+ "title": "KL divergence measures how different one probability distribution is…",
+ "section": "Maths",
+ "date": "2026-07-12T00:00:00.000Z",
+ "updated": "2026-07-12T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<line x1=\"40\" y1=\"200\" x2=\"450\" y2=\"200\" stroke=\"#8C6A7C\" stroke-width=\"2\"/>\n<path d=\"M40 198 C110 198 120 70 180 70 C240 70 250 198 330 198\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<path d=\"M90 198 C190 198 210 120 290 120 C370 120 390 198 450 198\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\" stroke-dasharray=\"8 6\"/>\n<text x=\"180\" y=\"55\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#FCE4CF\" text-anchor=\"middle\">A</text>\n<text x=\"315\" y=\"105\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#8C6A7C\" text-anchor=\"middle\">B</text>\n<text x=\"245\" y=\"240\" font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\" text-anchor=\"middle\">two distributions</text>\n<circle cx=\"540\" cy=\"140\" r=\"34\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n<circle cx=\"720\" cy=\"140\" r=\"34\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\"/>\n<text x=\"540\" y=\"148\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#FCE4CF\" text-anchor=\"middle\">A</text>\n<text x=\"720\" y=\"148\" font-family=\"sans-serif\" font-size=\"22\" fill=\"#FCE4CF\" text-anchor=\"middle\">B</text>\n<path d=\"M560 108 Q630 40 700 108\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"7\"/>\n<path d=\"M707 116 L686 107 L702 93 Z\" fill=\"#D8C546\"/>\n<path d=\"M700 172 Q630 225 560 172\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<path d=\"M553 165 L573 172 L562 185 Z\" fill=\"#FCE4CF\"/>\n<text x=\"630\" y=\"55\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#D8C546\" text-anchor=\"middle\">KL(A‖B)</text>\n<text x=\"630\" y=\"225\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#FCE4CF\" text-anchor=\"middle\">KL(B‖A)</text>\n<text x=\"630\" y=\"270\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#D8C546\" text-anchor=\"middle\">not equal: reference matters</text>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "KL divergence measures how different one probability distribution is from another: the extra information needed to represent the truth using a flawed model. It is not symmetric, so which distribution I treat as the reference changes what I am optimising, and Jensen-Shannon divergence is sometimes used instead. If a city is sunny 90% of the time and my model predicts 50/50, it tells me how many bits I waste per prediction. However, a low value can still hide differences that matter for the task."
+  }
+ ]
+}

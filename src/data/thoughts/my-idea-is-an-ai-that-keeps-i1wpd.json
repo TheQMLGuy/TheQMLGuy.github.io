@@ -1,0 +1,15 @@
+{
+ "id": "my025d3i1wpd",
+ "slug": "my-idea-is-an-ai-that-keeps-i1wpd",
+ "title": "My idea is an AI that keeps producing answers 24/7 and stores them in a…",
+ "section": "Thoughts",
+ "date": "2026-12-23T11:36:59.024Z",
+ "updated": "2026-12-23T11:36:59.024Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"105\" y=\"34\" font-size=\"18\">AI simulates me, 24/7</text>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n<path d=\"M137 85 A45 45 0 1 0 148 128\"/>\n<path d=\"M126 82 L139 87 L142 73\"/>\n<circle cx=\"105\" cy=\"105\" r=\"10\"/>\n<path d=\"M89 133 C90 114 120 114 121 133\"/>\n<path d=\"M160 115 H264\" stroke-dasharray=\"7 7\"/>\n<path d=\"M254 107 L266 115 L254 123\"/>\n</g>\n<rect x=\"276\" y=\"55\" width=\"160\" height=\"125\" rx=\"12\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"3.5\"/>\n<g stroke=\"#D8C546\" stroke-width=\"7\" stroke-linecap=\"round\">\n<path d=\"M298 83 H414 M298 108 H414 M298 133 H414 M298 158 H374\"/>\n</g>\n<text x=\"356\" y=\"38\" font-size=\"20\" fill=\"#D8C546\">Answer cache</text>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n<path d=\"M440 115 H510\"/>\n<path d=\"M500 107 L512 115 L500 123\"/>\n<path d=\"M575 70 L635 115 L575 160 L515 115 Z\"/>\n<path d=\"M635 115 H706\"/>\n<path d=\"M696 107 L708 115 L696 123\"/>\n<circle cx=\"745\" cy=\"102\" r=\"13\"/>\n<path d=\"M722 142 C724 114 766 114 768 142\"/>\n<path d=\"M575 160 V240 H471\"/>\n<path d=\"M481 232 L469 240 L481 248\"/>\n<path d=\"M356 214 V188\"/>\n<path d=\"M348 198 L356 186 L364 198\"/>\n<rect x=\"276\" y=\"216\" width=\"190\" height=\"48\" rx=\"10\"/>\n<path d=\"M745 165 V275 H575 V250\" stroke=\"#8C6A7C\" stroke-width=\"2\"/>\n</g>\n<text x=\"575\" y=\"122\" font-size=\"18\">Enough?</text>\n<text x=\"670\" y=\"100\" font-size=\"18\">yes</text>\n<text x=\"594\" y=\"205\" font-size=\"18\">no</text>\n<text x=\"371\" y=\"247\" font-size=\"18\">Generate new</text>\n<text x=\"706\" y=\"255\" font-size=\"18\" fill=\"#8C6A7C\">my question</text>\n</g>\n<path d=\"M567 260 L575 248 L583 260\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"2\"/>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "My idea is an AI that keeps producing answers 24/7 and stores them in a cache file, much like answers to frequently asked questions. A cached answer isn't sent to me directly. When I ask something, the AI first looks at the cache and decides whether what's there is good enough. Only if it isn't does it generate a new response. I expect the cache would cover it most of the time, because the AI would be simulating me, the user, and preparing for what I might ask."
+  }
+ ]
+}

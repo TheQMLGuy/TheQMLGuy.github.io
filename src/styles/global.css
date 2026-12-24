@@ -1,7 +1,7 @@
 /*
   The Astro pages' own styles. Everything shared with the debates (navigation, hero, Tiles grid,
   footer, portal overlay) is in public/codex/site.css; the tokens and components are in
-  public/codex/codex.css. This file only sets the Knowledge Base long read, following the
+  public/codex/codex.css. This file only sets the long read, following the
   design system's "Knowledge Base articles" recipe: essay type at measure-essay, Callouts for
   asides, the WorkedTable frame for tables, code and footnotes in wells on ground-sunk.
 */

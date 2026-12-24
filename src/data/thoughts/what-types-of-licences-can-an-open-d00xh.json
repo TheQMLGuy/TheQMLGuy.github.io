@@ -1,0 +1,15 @@
+{
+ "id": "incubation-idea-mp8d00xh",
+ "slug": "what-types-of-licences-can-an-open-d00xh",
+ "title": "What types of licences can an open-source project have?",
+ "section": "Club",
+ "date": "2026-05-16T00:00:00.000Z",
+ "updated": "2026-05-16T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n  <rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n\n  <text x=\"400\" y=\"36\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#D8C546\">Which open-source licence?</text>\n\n  <line x1=\"60\" y1=\"150\" x2=\"740\" y2=\"150\" stroke=\"#FCE4CF\" stroke-width=\"3\"/>\n  <path d=\"M48 150 L64 142 L64 158 Z\" fill=\"#FCE4CF\"/>\n  <path d=\"M752 150 L736 142 L736 158 Z\" fill=\"#FCE4CF\"/>\n\n  <g fill=\"#19050F\" stroke=\"#FCE4CF\" stroke-width=\"3\">\n    <circle cx=\"130\" cy=\"150\" r=\"14\"/>\n    <circle cx=\"310\" cy=\"150\" r=\"14\"/>\n    <circle cx=\"490\" cy=\"150\" r=\"14\"/>\n  </g>\n  <circle cx=\"670\" cy=\"150\" r=\"14\" fill=\"#19050F\" stroke=\"#8C6A7C\" stroke-width=\"3\" stroke-dasharray=\"5 4\"/>\n\n  <g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\">\n    <rect x=\"100\" y=\"74\" width=\"60\" height=\"44\" rx=\"6\" stroke-dasharray=\"4 10\"/>\n    <rect x=\"280\" y=\"74\" width=\"60\" height=\"44\" rx=\"6\" stroke-dasharray=\"20 8\"/>\n    <rect x=\"460\" y=\"74\" width=\"60\" height=\"44\" rx=\"6\" stroke-width=\"6\"/>\n  </g>\n  <g stroke=\"#8C6A7C\" stroke-width=\"3\" fill=\"none\">\n    <rect x=\"640\" y=\"90\" width=\"60\" height=\"30\" rx=\"5\"/>\n    <path d=\"M654 90 V80 a16 16 0 0 1 32 0 V90\"/>\n  </g>\n\n  <g font-family=\"sans-serif\" font-size=\"18\" text-anchor=\"middle\" fill=\"#FCE4CF\">\n    <text x=\"130\" y=\"190\">MIT, Apache</text>\n    <text x=\"310\" y=\"190\">LGPL, MPL</text>\n    <text x=\"490\" y=\"190\">GPL</text>\n    <text x=\"670\" y=\"190\" fill=\"#8C6A7C\">Source-available</text>\n  </g>\n\n  <path d=\"M60 222 L540 222 L60 252 Z\" fill=\"#8C6A7C\" opacity=\"0.6\"/>\n  <path d=\"M740 222 L260 252 L740 252 Z\" fill=\"#D8C546\" opacity=\"0.85\"/>\n\n  <g font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\">\n    <text x=\"60\" y=\"280\">Freedom for users</text>\n    <text x=\"740\" y=\"280\" text-anchor=\"end\">Protection for contributors</text>\n  </g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "What types of licences can an open-source project have? Permissive ones, such as MIT, BSD and Apache 2.0, let people use, modify and redistribute code with attribution, and Apache adds an explicit patent grant. Weak copyleft includes LGPL and MPL, while strong copyleft like GPL requires derivative works to carry the same licence. There are also source-available licences such as SSPL and the Business Source License. The tension is freedom for downstream users against safeguards for contributors, and it shapes compatibility, dual licensing and business models."
+  }
+ ]
+}

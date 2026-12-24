@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780544096974",
+ "slug": "i-want-to-compare-the-human-digestive-96974",
+ "title": "I want to compare the human digestive system with how we process complex information.",
+ "section": "Philosophy",
+ "date": "2026-06-04T00:00:00.000Z",
+ "updated": "2026-06-05T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" font-size=\"18\" text-anchor=\"middle\" fill=\"#FCE4CF\">\n<text x=\"86\" y=\"48\">Complex information</text>\n<text x=\"260\" y=\"48\">Chew into chunks</text>\n<text x=\"450\" y=\"48\">Digest: break down</text>\n<text x=\"652\" y=\"48\">Absorb what matters</text>\n<text x=\"652\" y=\"280\" fill=\"#8C6A7C\">Becomes understanding</text>\n<text x=\"450\" y=\"280\" fill=\"#8C6A7C\">Discard the rest</text>\n</g>\n<g stroke=\"#FCE4CF\" stroke-width=\"3\" fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n<path d=\"M45 105 L100 88 L135 125 L122 190 L72 208 L35 165 Z\"/>\n<path d=\"M45 105 L122 190 M100 88 L72 208 M35 165 L135 125\"/>\n<path d=\"M148 148 H194 M184 139 L195 148 L184 157\"/>\n<rect x=\"215\" y=\"105\" width=\"34\" height=\"30\" rx=\"4\" transform=\"rotate(-12 232 120)\"/>\n<rect x=\"268\" y=\"120\" width=\"30\" height=\"32\" rx=\"4\" transform=\"rotate(15 283 136)\"/>\n<rect x=\"228\" y=\"162\" width=\"32\" height=\"28\" rx=\"4\" transform=\"rotate(10 244 176)\"/>\n<path d=\"M318 148 H364 M354 139 L365 148 L354 157\"/>\n<path d=\"M420 82 C422 112 440 112 465 105 C520 92 525 175 475 201 C440 219 394 207 384 180 C402 170 415 190 443 176 C463 163 427 133 400 82\"/>\n<path d=\"M525 148 H578 M568 139 L579 148 L568 157\"/>\n</g>\n<g fill=\"#FCE4CF\">\n<circle cx=\"440\" cy=\"135\" r=\"4\"/><circle cx=\"465\" cy=\"145\" r=\"5\"/><circle cx=\"472\" cy=\"122\" r=\"3\"/><circle cx=\"458\" cy=\"183\" r=\"4\"/><circle cx=\"430\" cy=\"194\" r=\"3\"/>\n</g>\n<path d=\"M450 222 V252 M442 243 L450 253 L458 243\" stroke=\"#8C6A7C\" stroke-width=\"3\" fill=\"none\"/>\n<g stroke=\"#D8C546\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\">\n<circle cx=\"652\" cy=\"148\" r=\"48\" fill=\"#D8C546\" fill-opacity=\"0.15\"/>\n<path d=\"M630 148 L652 128 L675 146 L663 172 L638 169 Z M630 148 L675 146 M652 128 L663 172\"/>\n<path d=\"M652 88 V72 M710 148 H726 M694 106 L706 94 M694 190 L706 202 M652 208 V228\"/>\n</g>\n<g fill=\"#D8C546\">\n<circle cx=\"630\" cy=\"148\" r=\"6\"/><circle cx=\"652\" cy=\"128\" r=\"6\"/><circle cx=\"675\" cy=\"146\" r=\"6\"/><circle cx=\"663\" cy=\"172\" r=\"6\"/><circle cx=\"638\" cy=\"169\" r=\"6\"/>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "I want to compare the human digestive system with how we process complex information. The body breaks food down to digest it, and we may digest complicated information in a similar way."
+  }
+ ]
+}

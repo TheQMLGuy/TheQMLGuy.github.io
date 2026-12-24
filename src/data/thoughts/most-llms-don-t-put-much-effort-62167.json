@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780638462167",
+ "slug": "most-llms-don-t-put-much-effort-62167",
+ "title": "Most LLMs don't put much effort into the user's time and place.",
+ "section": "Neural Intelligence",
+ "date": "2026-06-05T00:00:00.000Z",
+ "updated": "2026-06-06T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\"><rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/><g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\"><line x1=\"400\" y1=\"24\" x2=\"400\" y2=\"276\" stroke=\"#8C6A7C\" stroke-width=\"2\" stroke-dasharray=\"4 8\"/><text x=\"200\" y=\"40\" font-size=\"20\" fill=\"#8C6A7C\">Today</text><text x=\"600\" y=\"40\" font-size=\"20\">With time and place</text><g fill=\"none\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g stroke=\"#FCE4CF\"><circle cx=\"65\" cy=\"138\" r=\"16\"/><path d=\"M39 198 Q39 162 65 162 Q91 162 91 198\"/><rect x=\"274\" y=\"122\" width=\"82\" height=\"70\" rx=\"14\"/><circle cx=\"465\" cy=\"188\" r=\"16\"/><path d=\"M439 248 Q439 212 465 212 Q491 212 491 248\"/><rect x=\"674\" y=\"153\" width=\"82\" height=\"70\" rx=\"14\"/><path d=\"M496 205 H664 M654 197 L666 205 L654 213\"/></g><g stroke=\"#8C6A7C\"><path d=\"M100 142 H262 M252 134 L264 142 L252 150\"/><path d=\"M262 178 H100 M110 170 L98 178 L110 186\"/></g><g stroke=\"#D8C546\" stroke-width=\"3\"><rect x=\"510\" y=\"66\" width=\"180\" height=\"76\" rx=\"16\"/><path d=\"M600 144 V194 M591 184 L600 196 L609 184\"/><circle cx=\"557\" cy=\"104\" r=\"22\"/><path d=\"M557 90 V104 L568 110\"/><path d=\"M643 128 C629 110 621 102 621 92 A22 22 0 0 1 665 92 C665 102 657 110 643 128 Z\"/><circle cx=\"643\" cy=\"92\" r=\"7\"/></g></g><text x=\"315\" y=\"166\" font-size=\"22\">LLM</text><text x=\"715\" y=\"197\" font-size=\"22\">LLM</text><text x=\"181\" y=\"126\" font-size=\"17\">explains context</text><text x=\"181\" y=\"208\" font-size=\"17\" fill=\"#8C6A7C\">generic reply</text><text x=\"600\" y=\"270\" font-size=\"18\">just asks, feels welcome</text></g></svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "Most LLMs don't put much effort into the user's time and place. I think this should be given as context before every response. It would make the model feel more welcoming, and it would mean less work for users, who otherwise have to explain their own situation."
+  }
+ ]
+}

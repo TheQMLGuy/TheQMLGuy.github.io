@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1786713104368",
+ "slug": "what-role-does-recursion-play-in-large-04368",
+ "title": "What role does recursion play in large language models, and where does it actually appear?",
+ "section": "Neural Intelligence",
+ "date": "2026-08-14T00:00:00.000Z",
+ "updated": "2026-08-14T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g font-family=\"sans-serif\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"220\" y=\"36\" font-size=\"20\">Outside: generation loop</text>\n<text x=\"610\" y=\"36\" font-size=\"20\">Inside: fixed layer stack</text>\n\n<rect x=\"140\" y=\"115\" width=\"160\" height=\"80\" rx=\"12\" fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2.5\"/>\n<text x=\"220\" y=\"162\" font-size=\"22\">LLM</text>\n<path d=\"M300 155 H350 V240 H90 V155 H132\" fill=\"none\" stroke=\"#D8C546\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\n<path d=\"M138 155 L124 147 V163 Z\" fill=\"#D8C546\"/>\n<text x=\"220\" y=\"272\" font-size=\"18\" fill=\"#D8C546\">output becomes next input</text>\n<text x=\"220\" y=\"92\" font-size=\"16\" fill=\"#8C6A7C\">one token per pass</text>\n\n<path d=\"M420 25 V275\" stroke=\"#8C6A7C\" stroke-width=\"1.5\" stroke-dasharray=\"5 7\"/>\n\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"2\">\n<rect x=\"540\" y=\"200\" width=\"140\" height=\"28\" rx=\"6\"/>\n<rect x=\"540\" y=\"145\" width=\"140\" height=\"28\" rx=\"6\"/>\n<rect x=\"540\" y=\"90\" width=\"140\" height=\"28\" rx=\"6\"/>\n<path d=\"M610 250 V232 M610 200 V177 M610 145 V122 M610 90 V66\"/>\n<path d=\"M604 239 L610 231 L616 239 M604 184 L610 176 L616 184 M604 129 L610 121 L616 129 M604 73 L610 65 L616 73\"/>\n</g>\n<text x=\"610\" y=\"274\" font-size=\"18\" fill=\"#8C6A7C\">no loop back</text>\n<text x=\"730\" y=\"164\" font-size=\"16\" fill=\"#8C6A7C\">one way</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "What role does recursion play in large language models, and where does it actually appear? A standard transformer is feed-forward, yet generation is autoregressive: it predicts one token, appends it, and feeds the whole sequence back in. Thinking step by step does something similar, since step N becomes the input for step N+1, and recursive summarization uses the move deliberately. But is this real recursion? A program calls itself on smaller subproblems until a base case. An LLM keeps no such stack of deferred work."
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "ember-idea-1780383000546",
+ "slug": "how-many-books-are-enough-before-i-00546",
+ "title": "How many books are enough before I actually start swimming in a subject?",
+ "section": "Philosophy",
+ "date": "2026-06-02T00:00:00.000Z",
+ "updated": "2026-06-06T00:00:00.000Z",
+ "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 300\">\n<rect width=\"800\" height=\"300\" rx=\"18\" fill=\"#19050F\"/>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linejoin=\"round\">\n<rect x=\"50\" y=\"102\" width=\"52\" height=\"128\" rx=\"5\"/>\n<rect x=\"114\" y=\"120\" width=\"44\" height=\"110\" rx=\"5\"/>\n<path d=\"M50 124H102M50 208H102M114 140H158M114 210H158M34 231H176\"/>\n</g>\n<path d=\"M64 170q6-20 20-14l4-12 9 3-6 17q-3 12-17 12l-14 8z\" fill=\"#8C6A7C\"/>\n<g stroke=\"#FCE4CF\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M194 166H318M304 156L320 166L304 176\"/>\n</g>\n<g fill=\"none\" stroke=\"#D8C546\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<circle cx=\"440\" cy=\"166\" r=\"88\"/>\n<path d=\"M516 108L517 123L502 121M364 224L363 209L378 211\"/>\n</g>\n<g fill=\"none\" stroke=\"#FCE4CF\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M414 134L394 150L414 166M466 134L486 150L466 166M448 128L432 172\"/>\n</g>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\" stroke-dasharray=\"7 7\" stroke-linecap=\"round\">\n<path d=\"M532 166H600M376 104C310 36 160 36 108 88\"/>\n</g>\n<path d=\"M106 74L107 90L123 89\" fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<g fill=\"none\" stroke=\"#8C6A7C\" stroke-width=\"3\">\n<rect x=\"612\" y=\"112\" width=\"42\" height=\"108\" rx=\"5\"/>\n<rect x=\"664\" y=\"126\" width=\"36\" height=\"94\" rx=\"5\"/>\n<rect x=\"710\" y=\"106\" width=\"46\" height=\"114\" rx=\"5\"/>\n</g>\n<g font-family=\"sans-serif\" font-size=\"18\" fill=\"#FCE4CF\" text-anchor=\"middle\">\n<text x=\"105\" y=\"260\">Dinosaur + one more</text>\n<text x=\"256\" y=\"150\">enough to start</text>\n<text x=\"440\" y=\"204\" fill=\"#D8C546\" font-size=\"24\">build and poke</text>\n<text x=\"240\" y=\"40\" fill=\"#8C6A7C\">gaps send you back</text>\n<text x=\"684\" y=\"250\" fill=\"#8C6A7C\">more books: later</text>\n</g>\n</svg>",
+ "blocks": [
+  {
+   "role": "user",
+   "text": "How many books are enough before I actually start swimming in a subject? I wonder whether two or three books on any topic will do. Suppose I want to understand operating systems. If I read the dinosaur book and then one more book alongside it, is that enough? The question is really about where preparation should stop. At some point I have to get into the water, and I want to know whether a couple of solid books gets me to that point, or whether I would still be missing something important."
+  }
+ ]
+}

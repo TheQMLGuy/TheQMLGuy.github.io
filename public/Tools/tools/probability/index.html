@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Probability distributions &middot; Tools &middot; TheQMLGuy</title>
+<meta name="description" content="Normal, binomial, Poisson, exponential, uniform and beta: move the parameters and watch the shape, draw samples until the histogram meets the curve, read any interval's probability, and watch averages turn into a bell.">
+<meta name="theme-color" content="#19050f">
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="../../lab/lab.css">
+<script src="/codex/codex.js"></script>
+<style>
+  .pb-formula { font-family: var(--font-mono); font-size: 13px; line-height: 19px; color: var(--ink); background: var(--ground-sunk); border-radius: var(--radius-1); padding: 6px 10px; overflow-wrap: anywhere; }
+  .pb-ml { font-family: var(--font-serif); font-size: 15px; line-height: 1.5; color: var(--ink-muted); }
+  .pb-ml b { color: var(--ink); font-weight: 600; }
+  .pb-under { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px var(--space-4); }
+  #side [hidden] { display: none !important; }
+  @media (max-width: 640px) { #cdf { height: 260px; } }
+</style>
+</head>
+<body class="lab" data-lab-title="Probability distributions" data-lab-section="The math underneath" data-lab-section-id="math" data-lab-home="../../">
+
+<p class="lab-lede">A <b>distribution</b> says how likely each value is. The curve is the formula; the bars are values actually drawn from it, one at a time. Draw enough and the bars settle onto the curve.</p>
+
+<main class="lab-main">
+  <section class="lab-stage">
+    <div class="lab-row is-2-1">
+      <div><div class="lab-plot" id="plot"></div></div>
+      <div><div class="lab-plot" id="cdf"></div></div>
+    </div>
+    <div class="pb-under">
+      <div id="legend"></div>
+      <p class="lab-hint" id="hint">Drag the gold handles (or click near one) to set an interval: its probability is the shaded area, and the climb on the right.</p>
+    </div>
+    <div id="story"></div>
+  </section>
+  <aside class="lab-side" id="side"></aside>
+</main>
+
+<section class="lab-notes">
+  <div>
+    <h2>Area is probability</h2>
+    <p>For a value that can be anything in a range, the curve is a <b>density</b>: the chance of landing between a and b is the area under it from a to b, and the total area is 1. For counts (binomial, Poisson) each bar is the chance of that exact count. The <b>cumulative</b> curve F(x) adds everything up to x, so the chance of an interval is how far F climbs across it: F(b) &minus; F(a).</p>
+  </div>
+  <div>
+    <h2>Why the bars settle</h2>
+    <p>Each draw turns uniform random numbers into a value of the chosen shape; the story shows the arithmetic for every single draw. The fraction of draws in a bar wanders at first and then settles on the bar's true probability: the <b>law of large numbers</b>. The largest gap between the cumulative curve of the draws and the true one shrinks roughly like 1/&radic;N, so four times the draws halves the gap.</p>
+  </div>
+  <div>
+    <h2>Averages become a bell</h2>
+    <p>Average n draws and the average has the same mean but a spread of only &sigma;/&radic;n. Repeat that many times and the averages pile up into a normal bell whatever shape you started from, as long as the spread is finite: the <b>central limit theorem</b>. A mini-batch gradient is such an average over examples, which is why its noise shrinks, and gets closer to normal, as the batch grows.</p>
+  </div>
+  <div>
+    <h2>How the six are related</h2>
+    <p>Many trials with a small chance each, with the expected count &lambda; = np held fixed, make the binomial a <b>Poisson</b>; the gap is at most (1 &minus; e<sup>&minus;&lambda;</sup>)&middot;p. Many trials with a fixed chance make it a <b>normal</b>; the Berry&ndash;Esseen theorem bounds that gap by about 0.4748&middot;(p&sup2; + q&sup2;)/&radic;(npq). The time between Poisson events is <b>exponential</b>, and a <b>uniform</b> is a beta with &alpha; = &beta; = 1.</p>
+  </div>
+</section>
+
+<script type="module" src="probability.js"></script>
+</body>
+</html>

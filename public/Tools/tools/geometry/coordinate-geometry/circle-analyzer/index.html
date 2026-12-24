@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Circle &middot; Tools &middot; TheQMLGuy</title>
+<meta name="description" content="A circle you can drag and type: centre, radius, area, circumference and where it crosses the axes, with a point that walks round it keeping its distance, tangents, chords and lines.">
+<meta name="theme-color" content="#19050f">
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="../../../../lab/lab.css">
+<link rel="stylesheet" href="../conic-page.css">
+<script src="/codex/codex.js"></script>
+</head>
+<body class="lab cg" data-lab-title="Circle" data-lab-section="The math underneath" data-lab-section-id="math" data-lab-home="../../../../">
+
+<p class="lab-lede">A <b>circle</b> is every point at the same distance from one centre. Watch P walk round keeping that distance, and see how the centre and radius hide inside an equation.</p>
+
+<main class="lab-main is-wide-side">
+  <section class="lab-stage">
+    <div class="lab-plot" id="plot"></div>
+    <p class="lab-hint">Drag C to move the circle, the square on the rim to resize it, P along the curve. Click anywhere to send P there.</p>
+    <div id="story"></div>
+  </section>
+  <aside class="lab-side" id="side"></aside>
+</main>
+
+<section class="lab-notes">
+  <div>
+    <h2>What the equation says</h2>
+    <p>A point (x, y) is on the circle with centre (h, k) and radius r exactly when its distance to the centre is r. Write that distance with Pythagoras and square both sides: <b>(x − h)² + (y − k)² = r²</b>. Nothing more is needed.</p>
+    <p>Multiply it out and it becomes x² + y² + Dx + Ey + F = 0, the <b>general form</b>, with D = −2h, E = −2k and F = h² + k² − r². Equal x² and y² coefficients and no xy term are the signs of a circle.</p>
+  </div>
+  <div>
+    <h2>Getting the centre back</h2>
+    <p><b>Completing the square</b> undoes the multiplying out: x² − 4x is (x − 2)² − 4. Do it for x and for y and the centre and r² appear. If r² comes out 0 only the centre fits; if it comes out negative no point fits at all, and the page says so.</p>
+  </div>
+  <div>
+    <h2>Tangents and the power of a point</h2>
+    <p>The <b>tangent</b> at a point is at right angles to the radius there. From a point E outside, two tangents can be drawn, and both are √(CE² − r²) long; that quantity squared, CE² − r², is the <b>power</b> of E. It is negative inside, zero on the circle and positive outside.</p>
+  </div>
+</section>
+
+<script src="../conic-core.js"></script>
+<script src="circle-engine.js"></script>
+<script type="module" src="page.js"></script>
+</body>
+</html>

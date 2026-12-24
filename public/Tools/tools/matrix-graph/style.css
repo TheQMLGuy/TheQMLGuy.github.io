@@ -1,0 +1,47 @@
+/* Matrix to graph: the graph on the left, the matrix (and what is being read from it) on the right. Kit tokens only. */
+.mg-row { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.mg-left { display: flex; }
+.mg-row #plot { flex: 1; height: auto; min-height: clamp(300px, calc(100vh - 480px), 640px); }
+.mg-col { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.mg-card { padding: var(--space-2) var(--space-3) var(--space-3); }
+.mg-card > .lab-label:first-child { margin-bottom: var(--space-2); }
+.mg-note { font-size: 11px; letter-spacing: 0.02em; text-transform: none; font-weight: 600; color: var(--ink-faint); }
+.mg-wrap { overflow-x: auto; }
+.mg-card[hidden] { display: none; }
+
+/* a matrix: row and column numbers in the margins, one cell per entry */
+.mg-mat { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 2px; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 12.5px; line-height: 16px; }
+.mg-mat th { width: auto; padding: 0 2px; font-size: 11px; font-weight: 720; color: var(--ink-muted); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: default; border-radius: 3px; }
+.mg-mat th.is-corner { width: 34px; }
+.mg-mat th.is-sum, .mg-mat td.is-sum { color: var(--ink-faint); }
+.mg-mat th.is-hl { background: var(--gilt); color: var(--on-gilt); }
+.mg-mat td { padding: 0; text-align: center; height: 24px; border-radius: 4px; color: var(--ink); }
+.mg-mat td.is-sum { font-size: 11.5px; }
+.mg-mat input { display: block; width: 100%; min-width: 0; height: 24px; padding: 0; margin: 0; text-align: center; font: inherit; color: var(--ink-faint); background: var(--ground-sunk); border: 1px solid var(--line); border-radius: 4px; }
+.mg-mat input.is-on { color: var(--ink); font-weight: 680; border-color: var(--edge); background: var(--ground); }
+.mg-mat input.is-neg { border-style: dashed; border-color: var(--s2); }
+.mg-mat input:focus { outline: 2px solid var(--focus); outline-offset: 0; }
+.mg-mat td.is-hl input, .mg-mat.is-out td.is-hl { outline: 2px solid var(--gilt); outline-offset: -1px; }
+.mg-mat.is-out td { background: var(--ground-sunk); color: var(--ink-faint); }
+.mg-mat.is-out td.is-on { background: var(--gilt-wash); color: var(--ink); font-weight: 680; }
+.mg-mat td.is-block input, .mg-mat.is-out td.is-block { box-shadow: inset 0 0 0 1px var(--gilt); }
+.mg-mat.is-small { font-size: 11.5px; }
+.mg-mat.is-small td, .mg-mat.is-small input { height: 21px; }
+.mg-vec { margin-top: 6px; font-family: var(--font-mono); font-size: 12px; line-height: 17px; color: var(--ink-muted); }
+.mg-vec b { color: var(--ink); font-weight: 680; }
+
+.mg-key { display: flex; flex-wrap: wrap; gap: 4px var(--space-4); font-size: 12.5px; line-height: 17px; color: var(--ink-muted); }
+.mg-key span { display: inline-flex; align-items: center; gap: 7px; }
+.mg-key i { width: 14px; height: 14px; flex: none; border-radius: 50%; border: 2px solid var(--ink); box-sizing: border-box; }
+.mg-key i.is-seen { background: var(--gilt); border-color: var(--ink); }
+.mg-key i.is-front { border: 2px dashed var(--gilt-ink); }
+.mg-key i.is-cur { border-width: 3px; box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--ink); width: 10px; height: 10px; margin: 0 2px; }
+.mg-key i.is-arrow { width: 22px; height: 0; border-radius: 0; border: 0; border-top: 2px solid var(--ink-muted); }
+.mg-key i.is-neg { width: 22px; height: 0; border-radius: 0; border: 0; border-top: 2px dashed var(--s2); }
+.mg-key i.is-hl { width: 22px; height: 0; border-radius: 0; border: 0; border-top: 3px solid var(--gilt); }
+
+@media (max-width: 1020px) {
+  .mg-row { grid-template-columns: minmax(0, 1fr); }
+  .mg-row #plot { min-height: clamp(300px, 58vh, 560px); }
+}
+@media (max-width: 640px) { .mg-row #plot { min-height: 340px; } }

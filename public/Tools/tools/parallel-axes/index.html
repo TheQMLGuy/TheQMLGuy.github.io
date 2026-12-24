@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parallel axes &middot; Tools &middot; TheQMLGuy</title>
+<meta name="description" content="A function drawn as lines between two parallel axes, next to its ordinary graph: find the point every line of a straight-line function passes through, see the derivative as spacing, compose with a third axis and read backwards for the inverse.">
+<meta name="theme-color" content="#19050f">
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="../../lab/lab.css">
+<script src="/codex/codex.js"></script>
+<style>
+  .px-err { font-size: 13px; line-height: 18px; color: var(--ink); border-left: 3px solid var(--s8); padding: 4px 8px; background: var(--ground-sunk); border-radius: var(--radius-1); }
+  .px-err[hidden], #side [hidden] { display: none !important; }
+  .px-formula { font-family: var(--font-mono); font-size: 14px; line-height: 20px; color: var(--ink); background: var(--ground-sunk); border-radius: var(--radius-1); padding: 6px 10px; overflow-wrap: anywhere; }
+  .px-type { display: flex; gap: 8px; }
+  .px-type .lab-input { flex: 1; min-width: 0; }
+</style>
+</head>
+<body class="lab" data-lab-title="Parallel axes" data-lab-section="The math underneath" data-lab-section-id="math" data-lab-home="../../">
+
+<p class="lab-lede">Stand the <b>x</b> axis and the <b>y</b> axis side by side instead of at right angles, and join every x to its value f(x) with a line. A function becomes a fan of lines, and things the ordinary graph hides start to show.</p>
+
+<main class="lab-main">
+  <section class="lab-stage">
+    <div class="lab-row">
+      <div><div class="lab-plot" id="pax"></div></div>
+      <div><div class="lab-plot" id="graph"></div></div>
+    </div>
+    <p class="lab-hint" id="hint">Point at a line on the left or at the curve on the right: the same x lights up in both. Drag the gold marker to move it.</p>
+    <div id="story"></div>
+  </section>
+  <aside class="lab-side" id="side"></aside>
+</main>
+
+<section class="lab-notes">
+  <div>
+    <h2>A straight line becomes a point</h2>
+    <p>For f(x) = mx + b the line from x on the left axis to mx + b on the right one passes, a fraction u of the way across, through height x + u((m &minus; 1)x + b). When u = 1/(1 &minus; m) the x drops out, so <b>every line passes through the same point</b>, at height b/(1 &minus; m). A negative slope puts the point between the axes, a slope between 0 and 1 beyond the right axis, a slope above 1 behind the left one, and slope exactly 1 makes the lines parallel. The inverse function has its point at the same height, mirrored left to right.</p>
+  </div>
+  <div>
+    <h2>Spacing is the derivative</h2>
+    <p>Lines that start a small step &Delta;x apart on the left axis land f&prime;(x)&middot;&Delta;x apart on the right one. Where they bunch together the function <b>squeezes</b> (|f&prime;| &lt; 1); where they fan out it <b>stretches</b>; where neighbours cross, f&prime; is negative and the order flips. A flat spot sends a whole bundle of lines to almost the same height.</p>
+  </div>
+  <div>
+    <h2>Many axes: how high-dimensional data is drawn</h2>
+    <p>Nothing stops at two or three axes. A <b>parallel coordinates</b> plot puts one axis per feature and draws each data point as a line through all of them; it is a standard way to look at data with many columns. Experiment trackers use the same picture for <b>hyperparameter sweeps</b>, with one axis per setting and a last axis for the score, so the good runs show up as a bundle of lines (TensorBoard's HParams dashboard and Weights &amp; Biases both have this view).</p>
+  </div>
+</section>
+
+<script src="expression-parser.js"></script>
+<script type="module" src="pax.js"></script>
+</body>
+</html>

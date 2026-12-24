@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hierarchical clustering &middot; Tools &middot; TheQMLGuy</title>
+<meta name="description" content="Join the two closest clusters, one merge at a time, and watch the dendrogram grow. Switch the linkage rule, drag the cut line, and see where each rule goes wrong.">
+<meta name="theme-color" content="#19050f">
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="../../lab/lab.css">
+<style>
+  /* two pictures side by side with a story full of arithmetic under them: a little less height each, so all of it fits on one screen */
+  @media (min-width: 1021px) { .lab-plot { height: clamp(320px, calc(100vh - 490px), 640px); } }
+</style>
+<script src="/codex/codex.js"></script>
+</head>
+<body class="lab" data-lab-title="Hierarchical clustering" data-lab-section="Machine learning" data-lab-section-id="ml" data-lab-home="../../">
+
+<p class="lab-lede">Every point starts alone. Join the two <b>closest</b> clusters, again and again, until one is left. The record of the joins, and how far apart they were, is the <b>dendrogram</b>.</p>
+
+<main class="lab-main">
+  <section class="lab-stage">
+    <div class="lab-row">
+      <div>
+        <div class="lab-plot" id="scatter"></div>
+      </div>
+      <div>
+        <div class="lab-plot" id="dendro"></div>
+      </div>
+    </div>
+    <p class="lab-hint">Click to add a point, drag to move it, shift-click to remove it. On the tree, drag the gold line to cut it; point at a join to see its points.</p>
+    <div id="story"></div>
+  </section>
+
+  <aside class="lab-side" id="side"></aside>
+</main>
+
+<section class="lab-notes">
+  <div>
+    <h2>Four ways to measure two clusters</h2>
+    <p>The distance between two points is plain. The distance between two <em>clusters</em> is a choice, called the <b>linkage</b>.</p>
+    <ul>
+      <li><b>Single</b>: the two nearest points, one from each cluster.</li>
+      <li><b>Complete</b>: the two farthest points, one from each.</li>
+      <li><b>Average</b>: the average over every pair with one point in each.</li>
+      <li><b>Ward</b>: how much the total squared distance from points to their cluster centres grows if the two become one.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Reading the dendrogram</h2>
+    <p>Each point is a dot on the bottom edge. Every join is a bracket, drawn at the height of the distance between the two clusters it joins. Low brackets are tight joins; a tall bracket means two things far apart were forced together.</p>
+    <p>A <b>cut</b> is a height. Every bracket above it is undone, and each branch left hanging below is one cluster. So one run of the algorithm gives every number of clusters at once: you choose afterwards, by choosing the height.</p>
+  </div>
+  <div>
+    <h2>No rule is right everywhere</h2>
+    <p>Single linkage only needs one close pair, so it walks along any chain of points: good for long thin shapes, bad when a few stray points bridge two groups.</p>
+    <p>Complete linkage and Ward dislike wide clusters, so they keep round groups apart across a bridge, but they will chop a long shape into pieces. Unlike <a href="kmeans.html">k-means</a>, none of them ever revisits a join: an early mistake stays in the tree.</p>
+  </div>
+</section>
+
+<script type="module" src="js/hierarchical.js"></script>
+</body>
+</html>

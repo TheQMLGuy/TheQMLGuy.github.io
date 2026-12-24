@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ten algorithms, step by step &middot; Tools &middot; TheQMLGuy</title>
+<meta name="description" content="Walk ten machine learning algorithms one real step at a time on small tables you can edit: every split, every update, with the arithmetic on screen.">
+<meta name="theme-color" content="#19050f">
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="../../lab/lab.css">
+<script src="/codex/codex.js"></script>
+<style>
+  /* this page only: the plot and the table side by side, the table editable */
+  .step-row { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); gap: var(--space-3); align-items: stretch; }
+  .step-plot-box { position: relative; min-width: 0; }
+  .step-plot-box .lab-plot { height: clamp(300px, calc(100vh - 500px), 560px); }
+  .step-table { display: flex; flex-direction: column; min-width: 0; background: var(--ground-raised); border: var(--stroke-edge) solid var(--edge); border-radius: var(--radius-2); overflow: hidden; }
+  .step-table-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); padding: 7px 10px 6px; font-size: 11px; line-height: 14px; font-weight: 720; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-muted); border-bottom: 1px solid var(--line); }
+  .step-table-head span:last-child { text-transform: none; letter-spacing: 0; font-weight: 560; font-size: 12px; text-align: right; }
+  .step-table .lab-table-wrap { flex: 1 1 0; min-height: 0; max-height: none; border: 0; border-radius: 0; }
+  .step-table .lab-table td, .step-table .lab-table th { padding: 2px 6px; white-space: nowrap; }
+  .step-table .lab-table th { white-space: normal; vertical-align: bottom; line-height: 13px; min-width: 3.2em; }
+  .step-table .lab-table td.is-cell { cursor: pointer; }
+  .step-table .lab-table td.is-cell:hover { outline: 1px dashed var(--ink-faint); outline-offset: -2px; }
+  .step-table .lab-table th.is-col, .step-table .lab-table td.is-col { background: var(--gilt-wash); }
+  .step-table .lab-table th.is-col { color: var(--ink); }
+  .step-table .lab-table th.is-extra { color: var(--gilt-ink); }
+  .step-table .lab-table td.is-extra { color: var(--ink); }
+  .step-table .lab-table th.is-dimcol, .step-table .lab-table td.is-dimcol { color: var(--ink-faint); }
+  .step-table .lab-table td.is-num-cell { text-align: left; color: var(--ink-muted); }
+  .step-table .lab-table .sw { display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 2px; vertical-align: 0; }
+  .step-table .lab-table input, .step-table .lab-table select { width: 5.5em; font: inherit; color: var(--ink); background: var(--ground); border: 1.5px solid var(--gilt); border-radius: 3px; padding: 0 3px; }
+  .step-table .rm { margin-left: 4px; padding: 0 4px; font: inherit; font-size: 12px; line-height: 16px; color: var(--ink-faint); background: none; border: 0; cursor: pointer; border-radius: 3px; }
+  .step-table .rm:hover, .step-table .rm:focus-visible { color: var(--ink); background: var(--ground-sunk); }
+  .step-under { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px var(--space-4); }
+  .step-legend { display: flex; flex-wrap: wrap; gap: 2px var(--space-3); font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+  .step-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .step-legend svg { width: 12px; height: 12px; flex: none; }
+  .lab-seg button.is-off { border-style: dashed; color: var(--ink-faint); background: transparent; }
+  .step-note { font-size: 12.5px; line-height: 17px; color: var(--ink-muted); }
+  #story { min-height: 150px; }
+  #story .lab-math { max-height: 260px; overflow: auto; }
+  @media (max-width: 1020px) {
+    .step-row { grid-template-columns: minmax(0, 1fr); }
+    .step-table .lab-table-wrap { flex: none; max-height: 300px; }
+  }
+</style>
+</head>
+<body class="lab" data-lab-title="Ten algorithms, step by step" data-lab-section="Start here" data-lab-section-id="start" data-lab-home="../../">
+
+<p class="lab-lede">Pick an algorithm and a small table. Each press of <b>step</b> does one real step of the algorithm on the rows you see, shows the arithmetic with their numbers, and draws where things stand. Click any cell of the table to change it.</p>
+
+<main class="lab-main">
+  <section class="lab-stage">
+    <div class="step-row">
+      <div class="step-plot-box" id="plot-box"></div>
+      <div class="step-table" id="table-box">
+        <div class="step-table-head"><span id="table-title">the table</span><span id="table-sub"></span></div>
+        <div class="lab-table-wrap" id="table-wrap"><table class="lab-table" id="table"></table></div>
+      </div>
+    </div>
+    <div class="step-under"><p class="lab-hint" id="hint"></p><div class="step-legend" id="legend"></div></div>
+    <div id="story"></div>
+  </section>
+  <aside class="lab-side" id="side"></aside>
+</main>
+
+<section class="lab-notes" id="notes"></section>
+
+<script type="module" src="js/step.js"></script>
+</body>
+</html>

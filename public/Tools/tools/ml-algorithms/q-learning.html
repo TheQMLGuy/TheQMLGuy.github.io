@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Q-learning &middot; Tools &middot; TheQMLGuy</title>
+<meta name="description" content="An agent learns a grid world one move at a time: watch its table of values fill in, edit the world, and see every update with its real numbers.">
+<meta name="theme-color" content="#19050f">
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="../../lab/lab.css">
+<script src="/codex/codex.js"></script>
+<style>
+  /* on a phone the grid is as wide as the screen, so its host takes the grid's shape instead of the tall default */
+  @media (max-width: 640px) {
+    #world { height: auto; aspect-ratio: 7 / 5.6; }
+    #update { height: 300px; }
+  }
+</style>
+</head>
+<body class="lab" data-lab-title="Q-learning" data-lab-section="Machine learning" data-lab-section-id="ml" data-lab-home="../../">
+
+<p class="lab-lede">Nobody tells the agent where the goal is. It only feels a reward after each move. So it keeps a table with one number for every move in every cell, <b>how good that move has turned out to be</b>, and corrects one number after every move it makes.</p>
+
+<main class="lab-main">
+  <section class="lab-stage">
+    <div class="lab-row is-2-1">
+      <div>
+        <div class="lab-plot" id="world"></div>
+      </div>
+      <div>
+        <div class="lab-plot" id="update"></div>
+      </div>
+    </div>
+    <p class="lab-hint">Each cell holds four numbers, one for each move out of it: blue means the move is expected to pay, orange that it is expected to cost. The arrow is the move that looks best. Click a cell to change the world; point at a cell to read its four numbers.</p>
+    <div id="story"></div>
+  </section>
+
+  <aside class="lab-side" id="side"></aside>
+</main>
+
+<section class="lab-notes">
+  <div>
+    <h2>What one number means</h2>
+    <p>The number for "right, from C4" is the agent's guess at everything it will collect from now on if it goes right from C4 and plays well afterwards. This guess is called a <b>Q-value</b>. Each move costs 0.1, so a long route collects less than a short one.</p>
+    <p>The agent never sees the map. All it has is the table, and the table starts as zeros.</p>
+  </div>
+  <div>
+    <h2>How one number is corrected</h2>
+    <p>After a move the agent knows two things it did not know before: the reward it just got, and which cell it landed in. Its new estimate, the <b>target</b>, is that reward plus the best number in the new cell, shrunk by the <b>discount</b>.</p>
+    <p>The old number then moves part of the way to the target. How far is the <b>learning rate</b>. The gap between target and old number is the <b>error</b>: the surprise.</p>
+  </div>
+  <div>
+    <h2>Why it must sometimes move at random</h2>
+    <p>If the agent always takes the move that looks best, it only ever tests the moves it already believes in. A better route that it has never tried keeps a number of zero and is never chosen. The <b>exploration rate</b> is how often it ignores the table and moves at random.</p>
+  </div>
+  <div>
+    <h2>Why the discount matters</h2>
+    <p>A reward ten moves away is multiplied by the discount nine times before it reaches the start. With a discount of 0.9 it arrives at 39% of its size. With 0.5 it arrives at 0.2%. A small discount makes far rewards invisible, and the agent settles for whatever is near.</p>
+  </div>
+</section>
+
+<script type="module" src="js/q-learning.js"></script>
+</body>
+</html>

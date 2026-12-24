@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi-armed bandit &middot; Tools &middot; TheQMLGuy</title>
+<meta name="description" content="Slot machines with hidden pay-out rates. Pull them yourself and feel the pull between exploring and exploiting, then watch epsilon-greedy, UCB1 and Thompson sampling play the same machines with the same luck.">
+<meta name="theme-color" content="#19050f">
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="../../lab/lab.css">
+<style>
+  /* the machines on the left, the regret chart beside them at the same height */
+  .mab-row > div:first-child { display: flex; }
+  .mab-row .lab-plot { flex: 1; height: auto; min-height: clamp(330px, calc(100vh - 530px), 640px); }
+  .mab-col { display: flex; flex-direction: column; min-width: 0; }
+  .mab-col .lab-card { flex: 1; display: flex; flex-direction: column; padding-bottom: var(--space-3); }
+  .mab-col .lab-stack { flex: 1; gap: var(--space-2); }
+  .mab-col .lab-chart { flex: 1 1 auto; height: auto; min-height: 200px; }
+  .mab-now { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 12px; line-height: 17px; color: var(--ink-muted); }
+  .mab-table .lab-table th, .mab-table .lab-table td { padding-left: 4px; padding-right: 7px; }
+  .mab-table .lab-table th:first-child, .mab-table .lab-table td:first-child { padding-left: 9px; }
+  .mab-best { color: var(--gilt-ink); }
+  @media (max-width: 1020px) { .mab-row .lab-plot { min-height: clamp(320px, 52vh, 520px); } .mab-col .lab-chart { min-height: 220px; } }
+</style>
+<script src="/codex/codex.js"></script>
+</head>
+<body class="lab" data-lab-title="Multi-armed bandit" data-lab-section="Machine learning" data-lab-section-id="ml" data-lab-home="../../">
+
+<p class="lab-lede">Each slot machine pays with its own hidden chance. A pull spent <b>exploring</b> one is a pull not spent <b>exploiting</b> the best one so far.</p>
+
+<main class="lab-main">
+  <section class="lab-stage">
+    <div class="lab-row mab-row">
+      <div>
+        <div class="lab-plot" id="arms"></div>
+      </div>
+      <div class="mab-col" id="col"></div>
+    </div>
+    <p class="lab-hint">Click a machine to pull it. Under each: paid / pulled, then its true rate. Once the rates are revealed, drag a gold diamond to change one.</p>
+    <div id="story"></div>
+  </section>
+
+  <aside class="lab-side" id="side"></aside>
+</main>
+
+<section class="lab-notes">
+  <div>
+    <h2>The dilemma</h2>
+    <p>All you ever see is coins from the machines you pulled. A machine that paid nothing three times may still be the best one in the row; you can only find out by pulling it more, and each of those pulls costs you if it is not.</p>
+    <p><b>Regret</b> keeps the score: for every pull, the average pay of the best machine minus the average pay of the machine you chose, added up. Nobody can keep it at zero. A good strategy makes it grow more and more slowly.</p>
+  </div>
+  <div>
+    <h2>Three ways to decide</h2>
+    <p><b>Epsilon-greedy</b> pulls its favourite, except that with chance &epsilon; it pulls a machine at random. Simple, but it explores blindly and never stops.</p>
+    <p><b>UCB1</b> is optimistic: it adds a bonus to each estimate, <code>&radic;(2 &middot; ln t &divide; n)</code>, where t is the rounds played and n the pulls of that machine. Little-pulled machines get a big bonus, so they are tried until the evidence against them is solid.</p>
+    <p><b>Thompson sampling</b> keeps a belief about each machine's rate, draws one guess from each belief, and pulls the highest guess. Uncertain machines win the draw now and then; hopeless ones almost never.</p>
+  </div>
+  <div>
+    <h2>The same luck for everyone</h2>
+    <p>Before anyone plays, every machine has already decided, for every round, whether it would pay. All three strategies, and you, meet that same table of luck. So when one line on the chart ends lower than another, the strategy did that, not the dice.</p>
+    <p>The same idea, with states and delayed rewards added, is <a href="q-learning.html">Q-learning</a>.</p>
+  </div>
+</section>
+
+<script type="module" src="js/bandit.js"></script>
+</body>
+</html>

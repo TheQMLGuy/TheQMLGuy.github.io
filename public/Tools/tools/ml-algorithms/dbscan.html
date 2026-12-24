@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DBSCAN &middot; Tools &middot; TheQMLGuy</title>
+<meta name="description" content="Watch DBSCAN grow clusters through the dense places, one examined point at a time: the circle, the count, the queue. Change the radius and the minimum live, and see it solve the two moons k-means cannot.">
+<meta name="theme-color" content="#19050f">
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="../../lab/lab.css">
+<style>
+  /* the legend: the same marks the plot draws */
+  .db-legend { display: flex; flex-wrap: wrap; gap: 4px var(--space-4); font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+  .db-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .db-legend svg { width: 14px; height: 14px; flex: none; }
+</style>
+<script src="/codex/codex.js"></script>
+</head>
+<body class="lab" data-lab-title="DBSCAN" data-lab-section="Machine learning" data-lab-section-id="ml" data-lab-home="../../">
+
+<p class="lab-lede">DBSCAN finds clusters by following the crowd. It draws a circle round a point and counts who is inside; where the circles are full, a cluster spreads from neighbour to neighbour, and the points that no cluster reaches are left as noise.</p>
+
+<main class="lab-main">
+  <section class="lab-stage">
+    <div class="lab-row is-2-1">
+      <div>
+        <div class="lab-plot" id="plot"></div>
+      </div>
+      <div>
+        <div class="lab-plot" id="kdist"></div>
+      </div>
+    </div>
+    <p class="lab-hint">Left: hover a point to see its circle and its count, click to add a point, drag one to move it, shift-click to remove it. Right: click, or drag the gold line, to set the radius. Everything under the line is a core point.</p>
+    <div id="story"></div>
+  </section>
+
+  <aside class="lab-side" id="side"></aside>
+</main>
+
+<section class="lab-notes">
+  <div>
+    <h2>Three kinds of point</h2>
+    <p>A <b>core point</b> has at least the minimum number of points inside its circle, counting itself: it stands in a crowd. A <b>border point</b> does not, but it lies inside the circle of some core point, so it hangs on the edge of that crowd. Everything else is <b>noise</b>.</p>
+    <p>A cluster is a set of core points that can be reached from one another by stepping from circle to circle, plus the border points they touch.</p>
+  </div>
+  <div>
+    <h2>What the queue is for</h2>
+    <p>When a core point is found, every neighbour not yet in a cluster is put in a queue. The scan then takes them one at a time: each joins the cluster, and if it is a core point too, its own neighbours join the queue. The cluster stops growing when the queue runs dry.</p>
+    <p>That is why a cluster can be any shape. Nothing ever measures a distance to a centre; a point only has to be close to <em>some</em> point already in.</p>
+  </div>
+  <div>
+    <h2>Two settings, and their limit</h2>
+    <p>The <b>radius</b> says how near counts as near, and the <b>minimum</b> says how many make a crowd. The right-hand plot helps choose the radius: it shows, for every point, how far it must look to find enough neighbours. Most points need little; the strays need a lot; the bend between them is the place to cut.</p>
+    <p>There is only one radius for the whole picture. If one group is packed tightly and another loosely, one value may suit neither. And unlike <a href="kmeans.html">k-means</a>, you never say how many clusters you want: you get what the density gives you.</p>
+  </div>
+</section>
+
+<script type="module" src="js/dbscan.js"></script>
+</body>
+</html>

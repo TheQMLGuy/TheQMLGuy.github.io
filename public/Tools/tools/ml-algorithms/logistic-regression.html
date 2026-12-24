@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logistic regression &middot; Tools &middot; TheQMLGuy</title>
+<meta name="description" content="Two classes, one line and a sigmoid: step through gradient descent on the log loss, move the line yourself, and see what it cannot do.">
+<meta name="theme-color" content="#19050f">
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="../../lab/lab.css">
+<script src="/codex/codex.js"></script>
+</head>
+<body class="lab" data-lab-title="Logistic regression" data-lab-section="Machine learning" data-lab-section-id="ml" data-lab-home="../../">
+
+<p class="lab-lede">A straight line splits the plane in two. Logistic regression does not just say which side a point is on: it says <b>how sure</b> it is, as a probability that grows the further the point sits from the line. Learning means moving the line until the points it is sure about are the ones it gets right.</p>
+
+<main class="lab-main">
+  <section class="lab-stage">
+    <div class="lab-row is-2-1">
+      <div>
+        <div class="lab-plot" id="data-plot"></div>
+      </div>
+      <div>
+        <div class="lab-plot" id="sig-plot"></div>
+      </div>
+    </div>
+    <p class="lab-hint">Click to add a point, drag a point to move it, shift-click to remove it. Drag a round gold handle to move the line yourself; drag the gold diamond to make the line more or less sure of itself.</p>
+    <div id="story"></div>
+  </section>
+
+  <aside class="lab-side" id="side"></aside>
+</main>
+
+<section class="lab-notes">
+  <div>
+    <h2>From a line to a probability</h2>
+    <p>For any point the model computes one number, <b>z = w&#8321;&middot;x&#8321; + w&#8322;&middot;x&#8322; + b</b>. On the line z is zero; it grows on one side and falls on the other. The <b>sigmoid</b>, 1 / (1 + e<sup>&minus;z</sup>), squeezes z into a number between 0 and 1, and that number is read as the probability that the point is orange.</p>
+    <p>The right-hand picture is that squeeze. Every point sits at its own z, at height 0 if it is blue and 1 if it is orange. The thin line from each point to the curve is how far the model's answer is from the truth.</p>
+  </div>
+  <div>
+    <h2>Why the loss is a logarithm</h2>
+    <p>The <b>log loss</b> of a point is minus the logarithm of the probability the model gave to the right answer. Give the truth 0.9 and you pay 0.105. Give it 0.5 and you pay 0.693. Give it 0.01 and you pay 4.6. Being confidently wrong is punished far harder than being unsure, and that is what makes the model honest about its probabilities.</p>
+    <p>The gradient of this loss is short: each point pushes the weights by its miss, p &minus; y, times its own coordinates.</p>
+  </div>
+  <div>
+    <h2>Two ways it fails</h2>
+    <p>The boundary is always one straight line. Blue in two opposite corners and orange in the other two cannot be split by any line, so the model gives up and answers 0.5 everywhere.</p>
+    <p>The other failure is quieter. If a line splits the points perfectly, the loss has no lowest point: doubling every weight keeps the line where it is and pushes every probability closer to 0 or 1, which always lowers the loss a little more. The weights grow for ever. Real systems stop this with a penalty on large weights.</p>
+  </div>
+</section>
+
+<script type="module" src="js/logistic-regression.js"></script>
+</body>
+</html>

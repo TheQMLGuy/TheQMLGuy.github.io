@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Self-training &middot; Tools &middot; TheQMLGuy</title>
+<meta name="description" content="A few labelled points, many unlabelled ones. Fit a classifier, adopt the points it is confident about as if they were labelled, fit again, and watch the line move, or snowball its own mistakes.">
+<meta name="theme-color" content="#19050f">
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="../../lab/lab.css">
+<style>
+  /* the stage: the points on the left; both costs and the alphas stacked beside them, the same height as the plot */
+  .st-row > div:first-child { display: flex; }
+  .st-row #plot { flex: 1; height: auto; min-height: clamp(300px, calc(100vh - 540px), 640px); }
+  .st-col { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+  .st-col .lab-card { padding-bottom: var(--space-3); flex: 1 1 0; display: flex; flex-direction: column; min-height: 0; }
+  .st-col .lab-card .lab-stack { flex: 1; min-height: 0; }
+  .st-col .lab-chart, .st-col .st-alpha { flex: 1 1 auto; height: auto; min-height: 124px; }
+  @media (max-width: 1020px) { .st-row #plot { min-height: clamp(300px, 58vh, 560px); } .st-col .lab-card { flex: none; } .st-col .lab-chart, .st-col .st-alpha { flex: none; height: 200px; min-height: 0; } }
+  @media (max-width: 640px) { .st-row #plot { min-height: 330px; } }
+  .st-key { display: flex; flex-wrap: wrap; gap: 4px var(--space-4); font-size: 12.5px; line-height: 17px; color: var(--ink-muted); }
+  .st-key span { display: inline-flex; align-items: center; gap: 7px; }
+  .st-key i { width: 14px; height: 14px; flex: none; border-radius: 50%; border: 2px solid var(--gilt); box-sizing: border-box; }
+  
+  .st-key i.is-edge { width: 22px; height: 0; border-radius: 0; border: 0; border-top: 1.5px solid var(--ink-faint); }
+  .st-key i.is-ring { border-color: var(--ink); }
+  .st-key i.is-x { background: none; border: 0; width: 14px; height: 14px; position: relative; border-radius: 0; }
+  .st-key i.is-x::before, .st-key i.is-x::after { content: ''; position: absolute; left: 6px; top: -1px; width: 2px; height: 16px; background: var(--ink); transform: rotate(45deg); }
+  .st-key i.is-x::after { transform: rotate(-45deg); }
+  .st-key i.is-fill { background: var(--s2); border-color: var(--ink); }
+  .st-key i.is-bound { box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--gilt); border-color: var(--ink); width: 11px; height: 11px; margin: 0 3px; }
+  .st-key i.is-line { width: 22px; height: 0; border-radius: 0; border: 0; border-top: 2.5px solid var(--ink); }
+  .st-key i.is-dash { width: 22px; height: 0; border-radius: 0; border: 0; border-top: 2px dashed var(--ink-muted); }
+  .st-key i.is-slack { width: 22px; height: 0; border-radius: 0; border: 0; border-top: 2px solid var(--ink-faint); }
+</style>
+<script src="/codex/codex.js"></script>
+</head>
+<body class="lab" data-lab-title="Self-training" data-lab-section="Machine learning" data-lab-section-id="ml" data-lab-home="../../">
+
+<p class="lab-lede">A classifier that has seen only a few labels can still be <b>sure about some points</b>. <b>Self-training</b> takes those at their word: it adopts them as labelled, fits again on the larger set, and repeats, so that confidence spreads outward from the labels, and so do mistakes.</p>
+
+<main class="lab-main">
+  <section class="lab-stage">
+    <div class="lab-row is-2-1 st-row">
+      <div>
+        <div class="lab-plot" id="plot"></div>
+      </div>
+      <div class="st-col" id="col"></div>
+    </div>
+    <div class="st-key">
+      <span><i></i>given label</span>
+      <span><i class="is-ring"></i>adopted this round</span>
+      <span><i class="is-fill"></i>adopted earlier</span>
+      <span><i class="is-x"></i>adopted, but wrong</span>
+      <span><i class="is-line"></i>50/50 line</span>
+      <span><i class="is-dash"></i>the confidence bar</span>
+    </div>
+    <p class="lab-hint">Tap a point to turn its given label: circle, square, none. Click empty ground to add one, drag to move, shift-click to remove. Hover for its score.</p>
+    <div id="story"></div>
+  </section>
+
+  <aside class="lab-side" id="side"></aside>
+</main>
+
+<section class="lab-notes">
+  <div>
+    <h2>The loop</h2>
+    <p>Fit a <b>logistic regression</b> on the labelled points: it gives every point a probability of being a square. Any unlabelled point whose probability is further from 50% than the bar is <b>adopted</b> with the class it favours, all at once, and the line is fitted again on the enlarged set. It stops when nothing is confident enough.</p>
+    <p>The fit is Newton's method (iteratively reweighted least squares) with a small penalty on the slopes. It is solved to a gradient of zero every time, so each round is the exact optimum for the labels it has.</p>
+  </div>
+  <div>
+    <h2>Why it can help</h2>
+    <p>Points far from the line are almost certainly on the right side of it. Adopting them gives the next fit many more points, and those points show where the groups really are, so the line settles between them instead of between the few given labels.</p>
+  </div>
+  <div>
+    <h2>Why it can fail</h2>
+    <p>Confidence is the line's own opinion, not evidence. If the first line is wrong, its confident points are wrong too, and training on them makes it more sure. A low bar adopts more, sooner, and mistakes made early are never taken back. Crosses mark adopted points that disagree with the truth hidden from the algorithm.</p>
+  </div>
+</section>
+
+<script type="module" src="js/self-training.js"></script>
+</body>
+</html>

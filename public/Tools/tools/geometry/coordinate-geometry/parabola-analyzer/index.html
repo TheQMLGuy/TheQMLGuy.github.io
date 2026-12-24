@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parabola &middot; Tools &middot; TheQMLGuy</title>
+<meta name="description" content="A parabola you can drag and type: vertex, focus, directrix and the axis of symmetry, with a point that walks along it staying as far from the focus as from the directrix, tangents, chords and lines.">
+<meta name="theme-color" content="#19050f">
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="../../../../lab/lab.css">
+<link rel="stylesheet" href="../conic-page.css">
+<script src="/codex/codex.js"></script>
+</head>
+<body class="lab cg" data-lab-title="Parabola" data-lab-section="The math underneath" data-lab-section-id="math" data-lab-home="../../../../">
+
+<p class="lab-lede">A <b>parabola</b> is every point exactly as far from a point, the focus, as from a line, the directrix. Watch P keep the two distances equal as it walks.</p>
+
+<main class="lab-main is-wide-side">
+  <section class="lab-stage">
+    <div class="lab-plot" id="plot"></div>
+    <p class="lab-hint">Drag V to move the parabola, F to widen or turn it, D to move the directrix, P along the curve. Click anywhere to send P there.</p>
+    <div id="story"></div>
+  </section>
+  <aside class="lab-side" id="side"></aside>
+</main>
+
+<section class="lab-notes">
+  <div>
+    <h2>Where y² = 4ax comes from</h2>
+    <p>Put the focus at (a, 0) and the directrix at x = −a. A point (x, y) is as far from both when √((x − a)² + y²) = x + a. Square both sides and almost everything cancels: <b>y² = 4ax</b>. The <b>vertex</b>, halfway between focus and directrix, is the origin.</p>
+    <p>Turn the picture and the same curve becomes x² = 4ay, or y = x² − 4x + 3 once it is shifted. Any equation with exactly one squared direction and a first-degree term along the other is a parabola.</p>
+  </div>
+  <div>
+    <h2>Parameters</h2>
+    <p>Every point of y² = 4ax can be written (at², 2at) for one number t. The tangent there is ty = x + at², and the chord between t₁ and t₂ passes through the focus exactly when <b>t₁t₂ = −1</b>: a <b>focal chord</b>.</p>
+  </div>
+  <div>
+    <h2>Why dishes are parabolas</h2>
+    <p>The tangent at any point makes equal angles with the line to the focus and with the axis direction. So a ray travelling along the axis bounces off the curve straight into the focus: satellite dishes, car headlights and solar cookers all use it.</p>
+  </div>
+</section>
+
+<script src="../conic-core.js"></script>
+<script src="parabola-engine.js"></script>
+<script type="module" src="page.js"></script>
+</body>
+</html>

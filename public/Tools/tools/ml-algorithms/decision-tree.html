@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decision tree &middot; Tools &middot; TheQMLGuy</title>
+<meta name="description" content="Grow a decision tree one cut at a time: see every cut it considered, the score of each, the one it chose, and what happens when it grows too deep.">
+<meta name="theme-color" content="#19050f">
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="../../lab/lab.css">
+<style>
+/* two plots stacked beside the big one, together as tall as it is */
+.dt-col { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-3); height: clamp(320px, calc(100vh - 440px), 640px); }
+.dt-col .lab-plot { height: auto; min-height: 0; }
+@media (max-width: 1020px) { .dt-col { height: clamp(300px, 58vh, 560px); } }
+@media (max-width: 640px) { .dt-col { height: auto; grid-template-rows: auto auto; } .dt-col .lab-plot { height: 250px; } }
+</style>
+<script src="/codex/codex.js"></script>
+</head>
+<body class="lab" data-lab-title="Decision tree" data-lab-section="Machine learning" data-lab-section-id="ml" data-lab-home="../../">
+
+<p class="lab-lede">A decision tree asks one yes-or-no question at a time: is this point left of here, or below there? Each answer cuts a box in two. It always picks the cut that leaves the two sides <b>least mixed</b>, then does the same inside each side.</p>
+
+<main class="lab-main">
+  <section class="lab-stage">
+    <div class="lab-row">
+      <div>
+        <div class="lab-plot" id="plane"></div>
+      </div>
+      <div class="dt-col">
+        <div class="lab-plot" id="tree"></div>
+        <div class="lab-plot" id="scan"></div>
+      </div>
+    </div>
+    <p class="lab-hint">Click to add a point, drag one to move it, shift-click to remove it. Drag the gold handle to try a cut of your own, or click the lower right picture to put it there. Click a box in the tree to see what that box saw.</p>
+    <div id="story"></div>
+  </section>
+
+  <aside class="lab-side" id="side"></aside>
+</main>
+
+<section class="lab-notes">
+  <div>
+    <h2>What "mixed" means</h2>
+    <p>Take a box of points. Pick two of them at random: <b>Gini impurity</b> is the chance they have different colours. A box of one colour scores 0. A box split evenly between two colours scores 0.5. <b>Entropy</b> measures the same thing in bits: how many yes-or-no questions you would still need, on average, to learn a point's colour.</p>
+    <p>A cut is scored by the impurity of its two sides, each weighted by how many points it holds. The <b>gain</b> is how far that falls below the impurity of the uncut box.</p>
+  </div>
+  <div>
+    <h2>What the curves are</h2>
+    <p>A cut can only matter where it passes between two points, so the tree tries the spot halfway between every pair of neighbours, across x&#8321; and across x&#8322;. The lower right picture plots the score of every one of those cuts for one box. The tree takes the lowest point on either curve. That is the whole algorithm, repeated.</p>
+  </div>
+  <div>
+    <h2>Greedy, and happy to memorise</h2>
+    <p>The tree never looks ahead: it takes the best cut now, even when a poor-looking cut would open up two perfect ones. And if nothing stops it, it keeps cutting until every training point sits in a box of its own colour. Those last boxes are drawn round single stray points, and they are wrong about the next point to land there. The hollow points were never shown to the tree; watch how many of them it gets right as it grows.</p>
+  </div>
+</section>
+
+<script type="module" src="js/decision-tree.js"></script>
+</body>
+</html>

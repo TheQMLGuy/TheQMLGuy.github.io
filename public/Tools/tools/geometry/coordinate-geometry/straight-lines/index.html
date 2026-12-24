@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Straight lines &middot; Tools &middot; TheQMLGuy</title>
+<meta name="description" content="Line equations, pairs of lines, triangle centres and families of lines: drag the points and watch slopes, intercepts, meeting points, angles and the four centres of a triangle work out.">
+<meta name="theme-color" content="#19050f">
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="../../../../lab/lab.css">
+<link rel="stylesheet" href="../conic-page.css">
+<script src="/codex/codex.js"></script>
+</head>
+<body class="lab cg" data-lab-title="Straight lines" data-lab-section="The math underneath" data-lab-section-id="math" data-lab-home="../../../../">
+
+<p class="lab-lede">A <b>straight line</b> is the path whose slope never changes. Drag two points to make one, add a second and find where they meet, then build a triangle's four centres.</p>
+
+<main class="lab-main is-wide-side">
+  <section class="lab-stage">
+    <div class="lab-plot" id="plot"></div>
+    <p class="lab-hint">Drag the coloured points. Pick what to look at on the right; press step to walk along the line, build the centres one by one, or add the next line of a family.</p>
+    <div id="story"></div>
+  </section>
+  <aside class="lab-side" id="side"></aside>
+</main>
+
+<section class="lab-notes">
+  <div>
+    <h2>One line, many equations</h2>
+    <p>The <b>slope</b> m is rise over run between any two of the line's points. y = mx + c reads off the slope and where it crosses the y-axis; Ax + By + C = 0, the <b>general form</b>, also covers vertical lines, which have no slope; x/a + y/b = 1 shows both intercepts; x cos α + y sin α = p gives the distance p from the origin.</p>
+  </div>
+  <div>
+    <h2>Two lines</h2>
+    <p>They meet where both equations hold, found by solving them together. If A₁B₂ − A₂B₁ = 0 they are parallel and never meet. The angle between them comes from tan θ = |(m₁ − m₂)/(1 + m₁m₂)|; when m₁m₂ = −1 they are at right angles. Adding λ times one equation to the other gives every line through their meeting point: a <b>family</b>.</p>
+  </div>
+  <div>
+    <h2>Four centres of a triangle</h2>
+    <p>Medians meet at the <b>centroid</b>, perpendicular bisectors at the <b>circumcentre</b>, angle bisectors at the <b>incentre</b>, altitudes at the <b>orthocentre</b>. Euler found that the centroid, circumcentre and orthocentre always lie on one line, with the centroid a third of the way along.</p>
+  </div>
+</section>
+
+<script src="../conic-core.js"></script>
+<script src="straight-lines-engine.js"></script>
+<script type="module" src="page.js"></script>
+</body>
+</html>

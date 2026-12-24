@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K-nearest neighbours &middot; Tools &middot; TheQMLGuy</title>
+<meta name="description" content="Drop a point anywhere and watch its k nearest neighbours vote on what it is. Change k, the way distance is measured and how votes are weighed, and read the accuracy of every k.">
+<meta name="theme-color" content="#19050f">
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="../../lab/lab.css">
+<style>
+  /* the stage: the data on the left; the vote and the accuracy chart stacked beside it, the same height as the plot */
+  .kn-row > div:first-child { display: flex; }
+  .kn-row .lab-plot { flex: 1; height: auto; min-height: clamp(300px, calc(100vh - 520px), 640px); }
+  .kn-col { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+  .kn-col .lab-card { padding-bottom: var(--space-3); }
+  .kn-col .lab-card:last-child { flex: 1 1 0; display: flex; flex-direction: column; }
+  .kn-col .lab-card:last-child .lab-stack { flex: 1; }
+  .kn-col .lab-chart { flex: 1 1 auto; height: auto; min-height: 150px; }
+  @media (max-width: 1020px) { .kn-row .lab-plot { min-height: clamp(300px, 58vh, 560px); } }
+  @media (max-width: 640px) { .kn-row .lab-plot { min-height: 320px; } }
+  /* the vote: one bar per class */
+  .kn-vote { display: grid; grid-template-columns: 92px minmax(0, 1fr) 46px; align-items: center; gap: 4px var(--space-2); font-size: 13px; line-height: 18px; font-weight: 600; }
+  .kn-vote .kn-name { display: inline-flex; align-items: center; gap: 7px; }
+  .kn-sw { width: 11px; height: 11px; flex: none; display: inline-block; background: currentColor; }
+  .kn-sw.is-0 { border-radius: 50%; }
+  .kn-sw.is-1 { border-radius: 1px; }
+  .kn-sw.is-2 { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .kn-bar { height: 12px; border-radius: 9999px; background: var(--ground-sunk); border: 1px solid var(--line); overflow: hidden; }
+  .kn-bar i { display: block; height: 100%; border-radius: 9999px; }
+  .kn-num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink); }
+  .kn-verdict { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+  .kn-verdict b { color: var(--ink); font-weight: 720; }
+</style>
+<script src="/codex/codex.js"></script>
+</head>
+<body class="lab" data-lab-title="K-nearest neighbours" data-lab-section="Machine learning" data-lab-section-id="ml" data-lab-home="../../">
+
+<p class="lab-lede">To name a new point, k-nearest neighbours finds the <b>k</b> labelled points closest to it and lets them vote. Nothing is trained: the labelled points are the whole model.</p>
+
+<main class="lab-main">
+  <section class="lab-stage">
+    <div class="lab-row is-2-1 kn-row">
+      <div>
+        <div class="lab-plot" id="plot"></div>
+      </div>
+      <div class="kn-col" id="col"></div>
+    </div>
+    <p class="lab-hint">Click to drop the gold diamond, the point being asked about, or drag it. Drag a labelled point to move it, shift-click to remove it. Hover to see what any spot would be called.</p>
+    <div id="story"></div>
+  </section>
+
+  <aside class="lab-side" id="side"></aside>
+</main>
+
+<section class="lab-notes">
+  <div>
+    <h2>What k decides</h2>
+    <p>With <b>k = 1</b> the nearest point alone answers. Every labelled point, including one that carries the wrong label, rules a small island around itself, so the map is jagged and the model has memorised its data, mistakes and all.</p>
+    <p>A larger k asks more neighbours and smooths the islands away. Push it too far and far-away points outvote the near ones; when k is every point there is, each question gets the same answer: the biggest class.</p>
+  </div>
+  <div>
+    <h2>How to choose k honestly</h2>
+    <p>A point always agrees with itself, so asking the model about points it already holds proves nothing: at k = 1 it scores 100% on any data.</p>
+    <p><b>Leave-one-out</b> is the honest test. Take one point away, ask the rest what it is, and check the answer against its real label. Do that for every point and count how often the rest were right. The chart does this for every k; the k at the top of the "left out" curve is the one to use.</p>
+  </div>
+  <div>
+    <h2>What "near" means</h2>
+    <p><b>Euclidean</b> distance is the straight line between two points. <b>Manhattan</b> distance walks along the axes, like streets on a grid: across, then up. The dashed outline through the farthest neighbour shows everything that is equally far: a circle for the straight line, a diamond for the streets.</p>
+    <p>Distances only mean something when the axes are on comparable scales. If one feature were in kilometres and the other in millimetres, the second would decide every vote. Real data is rescaled first.</p>
+  </div>
+</section>
+
+<script type="module" src="js/knn.js"></script>
+</body>
+</html>

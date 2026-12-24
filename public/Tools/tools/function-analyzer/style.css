@@ -1,0 +1,77 @@
+/* Function analyser. Layout and components come from ../../lab/lab.css (the playground kit);
+   this file only holds what is particular to this page. Colours are design tokens, never literals. */
+
+/* ---------- wide screens: the page is exactly one screen tall and the plot takes what is left ---------- */
+@media (min-width: 1021px) {
+  body.fa { height: 100vh; display: flex; flex-direction: column; }
+  body.fa > .lab-top, body.fa > .lab-lede { flex: none; }
+  body.fa > .lab-lede { width: 100%; }
+  .fa-main { flex: 1; min-height: 0; width: 100%; align-items: stretch; grid-template-rows: minmax(0, 1fr); }
+  .fa-main > .lab-stage { min-height: 0; }
+  .fa-main > .lab-side { min-height: 0; overflow-y: auto; padding: 0 4px 4px 0; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .fa-plot.lab-plot { flex: 1 1 0; height: auto; min-height: 320px; }
+}
+@media (max-width: 1020px) {
+  .fa-plot.lab-plot { height: clamp(300px, 52vh, 520px); }
+}
+
+/* ---------- the formula bar ---------- */
+.fa-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+.fa-bar .lab-seg { flex: none; }
+.fa-formula { flex: 1 1 280px; display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.fa-formula[hidden] { display: none; }
+.fa-formula > span { flex: none; font-family: var(--font-mono); font-size: 15px; font-weight: 640; color: var(--ink); white-space: nowrap; }
+.fa-formula .lab-input { font-size: 15px; min-width: 0; }
+.lab-input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.lab-input.is-wrong { border-style: dashed; }
+
+.fa-tries { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.fa-tries-label { font-size: 11px; line-height: 14px; font-weight: 720; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-muted); margin-right: 2px; }
+.fa-tries button { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 640; text-transform: lowercase; color: var(--ink); background: var(--ground-raised); border: 1px solid var(--line); border-radius: var(--radius-arch); padding: 3px 11px; cursor: pointer; }
+.fa-tries button:hover { background: var(--gilt-wash); border-color: var(--edge); }
+.fa-tries button[aria-pressed="true"] { background: var(--gilt); color: var(--on-gilt); border-color: var(--edge); }
+.fa-tries button[hidden] { display: none; }
+
+/* a plain message next to the control it is about */
+.fa-msg { margin: 0; padding: 6px 10px; border-left: 3px solid var(--gilt); border-radius: var(--radius-1); background: var(--gilt-wash); color: var(--ink); font-size: 13.5px; line-height: 19px; }
+.fa-msg[hidden] { display: none; }
+
+/* ---------- the plot ---------- */
+.fa-plot { touch-action: auto; }
+#plot-container { position: absolute; inset: 0; }
+.fa-plot.is-stale #plot-container { opacity: 0.3; }
+.fa-overlay { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; padding: var(--space-5); text-align: center; font-family: var(--font-serif); font-size: 17px; line-height: 1.5; color: var(--ink-muted); background: var(--plot-ground); white-space: pre-line; }
+.fa-overlay[hidden] { display: none; }
+.fa-plot .modebar { top: 4px !important; right: 6px !important; }
+.lab-hint:empty { display: none; }
+
+/* ---------- the side ---------- */
+#side > * { flex: none; }                 /* cards keep their full height; the column scrolls if it has to */
+#side .lab-story { min-height: 0; padding-bottom: var(--space-3); overflow-wrap: anywhere; }
+#side .lab-story-body { font-size: 15.5px; line-height: 1.45; }
+#side .lab-story-title { font-size: 19px; }
+#side .lab-math { font-size: 12.5px; line-height: 19px; padding: 6px 10px; }
+#side .lab-math[hidden] { display: none; }
+.mode-controls[hidden] { display: none; }
+.mode-controls.lab-stack { gap: 10px; }
+.fa-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-3); align-items: end; }
+.fa-num { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 12.5px; line-height: 17px; font-weight: 600; color: var(--ink-muted); }
+.fa-num > span { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); }
+.fa-num > span b { color: var(--gilt-ink); font-size: 13px; }
+.fa-num .lab-input { padding: 4px 8px; font-size: 13.5px; }
+.fa-slider .lab-range { height: 30px; }
+.fa-sub { margin: -6px 0 0 24px; }
+.fa-sub:empty, .lab-field-hint:empty { display: none; }
+.fa-block { display: flex; flex-direction: column; gap: 8px; margin-left: 7px; padding: 2px 0 2px 15px; border-left: 2px solid var(--line); }
+.fa-block[hidden] { display: none; }
+.fa-readout { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); font-size: 13px; line-height: 20px; color: var(--ink-muted); }
+.fa-readout b { font-size: 18px; font-weight: 640; color: var(--gilt-ink); white-space: nowrap; }
+.fa-poly { padding: 6px 10px; background: var(--ground-sunk); border-left: 3px solid var(--gilt); border-radius: var(--radius-1); font-size: 13px; line-height: 21px; color: var(--ink); overflow-wrap: anywhere; max-height: 88px; overflow-y: auto; }
+.fa-poly sup { font-size: 0.72em; line-height: 0; }
+.mode-controls .lab-btns .q-btn { padding: 6px 14px; font-size: 14px; }
+.mode-controls > .lab-label { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--line); }
+#side.is-off { opacity: 0.45; pointer-events: none; }
+
+@media (max-width: 640px) {
+  .fa-formula { flex-basis: 100%; }
+}

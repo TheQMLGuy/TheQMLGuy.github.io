@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random forest &middot; Tools &middot; TheQMLGuy</title>
+<meta name="description" content="Grow a forest one tree at a time: see the random sample each tree drew, the boxes it made, the vote that combines them, and the error measured on the points each tree never saw.">
+<meta name="theme-color" content="#19050f">
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="../../lab/lab.css">
+<script src="/codex/codex.js"></script>
+</head>
+<body class="lab" data-lab-title="Random forest" data-lab-section="Machine learning" data-lab-section-id="ml" data-lab-home="../../">
+
+<p class="lab-lede">One deep decision tree memorises its points, strays and all. A random forest grows many trees, each on its own <b>random sample</b> of the points, and lets them <b>vote</b>. Each tree is wrong in its own way, and the vote cancels most of that out.</p>
+
+<main class="lab-main">
+  <section class="lab-stage">
+    <div class="lab-row">
+      <div>
+        <div class="lab-plot is-mid" id="one"></div>
+      </div>
+      <div>
+        <div class="lab-plot is-mid" id="forest"></div>
+      </div>
+      <div>
+        <div class="lab-plot is-mid" id="thumbs"></div>
+      </div>
+    </div>
+    <p class="lab-hint">Middle: click to add a point, drag a point to move it, shift-click to remove it, drag the gold point to ask the forest about a spot. Right: click a tree to see it large on the left, with the points it drew; click it again to go back.</p>
+    <div id="story"></div>
+  </section>
+
+  <aside class="lab-side" id="side"></aside>
+</main>
+
+<section class="lab-notes">
+  <div>
+    <h2>A sample with repeats</h2>
+    <p>Each tree gets as many points as there are, drawn at random <b>with replacement</b>: a point can come up twice or three times, and about 37 in every 100 never come up at all. This is a <b>bootstrap sample</b>. No two trees see quite the same data, so no two trees make quite the same mistakes.</p>
+    <p>A second dose of chance goes into every cut: the tree may look at only one feature, picked at random, instead of choosing the better of the two. That makes the trees differ even more.</p>
+  </div>
+  <div>
+    <h2>Why a vote helps</h2>
+    <p>A deep tree draws a box round every stray point. Another tree, grown on another sample, may never have seen that stray, or draws its box somewhere else. Where the trees agree, the pattern is real. Where one tree is alone in its opinion, the others outvote it. The forest's border is the average of many jagged borders, and the average is smoother than any of them.</p>
+    <p>If every tree saw the same points and could make the same cuts, they would all be the same tree, and a hundred copies of one opinion are worth one.</p>
+  </div>
+  <div>
+    <h2>A test that costs nothing</h2>
+    <p>The points a tree never drew are new to it, so they can test it. Judge every point using only the trees that left it out, count the mistakes, and you have the <b>out-of-bag error</b>: an honest estimate of how the forest does on new data, made without setting any data aside. The chart draws it beside the error on points that really were set aside.</p>
+  </div>
+</section>
+
+<script type="module" src="js/random-forest.js"></script>
+</body>
+</html>

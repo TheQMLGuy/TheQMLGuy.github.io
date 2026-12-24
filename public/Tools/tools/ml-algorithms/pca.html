@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Principal components &middot; Tools &middot; TheQMLGuy</title>
+<meta name="description" content="PCA by hand and by algorithm: turn a line through a cloud of points and watch the variance along it, then let power iteration find the best direction one multiplication at a time.">
+<meta name="theme-color" content="#19050f">
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="../../lab/lab.css">
+<style>
+  /* the stage: the points on the left; the covariance matrix and the variance of every direction stacked beside them */
+  .pc-row > div:first-child { display: flex; }
+  .pc-row #plot { flex: 1; height: auto; min-height: clamp(300px, calc(100vh - 520px), 640px); }
+  .pc-col { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+  .pc-col .lab-card { padding-bottom: var(--space-3); }
+  .pc-col #curve { flex: 1 1 auto; height: auto; min-height: 190px; }
+  @media (max-width: 1020px) { .pc-row #plot { min-height: clamp(300px, 58vh, 560px); } .pc-col #curve { min-height: 230px; } }
+  @media (max-width: 640px) { .pc-row #plot { min-height: 330px; } }
+  /* two small matrices side by side */
+  .pc-mats { display: flex; gap: var(--space-4); flex-wrap: wrap; }
+  .pc-cap { font-size: 10.5px; line-height: 13px; font-weight: 720; letter-spacing: 0.04em; color: var(--ink-muted); margin-bottom: 4px; }
+  .pc-grid { display: inline-grid; grid-template-columns: auto auto; gap: 1px 14px; padding: 3px 9px; border-left: 2px solid var(--ink); border-right: 2px solid var(--ink); border-radius: 5px; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 13px; line-height: 19px; color: var(--ink); text-align: right; }
+  .pc-grid.is-wait { color: var(--ink-faint); border-color: var(--ink-faint); }
+  .pc-grid.is-now { background: var(--gilt-wash); color: var(--gilt-ink); }
+  .pc-say { font-size: 12.5px; line-height: 17px; color: var(--ink-muted); margin-top: 6px; }
+  .pc-say b { color: var(--ink); font-weight: 720; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+</style>
+<script src="/codex/codex.js"></script>
+</head>
+<body class="lab" data-lab-title="Principal components" data-lab-section="Machine learning" data-lab-section-id="ml" data-lab-home="../../">
+
+<p class="lab-lede">Lay a line through a cloud of points and drop every point onto it. Some lines keep the points well spread out; others squash them together. Principal component analysis finds <b>the line that keeps the most spread</b>, so that one number per point says as much as it can.</p>
+
+<main class="lab-main">
+  <section class="lab-stage">
+    <div class="lab-row is-2-1 pc-row">
+      <div>
+        <div class="lab-plot" id="plot"></div>
+      </div>
+      <div class="pc-col" id="col">
+        <div class="lab-plot" id="curve"></div>
+      </div>
+    </div>
+    <p class="lab-hint">Drag the gold handle to turn the line, or slide the gold dot along the curve. Click to add a point, drag one to move it, shift-click to remove it. The thin drops are what is lost when a point is replaced by its place on the line.</p>
+    <div id="story"></div>
+  </section>
+
+  <aside class="lab-side" id="side"></aside>
+</main>
+
+<section class="lab-notes">
+  <div>
+    <h2>What a principal component is</h2>
+    <p>The <b>first principal component</b> is the direction along which the points vary the most. The second is the direction of most variance among those at right angles to the first. With two features that leaves no choice, but with a hundred features the same rule keeps handing out directions, most informative first.</p>
+    <p>Keeping only each point's place along the first few directions is how PCA shrinks data: fewer numbers per point, with the smallest possible mean squared drop.</p>
+  </div>
+  <div>
+    <h2>How the step button finds it</h2>
+    <p>Everything PCA needs is in the <b>covariance matrix</b>: the variance of each feature, and how the features move together. Multiply any direction by that matrix and it comes out pulled toward the long axis of the cloud, because that is where the matrix stretches most. Multiply again and again and it settles there. That is <b>power iteration</b>.</p>
+    <p>Subtracting what the first direction explains leaves a smaller matrix problem, whose long axis is the second component. Variances here divide by the number of points; dividing by one less, as many libraries do, rescales every variance and moves no direction.</p>
+  </div>
+  <div>
+    <h2>Where it goes wrong</h2>
+    <p>A <b>round cloud</b> has no long axis, so the answer is decided by noise and power iteration crawls. <b>One far point</b> counts by its distance squared and can swing the axis toward itself.</p>
+    <p>The answer also depends on <b>units</b>: measure one feature in millimetres rather than metres and it wins every comparison, which is why features are usually rescaled first. And PCA only draws straight lines: for points along a curve, the best straight line is still a poor summary.</p>
+  </div>
+</section>
+
+<script type="module" src="js/pca.js"></script>
+</body>
+</html>

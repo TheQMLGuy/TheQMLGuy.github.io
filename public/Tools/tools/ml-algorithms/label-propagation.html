@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Label propagation &middot; Tools &middot; TheQMLGuy</title>
+<meta name="description" content="A few labelled points, many unlabelled ones. Join the points into a graph and watch labels flow along its edges, one sweep at a time, until every reachable point has a colour. Compare with the exact one-solve answer.">
+<meta name="theme-color" content="#19050f">
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="../../lab/lab.css">
+<style>
+  /* the stage: the points on the left; both costs and the alphas stacked beside them, the same height as the plot */
+  .lp-row > div:first-child { display: flex; }
+  .lp-row #plot { flex: 1; height: auto; min-height: clamp(300px, calc(100vh - 540px), 640px); }
+  .lp-col { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+  .lp-col .lab-card { padding-bottom: var(--space-3); flex: 1 1 0; display: flex; flex-direction: column; min-height: 0; }
+  .lp-col .lab-card .lab-stack { flex: 1; min-height: 0; }
+  .lp-col .lab-chart, .lp-col .lp-alpha { flex: 1 1 auto; height: auto; min-height: 124px; }
+  @media (max-width: 1020px) { .lp-row #plot { min-height: clamp(300px, 58vh, 560px); } .lp-col .lab-card { flex: none; } .lp-col .lab-chart, .lp-col .lp-alpha { flex: none; height: 200px; min-height: 0; } }
+  @media (max-width: 640px) { .lp-row #plot { min-height: 330px; } }
+  .lp-key { display: flex; flex-wrap: wrap; gap: 4px var(--space-4); font-size: 12.5px; line-height: 17px; color: var(--ink-muted); }
+  .lp-key span { display: inline-flex; align-items: center; gap: 7px; }
+  .lp-key i { width: 14px; height: 14px; flex: none; border-radius: 50%; border: 2px solid var(--gilt); box-sizing: border-box; }
+  .lp-key i.is-dia { border-radius: 2px; transform: rotate(45deg); width: 10px; height: 10px; margin: 0 2px; border-color: var(--ink-faint); }
+  .lp-key i.is-edge { width: 22px; height: 0; border-radius: 0; border: 0; border-top: 1.5px solid var(--ink-faint); }
+  .lp-key i.is-ring { border-color: var(--ink-faint); }
+  .lp-key i.is-fill { background: var(--s2); border-color: var(--ink); }
+  .lp-key i.is-bound { box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--gilt); border-color: var(--ink); width: 11px; height: 11px; margin: 0 3px; }
+  .lp-key i.is-line { width: 22px; height: 0; border-radius: 0; border: 0; border-top: 2.5px solid var(--ink); }
+  .lp-key i.is-dash { width: 22px; height: 0; border-radius: 0; border: 0; border-top: 2px dashed var(--ink-muted); }
+  .lp-key i.is-slack { width: 22px; height: 0; border-radius: 0; border: 0; border-top: 2px solid var(--ink-faint); }
+</style>
+<script src="/codex/codex.js"></script>
+</head>
+<body class="lab" data-lab-title="Label propagation" data-lab-section="Machine learning" data-lab-section-id="ml" data-lab-home="../../">
+
+<p class="lab-lede">Labels are expensive and points are cheap. <b>Label propagation</b> joins every point to its neighbours and lets the few known labels <b>flow along the edges</b>, so that each unlabelled point ends up with the colour of whatever it is best connected to.</p>
+
+<main class="lab-main">
+  <section class="lab-stage">
+    <div class="lab-row is-2-1 lp-row">
+      <div>
+        <div class="lab-plot" id="plot"></div>
+      </div>
+      <div class="lp-col" id="col"></div>
+    </div>
+    <div class="lp-key">
+      <span><i class="is-edge"></i>edge: two neighbours</span>
+      <span><i class="is-fill"></i>colour strength: label that has arrived</span>
+      <span><i></i>labelled point, never changes</span>
+      <span><i class="is-ring"></i>no colour yet</span>
+      <span><i class="is-dia"></i>no label can reach it</span>
+    </div>
+    <p class="lab-hint">Tap a point to turn its label: circle, square, none. Click empty ground to add one, drag to move, shift-click to remove. Hover a point to see its sum.</p>
+    <div id="story"></div>
+  </section>
+
+  <aside class="lab-side" id="side"></aside>
+</main>
+
+<section class="lab-notes">
+  <div>
+    <h2>One rule, repeated</h2>
+    <p>Every point holds a colour: how much of each class has reached it. A labelled point holds a full 1 for its own class. Every other point starts at nothing and, on each <b>sweep</b>, replaces its colour with the <b>average of its neighbours' colours</b>, weighted by how strong each edge is. Labelled points are held fixed.</p>
+    <p>Since colour only ever enters at the labelled points, the strength of a colour is the amount of label that has arrived, and it creeps outward along the edges.</p>
+  </div>
+  <div>
+    <h2>It settles on one answer</h2>
+    <p>The sweeps converge to the answer of a linear system: with the unlabelled points U and labelled points L, and P the neighbour averages, F<sub>U</sub> = (I &minus; P<sub>UU</sub>)<sup>&minus;1</sup> P<sub>UL</sub> Y<sub>L</sub>. The right-hand chart shows how far the stepping still is from that exact answer, shrinking by a steady factor each sweep.</p>
+    <p>A point that no path of unlabelled points joins to a labelled one is an <b>island</b>. Nothing can reach it, it stays at zero, and it has no place in the system.</p>
+  </div>
+  <div>
+    <h2>The graph is the model</h2>
+    <p>Nothing is learned except the colours: all the knowledge is in who counts as a neighbour. Too few neighbours leave islands. Too many put edges straight across the gap between the classes, and colour leaks through them. A wrong label is trusted completely, because labelled points are never updated.</p>
+  </div>
+</section>
+
+<script type="module" src="js/label-propagation.js"></script>
+</body>
+</html>

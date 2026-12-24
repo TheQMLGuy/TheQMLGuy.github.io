@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantum circuits &middot; Tools &middot; TheQMLGuy</title>
+<meta name="description" content="Build a quantum circuit gate by gate, step through it, and watch every amplitude and every qubit's Bloch vector change.">
+<meta name="theme-color" content="#19050f">
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="../../lab/lab.css">
+<link rel="stylesheet" href="quantum.css">
+<script src="/codex/codex.js"></script>
+</head>
+<body class="lab" data-lab-title="Quantum circuits" data-lab-section="Quantum computing" data-lab-section-id="quantum" data-lab-home="../../">
+
+<p class="lab-lede">A <b>qubit</b> holds two complex numbers, one for 0 and one for 1. A gate changes those numbers, and a circuit is gates in a row. Build one and step through it.</p>
+
+<main class="lab-main">
+  <section class="lab-stage">
+    <div class="qc-circuit" id="circuit"></div>
+    <p class="lab-hint" id="hint"></p>
+    <div class="qc-row" id="row">
+      <div class="qc-panel is-bloch" id="bloch"></div>
+      <div class="qc-panel is-amps" id="amps"></div>
+    </div>
+    <div id="story"></div>
+  </section>
+
+  <aside class="lab-side" id="side"></aside>
+</main>
+
+<section class="lab-notes">
+  <div>
+    <h2>Which bit is which</h2>
+    <p>Every wire starts in |0⟩. <b>q0 is the top wire and the leftmost bit of every label</b>: |10⟩ means q0 is 1 and q1 is 0. That makes q0 the most significant bit, as in most textbooks and in PennyLane. Qiskit prints its bits the other way round, so its |01⟩ is this page's |10⟩.</p>
+  </div>
+  <div>
+    <h2>Reading a sphere</h2>
+    <p>The top of the sphere is |0⟩ and the bottom is |1⟩. A point on the equator is an even mix of the two, and where it sits around the equator is the phase between them: |+⟩ on the x axis, |i⟩ on the y axis.</p>
+    <p>The arrow is the qubit's <b>Bloch vector</b>. Its three numbers are the averages you would get by measuring the qubit along x, along y and along z.</p>
+  </div>
+  <div>
+    <h2>Why an arrow can shrink</h2>
+    <p>One qubit of an entangled pair has no state of its own. The honest description of that qubit alone is its <b>reduced density matrix</b> ρ: the full state with the other qubits averaged out. The arrow is read off ρ: x = 2·Re ρ₁₀, y = 2·Im ρ₁₀, z = ρ₀₀ − ρ₁₁.</p>
+    <p>For a qubit on its own the arrow has length 1. As the qubit entangles with others the arrow gets shorter. For one half of a Bell pair it is a dot at the centre: looked at alone, that qubit is a fair coin.</p>
+  </div>
+  <div>
+    <h2>Discs and bars</h2>
+    <p>Each outcome has an <b>amplitude</b>, a complex number. The disc's radius is its size. The hand is its phase, read like a clock hand: right is +1, up is +i, left is −1, down is −i, and the colour turns with the hand.</p>
+    <p>The bar is the probability, which is the size squared. Gates work on the amplitudes. A measurement only ever shows you the bars.</p>
+  </div>
+  <div>
+    <h2>What measuring does</h2>
+    <p>A measurement gives one outcome, picked with those probabilities, and the superposition is gone. So you prepare the state again and repeat; each repeat is a <b>shot</b>. The counts here are drawn from the real probabilities with a seeded generator: the same seed gives the same counts.</p>
+  </div>
+  <div>
+    <h2>The gates</h2>
+    <ul>
+      <li><b>H</b> swaps the z axis with the x axis: |0⟩ becomes |+⟩ and back.</li>
+      <li><b>X, Y, Z</b> are half turns about the x, y and z axes. X flips 0 and 1. Z flips the sign of |1⟩.</li>
+      <li><b>S, T</b> are a quarter turn and an eighth of a turn about z. S† and T† turn the other way.</li>
+      <li><b>Rx, Ry, Rz</b> turn the arrow by any angle about one axis.</li>
+      <li><b>CNOT</b> flips the target where the control is 1. <b>CZ</b> flips the sign where both are 1. <b>SWAP</b> exchanges two qubits.</li>
+    </ul>
+  </div>
+</section>
+
+<script type="module" src="js/quantum.js"></script>
+</body>
+</html>

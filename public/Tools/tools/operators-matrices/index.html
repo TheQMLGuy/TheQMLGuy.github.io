@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operators as matrices &middot; Tools &middot; TheQMLGuy</title>
+<meta name="description" content="Step through adding, sliding, turning, XOR and bit shifts as a matrix times a vector, one row at a time, and see why multiplying two inputs cannot be done that way.">
+<meta name="theme-color" content="#19050f">
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="../../lab/lab.css">
+<link rel="stylesheet" href="styles.css">
+<script src="/codex/codex.js"></script>
+</head>
+<body class="lab om">
+
+<header class="lab-top">
+  <a class="lab-brand" href="../../index.html" aria-label="Tools, home" data-codex-mark></a>
+  <nav class="lab-crumb" aria-label="Where you are"><a href="../../index.html">tinker</a><i>/</i><a href="../../index.html#math">The math underneath</a><i>/</i><b>Operators as matrices</b></nav>
+  <div class="lab-top-slot"></div>
+  <label class="q-qubit" title="Codex (dark) or Vellum (light)"><button type="button" role="switch" aria-checked="false" class="q-qubit-track" data-codex-toggle aria-label="Vellum theme"><span class="q-qubit-zero" aria-hidden="true">0</span><span class="q-qubit-one" aria-hidden="true">1</span><span class="q-qubit-knob" aria-hidden="true"></span></button><span class="q-qubit-label">vellum</span></label>
+</header>
+
+<div class="om-lede">
+  <p class="lab-lede">Some operations are a grid of numbers in disguise. Pick one and step through the multiplication, one row at a time.</p>
+  <p class="om-keys" aria-label="Keyboard shortcuts"><kbd>space</kbd> run or pause <kbd>&rarr;</kbd> step <kbd>&larr;</kbd> back <kbd>R</kbd> reset</p>
+</div>
+
+<div class="om-grid">
+
+  <aside class="om-col om-left">
+    <section class="lab-card om-pick" aria-label="Choose an operation">
+      <div class="lab-label">operations</div>
+      <div class="lab-seg om-tabs" id="categoryTabs" role="group" aria-label="Kind of operation"></div>
+      <p class="om-blurb" id="categoryBlurb"></p>
+      <div class="om-ops" id="operatorList" role="group" aria-label="Operation"></div>
+    </section>
+    <section class="lab-card om-idea" aria-label="The idea">
+      <div class="lab-label">the idea</div>
+      <div id="theoryContent"></div>
+    </section>
+  </aside>
+
+  <main class="om-stage" id="stage">
+    <div class="om-stage-head">
+      <h1 id="vizTitle">Addition</h1>
+      <span class="om-formula" id="vizFormula"></span>
+      <span class="om-badges" id="kindBadges"></span>
+      <button type="button" class="q-btn q-btn-ghost q-btn-s" id="fullscreenBtn" aria-pressed="false" title="Give the equation the whole window">expand</button>
+    </div>
+    <div class="om-show">
+      <div class="om-eq-box" id="stageBox">
+        <div class="om-eq" id="equationDisplay" role="group" aria-label="The matrix, the vector and their product"></div>
+      </div>
+      <figure class="om-picture" id="picture" hidden></figure>
+    </div>
+    <p class="lab-hint" id="scrollHint" hidden>This one is wider than the screen: swipe the equation sideways to see all of it.</p>
+    <p class="lab-hint" id="pictureHint" hidden>Drag the open dot in the picture to move the input.</p>
+    <div id="story" aria-live="polite"></div>
+    <div class="om-transport">
+      <button type="button" class="q-btn q-btn-plain q-btn-s" id="nextStepBtn" title="One step forward (right arrow)">step</button>
+      <button type="button" class="q-btn q-btn-act q-btn-s" id="playBtn" title="Run or pause (space)">run</button>
+      <button type="button" class="q-btn q-btn-plain q-btn-s" id="backBtn" title="One step back (left arrow)">back</button>
+      <button type="button" class="q-btn q-btn-ghost q-btn-s" id="resetBtn" title="Start over (R)">reset</button>
+      <label class="om-speed" for="speedSlider"><span>speed</span>
+        <input type="range" class="lab-range" id="speedSlider" min="0.5" max="8" step="0.5" value="1.5">
+        <span class="lab-field-val" id="speedValue">1.5 steps a second</span>
+      </label>
+      <span class="om-count">step <b id="currentStep">0</b> of <b id="totalSteps">0</b></span>
+    </div>
+  </main>
+
+  <aside class="om-col om-right">
+    <section class="lab-card" aria-label="Inputs">
+      <div class="lab-label">inputs</div>
+      <div class="om-inputs" id="inputParams"></div>
+      <div class="om-width" id="widthField">
+        <label for="bitWidthSelect">bits in each number</label>
+        <select class="lab-select" id="bitWidthSelect">
+          <option value="4">4 bits</option>
+          <option value="8" selected>8 bits</option>
+          <option value="16">16 bits</option>
+        </select>
+      </div>
+      <div class="om-notes" id="inputNotes" role="status"></div>
+    </section>
+    <section class="lab-card" aria-label="Result">
+      <div class="lab-label">result</div>
+      <div class="om-result" id="resultDisplay"></div>
+    </section>
+    <section class="lab-card" aria-label="Is it linear?">
+      <div class="lab-label">is it linear?</div>
+      <div class="om-lin" id="linearity"></div>
+    </section>
+    <section class="lab-card" aria-label="Try this">
+      <div class="lab-label">try this</div>
+      <div class="lab-try" id="tries"></div>
+    </section>
+  </aside>
+
+</div>
+
+<script src="operator-engine.js"></script>
+<script src="matrix-visualizer.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

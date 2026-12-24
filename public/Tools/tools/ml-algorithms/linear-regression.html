@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear regression &middot; Tools &middot; TheQMLGuy</title>
+<meta name="description" content="Fit a line by gradient descent: drag the points, grab the line, and watch the loss roll down its valley.">
+<meta name="theme-color" content="#19050f">
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="../../lab/lab.css">
+<script src="/codex/codex.js"></script>
+</head>
+<body class="lab" data-lab-title="Linear regression" data-lab-section="Machine learning" data-lab-section-id="ml" data-lab-home="../../">
+
+<p class="lab-lede">A line has two numbers, a slope <b>w</b> and a height <b>b</b>. Learning means nudging those two numbers until the line stops missing the points. Every nudge here is one real step of gradient descent.</p>
+
+<main class="lab-main">
+  <section class="lab-stage">
+    <div class="lab-row is-2-1">
+      <div>
+        <div class="lab-plot" id="data-plot"></div>
+      </div>
+      <div>
+        <div class="lab-plot" id="loss-plot"></div>
+      </div>
+    </div>
+    <p class="lab-hint">Left: click to add a point, drag a point to move it, shift-click to remove it, drag a gold handle to move the line yourself. Right: click anywhere to drop the line at that slope and height.</p>
+    <div id="story"></div>
+  </section>
+
+  <aside class="lab-side" id="side"></aside>
+</main>
+
+<section class="lab-notes">
+  <div>
+    <h2>What the squares are</h2>
+    <p>Each point misses the line by some vertical distance. Square that distance and you get the area of the box drawn on it. The <b>loss</b> is the average area of all the boxes. A big miss costs far more than a small one, because area grows with the square of the side.</p>
+  </div>
+  <div>
+    <h2>What the right-hand picture is</h2>
+    <p>Every spot on it is one possible line: across is the slope, up is the height. Its colour is how bad that line is. The loss of a straight-line fit is always one smooth bowl, so there is exactly one best spot, at the bottom.</p>
+    <p>Gradient descent never sees the bowl. It only feels which way is downhill where it stands, and takes a step that way.</p>
+  </div>
+  <div>
+    <h2>Why the step size decides everything</h2>
+    <p>The <b>learning rate</b> is how far each step goes. Too small and the line crawls. Too large and each step lands higher on the far wall than where it started, and the numbers run away. The largest safe step is set by how steep the bowl is, which is set by the data; the panel on the right computes it for the points on screen.</p>
+  </div>
+</section>
+
+<script type="module" src="js/linear-regression.js"></script>
+</body>
+</html>

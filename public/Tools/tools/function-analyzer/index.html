@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Function analyser &middot; Tools &middot; TheQMLGuy</title>
+<meta name="description" content="Type a function and see its slope, the area under it and its Taylor polynomial, roll downhill on a loss surface, or look at a complex function: the calculus neural networks are trained with.">
+<meta name="theme-color" content="#19050f">
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="../../lab/lab.css">
+<link rel="stylesheet" href="style.css">
+<script src="/codex/codex.js"></script>
+<!-- Two libraries from CDNs: math.js reads the formula you type, Plotly draws the graph. The page says so plainly if either fails to load.
+     Each is pinned to its exact version by a hash of the file: if a CDN ever served anything else, the browser would refuse to run it. -->
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.0/math.js" integrity="sha384-rJ0o4Jh2sI7WyPbrd9HXOTAom0yTO8ooLbxtP7Eis7sOXj11XASie9Uju2ztO5Kk" crossorigin="anonymous"></script>
+<script defer src="https://cdn.plot.ly/plotly-2.29.1.min.js" integrity="sha384-2Awn9xf60yat/9WEC0yqxTXZqM0JxXnaCOtaiZe7Ni/pRgbf6LqjX77nxupwylby" crossorigin="anonymous"></script>
+<script defer src="calc.js"></script>
+<script defer src="main.js"></script>
+</head>
+<body class="lab fa">
+
+<header class="lab-top">
+  <a class="lab-brand" href="../../index.html" aria-label="Tools, home" data-codex-mark></a>
+  <nav class="lab-crumb" aria-label="Where you are"><a href="../../index.html">tinker</a><i>/</i><a href="../../index.html#math">The math underneath</a><i>/</i><b>Function analyser</b></nav>
+  <div class="lab-top-slot"></div>
+  <label class="q-qubit" title="Codex (dark) or Vellum (light)"><button type="button" role="switch" aria-checked="false" class="q-qubit-track" data-codex-toggle aria-label="Vellum theme"><span class="q-qubit-zero" aria-hidden="true">0</span><span class="q-qubit-one" aria-hidden="true">1</span><span class="q-qubit-knob" aria-hidden="true"></span></button><span class="q-qubit-label">vellum</span></label>
+</header>
+
+<p class="lab-lede">Type a function and see what calculus says about it: its <b>slope</b>, the <b>area</b> under it, the polynomial that imitates it. A neural network learns by following slopes like these downhill.</p>
+
+<main class="lab-main is-wide-side fa-main">
+  <section class="lab-stage">
+    <div class="fa-bar">
+      <div class="lab-seg" role="group" aria-label="What to draw">
+        <button type="button" class="mode-btn" data-mode="2d" aria-pressed="true">curve f(x)</button>
+        <button type="button" class="mode-btn" data-mode="3d" aria-pressed="false">surface f(x, y)</button>
+        <button type="button" class="mode-btn" data-mode="complex" aria-pressed="false">complex f(z)</button>
+      </div>
+      <label class="fa-formula" data-mode="2d"><span>f(x) =</span><input class="lab-input is-mono" type="text" id="function-input" value="sin(x) + x/2" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="formula-msg"></label>
+      <label class="fa-formula" data-mode="3d" hidden><span>f(x, y) =</span><input class="lab-input is-mono" type="text" id="function-3d" value="x^2 + 3*y^2" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="formula-msg"></label>
+      <label class="fa-formula" data-mode="complex" hidden><span>f(z) =</span><input class="lab-input is-mono" type="text" id="function-complex" value="(z^2 - 1) * (z - 2 - i)^2 / (z^2 + 2 + 2i)" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="formula-msg"></label>
+    </div>
+    <div class="fa-tries" id="tries" role="group" aria-label="Try this"><span class="fa-tries-label">try</span></div>
+    <p class="fa-msg" id="formula-msg" role="status" hidden></p>
+
+    <div class="lab-plot fa-plot" id="plot-frame">
+      <div id="plot-container"></div>
+      <div class="fa-overlay" id="plot-overlay">Loading the two libraries this page draws with.</div>
+    </div>
+    <p class="lab-hint" id="plot-hint"></p>
+  </section>
+
+  <aside class="lab-side" id="side">
+    <div class="lab-story" id="story" aria-live="polite">
+      <span class="lab-story-step" id="story-step">curve</span>
+      <div class="lab-story-title" id="story-title"></div>
+      <div class="lab-story-body" id="story-body"></div>
+      <div class="lab-math" id="story-math" hidden></div>
+    </div>
+
+    <!-- one variable -->
+    <div class="mode-controls lab-card lab-stack" id="controls-2d">
+      <div class="fa-pair">
+        <label class="fa-num"><span>x from</span><input class="lab-input is-mono" type="number" id="x-min" value="-10" step="any"></label>
+        <label class="fa-num"><span>to</span><input class="lab-input is-mono" type="number" id="x-max" value="10" step="any"></label>
+      </div>
+      <p class="fa-msg" id="range-msg-2d" role="status" hidden></p>
+
+      <label class="lab-check"><input type="checkbox" id="show-derivative" checked><span>slope f&prime;(x)</span></label>
+      <p class="lab-field-hint fa-sub" id="slope-note"></p>
+
+      <label class="lab-check"><input type="checkbox" id="show-integral"><span>area under f from a to b</span></label>
+      <label class="lab-check"><input type="checkbox" id="show-indefinite-integral"><span>running area F(x), from a up to x</span></label>
+      <div class="fa-block" id="integral-controls" hidden>
+        <div class="fa-pair">
+          <label class="fa-num"><span>a</span><input class="lab-input is-mono" type="number" id="int-min" value="0" step="any"></label>
+          <label class="fa-num"><span>b</span><input class="lab-input is-mono" type="number" id="int-max" value="2" step="any"></label>
+        </div>
+        <div class="fa-readout"><span id="area-label">&int; f(x) dx from a to b</span><b class="num" id="area-result">&mdash;</b></div>
+        <p class="lab-field-hint" id="area-note"></p>
+      </div>
+
+      <label class="lab-check"><input type="checkbox" id="show-taylor"><span>Taylor polynomial around x&#8320;</span></label>
+      <div class="fa-block" id="taylor-controls" hidden>
+        <div class="fa-pair">
+          <label class="fa-num"><span>centre x&#8320;</span><input class="lab-input is-mono" type="number" id="taylor-center" value="0" step="any"></label>
+          <label class="fa-num fa-slider"><span>order <b class="num" id="taylor-order-val">3</b></span><input class="lab-range" type="range" id="taylor-order" min="0" max="10" step="1" value="3"></label>
+        </div>
+        <div class="fa-poly num" id="taylor-polynomial">P(x) = &hellip;</div>
+        <p class="lab-field-hint" id="taylor-note"></p>
+      </div>
+    </div>
+
+    <!-- two variables -->
+    <div class="mode-controls lab-card lab-stack" id="controls-3d" hidden>
+      <div class="fa-pair">
+        <label class="fa-num"><span>x from</span><input class="lab-input is-mono" type="number" id="x3d-min" value="-3" step="any"></label>
+        <label class="fa-num"><span>to</span><input class="lab-input is-mono" type="number" id="x3d-max" value="3" step="any"></label>
+      </div>
+      <div class="fa-pair">
+        <label class="fa-num"><span>y from</span><input class="lab-input is-mono" type="number" id="y3d-min" value="-3" step="any"></label>
+        <label class="fa-num"><span>to</span><input class="lab-input is-mono" type="number" id="y3d-max" value="3" step="any"></label>
+      </div>
+      <p class="fa-msg" id="range-msg-3d" role="status" hidden></p>
+
+      <div class="lab-label">roll downhill: gradient descent</div>
+      <div class="fa-pair">
+        <label class="fa-num"><span>start x</span><input class="lab-input is-mono" type="number" id="gd-x" value="2.5" step="any"></label>
+        <label class="fa-num"><span>start y</span><input class="lab-input is-mono" type="number" id="gd-y" value="2" step="any"></label>
+      </div>
+      <label class="fa-num fa-slider"><span>learning rate <b class="num" id="gd-rate-val">0.1</b></span><input class="lab-range" type="range" id="gd-rate" min="-3" max="0" step="0.01" value="-1"></label>
+      <p class="lab-field-hint">How far each step goes: new point = old point &minus; rate &times; gradient.</p>
+      <div class="lab-btns">
+        <button type="button" class="q-btn q-btn-plain" id="gd-step">step</button>
+        <button type="button" class="q-btn q-btn-act" id="gd-run">run</button>
+        <button type="button" class="q-btn q-btn-ghost" id="gd-reset">reset</button>
+      </div>
+      <p class="fa-msg" id="gd-msg" role="status" hidden></p>
+    </div>
+
+    <!-- one complex variable -->
+    <div class="mode-controls lab-card lab-stack" id="controls-complex" hidden>
+      <div class="fa-pair">
+        <label class="fa-num"><span>real part from</span><input class="lab-input is-mono" type="number" id="cre-min" value="-3" step="any"></label>
+        <label class="fa-num"><span>to</span><input class="lab-input is-mono" type="number" id="cre-max" value="3" step="any"></label>
+      </div>
+      <div class="fa-pair">
+        <label class="fa-num"><span>imaginary part from</span><input class="lab-input is-mono" type="number" id="cim-min" value="-3" step="any"></label>
+        <label class="fa-num"><span>to</span><input class="lab-input is-mono" type="number" id="cim-max" value="3" step="any"></label>
+      </div>
+      <p class="fa-msg" id="range-msg-complex" role="status" hidden></p>
+      <label class="fa-num"><span>cut heights off above</span><input class="lab-input is-mono" type="number" id="c-cap" value="10" min="0" step="any"></label>
+      <p class="lab-field-hint" id="cap-note"></p>
+    </div>
+  </aside>
+</main>
+
+</body>
+</html>

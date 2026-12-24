@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naive Bayes &middot; Tools &middot; TheQMLGuy</title>
+<meta name="description" content="Gaussian naive Bayes on points you can move: a bell curve per class and per feature, the real prior times likelihood arithmetic for any query, and the data sets where its one assumption breaks.">
+<meta name="theme-color" content="#19050f">
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="../../lab/lab.css">
+<style>
+  /* the stage: the data on the left; the fitted numbers and the answer stacked beside it */
+  .nb-row > div:first-child { display: flex; }
+  .nb-row .lab-plot { flex: 1; height: auto; min-height: clamp(300px, calc(100vh - 520px), 640px); }
+  .nb-col { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+  .nb-col .lab-card { padding-bottom: var(--space-3); }
+  .nb-col .lab-card:last-child { flex: 1 1 auto; }
+  @media (max-width: 1020px) { .nb-row .lab-plot { min-height: clamp(300px, 58vh, 560px); } }
+  @media (max-width: 640px) { .nb-row .lab-plot { min-height: 330px; } }
+  .nb-sw { width: 11px; height: 11px; flex: none; display: inline-block; background: currentColor; }
+  .nb-sw.is-0 { border-radius: 50%; }
+  .nb-sw.is-1 { border-radius: 1px; }
+  .nb-sw.is-2 { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .nb-name { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-sans); font-weight: 600; }
+  /* the fitted numbers: five per class */
+  .nb-model { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 12.5px; line-height: 18px; }
+  .nb-model th { font-family: var(--font-sans); font-size: 10.5px; line-height: 13px; font-weight: 720; letter-spacing: 0.04em; color: var(--ink-muted); text-align: right; padding: 2px 4px 4px; border-bottom: 1.5px solid var(--edge); vertical-align: bottom; }
+  .nb-model th:first-child, .nb-model td:first-child { text-align: left; padding-left: 0; }
+  .nb-model td { text-align: right; padding: 3px 4px; border-top: 1px solid var(--line); color: var(--ink); }
+  .nb-model td.is-wait { color: var(--ink-faint); }
+  .nb-model td.is-now { background: var(--gilt-wash); color: var(--gilt-ink); font-weight: 700; }
+  /* the answer: one bar per class */
+  .nb-post { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 4px var(--space-2); font-size: 12.5px; line-height: 18px; }
+  .nb-post .nb-h { font-size: 10.5px; line-height: 13px; font-weight: 720; letter-spacing: 0.04em; color: var(--ink-muted); text-align: right; }
+  .nb-bar { height: 12px; border-radius: 9999px; background: var(--ground-sunk); border: 1px solid var(--line); overflow: hidden; }
+  .nb-bar i { display: block; height: 100%; border-radius: 9999px; }
+  .nb-num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink); min-width: 52px; }
+  .nb-num.is-wait { color: var(--ink-faint); }
+  .nb-say { font-size: 13px; line-height: 18px; color: var(--ink-muted); margin-top: 2px; }
+  .nb-say b { color: var(--ink); font-weight: 720; }
+</style>
+<script src="/codex/codex.js"></script>
+</head>
+<body class="lab" data-lab-title="Naive Bayes" data-lab-section="Machine learning" data-lab-section-id="ml" data-lab-home="../../">
+
+<p class="lab-lede">Naive Bayes sums each class up as one <b>bell curve per feature</b>, then names a new point by asking which class's bells are tallest where the point stands, weighted by how common the class is. It is called naive because it never asks whether the features move together.</p>
+
+<main class="lab-main">
+  <section class="lab-stage">
+    <div class="lab-row is-2-1 nb-row">
+      <div>
+        <div class="lab-plot" id="plot"></div>
+      </div>
+      <div class="nb-col" id="col"></div>
+    </div>
+    <p class="lab-hint">Click to drop the gold diamond, the point being asked about, or drag it. Drag a labelled point to move it, shift-click to remove it. The dots on the dashed lines are the bell heights that get multiplied.</p>
+    <div id="story"></div>
+  </section>
+
+  <aside class="lab-side" id="side"></aside>
+</main>
+
+<section class="lab-notes">
+  <div>
+    <h2>Two questions, multiplied</h2>
+    <p>For each class the model asks two things. How common is this class at all? That is the <b>prior</b>: its share of the labelled points. And if the point did belong to this class, how likely would it be to land exactly here? That is the <b>likelihood</b>: the height of the class's bell curve at the point.</p>
+    <p>Multiply them and you have a score for each class. Divide each score by the total and the scores become probabilities that add up to 1: the <b>posterior</b>. This is Bayes' rule, and that is all the model does.</p>
+  </div>
+  <div>
+    <h2>What is naive about it</h2>
+    <p>A point has two features, and the honest likelihood depends on both together. Naive Bayes takes a shortcut: it reads one bell for feature 1, another for feature 2, and multiplies the two heights, as if knowing one feature told you nothing about the other.</p>
+    <p>On the picture that shortcut is the shape of the ovals. They can be wide or tall, but they can never tilt. When a class really is a tilted streak, the model draws a fat upright oval around it and claims ground the class never touches. The <b>tilted</b> and <b>crossed</b> data sets show it.</p>
+  </div>
+  <div>
+    <h2>Why it is still used</h2>
+    <p>The whole model here is five numbers per class: one prior, two means, two variances. They are found by counting and averaging, in one pass, with no settings to tune. That makes naive Bayes fast, hard to break, and usable with very little data.</p>
+    <p>It is often right about <b>which</b> class even when it is wrong about <b>how sure</b> to be: multiplying two features that say the same thing counts the same evidence twice, so its probabilities run to the extremes.</p>
+  </div>
+</section>
+
+<script type="module" src="js/naive-bayes.js"></script>
+</body>
+</html>

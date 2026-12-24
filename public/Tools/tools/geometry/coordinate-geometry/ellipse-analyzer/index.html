@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ellipse &middot; Tools &middot; TheQMLGuy</title>
+<meta name="description" content="An ellipse you can drag and type: foci, vertices, eccentricity and directrices, with a point that walks round it keeping the sum of its two focal distances fixed, tangents, chords and lines.">
+<meta name="theme-color" content="#19050f">
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="../../../../lab/lab.css">
+<link rel="stylesheet" href="../conic-page.css">
+<script src="/codex/codex.js"></script>
+</head>
+<body class="lab cg" data-lab-title="Ellipse" data-lab-section="The math underneath" data-lab-section-id="math" data-lab-home="../../../../">
+
+<p class="lab-lede">An <b>ellipse</b> is every point whose distances to two fixed points, the foci, add up to the same length. Watch the two distances trade off while their sum stays put.</p>
+
+<main class="lab-main is-wide-side">
+  <section class="lab-stage">
+    <div class="lab-plot" id="plot"></div>
+    <p class="lab-hint">Drag C to move it, a focus to pull the pins apart, V₂ and B₂ to stretch or turn it, P along the curve. Click anywhere to send P there.</p>
+    <div id="story"></div>
+  </section>
+  <aside class="lab-side" id="side"></aside>
+</main>
+
+<section class="lab-notes">
+  <div>
+    <h2>The gardener's ellipse</h2>
+    <p>Two pegs, a loop of rope, a stick pulled tight: the stick traces an ellipse, because the two stretches of rope always add up to the same length, <b>2a</b>. With the foci at (±c, 0) that rule becomes <b>x²/a² + y²/b² = 1</b>, where b² = a² − c².</p>
+  </div>
+  <div>
+    <h2>Eccentricity</h2>
+    <p>e = c / a measures how far the foci sit from the centre, as a share of a. At e = 0 the foci meet and the ellipse is a circle. As e climbs toward 1 the foci run out toward the ends and the ellipse thins into a line segment. Planets move on ellipses with the Sun at one focus; Earth's e is about 0.017.</p>
+  </div>
+  <div>
+    <h2>Directrices</h2>
+    <p>Each focus has a partner line, its <b>directrix</b>, a / e from the centre. For every point of the ellipse, the distance to a focus divided by the distance to its directrix is exactly e. The same rule with e = 1 gives a parabola, and with e &gt; 1 a hyperbola: one family.</p>
+  </div>
+</section>
+
+<script src="../conic-core.js"></script>
+<script src="ellipse-engine.js"></script>
+<script type="module" src="page.js"></script>
+</body>
+</html>

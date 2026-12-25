@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Glyph from '../../components/Glyph.astro';
 import HeroDoor from '../../components/HeroDoor.astro';
 import { url } from '../../lib/url';
-import { thoughts, fmt, svgSrc, md, noteHref, type Thought } from '../../lib/thoughts';
+import { thoughts, fmt, svgSrc, md, noteHref, contextFor, type Thought } from '../../lib/thoughts';
 
 export function getStaticPaths() {
   return thoughts.map((t) => ({ params: { slug: t.slug }, props: { t } }));
@@ -11,6 +11,7 @@ export function getStaticPaths() {
 const { t } = Astro.props as { t: Thought };
 const blocks = t.blocks.filter((b) => b.text && b.text.trim());
 const first = blocks.find((b) => b.role === 'user');
+const ctx = contextFor(t.slug);
 const KIND = { wiki: 'Wikipedia', paper: 'Paper', note: 'My note' } as const;
 ---
 <Base title={`${t.title} · Thoughts`} description={first?.text.slice(0, 160)} active="read" reading>
@@ -25,6 +26,17 @@ const KIND = { wiki: 'Wikipedia', paper: 'Paper', note: 'My note' } as const;
   </section>
   <article class="prose thought">
     {t.svg && <figure class="thought-svg"><img src={svgSrc(t.svg)} alt={`A sketch that summarises: ${t.title}`} /></figure>}
+    <h2 class="part">What the previous work says</h2>
+    {ctx ? (
+      <ul class="prev">
+        {ctx.previous.map((w) => (
+          <li><p class="prev-head">{w.url ? <a href={w.url} rel="noopener">{w.work}</a> : <b>{w.work}</b>}{(w.by || w.year) && <span class="year"> · {[w.by, w.year].filter(Boolean).join(', ')}</span>}</p><div set:html={md(w.says)} /></li>
+        ))}
+      </ul>
+    ) : <p class="pending">Being written.</p>}
+    <h2 class="part">Ideas from the previous work</h2>
+    {ctx ? <div class="ideas" set:html={md(ctx.ideas)} /> : <p class="pending">Being written.</p>}
+    <h2 class="part">My thoughts</h2>
     {blocks.map((b, k) => b.role === 'user'
       ? <div class="mine" set:html={md(b.text)} />
       : (
@@ -50,6 +62,12 @@ const KIND = { wiki: 'Wikipedia', paper: 'Paper', note: 'My note' } as const;
 </Base>
 
 <style>
+  .part { font: 760 13px/18px var(--font-sans); letter-spacing: 0.09em; text-transform: uppercase; color: var(--gilt-ink); margin: var(--space-7) 0 var(--space-4); }
+  .prev { list-style: none; padding: 0; margin: 0; }
+  .prev li { margin: 0 0 var(--space-5); color: var(--ink); }
+  .prev-head { margin: 0 0 var(--space-2); font-family: var(--font-display); font-size: 19px; }
+  .ideas { color: var(--ink); }
+  .pending { color: var(--ink-muted); font-style: italic; }
   .thought-svg { margin: 0 0 var(--space-6); }
   .thought-svg img { display: block; width: 100%; height: auto; border-radius: var(--radius-2); background: var(--ground-sunk); box-shadow: var(--well); }
   .mine { font-size: 21px; line-height: 1.55; }

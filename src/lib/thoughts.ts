@@ -41,3 +41,13 @@ export function md(text: string, sources: Source[] = [], key = '') {
 }
 /** A note source points at another published thought when there is one. */
 export const noteHref = (id?: string) => { const t = id ? byId.get(id) : undefined; return t ? t.slug : null; };
+
+// Every thought reads in three parts: what the previous work says, the ideas drawn from it, then my own thought.
+// The previous work and ideas live in src/data/thought-context/<slug>.json, apart from the note file the app writes,
+// so an app update never overwrites them.
+export interface PreviousWork { work: string; by?: string; year?: number | string; says: string; url?: string }
+export interface ThoughtContext { previous: PreviousWork[]; ideas: string }
+const ctxFiles = import.meta.glob<ThoughtContext>('../data/thought-context/*.json', { eager: true, import: 'default' });
+export const contextFor = (slug: string): ThoughtContext | undefined => ctxFiles[`../data/thought-context/${slug}.json`];
+const missing = thoughts.filter((t) => !contextFor(t.slug)).length;
+if (missing) console.warn(`thoughts: ${missing} of ${thoughts.length} still need "What the previous work says" and "Ideas from the previous work" (src/data/thought-context/<slug>.json)`);

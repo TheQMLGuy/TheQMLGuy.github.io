@@ -11,7 +11,7 @@ PLAY_LAYER = '\n<link rel="stylesheet" href="/codex/debates-play.css">\n<script 
 # The worlds, as lowercase verbs (same order and targets as src/components/actions.ts).
 VERBS = [
     ('trace', 'Model of Reality', '/model/'),
-    ('stretch', 'Model of Possibility', '/possibility/'),
+    ('stretch', 'Map of Possibility', '/possibility/'),
     ('project', 'Projection Hypothesis', '/projection/'),
     ('read', 'Thoughts', '/thoughts/'),
     ('argue', 'AI Debates', '/debates/'),

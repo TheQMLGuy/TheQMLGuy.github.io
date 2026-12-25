@@ -2,13 +2,15 @@
 // One version of the model of reality as an SVG: nodes carry glyphs, edges are labelled arrows, and an optional frame
 // holds them. Positions come from src/data/model.json, so the model grows by data alone.
 import { glyph, layout, lines } from '../lib/model-layout';
-import { versionSlug } from '../lib/model';
+import { versionSlug, versions } from '../lib/model';
 import { url } from '../lib/url';
 import type { ModelVersion, ModelNode } from '../lib/model';
 interface Props { model: ModelVersion; caption?: boolean; judgments?: boolean }
 const { model, caption = true, judgments = false } = Astro.props;
 
 const { box, edges, VW, VH } = layout(model);
+// Each part links to the version where it was born: the oldest version that has it.
+const born = (id: string) => [...versions].reverse().find((v) => v.nodes.some((n) => n.id === id)) ?? model;
 const label = `My model of reality, version ${model.version}: ` +
   model.nodes.map((n) => `${n.label}${n.example ? ` (${lines(n.example).join(' ')})` : ''}`).join(', ');
 ---
@@ -34,12 +36,12 @@ const label = `My model of reality, version ${model.version}: ` +
     {model.nodes.map((n) => {
       const b = box(n);
       return (
-        <g class:list={['m-node', `m-${n.kind}`, { 'is-faint': n.faint }]}>
+        <a class="m-link" href={url(`model/#${versionSlug(born(n.id))}`)} aria-label={`${n.label}: born in version ${born(n.id).version}`}><g class:list={['m-node', `m-${n.kind}`, { 'is-faint': n.faint }]}>
           <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="10" />
           <svg x={b.x + 12} y={b.y + 12} width="22" height="22" viewBox="0 0 256 256" class="m-glyph" set:html={glyph(n.kind)} />
           <text x={b.x + 42} y={b.y + 29} class="m-node-label">{n.label}</text>
           {lines(n.example).map((l, i) => <text x={b.x + 12} y={b.y + 56 + i * 17} class="m-node-example">{l}</text>)}
-        </g>
+        </g></a>
       );
     })}
     {edges.filter((e) => e.label).map((e) => (
@@ -79,6 +81,9 @@ const label = `My model of reality, version ${model.version}: ` +
   .m-glyph { color: var(--gilt-ink); }
   .m-node-label { fill: var(--ink); font-family: var(--font-display); font-weight: 720; font-size: 18px; }
   .m-node-example { fill: var(--ink-muted); font-family: var(--font-sans); font-size: 14px; }
+  .m-link { cursor: pointer; }
+  .m-link:hover rect, .m-link:focus-visible rect { stroke: var(--gilt-ink); stroke-width: 3; }
+  .m-link:focus-visible { outline: none; }
   .m-node.is-faint rect { stroke-dasharray: 5 4; opacity: 0.75; }
   .m-node.is-faint .m-node-label, .m-node.is-faint .m-glyph { opacity: 0.75; }
   .m-edge line { stroke: var(--ink); stroke-width: 1.6; opacity: 0.8; }

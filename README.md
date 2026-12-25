@@ -24,7 +24,7 @@ My personal website, live at **https://theqmlguy.github.io/**, and the only repo
 flowchart TD
   H["Home: one short passage<br/>tap a sentence, it opens into the essay"]
   H --> R["trace: Model of Reality<br/>one version at a time"]
-  H --> P["stretch: Model of Possibility<br/>novelty stretches, bad evidence shrinks"]
+  H --> P["stretch: Map of Possibility<br/>novelty stretches, bad evidence shrinks"]
   H --> J["project: Projection Hypothesis<br/>for a rule, the intention is the reality"]
   H --> T["read: Thoughts<br/>previous work, then my view"]
   H --> D["argue: AI Debates"]
@@ -57,7 +57,7 @@ Every version stays on the site, each with its own essay. [Trace them all](https
 <summary><b>The seven ways in</b></summary>
 
 - **trace**: **Model of Reality**, my model of what lies under every subject, one dated version at a time, each with its own essay. The versions turn like pages, and every older version stays.
-- **stretch**: **Model of Possibility**, my map of what is possible: what stretches it (novelty), what shrinks it (bad evidence), and curiosity, the next step.
+- **stretch**: **Map of Possibility**, my map of what is possible: what stretches it (novelty), what shrinks it (bad evidence), and curiosity, the next step.
 - **project**: **Projection Hypothesis**, everything is a projection of reality. For a rule, the intention is the reality, so I ask whether the intention is right and whether the rule projects it.
 - **read**: **Thoughts**, short notes from my phone, each branched out by Claude into Wikipedia, papers and my other notes, plus long thoughts where the earlier work speaks as characters before I give my view.
 - **argue**: the **AI debates**, written debates on simple questions in AI.
@@ -90,7 +90,7 @@ npm run dev
 </details>
 
 <details>
-<summary><b>Model of Possibility</b></summary>
+<summary><b>Map of Possibility</b></summary>
 
 `src/pages/possibility/index.astro`: the short version of the map, then curiosity, the next step, from `src/data/possibility/curiosity.md`. The full story of the map is the long thought `/thoughts/map-of-possibility/`.
 
@@ -149,7 +149,7 @@ The whole site uses the **TheQMLGuy design system**, a "royal codex".
   - electrum gold for everything you can press #D8C546
 - **Fonts**: Fraunces Codex for display and reading, Recursive for interface, numbers and code, Recursive Casual for margin notes.
 - **Depth**: blocks are 3-D, with gilded extrusions you can press.
-- **Doors**: the doors between worlds are arch portals. The three main gates (Model of Reality, Model of Possibility, Projection Hypothesis) are gilt. The four below pair up: Thoughts and Tools in the dark tone, AI Debates and Catalogue in pearl.
+- **Doors**: the doors between worlds are arch portals. The three main gates (Model of Reality, Map of Possibility, Projection Hypothesis) are gilt. The four below pair up: Thoughts and Tools in the dark tone, AI Debates and Catalogue in pearl.
 - **Two themes**: Codex (dark, the default) and Vellum (light), switched with the |0⟩/|1⟩ switch.
   - One setting covers the whole domain: `localStorage.theme` is `dark` or `light`.
   - The Astro pages, the Logic Lab and Tools all read the same key.
@@ -177,7 +177,7 @@ The design-system source (tokens, components, logos, usage rules) lives in the T
 | Home page | `src/pages/index.astro` |
 | Gates and doors | `src/components/actions.ts` (the list), `src/components/Avatar.astro` (the two rows) |
 | Model of Reality | `src/data/model.json`, `src/data/essays/`, `src/pages/model/`, `src/components/ModelDiagram.astro` |
-| Model of Possibility | `src/pages/possibility/`, `src/data/possibility/` |
+| Map of Possibility | `src/pages/possibility/`, `src/data/possibility/` |
 | Long thoughts | `src/data/long/*.json`, `src/pages/thoughts/<slug>/` |
 | README's live pictures | `src/pages/readme/[name].svg.ts`, drawn with `src/lib/model-layout.ts` |
 | VerbNav and footer | `src/components/SiteNav.astro`, `src/components/SiteFoot.astro` |

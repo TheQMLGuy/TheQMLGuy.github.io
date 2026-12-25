@@ -12,14 +12,14 @@ export interface AvatarAction {
   line: string;
   /** Portal ink: gilt = the main world, pearl = reasons and personal worlds, night = maps and catalogues. */
   tone: 'gilt' | 'pearl' | 'night';
-  /** One of the three main gates, drawn above the others: the model of reality, the model of possibility and the projection hypothesis. */
+  /** One of the three main gates, drawn above the others: the model of reality, the map of possibility and the projection hypothesis. */
   main?: boolean;
 }
 
 // The avatar's actions, in the order it offers them. Every world here is about AI.
 export const actions: AvatarAction[] = [
   { verb: 'trace', world: 'Model of Reality', href: '/model/', line: 'My model of reality, version by version. Watch it grow as I study more.', tone: 'gilt', main: true },
-  { verb: 'stretch', world: 'Model of Possibility', href: '/possibility/', line: 'My map of what is possible, and what stretches it. Always a subset of reality.', tone: 'gilt', main: true },
+  { verb: 'stretch', world: 'Map of Possibility', href: '/possibility/', line: 'My map of what is possible, and what stretches it. Always a subset of reality.', tone: 'gilt', main: true },
   { verb: 'project', world: 'Projection Hypothesis', href: '/projection/', line: 'Everything is a projection of reality. For a rule, the intention is the reality: is the intention right, and does the rule project it?', tone: 'gilt', main: true },
   { verb: 'read', world: 'Thoughts', href: '/thoughts/', line: 'A model at its youngest. My raw ideas, each branched out by Claude into papers and links.', tone: 'night' },
   { verb: 'argue', world: 'AI Debates', href: '/debates/', reload: true, line: 'One question, several answers, each with its evidence. Watch where every one of them breaks.', tone: 'pearl' },

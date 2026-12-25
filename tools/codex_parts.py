@@ -12,6 +12,7 @@ PLAY_LAYER = '\n<link rel="stylesheet" href="/codex/debates-play.css">\n<script 
 VERBS = [
     ('trace', 'Model of Reality', '/model/'),
     ('stretch', 'Model of Possibility', '/possibility/'),
+    ('project', 'Projection Hypothesis', '/projection/'),
     ('read', 'Thoughts', '/thoughts/'),
     ('argue', 'AI Debates', '/debates/'),
     ('ask', 'Catalogue', '/catalogue/'),

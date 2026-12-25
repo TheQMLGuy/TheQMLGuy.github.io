@@ -19,7 +19,7 @@ const MARK_SCALE = 0.634;
 const markTransform = `translate(81.88 213.14) scale(${MARK_SCALE})`;
 ---
 <section class="stage">
-  <nav class="portals portals-main" aria-label="The two main gates">
+  <nav class="portals portals-main" aria-label="The three main gates">
     {actions.filter((a) => a.main).map((a) => (
       <Portal world={a.world} verb={a.verb} tone={a.tone} line={a.line} external={a.reload} href={url(a.href)} />
     ))}
@@ -59,8 +59,10 @@ const markTransform = `translate(81.88 213.14) scale(${MARK_SCALE})`;
 
   .portals { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, 200px); justify-content: space-between; gap: var(--space-7) var(--space-6); padding-top: var(--space-7); }
   .portals :global(.q-portal) { width: 200px; margin: 0; }
-  .portals-main { grid-template-columns: repeat(2, 260px); justify-content: space-evenly; }
+  .portals-main { grid-template-columns: repeat(3, 260px); justify-content: space-evenly; }
   .portals-main :global(.q-portal) { width: 260px; }
+  @media (max-width: 960px) { .portals-main { grid-template-columns: repeat(3, 200px); } .portals-main :global(.q-portal) { width: 200px; } }
+  @media (max-width: 680px) { .portals-main { grid-template-columns: repeat(2, 200px); } }
   .portals-more { grid-template-columns: repeat(4, 200px); padding-top: var(--space-6); }
   @media (max-width: 1140px) { .portals-more { grid-template-columns: repeat(2, 200px); justify-content: space-evenly; } }
   @media (max-width: 760px) { .portals { grid-template-columns: repeat(2, 200px); } }

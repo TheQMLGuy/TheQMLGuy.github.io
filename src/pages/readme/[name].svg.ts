@@ -19,19 +19,19 @@ const longThoughts = Object.keys(import.meta.glob('../thoughts/*/index.astro')).
 // The banner: the arch with its three rings breathing, the title, and the question the whole site asks.
 function banner(t: Theme) {
   const c = INK[t];
-  const qs = ['Is it reality, or a model of reality?', 'Reality is the territory. Every model is a map.', 'Novelty stretches the map. Bad evidence shrinks it.', 'To think outside the box, I first build the box.'];
+  const qs = ['Is it reality, or a model of reality?', 'Reality is the territory. Every model is a map.', 'For a rule, the intention is the reality.', 'Novelty stretches the map. Bad evidence shrinks it.', 'To think outside the box, I first build the box.'];
   const n = qs.length, per = 4;
-  const lines = qs.map((q, i) => `<text class="q q${i}" x="300" y="246">${esc(q)}</text>`).join('');
+  const lines = qs.map((q, i) => `<text class="q q${i}" x="300" y="256">${esc(q)}</text>`).join('');
   const kf = qs.map((_, i) => {
     const a = (i / n) * 100, b = a + 100 / n;
     return `.q${i}{animation:q${i} ${n * per}s infinite}@keyframes q${i}{0%,${a.toFixed(2)}%{opacity:0}${(a + 3).toFixed(2)}%,${(b - 3).toFixed(2)}%{opacity:1}${b.toFixed(2)}%,100%{opacity:0}}`;
   }).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-label="Reality Has No End. Divyansh Tripathi.">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-label="What is real, what is possible, and what is being projected? Divyansh Tripathi.">
 <style>
 .ring{fill:none;stroke:${c.gilt};stroke-width:3;transform-origin:150px 250px;animation:breathe 6s ease-in-out infinite}
 .r2{animation-delay:-2s}.r3{animation-delay:-4s}
 @keyframes breathe{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
-.title{font:780 54px ${DISPLAY};fill:${c.ink};letter-spacing:-.5px}
+.title{font:780 38px ${DISPLAY};fill:${c.ink};letter-spacing:-.5px}
 .by{font:600 18px ${SANS};fill:${c.giltInk};letter-spacing:2px}
 .q{font:italic 400 22px ${DISPLAY};fill:${c.muted};opacity:0}
 ${kf}
@@ -43,8 +43,8 @@ ${kf}
 <path class="ring r2" d="M100 250 V150 A50 50 0 0 1 200 150 V250"/>
 <path class="ring r3" d="M128 250 V160 A22 22 0 0 1 172 160 V250"/>
 <line x1="40" y1="250" x2="260" y2="250" stroke="${c.edge}" stroke-width="3"/>
-<text class="by" x="300" y="110">DIVYANSH TRIPATHI · THEQMLGUY</text>
-<text class="title" x="296" y="180">Reality Has No End</text>
+<text class="by" x="300" y="100">DIVYANSH TRIPATHI · THEQMLGUY</text>
+<text class="title" x="296" y="160">What is real, what is possible,</text><text class="title" x="296" y="204">and what is being projected?</text>
 ${lines}
 </svg>`;
 }

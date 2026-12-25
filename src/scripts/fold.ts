@@ -5,7 +5,7 @@
 type View = 'short' | 'long' | 'proj';
 const VIEWS: View[] = ['short', 'long', 'proj'];
 const part = (seg: Element, v: View) => seg.querySelector<HTMLElement>(':scope > .s-' + v);
-const show = (seg: Element, v: View) => {
+const finish = (seg: Element, v: View) => {
   const target = part(seg, v);
   if (!target) return;
   for (const k of VIEWS) {
@@ -15,6 +15,75 @@ const show = (seg: Element, v: View) => {
   part(seg, 'short')?.setAttribute('aria-expanded', String(v !== 'short'));
   target.setAttribute('tabindex', '0');
   target.focus({ preventScroll: true });
+};
+
+// The transition: the shown text is edited into the target text, one edit at a time, along the shortest path of
+// insertions, deletions and substitutions (Levenshtein's edit distance). Long texts are edited in batches so every
+// change takes about the same time; readers who ask for reduced motion get the change at once.
+type Op = 0 | 1 | 2 | 3; // 0 keep, 1 substitute, 2 delete (from the source), 3 insert (from the target)
+const editOps = (a: string, b: string): Op[] => {
+  const n = a.length, m = b.length, w = m + 1;
+  const d = new Uint32Array((n + 1) * w);
+  for (let i = 0; i <= n; i++) d[i * w] = i;
+  for (let j = 0; j <= m; j++) d[j] = j;
+  for (let i = 1; i <= n; i++) {
+    for (let j = 1; j <= m; j++) {
+      const sub = d[(i - 1) * w + j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1);
+      const del = d[(i - 1) * w + j] + 1, ins = d[i * w + j - 1] + 1;
+      d[i * w + j] = Math.min(sub, del, ins);
+    }
+  }
+  const ops: Op[] = [];
+  let i = n, j = m;
+  while (i > 0 || j > 0) {
+    if (i > 0 && j > 0 && d[i * w + j] === d[(i - 1) * w + j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)) { ops.push(a[i - 1] === b[j - 1] ? 0 : 1); i--; j--; }
+    else if (i > 0 && d[i * w + j] === d[(i - 1) * w + j] + 1) { ops.push(2); i--; }
+    else { ops.push(3); j--; }
+  }
+  return ops.reverse();
+};
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const busy = new WeakSet<Element>();
+const show = (seg: Element, v: View) => {
+  const target = part(seg, v);
+  const from = VIEWS.map((k) => part(seg, k)).find((el) => el && !el.hidden) ?? null;
+  if (!target || !from || from === target || busy.has(seg)) { finish(seg, v); return; }
+  const a = (from.textContent ?? '').replace(/\s+/g, ' ').trim();
+  const b = (target.textContent ?? '').replace(/\s+/g, ' ').trim();
+  if (still() || !a || !b || a.length * b.length > 4e6) { finish(seg, v); return; }
+  const ops = editOps(a, b);
+  const edits = ops.filter((o) => o !== 0).length;
+  const FRAMES = Math.min(48, Math.max(12, edits)); // about 0.8 s at 60 frames a second, whatever the length
+  const per = Math.max(1, Math.ceil(edits / FRAMES));
+  const anim = document.createElement(from.tagName === 'DIV' ? 'div' : 'span');
+  anim.className = 's-anim';
+  anim.setAttribute('aria-hidden', 'true');
+  from.hidden = true;
+  from.after(anim);
+  busy.add(seg);
+  let k = 0, done = 0;
+  const out: string[] = [];
+  let ia = 0;
+  const step = () => {
+    let budget = per;
+    let mark = '';
+    while (k < ops.length && budget > 0) {
+      const o = ops[k++];
+      if (o === 0) { out.push(a[ia++]); continue; }
+      if (o === 1) { mark += b[out.length]; out.push(b[out.length]); ia++; }
+      else if (o === 2) ia++;
+      else { mark += b[out.length]; out.push(b[out.length]); }
+      budget--; done++;
+    }
+    while (k < ops.length && ops[k] === 0) { out.push(a[ia++]); k++; }
+    const head = out.join('');
+    const tail = a.slice(ia);
+    anim.innerHTML = esc(head.slice(0, head.length - mark.length)) + (mark ? `<mark class="s-edit">${esc(mark)}</mark>` : '') + esc(tail);
+    if (k < ops.length) requestAnimationFrame(step);
+    else { anim.remove(); busy.delete(seg); finish(seg, v); }
+  };
+  requestAnimationFrame(step);
 };
 const segOf = (t: EventTarget | null) => {
   const el = (t as HTMLElement | null)?.closest?.('.s-short, .s-long, .s-proj') as HTMLElement | null;

@@ -41,7 +41,37 @@ import { latest, versionSlug, summaryHtml } from '../lib/model';
   </section>
   <Band src="images/cantino-planisphere.jpg" size="m" focus="50% 45%" alt="The Cantino planisphere of 1502: the coasts of the known world, drawn as far as the mapmakers had seen, with blank sea beyond.">Possibility: the Cantino planisphere (1502), the known world drawn as far as its makers had seen. Public domain, Biblioteca Estense Universitaria, Modena, via <a href="https://commons.wikimedia.org/wiki/File:Cantino_planisphere_(1502).jpg">Wikimedia Commons</a>; more at <a href="https://en.wikipedia.org/wiki/Cantino_planisphere">Wikipedia</a>.</Band>
   <Avatar />
+  <Band src="images/hokusai-great-wave.jpg" size="s" focus="50% 30%" alt="Hokusai's Great Wave: a huge wave curls over three boats, with Mount Fuji small in the distance.">Katsushika Hokusai, <i>Under the Wave off Kanagawa</i> (about 1830 to 1832). Public domain, <a href="https://www.metmuseum.org/art/collection/search/45434">The Metropolitan Museum of Art</a>.</Band>
 </Base>
+
+<script>
+  // Keep the two columns the same length: when the left grows (a sentence opens), the model of reality on the right is
+  // drawn taller by spreading its rows apart. Boxes and text keep their size; only the gaps between rows grow.
+  const fit = () => {
+    const left = document.querySelector<HTMLElement>('.home-left');
+    const aside = document.querySelector<HTMLElement>('.home-model');
+    const svg = aside?.querySelector<SVGSVGElement>('svg.model');
+    if (!left || !aside || !svg) return;
+    const VW = Number(svg.dataset.vw), VH = Number(svg.dataset.vh), maxTop = Number(svg.dataset.maxtop) || 1;
+    let d = 0;
+    if (!window.matchMedia('(max-width: 1100px)').matches) {
+      const scale = svg.clientWidth / VW;
+      const other = aside.getBoundingClientRect().height - svg.getBoundingClientRect().height;
+      const want = left.getBoundingClientRect().height - other;
+      d = Math.max(0, (want / scale - VH) / maxTop);
+    }
+    svg.setAttribute('viewBox', `0 0 ${VW} ${VH + maxTop * d}`);
+    svg.querySelectorAll<SVGGElement>('[data-top]').forEach((g) => g.setAttribute('transform', `translate(0 ${Number(g.dataset.top) * d})`));
+    svg.querySelectorAll<SVGLineElement>('line[data-a]').forEach((l) => {
+      l.setAttribute('y1', String(Number(l.dataset.y1) + Number(l.dataset.a) * d));
+      l.setAttribute('y2', String(Number(l.dataset.y2) + Number(l.dataset.b) * d));
+    });
+  };
+  const left = document.querySelector('.home-left');
+  if (left) new ResizeObserver(() => requestAnimationFrame(fit)).observe(left);
+  window.addEventListener('resize', fit);
+  fit();
+</script>
 
 <style>
   /* The home essay: read as an essay, in the design system's essay type at its reading measure. */
@@ -56,20 +86,23 @@ import { latest, versionSlug, summaryHtml } from '../lib/model';
   }
   /* The essay keeps its reading width; the model of reality fills the space beside it, and stacks under it on narrow screens. */
   .home-hero { max-width: none; }
+  /* On the home page the last band takes the place of the footer's plain line. */
+  :global(.site-foot) { border-top: 0; margin-top: var(--space-5); }
   /* Left: the passage, then the map of possibility filling whatever height is left, so both columns end together. */
-  .home-left { display: flex; flex-direction: column; align-self: stretch; min-width: 0; }
-  .home-pmap { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; margin-top: var(--space-4); }
-  .home-pmap :global(.pmap-fig) { flex: 1 1 auto; min-height: 0; display: flex; justify-content: center; }
-  .home-pmap :global(.pmap-scroll) { height: 100%; overflow: visible; display: flex; justify-content: center; }
-  .home-pmap :global(.pmap) { width: auto; height: 100%; min-width: 0; min-height: 250px; max-width: 100%; max-height: 640px; }
+  /* Left: the passage, then a compact map of possibility. Right: the model of reality, stretched taller by the script
+     below whenever the left grows, so both columns always end together. */
+  .home-left { display: flex; flex-direction: column; min-width: 0; }
+  .home-pmap { margin-top: var(--space-4); }
+  .home-pmap :global(.pmap-scroll) { overflow: visible; display: flex; justify-content: center; }
+  .home-pmap :global(.pmap) { width: auto; height: 260px; min-width: 0; max-width: 100%; }
   .home-pmap-cap { color: var(--ink-muted); margin: var(--space-2) 0 0; text-align: center; }
   .home-h1 { max-width: 22ch; font-size: clamp(30px, 4.6vw, 60px); line-height: 1.06; }
   .home-body { display: grid; grid-template-columns: minmax(380px, var(--measure-essay)) minmax(560px, 760px); justify-content: space-between; gap: var(--space-7); margin-top: var(--space-6); align-items: start; }
   .home-essay { max-width: var(--measure-essay); color: var(--ink); }
-  .home-model { position: sticky; top: var(--space-7); }
+  .home-model { min-width: 0; }
   @media (max-width: 1100px) {
     .home-body { grid-template-columns: minmax(0, 1fr); gap: var(--space-7); }
-    .home-pmap :global(.pmap) { width: 100%; height: auto; max-height: none; }
+    .home-pmap :global(.pmap) { width: 100%; height: auto; }
     .home-model { position: static; max-width: 900px; }
   }
   .home-essay p { margin: 0 0 1.1em; }

@@ -37,6 +37,7 @@ jobs:
           curl -fsSL --retry 3 -o public/images/flammarion-engraving.jpg "https://pdr-assets.b-cdn.net/collections/flammarion-engraving/flam-engraving-2.jpg?width=1600"
           curl -fsSL --retry 3 -A "theqmlguy-site-build (github actions)" -o public/images/cantino-planisphere.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Cantino_planisphere_(1502).jpg?width=2000"
           curl -fsSL --retry 3 -o public/images/durer-draughtsman-lute.jpg "https://collectionapi.metmuseum.org/api/collection/v1/iiif/387741/766637/main-image"
+          curl -fsSL --retry 3 -o public/images/hokusai-great-wave.jpg "https://collectionapi.metmuseum.org/api/collection/v1/iiif/45434/134438/main-image"
       - uses: withastro/action@15aa0a5a1e067940253e3b259413ab2ae882a740 # v5.2.0
         with:
           node-version: 22

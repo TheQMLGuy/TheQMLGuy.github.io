@@ -48,11 +48,11 @@ const { title, description = 'TheQMLGuy: a world, not a portfolio.', active, rea
     <div class="portal" id="portal" aria-hidden="true"><Mark class="portal-mark" /></div>
     <script>
       import { wirePortals } from '../scripts/portal';
-      import { clearWarp, arrive } from '../scripts/warp';
+      import { clearWarp, arrive, comeBack } from '../scripts/warp';
       import { wireTheme, apply } from '../scripts/theme';
       import '../scripts/fold';
       document.addEventListener('astro:after-swap', () => apply());
-      document.addEventListener('astro:page-load', () => { clearWarp(); arrive(); wirePortals(); wireTheme(); });
+      document.addEventListener('astro:page-load', () => { clearWarp(); arrive(); comeBack(); wirePortals(); wireTheme(); });
     </script>
   </body>
 </html>

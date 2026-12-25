@@ -1,0 +1,88 @@
+---
+// One version of the model of reality as an SVG: nodes carry the design system's glyphs, edges are labelled arrows,
+// and the whole set sits inside a "System" frame. Positions come from src/data/model.json, so the model grows by data alone.
+import { GLYPHS } from './ds-icons';
+import { url } from '../lib/url';
+import type { ModelVersion, ModelNode } from '../lib/model';
+interface Props { model: ModelVersion; caption?: boolean }
+const { model, caption = true } = Astro.props;
+
+const W = 120, H = 88;           // node box
+const nodes = new Map(model.nodes.map((n) => [n.id, n]));
+const maxX = Math.max(...model.nodes.map((n) => n.x + W), ...(model.notes ?? []).map((n) => n.x + 130));
+const maxY = Math.max(...model.nodes.map((n) => n.y + H), ...(model.notes ?? []).map((n) => n.y + 18 * n.lines.length));
+const VW = maxX + 36, VH = maxY + 40;
+
+// Where the straight line between two box centres leaves each box.
+const exit = (n: ModelNode, tx: number, ty: number) => {
+  const cx = n.x + W / 2, cy = n.y + H / 2, dx = tx - cx, dy = ty - cy;
+  const s = Math.min(Math.abs((W / 2 + 6) / (dx || 1e-9)), Math.abs((H / 2 + 6) / (dy || 1e-9)));
+  return [cx + dx * s, cy + dy * s];
+};
+const edges = model.edges.flatMap((e) => {
+  const a = nodes.get(e.from), b = nodes.get(e.to);
+  if (!a || !b) return [];
+  const [x1, y1] = exit(a, b.x + W / 2, b.y + H / 2);
+  const [x2, y2] = exit(b, a.x + W / 2, a.y + H / 2);
+  return [{ ...e, x1, y1, x2, y2, mx: (x1 + x2) / 2, my: (y1 + y2) / 2, vertical: Math.abs(x2 - x1) < Math.abs(y2 - y1) }];
+});
+const label = `My model of reality, version ${model.version}: ` +
+  model.nodes.map((n) => `${n.label}${n.example ? ` (${n.example})` : ''}`).join(', ');
+---
+<figure class="model-fig">
+  <svg class="model" viewBox={`0 0 ${VW} ${VH}`} role="img" aria-label={label}>
+    <defs>
+      <marker id={`arr-${model.version}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 Z" class="m-arrow" />
+      </marker>
+    </defs>
+    {model.frame && (
+      <g class="m-frame">
+        <rect x="10" y="22" width={VW - 20} height={VH - 32} rx="18" />
+        <text x="28" y="50" class="m-frame-label">{model.frame.label}</text>
+        {model.frame.note && <text x="28" y="68" class="m-frame-note">{model.frame.note}</text>}
+      </g>
+    )}
+    {edges.map((e) => (
+      <g class:list={['m-edge', { 'is-faint': e.faint, 'is-rel': e.kind === 'relationship' }]}>
+        <line x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} marker-end={`url(#arr-${model.version})`} marker-start={e.kind === 'relationship' ? `url(#arr-${model.version})` : undefined} />
+        {e.label && <text x={e.vertical ? e.mx + 8 : e.mx} y={e.vertical ? e.my + 4 : e.my - 8} text-anchor={e.vertical ? 'start' : 'middle'} class="m-edge-label">{e.label}</text>}
+      </g>
+    ))}
+    {model.nodes.map((n) => (
+      <g class:list={['m-node', `m-${n.kind}`, { 'is-faint': n.faint }]}>
+        <rect x={n.x} y={n.y} width={W} height={H} rx="10" />
+        <svg x={n.x + 12} y={n.y + 12} width="22" height="22" viewBox="0 0 256 256" class="m-glyph" set:html={GLYPHS[n.kind] ?? GLYPHS.entity} />
+        <text x={n.x + 42} y={n.y + 29} class="m-node-label">{n.label}</text>
+        {n.example && <text x={n.x + 12} y={n.y + 66} class="m-node-example">{n.example}</text>}
+      </g>
+    ))}
+    {(model.notes ?? []).map((note) => (
+      <text x={note.x} y={note.y} class="m-note">
+        {note.lines.map((l, i) => <tspan x={note.x} dy={i ? 18 : 0}>{l}</tspan>)}
+      </text>
+    ))}
+  </svg>
+  {caption && <figcaption class="ui-s">My current model of reality, version {model.version}. It grows as I study more. <a href={url('model/')}>Trace it</a>.</figcaption>}
+</figure>
+
+<style>
+  .model-fig { margin: 0; }
+  .model { display: block; width: 100%; height: auto; overflow: visible; }
+  .m-frame rect { fill: none; stroke: var(--ink-muted); stroke-width: 1.5; stroke-dasharray: 6 6; opacity: 0.7; }
+  .m-frame-label { fill: var(--ink); font-family: var(--font-display); font-weight: 760; font-size: 18px; }
+  .m-frame-note { fill: var(--ink-muted); font-family: var(--font-sans); font-size: 12px; }
+  .m-node rect { fill: var(--ground-raised); stroke: var(--edge); stroke-width: 2; }
+  .m-glyph { color: var(--gilt-ink); }
+  .m-node-label { fill: var(--ink); font-family: var(--font-display); font-weight: 720; font-size: 17px; }
+  .m-node-example { fill: var(--ink-muted); font-family: var(--font-sans); font-size: 13px; }
+  .m-node.is-faint rect { stroke-dasharray: 5 4; opacity: 0.75; }
+  .m-node.is-faint .m-node-label, .m-node.is-faint .m-glyph { opacity: 0.75; }
+  .m-edge line { stroke: var(--ink); stroke-width: 1.6; opacity: 0.8; }
+  .m-edge.is-faint line { stroke-dasharray: 4 4; opacity: 0.55; }
+  .m-edge.is-rel line { stroke: var(--gilt-ink); opacity: 1; }
+  .m-arrow { fill: var(--ink); }
+  .m-edge-label { fill: var(--ink-muted); font-family: var(--font-sans); font-size: 12px; }
+  .m-note { fill: var(--ink-muted); font-family: var(--font-note); font-size: 13px; font-style: italic; }
+  figcaption { color: var(--ink-muted); margin-top: var(--space-3); }
+</style>

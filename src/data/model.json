@@ -1,0 +1,28 @@
+{
+  "about": "My current model of reality, version by version. The home page draws the newest version; /model/ lists them all. To grow the model, add a new version at the top of this list.",
+  "versions": [
+    {
+      "version": "0.1",
+      "date": "2026-12-25",
+      "title": "Entities, their properties and their actions",
+      "summary": "Still very young. For now it is entities, their properties and their actions. Put entities together and you get a system, and in a system there are relationships. Every property has a state, and a state is something we assign and measure, not something the entity owns.",
+      "frame": { "label": "System", "note": "entities put together" },
+      "nodes": [
+        { "id": "rock", "kind": "entity", "label": "Entity", "example": "a rock", "x": 36, "y": 92 },
+        { "id": "other", "kind": "entity", "label": "Entity", "example": "another entity", "x": 204, "y": 92 },
+        { "id": "temperature", "kind": "property", "label": "Property", "example": "temperature", "x": 36, "y": 236 },
+        { "id": "reading", "kind": "state", "label": "State", "example": "45 °C", "x": 36, "y": 380 },
+        { "id": "action", "kind": "action", "label": "Action", "example": "may have none", "x": 204, "y": 236, "faint": true }
+      ],
+      "edges": [
+        { "from": "rock", "to": "other", "label": "relationship", "kind": "relationship" },
+        { "from": "rock", "to": "temperature", "label": "has" },
+        { "from": "temperature", "to": "reading", "label": "reads" },
+        { "from": "rock", "to": "action", "label": "does", "faint": true }
+      ],
+      "notes": [
+        { "x": 180, "y": 410, "lines": ["assigned by us,", "then measured"] }
+      ]
+    }
+  ]
+}

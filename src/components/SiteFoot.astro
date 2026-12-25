@@ -11,7 +11,7 @@ import { url } from '../lib/url';
       <p class="ui-s">The debates are written by AI and directed by me. <a href="https://github.com/TheQMLGuy/theqmlguy.github.io">Source on GitHub</a>.</p>
     </div>
     <div class="verbs">
-      {actions.slice(0, 4).map((a) => (
+      {actions.map((a) => (
         <a class="q-btn q-btn-ghost q-btn-s" href={url(a.href)} data-astro-reload={a.reload ? '' : undefined}>{a.verb}</a>
       ))}
     </div>

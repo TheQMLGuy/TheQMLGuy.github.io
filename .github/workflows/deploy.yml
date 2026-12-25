@@ -31,9 +31,12 @@ jobs:
         run: python3 tools/build_assistant.py .
         env:
           PYTHONUTF8: '1'
-      # The home page's engraving (public domain, 1888) is fetched at build time from The Public Domain Review.
-      - name: Fetch the Flammarion engraving
-        run: curl -fsSL --retry 3 -o public/images/flammarion-engraving.jpg "https://pdr-assets.b-cdn.net/collections/flammarion-engraving/flam-engraving-2.jpg?width=1600"
+      # The three public-domain pictures for the home page's bands are fetched at build time.
+      - name: Fetch the home page's band pictures
+        run: |
+          curl -fsSL --retry 3 -o public/images/flammarion-engraving.jpg "https://pdr-assets.b-cdn.net/collections/flammarion-engraving/flam-engraving-2.jpg?width=1600"
+          curl -fsSL --retry 3 -A "theqmlguy-site-build (github actions)" -o public/images/cantino-planisphere.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Cantino_planisphere_(1502).jpg?width=2000"
+          curl -fsSL --retry 3 -o public/images/durer-draughtsman-lute.jpg "https://collectionapi.metmuseum.org/api/collection/v1/iiif/387741/766637/main-image"
       - uses: withastro/action@15aa0a5a1e067940253e3b259413ab2ae882a740 # v5.2.0
         with:
           node-version: 22

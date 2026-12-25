@@ -122,6 +122,18 @@ import { Content as Origin } from '../../data/origin.md';
         setTimeout(() => { showOnly(i); s.remove(); busy = false; }, ms + 20);
       }
     };
+    // A part clicked in a drawing links to #its-version: turn to that page.
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest('a');
+      const href = a?.getAttribute('href');
+      if (!href) return;
+      const to = new URL(href, location.href);
+      if (!to.hash || to.pathname !== location.pathname) return;
+      const i = pages.findIndex((p) => p.dataset.page === to.hash.slice(1));
+      if (i < 0) return;
+      e.preventDefault();
+      if (i !== cur) show(i, i > cur ? 1 : -1);
+    }, true);
     showOnly(cur); mark(cur);
     document.querySelectorAll<HTMLButtonElement>('.book-bar .flip').forEach((b) => b.addEventListener('click', () => show(cur + Number(b.dataset.dir), Number(b.dataset.dir))));
     tabs.forEach((t, k) => t.addEventListener('click', () => show(k, k > cur ? 1 : -1)));

@@ -1,8 +1,9 @@
 ---
 // Analogy first. The default slot is the everyday analogy every reader sees; the "formal" slot is the formal treatment,
-// shown in its place when the analogy is tapped. block = a whole paragraph instead of one sentence inside a paragraph.
+// shown in its place when the analogy is tapped. The optional example slot is a projection, the same idea in a field
+// that seems unrelated, opened by right-click or long-press. block = a whole paragraph instead of one sentence inside a paragraph.
 interface Props { block?: boolean }
 const { block = false } = Astro.props;
 const Tag = block ? 'div' : 'span';
 ---
-<Tag class="seg"><Tag class="s-short" role="button" tabindex="0" aria-expanded="false" title="Tap for the formal version"><slot /></Tag><Tag class="s-long" hidden><slot name="formal" /></Tag></Tag>
+<Tag class="seg"><Tag class="s-short" role="button" tabindex="0" aria-expanded="false" title="Tap for the formal version"><slot /></Tag><Tag class="s-long" hidden><slot name="formal" /></Tag>{Astro.slots.has("example") && <Tag class="s-proj" hidden><slot name="example" /></Tag>}</Tag>

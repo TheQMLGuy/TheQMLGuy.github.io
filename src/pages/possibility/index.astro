@@ -10,9 +10,9 @@ import { fmtDate, summaryHtml } from '../../lib/model';
 import { url } from '../../lib/url';
 import { Content as Curiosity } from '../../data/possibility/curiosity.md';
 ---
-<Base title="Model of Possibility · TheQMLGuy" description="Divyansh Tripathi's model of possibility, version by version: the map of what is possible, what stretches it, what shrinks it, and curiosity." active="stretch">
+<Base title="Map of Possibility · TheQMLGuy" description="Divyansh Tripathi's map of possibility, version by version: the map of what is possible, what stretches it, what shrinks it, and curiosity." active="stretch">
   <section class="hero">
-    <p class="label"><Glyph name="state" size={16} /> Model of Possibility</p>
+    <p class="label"><Glyph name="state" size={16} /> Map of Possibility</p>
     <h1 class="display-l">A map that keeps stretching.</h1>
     <p class="lede">My second core lens, beside the model of reality: the map of what I think is possible. {pversions.length} versions so far, newest first. Each version is one page: its short version and its map, then the full essay. Turn the pages with the arrows or the tabs.</p>
     <HeroDoor verb="stretch" tone="gilt" note="Always a subset of reality." />
@@ -114,6 +114,18 @@ import { Content as Curiosity } from '../../data/possibility/curiosity.md';
         setTimeout(() => { showOnly(i); s.remove(); busy = false; }, ms + 20);
       }
     };
+    // A part clicked in a drawing links to #its-version: turn to that page.
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest('a');
+      const href = a?.getAttribute('href');
+      if (!href) return;
+      const to = new URL(href, location.href);
+      if (!to.hash || to.pathname !== location.pathname) return;
+      const i = pages.findIndex((p) => p.dataset.page === to.hash.slice(1));
+      if (i < 0) return;
+      e.preventDefault();
+      if (i !== cur) show(i, i > cur ? 1 : -1);
+    }, true);
     showOnly(cur); mark(cur);
     document.querySelectorAll<HTMLButtonElement>('.book-bar .flip').forEach((b) => b.addEventListener('click', () => show(cur + Number(b.dataset.dir), Number(b.dataset.dir))));
     tabs.forEach((t, k) => t.addEventListener('click', () => show(k, k > cur ? 1 : -1)));

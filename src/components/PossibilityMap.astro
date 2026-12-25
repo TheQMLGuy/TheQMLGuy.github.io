@@ -1,11 +1,17 @@
 ---
-// One version of the model of possibility as an SVG. Each version adds parts to the same picture: the map, its two
+// One version of the map of possibility as an SVG. Each version adds parts to the same picture: the map, its two
 // rings, directives on both sides of the edge, the place bad evidence crossed off, reality around it, and the gaps
 // curiosity pulls at. Only the diagram: shapes, arrows and short labels.
+import { pversions, pslug } from '../lib/possibility';
 import type { PVersion } from '../lib/possibility';
+import { url } from '../lib/url';
 interface Props { v: PVersion }
 const { v } = Astro.props;
 const has = (p: string) => v.parts.includes(p as any);
+// Each part links to the version where it was born: the oldest version that has it.
+const NAMES: Record<string, string> = { map: 'The map', rings: 'Two rings', directive: 'A directive on either side', shrink: 'Bad evidence shrinks the map', reality: 'Inside reality', curiosity: 'Curiosity at the edge' };
+const bornIn = (p: string) => [...pversions].reverse().find((x) => x.parts.includes(p as any)) ?? v;
+const link = (p: string) => ({ class: 'pm-link', href: url(`possibility/#${pslug(bornIn(p))}`), 'aria-label': `${NAMES[p]}: born in version ${bornIn(p).version}` });
 const id = `pm-${v.version.replace('.', '-')}`;
 const CX = 400, CY = 390, R = 230, RI = 108;
 // A point on the map's edge at an angle (degrees, 0 = right, counter-clockwise).
@@ -13,7 +19,7 @@ const at = (deg: number, r = R) => [CX + r * Math.cos((deg * Math.PI) / 180), CY
 const [nx1, ny1] = at(0, R + 8), [nx2, ny2] = at(0, R + 130);
 const wedge = (a: number, b: number) => { const [x1, y1] = at(a, RI + 10), [x2, y2] = at(b, RI + 10), [x3, y3] = at(b, R - 6), [x4, y4] = at(a, R - 6); return `M${x1} ${y1} L${x4} ${y4} A${R - 6} ${R - 6} 0 0 0 ${x3} ${y3} L${x2} ${y2} A${RI + 10} ${RI + 10} 0 0 1 ${x1} ${y1} Z`; };
 const gaps = [100, 140, 300];
-const label = `My model of possibility, version ${v.version}: ` + [
+const label = `My map of possibility, version ${v.version}: ` + [
   'a map of what I have attended to; novelty stretches it',
   has('rings') && 'an inner ring of what I can do inside an outer ring of what I have seen done',
   has('directive') && 'directives can land inside the map or past its edge',
@@ -29,38 +35,38 @@ const label = `My model of possibility, version ${v.version}: ` + [
       <marker id={`${id}-g`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="pm-arrowhead-gilt" /></marker>
     </defs>
     {has('reality') && (
-      <g class="pm-reality">
+      <a {...link('reality')}><g class="pm-reality">
         <rect x="8" y="8" width="884" height="764" rx="28" />
         <text x="34" y="46" class="pm-title">Reality</text>
         <text x="34" y="70" class="pm-small">I treat it as endless</text>
         <line x1={at(-45, R + 6)[0]} y1={at(-45, R + 6)[1]} x2="800" y2="716" class="pm-line" marker-end={`url(#${id}-a)`} />
         <text x="866" y="748" text-anchor="end" class="pm-small">instruments reach further</text>
-      </g>
+      </g></a>
     )}
-    <circle cx={CX} cy={CY} r={R} class="pm-map" />
-    <text x={CX} y={CY + R + 44} text-anchor="middle" class="pm-title">My map: everything I have attended to</text>
+    <a {...link('map')}><circle cx={CX} cy={CY} r={R} class="pm-map" />
+    <text x={CX} y={CY + R + 44} text-anchor="middle" class="pm-title">My map: everything I have attended to</text></a>
     {has('rings') && (
-      <g>
+      <a {...link('rings')}><g>
         <text x={CX} y={CY - R + 52} text-anchor="middle" class="pm-label-l">I have seen it done</text>
         <text x={CX} y={CY - R + 76} text-anchor="middle" class="pm-small">outer ring: possible, not yet mine</text>
-      </g>
+      </g></a>
     )}
     {has('shrink') && (
-      <g class="pm-shrink">
+      <a {...link('shrink')}><g class="pm-shrink">
         <path d={wedge(212, 256)} />
         <text x={at(234, (R + RI) / 2)[0]} y={at(234, (R + RI) / 2)[1] + 8} text-anchor="middle" class="pm-cross">✕</text>
         <text x={at(226, R + 30)[0]} y={at(226, R + 30)[1] + 8} text-anchor="end" class="pm-small">crossed off by</text>
         <text x={at(226, R + 30)[0]} y={at(226, R + 30)[1] + 28} text-anchor="end" class="pm-small">bad evidence</text>
-      </g>
+      </g></a>
     )}
     {has('rings') ? (
-      <g>
+      <a {...link('rings')}><g>
         <circle cx={CX} cy={CY} r={RI} class="pm-inner" />
         <text x={CX} y={CY - 4} text-anchor="middle" class="pm-title">I can do</text>
         <text x={CX} y={CY + 20} text-anchor="middle" class="pm-small">inner ring: familiar</text>
         <line x1={at(155, RI + 6)[0]} y1={at(155, RI + 6)[1]} x2={at(155, R - 34)[0]} y2={at(155, R - 34)[1]} class="pm-line" marker-end={`url(#${id}-a)`} />
         <text x={at(155, (R + RI) / 2)[0] - 4} y={at(155, (R + RI) / 2)[1] - 16} text-anchor="middle" class="pm-label">learning</text>
-      </g>
+      </g></a>
     ) : (
       <g>
         <text x={CX} y={CY - 8} text-anchor="middle" class="pm-title">familiar</text>
@@ -68,14 +74,14 @@ const label = `My model of possibility, version ${v.version}: ` + [
       </g>
     )}
     {has('directive') && (
-      <g class="pm-directive">
+      <a {...link('directive')}><g class="pm-directive">
         <rect x="706" y="128" width="150" height="44" rx="10" />
         <text x="781" y="157" text-anchor="middle" class="pm-label">Directive</text>
         <line x1="726" y1="174" x2={at(38, RI + 56)[0]} y2={at(38, RI + 56)[1]} class="pm-line" marker-end={`url(#${id}-a)`} />
         <text x="694" y="156" text-anchor="end" class="pm-small">inside: I think it is possible</text>
         <line x1="836" y1="174" x2="866" y2="262" class="pm-line" marker-end={`url(#${id}-a)`} />
         <text x="876" y="290" text-anchor="end" class="pm-small">outside: past my edge</text>
-      </g>
+      </g></a>
     )}
     <g class="pm-novelty">
       <path d={`M${at(-12, R)[0]} ${at(-12, R)[1]} Q ${at(0, R + 70)[0]} ${at(0, R + 70)[1]} ${at(12, R)[0]} ${at(12, R)[1]}`} class="pm-bulge" />
@@ -83,10 +89,10 @@ const label = `My model of possibility, version ${v.version}: ` + [
       <text x={nx1 + 4} y={ny1 + 34} text-anchor="start" class="pm-label">novelty stretches it</text>
     </g>
     {has('curiosity') && (
-      <g class="pm-curiosity">
+      <a {...link('curiosity')}><g class="pm-curiosity">
         {gaps.map((g) => { const [x, y] = at(g, R); const [ox, oy] = at(g, R + 54); return (<g><circle cx={x} cy={y} r="13" class="pm-gap" /><line x1={ox} y1={oy} x2={at(g, R + 18)[0]} y2={at(g, R + 18)[1]} class="pm-gilt" marker-end={`url(#${id}-g)`} /></g>); })}
         <text x={at(100, R + 66)[0]} y={at(100, R + 66)[1] - 8} text-anchor="middle" class="pm-label">curiosity pulls at the gaps</text>
-      </g>
+      </g></a>
     )}
   </svg></div>
 </figure>
@@ -95,6 +101,10 @@ const label = `My model of possibility, version ${v.version}: ` + [
   .pmap-fig { margin: 0; }
   .pmap-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .pmap { display: block; width: 100%; min-width: 600px; height: auto; }
+  .pm-link { cursor: pointer; }
+  .pm-link:focus-visible { outline: none; }
+  .pm-link:hover .pm-map, .pm-link:focus-visible .pm-map, .pm-link:hover .pm-inner, .pm-link:focus-visible .pm-inner, .pm-link:hover .pm-directive rect, .pm-link:focus-visible .pm-directive rect { stroke: var(--gilt-ink); stroke-width: 3.4; }
+  .pm-link:hover .pm-title, .pm-link:hover .pm-label, .pm-link:hover .pm-small, .pm-link:focus-visible .pm-small { fill: var(--gilt-ink); }
   .pm-reality rect { fill: none; stroke: var(--ink-muted); stroke-width: 1.6; stroke-dasharray: 8 7; }
   .pm-map { fill: var(--ground-raised); stroke: var(--edge); stroke-width: 2.4; }
   .pm-inner { fill: var(--gilt-wash, var(--ground-raised)); stroke: var(--edge); stroke-width: 2; }

@@ -16,8 +16,8 @@ export interface AvatarAction {
 
 // The avatar's actions, in the order it offers them. Every world here is about AI.
 export const actions: AvatarAction[] = [
-  { verb: 'read', world: 'Thoughts', href: '/thoughts/', line: 'Raw ideas about AI, each branched out by Claude into papers and links.', tone: 'gilt' },
-  { verb: 'argue', world: 'AI Debates', href: '/debates/', reload: true, line: 'Simple questions in AI, argued from every side.', tone: 'pearl' },
-  { verb: 'ask', world: 'Catalogue', href: '/catalogue/', line: 'Everything I know, in lists and in my own words. Ask me about any of it.', tone: 'night' },
-  { verb: 'tinker', world: 'Tools', href: '/Tools/', reload: true, line: 'Machine learning you can poke, every algorithm step by step, and the Logic Lab.', tone: 'pearl' },
+  { verb: 'read', world: 'Thoughts', href: '/thoughts/', line: 'A model at its youngest. My raw ideas, each branched out by Claude into papers and links.', tone: 'gilt' },
+  { verb: 'argue', world: 'AI Debates', href: '/debates/', reload: true, line: 'One question, several answers, each with its evidence. Watch where every one of them breaks.', tone: 'pearl' },
+  { verb: 'ask', world: 'Catalogue', href: '/catalogue/', line: 'The map of what I know, only just begun. It will never be finished, and that is the point.', tone: 'night' },
+  { verb: 'tinker', world: 'Tools', href: '/Tools/', reload: true, line: "Don't take anyone's word for how it behaves. Change one thing and watch.", tone: 'pearl' },
 ];

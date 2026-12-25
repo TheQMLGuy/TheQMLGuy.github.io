@@ -1,0 +1,60 @@
+// Geometry for drawing one version of the model of reality. ModelDiagram.astro draws it on the site, and the
+// README's live pictures (src/pages/readme/) draw it again, so both always show the same model.
+import { GLYPHS } from '../components/ds-icons';
+import type { ModelVersion, ModelNode } from './model';
+
+// Glyphs for pieces the design system's set doesn't have yet, drawn in the same single-ink style.
+export const EXTRA: Record<string, string> = {
+  tick: '<path d="M56 48 V208 M104 48 V208 M152 48 V208 M200 48 V208 M36 168 L220 88" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round"/>',
+  space: '<path d="M48 32 V208 H224" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 208 L176 80 M136 80 H176 V120" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>',
+  dof: '<path d="M40 64 H216 M40 128 H216 M40 192 H216" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round"/><circle cx="88" cy="64" r="22" fill="currentColor"/><circle cx="168" cy="128" r="22" fill="currentColor"/><circle cx="120" cy="192" r="22" fill="currentColor"/>',
+  kind: '<path d="M128 40 V108 M128 108 L64 160 M128 108 L192 160 M64 160 V216 M192 160 L156 216 M192 160 L228 216" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><circle cx="128" cy="40" r="16" fill="currentColor"/>',
+  query: '<circle cx="110" cy="110" r="66" fill="none" stroke="currentColor" stroke-width="22"/><path d="M158 158 L224 224" fill="none" stroke="currentColor" stroke-width="26" stroke-linecap="round"/>',
+  attention: '<path d="M24 128 C64 60 192 60 232 128 C192 196 64 196 24 128 Z" fill="none" stroke="currentColor" stroke-width="22" stroke-linejoin="round"/><circle cx="128" cy="128" r="30" fill="none" stroke="currentColor" stroke-width="22"/>',
+  event: '<path d="M150 24 L66 146 H124 L106 232 L192 108 H134 Z" fill="none" stroke="currentColor" stroke-width="22" stroke-linejoin="round"/>',
+  system: '<rect x="36" y="36" width="72" height="72" rx="12" fill="none" stroke="currentColor" stroke-width="22"/><rect x="148" y="36" width="72" height="72" rx="12" fill="none" stroke="currentColor" stroke-width="22"/><rect x="92" y="148" width="72" height="72" rx="12" fill="none" stroke="currentColor" stroke-width="22"/>',
+};
+export const glyph = (k: string) => EXTRA[k] ?? GLYPHS[k] ?? GLYPHS.entity;
+
+export const W = 160, H = 88;           // default node box: wide enough for the longest label (Property) at 17px
+export function layout(model: ModelVersion) {
+  const box = (n: ModelNode) => ({ x: n.x, y: n.y, w: n.w ?? W, h: n.h ?? H });
+  const nodes = new Map(model.nodes.map((n) => [n.id, n]));
+  const maxX = Math.max(...model.nodes.map((n) => n.x + (n.w ?? W)));
+  const maxY = Math.max(...model.nodes.map((n) => n.y + (n.h ?? H)));
+  const VW = maxX + 28, VH = maxY + 28;
+  const GAP = 6;
+
+  // Boxes that overlap side to side get a straight vertical arrow; boxes that overlap top to bottom get a straight
+  // horizontal one; anything else runs centre to centre, clipped at both box edges.
+  const route = (A: ModelNode, B: ModelNode) => {
+    const a = box(A), b = box(B);
+    const ox = [Math.max(a.x, b.x), Math.min(a.x + a.w, b.x + b.w)];
+    const oy = [Math.max(a.y, b.y), Math.min(a.y + a.h, b.y + b.h)];
+    if (ox[1] - ox[0] > 24) {
+      const x = (ox[0] + ox[1]) / 2, down = b.y > a.y;
+      return { x1: x, y1: down ? a.y + a.h + GAP : a.y - GAP, x2: x, y2: down ? b.y - GAP : b.y + b.h + GAP };
+    }
+    if (oy[1] - oy[0] > 24) {
+      const y = (oy[0] + oy[1]) / 2, right = b.x > a.x;
+      return { x1: right ? a.x + a.w + GAP : a.x - GAP, y1: y, x2: right ? b.x - GAP : b.x + b.w + GAP, y2: y };
+    }
+    const clip = (p: typeof a, tx: number, ty: number) => {
+      const cx = p.x + p.w / 2, cy = p.y + p.h / 2, dx = tx - cx, dy = ty - cy;
+      const s = Math.min(Math.abs((p.w / 2 + GAP) / (dx || 1e-9)), Math.abs((p.h / 2 + GAP) / (dy || 1e-9)));
+      return [cx + dx * s, cy + dy * s];
+    };
+    const [x1, y1] = clip(a, b.x + b.w / 2, b.y + b.h / 2);
+    const [x2, y2] = clip(b, a.x + a.w / 2, a.y + a.h / 2);
+    return { x1, y1, x2, y2 };
+  };
+  const edges = model.edges.flatMap((e) => {
+    const a = nodes.get(e.from), b = nodes.get(e.to);
+    if (!a || !b) return [];
+    const r = route(a, b);
+    return [{ ...e, ...r, mx: (r.x1 + r.x2) / 2, my: (r.y1 + r.y2) / 2, vertical: Math.abs(r.x2 - r.x1) < Math.abs(r.y2 - r.y1) }];
+  });
+  return { box, edges, VW, VH };
+}
+
+export const lines = (ex?: string | string[]) => (ex == null ? [] : Array.isArray(ex) ? ex : [ex]);

@@ -8,8 +8,7 @@ import { latest } from '../lib/model';
 <Base title="TheQMLGuy" description="Divyansh (TheQMLGuy) on reality and our models of it: is this reality, or a model of reality?">
   <section class="hero home-hero">
     <p class="label">TheQMLGuy's World</p>
-    <h1 class="display-xl">Reality Has No End</h1>
-    <div class="hero-intro">
+    <div class="home-title">
       <!-- The codex Avatar (size l, 104px), served at 2x and 3x for sharp phone screens. -->
       <span class="q-avatar q-avatar-l hero-photo">
         <picture>
@@ -17,7 +16,10 @@ import { latest } from '../lib/model';
           <img src={url('images/divyansh-208.jpg')} alt="Divyansh Tripathi" width="104" height="104" decoding="async" />
         </picture>
       </span>
-      <p class="ui-s home-byline">Divyansh</p>
+      <div class="home-title-words">
+        <h1 class="display-xl">Reality Has No End</h1>
+        <p class="ui-s home-byline">Divyansh</p>
+      </div>
     </div>
     <div class="home-body">
     <article class="home-essay essay">
@@ -40,7 +42,15 @@ import { latest } from '../lib/model';
 
 <style>
   /* The home essay: read as an essay, in the design system's essay type at its reading measure. */
+  /* The photo sits to the left of the title; on a phone it shrinks but stays beside it. */
+  .home-title { display: flex; align-items: center; gap: var(--space-5); }
+  .home-title-words { min-width: 0; }
+  .home-title h1 { margin: 0 0 var(--space-2); }
   .home-byline { color: var(--ink-muted); margin: 0; }
+  @media (max-width: 560px) {
+    .home-title { gap: var(--space-4); }
+    .home-title .hero-photo { width: 72px; height: 72px; }
+  }
   /* The essay keeps its reading width; the model of reality fills the space beside it, and stacks under it on narrow screens. */
   .home-hero { max-width: none; }
   .home-body { display: grid; grid-template-columns: minmax(0, var(--measure-essay)) minmax(280px, 400px); justify-content: space-between; gap: var(--space-8); margin-top: var(--space-6); align-items: start; }

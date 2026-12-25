@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import Glyph from '../../components/Glyph.astro';
+import HeroDoor from '../../components/HeroDoor.astro';
+import { Content as Essay } from '../../data/projection/essay.md';
+---
+<Base title="Projection Hypothesis · TheQMLGuy" description="Divyansh Tripathi's third core lens: everything is a projection of reality, and for a rule, the intention is the reality." active="project">
+  <section class="hero">
+    <p class="label"><Glyph name="state" size={16} /> Projection Hypothesis</p>
+    <h1 class="display-l">Everything is a projection.</h1>
+    <p class="lede">My third core lens, a sister to reality and possibility. There is an ultimate reality, and then layers of projection. For a rule made by someone whose intention we can assess, the intention is the reality and the rule is its projection. So I ask two things of every rule: is the intention right, and does the rule project it without drifting?</p>
+    <HeroDoor verb="project" tone="gilt" note="Intention first, then the rule." />
+  </section>
+
+  <section class="section">
+    <article class="essay ve"><Essay /></article>
+  </section>
+</Base>
+
+<style>
+  .ve { color: var(--ink); max-width: var(--measure-essay); }
+  .ve :global(h2) { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.25; margin: var(--space-6) 0 var(--space-3); }
+  .ve :global(p) { margin: 0 0 1.1em; }
+  .ve :global(ul) { padding-left: 1.2em; color: var(--ink-muted); }
+  .ve :global(li) { margin-bottom: var(--space-2); }
+</style>

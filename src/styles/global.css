@@ -77,8 +77,7 @@ div.s-short:hover, div.s-short:focus-visible { border-left-color: var(--gilt-ink
 .s-long[hidden] { display: none; }
 .s-long:focus { outline: none; }
 /* The projection: the same idea in a field that seems unrelated, opened by right-click or long-press. */
-.s-proj { cursor: pointer; -webkit-touch-callout: none; }
+.s-proj { cursor: pointer; -webkit-touch-callout: none; text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, var(--gilt-ink) 55%, transparent); text-underline-offset: 0.25em; }
 .s-proj[hidden] { display: none; }
 .s-proj:focus { outline: none; }
-.s-proj::before { content: 'In another field: '; font-family: var(--font-sans); font-size: 0.72em; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--gilt-ink); }
 .s-short { -webkit-touch-callout: none; }

@@ -86,6 +86,15 @@ const open = [
   </div>
 
   <div class="pl essay">
+    <h2 class="heading-1">What Gödel has to say</h2>
+    <p>Gödel wrote nothing on the private language argument itself, as far as these sources show. What he did leave is a verdict on Wittgenstein's reading of the incompleteness theorem, and a view of what that theorem means for minds and machines.</p>
+    <ul class="outline">
+      <li><b>On Wittgenstein:</b> "Wittgenstein did NOT understand it (or pretended not to understand it). He interpreted it as a kind of logical paradox" (in reply to Menger, 1972). Hao Wang reports Gödel asking of Wittgenstein's remarks on the foundations of mathematics: "Has Wittgenstein lost his mind? Does he mean it seriously?"</li>
+      <li><b>On minds and machines (1951):</b> "So the following disjunctive conclusion is inevitable: either mathematics is incompletable in this sense, that its evident axioms can never be comprised in a finite rule, that is to say, the human mind (even within the realm of pure mathematics) infinitely surpasses the powers of any finite machine, or else there exist absolutely unsolvable diophantine problems of the type specified."</li>
+      <li><b>Why it matters here (this page's framing, not Gödel's):</b> the second incompleteness theorem is the formal edge of "who checks the checker". If Gödel's first option holds, the final checker is a mind no finite rule captures, which is close to the private checker Wittgenstein argued cannot work. If the second holds, some claims have no evidence anyone could ever produce.</li>
+    </ul>
+    <p class="mine">My answer to Gödel: to come.</p>
+
     <h2 class="heading-1">Open questions</h2>
     <p>Building a dictionary like this is what Divyansh calls the analogical layer: the ability to build analogies across different things, much like the latent factors in an AI model. Each question below waits for his view.</p>
     <ol class="open">
@@ -95,7 +104,7 @@ const open = [
     <h2 class="heading-1">What is covered</h2>
     <p>The core of type theory only: judgments, formation, introduction and elimination rules, harmony, contexts, postulates, canonical forms, and the limits on a checker proving itself sound. Not every theorem of type theory is translated here.</p>
 
-    <p class="ui-s sources">Sources: <a href="https://plato.stanford.edu/entries/private-language/">Private Language, Stanford Encyclopedia of Philosophy</a>; <a href="https://plato.stanford.edu/entries/proof-theoretic-semantics/">Proof-Theoretic Semantics, Stanford Encyclopedia of Philosophy</a>; <a href="https://plato.stanford.edu/entries/type-theory-intuitionistic/">Intuitionistic Type Theory, Stanford Encyclopedia of Philosophy</a>; Wittgenstein, <i>Philosophical Investigations</i>, §§201, 217, 243, 258, 271; Kripke, <i>Wittgenstein on Rules and Private Language</i> (1982).</p>
+    <p class="ui-s sources">Sources: <a href="https://plato.stanford.edu/entries/private-language/">Private Language, Stanford Encyclopedia of Philosophy</a>; <a href="https://plato.stanford.edu/entries/proof-theoretic-semantics/">Proof-Theoretic Semantics, Stanford Encyclopedia of Philosophy</a>; <a href="https://plato.stanford.edu/entries/type-theory-intuitionistic/">Intuitionistic Type Theory, Stanford Encyclopedia of Philosophy</a>; Wittgenstein, <i>Philosophical Investigations</i>, §§201, 217, 243, 258, 271; Kripke, <i>Wittgenstein on Rules and Private Language</i> (1982); Gödel, "Some basic theorems on the foundations of mathematics and their implications" (1951), <i>Collected Works</i> vol. III, p. 310; Gödel's reply to Menger (1972) and Hao Wang, <i>A Logical Journey</i>, p. 179, as quoted on the <a href="https://cs.nyu.edu/pipermail/fom/2003-May/006508.html">Foundations of Mathematics mailing list</a>.</p>
   </div>
 </Base>
 
@@ -113,6 +122,6 @@ const open = [
   .pl-table td:last-child { color: var(--ink-muted); }
   .pl-table code { font-family: var(--font-mono); color: var(--gilt-ink); white-space: nowrap; }
   .open li { margin-bottom: var(--space-4); }
-  .open .mine { color: var(--gilt-ink); font-style: italic; border-left: 3px solid var(--edge); padding-left: var(--space-3); margin: 0; }
+  .mine { color: var(--gilt-ink); font-style: italic; border-left: 3px solid var(--edge); padding-left: var(--space-3); margin: 0; }
   .sources { color: var(--ink-muted); }
 </style>

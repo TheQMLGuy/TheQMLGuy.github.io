@@ -1,0 +1,81 @@
+{
+ "previous": [
+  {
+   "work": "General intelligence, objectively determined and measured",
+   "by": "Charles Spearman",
+   "year": 1904,
+   "url": "https://en.wikipedia.org/wiki/Factor_analysis",
+   "inner": "score(i, j) ≈ λᵢ · g(j) + εᵢⱼ\none hidden g behind many visible scores",
+   "says": "I noticed that children who did well in one school subject tended to do well in the others. I explained it with one hidden factor behind all the scores, something you never see directly, only through what it does. Think of one dimmer switch behind many lamps: you never see the switch, but when all the lamps brighten together, you know it is there. That hidden switch is what people now call a latent factor."
+  },
+  {
+   "work": "Metaphors We Live By",
+   "by": "George Lakoff and Mark Johnson",
+   "year": 1980,
+   "url": "https://en.wikipedia.org/wiki/Metaphors_We_Live_By",
+   "inner": "ARGUMENT IS WAR\nattack(claim), defend(position), win(argument)",
+   "says": "Spearman found a hidden factor behind test scores; we found hidden structure behind everyday speech. We understand one thing through another all the time: we *attack* a claim and *defend* a position because we understand arguing through fighting. It is like walking a new city with an old city's map in your pocket: the streets differ, but the layout guides you."
+  },
+  {
+   "work": "Structure-mapping: a theoretical framework for analogy",
+   "by": "Dedre Gentner",
+   "year": 1983,
+   "url": "https://en.wikipedia.org/wiki/Structure-mapping_theory",
+   "inner": "revolves(planet, sun) ↦ revolves(electron, nucleus)\nkeep relations · drop attributes (hot, yellow)",
+   "says": "Lakoff and Johnson show the habit; I describe the machinery. An analogy carries the relations of a familiar thing over to a new one and drops its surface features. The atom is like the solar system because small things circle a big centre, not because the nucleus is hot or yellow. It is like reusing a recipe with new ingredients: the steps carry over, the flavours do not."
+  },
+  {
+   "work": "Analogy as the Core of Cognition (Stanford lecture, 2006) and Surfaces and Essences (with Emmanuel Sander, 2013)",
+   "by": "Douglas Hofstadter",
+   "year": 2006,
+   "url": "https://en.wikipedia.org/wiki/Douglas_Hofstadter",
+   "inner": "recognise(x as chair) ⇐ analogy(x, chairs I have known)\nconcept = a growing cloud of analogies",
+   "says": "Gentner shows how one analogy works; I go further and say analogy is not one tool among many but the core of thinking. Every time you see something as a chair, you are making an analogy with the chairs you have known, so every category is an analogy. Idioms and proverbs are analogies a whole culture keeps ready, like spare keys that fit many doors."
+  },
+  {
+   "work": "Linguistic Regularities in Continuous Space Word Representations",
+   "by": "Tomas Mikolov, Wen-tau Yih and Geoffrey Zweig",
+   "year": 2013,
+   "url": "https://aclanthology.org/N13-1090/",
+   "inner": "v(king) − v(man) + v(woman) ≈ v(queen)",
+   "says": "Hofstadter speaks of minds; I found something like it in a machine. Words trained only to predict their neighbours end up as points in a space where differences carry meaning: the step from man to woman is roughly the step from king to queen. It is like a city grid where one block east means the same on every street."
+  },
+  {
+   "work": "Fair Is Better than Sensational: Man Is to Doctor as Woman Is to Doctor",
+   "by": "Malvina Nissim, Rik van Noord and Rob van der Goot",
+   "year": 2020,
+   "url": "https://aclanthology.org/2020.cl-2.7/",
+   "inner": "answer = argmax_w cos(v(w), v(king) − v(man) + v(woman)),  w ∉ {king, man, woman}",
+   "says": "I want to temper Mikolov's story. Many famous analogy results rely on a rule that forbids the answer from being one of the input words, and without it the nearest word is often just the starting word again. The grid is real but bent, like a map that is right for the main roads and wrong on the side streets."
+  },
+  {
+   "work": "Toy Models of Superposition",
+   "by": "Nelson Elhage and colleagues at Anthropic",
+   "year": 2022,
+   "url": "https://arxiv.org/abs/2209.10652",
+   "inner": "features n > dimensions d\nfeatureᵢ ≈ direction dᵢ, nearly at right angles",
+   "says": "Nissim says the grid is bent; I show one reason why. A network can store more features than it has dimensions by packing them as directions that are almost, but not quite, at right angles, so they overlap a little. It is like a crowded cupboard where everything fits only because each item is tilted its own way, and pulling one out jostles the rest."
+  },
+  {
+   "work": "The Linear Representation Hypothesis and the Geometry of Large Language Models",
+   "by": "Kiho Park, Yo Joong Choe and Victor Veitch",
+   "year": 2023,
+   "url": "https://arxiv.org/abs/2311.03658",
+   "inner": "concept c ↦ direction γ_c\nrepresentation + α·γ_c  ⇒  more of c",
+   "says": "Elhage shows features stored as directions; we make that precise for large language models and test when a concept, such as male to female or English to French, really is a single direction you can add. When it is, a concept works like a volume knob: you can turn it up without touching the other knobs."
+  },
+  {
+   "work": "The Poetics of Mind",
+   "by": "Raymond W. Gibbs Jr.",
+   "year": 1994,
+   "inner": "spill the beans  →  reveal(secret)\nMIND IS A CONTAINER · IDEAS ARE OBJECTS",
+   "says": "Back to people. Idioms are not dead phrases learned one by one. People understand *spill the beans* through a picture: the mind is a container, a secret is its contents, and tipping it lets them out, which is why it means revealing a secret. Like a picture on a road sign, the image does the explaining before anyone reads the words."
+  }
+ ],
+ "ideas": "The characters agree on one shape. Spearman's hidden factor, Gentner's carried relations and the directions inside language models all describe something unseen that many visible things share, like one switch behind many lamps. Lakoff and Johnson, Hofstadter and Gibbs find the same shared structure in everyday speech: metaphors, categories and idioms. Hindi muhavare and proverbs, such as *naach na jaane aangan tedha* (blaming a crooked courtyard for not knowing how to dance), are the same kind of packed analogy, kept ready by a whole language. Where they part is on how clean that structure is: word arithmetic works on the main roads, and superposition explains why the side streets blur.",
+ "turn": "Spearman, Lakoff and Johnson, Gentner, Hofstadter, Mikolov, Nissim, Elhage, Park and Gibbs turn to me: if every experience can become an analogy, what is my analogical layer made of?",
+ "mine": [
+  "I think of the latent factors in AI as the analogical layer we build across things. Idioms and muhavare in Hindi are all analogical tools. Every experience we have can become an analogy.",
+  "The rest of my view is to come."
+ ]
+}

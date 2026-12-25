@@ -10,6 +10,7 @@ const { model, caption = true, judgments = false } = Astro.props;
 
 // Glyphs for pieces the design system's set doesn't have yet, drawn in the same single-ink style.
 const EXTRA: Record<string, string> = {
+  query: '<circle cx="110" cy="110" r="66" fill="none" stroke="currentColor" stroke-width="22"/><path d="M158 158 L224 224" fill="none" stroke="currentColor" stroke-width="26" stroke-linecap="round"/>',
   attention: '<path d="M24 128 C64 60 192 60 232 128 C192 196 64 196 24 128 Z" fill="none" stroke="currentColor" stroke-width="22" stroke-linejoin="round"/><circle cx="128" cy="128" r="30" fill="none" stroke="currentColor" stroke-width="22"/>',
   event: '<path d="M150 24 L66 146 H124 L106 232 L192 108 H134 Z" fill="none" stroke="currentColor" stroke-width="22" stroke-linejoin="round"/>',
   system: '<rect x="36" y="36" width="72" height="72" rx="12" fill="none" stroke="currentColor" stroke-width="22"/><rect x="148" y="36" width="72" height="72" rx="12" fill="none" stroke="currentColor" stroke-width="22"/><rect x="92" y="148" width="72" height="72" rx="12" fill="none" stroke="currentColor" stroke-width="22"/>',
@@ -123,7 +124,7 @@ const label = `My model of reality, version ${model.version}: ` +
   .m-frame-label { fill: var(--ink); font-family: var(--font-display); font-weight: 760; font-size: 18px; }
   .m-frame-note { fill: var(--ink-muted); font-family: var(--font-sans); font-size: 12px; }
   .m-node rect { fill: var(--ground-raised); stroke: var(--edge); stroke-width: 2; }
-  .m-attention rect { fill: var(--gilt-wash, var(--ground-raised)); }
+  .m-attention rect, .m-query rect { fill: var(--gilt-wash, var(--ground-raised)); }
   .m-glyph { color: var(--gilt-ink); }
   .m-node-label { fill: var(--ink); font-family: var(--font-display); font-weight: 720; font-size: 17px; }
   .m-node-example { fill: var(--ink-muted); font-family: var(--font-sans); font-size: 13px; }

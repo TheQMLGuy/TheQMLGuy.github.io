@@ -22,7 +22,7 @@ const KIND = { wiki: 'Wikipedia', paper: 'Paper', note: 'My note' } as const;
       <span class="numeral">written <b>{fmt(t.date)}</b></span>
       <a class="q-btn q-btn-plain q-btn-s" href={url('thoughts/')}>all thoughts</a>
     </div>
-    <HeroDoor verb="read" tone="gilt" note="Branched out by Claude." />
+    <HeroDoor verb="read" tone="night" note="Branched out by Claude." />
   </section>
   <article class="prose thought">
     {t.svg && <figure class="thought-svg"><img src={svgSrc(t.svg)} alt={`A sketch that summarises: ${t.title}`} /></figure>}

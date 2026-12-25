@@ -5,7 +5,7 @@
       "version": "0.5",
       "date": "2026-12-25",
       "title": "Kinds: the tree of things",
-      "summary": "Every entity is an entity of some kind. The rock is non-living, a rock, and a granite in particular; a tree is living, a plant, a tree. Kinds branch like a tree, from the most general to the most particular, and whatever is true of a kind is true of everything below it. Granite is even decided by its grains: the proportions of quartz and feldspar inside it. Query, attention, motivation and the rest stay as in 0.4.",
+      "summary": "Every entity is an entity of some kind. The rock is non-living, a rock, and a granite in particular; a tree is living, a plant, a tree. Kinds branch like a tree, from the most general to the most particular, and whatever is true of a kind is true of everything below it. Granite is even decided by its grains: the proportions of quartz and feldspar inside it. Motivation is now said more exactly: it is the drift toward the most probable state of the thing together with its surroundings. The fall itself is gravity; entropy grows when the rock lands and its energy spreads as heat, and as it cools to the air's temperature. Query, attention and the rest stay as in 0.4.",
       "nodes": [
         {
           "id": "query",
@@ -79,8 +79,8 @@
           "kind": "action",
           "label": "Action",
           "example": [
-            "let go, it falls",
-            "to the ground"
+            "let go, it falls,",
+            "lands and stops"
           ],
           "x": 268,
           "y": 476
@@ -101,8 +101,8 @@
           "kind": "motivation",
           "label": "Motivation",
           "example": [
-            "reach its natural",
-            "state: equilibrium"
+            "drift to the most",
+            "probable state"
           ],
           "x": 268,
           "y": 620
@@ -187,19 +187,21 @@
           ]
         },
         {
-          "x": 28,
-          "y": 884,
-          "lines": [
-            "entropy grows as",
-            "its heat spreads out"
-          ]
-        },
-        {
           "x": 268,
           "y": 884,
           "lines": [
             "an event before anyone",
             "notices? still open"
+          ]
+        },
+        {
+          "x": 28,
+          "y": 884,
+          "lines": [
+            "the fall is gravity;",
+            "entropy grows as heat",
+            "spreads on landing",
+            "and as it cools"
           ]
         }
       ],
@@ -259,8 +261,8 @@
           },
           {
             "part": "motivation",
-            "judgment": "equilibrium : Motivation(falling)",
-            "reading": "reaching its natural state, the ground and the air's temperature, is an example of the action's motivation"
+            "judgment": "mostProbable : Motivation(rock)",
+            "reading": "the rock and its surroundings drift toward their most probable state: the rock at rest on the ground, its heat shared with the air. An example of motivation"
           },
           {
             "part": "event",

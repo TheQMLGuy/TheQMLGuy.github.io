@@ -2,13 +2,14 @@
 import Base from '../../layouts/Base.astro';
 import Glyph from '../../components/Glyph.astro';
 import HeroDoor from '../../components/HeroDoor.astro';
+import Fold from '../../components/Fold.astro';
 import { Content as Essay } from '../../data/projection/essay.md';
 ---
 <Base title="Projection Hypothesis · TheQMLGuy" description="Divyansh Tripathi's third core lens: everything is a projection of reality, and for a rule, the intention is the reality." active="project">
   <section class="hero">
     <p class="label"><Glyph name="state" size={16} /> Projection Hypothesis</p>
     <h1 class="display-l">Everything is a projection.</h1>
-    <p class="lede">My third core lens, a sister to reality and possibility. There is an ultimate reality, and then layers of projection. For a rule made by someone whose intention we can assess, the intention is the reality and the rule is its projection. So I ask two things of every rule: is the intention right, and does the rule project it without drifting?</p>
+    <div class="lede"><Fold block>Hold a toy in front of a lamp: the shadow on the wall keeps the outline and loses the depth. I think everything I meet is a shadow like that of something more real. A rule is the shadow of an intention, so I ask two things: is the intention right, and does the shadow still have its shape?<Fragment slot="formal">My third core lens, a sister to reality and possibility. There is an ultimate reality, and then layers of projection. For a rule made by someone whose intention we can assess, the intention is the reality and the rule is its projection. So I ask two things of every rule: is the intention right, and does the rule project it without drifting?</Fragment></Fold></div>
     <HeroDoor verb="project" tone="gilt" note="Intention first, then the rule." />
   </section>
 

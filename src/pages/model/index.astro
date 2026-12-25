@@ -2,6 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import Glyph from '../../components/Glyph.astro';
 import HeroDoor from '../../components/HeroDoor.astro';
+import Fold from '../../components/Fold.astro';
+const escHtml = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 import ModelDiagram from '../../components/ModelDiagram.astro';
 import { versions, fmtDate, versionSlug, essayFor, summaryHtml } from '../../lib/model';
 import { url } from '../../lib/url';
@@ -34,7 +36,7 @@ import { Content as Origin } from '../../data/origin.md';
       </div>
       <div class="model-row">
         <div class="model-text">
-          <p class="essay model-summary" set:html={summaryHtml(v)} />
+          {v.analogy ? (<div class="essay model-summary"><Fold block><Fragment set:html={escHtml(v.analogy)} /><Fragment slot="formal" set:html={summaryHtml(v)} /></Fold></div>) : <p class="essay model-summary" set:html={summaryHtml(v)} />}
           <div class="ve-divider" role="separator"><span class="ui-s">The full essay</span></div>
           <article class="essay ve">{(() => { const { Content } = essayFor(v); return <Content />; })()}</article>
         </div>

@@ -3,6 +3,7 @@
  "versions": [
   {
    "version": "0.6",
+   "analogy": "Describe a cricket team as one team and a couple of numbers will do; describe it as eleven players and you need far more. Same match, same people. How many numbers it takes depends on where I look, so the count belongs to the looking, not to the team.",
    "date": "2026-12-25",
    "title": "Degrees of freedom belong to attention",
    "summary": "Version 0.6 says whose the degrees of freedom are. A degree of freedom is one thing that can still change on its own, as in [mechanics](https://en.wikipedia.org/wiki/Degrees_of_freedom_(mechanics)) and [Gibbs's phase rule](https://en.wikipedia.org/wiki/Phase_rule). In my model it applies to a state and to an entity alike, so it is a property of attention itself: attention is the genus, and entity or system the differentia, in [Aristotle's way of defining](https://en.wikipedia.org/wiki/Genus%E2%80%93differentia_definition). The rock seen as one thing has a few: its temperature and its volume, the two axes of version 0.5's tick space. The same rock seen as a heap of grains has one temperature for every grain. Nothing about the rock changed; where attention landed did. Physics has met this before: in the [Gibbs paradox](https://en.wikipedia.org/wiki/Gibbs_paradox), whether mixing two gases raises entropy depends on whether the gases can be told apart. Everything from version 0.5 stays: the tick with dimensions, the tick space, and the query, attention and everything below them.",
@@ -340,6 +341,7 @@
   },
   {
    "version": "0.5",
+   "analogy": "One ball in cricket is one step of the match, yet it can change two numbers on the scoreboard at once: the runs and the balls bowled. A step of change can have many sides like that, and all the possible steps together make a space, the way every square together makes a chessboard.",
    "date": "2026-12-25",
    "title": "The tick has dimensions",
    "summary": "Version 0.5 gives the tick dimensions. A tick is still one step of change, counted by what happens and not by the clock, as in [Leslie Lamport's logical clocks (1978)](https://en.wikipedia.org/wiki/Lamport_timestamp). But it need not be one number. Leave the rock in the sun: in one step its volume grows by 1 unit and its temperature by 1 degree, so the tick points to (1, 1), the way one legal ball in cricket changes both the runs and the balls bowled. The space of all possible ticks has as many dimensions as the system has [degrees of freedom](https://en.wikipedia.org/wiki/Degrees_of_freedom_(physics_and_chemistry)), as a state is a point in [phase space](https://en.wikipedia.org/wiki/Phase_space) and an event in a [vector clock](https://en.wikipedia.org/wiki/Vector_clock) carries one count per process. Calculus is the study of ticks, and for now the [calculus of finite differences](https://en.wikipedia.org/wiki/Finite_difference), real steps rather than infinitely small ones, resembles my idea of a tick the most: the cooling rock reads 45, 40, 35, 30 °C, three ticks of −5. We often say that AIs are multi-dimensional; an AI itself can be seen as a tick. What that means, I want more time to think about. Query, attention and everything below them stay as they were in version 0.4.",
@@ -645,6 +647,7 @@
   },
   {
    "version": "0.4",
+   "analogy": "Before I look, a question is already waiting, like a search box before the search. Told to watch the waves, I miss the starfish. The question can come from what feels familiar, from something new that grabs me, or from someone telling me what to look for.",
    "date": "2026-12-25",
    "title": "Query: what attention is asked to find",
    "summary": "On top of attention sits a query: what attention is asked to find. The idea of a query in my model came from attention in Transformers, where every position asks a query of the others ([Vaswani and colleagues, Attention Is All You Need, 2017](https://arxiv.org/abs/1706.03762)). Told to watch the waves on a beach, you miss the starfish. A query comes in three kinds. Familiarity drives the internal query: from what I already know, I give myself a question, as knowing granite makes me ask whether this rock is granite. If there is no analogy, there is nothing to understand, so familiarity is where my attention comes from most of the time. Novelty is the external query: something new or sudden grabs me, as a sharp crack makes me turn. A directive is the query handed to me, like a command; it comes from outside and becomes my own question once I take it in. In [Michael Posner](https://en.wikipedia.org/wiki/Michael_Posner_%28psychologist%29)'s terms, familiarity and directive are internal (endogenous) attention, since a question someone asks you becomes your own goal once you accept it; novelty is external (exogenous). Time enters as a tick: one step of change, counted by what happens, not by the clock. Each reading of the cooling rock is a tick, however far apart the readings are, as each message in a conversation is a tick, as in [Leslie Lamport's logical clocks (1978)](https://en.wikipedia.org/wiki/Lamport_timestamp). Attention still chooses whether the rock is one thing or many, but now something above it tells attention what to look for. Motivation is now said more exactly: it is the drift toward the most probable state of the thing together with its surroundings. The fall itself is gravity; entropy grows when the rock lands and its energy spreads as heat, and as it cools to the air's temperature. Whether query and motivation are one thing, I want more time to think about.",
@@ -916,6 +919,7 @@
   },
   {
    "version": "0.3",
+   "analogy": "Water runs downhill, and a hot cup of tea cools to the room. Both are things settling into the state they are most likely to end up in. I think every action has a pull like that behind it.",
    "date": "2026-12-25",
    "title": "Motivation: reaching for equilibrium",
    "summary": "Every action has a motivation. Let go of the rock and it falls; leave it warm in cooler air and it cools. For now I take the motivation to be the same in both: the rock reaches for its natural state, where it is in equilibrium, and entropy grows on the way. The rest of version 0.2 stays: attention chooses whether the rock is one thing or many, and an event still needs someone to notice it, or perhaps not.",
@@ -1131,6 +1135,7 @@
   },
   {
    "version": "0.2",
+   "analogy": "Look at a sandcastle from across the beach and it is one castle; kneel down and it is a heap of grains holding together. Which one it is depends on where I look. Its temperature has a reading right now, it moves only when a wave pushes it, and when it warms up, someone has to notice for that to count as something that happened.",
    "date": "2026-12-25",
    "title": "Attention first: entities, systems and events",
    "summary": "Attention comes first. Look at the rock and it is one entity; look closer and it is a system of grains held together. Entity and system are the same rock at two scales. The rock has a property, its temperature, and that property has a state, 45 °C right now. It has no action of its own; it rolls only when pushed. When it warms from 40 to 45 °C, that change is an event, and an event has an observer. Whether the warming counts as an event before anyone notices it is still an open question for me.",
@@ -1311,6 +1316,7 @@
   },
   {
    "version": "0.1",
+   "analogy": "Think of a character sheet in a game: the character, the numbers written next to it, and the moves it can make. Put characters together and you get a team, and in a team there are relationships. The numbers are written by whoever keeps the sheet, not by the character.",
    "date": "2026-12-25",
    "title": "Entities, their properties and their actions",
    "summary": "It started from object-oriented programming: a thing with attributes, which hold values, and methods, which are what it can do. Still very young. For now it is entities, their properties and their actions. Put entities together and you get a system, and in a system there are relationships. Every property has a state, and a state is something we assign and measure, not something the entity owns.",

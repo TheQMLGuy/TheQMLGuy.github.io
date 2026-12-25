@@ -21,3 +21,16 @@ for (const v of versions) for (const n of v.nodes) {
   if (!ex || !ex.trim()) throw new Error(`model.json: version ${v.version}, part "${n.label}" (${n.id}) needs an example`);
 }
 export const fmtDate = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+// Every version has its own long essay explaining it, in src/data/essays/<version>.md.
+// The build fails if a version has no essay, or only a short one.
+export const ESSAY_MIN_WORDS = 900;
+const essayFiles = import.meta.glob('../data/essays/*.md', { eager: true }) as Record<string, any>;
+export const versionSlug = (v: ModelVersion) => 'v' + v.version.replace(/\./g, '-');
+export const essayFor = (v: ModelVersion) => essayFiles[`../data/essays/${v.version}.md`];
+for (const v of versions) {
+  const e = essayFor(v);
+  if (!e) throw new Error(`model.json: version ${v.version} needs an essay at src/data/essays/${v.version}.md`);
+  const words = e.rawContent().replace(/^---[\s\S]*?---/, '').split(/\s+/).filter(Boolean).length;
+  if (words < ESSAY_MIN_WORDS) throw new Error(`essay for version ${v.version} has ${words} words; each version needs a full essay of at least ${ESSAY_MIN_WORDS}`);
+}

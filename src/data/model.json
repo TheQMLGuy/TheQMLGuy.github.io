@@ -1,5 +1,5 @@
 {
-  "about": "My current model of reality, version by version. Every part must come with a concrete example (the rock runs through all of them), so nothing enters the model without evidence. The home page draws the newest version; /model/ lists them all. To grow the model, add a new version at the top of this list.",
+  "about": "My current model of reality, version by version. Every part must come with a concrete example (the rock runs through all of them), so nothing enters the model without evidence. The home page draws the newest version; /model/ lists them all. Every version also has its own long essay explaining it, in src/data/essays/<version>.md; the build fails without one. To grow the model, add a new version at the top of this list and write its essay.",
   "versions": [
     {
       "version": "0.2",

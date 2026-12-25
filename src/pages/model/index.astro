@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Glyph from '../../components/Glyph.astro';
 import HeroDoor from '../../components/HeroDoor.astro';
 import ModelDiagram from '../../components/ModelDiagram.astro';
-import { versions, fmtDate } from '../../lib/model';
+import { versions, fmtDate, versionSlug } from '../../lib/model';
 import { url } from '../../lib/url';
 ---
 <Base title="Model of Reality · TheQMLGuy" description="Divyansh's model of reality, version by version, as it grows." active="trace">
@@ -21,7 +21,7 @@ import { url } from '../../lib/url';
         <span class="ui-s numeral">{fmtDate(v.date)}</span>
       </div>
       <div class="model-row">
-        <p class="essay model-summary">{v.summary}</p>
+        <div class="model-summary"><p class="essay">{v.summary}</p><p class="ui-s"><a href={url(`model/${versionSlug(v)}/`)}>Read the full essay on version {v.version}</a></p></div>
         <ModelDiagram model={v} caption={false} judgments={true} />
       </div>
     </section>

@@ -73,8 +73,9 @@ const label = `My model of reality, version ${model.version}: ` +
 <style>
   .model-fig { margin: 0; }
   /* The diagram keeps a readable size: on a narrow screen it scrolls sideways instead of shrinking past reading. */
-  .model-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .model { display: block; width: 100%; min-width: 600px; height: auto; overflow: visible; }
+  /* The whole drawing always fits in view: it scales to the width it has, never scrolls. */
+  .model-scroll { overflow: visible; }
+  .model { display: block; width: 100%; height: auto; overflow: visible; }
   .m-frame rect { fill: none; stroke: var(--ink-muted); stroke-width: 1.5; stroke-dasharray: 6 6; opacity: 0.7; }
   .m-frame-label { fill: var(--ink); font-family: var(--font-display); font-weight: 760; font-size: 18px; }
   .m-frame-note { fill: var(--ink-muted); font-family: var(--font-sans); font-size: 12px; }

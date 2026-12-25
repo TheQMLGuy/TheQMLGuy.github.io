@@ -64,6 +64,13 @@ import { Content as Origin } from '../../data/origin.md';
 </Base>
 
 <script>
+  // Runs on every arrival, also when the site's router swaps pages in without a reload, so the book always opens on
+  // one page. Listeners from an earlier arrival are dropped first.
+  let ac: AbortController | undefined;
+  const init = () => {
+  ac?.abort();
+  ac = new AbortController();
+  const signal = ac.signal;
   const book = document.getElementById('book');
   const pages = [...document.querySelectorAll<HTMLElement>('.book .page')];
   const tabs = [...document.querySelectorAll<HTMLButtonElement>('.book-bar .tab')];
@@ -72,7 +79,7 @@ import { Content as Origin } from '../../data/origin.md';
     const nav = document.querySelector<HTMLElement>('.site-nav');
     const bar = document.querySelector<HTMLElement>('.book-bar');
     const setNav = () => document.documentElement.style.setProperty('--nav-h', (nav ? nav.offsetHeight : 0) + 'px');
-    setNav(); window.addEventListener('resize', setNav);
+    setNav(); window.addEventListener('resize', setNav, { signal });
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let cur = Math.max(0, pages.findIndex((p) => p.dataset.page === location.hash.slice(1)));
     let busy = false;
@@ -133,7 +140,7 @@ import { Content as Origin } from '../../data/origin.md';
       if (i < 0) return;
       e.preventDefault();
       if (i !== cur) show(i, i > cur ? 1 : -1);
-    }, true);
+    }, { capture: true, signal });
     showOnly(cur); mark(cur);
     document.querySelectorAll<HTMLButtonElement>('.book-bar .flip').forEach((b) => b.addEventListener('click', () => show(cur + Number(b.dataset.dir), Number(b.dataset.dir))));
     tabs.forEach((t, k) => t.addEventListener('click', () => show(k, k > cur ? 1 : -1)));
@@ -141,8 +148,10 @@ import { Content as Origin } from '../../data/origin.md';
       if ((e.target as HTMLElement).closest('input, textarea, select')) return;
       if (e.key === 'ArrowRight') show(cur + 1, 1);
       if (e.key === 'ArrowLeft') show(cur - 1, -1);
-    });
+    }, { signal });
   }
+  };
+  document.addEventListener('astro:page-load', init);
 </script>
 
 <style>
@@ -153,7 +162,9 @@ import { Content as Origin } from '../../data/origin.md';
   .model-summary { margin: 0; color: var(--ink); font-weight: 500; }
   .ve-divider { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-6) 0; color: var(--ink-muted); max-width: var(--measure-essay); }
   .ve-divider::before, .ve-divider::after { content: ''; flex: 1; border-top: 1px solid var(--edge); }
-  .model-side { position: sticky; top: 80px; max-height: calc(100vh - 2 * var(--space-7)); overflow-y: auto; }
+  /* The drawing stays in view beside the essay and is sized to fit the screen's height, so it never scrolls inside. */
+  .model-side { position: sticky; top: 80px; }
+  .model-side :global(svg.model) { width: auto; max-width: 100%; max-height: calc(100vh - 120px); margin: 0 auto; }
   .ve { color: var(--ink); max-width: var(--measure-essay); }
   .ve :global(h2) { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.25; margin: var(--space-6) 0 var(--space-3); }
   .ve :global(p) { margin: 0 0 1.1em; }

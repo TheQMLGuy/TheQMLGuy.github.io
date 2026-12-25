@@ -10,6 +10,7 @@ const { model, caption = true, judgments = false } = Astro.props;
 
 // Glyphs for pieces the design system's set doesn't have yet, drawn in the same single-ink style.
 const EXTRA: Record<string, string> = {
+  kind: '<path d="M128 40 V108 M128 108 L64 160 M128 108 L192 160 M64 160 V216 M192 160 L156 216 M192 160 L228 216" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><circle cx="128" cy="40" r="16" fill="currentColor"/>',
   query: '<circle cx="110" cy="110" r="66" fill="none" stroke="currentColor" stroke-width="22"/><path d="M158 158 L224 224" fill="none" stroke="currentColor" stroke-width="26" stroke-linecap="round"/>',
   attention: '<path d="M24 128 C64 60 192 60 232 128 C192 196 64 196 24 128 Z" fill="none" stroke="currentColor" stroke-width="22" stroke-linejoin="round"/><circle cx="128" cy="128" r="30" fill="none" stroke="currentColor" stroke-width="22"/>',
   event: '<path d="M150 24 L66 146 H124 L106 232 L192 108 H134 Z" fill="none" stroke="currentColor" stroke-width="22" stroke-linejoin="round"/>',
@@ -110,7 +111,7 @@ const label = `My model of reality, version ${model.version}: ` +
           </dl>
         </>
       ) : (
-        <p class="ui-s m-intro"><a href={url('model/#evidence')}>Why, in type theory</a></p>
+        <p class="ui-s m-intro"><a href={url('thoughts/rules-types-and-arrows/#evidence')}>Why, in type theory</a></p>
       )}
     </div>
   )}

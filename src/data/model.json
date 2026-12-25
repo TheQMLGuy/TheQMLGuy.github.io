@@ -5,7 +5,7 @@
       "version": "0.4",
       "date": "2026-12-25",
       "title": "Query: what attention is asked to find",
-      "summary": "On top of attention sits a query: what attention is asked to find. Told to watch the waves on a beach, you miss the starfish. A query can come from three places. Someone asks you, you ask yourself, or the thing asks for you, as a sudden crack makes you turn. Attention still chooses whether the rock is one thing or many, but now something above it tells attention what to look for. Motivation stays as it was in 0.3; whether query and motivation are one thing, I want more time to think about.",
+      "summary": "On top of attention sits a query: what attention is asked to find. Told to watch the waves on a beach, you miss the starfish. A query can come from three places. Someone asks you, you ask yourself, or the thing asks for you, as a sudden crack makes you turn. In Michael Posner's terms the first two are both internal (endogenous) attention, since a question someone asks you becomes your own goal once you accept it; only the third is external (exogenous). Attention still chooses whether the rock is one thing or many, but now something above it tells attention what to look for. Motivation is now said more exactly: it is the drift toward the most probable state of the thing together with its surroundings. The fall itself is gravity; entropy grows when the rock lands and its energy spreads as heat, and as it cools to the air's temperature. Whether query and motivation are one thing, I want more time to think about.",
       "nodes": [
         {
           "id": "query",
@@ -68,8 +68,8 @@
           "kind": "action",
           "label": "Action",
           "example": [
-            "let go, it falls",
-            "to the ground"
+            "let go, it falls,",
+            "lands and stops"
           ],
           "x": 268,
           "y": 476
@@ -90,8 +90,8 @@
           "kind": "motivation",
           "label": "Motivation",
           "example": [
-            "reach its natural",
-            "state: equilibrium"
+            "drift to the most",
+            "probable state"
           ],
           "x": 268,
           "y": 620
@@ -171,19 +171,21 @@
           ]
         },
         {
-          "x": 28,
-          "y": 884,
-          "lines": [
-            "entropy grows as",
-            "its heat spreads out"
-          ]
-        },
-        {
           "x": 268,
           "y": 884,
           "lines": [
             "an event before anyone",
             "notices? still open"
+          ]
+        },
+        {
+          "x": 28,
+          "y": 884,
+          "lines": [
+            "the fall is gravity;",
+            "entropy grows as heat",
+            "spreads on landing",
+            "and as it cools"
           ]
         }
       ],
@@ -238,8 +240,8 @@
           },
           {
             "part": "motivation",
-            "judgment": "equilibrium : Motivation(falling)",
-            "reading": "reaching its natural state, the ground and the air's temperature, is an example of the action's motivation"
+            "judgment": "mostProbable : Motivation(rock)",
+            "reading": "the rock and its surroundings drift toward their most probable state: the rock at rest on the ground, its heat shared with the air. An example of motivation"
           },
           {
             "part": "event",

@@ -1,0 +1,24 @@
+---
+// A long thought: how entropy and gravity relate, from Penrose to Verlinde.
+import Base from '../../../layouts/Base.astro';
+import Glyph from '../../../components/Glyph.astro';
+import { url } from '../../../lib/url';
+import { Content } from '../../../data/triangle/entropy-gravity.md';
+---
+<Base title="Entropy and Gravity · Thoughts · TheQMLGuy" description="How entropy and gravity relate: clumping, black hole entropy, Einstein's equations from thermodynamics, and the disputed idea that gravity is an entropic force." active="read">
+  <section class="hero">
+    <p class="label"><Glyph name="motivation" size={16} /> <a href={url('thoughts/')}>Thoughts</a></p>
+    <h1 class="display-l">Entropy and gravity</h1>
+    <p class="lede">Does the rock fall for the same reason the tea cools? What is known, what is argued and what is disputed, in plain words. It grew out of version 0.4 of my <a href={url('model/')}>model of reality</a>.</p>
+  </section>
+  <section class="section"><div class="tri essay"><Content /></div></section>
+</Base>
+
+<style>
+  .tri { max-width: var(--measure-essay); color: var(--ink); }
+  .tri :global(h2) { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.25; margin: var(--space-6) 0 var(--space-3); }
+  .tri :global(p) { margin: 0 0 1.1em; }
+  .tri :global(ul) { padding-left: 1.2em; margin: 0 0 1.1em; }
+  .tri :global(li) { margin-bottom: var(--space-2); }
+  .tri :global(.mine) { color: var(--gilt-ink); font-style: italic; border-left: 3px solid var(--edge); padding-left: var(--space-3); }
+</style>

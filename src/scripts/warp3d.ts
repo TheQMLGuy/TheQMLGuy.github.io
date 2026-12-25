@@ -17,6 +17,12 @@
  * every bounce and tints it green), and the corridor bends away because no two mirrors are
  * ever quite parallel. You fall through one reflection after another, and the page opens
  * out of one of them, in the shape of its arch.
+ *
+ * The Possibility Space ("stretch") is the map on the home page's second band: the Cantino
+ * planisphere of 1502, public domain, the known world as far as its makers had seen it. You fly
+ * low over the parchment toward its edge and out over the unknown sea. Gold lines of bearing run
+ * out ahead of you, the way the map's own lines run out from its compass roses, and a new coast
+ * draws itself in ink, as if the map were stretching to take in what you have just seen.
  */
 import * as THREE from 'three';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
@@ -26,7 +32,7 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 export type Colors = { gilt: string; ink: string; ground: string };
-export interface Stage { canvas: HTMLCanvasElement; render: (t: number, dt: number, v: number, k: number, ox: number, oy: number) => void; focus: () => { x: number; y: number; w?: number }; dispose: () => void }
+export interface Stage { canvas: HTMLCanvasElement; render: (t: number, dt: number, v: number, k: number, ox: number, oy: number) => void; focus: () => { x: number; y: number; w?: number; h?: number; shape?: 'arch' | 'rect' }; dispose: () => void }
 
 export function webglOK() {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; }
@@ -37,9 +43,10 @@ export function webglOK() {
 const pictures: Record<string, THREE.Texture | null> = {};
 const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
 const FLAMMARION = 'images/flammarion-engraving.jpg';
+const CANTINO = 'images/cantino-planisphere.jpg';
 
 /** Start loading the pictures now, so they are ready by the time a gate is clicked. */
-export function warm() { picture(FLAMMARION); }
+export function warm() { picture(FLAMMARION); picture(CANTINO); }
 
 function picture(path: string): THREE.Texture | null {
   if (path in pictures) return pictures[path];
@@ -66,7 +73,7 @@ function standIn() {
 // ---------- The journeys ----------
 
 interface World { scene: THREE.Scene; camera: THREE.PerspectiveCamera; c: Colors; phone: boolean; aspect: number }
-interface Journey { step: (t: number, k: number) => void; focus: THREE.Object3D; focusWidth?: number }
+interface Journey { step: (t: number, k: number) => void; focus: THREE.Object3D; focusWidth?: number; focusShape?: 'arch' | 'rect'; focusHeight?: number }
 type Build = (s: World) => Journey;
 
 const ease = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
@@ -249,7 +256,384 @@ const mirrors: Build = (s) => {
   };
 };
 
-const BUILDS: Record<string, Build> = { trace: firmament, project: mirrors };
+/** Used only if the Cantino map could not be loaded: parchment, lines of bearing and a few coasts. */
+function parchment() {
+  const cv = document.createElement('canvas'); cv.width = 2048; cv.height = 1024;
+  const x = cv.getContext('2d')!;
+  const g = x.createRadialGradient(1024, 512, 100, 1024, 512, 1200);
+  g.addColorStop(0, '#efe0bc'); g.addColorStop(1, '#c9ad7b'); x.fillStyle = g; x.fillRect(0, 0, 2048, 1024);
+  x.strokeStyle = 'rgba(90,60,30,0.35)'; x.lineWidth = 1.2;
+  for (const [cx, cy] of [[700, 480], [1350, 520]]) for (let i = 0; i < 32; i++) { const a = (i / 32) * Math.PI * 2; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + Math.cos(a) * 2400, cy + Math.sin(a) * 2400); x.stroke(); }
+  x.fillStyle = 'rgba(70,110,60,0.55)'; x.strokeStyle = 'rgba(60,40,20,0.8)'; x.lineWidth = 2.5;
+  for (const [cx, cy, r] of [[520, 380, 160], [900, 560, 220], [1400, 360, 260], [1650, 700, 180]]) {
+    x.beginPath(); for (let i = 0; i <= 40; i++) { const a = (i / 40) * Math.PI * 2, rr = r * (0.75 + 0.35 * Math.sin(a * 5 + cx)); i ? x.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * 0.7) : x.moveTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * 0.7); }
+    x.closePath(); x.fill(); x.stroke();
+  }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+/** A tile of gentle waves, used as the unknown sea's surface. */
+function waves() {
+  const n = 256, cv = document.createElement('canvas'); cv.width = cv.height = n;
+  const x = cv.getContext('2d')!, img = x.createImageData(n, n);
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const u = (i / n) * Math.PI * 2, v = (j / n) * Math.PI * 2;
+    const dx = Math.cos(u * 3 + Math.sin(v * 2)) * 0.5 + Math.cos(u * 7 + v * 3) * 0.25;
+    const dy = Math.cos(v * 4 + Math.sin(u * 3)) * 0.5 + Math.cos(v * 9 - u * 2) * 0.2;
+    const k = (j * n + i) * 4; img.data[k] = 128 + dx * 90; img.data[k + 1] = 128 + dy * 90; img.data[k + 2] = 255; img.data[k + 3] = 255;
+  }
+  x.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(18, 18); return t;
+}
+
+/** stretch, the Possibility Space: off the edge of the Cantino map, while a new coast draws itself. */
+const coastline: Build = (s) => {
+  s.scene.fog = new THREE.FogExp2(s.c.ground, 0.03);
+  const src = pictures[CANTINO] ?? parchment();
+  const iw = (src.image as HTMLImageElement | HTMLCanvasElement | undefined)?.width ?? 2;
+  const ih = (src.image as HTMLImageElement | HTMLCanvasElement | undefined)?.height ?? 1;
+  const H = 12, W = H * (iw / ih);
+
+  // The known world: the map, lying flat like a chart on a table, its parchment gently uneven.
+  const mapGeo = new THREE.PlaneGeometry(W, H, 120, 60);
+  const mp = mapGeo.attributes.position as THREE.BufferAttribute;
+  for (let i = 0; i < mp.count; i++) mp.setZ(i, 0.06 * Math.sin(mp.getX(i) * 0.9) * Math.cos(mp.getY(i) * 1.3));
+  mapGeo.computeVertexNormals();
+  const map = new THREE.Mesh(mapGeo, new THREE.MeshStandardMaterial({ map: src, roughness: 0.92, metalness: 0, envMapIntensity: 0.2, color: '#e6dcc6' }));
+  map.rotation.x = -Math.PI / 2;
+  s.scene.add(map);
+  const edge = -H / 2;
+
+  // The unknown: dark water past the map's edge.
+  const wv = waves();
+  const sea = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), new THREE.MeshStandardMaterial({ color: '#0e1d26', metalness: 0.35, roughness: 0.28, normalMap: wv, normalScale: new THREE.Vector2(0.35, 0.35), envMapIntensity: 0.6 }));
+  sea.rotation.x = -Math.PI / 2; sea.position.set(0, -0.03, edge - 80);
+  s.scene.add(sea);
+
+  // Lines of bearing running out from a compass rose at the map's edge, over the unknown sea.
+  const rose = new THREE.Group(); rose.position.set(0, 0.02, edge);
+  const rays: THREE.Mesh[] = [];
+  const rayGeo = new THREE.BoxGeometry(0.012, 0.004, 1); rayGeo.translate(0, 0, -0.5);
+  const rayMat = new THREE.MeshStandardMaterial({ color: s.c.gilt, emissive: s.c.gilt, emissiveIntensity: 0.9, metalness: 0.6, roughness: 0.4 });
+  for (let i = 0; i < 32; i++) {
+    const a = -Math.PI / 2 + ((i - 15.5) / 32) * Math.PI * 1.1;
+    const r = new THREE.Mesh(rayGeo, rayMat); r.rotation.y = -(a + Math.PI / 2); r.scale.z = 0.001; rose.add(r); rays.push(r);
+  }
+  const star = new THREE.Mesh(new THREE.CircleGeometry(0.22, 32), rayMat); star.rotation.x = -Math.PI / 2; rose.add(star);
+  s.scene.add(rose);
+
+  // The new coast: a line of ink that draws itself, and the land behind it washing in.
+  const pts: THREE.Vector3[] = [];
+  for (let i = 0; i <= 60; i++) {
+    const x = -14 + (i / 60) * 28;
+    const z = edge - 13 - 2.2 * Math.sin(x * 0.45) - 1.1 * Math.sin(x * 1.3 + 1) - 0.5 * Math.sin(x * 3.1);
+    pts.push(new THREE.Vector3(x, 0.03, z));
+  }
+  const curve = new THREE.CatmullRomCurve3(pts);
+  const tubeGeo = new THREE.TubeGeometry(curve, 400, 0.045, 8, false);
+  const ink = new THREE.Mesh(tubeGeo, new THREE.MeshStandardMaterial({ color: s.c.gilt, emissive: s.c.gilt, emissiveIntensity: 1.6, metalness: 0.5, roughness: 0.3 }));
+  const fullCount = tubeGeo.index!.count;
+  tubeGeo.setDrawRange(0, 0);
+  s.scene.add(ink);
+  const land = new THREE.Shape();
+  land.moveTo(pts[0].x, -pts[0].z);
+  for (const p of pts) land.lineTo(p.x, -p.z);
+  land.lineTo(14, -(edge - 40)); land.lineTo(-14, -(edge - 40)); land.closePath();
+  const landMat = new THREE.MeshStandardMaterial({ color: '#d6c294', roughness: 0.95, transparent: true, opacity: 0, envMapIntensity: 0.15 });
+  const landMesh = new THREE.Mesh(new THREE.ShapeGeometry(land, 2), landMat);
+  landMesh.rotation.x = -Math.PI / 2; landMesh.position.y = 0.015;
+  s.scene.add(landMesh);
+  const pen = new THREE.Object3D(); s.scene.add(pen);   // where the ink is being laid: the page opens there
+
+  const sunset = new THREE.DirectionalLight('#ffd6a0', 1.1); sunset.position.set(-6, 5, -20); s.scene.add(sunset);
+  const fill = new THREE.HemisphereLight('#f4e6c8', '#1a0a12', 0.5); s.scene.add(fill);
+
+  return {
+    focus: pen,
+    step(t, k) {
+      // fly: high above the chart at first, then low over its edge and out over the water
+      const fly = ease(k / 0.9);
+      const z = 3 - (H / 2 + 3 + 4) * fly, y = 6.2 - 5.0 * ease(k / 0.75);
+      s.camera.position.set(0, y, z);
+      const pitch = -1.15 + 1.0 * ease((k - 0.05) / 0.7);
+      s.camera.rotation.set(pitch, 0, Math.sin(t * 0.0013) * 0.02, 'YXZ');
+      // the lines of bearing run out ahead once you near the edge
+      const reach = 30 * ease((k - 0.3) / 0.5);
+      for (const r of rays) r.scale.z = Math.max(0.001, reach);
+      // the new coast draws from the middle outward, and the land washes in behind the ink
+      const d = ease((k - 0.5) / 0.45);
+      const mid = 0.5, half = 0.5 * d;
+      const from = Math.floor((mid - half) * fullCount / 6) * 6, to = Math.floor((mid + half) * fullCount / 6) * 6;
+      tubeGeo.setDrawRange(from, Math.max(0, to - from));
+      landMat.opacity = 0.8 * ease((k - 0.72) / 0.28);
+      pen.position.copy(curve.getPointAt(Math.min(1, mid + half * 0.2)));
+      (sea.material as THREE.MeshStandardMaterial).normalMap!.offset.set(t * 0.00002, t * 0.00005);
+    },
+  };
+};
+
+/** A plain index card or note: paper with ruled lines and a few words. */
+function noteTexture(words: string[], ruled = true, tint = '#f3ead6') {
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 320;
+  const x = cv.getContext('2d')!;
+  x.fillStyle = tint; x.fillRect(0, 0, 512, 320);
+  if (ruled) { x.strokeStyle = 'rgba(120,140,170,0.35)'; x.lineWidth = 2; for (let y = 70; y < 320; y += 34) { x.beginPath(); x.moveTo(20, y); x.lineTo(492, y); x.stroke(); } x.strokeStyle = 'rgba(200,80,80,0.4)'; x.beginPath(); x.moveTo(60, 0); x.lineTo(60, 320); x.stroke(); }
+  x.fillStyle = 'rgba(35,20,25,0.88)'; x.font = '600 30px Georgia, serif';
+  words.forEach((w, i) => x.fillText(w, 76, 60 + i * 34));
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+
+/** read, Thoughts: a short note, and the threads that branch out of it to papers and links. */
+const branching: Build = (s) => {
+  s.scene.fog = new THREE.FogExp2(s.c.ground, 0.05);
+  const paperMat = (words: string[]) => new THREE.MeshStandardMaterial({ map: noteTexture(words), roughness: 0.85, side: THREE.DoubleSide, envMapIntensity: 0.1, color: '#b8ad98' });
+  const card = (w: number, h: number, words: string[]) => {
+    const g = new THREE.PlaneGeometry(w, h, 8, 8);
+    const pa = g.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < pa.count; i++) pa.setZ(i, 0.03 * pa.getX(i) * pa.getX(i));
+    g.computeVertexNormals();
+    return new THREE.Mesh(g, paperMat(words));
+  };
+  const root = card(1.6, 1.0, ['a thought,', 'before it is', 'ready']);
+  root.position.set(0, 0, -2);
+  s.scene.add(root);
+  // the branches: gold threads out to papers, each branching again
+  const threadMat = new THREE.MeshStandardMaterial({ color: s.c.gilt, emissive: s.c.gilt, emissiveIntensity: 1.2, metalness: 0.6, roughness: 0.3 });
+  const labels = [['paper'], ['a link'], ['an older', 'note'], ['Wikipedia'], ['a paper'], ['a question'], ['a debate'], ['a model']];
+  const tubes: { geo: THREE.TubeGeometry; n: number; at: number }[] = [];
+  const leaves: THREE.Mesh[] = [];
+  const grow = (from: THREE.Vector3, depth: number, dir: THREE.Vector3, delay: number) => {
+    const count = depth === 0 ? 4 : 2;
+    for (let i = 0; i < count; i++) {
+      const d = dir.clone().add(new THREE.Vector3(rnd(-0.9, 0.9), rnd(-0.6, 0.6), -rnd(0.6, 1.2))).normalize();
+      const to = from.clone().add(d.multiplyScalar(2.2 - depth * 0.5));
+      const mid = from.clone().lerp(to, 0.5).add(new THREE.Vector3(rnd(-0.3, 0.3), rnd(-0.3, 0.3), 0));
+      const geo = new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(from, mid, to), 40, 0.012, 6, false);
+      const n = geo.index!.count; geo.setDrawRange(0, 0);
+      s.scene.add(new THREE.Mesh(geo, threadMat)); tubes.push({ geo, n, at: delay });
+      const leaf = card(0.7, 0.44, labels[(leaves.length) % labels.length]);
+      leaf.position.copy(to); leaf.rotation.set(rnd(-0.3, 0.3), rnd(-0.5, 0.5), rnd(-0.2, 0.2)); leaf.scale.setScalar(0.001);
+      leaf.userData.at = delay + 0.12; s.scene.add(leaf); leaves.push(leaf);
+      if (depth < 2) grow(to, depth + 1, new THREE.Vector3(0, 0, -1), delay + 0.18);
+    }
+  };
+  grow(new THREE.Vector3(0, 0, -2), 0, new THREE.Vector3(0, 0, -1), 0.12);
+  const target = leaves[leaves.length - 1];
+  s.scene.add(new THREE.AmbientLight('#ffffff', 0.1));
+  const desk = new THREE.PointLight('#ffe2b0', 2.2, 20, 1.6); desk.position.set(-1.5, 2, 0); s.scene.add(desk);
+  const look = new THREE.Vector3(), start = new THREE.Vector3(0, 0, 0.6);
+  return {
+    focus: target, focusWidth: 0.35, focusHeight: 0.22, focusShape: 'rect',
+    step(t, k) {
+      for (const tb of tubes) tb.geo.setDrawRange(0, Math.floor(tb.n * ease((k - tb.at) / 0.25) / 6) * 6);
+      for (const l of leaves) { const g = ease((k - l.userData.at) / 0.2); l.scale.setScalar(Math.max(0.001, g)); l.rotation.z += 0.002; }
+      root.rotation.y = Math.sin(t * 0.001) * 0.08;
+      // the camera follows the threads out toward the last paper
+      const f = ease((k - 0.45) / 0.55);
+      target.getWorldPosition(look);
+      s.camera.position.copy(start).lerp(look.clone().add(new THREE.Vector3(0, 0, 1.7)), f); s.camera.position.y += 0.9 * Math.sin(Math.PI * f);
+      s.camera.lookAt(new THREE.Vector3(0, 0, -2).lerp(look, Math.min(1, f * 1.4)));
+    },
+  };
+};
+
+/** argue, AI Debates: a brass balance; points drop onto the pans as weights, and it tips. */
+const balance: Build = (s) => {
+  s.scene.fog = new THREE.FogExp2(s.c.ground, 0.05);
+  const brass = new THREE.MeshStandardMaterial({ color: s.c.gilt, metalness: 1, roughness: 0.22 });
+  const dark = new THREE.MeshStandardMaterial({ color: '#5a4022', metalness: 0.9, roughness: 0.35 });
+  const g = new THREE.Group(); g.position.set(0, -0.6, -4); s.scene.add(g);
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 2.6, 24), brass); post.position.y = 0.3; g.add(post);
+  const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.85, 0.16, 48), dark); foot.position.y = -1.0; g.add(foot);
+  const beam = new THREE.Group(); beam.position.y = 1.6; g.add(beam);
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.07, 0.07), brass); beam.add(bar);
+  const pivot = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.22, 3), brass); pivot.rotation.z = Math.PI; pivot.position.y = 0.12; beam.add(pivot);
+  const pans: THREE.Group[] = [];
+  for (const side of [-1, 1]) {
+    const hang = new THREE.Group(); hang.position.x = side * 1.55; beam.add(hang);
+    for (let i = 0; i < 3; i++) { const a = (i / 3) * Math.PI * 2; const c = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 1.1, 6), dark); c.position.set(Math.cos(a) * 0.22, -0.55, Math.sin(a) * 0.22); c.rotation.set(Math.sin(a) * 0.2, 0, -Math.cos(a) * 0.2); hang.add(c); }
+    const pan = new THREE.Group(); pan.position.y = -1.12; hang.add(pan);
+    const dish = new THREE.Mesh(new THREE.SphereGeometry(0.42, 40, 16, 0, Math.PI * 2, Math.PI * 0.62, Math.PI * 0.38), brass); dish.position.y = 0.34; pan.add(dish);
+    pans.push(hang);
+  }
+  // the points: small weights, falling one by one onto the pans
+  const weightGeo = new THREE.CylinderGeometry(0.07, 0.08, 0.12, 24);
+  const drops = Array.from({ length: 7 }, (_, i) => ({ side: i % 3 === 2 ? 0 : 1, at: 0.08 + i * 0.07, m: new THREE.Mesh(weightGeo, i % 2 ? brass : dark), slot: i }));
+  for (const d of drops) { d.m.visible = false; pans[d.side].add(d.m); }
+  s.scene.add(new THREE.AmbientLight('#ffffff', 0.15));
+  const spot = new THREE.SpotLight('#ffe6c0', 30, 20, 0.6, 0.5, 1.5); spot.position.set(0, 5, -1); spot.target = g; s.scene.add(spot, spot.target);
+  let tilt = 0, vel = 0;
+  return {
+    focus: pans[1], focusWidth: 0.5, focusShape: 'arch',
+    step(t, k) {
+      let left = 0, right = 0;
+      for (const d of drops) {
+        const u = (k - d.at) / 0.08;
+        d.m.visible = u > 0;
+        const row = Math.floor(d.slot / 2), col = d.slot % 2;
+        const restY = -1.1 + 0.08 + row * 0.12;
+        d.m.position.set((col - 0.5) * 0.18, restY + Math.max(0, 1 - u) * 2.2, 0);
+        if (u >= 1) (d.side ? right++ : left++);
+      }
+      // the beam swings toward the heavier side, and overshoots a little, like a real one
+      const want = (left - right) * 0.07;
+      vel += ((want - tilt) * 30 - vel * 4) / 60; tilt += vel / 60;
+      beam.rotation.z = tilt; for (const p of pans) p.rotation.z = -tilt;
+      g.rotation.y = Math.sin(t * 0.0008) * 0.15;
+      // dive into the heavier pan
+      const f = ease((k - 0.55) / 0.45);
+      s.camera.position.set(1.2 * f, 0.4 - 1.6 * f, 1.5 - 4.2 * f);
+      s.camera.lookAt(new THREE.Vector3(0, 0.4, -4).lerp(new THREE.Vector3(1.55, -0.2, -4), f));
+    },
+  };
+};
+
+/** ask, Catalogue: a library card catalogue; one drawer slides out and its cards flick past. */
+const drawers: Build = (s) => {
+  s.scene.fog = new THREE.FogExp2(s.c.ground, 0.06);
+  const woodTex = (() => {
+    const cv = document.createElement('canvas'); cv.width = 512; cv.height = 512; const x = cv.getContext('2d')!;
+    x.fillStyle = '#5a341c'; x.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 140; i++) { x.strokeStyle = `rgba(${30 + Math.random() * 40},${15 + Math.random() * 20},8,${0.25 + Math.random() * 0.3})`; x.lineWidth = Math.random() * 3; const y = Math.random() * 512; x.beginPath(); x.moveTo(0, y); for (let j = 0; j <= 512; j += 16) x.lineTo(j, y + Math.sin(j * 0.02 + i) * 6); x.stroke(); }
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+  })();
+  const wood = new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.55, metalness: 0, envMapIntensity: 0.5 });
+  const brass = new THREE.MeshStandardMaterial({ color: s.c.gilt, metalness: 1, roughness: 0.25 });
+  const cab = new THREE.Group(); cab.position.set(0, 0, -4); s.scene.add(cab);
+  const cols = 5, rows = 4, dw = 0.62, dh = 0.42;
+  const body = new THREE.Mesh(new THREE.BoxGeometry(cols * dw + 0.2, rows * dh + 0.2, 1.6), wood); body.position.z = -0.8; cab.add(body);
+  let open: THREE.Group | null = null;
+  const words = ['attention', 'entropy', 'Bayes', 'softmax', 'tick', 'query', 'novelty', 'analogy', 'shadow', 'edge', 'rule', 'map'];
+  const cards: THREE.Mesh[] = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const d = new THREE.Group(); d.position.set((c - (cols - 1) / 2) * dw, ((rows - 1) / 2 - r) * dh, 0.02); cab.add(d);
+    const front = new THREE.Mesh(new THREE.BoxGeometry(dw - 0.04, dh - 0.04, 0.05), wood); d.add(front);
+    const plate = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.09, 0.012), brass); plate.position.set(0, 0.08, 0.03); d.add(plate);
+    const pull = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.01, 8, 24, Math.PI), brass); pull.rotation.z = Math.PI; pull.position.set(0, -0.06, 0.04); d.add(pull);
+    if (r === 2 && c === 3) {
+      open = d;
+      const tray = new THREE.Mesh(new THREE.BoxGeometry(dw - 0.08, dh - 0.12, 1.4), wood); tray.position.set(0, -0.02, -0.72); d.add(tray);
+      for (let i = 0; i < 12; i++) {
+        const cd = new THREE.Mesh(new THREE.PlaneGeometry(dw - 0.14, dh - 0.08), new THREE.MeshStandardMaterial({ map: noteTexture([words[i]], true, '#f1e7cf'), roughness: 0.85, side: THREE.DoubleSide }));
+        cd.position.set(0, 0.06, -0.12 - i * 0.1); d.add(cd); cards.push(cd);
+      }
+    }
+  }
+  s.scene.add(new THREE.AmbientLight('#ffffff', 0.18));
+  const lamp = new THREE.PointLight('#ffd9a0', 9, 14, 1.6); lamp.position.set(-1.2, 1.6, -1.5); s.scene.add(lamp);
+  const focus = new THREE.Object3D(); s.scene.add(focus);
+  return {
+    focus, focusWidth: 0.24, focusHeight: 0.17, focusShape: 'rect',
+    step(_t, k) {
+      const d = open!;
+      d.position.z = 0.02 + 1.2 * ease((k - 0.15) / 0.35);
+      // the cards flick forward one after another, like a thumb running through them
+      const flick = 12 * ease((k - 0.45) / 0.4);
+      cards.forEach((c, i) => { const u = Math.min(1, Math.max(0, flick - i)); c.rotation.x = -u * 1.25; });
+      const ci = Math.min(11, Math.floor(flick));
+      cards[ci].getWorldPosition(focus.position); focus.quaternion.copy(d.getWorldQuaternion(new THREE.Quaternion()));
+      const p = new THREE.Vector3(); d.getWorldPosition(p);
+      const f = ease((k - 0.35) / 0.65);
+      s.camera.position.set(p.x * f, p.y * f + 0.25 * f, 1.8 - (1.8 - (p.z + 0.25)) * f);
+      s.camera.lookAt(new THREE.Vector3(0, 0, -4).lerp(new THREE.Vector3(p.x, p.y - 0.15, p.z - 0.7), f));
+    },
+  };
+};
+
+/** tinker, Tools: change one thing and watch: a brass knob turns, and the trace on a screen answers. */
+const knob: Build = (s) => {
+  s.scene.fog = new THREE.FogExp2(s.c.ground, 0.05);
+  const brass = new THREE.MeshStandardMaterial({ color: s.c.gilt, metalness: 1, roughness: 0.2 });
+  const panel = new THREE.MeshStandardMaterial({ color: '#2a1a14', metalness: 0.4, roughness: 0.55 });
+  const box = new THREE.Group(); box.position.set(0, 0, -4); s.scene.add(box);
+  box.add(new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.2, 1.2), panel));
+  // the screen: phosphor green glass with a live trace drawn on a canvas
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 320; const cx = cv.getContext('2d')!;
+  const screenTex = new THREE.CanvasTexture(cv); screenTex.colorSpace = THREE.SRGBColorSpace;
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.2), new THREE.MeshStandardMaterial({ map: screenTex, emissive: '#ffffff', emissiveMap: screenTex, emissiveIntensity: 1.1, roughness: 0.15, metalness: 0.2 }));
+  screen.position.set(-0.55, 0.1, 0.61); box.add(screen);
+  for (const [w, h, x, y] of [[2.06, 0.08, 0, 0.64], [2.06, 0.08, 0, -0.64], [0.08, 1.36, 0.99, 0], [0.08, 1.36, -0.99, 0]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.06), brass); b.position.set(screen.position.x + x, screen.position.y + y, 0.63); box.add(b); }
+  const dial = new THREE.Group(); dial.position.set(1.15, 0.1, 0.62); box.add(dial);
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.22, 48), brass); cap.rotation.x = Math.PI / 2; dial.add(cap);
+  for (let i = 0; i < 24; i++) { const r = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.05, 0.24), brass); const a = (i / 24) * Math.PI * 2; r.position.set(Math.cos(a) * 0.35, Math.sin(a) * 0.35, 0); r.rotation.z = a; dial.add(r); }
+  const mark = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.18, 0.02), new THREE.MeshStandardMaterial({ color: '#1a0d08' })); mark.position.set(0, 0.17, 0.12); dial.add(mark);
+  s.scene.add(new THREE.AmbientLight('#ffffff', 0.15));
+  const key = new THREE.DirectionalLight('#ffe7c4', 1.4); key.position.set(2, 3, 3); s.scene.add(key);
+  const focus = new THREE.Object3D(); screen.add(focus);
+  return {
+    focus, focusWidth: 0.95, focusHeight: 0.6, focusShape: 'rect',
+    step(t, k) {
+      const turn = 2.4 * ease((k - 0.1) / 0.5);
+      dial.rotation.z = -turn;
+      // the one thing you changed: the frequency follows the knob
+      const freq = 2 + turn * 3, amp = 0.32 + 0.1 * Math.sin(t * 0.004);
+      cx.fillStyle = 'rgba(4,22,12,0.55)'; cx.fillRect(0, 0, 512, 320);
+      cx.strokeStyle = 'rgba(60,140,90,0.25)'; cx.lineWidth = 1;
+      for (let i = 0; i <= 512; i += 64) { cx.beginPath(); cx.moveTo(i, 0); cx.lineTo(i, 320); cx.stroke(); }
+      for (let j = 0; j <= 320; j += 64) { cx.beginPath(); cx.moveTo(0, j); cx.lineTo(512, j); cx.stroke(); }
+      cx.strokeStyle = '#9dffb8'; cx.lineWidth = 3; cx.shadowColor = '#5dff8a'; cx.shadowBlur = 12; cx.beginPath();
+      for (let i = 0; i <= 512; i += 4) { const y = 160 - Math.sin(i / 512 * Math.PI * 2 * freq + t * 0.006) * amp * 320; i ? cx.lineTo(i, y) : cx.moveTo(i, y); }
+      cx.stroke(); cx.shadowBlur = 0;
+      screenTex.needsUpdate = true;
+      const f = ease((k - 0.5) / 0.5);
+      s.camera.position.set(-0.55 * f + 0.4 * (1 - f), 0.1 * f, 1.6 - (1.6 - (-4 + 0.61 + 1.15)) * f);
+      s.camera.lookAt(new THREE.Vector3(0.2, 0.1, -4).lerp(new THREE.Vector3(-0.55, 0.1, -3.4), f));
+    },
+  };
+};
+
+/**
+ * TheQMLGuy: a qubit, drawn the way physicists draw one (a Bloch sphere), in glass.
+ * Its state arrow spins up with weight, wobbling as it goes; then it is measured: the arrow
+ * snaps to a pole and rings like a struck spring, and the sphere collapses to one point of light.
+ */
+const qubit: Build = (s) => {
+  s.scene.fog = new THREE.FogExp2(s.c.ground, 0.02);
+  const R = 1.4;
+  const g = new THREE.Group(); g.position.set(0, 0, -5.5); s.scene.add(g);
+  // a dim glow far behind, with faint graph-paper lines, so you can see the glass bend them
+  const bcv = document.createElement('canvas'); bcv.width = bcv.height = 512; const bx = bcv.getContext('2d')!;
+  const bg = bx.createRadialGradient(256, 256, 0, 256, 256, 256); bg.addColorStop(0, s.c.gilt); bg.addColorStop(0.2, 'rgba(110,60,40,1)'); bg.addColorStop(0.6, s.c.ground); bg.addColorStop(1, s.c.ground);
+  bx.fillStyle = bg; bx.fillRect(0, 0, 512, 512); bx.strokeStyle = 'rgba(255,230,180,0.12)';
+  for (let i = 0; i <= 512; i += 32) { bx.beginPath(); bx.moveTo(i, 0); bx.lineTo(i, 512); bx.stroke(); bx.beginPath(); bx.moveTo(0, i); bx.lineTo(512, i); bx.stroke(); }
+  const bt = new THREE.CanvasTexture(bcv); bt.colorSpace = THREE.SRGBColorSpace;
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(36, 36), new THREE.MeshBasicMaterial({ map: bt, fog: false })); back.position.z = -22; s.scene.add(back);
+  const glass = new THREE.Mesh(new THREE.SphereGeometry(R, 96, 64), new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.03, transmission: 1, thickness: 1.2, ior: 1.5, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.4, attenuationColor: new THREE.Color(s.c.gilt), attenuationDistance: 6 }));
+  const brass = new THREE.MeshStandardMaterial({ color: s.c.gilt, metalness: 1, roughness: 0.18 });
+  const steel = new THREE.MeshStandardMaterial({ color: '#d9d2cc', metalness: 1, roughness: 0.3 });
+  const eq = new THREE.Mesh(new THREE.TorusGeometry(R * 0.97, 0.016, 12, 200), brass); eq.rotation.x = Math.PI / 2;
+  const ax = new THREE.CylinderGeometry(0.01, 0.01, R * 2.04, 12);
+  const yA = new THREE.Mesh(ax, steel), xA = new THREE.Mesh(ax, steel), zA = new THREE.Mesh(ax, steel); xA.rotation.z = Math.PI / 2; zA.rotation.x = Math.PI / 2;
+  const inner = new THREE.Group(); inner.add(eq, yA, xA, zA);
+  const arrow = new THREE.Group();
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, R * 0.8, 20), brass); shaft.position.y = R * 0.4;
+  const tipMat = new THREE.MeshStandardMaterial({ color: s.c.gilt, emissive: s.c.gilt, emissiveIntensity: 1.2, metalness: 0.4, roughness: 0.3 });
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.22, 32), tipMat); tip.position.y = R * 0.8 + 0.1;
+  arrow.add(shaft, tip, new THREE.Mesh(new THREE.SphereGeometry(0.06, 24, 16), brass));
+  const core = new THREE.PointLight(s.c.gilt, 1, 6, 2);
+  g.add(inner, arrow, core, glass);
+  const key = new THREE.DirectionalLight('#fff1d6', 2); key.position.set(-4, 5, 4); s.scene.add(key);
+  const rim = new THREE.DirectionalLight('#c9b8ff', 1.1); rim.position.set(3, -2, -8); s.scene.add(rim);
+  let phi = 0, omega = 1, theta = 1.05, thetaV = 0;
+  return {
+    focus: g,
+    step(t, k) {
+      omega += (2 + 24 * k * k - omega) * 0.06; phi += omega / 60;
+      const measured = k > 0.58;
+      const want = measured ? 0 : 1.05 + 0.12 * Math.sin(phi * 3);
+      const stiff = measured ? 260 : 40, damp = measured ? 9 : 8;
+      thetaV += ((want - theta) * stiff - thetaV * damp) / 60; theta += thetaV / 60;
+      arrow.rotation.set(0, 0, 0); arrow.rotateY(phi); arrow.rotateZ(theta);
+      inner.rotation.set(0.35, phi * 0.06, 0);
+      g.rotation.set(0.15, -0.2 + Math.sin(t * 0.0012) * 0.08, 0);
+      s.camera.position.z = 2 - 2.2 * ease(k / 0.8);
+      const m = ease((k - 0.58) / 0.22); core.intensity = 1 + 26 * m; tipMat.emissiveIntensity = 1.2 + 4 * m;
+      const c = ease((k - 0.8) / 0.2); g.scale.setScalar(1 - 0.97 * c * c);
+    },
+  };
+};
+
+const BUILDS: Record<string, Build> = { trace: firmament, project: mirrors, stretch: coastline, read: branching, argue: balance, ask: drawers, tinker: knob, home: qubit };
 
 /** Which doors have a 3D journey yet. */
 export const has3d = (verb?: string) => !!verb && verb in BUILDS;
@@ -299,7 +683,13 @@ export function stage(verb: string | undefined, vw: number, vh: number, c: Color
       const x = (p.x * 0.5 + 0.5) * vw, y = (-p.y * 0.5 + 0.5) * vh;
       if (!edge) return { x, y };
       edge.project(camera);
-      return { x, y, w: Math.abs((edge.x * 0.5 + 0.5) * vw - x) };
+      const w = Math.abs((edge.x * 0.5 + 0.5) * vw - x);
+      let h: number | undefined;
+      if (j.focusHeight) {
+        const top = new THREE.Vector3(0, j.focusHeight, 0).applyMatrix4(j.focus.matrixWorld).project(camera);
+        h = Math.abs((-top.y * 0.5 + 0.5) * vh - y);
+      }
+      return { x, y, w, h, shape: j.focusShape ?? 'arch' };
     },
     dispose() {
       scene.traverse((o) => {

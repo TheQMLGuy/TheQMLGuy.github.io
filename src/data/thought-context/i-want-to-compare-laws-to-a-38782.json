@@ -6,14 +6,14 @@
    "year": 1961,
    "url": "https://en.wikipedia.org/wiki/The_Concept_of_Law",
    "inner": "primary rules  = what people must or must not do      (the files)\nsecondary rules = recognition, change, adjudication    (the commit and review process)\nlegal system = primary ∪ secondary",
-   "says": "I split law into rules that tell people what to do and rules about the rules, including rules of change that say who may alter the law and how. In the student's terms, laws are the files and the rules of change are the commit process. My point is that a legal system needs both, just as a repository needs both code and a process for accepting changes."
+   "says": "I split law into rules that tell people what to do and rules about the rules, including rules of change that say who may alter the law and how. In the student's terms, laws are the files and the rules of change are the commit process. My point is that a legal system needs both, just as a repository needs both code and a process for accepting changes. It is like cricket: there are rules for how to play the game, and rules for how the rulebook itself may be changed."
   },
   {
    "work": "Akoma Ntoso (OASIS LegalDocML)",
    "by": "United Nations Department of Economic and Social Affairs, later an OASIS standard",
    "url": "https://en.wikipedia.org/wiki/Akoma_Ntoso",
    "inner": "<act>\n  <lifecycle><eventRef date=\"…\" source=\"#amending-act\"/></lifecycle>\n  <!-- each version of the text tied to the act that changed it -->\n</act>",
-   "says": "Hart, I am your rules of change written down as data. My open format for parliaments records each amendment, where it came from and how the law read on any given date. So the changelog idea is already partly standard practice: a law can be viewed as it stood on a past date, with every change linked to the act that made it."
+   "says": "Hart, I am your rules of change written down as data. My open format for parliaments records each amendment, where it came from and how the law read on any given date. So the changelog idea is already partly standard practice: a law can be viewed as it stood on a past date, with every change linked to the act that made it. It is like the edit history of a shared document on a phone: you can see how it read last Tuesday and who changed which line."
   },
   {
    "work": "bundestag/gesetze",
@@ -21,14 +21,15 @@
    "year": 2012,
    "url": "https://github.com/bundestag/gesetze",
    "inner": "git log -- <law file>\ngit diff <amendment>^ <amendment>",
-   "says": "Akoma Ntoso describes the history; we simply put Germany's federal laws into Git and let each amendment show up as a commit with a visible diff. It was a direct test of the student's comparison, and statutory text fits Git well."
+   "says": "Akoma Ntoso describes the history; we simply put Germany's federal laws into Git and let each amendment show up as a commit with a visible diff. It was a direct test of the student's comparison, and statutory text fits Git well. It is like a shared shopping list that tracks changes: every added or crossed-out item shows up, with when it changed."
   },
   {
    "work": "Washington, D.C. Code on GitHub",
    "by": "Council of the District of Columbia, with Joshua Tauberer",
    "year": 2018,
+   "url": "https://github.com/DCCouncil/law-html",
    "inner": "resident: pull request fixes a typo → council staff: merge\nbinding authority = act of the Council; the repository mirrors it",
-   "says": "The German volunteers mirrored the law; we publish our official code itself in a public repository, and in 2018 a resident spotted a typo and the fix went in through a pull request. That shows the student's model working end to end for one city. It also shows the limit Hart would expect: a binding change still comes from the legislature, not from whoever presses merge."
+   "says": "The German volunteers mirrored the law; we publish our official code itself in a public repository, and in 2018 a resident spotted a typo and the fix went in through a pull request. That shows the student's model working end to end for one city. It also shows the limit Hart would expect: a binding change still comes from the legislature, not from whoever presses merge. It is like a housing society where any resident can point out a typo on the notice board, but only the committee can pass a new rule."
   }
  ],
  "ideas": "The conversation finds the comparison apt and already in partial use. Laws keep an append-only history through gazettes, amendment acts and debate records that capture who changed what and why; Git projects and legal XML make that history easy to browse and diff. Hart adds that the merge process is itself law, so the analogy holds best when the rules for who may commit and how changes are reviewed are part of the repository.",

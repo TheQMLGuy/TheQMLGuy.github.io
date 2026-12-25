@@ -1,0 +1,105 @@
+{
+ "previous": [
+  {
+   "work": "The orienting response",
+   "by": "Ivan Sechenov, Ivan Pavlov and Evgeny Sokolov",
+   "year": 1863,
+   "url": "https://en.wikipedia.org/wiki/Orienting_response",
+   "inner": "keep model M of what is around me\ninput ≈ M  →  response fades with each repeat\ninput ≠ M  →  orient: what is it?",
+   "says": "Sechenov described it first, in 1863; Pavlov named it the what-is-it reflex; Sokolov, in the 1950s, explained it with a model the brain keeps of its surroundings. We say novelty is a mismatch with that model. Repeat the same thing and the turning fades. It is like the ceiling fan you stop hearing after a minute, and hear at once when it stops."
+  },
+  {
+   "work": "An Essay towards solving a Problem in the Doctrine of Chances",
+   "by": "Thomas Bayes",
+   "year": 1763,
+   "url": "https://en.wikipedia.org/wiki/Bayes%27_theorem",
+   "inner": "P(H | E) = P(E | H) · P(H) / P(E)\nthe list of hypotheses H stays the same; only their weights move",
+   "says": "Sokolov, your model can be written as beliefs with weights. When evidence comes, I multiply each belief by how well it predicted the evidence, and share the total out again. But I only ever reweigh the hypotheses already on the list. It is like deciding which of your three usual routes to college is fastest today after hearing the traffic news: the news moves your trust between the three, it never adds a fourth road."
+  },
+  {
+   "work": "Cromwell's rule",
+   "by": "Dennis Lindley",
+   "url": "https://en.wikipedia.org/wiki/Cromwell%27s_rule",
+   "inner": "P(H) = 0  ⇒  P(H | E) = 0 for every E\nso: give 0 or 1 only to logical truths and falsehoods",
+   "says": "Bayes, there is a trap in your rule. Anything you once gave a weight of exactly zero stays at zero, whatever evidence arrives. So I named a rule after Oliver Cromwell's plea to consider that you may be mistaken: never give zero to something that could happen. It is like rubbing a road off your map; even when a friend tells you it is open, your map has no place to put it."
+  },
+  {
+   "work": "A Mathematical Theory of Communication",
+   "by": "Claude Shannon",
+   "year": 1948,
+   "url": "https://en.wikipedia.org/wiki/Information_content",
+   "inner": "I(x) = −log₂ p(x)\np → 0  ⇒  I(x) → ∞",
+   "says": "Lindley, I can measure how surprising something is: the less likely, the more information it carries. Something with a chance of one in two carries one bit; one in eight, three bits. But something you thought impossible carries infinite surprise, and my measure breaks there. It is like a bill at a restaurant: a slightly higher bill is a small shock, a bill in a currency you have never heard of is a shock you cannot even put a number on."
+  },
+  {
+   "work": "Bayesian Surprise Attracts Human Attention",
+   "by": "Laurent Itti and Pierre Baldi",
+   "year": 2005,
+   "url": "https://papers.nips.cc/paper/2822-bayesian-surprise-attracts-human-attention",
+   "inner": "surprise(E) = distance(posterior beliefs, prior beliefs)\nrare but belief-preserving data  →  low surprise",
+   "says": "Shannon, rare is not the same as surprising. We measured surprise as how much an input changes the observer's beliefs, the gap between before and after, and showed that it predicts where people look. Television static is unlikely in every detail, yet it changes nothing you believe, so you ignore it. It is like a message from a friend: a thousand random letters mean nothing, but one line saying the exam has moved to tomorrow changes your whole evening."
+  },
+  {
+   "work": "The problem of new theory, in Bayesian epistemology",
+   "by": "John Earman; Sylvia Wenmackers and Jan-Willem Romeijn",
+   "year": "1992 and 2016",
+   "url": "https://plato.stanford.edu/entries/epistemology-bayesian/",
+   "inner": "credence(· | S), S = possibilities considered so far\nnew theory T conceived:  S → S ∪ {T}\nold credences shrink because S grew, not because of new evidence",
+   "says": "Itti and Baldi, your surprise still lives inside one set of beliefs. Earman asked what happens when a student first hears of a theory nobody on her list had imagined: her trust in the old theory drops, yet no evidence was conditioned on. Plain updating cannot explain it. One answer, later called open-minded Bayesianism, says our beliefs are always conditional on the possibilities we have considered so far, and that set can grow. It is like a shop owner who suddenly hears of a new supplier: the old suppliers' share of the orders falls, not because they got worse, but because the list got longer."
+  },
+  {
+   "work": "The Chinese restaurant process",
+   "by": "Lester Dubins, Jim Pitman and David Aldous",
+   "year": 1985,
+   "url": "https://en.wikipedia.org/wiki/Chinese_restaurant_process",
+   "inner": "customer n+1 joins table k with chance nₖ / (n + α)\nopens a new table with chance α / (n + α)",
+   "says": "Earman, statisticians built a model that keeps room for the unknown from the start. Each newcomer sits at a busy table with a chance that grows with its crowd, or opens a new table with a small chance that never reaches zero. So the model always keeps one seat open for a kind of thing it has never seen. It is like a wedding host who keeps a spare table set, because some guest nobody expected always turns up."
+  },
+  {
+   "work": "Investigations: the adjacent possible",
+   "by": "Stuart Kauffman",
+   "year": 2000,
+   "url": "https://en.wikipedia.org/wiki/Stuart_Kauffman",
+   "inner": "actual  ⊂  adjacent possible  ⊂  all that could ever be\neach new thing that becomes actual enlarges the adjacent possible",
+   "says": "All of you talk about one mind's beliefs. I talk about the world itself. At any moment there is the actual, and next to it the adjacent possible: everything one step away. Each time something new becomes real, it opens doors that did not exist before. It is like a house where every time you open a new door, you find a room with more doors in it."
+  },
+  {
+   "work": "The dynamics of correlated novelties",
+   "by": "Francesca Tria, Vittorio Loreto, Vito Servedio and Steven Strogatz",
+   "year": 2013,
+   "url": "https://arxiv.org/abs/1310.1953",
+   "inner": "space of reachable novelties grows each time a novelty occurs\none new thing → more new things become reachable",
+   "says": "Kauffman, we turned your adjacent possible into mathematics. In our model, every novelty enlarges the space of what can come next, and the model then reproduces how new words, new songs and new ideas actually appear in real data. It is like learning to ride a bicycle: suddenly the whole town, not just your street, is within reach."
+  },
+  {
+   "work": "The Creative Mind",
+   "by": "Margaret Boden",
+   "year": 1990,
+   "url": "https://en.wikipedia.org/wiki/Computational_creativity",
+   "inner": "conceptual space C\nexploratory: new point inside C\ntransformational: change C itself",
+   "says": "I sort creativity by the space it works in. Exploring finds something new inside a space of possibilities already laid out; transforming changes the space itself, and it is rarer and more radical. A third kind combines old ideas in new ways. It is like a cook: trying a new dish from the same recipe book is exploring; deciding that dessert can be salty rewrites the book."
+  },
+  {
+   "work": "Assimilation and accommodation",
+   "by": "Jean Piaget",
+   "url": "https://en.wikipedia.org/wiki/Piaget%27s_theory_of_cognitive_development",
+   "inner": "new input fits a schema  →  assimilate\nnew input does not fit  →  change the schema: accommodate",
+   "says": "Boden, children do both of your kinds. Most of the time they fit the new into what they have: the first cow is a big dog. When it will not fit, they change what they have, and the schema grows. It is like a school bag: you squeeze a new book in until it cannot fit, and then you get a bigger bag."
+  },
+  {
+   "work": "The Structure of Scientific Revolutions",
+   "by": "Thomas Kuhn",
+   "year": 1962,
+   "url": "https://en.wikipedia.org/wiki/The_Structure_of_Scientific_Revolutions",
+   "inner": "normal science: puzzles solved inside paradigm P\nanomalies pile up  →  crisis  →  P replaced by P′",
+   "says": "Piaget, whole sciences grow the same way. Normal science solves puzzles inside a paradigm, and an anomaly shows up only against what the paradigm expects. When enough of them pile up, the paradigm itself is replaced, and things that were unthinkable become ordinary. It is like a city map that keeps getting new street names, until one day a river changes course and the map has to be drawn again."
+  }
+ ],
+ "ideas": "The characters agree on a shape. A mind holds a set of things it counts as possible, with weights on them. Bayes moves the weights; Shannon and Itti and Baldi measure how much an input shakes them; Sokolov says the mismatch is what turns the head.\n\nThey also agree on a limit. Plain Bayesian updating cannot add something to the set. Lindley shows that a zero stays a zero, and Shannon's measure becomes infinite at that edge. Earman's new theory, open-minded Bayesianism and the Chinese restaurant process are three attempts to let the set grow. Kauffman and Tria and colleagues say the world itself grows this way, each new thing opening more. Boden, Piaget and Kuhn give the same split in creativity, in a child's mind and in a whole science: working inside the space, or changing the space.\n\nA small worked example, with three routes to college:\n\n- **Before:** I trust route A 0.5, route B 0.3, route C 0.2.\n- **The news:** road works on A. That news is three times as likely if A is not the fastest: 0.2 for A, 0.6 for B, 0.6 for C.\n- **Multiply:** 0.5 × 0.2 = 0.10, 0.3 × 0.6 = 0.18, 0.2 × 0.6 = 0.12. Total 0.40.\n- **Share out again:** 0.10 / 0.40 = 0.25, 0.18 / 0.40 = 0.45, 0.12 / 0.40 = 0.30. The weights moved, the map did not.\n- **A route I never counted:** a new flyover, D, had weight 0. Any news times 0 is still 0. Updating can never find it.\n- **Stretching the map:** a friend tells me the flyover is open. I add D and give it 0.2, and scale the rest by 0.8: A 0.20, B 0.36, C 0.24, D 0.20. The list itself got longer.\n\nThe first five steps are Bayesian updating inside the map. The last step is the one plain Bayes does not do, and it is what open-minded Bayesianism and the Chinese restaurant process try to build in.",
+ "turn": "Sechenov, Pavlov, Sokolov, Bayes, Lindley, Shannon, Itti, Baldi, Earman, Wenmackers, Romeijn, Dubins, Pitman, Aldous, Kauffman, Tria and colleagues, Boden, Piaget and Kuhn turn to me: is novelty a surprise inside the map, or the map itself getting bigger?",
+ "mine": [
+  "Every one of us has a map of possibility: these things are possible. I define novelty as something that stretches the map of possibility. It unlocks something, and I think: oh, this is also possible.",
+  "Put in the terms of Sechenov, Pavlov and Sokolov, who keep a model of what is around them: if the input stretches the map of possibility, it is a novel thing, and if it stays inside the map, it is a familiar thing or a directive.",
+  "This is one of my core theories, along with the one about reality. How it relates to Bayesian updating, which I came to later, is part of my view still to come."
+ ]
+}

@@ -6,28 +6,31 @@
    "year": 1995,
    "url": "https://en.wikipedia.org/wiki/4%2B1_architectural_view_model",
    "inner": "architecture = {logical, process, development, physical} views\n+1 = scenarios that tie the four together\nno single diagram  ⇒  several consistent views",
-   "says": "I argued that no single diagram can show a software system, so I gave four views, logical, process, development and physical, tied together by use-case scenarios. One interface per layer is in that spirit. My views also give a first completeness check: what the system means, how it runs concurrently, how its code is organised and where it is deployed."
+   "says": "I argued that no single diagram can show a software system, so I gave four views, logical, process, development and physical, tied together by use-case scenarios. One interface per layer is in that spirit. My views also give a first completeness check: what the system means, how it runs concurrently, how its code is organised and where it is deployed. It is like a house drawn as a floor plan, a wiring diagram, a plumbing chart and a site map: no single drawing shows the whole house."
   },
   {
    "work": "Combinators for Bidirectional Tree Transformations (lenses)",
    "by": "J. Nathan Foster, Michael Greenwald, Jonathan Moore, Benjamin Pierce, Alan Schmitt",
    "year": 2007,
+   "url": "https://www.cis.upenn.edu/~bcpierce/papers/lenses-toplas-final.pdf",
    "inner": "get : Code → View\nput : View × Code → Code\nlaws:  get(put(v, c)) = v,   put(get(c), c) = c",
-   "says": "Kruchten's views are pictures to read; the note wants to edit them. Lenses are the theory of that two-way link: get turns code into a view, put pushes a view edit back into the code, and two laws make the round trip consistent. If each layer's editor obeys these laws, an edit never gets lost or scrambled on the way back."
+   "says": "Kruchten's views are pictures to read; the note wants to edit them. Lenses are the theory of that two-way link: get turns code into a view, put pushes a view edit back into the code, and two laws make the round trip consistent. If each layer's editor obeys these laws, an edit never gets lost or scrambled on the way back. It is like a contact card on a phone and the contact saved behind it: edit the card on screen and the saved contact must change to match, with nothing lost either way."
   },
   {
    "work": "Inventing on Principle",
    "by": "Bret Victor",
    "year": 2012,
+   "url": "https://en.wikipedia.org/wiki/Bret_Victor",
    "inner": "edit(code)     ⇒ picture updates instantly\ndrag(picture)  ⇒ code updates instantly\ndelay(idea → visible result) → 0",
-   "says": "Foster's laws say the round trip can be correct; I showed what it feels like when it is immediate. My editors changed the picture the moment the code changed, and dragging the picture rewrote the code. I argued that creators need that immediate connection to what they make, which is the experience these layer IDEs aim for."
+   "says": "Foster's laws say the round trip can be correct; I showed what it feels like when it is immediate. My editors changed the picture the moment the code changed, and dragging the picture rewrote the code. I argued that creators need that immediate connection to what they make, which is the experience these layer IDEs aim for. It is like adjusting a mirror while sitting in the car: you see the effect as you move it, instead of guessing and checking later."
   },
   {
    "work": "Designing Data-Intensive Applications",
    "by": "Martin Kleppmann",
    "year": 2017,
+   "url": "https://dataintensive.net/",
    "inner": "system = storage engines + replication + partitioning + transactions\n       + caches + batch processing + stream processing\neach layer trades off latency, consistency and durability",
-   "says": "Victor and Foster say how to edit; I can say what there is to edit. My book walks through the back-end layers modern systems are built from: storage engines, replication, partitioning, transactions, caches, and batch and stream processing. Add Kruchten's front-end and deployment views and you have a practical answer to which layers the set of IDEs must cover."
+   "says": "Victor and Foster say how to edit; I can say what there is to edit. My book walks through the back-end layers modern systems are built from: storage engines, replication, partitioning, transactions, caches, and batch and stream processing. Add Kruchten's front-end and deployment views and you have a practical answer to which layers the set of IDEs must cover. It is like a guided tour of a building's services, water tanks, wiring, lifts and storerooms, so you know every room the maintenance crew must cover."
   }
  ],
  "ideas": "Architecture writing has long held that one system needs several views, which supports a separate interface per layer. The two-way part has a formal theory in lenses and a celebrated demonstration in Victor's editors, but round trips stay reliable only when each view maps cleanly onto the code. For completeness, standard references point to these layers: user interface, API and gateway, application services, cache, primary database, search, message queues and streams, file storage and CDN, authentication and security, deployment infrastructure, and monitoring.",

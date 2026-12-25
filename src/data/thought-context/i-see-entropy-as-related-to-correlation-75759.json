@@ -12,15 +12,17 @@
    "work": "An informational measure of correlation",
    "by": "E. H. Linfoot",
    "year": 1957,
+   "url": "https://www.sciencedirect.com/science/article/pii/S001999585790116X",
    "inner": "if (X, Y) is bivariate normal:  I(X;Y) = −½ log(1 − ρ²)\nρ → 1  ⇒  I → ∞",
-   "says": "Shannon, I connected your quantity to the statistician's correlation. For two normally distributed variables, mutual information is a direct function of the correlation coefficient and grows without limit as correlation approaches 1. So in the bell-curve world the note's two ideas are tied by a formula; outside it, they can part ways."
+   "says": "Shannon, I connected your quantity to the statistician's correlation. For two normally distributed variables, mutual information is a direct function of the correlation coefficient and grows without limit as correlation approaches 1. So in the bell-curve world the note's two ideas are tied by a formula; outside it, they can part ways. It is like the heights of parents and their children: in that simple bell-shaped case one number, the correlation, tells you how much one predicts the other."
   },
   {
    "work": "Elements of Information Theory",
    "by": "Thomas Cover and Joy Thomas",
    "year": 1991,
+   "url": "https://en.wikipedia.org/wiki/Thomas_M._Cover",
    "inner": "I(X;Y) = 0  ⇔  X ⊥ Y\nX uniform on {−1, 0, 1},  Y = X²:  ρ = 0  but  I = H(Y) ≈ 0.92 bits",
-   "says": "We pick up where Linfoot stops. Mutual information is zero exactly when two variables are independent, but correlation can be zero for variables that depend on each other completely, like Y equal to X squared with X symmetric around zero. That is the proof behind the note's claim that mutual information catches non-linear dependence."
+   "says": "We pick up where Linfoot stops. Mutual information is zero exactly when two variables are independent, but correlation can be zero for variables that depend on each other completely, like Y equal to X squared with X symmetric around zero. That is the proof behind the note's claim that mutual information catches non-linear dependence. It is like a playground swing seen from the side: it rises just as high whether it moves left or right, so left and right have zero correlation with height, though the position fully decides it."
   },
   {
    "work": "Detecting Novel Associations in Large Data Sets (maximal information coefficient)",
@@ -28,7 +30,7 @@
    "year": 2011,
    "url": "https://www.science.org/doi/10.1126/science.1205438",
    "inner": "MIC = max over grids of  I(X;Y) / log₂ min(n_x, n_y)",
-   "says": "Cover and Thomas compute mutual information when the distributions are known; I had to estimate it from real data. I built a statistic on it to find many kinds of relationships, linear or not, in big data sets. The debate that followed showed the practical catch: estimating mutual information from finite samples is noisy, which is one reason correlation stays popular."
+   "says": "Cover and Thomas compute mutual information when the distributions are known; I had to estimate it from real data. I built a statistic on it to find many kinds of relationships, linear or not, in big data sets. The debate that followed showed the practical catch: estimating mutual information from finite samples is noisy, which is one reason correlation stays popular. It is like judging the mood of a whole school from a handful of students: with few samples the reading jumps around, while a simple average stays steadier."
   }
  ],
  "ideas": "The note is correct: mutual information is the drop in one variable's entropy once the other is known, and it is zero only under independence, whereas correlation can miss non-linear links. The glued dice give 2.58 bits of entropy each and 2.58 bits of mutual information. Two refinements: for bell-shaped data the two measures are tied by a formula, and estimating mutual information from finite data is harder than computing it in theory.",

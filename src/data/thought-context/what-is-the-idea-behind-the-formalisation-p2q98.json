@@ -1,38 +1,38 @@
 {
-  "previous": [
-    {
-      "work": "Characteristica universalis and calculus ratiocinator",
-      "by": "Gottfried Wilhelm Leibniz",
-      "year": 1666,
-      "url": "https://en.wikipedia.org/wiki/Characteristica_universalis",
-      "inner": "dispute(A, B) → translate into the universal characters\n→ calculate → the result settles it",
-      "says": "I dreamed of a universal symbolic language in which every concept has its sign, and a calculus for reasoning with those signs. Then two people in a dispute would not argue; they would sit down and calculate. That is the first idea behind formalisation: replace judgement with rules anyone can check."
-    },
-    {
-      "work": "Begriffsschrift",
-      "by": "Gottlob Frege",
-      "year": 1879,
-      "url": "https://en.wikipedia.org/wiki/Begriffsschrift",
-      "inner": "⊢ A,   ⊢ A → B   ⇒   ⊢ B\nevery premise written down; nothing borrowed from intuition",
-      "says": "Leibniz dreamed it; I built a piece of it. My concept script was the first fully formal logic: every step of a proof follows by a stated rule, so no hidden assumption can slip in. Formalising, for me, means making every assumption explicit so that correctness no longer rests on trusting anyone's intuition."
-    },
-    {
-      "work": "Hilbert's program",
-      "by": "David Hilbert",
-      "year": 1921,
-      "url": "https://plato.stanford.edu/entries/hilbert-program/",
-      "inner": "mathematics ↦ formal system F\nshow by finite means:  F ⊬ (0 = 1)",
-      "says": "Frege makes each proof checkable; I wanted to check all of mathematics at once. Write it as a formal system, then prove with simple finite reasoning that the system can never derive a contradiction. That gives formalisation a second purpose: it turns a body of knowledge into an object you can study."
-    },
-    {
-      "work": "Gödel's incompleteness theorems",
-      "by": "Kurt Gödel",
-      "year": 1931,
-      "url": "https://en.wikipedia.org/wiki/G%C3%B6del%27s_incompleteness_theorems",
-      "inner": "F consistent and contains arithmetic ⇒\n∃ G: F ⊬ G and F ⊬ ¬G;   F ⊬ Con(F)",
-      "says": "Hilbert, I have to disappoint you. Any consistent formal system rich enough for arithmetic has statements it can neither prove nor refute, and it cannot prove its own consistency. Formalisation makes reasoning checkable, but no single fixed system captures all truth."
-    }
-  ],
-  "ideas": "Formalisation means rewriting ideas in a precise language with explicit rules, so reasoning can be checked step by step and nothing rests on unstated intuition. From Leibniz to Frege and Hilbert the aims were to settle disputes by calculation, expose hidden assumptions, and study a whole theory as an object. Gödel showed the limit: a formal system gains certainty about what it proves but cannot capture every truth. The same idea now drives programming languages and computer proof checkers.",
-  "turn": "Leibniz, Frege, Hilbert and Gödel turn to Divyansh: what does he want formalisation to give him, certainty, explicitness, or an object to study?"
+ "previous": [
+  {
+   "work": "Characteristica universalis and calculus ratiocinator",
+   "by": "Gottfried Wilhelm Leibniz",
+   "year": 1666,
+   "url": "https://en.wikipedia.org/wiki/Characteristica_universalis",
+   "inner": "dispute(A, B) → translate into the universal characters\n→ calculate → the result settles it",
+   "says": "I dreamed of a universal symbolic language in which every concept has its sign, and a calculus for reasoning with those signs. Then two people in a dispute would not argue; they would sit down and calculate. That is the first idea behind formalisation: replace judgement with rules anyone can check. It is like settling an argument over a restaurant bill by adding up the receipt instead of arguing."
+  },
+  {
+   "work": "Begriffsschrift",
+   "by": "Gottlob Frege",
+   "year": 1879,
+   "url": "https://en.wikipedia.org/wiki/Begriffsschrift",
+   "inner": "⊢ A,   ⊢ A → B   ⇒   ⊢ B\nevery premise written down; nothing borrowed from intuition",
+   "says": "Leibniz dreamed it; I built a piece of it. My concept script was the first fully formal logic: every step of a proof follows by a stated rule, so no hidden assumption can slip in. Formalising, for me, means making every assumption explicit so that correctness no longer rests on trusting anyone's intuition. It is like a recipe that lists every single step, even lighting the gas, so nobody has to guess anything."
+  },
+  {
+   "work": "Hilbert's program",
+   "by": "David Hilbert",
+   "year": 1921,
+   "url": "https://plato.stanford.edu/entries/hilbert-program/",
+   "inner": "mathematics ↦ formal system F\nshow by finite means:  F ⊬ (0 = 1)",
+   "says": "Frege makes each proof checkable; I wanted to check all of mathematics at once. Write it as a formal system, then prove with simple finite reasoning that the system can never derive a contradiction. That gives formalisation a second purpose: it turns a body of knowledge into an object you can study. It is like writing all the rules of cricket into one rulebook and then proving that no two rules could ever contradict each other."
+  },
+  {
+   "work": "Gödel's incompleteness theorems",
+   "by": "Kurt Gödel",
+   "year": 1931,
+   "url": "https://en.wikipedia.org/wiki/G%C3%B6del%27s_incompleteness_theorems",
+   "inner": "F consistent and contains arithmetic ⇒\n∃ G: F ⊬ G and F ⊬ ¬G;   F ⊬ Con(F)",
+   "says": "Hilbert, I have to disappoint you. Any consistent formal system rich enough for arithmetic has statements it can neither prove nor refute, and it cannot prove its own consistency. Formalisation makes reasoning checkable, but no single fixed system captures all truth. It is like a rulebook that, however thick you make it, always leaves some situations on the field that it cannot rule on."
+  }
+ ],
+ "ideas": "Formalisation means rewriting ideas in a precise language with explicit rules, so reasoning can be checked step by step and nothing rests on unstated intuition. From Leibniz to Frege and Hilbert the aims were to settle disputes by calculation, expose hidden assumptions, and study a whole theory as an object. Gödel showed the limit: a formal system gains certainty about what it proves but cannot capture every truth. The same idea now drives programming languages and computer proof checkers.",
+ "turn": "Leibniz, Frege, Hilbert and Gödel turn to Divyansh: what does he want formalisation to give him, certainty, explicitness, or an object to study?"
 }

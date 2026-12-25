@@ -6,15 +6,15 @@
    "year": 1958,
    "url": "https://en.wikipedia.org/wiki/Perceptron",
    "inner": "ŷ = sign(w · x + b)\nif y · (w · x + b) ≤ 0:   w ← w + y·x,   b ← b + y",
-   "says": "I am the mistake-driven rule the note describes. I change nothing while I'm right; when I misclassify a point, I add it, with its label's sign, to my weights, which turns and shifts the boundary toward getting it right."
+   "says": "I am the mistake-driven rule the note describes. I change nothing while I'm right; when I misclassify a point, I add it, with its label's sign, to my weights, which turns and shifts the boundary toward getting it right. It is like a student who rewrites a note only after getting a question wrong, nudging it toward the right answer."
   },
   {
    "work": "On convergence proofs on perceptrons",
    "by": "Albert Novikoff",
    "year": 1962,
-   "url": null,
+   "url": "https://en.wikipedia.org/wiki/Perceptron",
    "inner": "‖xᵢ‖ ≤ R,   some unit u with yᵢ(u · xᵢ) ≥ γ for all i\n⇒  number of mistakes ≤ (R/γ)²\nR = 10, γ = 1  ⇒  at most 100 mistakes",
-   "says": "I proved Rosenblatt's rule finishes, and I can answer the note's trade-off exactly. The number of mistakes is at most the square of data scale over margin: large-scaled or barely separable data means more updates, a wide margin means few. And the number of features never appears in my bound."
+   "says": "I proved Rosenblatt's rule finishes, and I can answer the note's trade-off exactly. The number of mistakes is at most the square of data scale over margin: large-scaled or barely separable data means more updates, a wide margin means few. And the number of features never appears in my bound. It is like parking a car: a wide gap between two cars takes few tries, a tight one takes many, and the colour of the car never matters."
   },
   {
    "work": "Support-vector networks",
@@ -28,9 +28,9 @@
    "work": "Large margin classification using the perceptron algorithm",
    "by": "Yoav Freund and Robert Schapire",
    "year": 1999,
-   "url": null,
+   "url": "https://doi.org/10.1023/A:1007662407062",
    "inner": "keep every intermediate wₖ with its survival count cₖ\npredict sign( Σₖ cₖ · sign(wₖ · x) )",
-   "says": "We are the bridge the note hopes for. Instead of keeping only the last perceptron, we let every intermediate weight vector vote, weighted by how long it survived. That earns generalisation guarantees tied to the margin and performs close to Cortes and Vapnik's machine, while staying mistake-driven like Rosenblatt."
+   "says": "We are the bridge the note hopes for. Instead of keeping only the last perceptron, we let every intermediate weight vector vote, weighted by how long it survived. That earns generalisation guarantees tied to the margin and performs close to Cortes and Vapnik's machine, while staying mistake-driven like Rosenblatt. It is like choosing a class monitor by letting every past monitor vote, with more say for those who lasted longer in the job."
   }
  ],
  "ideas": "The thread the note picks has been pulled: Novikoff's bound ties the number of updates to the ratio of data scale to margin, so a wide margin means fast, robust learning, independent of the number of features. The perceptron does not maximise the margin itself, which led to support vector machines that do, and to the voted perceptron, which recovers margin-based guarantees while staying mistake-driven. Modern online learning and hinge-loss training descend from this line.",

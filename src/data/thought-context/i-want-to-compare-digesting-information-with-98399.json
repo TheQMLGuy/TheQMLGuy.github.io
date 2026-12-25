@@ -4,6 +4,7 @@
    "work": "Of Studies",
    "by": "Francis Bacon",
    "year": 1625,
+   "url": "https://en.wikipedia.org/wiki/Essays_(Francis_Bacon)",
    "inner": "books → { taste, swallow, chew and digest }\ndepth of reading ∝ worth of the book",
    "says": "I made this comparison long ago. Some books are only to be tasted, some swallowed whole, and a few to be chewed and digested with care. So the first carry-over from food is a choice of how deeply to process each thing before any enzyme does its work."
   },
@@ -13,7 +14,7 @@
    "year": 1972,
    "url": "https://en.wikipedia.org/wiki/Levels_of_Processing_model",
    "inner": "depth:   shape  <  sound  <  meaning\nrecall:  low    <  middle <  high",
-   "says": "Bacon, we gave your chewing an experiment. Words processed for meaning are remembered far better than words processed for how they look or sound. So the closest scientific match to breaking food down before absorbing it is deep processing: relating the material to meaning, not just passing it through."
+   "says": "Bacon, we gave your chewing an experiment. Words processed for meaning are remembered far better than words processed for how they look or sound. So the closest scientific match to breaking food down before absorbing it is deep processing: relating the material to meaning, not just passing it through. It is like meeting someone at a party: you forget a name you only heard, but remember one you linked to a friend with the same name."
   },
   {
    "work": "Metaphors We Live By",
@@ -29,7 +30,7 @@
    "year": 1983,
    "url": "https://en.wikipedia.org/wiki/Structure-mapping_theory",
    "inner": "keep relations:  breaks_down(enzyme, protein → amino acids)  ↦  breaks_down(?, text → ideas)\ndrop attributes: wet(stomach), acidic(stomach)",
-   "says": "Lakoff and Johnson, a natural metaphor is not yet a useful one. I found that good analogies carry over relations between parts, not surface features. So the note's real question is which relations transfer, such as breaking large things into small usable units, absorbing only what is needed and discarding the rest, not whether information has acids or enzymes."
+   "says": "Lakoff and Johnson, a natural metaphor is not yet a useful one. I found that good analogies carry over relations between parts, not surface features. So the note's real question is which relations transfer, such as breaking large things into small usable units, absorbing only what is needed and discarding the rest, not whether information has acids or enzymes. It is like saying a school is a family: helpful if you mean the teacher guides like a parent, useless if you mean the canteen is a home kitchen."
   }
  ],
  "ideas": "The comparison is old and partly supported. Memory research backs the idea of chewing, since deeper processing leads to better retention, and everyday language already treats ideas as food. Analogy research warns that the comparison helps only when relations carry over, so the best candidates for cognitive enzymes are processes that break material into parts, connect it to what is known, and discard what is not needed.",

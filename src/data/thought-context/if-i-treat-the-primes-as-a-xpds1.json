@@ -6,7 +6,7 @@
    "year": 1737,
    "url": "https://en.wikipedia.org/wiki/Euler_product",
    "inner": "ζ(s) = Σₙ 1/nˢ = Πₚ 1/(1 − p⁻ˢ)\nexpand Πₚ (1 + p⁻ˢ + p⁻²ˢ + …): pick one exponent per prime ⇒ every n appears once",
-   "says": "My product is the note's representation in disguise. Expanding the product over primes means choosing one exponent for each prime, and every whole number appears exactly once, built from its exponent list. That is how the coordinates of 1700 connect to the zeta function Riemann later studied."
+   "says": "My product is the note's representation in disguise. Expanding the product over primes means choosing one exponent for each prime, and every whole number appears exactly once, built from its exponent list. That is how the coordinates of 1700 connect to the zeta function Riemann later studied. It is like a menu where you choose how many plates of each dish to order: every possible order appears exactly once in the list of all choices."
   },
   {
    "work": "Fundamental theorem of arithmetic",
@@ -14,7 +14,7 @@
    "year": 1801,
    "url": "https://en.wikipedia.org/wiki/Fundamental_theorem_of_arithmetic",
    "inner": "n = Πₚ p^(eₚ(n)), in exactly one way\n1700 = 2²·3⁰·5²·7⁰·11⁰·13⁰·17¹  →  (2, 0, 2, 0, 0, 0, 1)\ne(m·n) = e(m) + e(n)",
-   "says": "Euler used unique factorisation; I gave its first complete proof. Every whole number above 1 factors into primes in exactly one way, so the exponent list for 1700, (2, 0, 2, 0, 0, 0, 1), is well defined, and multiplying two numbers is just adding their lists. The primes really are the positions of a coordinate system, one with infinitely many axes."
+   "says": "Euler used unique factorisation; I gave its first complete proof. Every whole number above 1 factors into primes in exactly one way, so the exponent list for 1700, (2, 0, 2, 0, 0, 0, 1), is well defined, and multiplying two numbers is just adding their lists. The primes really are the positions of a coordinate system, one with infinitely many axes. It is like a recipe written as amounts of each ingredient, 2 cups of this and none of that, so combining two recipes means adding the amounts."
   },
   {
    "work": "On the Number of Primes Less Than a Given Magnitude",
@@ -22,7 +22,7 @@
    "year": 1859,
    "url": "https://en.wikipedia.org/wiki/Riemann_hypothesis",
    "inner": "ζ(ρ) = 0 with ρ nontrivial  ⇒  Re(ρ) = 1/2   (the hypothesis)\n⇔  π(x) = Li(x) + O(√x · log x)",
-   "says": "I linked the zeros of Euler's function to how the primes are spread out. My hypothesis, that all nontrivial zeros lie on one line, is equivalent to the prime count up to x staying within about √x of its smooth estimate. So it speaks about the positions of this representation, how regularly the primes are spaced, and says nothing about the exponents of one number such as 1700."
+   "says": "I linked the zeros of Euler's function to how the primes are spread out. My hypothesis, that all nontrivial zeros lie on one line, is equivalent to the prime count up to x staying within about √x of its smooth estimate. So it speaks about the positions of this representation, how regularly the primes are spaced, and says nothing about the exponents of one number such as 1700. It is like studying how evenly bus stops are spaced along a road, which tells you nothing about who gets off at any one stop."
   },
   {
    "work": "Liouville function",

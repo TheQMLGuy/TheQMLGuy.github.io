@@ -11,22 +11,25 @@
    "work": "Responsibility and the Limits of Evil",
    "by": "Gary Watson",
    "year": 1987,
+   "url": "https://doi.org/10.1017/CBO9780511625411.011",
    "inner": "blame(act) given cruel act  →  high\nblame(act) given cruel act + abusive childhood  →  lower, not zero",
-   "says": "Aristotle is confident; I study the case where that confidence wavers. I examined a murderer who suffered severe abuse as a child and showed how learning his history softens our blame without erasing it. Both reactions are reasonable, which is the very tension the note feels."
+   "says": "Aristotle is confident; I study the case where that confidence wavers. I examined a murderer who suffered severe abuse as a child and showed how learning his history softens our blame without erasing it. Both reactions are reasonable, which is the very tension the note feels. It is like learning that a rude bus conductor has worked three double shifts: you still mind the rudeness, but less."
   },
   {
    "work": "The Impossibility of Moral Responsibility",
    "by": "Galen Strawson",
    "year": 1994,
+   "url": "https://en.wikipedia.org/wiki/Galen_Strawson",
    "inner": "P1: you act as you do because of how you are\nP2: to be ultimately responsible for the act, you must be responsible for how you are\nP3: to have made how you are, you needed a prior how you are … (regress)\n∴ no one is ultimately responsible",
-   "says": "Watson leaves blame softened; I argue it cannot be ultimate at all. You act from who you are, and who you are comes from genes and upbringing you did not choose, and any choice to change yourself came from an earlier self you also did not choose. This is the strongest version of the note's it traces back to childhood side, and I directly disagree with Aristotle."
+   "says": "Watson leaves blame softened; I argue it cannot be ultimate at all. You act from who you are, and who you are comes from genes and upbringing you did not choose, and any choice to change yourself came from an earlier self you also did not choose. This is the strongest version of the note's it traces back to childhood side, and I directly disagree with Aristotle. It is like a plant that grew from a seed and soil it never chose: you can say it grew crooked, but not that it deserves to be crooked."
   },
   {
    "work": "Adverse Childhood Experiences (ACE) Study",
    "by": "Vincent Felitti, Robert Anda et al.",
    "year": 1998,
+   "url": "https://en.wikipedia.org/wiki/Adverse_Childhood_Experiences_Study",
    "inner": "ACE score ↑  ⇒  risk of later harm ↑\n≥ 4 categories vs 0:  4 to 12 times the risk of alcoholism, drug abuse, depression, suicide attempt",
-   "says": "The philosophers argue; we counted. Adults who suffered more kinds of childhood adversity had much higher rates of later health and behaviour problems. So childhood does shape the adult, as the note says, but as raised risk, not destiny: many people with hard childhoods do well."
+   "says": "The philosophers argue; we counted. Adults who suffered more kinds of childhood adversity had much higher rates of later health and behaviour problems. So childhood does shape the adult, as the note says, but as raised risk, not destiny: many people with hard childhoods do well. It is like smoking and lung disease: a heavy smoker is far more likely to fall ill, yet many never do."
   }
  ],
  "ideas": "Philosophers disagree: Aristotle holds adults responsible for the habits they built, Galen Strawson argues ultimate responsibility is impossible because no one created their starting self, and Watson shows both pulls are real in hard cases. The ACE research confirms childhood strongly shapes adult behaviour as a matter of probability. A common middle view separates explaining a mistake, where childhood matters a lot, from being answerable for it now and for changing the habit.",

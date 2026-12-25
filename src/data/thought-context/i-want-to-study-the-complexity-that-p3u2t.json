@@ -6,7 +6,7 @@
    "year": 1829,
    "url": "https://en.wikipedia.org/wiki/Non-Euclidean_geometry",
    "inner": "replace Euclid's 5th postulate by:\nthrough P not on ℓ there are ≥ 2 lines not meeting ℓ\n⇒ every triangle has angle sum < 180°",
-   "says": "We did the note's experiment with a single axiom. We swapped Euclid's parallel postulate for its opposite and, instead of a contradiction, a whole consistent geometry grew, with triangles whose angles sum to less than 180 degrees. Change one rule and you get a different but coherent world."
+   "says": "We did the note's experiment with a single axiom. We swapped Euclid's parallel postulate for its opposite and, instead of a contradiction, a whole consistent geometry grew, with triangles whose angles sum to less than 180 degrees. Change one rule and you get a different but coherent world. It is like changing one rule in a family board game, say you may move backward: the game does not break, it becomes a new game that still works."
   },
   {
    "work": "On Formally Undecidable Propositions (incompleteness theorems)",
@@ -14,7 +14,7 @@
    "year": 1931,
    "url": "https://en.wikipedia.org/wiki/Gödel's_incompleteness_theorems",
    "inner": "T consistent, effectively listed, contains arithmetic\n⇒ ∃G: T ⊬ G and T ⊬ ¬G;   T ⊬ Con(T)\nexplosion: P ∧ ¬P ⊢ Q for every Q",
-   "says": "Lobachevsky and Bolyai, you were lucky your new world was consistent, and nobody could prove that from inside it. Any consistent system strong enough for arithmetic has true statements it cannot prove, and it cannot prove its own consistency. For random axioms this is a warning: a hidden contradiction lets every statement follow, and the world collapses into triviality."
+   "says": "Lobachevsky and Bolyai, you were lucky your new world was consistent, and nobody could prove that from inside it. Any consistent system strong enough for arithmetic has true statements it cannot prove, and it cannot prove its own consistency. For random axioms this is a warning: a hidden contradiction lets every statement follow, and the world collapses into triviality. It is like two house rules that contradict each other: once both apply, any argument at dinner can be won, and the rules stop meaning anything."
   },
   {
    "work": "Conway's Game of Life",
@@ -22,7 +22,7 @@
    "year": 1970,
    "url": "https://en.wikipedia.org/wiki/Conway's_Game_of_Life",
    "inner": "alive(next) = (n = 3) ∨ (alive(now) ∧ n = 2)\nn = live neighbours of a cell",
-   "says": "Gödel, your warning is about collapse; I show the other extreme. One tiny rule on a grid produces gliders, self-copying patterns and even universal computers. Rich complexity really can grow from almost nothing, which is the hope behind the note."
+   "says": "Gödel, your warning is about collapse; I show the other extreme. One tiny rule on a grid produces gliders, self-copying patterns and even universal computers. Rich complexity really can grow from almost nothing, which is the hope behind the note. It is like a stadium crowd following one rule, stand up when your neighbour does: from that alone, waves ripple all the way around."
   },
   {
    "work": "AM (Automated Mathematician)",
@@ -30,7 +30,7 @@
    "year": 1976,
    "url": "https://en.wikipedia.org/wiki/Automated_Mathematician",
    "inner": "loop:\n  task = argmax interestingness(agenda)\n  apply heuristics(task) → new concepts, conjectures\n  agenda += new tasks",
-   "says": "Conway, you watched your world unfold; I tried to explore one on purpose. My program started from basic set ideas and used rules about what is interesting to invent new concepts, rediscovering numbers and primes. What I learned matters for the note: the consequences of axioms are endless, so exploring them needs a sense of what is worth pursuing, not just logic."
+   "says": "Conway, you watched your world unfold; I tried to explore one on purpose. My program started from basic set ideas and used rules about what is interesting to invent new concepts, rediscovering numbers and primes. What I learned matters for the note: the consequences of axioms are endless, so exploring them needs a sense of what is worth pursuing, not just logic. It is like a child let loose in a toy shop: without a sense of what is fun, they would pick up every box forever."
   }
  ],
  "ideas": "Small rule sets can generate large, surprising worlds, and changing one rule can produce a different but coherent world. Random axioms, though, often contradict each other or produce trivial results, and consistency usually cannot be proven from inside the system. An exploration of axioms therefore needs two things beyond logic: a check for contradiction and a sense of what is interesting.",

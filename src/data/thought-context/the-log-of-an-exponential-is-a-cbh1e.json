@@ -1,38 +1,38 @@
 {
-  "previous": [
-    {
-      "work": "Mirifici Logarithmorum Canonis Descriptio",
-      "by": "John Napier",
-      "year": 1614,
-      "url": "https://en.wikipedia.org/wiki/Logarithm",
-      "inner": "log(a·b) = log a + log b\ny = a·e^(bx)  ⇒  ln y = ln a + b·x",
-      "says": "I invented logarithms to turn multiplication into addition and spare astronomers their arithmetic. That is why exponential growth becomes a straight line under the log: repeated multiplying becomes repeated adding, with the slope as the growth rate and the intercept as the starting size."
-    },
-    {
-      "work": "Logarithmic spiral (spira mirabilis)",
-      "by": "Jacob Bernoulli",
-      "year": 1692,
-      "url": "https://en.wikipedia.org/wiki/Logarithmic_spiral",
-      "inner": "r = a·e^(kθ)   ⇔   ln r = ln a + k·θ\n(a straight line in the (θ, ln r) plane)",
-      "says": "Napier, your logarithm already hides my favourite curve. My spiral keeps the same shape as it grows, because its radius multiplies by the same factor for each turn of angle, so log of radius against angle is a straight line. The note's straight line, read with an angle in it, is my spiral."
-    },
-    {
-      "work": "Introductio in analysin infinitorum (Euler's formula)",
-      "by": "Leonhard Euler",
-      "year": 1748,
-      "url": "https://en.wikipedia.org/wiki/Euler%27s_formula",
-      "inner": "e^(iθ) = cos θ + i·sin θ\ne^((b + iω)t) = e^(bt)·e^(iωt)   → Bernoulli's spiral\nvertical line in the log plane → circle;   horizontal line → ray",
-      "says": "Napier works with real numbers; the note wants to complexify, and I show what appears. An imaginary exponent means rotation, so a complex growth rate b + iω grows at rate b while turning at rate ω, and a straight line of the complex log plane is sent to Bernoulli's spiral; a vertical line becomes a circle and a horizontal line a ray, its extreme cases. The extra thing the complex line holds is spin."
-    },
-    {
-      "work": "Riemann surfaces (doctoral thesis)",
-      "by": "Bernhard Riemann",
-      "year": 1851,
-      "url": "https://en.wikipedia.org/wiki/Riemann_surface",
-      "inner": "e^(w + 2πi) = e^w\nlog z = ln|z| + i·(arg z + 2πk),   k ∈ ℤ",
-      "says": "Bernoulli's spirals hide a problem: the exponential repeats every 2πi, so each point has infinitely many logarithms. I gave the picture that tames this, a surface like an endless spiral staircase above the plane, on which the logarithm is single-valued again. Studying the exponential in depth, as the note wants, leads straight to such surfaces."
-    }
-  ],
-  "ideas": "Complexifying the log-linear picture is a well-trodden and rewarding path. Euler's formula makes a complex growth rate add rotation to growth, so straight lines in the complex log plane become logarithmic spirals, with circles and rays as the extreme cases. The exponential repeats every 2πi, which makes the logarithm many-valued, and Riemann surfaces were invented to handle that. The detailed study the note imagines exists in complex analysis, where the exponential's mapping of lines plays the role that focus and directrix play for conics.",
-  "turn": "Napier, Euler, Bernoulli and Riemann turn to Divyansh: what conic-like family does he expect among the curves the complex exponential draws?"
+ "previous": [
+  {
+   "work": "Mirifici Logarithmorum Canonis Descriptio",
+   "by": "John Napier",
+   "year": 1614,
+   "url": "https://en.wikipedia.org/wiki/Logarithm",
+   "inner": "log(a·b) = log a + log b\ny = a·e^(bx)  ⇒  ln y = ln a + b·x",
+   "says": "I invented logarithms to turn multiplication into addition and spare astronomers their arithmetic. That is why exponential growth becomes a straight line under the log: repeated multiplying becomes repeated adding, with the slope as the growth rate and the intercept as the starting size. It is like counting how many times a rumour has doubled instead of how many people have heard it: the doublings go up by one each day, a straight line."
+  },
+  {
+   "work": "Logarithmic spiral (spira mirabilis)",
+   "by": "Jacob Bernoulli",
+   "year": 1692,
+   "url": "https://en.wikipedia.org/wiki/Logarithmic_spiral",
+   "inner": "r = a·e^(kθ)   ⇔   ln r = ln a + k·θ\n(a straight line in the (θ, ln r) plane)",
+   "says": "Napier, your logarithm already hides my favourite curve. My spiral keeps the same shape as it grows, because its radius multiplies by the same factor for each turn of angle, so log of radius against angle is a straight line. The note's straight line, read with an angle in it, is my spiral. It is like the spiral on a snail shell, which keeps its shape as it grows."
+  },
+  {
+   "work": "Introductio in analysin infinitorum (Euler's formula)",
+   "by": "Leonhard Euler",
+   "year": 1748,
+   "url": "https://en.wikipedia.org/wiki/Euler%27s_formula",
+   "inner": "e^(iθ) = cos θ + i·sin θ\ne^((b + iω)t) = e^(bt)·e^(iωt)   → Bernoulli's spiral\nvertical line in the log plane → circle;   horizontal line → ray",
+   "says": "Napier works with real numbers; the note wants to complexify, and I show what appears. An imaginary exponent means rotation, so a complex growth rate b + iω grows at rate b while turning at rate ω, and a straight line of the complex log plane is sent to Bernoulli's spiral; a vertical line becomes a circle and a horizontal line a ray, its extreme cases. The extra thing the complex line holds is spin. It is like a bicycle wheel rolling forward while it spins: one number says how fast it moves ahead, another how fast it turns."
+  },
+  {
+   "work": "Riemann surfaces (doctoral thesis)",
+   "by": "Bernhard Riemann",
+   "year": 1851,
+   "url": "https://en.wikipedia.org/wiki/Riemann_surface",
+   "inner": "e^(w + 2πi) = e^w\nlog z = ln|z| + i·(arg z + 2πk),   k ∈ ℤ",
+   "says": "Bernoulli's spirals hide a problem: the exponential repeats every 2πi, so each point has infinitely many logarithms. I gave the picture that tames this, a surface like an endless spiral staircase above the plane, on which the logarithm is single-valued again. Studying the exponential in depth, as the note wants, leads straight to such surfaces."
+  }
+ ],
+ "ideas": "Complexifying the log-linear picture is a well-trodden and rewarding path. Euler's formula makes a complex growth rate add rotation to growth, so straight lines in the complex log plane become logarithmic spirals, with circles and rays as the extreme cases. The exponential repeats every 2πi, which makes the logarithm many-valued, and Riemann surfaces were invented to handle that. The detailed study the note imagines exists in complex analysis, where the exponential's mapping of lines plays the role that focus and directrix play for conics.",
+ "turn": "Napier, Euler, Bernoulli and Riemann turn to Divyansh: what conic-like family does he expect among the curves the complex exponential draws?"
 }

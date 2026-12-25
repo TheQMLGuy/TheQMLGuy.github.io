@@ -6,7 +6,7 @@
    "year": 1972,
    "url": "https://doi.org/10.1145/361598.361623",
    "inner": "module = one hidden design decision + a stable interface\nchange(decision)  ⇒  change(that one module only)",
-   "says": "I argued that a system should be split so each module hides one design decision behind an interface that rarely changes; then a change touches one place. Most prompts and contexts are a single undivided block, so changing one instruction can ripple through everything. That is exactly the kind of missing principle the note is after."
+   "says": "I argued that a system should be split so each module hides one design decision behind an interface that rarely changes; then a change touches one place. Most prompts and contexts are a single undivided block, so changing one instruction can ripple through everything. That is exactly the kind of missing principle the note is after. It is like a well-labelled kitchen where each drawer holds one kind of tool, so replacing the knives does not disturb the spoons."
   },
   {
    "work": "On the role of scientific thought (separation of concerns)",
@@ -14,7 +14,7 @@
    "year": 1974,
    "url": "https://en.wikipedia.org/wiki/Separation_of_concerns",
    "inner": "study correctness; then efficiency; then presentation, one concern at a time\ncontext = instructions | data | examples | memory, kept apart",
-   "says": "Parnas splits code; I split thinking. Deal with one concern at a time, correctness, then efficiency, then presentation, and do not tangle them. A context that mixes instructions, data, examples and memory in one stream breaks my rule."
+   "says": "Parnas splits code; I split thinking. Deal with one concern at a time, correctness, then efficiency, then presentation, and do not tangle them. A context that mixes instructions, data, examples and memory in one stream breaks my rule. It is like cooking one dish at a time on its own burner instead of throwing every ingredient into one pot."
   },
   {
    "work": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
@@ -22,7 +22,7 @@
    "year": 2020,
    "url": "https://arxiv.org/abs/2005.11401",
    "inner": "z = retrieve(query, index)      # top-k documents\nanswer = generate(query, z)",
-   "says": "Parnas and Dijkstra give principles; we built a system that treats the input as something assembled. A retriever fetches relevant documents at answer time and the model reads them along with the question. That is a founding case of context engineering: the context becomes the output of a pipeline, not only of careful wording."
+   "says": "Parnas and Dijkstra give principles; we built a system that treats the input as something assembled. A retriever fetches relevant documents at answer time and the model reads them along with the question. That is a founding case of context engineering: the context becomes the output of a pipeline, not only of careful wording. It is like a student who fetches the right pages from the library just before answering, instead of answering from memory alone."
   },
   {
    "work": "DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines",
@@ -30,7 +30,7 @@
    "year": 2023,
    "url": "https://arxiv.org/abs/2310.03714",
    "inner": "qa = dspy.ChainOfThought(question -> answer)\ncompiled = optimizer.compile(qa, metric, trainset)\n# prompts are written and tuned by the optimiser",
-   "says": "Lewis assembles context with a retriever; we bring in more of software engineering. In DSPy you declare modules by their inputs and outputs, and an optimiser writes and tunes the prompts against a metric. Modularity, abstraction and testing, which the note finds missing, are what we try to put back."
+   "says": "Lewis assembles context with a retriever; we bring in more of software engineering. In DSPy you declare modules by their inputs and outputs, and an optimiser writes and tunes the prompts against a metric. Modularity, abstraction and testing, which the note finds missing, are what we try to put back. It is like an assembly line where each station is defined by what it takes in and what it hands on, and a supervisor tunes every station against the finished product."
   }
  ],
  "ideas": "Context engineering, a term popular since 2025, generally means designing the whole input a model sees: instructions, retrieved documents, tools, memory and history, not just the wording of one prompt. Classic software principles such as modularity, information hiding and separation of concerns are largely absent from hand-written prompts. Retrieval systems and frameworks like DSPy are early attempts to bring those principles in, treating context as an engineered, testable pipeline.",

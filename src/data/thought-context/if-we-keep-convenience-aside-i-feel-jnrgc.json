@@ -5,7 +5,7 @@
    "by": "Athenian citizens, described in Aristotle's Constitution of the Athenians",
    "url": "https://en.wikipedia.org/wiki/Sortition",
    "inner": "jurors for today's court = random draw (kleroterion)\nwho judges is unknown until the morning ⇒ bribing in advance is impractical",
-   "says": "We filled our big juries and many offices by lot, using a stone allotment machine, partly so that nobody could know in advance whom to bribe or pressure. That is an old precedent for the student's instinct that randomness shields judgement. But note the difference: we randomised who judged, not where the case was heard."
+   "says": "We filled our big juries and many offices by lot, using a stone allotment machine, partly so that nobody could know in advance whom to bribe or pressure. That is an old precedent for the student's instinct that randomness shields judgement. But note the difference: we randomised who judged, not where the case was heard. It is like choosing the match referee by drawing a chit from a bowl just before the toss, so no team knows whom to lean on."
   },
   {
    "work": "Sixth Amendment to the United States Constitution (vicinage)",
@@ -13,7 +13,7 @@
    "year": 1791,
    "url": "https://en.wikipedia.org/wiki/Sixth_Amendment_to_the_United_States_Constitution",
    "inner": "venue = the state and district where the crime was committed\n(a protection for the accused)",
-   "says": "Athenians, we prized impartial juries too, but we came to the opposite view about place. Criminal trials must be held in the state and district of the crime, because we saw local trial as a protection for the accused: the community judges its own case, and the defendant stays near witnesses and support. To us, moving a trial far away was what a distant ruler did to an accused person."
+   "says": "Athenians, we prized impartial juries too, but we came to the opposite view about place. Criminal trials must be held in the state and district of the crime, because we saw local trial as a protection for the accused: the community judges its own case, and the defendant stays near witnesses and support. To us, moving a trial far away was what a distant ruler did to an accused person. It is like a neighbourhood dispute settled by local elders who know the place and the people, rather than by strangers in a distant city."
   },
   {
    "work": "The Design of Experiments",
@@ -21,14 +21,15 @@
    "year": 1935,
    "url": "https://en.wikipedia.org/wiki/The_Design_of_Experiments",
    "inner": "many units randomised: average hidden bias → 0\none unit, one draw: spread of possible outcomes stays large",
-   "says": "The student borrows my logic, so let me say where it holds. Random assignment balances out hidden factors nobody thought to control, and it neutralises unknown bias across many units. But my guarantee is about averages over many trials, while a single defendant gets one draw, which can land on a worse venue than the local one."
+   "says": "The student borrows my logic, so let me say where it holds. Random assignment balances out hidden factors nobody thought to control, and it neutralises unknown bias across many units. But my guarantee is about averages over many trials, while a single defendant gets one draw, which can land on a worse venue than the local one. It is like shuffling cards: over many deals the hands even out, but you can still get one bad hand tonight."
   },
   {
    "work": "Code of Criminal Procedure, Section 406 (transfer of cases)",
    "by": "Parliament of India",
    "year": 1973,
+   "url": "https://en.wikipedia.org/wiki/Code_of_Criminal_Procedure_(India)",
    "inner": "if a fair trial is unlikely in state A:\n    Supreme Court may transfer the case → state B   # case by case, on evidence",
-   "says": "Fisher, our law answers venue bias without a lottery. The Supreme Court can move a criminal case to another state when a fair trial is unlikely where it is, a power now carried into the Bharatiya Nagarik Suraksha Sanhita. So the student's concern is already recognised, but handled as a targeted fix on evidence rather than by moving every case at random."
+   "says": "Fisher, our law answers venue bias without a lottery. The Supreme Court can move a criminal case to another state when a fair trial is unlikely where it is, a power now carried into the Bharatiya Nagarik Suraksha Sanhita. So the student's concern is already recognised, but handled as a targeted fix on evidence rather than by moving every case at random. It is like a school moving one exam hall only when a complaint shows a problem there, instead of shuffling every student at random."
   }
  ],
  "ideas": "The characters offer support and resistance in roughly equal measure. Randomness has a long record of protecting decisions from influence, from Athenian juries to clinical trials, and many courts already assign judges at random to stop forum shopping. Against moving every trial, the law has long treated local trial as a right of the accused and already transfers biased cases on demand, so random venues would trade a targeted fix for a blanket one with real costs in travel, language and access to witnesses.",

@@ -1,38 +1,38 @@
 {
-  "previous": [
-    {
-      "work": "Virtual memory (the Atlas computer)",
-      "by": "Tom Kilburn and colleagues",
-      "year": 1962,
-      "url": "https://en.wikipedia.org/wiki/Virtual_memory",
-      "inner": "access(page):\n  if page ∉ core: evict(least useful page); load(page from drum)",
-      "says": "You have reinvented me, for language. My computer kept only the pages a program was using in fast core memory and moved the rest to a slow magnetic drum, fetching a page back the moment it was needed. Programs could act as if memory were huge while the fast part stayed small, which is your small model handling a long context."
-    },
-    {
-      "work": "Memorizing Transformers",
-      "by": "Yuhuai Wu, Markus Rabe, DeLesley Hutchins, Christian Szegedy",
-      "year": 2022,
-      "url": "https://arxiv.org/abs/2203.08913",
-      "inner": "out = gate · local_attention(recent tokens)\n    + (1 − gate) · kNN_attention(query, stored past (key, value))",
-      "says": "Atlas fetches pages when they are touched; I fetch them by meaning. I store past keys and values in an external memory and let attention retrieve only the closest matches to the current query, while a normal local window keeps nearby text in order. That window is one answer to the note's worry: the what comes from memory, the flow from the window."
-    },
-    {
-      "work": "MemGPT: Towards LLMs as Operating Systems",
-      "by": "Charles Packer and colleagues",
-      "year": 2023,
-      "url": "https://arxiv.org/abs/2310.08560",
-      "inner": "context window = main memory;   external store = disk\nmodel calls: archival_search(q), core_memory_append(x)",
-      "says": "Memorizing Transformers retrieve automatically; I let the model manage its own paging, like an operating system, deciding through function calls what to move in and out. I show a small window can handle a long history, and also a cost the note should plan for: deciding what to fetch becomes a hard task of its own."
-    },
-    {
-      "work": "RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval",
-      "by": "Parth Sarthi and colleagues",
-      "year": 2024,
-      "url": "https://arxiv.org/abs/2401.18059",
-      "inner": "leaves = chunks\nparent = summarise(cluster(children))\nretrieve across all levels of the tree",
-      "says": "MemGPT, the note's catch is that fetched chunks keep facts but lose how the argument flowed, like a contract's clauses that point at one another. I build a tree of summaries over the chunks, so retrieval can return a high-level summary along with fine detail. The upper levels keep part of the structure that single chunks lose."
-    }
-  ],
-  "ideas": "Paging context in and out by relevance is well established, from operating-system virtual memory to retrieval inside transformers and model-managed memory. The weakness the note spots is real: chunks fetched by similarity keep facts but lose order and the links between them. The main fixes are keeping a recent window in order, retrieving neighbouring chunks together, and storing summaries at several levels so a long document's structure survives retrieval.",
-  "turn": "Atlas, Memorizing Transformers, MemGPT and RAPTOR turn to Divyansh: how would his modules remember that clause 7 only makes sense after clause 3?"
+ "previous": [
+  {
+   "work": "Virtual memory (the Atlas computer)",
+   "by": "Tom Kilburn and colleagues",
+   "year": 1962,
+   "url": "https://en.wikipedia.org/wiki/Virtual_memory",
+   "inner": "access(page):\n  if page ∉ core: evict(least useful page); load(page from drum)",
+   "says": "You have reinvented me, for language. My computer kept only the pages a program was using in fast core memory and moved the rest to a slow magnetic drum, fetching a page back the moment it was needed. Programs could act as if memory were huge while the fast part stayed small, which is your small model handling a long context. It is like a small desk and a big cupboard: you keep only the files you are using on the desk and fetch another the moment you need it."
+  },
+  {
+   "work": "Memorizing Transformers",
+   "by": "Yuhuai Wu, Markus Rabe, DeLesley Hutchins, Christian Szegedy",
+   "year": 2022,
+   "url": "https://arxiv.org/abs/2203.08913",
+   "inner": "out = gate · local_attention(recent tokens)\n    + (1 − gate) · kNN_attention(query, stored past (key, value))",
+   "says": "Atlas fetches pages when they are touched; I fetch them by meaning. I store past keys and values in an external memory and let attention retrieve only the closest matches to the current query, while a normal local window keeps nearby text in order. That window is one answer to the note's worry: the what comes from memory, the flow from the window. It is like a librarian who fetches books by topic, while the notebook open on your desk keeps the page you were just writing."
+  },
+  {
+   "work": "MemGPT: Towards LLMs as Operating Systems",
+   "by": "Charles Packer and colleagues",
+   "year": 2023,
+   "url": "https://arxiv.org/abs/2310.08560",
+   "inner": "context window = main memory;   external store = disk\nmodel calls: archival_search(q), core_memory_append(x)",
+   "says": "Memorizing Transformers retrieve automatically; I let the model manage its own paging, like an operating system, deciding through function calls what to move in and out. I show a small window can handle a long history, and also a cost the note should plan for: deciding what to fetch becomes a hard task of its own. It is like packing your own school bag each morning: a small bag can serve a long day, but deciding what to pack becomes a job of its own."
+  },
+  {
+   "work": "RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval",
+   "by": "Parth Sarthi and colleagues",
+   "year": 2024,
+   "url": "https://arxiv.org/abs/2401.18059",
+   "inner": "leaves = chunks\nparent = summarise(cluster(children))\nretrieve across all levels of the tree",
+   "says": "MemGPT, the note's catch is that fetched chunks keep facts but lose how the argument flowed, like a contract's clauses that point at one another. I build a tree of summaries over the chunks, so retrieval can return a high-level summary along with fine detail. The upper levels keep part of the structure that single chunks lose. It is like a book with chapter summaries and a contents page: you can grab one paragraph and still see where it sits in the story."
+  }
+ ],
+ "ideas": "Paging context in and out by relevance is well established, from operating-system virtual memory to retrieval inside transformers and model-managed memory. The weakness the note spots is real: chunks fetched by similarity keep facts but lose order and the links between them. The main fixes are keeping a recent window in order, retrieving neighbouring chunks together, and storing summaries at several levels so a long document's structure survives retrieval.",
+ "turn": "Atlas, Memorizing Transformers, MemGPT and RAPTOR turn to Divyansh: how would his modules remember that clause 7 only makes sense after clause 3?"
 }

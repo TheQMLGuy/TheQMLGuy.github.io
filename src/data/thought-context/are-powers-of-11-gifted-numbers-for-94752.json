@@ -6,7 +6,7 @@
    "year": 1654,
    "url": "https://en.wikipedia.org/wiki/Pascal%27s_triangle",
    "inner": "11ⁿ = (10 + 1)ⁿ = Σₖ C(n,k)·10ᵏ\nn = 4:  1 4 6 4 1      → 14641  ✓\nn = 5:  1 5 10 10 5 1  → carries → 161051  ✗",
-   "says": "My triangle is the real object here; the powers of 11 only spell it out while every entry is a single digit. From the fifth row on, entries reach 10, the digits carry, and 161051 no longer shows the row 1-5-10-10-5-1. So if Divyansh builds networks from these shapes, he should use my binomial coefficients, not the digits of 11ⁿ."
+   "says": "My triangle is the real object here; the powers of 11 only spell it out while every entry is a single digit. From the fifth row on, entries reach 10, the digits carry, and 161051 no longer shows the row 1-5-10-10-5-1. So if Divyansh builds networks from these shapes, he should use my binomial coefficients, not the digits of 11ⁿ. It is like the odometer in a car: once a wheel passes 9 it rolls over into the next one, and you can no longer read the separate counts."
   },
   {
    "work": "Approximation by Superpositions of a Sigmoidal Function (universal approximation theorem)",
@@ -14,7 +14,7 @@
    "year": 1989,
    "url": "https://en.wikipedia.org/wiki/Universal_approximation_theorem",
    "inner": "for any continuous f on [a, b] and any ε > 0, there exist N, wᵢ, bᵢ, αᵢ with\n|f(x) − Σᵢ₌₁ᴺ αᵢ·σ(wᵢx + bᵢ)| < ε\nN depends on f and ε; it is not fixed in advance",
-   "says": "Pascal hands over widths like 1-2-1; my theorem says what widths can do. One hidden layer can get as close as you like to any continuous curve on a bounded stretch, but only if it may use as many units as the curve and the accuracy demand. Two sigmoid units can roughly follow one hump of a sine wave, not the whole wave and not perfectly, while a single unit whose activation is sin itself traces it exactly, so the activation matters more than the shape."
+   "says": "Pascal hands over widths like 1-2-1; my theorem says what widths can do. One hidden layer can get as close as you like to any continuous curve on a bounded stretch, but only if it may use as many units as the curve and the accuracy demand. Two sigmoid units can roughly follow one hump of a sine wave, not the whole wave and not perfectly, while a single unit whose activation is sin itself traces it exactly, so the activation matters more than the shape. It is like building a curve out of Lego bricks: with enough bricks you can follow any shape closely, but two bricks only make a rough bump."
   },
   {
    "work": "On the Number of Linear Regions of Deep Neural Networks",
@@ -22,7 +22,7 @@
    "year": 2014,
    "url": "https://arxiv.org/abs/1402.1869",
    "inner": "one layer, n units, d inputs:  regions ≤ Σₖ₌₀ᵈ C(n, k)\ndeep ReLU net with L layers:  regions grow exponentially in L",
-   "says": "I can offer the bridge the note hopes for, though not where Pascal's digits point. The number of straight pieces a ReLU network can cut its input into is counted with sums of binomial coefficients, the very entries of Pascal's triangle, and that count grows exponentially with depth. So combinatorics does describe architecture, but as a count of what a network can represent, not as a recipe for layer widths."
+   "says": "I can offer the bridge the note hopes for, though not where Pascal's digits point. The number of straight pieces a ReLU network can cut its input into is counted with sums of binomial coefficients, the very entries of Pascal's triangle, and that count grows exponentially with depth. So combinatorics does describe architecture, but as a count of what a network can represent, not as a recipe for layer widths. It is like folding a sheet of paper again and again: each fold doubles the number of creased sections, so depth multiplies the pieces."
   },
   {
    "work": "Scaling Laws for Neural Language Models",
@@ -30,7 +30,7 @@
    "year": 2020,
    "url": "https://arxiv.org/abs/2001.08361",
    "inner": "L(N) ≈ (N_c / N)^0.076\nloss depends mostly on N (parameters), D (data), C (compute)\ndepth-to-width ratio: changes loss by only a few percent over a wide range",
-   "says": "I add an empirical warning to Montúfar's counting. Across models spanning many orders of size, quality depended mainly on total parameters, data and compute, and only weakly on how the parameters were arranged into depth and width. That makes it unlikely that any particular width sequence, Pascal's or another, is special by itself, so the test the note plans is exactly the right next step."
+   "says": "I add an empirical warning to Montúfar's counting. Across models spanning many orders of size, quality depended mainly on total parameters, data and compute, and only weakly on how the parameters were arranged into depth and width. That makes it unlikely that any particular width sequence, Pascal's or another, is special by itself, so the test the note plans is exactly the right next step. It is like cooking for a wedding: how much food you get depends on how much rice and dal you buy, far more than on how you stack the pots."
   }
  ],
  "ideas": "The 11ⁿ pattern is really Pascal's triangle and breaks at the fifth power because of carrying. Small fixed shapes like 1-2-1 can only approximate a sine wave, and the activation can matter more than the widths. Combinatorics does enter architecture theory, through counting the regions a network can carve, which looks like a more promising place to find structure than the widths themselves.",

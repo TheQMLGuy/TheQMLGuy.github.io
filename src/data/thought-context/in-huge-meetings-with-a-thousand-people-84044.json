@@ -1,38 +1,38 @@
 {
-  "previous": [
-    {
-      "work": "A Simplest Systematics for the Organization of Turn-Taking for Conversation",
-      "by": "Harvey Sacks, Emanuel Schegloff, Gail Jefferson",
-      "year": 1974,
-      "url": "https://en.wikipedia.org/wiki/Turn-taking",
-      "inner": "speaker change at a possible completion point\nminimise gap,  minimise overlap",
-      "says": "We transcribed ordinary talk and found it runs on finely timed turn-taking: speakers change where a sentence could end, with as little gap and overlap as possible. A one- or two-second delay breaks that machinery for anyone trying to reply or interrupt, which is exactly the note's worry about sudden pivots."
-    },
-    {
-      "work": "ITU-T Recommendation G.114 (one-way transmission time)",
-      "by": "International Telecommunication Union",
-      "year": 2003,
-      "url": "https://www.itu.int/rec/T-REC-G.114",
-      "inner": "one-way delay ≤ 150 ms → fine for most uses\n150–400 ms → acceptable with care\n> 400 ms → unacceptable for general planning",
-      "says": "Sacks and his colleagues found the timing; I turned it into an engineering limit. Telephone networks should keep one-way delay under about 150 milliseconds for most uses, and past 400 milliseconds it is unacceptable for general network planning. A deliberate 1000 to 2000 milliseconds is far beyond my line for two-way talk."
-    },
-    {
-      "work": "Broadcast delay",
-      "by": "Radio and television broadcasters",
-      "year": null,
-      "url": "https://en.wikipedia.org/wiki/Broadcast_delay",
-      "inner": "on_air(t) = live(t − 7 s)\nif harmful(live(t)): cut it before it airs",
-      "says": "Both of you are right about conversation, but I have used the note's exact trick for decades. Live radio and TV run a few seconds behind so an operator can cut offensive words before they air. It works because my audience listens and does not answer back in real time, which is the shape of a meeting where one person speaks and a thousand listen."
-    },
-    {
-      "work": "The Risk of Racial Bias in Hate Speech Detection",
-      "by": "Maarten Sap, Dallas Card, Saadia Gabriel, Yejin Choi, Noah A. Smith",
-      "year": 2019,
-      "url": null,
-      "inner": "P(flagged | harmless, African American English) > P(flagged | harmless, other dialects)",
-      "says": "The broadcaster has a human with a finger on the button; the note wants a model. We found automatic toxicity detectors flag harmless posts written in African American English as offensive far more often than others. A filter on live speech would inherit errors like these and silence some speakers unfairly, so it needs a human check or a way to appeal."
-    }
-  ],
-  "ideas": "Broadcasters have used short delays for decades to filter live speech, so the core idea is proven when the audience mostly listens. Conversation research and telephone standards show that even a fraction of a second disrupts back-and-forth talk, so a buffer suits one speaker addressing many, not quick exchanges. Automatic speech filters also make biased mistakes, which is why a human check or an appeal path usually sits beside them.",
-  "turn": "Sacks, the ITU, the broadcasters and Sap turn to Divyansh: is his thousand-person meeting a conversation or a broadcast, and should the delay treat both the same?"
+ "previous": [
+  {
+   "work": "A Simplest Systematics for the Organization of Turn-Taking for Conversation",
+   "by": "Harvey Sacks, Emanuel Schegloff, Gail Jefferson",
+   "year": 1974,
+   "url": "https://en.wikipedia.org/wiki/Turn-taking",
+   "inner": "speaker change at a possible completion point\nminimise gap,  minimise overlap",
+   "says": "We transcribed ordinary talk and found it runs on finely timed turn-taking: speakers change where a sentence could end, with as little gap and overlap as possible. A one- or two-second delay breaks that machinery for anyone trying to reply or interrupt, which is exactly the note's worry about sudden pivots. It is like a phone call on a bad line, where both people keep starting to talk at the same moment."
+  },
+  {
+   "work": "ITU-T Recommendation G.114 (one-way transmission time)",
+   "by": "International Telecommunication Union",
+   "year": 2003,
+   "url": "https://www.itu.int/rec/T-REC-G.114",
+   "inner": "one-way delay ≤ 150 ms → fine for most uses\n150–400 ms → acceptable with care\n> 400 ms → unacceptable for general planning",
+   "says": "Sacks and his colleagues found the timing; I turned it into an engineering limit. Telephone networks should keep one-way delay under about 150 milliseconds for most uses, and past 400 milliseconds it is unacceptable for general network planning. A deliberate 1000 to 2000 milliseconds is far beyond my line for two-way talk. It is like a video call to a relative abroad: past a certain lag you both keep saying sorry, you go ahead."
+  },
+  {
+   "work": "Broadcast delay",
+   "by": "Radio and television broadcasters",
+   "year": null,
+   "url": "https://en.wikipedia.org/wiki/Broadcast_delay",
+   "inner": "on_air(t) = live(t − 7 s)\nif harmful(live(t)): cut it before it airs",
+   "says": "Both of you are right about conversation, but I have used the note's exact trick for decades. Live radio and TV run a few seconds behind so an operator can cut offensive words before they air. It works because my audience listens and does not answer back in real time, which is the shape of a meeting where one person speaks and a thousand listen. It is like a cricket match on TV running a few seconds behind the stadium, which nobody at home minds because they are only watching."
+  },
+  {
+   "work": "The Risk of Racial Bias in Hate Speech Detection",
+   "by": "Maarten Sap, Dallas Card, Saadia Gabriel, Yejin Choi, Noah A. Smith",
+   "year": 2019,
+   "url": "https://aclanthology.org/P19-1163/",
+   "inner": "P(flagged | harmless, African American English) > P(flagged | harmless, other dialects)",
+   "says": "The broadcaster has a human with a finger on the button; the note wants a model. We found automatic toxicity detectors flag harmless posts written in African American English as offensive far more often than others. A filter on live speech would inherit errors like these and silence some speakers unfairly, so it needs a human check or a way to appeal. It is like a strict school prefect who hears the slang of one neighbourhood as rudeness and keeps punishing those children for ordinary talk."
+  }
+ ],
+ "ideas": "Broadcasters have used short delays for decades to filter live speech, so the core idea is proven when the audience mostly listens. Conversation research and telephone standards show that even a fraction of a second disrupts back-and-forth talk, so a buffer suits one speaker addressing many, not quick exchanges. Automatic speech filters also make biased mistakes, which is why a human check or an appeal path usually sits beside them.",
+ "turn": "Sacks, the ITU, the broadcasters and Sap turn to Divyansh: is his thousand-person meeting a conversation or a broadcast, and should the delay treat both the same?"
 }

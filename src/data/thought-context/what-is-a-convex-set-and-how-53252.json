@@ -6,7 +6,7 @@
    "year": 1896,
    "url": "https://en.wikipedia.org/wiki/Convex_set",
    "inner": "C is convex  ⇔  for all x, y in C and all t in [0, 1]:  t·x + (1 − t)·y is in C",
-   "says": "I made convex bodies a central object of mathematics, and my definition is exactly the note's segment test: every point between two members must be a member. One small fix: a circle as a curve is not convex, because the segment between two points on it runs through the empty inside; the filled disc is."
+   "says": "I made convex bodies a central object of mathematics, and my definition is exactly the note's segment test: every point between two members must be a member. One small fix: a circle as a curve is not convex, because the segment between two points on it runs through the empty inside; the filled disc is. It is like a roti against a bangle: a straight line between two points of the roti stays on the roti, but on the bangle it cuts across the empty middle."
   },
   {
    "work": "Carathéodory's theorem",
@@ -28,7 +28,7 @@
    "work": "Convex Optimization",
    "by": "Stephen Boyd and Lieven Vandenberghe",
    "year": 2004,
-   "url": null,
+   "url": "https://web.stanford.edu/~boyd/cvxbook/",
    "inner": "f convex, x* a local minimum  ⇒  f(x*) ≤ f(y) for every y\nf strictly convex  ⇒  x* unique\nf(x) = max(|x| − 1, 0):  every x in [−1, 1] is a minimum",
    "says": "I confirm the note's reason convexity matters: for a convex function on a convex set, any local minimum is the global one, so rolling downhill can't trap you. One sharpening: the bottom need not be a single point. Unless the function is strictly convex, you may land in a flat valley of equally good points, as in our small example."
   }

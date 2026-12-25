@@ -6,7 +6,7 @@
    "year": 1963,
    "url": "https://plato.stanford.edu/entries/truthlikeness/",
    "inner": "Tt(A) = true consequences of A,  Tf(A) = false consequences of A\nA closer to truth than B ⇔ Tt(B) ⊆ Tt(A) and Tf(A) ⊆ Tf(B), one inclusion strict",
-   "says": "I proposed that one false theory can be closer to the truth than another, and called it truthlikeness. Newton's theory is false, yet surely nearer the truth than Kepler's. My first measure compared what each theory gets right and what it gets wrong, which is the student's question put as a definition."
+   "says": "I proposed that one false theory can be closer to the truth than another, and called it truthlikeness. Newton's theory is false, yet surely nearer the truth than Kepler's. My first measure compared what each theory gets right and what it gets wrong, which is the student's question put as a definition. It is like two wrong answers in a maths test, where 99 is still nearer to the right answer of 100 than 20 is."
   },
   {
    "work": "Fuzzy Sets",
@@ -14,14 +14,15 @@
    "year": 1965,
    "url": "https://en.wikipedia.org/wiki/Fuzzy_logic",
    "inner": "truth(this room is warm) = 0.7 ∈ [0, 1]\ntruth(not p) = 1 − truth(p);  truth(p and q) = min(truth(p), truth(q))",
-   "says": "Popper, I took a different road: I let truth values sit anywhere between 0 and 1, so a statement can be 0.7 true. But I should be honest with the student: my number measures vagueness, how well a fuzzy word fits, not how far a crisp false claim is from the truth. It shows truth need not be all-or-nothing, without yet answering his distance question."
+   "says": "Popper, I took a different road: I let truth values sit anywhere between 0 and 1, so a statement can be 0.7 true. But I should be honest with the student: my number measures vagueness, how well a fuzzy word fits, not how far a crisp false claim is from the truth. It shows truth need not be all-or-nothing, without yet answering his distance question. It is like calling a cup of tea warm: it can be fairly warm without being exactly hot or cold."
   },
   {
    "work": "Refutations of Popper's definition of verisimilitude",
    "by": "Pavel Tichý and David Miller (independently)",
    "year": 1974,
+   "url": "https://plato.stanford.edu/entries/truthlikeness/",
    "inner": "A false, so some f ∈ Tf(A).  If A gains a truth t ∉ Tt(B):\nt ∧ f ∈ Tf(A) but t ∧ f ∉ Tf(B)  ⇒  Tf(A) ⊄ Tf(B)\n⇒ no false theory is ever closer than another",
-   "says": "Popper, we each found that your definition collapses. Whenever a false theory gains an extra truth, gluing that truth to one of its falsehoods produces an extra falsehood too, so under your rule no false theory can ever beat another. The student's question is harder than it looks: simply counting true and false consequences does not give a usable distance."
+   "says": "Popper, we each found that your definition collapses. Whenever a false theory gains an extra truth, gluing that truth to one of its falsehoods produces an extra falsehood too, so under your rule no false theory can ever beat another. The student's question is harder than it looks: simply counting true and false consequences does not give a usable distance. It is like a shopkeeper counting every extra coin in the till as profit without noticing that each new coin came stuck to a fake note."
   },
   {
    "work": "Truthlikeness",
@@ -29,7 +30,7 @@
    "year": 1987,
    "url": "https://plato.stanford.edu/entries/truthlikeness/",
    "inner": "actual weather = (hot, rainy, windy) = (1, 1, 0)\nstatement S says        (1, 0, 1)\ndistance(S) = mismatches / 3 = 2/3",
-   "says": "Tichý and Miller, you showed counting consequences fails, so I measure likeness instead. I fix a set of basic facts, describe the world a statement claims and the actual world, and count how far apart they are, much like counting mismatched bits. That gives the student a real number for falsehood, with one honest cost: the distance depends on which basic facts I chose to describe the world with."
+   "says": "Tichý and Miller, you showed counting consequences fails, so I measure likeness instead. I fix a set of basic facts, describe the world a statement claims and the actual world, and count how far apart they are, much like counting mismatched bits. That gives the student a real number for falsehood, with one honest cost: the distance depends on which basic facts I chose to describe the world with. It is like comparing your answer sheet with the key and counting how many boxes differ."
   }
  ],
  "ideas": "The conversation says yes, falsehood can be given a distance, but not for free. Popper's first attempt failed for a technical reason, and the approaches that work fix a set of basic features and measure how far the world a statement describes is from the actual one. The cost is that the distance depends on the chosen description, so two ways of describing the same facts can give different distances.",

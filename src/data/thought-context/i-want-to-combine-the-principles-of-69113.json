@@ -14,7 +14,7 @@
    "year": 1977,
    "url": "https://en.wikipedia.org/wiki/A_Pattern_Language",
    "inner": "pattern = (context, problem, solution)\n#159  Light on Two Sides of Every Room",
-   "says": "Simon talks about modules; I wrote down the recurring solutions themselves. A pattern names a problem that keeps coming up in a context, and a solution that can be reused a million times without being done the same way twice. Software engineers already borrowed my idea as design patterns, so carrying architectural thinking into computing has precedent."
+   "says": "Simon talks about modules; I wrote down the recurring solutions themselves. A pattern names a problem that keeps coming up in a context, and a solution that can be reused a million times without being done the same way twice. Software engineers already borrowed my idea as design patterns, so carrying architectural thinking into computing has precedent. It is like the idea of a front porch: the same answer to a shared problem, yet no two porches are built alike."
   },
   {
    "work": "How Buildings Learn",

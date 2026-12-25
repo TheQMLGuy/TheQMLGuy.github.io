@@ -6,7 +6,7 @@
    "year": 1665,
    "url": "https://en.wikipedia.org/wiki/Binomial_theorem#Newton's_generalized_binomial_theorem",
    "inner": "C(n, k) = n(n−1)…(n−k+1)/k!   for any n\nC(−1, k) = (−1)ᵏ  ⇒  1/(1+x) = 1 − x + x² − x³ + …",
-   "says": "I let the n in n choose r be any number, including negative ones, and the student is right that negative n makes the signs alternate. But those are coefficients of a series, not probabilities. Where my negative coefficients do enter probability, in the negative binomial distribution, the alternating sign is cancelled by another factor of minus one, and every probability comes out positive."
+   "says": "I let the n in n choose r be any number, including negative ones, and the student is right that negative n makes the signs alternate. But those are coefficients of a series, not probabilities. Where my negative coefficients do enter probability, in the negative binomial distribution, the alternating sign is cancelled by another factor of minus one, and every probability comes out positive. It is like a shop bill with discounts written as minus signs: the lines alternate, but the total you pay is still positive."
   },
   {
    "work": "Born rule",
@@ -14,7 +14,7 @@
    "year": 1926,
    "url": "https://en.wikipedia.org/wiki/Born_rule",
    "inner": "P = ψ·ψ* = |ψ|² ≥ 0\nψ·(−ψ*) = −|ψ|²   — just P with its sign flipped\nψ = ψ₁ + ψ₂ ⇒ |ψ|² = |ψ₁|² + |ψ₂|² + 2·Re(ψ₁ψ₂*)   (last term can be negative)",
-   "says": "Newton, my quantum version is similar: the sign does work in the middle but not at the end. The probability is the amplitude times its conjugate, never negative, and multiplying by minus the conjugate only gives minus that probability, so it carries no new information. Where quantum theory really uses signs is in the amplitudes themselves: when two paths add, the cross term can be negative and cancel, which is interference."
+   "says": "Newton, my quantum version is similar: the sign does work in the middle but not at the end. The probability is the amplitude times its conjugate, never negative, and multiplying by minus the conjugate only gives minus that probability, so it carries no new information. Where quantum theory really uses signs is in the amplitudes themselves: when two paths add, the cross term can be negative and cancel, which is interference. It is like noise-cancelling headphones: two sounds added together can cancel to silence, which two heaps of anything could never do."
   },
   {
    "work": "On the quantum correction for thermodynamic equilibrium (Wigner function)",
@@ -22,7 +22,7 @@
    "year": 1932,
    "url": "https://en.wikipedia.org/wiki/Wigner_quasiprobability_distribution",
    "inner": "W(x, p) = (1/πħ) ∫ ψ*(x+y) ψ(x−y) e^(2ipy/ħ) dy\n∫ W(x, p) dp = |ψ(x)|² ≥ 0,  yet W(x, p) < 0 is allowed",
-   "says": "Born, I made a probability-like map over position and momentum together, and it can dip below zero in places. Those negative patches are a recognised sign of genuinely quantum behaviour such as interference, which supports the student's mention of me. But when you ask about anything you can actually measure, the negatives always wash out and the answer is non-negative."
+   "says": "Born, I made a probability-like map over position and momentum together, and it can dip below zero in places. Those negative patches are a recognised sign of genuinely quantum behaviour such as interference, which supports the student's mention of me. But when you ask about anything you can actually measure, the negatives always wash out and the answer is non-negative. It is like a heat map of a crowd with a few odd patches marked below zero, patches that vanish whenever you count the people in any room you can actually walk into."
   },
   {
    "work": "Foundations of the Theory of Probability",
@@ -30,7 +30,7 @@
    "year": 1933,
    "url": "https://en.wikipedia.org/wiki/Probability_axioms",
    "inner": "P(A) ≥ 0;  P(everything) = 1;  P(A ∪ B) = P(A) + P(B) if A, B disjoint\nsigned measure ν = ν⁺ − ν⁻   (two ordinary measures)",
-   "says": "Wigner, that is why I call your function a quasi-probability. My first axiom says every probability is at least zero, so a scale running from −1 to 1 is a different object, not an extension of mine. Mathematics already has that object, the signed measure, and it always splits into a positive part minus a negative part."
+   "says": "Wigner, that is why I call your function a quasi-probability. My first axiom says every probability is at least zero, so a scale running from −1 to 1 is a different object, not an extension of mine. Mathematics already has that object, the signed measure, and it always splits into a positive part minus a negative part. It is like a fuel gauge that runs from empty to full: a needle pointing below empty is not more fuel, it is a different instrument."
   },
   {
    "work": "Negative Probability",

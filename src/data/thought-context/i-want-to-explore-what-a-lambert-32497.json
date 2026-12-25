@@ -6,7 +6,7 @@
    "year": 1771,
    "url": "https://en.wikipedia.org/wiki/Lambert_series",
    "inner": "Σₙ a(n) · qⁿ / (1 − qⁿ) = Σₘ ( Σ_{d | m} a(d) ) · qᵐ\na(n) = 1:  Σ qⁿ/(1 − qⁿ) = q + 2q² + 2q³ + 3q⁴ + …  (number of divisors)",
-   "says": "My series is a sum of terms a(n) times qⁿ over one minus qⁿ. Expand each fraction and the coefficient of qᵐ turns out to be a sum of a(d) over the divisors d of m. So I am a machine that turns divisor sums into power series, which is why number theorists keep finding me."
+   "says": "My series is a sum of terms a(n) times qⁿ over one minus qⁿ. Expand each fraction and the coefficient of qᵐ turns out to be a sum of a(d) over the divisors d of m. So I am a machine that turns divisor sums into power series, which is why number theorists keep finding me. It is like a sorting rack at a post office that drops a copy of every number into the slot of each number it divides: what piles up in each slot is a divisor sum."
   },
   {
    "work": "Jacobi's four-square theorem",
@@ -14,7 +14,7 @@
    "year": 1834,
    "url": "https://en.wikipedia.org/wiki/Jacobi%27s_four-square_theorem",
    "inner": "θ(q)⁴ = 1 + 8 · Σ_{4 ∤ m} m · qᵐ / (1 − qᵐ)\nr₄(n) = 8 · Σ_{d | n, 4 ∤ d} d",
-   "says": "Lambert, I found you hiding inside a counting problem. The number of ways to write n as four squares is the coefficient in the fourth power of the theta function, and that power is exactly one of your series. Today we know this theta power is a modular form, so here the two topics are literally the same object seen two ways."
+   "says": "Lambert, I found you hiding inside a counting problem. The number of ways to write n as four squares is the coefficient in the fourth power of the theta function, and that power is exactly one of your series. Today we know this theta power is a modular form, so here the two topics are literally the same object seen two ways. It is like finding that the same recipe card is filed under two headings in the kitchen, one saying counting and the other saying symmetry."
   },
   {
    "work": "Eisenstein series",
@@ -22,14 +22,15 @@
    "year": 1847,
    "url": "https://en.wikipedia.org/wiki/Eisenstein_series",
    "inner": "E₄(q) = 1 + 240 · Σ σ₃(n) qⁿ = 1 + 240 · Σ n³ qⁿ / (1 − qⁿ)\nE₄(−1/τ) = τ⁴ · E₄(τ)   (the modular symmetry)",
-   "says": "Jacobi's example is not an accident; I am the general rule. I am the simplest modular forms, and my expansion is a constant plus a multiple of a Lambert series with a(n) equal to a power of n. That is the main bridge: the symmetry of a modular form and the divisor sums of a Lambert series are two descriptions of me."
+   "says": "Jacobi's example is not an accident; I am the general rule. I am the simplest modular forms, and my expansion is a constant plus a multiple of a Lambert series with a(n) equal to a power of n. That is the main bridge: the symmetry of a modular form and the divisor sums of a Lambert series are two descriptions of me. It is like the main road between two towns: almost every traveller between symmetry and divisor sums passes through me."
   },
   {
    "work": "On certain arithmetical functions",
    "by": "Srinivasa Ramanujan",
    "year": 1916,
+   "url": "https://en.wikipedia.org/wiki/Srinivasa_Ramanujan",
    "inner": "P = 1 − 24 Σ σ₁(n) qⁿ,  Q = E₄,  R = E₆\nq·dP/dq = (P² − Q)/12,  q·dQ/dq = (PQ − R)/3,  q·dR/dq = (PR − Q²)/2",
-   "says": "I wrote Eisenstein's series as Lambert series, called them P, Q and R, and found differential equations tying them together. From there came identities for divisor sums and for the tau function. Working with Lambert series let me prove facts about modular forms and arithmetic in one stroke."
+   "says": "I wrote Eisenstein's series as Lambert series, called them P, Q and R, and found differential equations tying them together. From there came identities for divisor sums and for the tau function. Working with Lambert series let me prove facts about modular forms and arithmetic in one stroke. It is like learning the three basic beats of a song and finding that every variation can be clapped out from them."
   }
  ],
  "ideas": "Lambert series turn sums over divisors into power series, and modular forms, functions with strong symmetry under a group of transformations, often have exactly such expansions. The central link is that Eisenstein series, the simplest modular forms, are a constant plus a Lambert series, and theta-function identities like Jacobi's four-square theorem come out the same way. A standard proof method follows: show two expressions are modular forms of the same type, then compare a few coefficients.",

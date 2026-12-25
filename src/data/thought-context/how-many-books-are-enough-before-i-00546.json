@@ -6,7 +6,7 @@
    "year": 1940,
    "url": "https://en.wikipedia.org/wiki/How_to_Read_a_Book",
    "inner": "P1: one book gives one author's framing of a subject.\nP2: gaps and biases in a framing show only against another framing.\n∴ the second book is worth reading mainly for contrast.",
-   "says": "My highest level of reading puts several books on one subject side by side to see where they agree and where they part. That backs the student's instinct about two or three books: the dinosaur book plus one more is valuable because the second shows what the first left out or framed differently. I give no magic number, but I am clear that one book alone is one voice."
+   "says": "My highest level of reading puts several books on one subject side by side to see where they agree and where they part. That backs the student's instinct about two or three books: the dinosaur book plus one more is valuable because the second shows what the first left out or framed differently. I give no magic number, but I am clear that one book alone is one voice. It is like asking two friends for directions: where they agree you can trust it, and where they differ you learn the route has a choice in it."
   },
   {
    "work": "Experiential Learning",
@@ -14,14 +14,15 @@
    "year": 1984,
    "url": "https://en.wikipedia.org/wiki/Experiential_learning",
    "inner": "experience → reflection → concept → experiment → experience → …\nreading ⊂ concept",
-   "says": "Adler, comparing books is good, but all of it happens in one step of my cycle, forming concepts. Learning closes only when experience, reflection and experiment come round too. So I would reframe the student's question: not how many books before swimming, but how soon the reading and the doing start to alternate."
+   "says": "Adler, comparing books is good, but all of it happens in one step of my cycle, forming concepts. Learning closes only when experience, reflection and experiment come round too. So I would reframe the student's question: not how many books before swimming, but how soon the reading and the doing start to alternate. It is like learning to cook: reading the recipe, cooking, tasting and adjusting go round and round, and the book alone never makes the dish."
   },
   {
    "work": "The role of deliberate practice in the acquisition of expert performance",
    "by": "K. Anders Ericsson, Ralf Th. Krampe and Clemens Tesch-Römer",
    "year": 1993,
+   "url": "https://en.wikipedia.org/wiki/K._Anders_Ericsson",
    "inner": "skill ↑ with hours of effortful practice just beyond current ability, with feedback\nskill ↛ hours of mere exposure",
-   "says": "Kolb, my studies put numbers behind your experiment step. Experts were made by long, effortful practice on tasks just beyond their current ability, with feedback, not by accumulated exposure. For operating systems, that means writing and debugging small pieces of a kernel or doing lab exercises is the step that turns book knowledge into skill."
+   "says": "Kolb, my studies put numbers behind your experiment step. Experts were made by long, effortful practice on tasks just beyond their current ability, with feedback, not by accumulated exposure. For operating systems, that means writing and debugging small pieces of a kernel or doing lab exercises is the step that turns book knowledge into skill. It is like cricket nets: the batter who faces balls a little faster than comfortable improves far more than one who only watches matches."
   },
   {
    "work": "Test-enhanced learning",
@@ -29,7 +30,7 @@
    "year": 2006,
    "url": "https://en.wikipedia.org/wiki/Testing_effect",
    "inner": "recall after one week: practised recalling  >  reread the same material",
-   "says": "Ericsson, I add a cheap kind of practice even before the lab. Students who practised recalling material remembered far more a week later than students who reread it. So the extra value of a third or fourth book is smaller than the value of testing yourself on, and using, what the first two taught."
+   "says": "Ericsson, I add a cheap kind of practice even before the lab. Students who practised recalling material remembered far more a week later than students who reread it. So the extra value of a third or fourth book is smaller than the value of testing yourself on, and using, what the first two taught. It is like learning a phone number: trying to dial it from memory fixes it far better than reading it off the screen again."
   }
  ],
  "ideas": "No fixed number of books comes out of the conversation, but the shape of the answer does. A second book is worth reading for contrast; beyond that, practice, self-testing and feedback add more than further reading. The shared advice is to interleave rather than finish preparing first: read enough to attempt something real, then return to the books with the questions the attempt raised.",

@@ -6,7 +6,7 @@
    "year": 1932,
    "url": "https://en.wikipedia.org/wiki/Likert_scale",
    "inner": "attitude score = response₁ + response₂ + … + response_k,   each response in {1, 2, 3, 4, 5}",
-   "says": "I introduced the five-option agree-disagree item, but I never meant one item to stand alone. My method sums many items about the same attitude, so the crudeness of each single answer gets averaged down. The note is right that one item is crude; I'd say that is exactly why I used many."
+   "says": "I introduced the five-option agree-disagree item, but I never meant one item to stand alone. My method sums many items about the same attitude, so the crudeness of each single answer gets averaged down. The note is right that one item is crude; I'd say that is exactly why I used many. It is like judging a restaurant from many reviews rather than one: each star rating is crude, but the average is useful."
   },
   {
    "work": "On the theory of scales of measurement",
@@ -14,23 +14,23 @@
    "year": 1946,
    "url": "https://en.wikipedia.org/wiki/Level_of_measurement",
    "inner": "nominal (= , ≠)  ⊂  ordinal (<)  ⊂  interval (equal steps)  ⊂  ratio (true zero)\nsingle five-point item: ordinal  ⇒  4 − 3 need not equal 2 − 1",
-   "says": "I sorted scales by what they allow. A single five-point item only tells you order, so the note is right: the gap from 3 to 4 is not a measured unit. Likert's sum is where the argument starts, because whether a total of ordinal items can be treated as having equal steps is exactly what people have fought over since."
+   "says": "I sorted scales by what they allow. A single five-point item only tells you order, so the note is right: the gap from 3 to 4 is not a measured unit. Likert's sum is where the argument starts, because whether a total of ordinal items can be treated as having equal steps is exactly what people have fought over since. It is like finishing places in a race: you know 3rd beat 4th, but not by how many seconds."
   },
   {
    "work": "Response strategies for coping with the cognitive demands of attitude measures in surveys",
    "by": "Jon Krosnick",
    "year": 1991,
-   "url": null,
+   "url": "https://doi.org/10.1002/acp.2350050305",
    "inner": "chance of satisficing ∝ task difficulty / (ability × motivation)\nsatisficing ⇒ midpoint, don't know, agree with everything",
-   "says": "I back the note's worry about the middle. When respondents are tired, unsure or unmotivated, they satisfice: they pick an easy answer instead of thinking, and the midpoint or a don't-know is a favourite hiding place. The scale's shape invites that behaviour, so good questionnaires are designed to discourage it."
+   "says": "I back the note's worry about the middle. When respondents are tired, unsure or unmotivated, they satisfice: they pick an easy answer instead of thinking, and the midpoint or a don't-know is a favourite hiding place. The scale's shape invites that behaviour, so good questionnaires are designed to discourage it. It is like a tired student at the end of a long exam ticking the middle option just to finish."
   },
   {
    "work": "Likert scales, levels of measurement and the laws of statistics",
    "by": "Geoff Norman",
    "year": 2010,
-   "url": null,
+   "url": "https://doi.org/10.1007/s10459-010-9222-y",
    "inner": "sum of many ordinal items → nearly continuous score\nsimulations: t-tests, ANOVA, Pearson r stay accurate despite unequal steps and skew",
-   "says": "I give the method its strongest defence, and it goes beyond direction alone. Stevens is right about one item, but summed scores behave well enough that the usual statistics give trustworthy answers, as simulations show. That said, the note's trust example points to a real issue none of my statistics fix: if the answer depends on the situation imagined, the question should name the situation."
+   "says": "I give the method its strongest defence, and it goes beyond direction alone. Stevens is right about one item, but summed scores behave well enough that the usual statistics give trustworthy answers, as simulations show. That said, the note's trust example points to a real issue none of my statistics fix: if the answer depends on the situation imagined, the question should name the situation. It is like estimating a grocery bill with every price rounded: each item is rough, but the total comes out close enough to plan with."
   }
  ],
  "ideas": "Research agrees that single five-point answers are ordered categories rather than true measurements, and that the midpoint attracts people avoiding effort. The method's defence is that many items are combined and that the resulting totals behave well enough statistically, which is more than showing direction. The note's trust example points to another known issue: answers depend on the situation imagined, so good questionnaires ask about specific situations rather than one abstract number.",

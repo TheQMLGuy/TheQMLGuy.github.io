@@ -13,7 +13,7 @@
    "year": 1931,
    "url": "https://en.wikipedia.org/wiki/G%C3%B6del%27s_incompleteness_theorems",
    "inner": "T consistent, axioms listable, T contains arithmetic\n⇒ ∃ G : T ⊬ G and T ⊬ ¬G",
-   "says": "Hilbert, I have to correct your hope. Any consistent axiom set strong enough for arithmetic leaves some statements it can neither prove nor refute. So a learning agent exploring from the student's axioms, however clever, can only win the games the axioms allow; some true statements are simply not on the board."
+   "says": "Hilbert, I have to correct your hope. Any consistent axiom set strong enough for arithmetic leaves some statements it can neither prove nor refute. So a learning agent exploring from the student's axioms, however clever, can only win the games the axioms allow; some true statements are simply not on the board. It is like a cricket rulebook: however thick it grows, a match will one day throw up a situation it never covered."
   },
   {
    "work": "Safe Reinforcement Learning via Shielding",
@@ -21,7 +21,7 @@
    "year": 2018,
    "url": "https://arxiv.org/abs/1708.08611",
    "inner": "φ = safety rule in temporal logic\nact(s) = a          if (s, a) keeps φ true\n       = shield(s)  otherwise",
-   "says": "You two treat axioms as the goal; I use them as guard rails. I write rules in formal logic and place a shield between the learning agent and the world, which blocks any action that would break them. So there is a second way to combine axioms with reinforcement learning: the agent learns freely, and the axioms decide what it is never allowed to do."
+   "says": "You two treat axioms as the goal; I use them as guard rails. I write rules in formal logic and place a shield between the learning agent and the world, which blocks any action that would break them. So there is a second way to combine axioms with reinforcement learning: the agent learns freely, and the axioms decide what it is never allowed to do. It is like the railing on a balcony: the child plays freely, and the railing only stops the one step that would be a fall."
   },
   {
    "work": "Reinforcement Learning of Theorem Proving",
@@ -29,7 +29,7 @@
    "year": 2018,
    "url": "https://arxiv.org/abs/1805.07563",
    "inner": "state  = open goals\naction = one inference step\nreward = 1 if every goal is closed, else 0\npolicy and value learned from past proofs, used to guide tree search",
-   "says": "Hilbert, I built your search game and let a learning agent play it. Working from axioms with a connection prover, the agent was rewarded only when a proof closed, and after training it solved notably more problems than the unguided prover. Gödel's ceiling still stands over me, but below it, learning which step to take next pays off."
+   "says": "Hilbert, I built your search game and let a learning agent play it. Working from axioms with a connection prover, the agent was rewarded only when a proof closed, and after training it solved notably more problems than the unguided prover. Gödel's ceiling still stands over me, but below it, learning which step to take next pays off. It is like a new driver learning a city's shortcuts: the roads are fixed, but knowing which turn to take next gets you home far sooner."
   }
  ],
  "ideas": "The conversation shows two working combinations. In one, axioms define the game and reinforcement learning learns which inference steps lead to proofs; in the other, axioms act as hard rules that keep a learning agent inside safe behaviour. Gödel sets the ceiling for the first: the agent can get very good at finding proofs, but not at proving what the axioms leave undecided.",

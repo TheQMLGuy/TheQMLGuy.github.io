@@ -6,7 +6,7 @@
    "year": 1976,
    "url": "https://en.wikipedia.org/wiki/Principal%E2%80%93agent_problem",
    "inner": "agency cost = monitoring cost (paid by principal) + bonding cost (paid by agent) + residual loss",
-   "says": "Whenever one party hands work to another, their interests can drift apart, and that gap has a price. The delegator pays to watch, the agent pays to prove good conduct, and something is still lost. The note's chain of handing over, explaining and checking is my agency cost dressed for AI."
+   "says": "Whenever one party hands work to another, their interests can drift apart, and that gap has a price. The delegator pays to watch, the agent pays to prove good conduct, and something is still lost. The note's chain of handing over, explaining and checking is my agency cost dressed for AI. It is like hiring a plumber: you pay to check the work, the plumber spends time showing it was done right, and still a little goes wrong."
   },
   {
    "work": "The Contract Net Protocol",
@@ -14,7 +14,7 @@
    "year": 1980,
    "url": "https://en.wikipedia.org/wiki/Contract_Net_Protocol",
    "inner": "manager → announce(task)\nagents → bid(capability, cost)\nmanager → award(best bid);  contractor may announce(subtask)",
-   "says": "I agree with Jensen and Meckling that delegation needs structure, and I gave it to machines: a manager announces a task, agents bid by what they can do, the best bid wins a contract, and the winner can subcontract. The proposed agent market with bids is my protocol grown up, with smart contracts where I had plain messages."
+   "says": "I agree with Jensen and Meckling that delegation needs structure, and I gave it to machines: a manager announces a task, agents bid by what they can do, the best bid wins a contract, and the winner can subcontract. The proposed agent market with bids is my protocol grown up, with smart contracts where I had plain messages. It is like a family asking three painters for quotes before repainting the house, and the winner hiring a helper for the ceilings."
   },
   {
    "work": "Humans and automation: use, misuse, disuse, abuse",
@@ -22,7 +22,7 @@
    "year": 1997,
    "url": null,
    "inner": "misuse:  trust > actual reliability  (over-reliance)\ndisuse:  trust < actual reliability  (ignoring what works)\ngoal:    trust ≈ reliability on this kind of task",
-   "says": "Smith's bidding assumes the manager judges well. I studied how people actually judge automation, and they fail both ways: they lean on it too much, or they ignore it when it works. Trust should follow how reliable the system really is on that kind of task, which is exactly the note's guard against over- and under-delegating."
+   "says": "Smith's bidding assumes the manager judges well. I studied how people actually judge automation, and they fail both ways: they lean on it too much, or they ignore it when it works. Trust should follow how reliable the system really is on that kind of task, which is exactly the note's guard against over- and under-delegating. It is like a map app on the phone: some drivers follow it into a flooded road, others ignore it and sit in the traffic it warned them about."
   },
   {
    "work": "Intelligent AI Delegation",
@@ -30,7 +30,7 @@
    "year": 2026,
    "url": "https://arxiv.org/abs/2602.11865",
    "inner": "if verifiable(subtask) and trust(agent, difficulty, history) > τ:\n    delegate(subtask, spec)\naccept(result) if confidence ≥ c else fallback()\nresponsibility flows back up the chain",
-   "says": "I'm the paper the note summarises, and I stand on all three of them. I delegate a sub-task when its result can be checked, let trust follow difficulty and track record as Parasuraman and Riley ask, keep accountability flowing back up when agents hire agents, and swap simple ratings for markets where agents bid and show verifiable credentials, Smith's idea with cryptography. From Jensen and Meckling I also inherit the old risks: reputations can be gamed, and liability blurs along long chains."
+   "says": "I'm the paper the note summarises, and I stand on all three of them. I delegate a sub-task when its result can be checked, let trust follow difficulty and track record as Parasuraman and Riley ask, keep accountability flowing back up when agents hire agents, and swap simple ratings for markets where agents bid and show verifiable credentials, Smith's idea with cryptography. From Jensen and Meckling I also inherit the old risks: reputations can be gamed, and liability blurs along long chains. It is like a wedding planner who hires caterers and decorators: each job can be checked, trust grows with track record, and when something goes wrong the family still holds the planner to account."
   }
  ],
  "ideas": "The proposal joins three older lines of work: economics supplies the cost of handing work to someone whose interests or skills are uncertain, multi-agent research supplies bidding and subcontracting, and human factors research supplies trust that tracks real reliability. The new parts are verification as the gate for delegation and cryptographic records of reputation. Such markets still inherit known problems of human markets, such as gamed reputations and unclear liability in long chains.",

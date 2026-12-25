@@ -4,15 +4,17 @@
    "work": "A Fuzzy Commitment Scheme",
    "by": "Ari Juels and Martin Wattenberg",
    "year": 1999,
+   "url": "https://en.wikipedia.org/wiki/Ari_Juels",
    "inner": "store: (c ⊕ w,  hash(c))      c = random codeword,  w = biometric\nlogin with w′ ≈ w:  decode((c ⊕ w) ⊕ w′) = c  ⇒  check hash",
-   "says": "A face or a fingerprint never scans exactly the same twice, so you cannot just hash it into a key like a password. I used error-correcting codes so that a close-enough reading unlocks the key without storing the raw biometric. That is the first workable version of the note's key that comes from the body."
+   "says": "A face or a fingerprint never scans exactly the same twice, so you cannot just hash it into a key like a password. I used error-correcting codes so that a close-enough reading unlocks the key without storing the raw biometric. That is the first workable version of the note's key that comes from the body. It is like a lock that still turns for a slightly worn key: close enough opens it, and the locksmith never keeps a copy of your key."
   },
   {
    "work": "Enhancing security and privacy in biometrics-based authentication systems (cancelable biometrics)",
    "by": "Nalini Ratha, Jonathan Connell and Ruud Bolle",
    "year": 2001,
+   "url": "https://en.wikipedia.org/wiki/Cancelable_biometrics",
    "inner": "store T_k(template), never the template\nleak?  pick new k  →  new T_k, same finger",
-   "says": "Juels and Wattenberg protect the key; I worry about what happens after a leak. Unlike a password, a face cannot be changed, so I store only a deliberately distorted, replaceable version. The note should plan for this: if the derived key or ID leaks, the person cannot get a new face."
+   "says": "Juels and Wattenberg protect the key; I worry about what happens after a leak. Unlike a password, a face cannot be changed, so I store only a deliberately distorted, replaceable version. The note should plan for this: if the derived key or ID leaks, the person cannot get a new face. It is like a house key versus your fingerprint: a lost key is fixed by changing the lock, but you cannot change your finger."
   },
   {
    "work": "Fuzzy Extractors: How to Generate Strong Keys from Biometrics and Other Noisy Data",
@@ -20,7 +22,7 @@
    "year": 2004,
    "url": "https://en.wikipedia.org/wiki/Fuzzy_extractor",
    "inner": "Gen(w) → (R, P)          R = key, P = public helper data\nRep(w′, P) = R   if  dist(w, w′) ≤ t",
-   "says": "I give Juels's idea its formal footing and confirm the note's scheme is possible. But notice my P: something must be stored, a public helper value. And to catch the same face with a different finger, the system must recognise the face across accounts, which means keeping a linkable face record; that works against storing nothing."
+   "says": "I give Juels's idea its formal footing and confirm the note's scheme is possible. But notice my P: something must be stored, a public helper value. And to catch the same face with a different finger, the system must recognise the face across accounts, which means keeping a linkable face record; that works against storing nothing. It is like a gym that promises to keep no photo of your face yet still needs a card at the desk to check you against."
   },
   {
    "work": "NIST Special Publication 800-63B, Digital Identity Guidelines",
@@ -28,7 +30,7 @@
    "year": 2017,
    "url": "https://pages.nist.gov/800-63-3/sp800-63b.html",
    "inner": "factors = { know, have, are }\nface + finger = are + are  ⇒  one factor type, not two",
-   "says": "I must gently correct one point. Face and fingerprint are both something you are, so together they are not two-factor in the usual sense, which combines different kinds such as something you know or have. I also require biometrics to be paired with a physical device and checked against fakes like photos and moulds."
+   "says": "I must gently correct one point. Face and fingerprint are both something you are, so together they are not two-factor in the usual sense, which combines different kinds such as something you know or have. I also require biometrics to be paired with a physical device and checked against fakes like photos and moulds. It is like showing two ID cards from the same wallet: if the wallet is stolen both go together, unlike a card plus a PIN you remember."
   }
  ],
  "ideas": "Deriving a key from biometrics without storing them is a known research area (fuzzy commitment, fuzzy extractors), and combining face with fingerprint is called multimodal biometrics. Previous work flags three gaps: readings are noisy so some helper data must be kept, two body traits count as one factor type rather than true two-step verification, and catching the same face with a new finger needs a stored face record. Against bot accounts the hardest part is usually liveness, proving a real person is present rather than a replayed image.",

@@ -6,12 +6,13 @@
    "year": 1714,
    "url": "https://plato.stanford.edu/entries/nothingness/",
    "inner": "P1: for every fact, there is a sufficient reason why it is so and not otherwise\nP2: that something exists is a fact\n∴ there is a reason why there is something rather than nothing",
-   "says": "If the note asks why anything exists at all, I asked first: why is there something rather than nothing? My answer rests on the principle that everything has a sufficient reason. Philosophers still argue over whether my principle holds and whether the question even has an answer."
+   "says": "If the note asks why anything exists at all, I asked first: why is there something rather than nothing? My answer rests on the principle that everything has a sufficient reason. Philosophers still argue over whether my principle holds and whether the question even has an answer. It is like a child asking why the cup is on the table and then, after every answer, asking why again."
   },
   {
    "work": "Chesterton's fence (from The Thing)",
    "by": "G. K. Chesterton",
    "year": 1929,
+   "url": "https://en.wikipedia.org/wiki/Chesterton%27s_fence",
    "inner": "if purpose(fence) unknown:  do not remove\nfirst find purpose(fence);  then judge",
    "says": "Leibniz asks about everything; I ask about one fence in a road. Do not tear it down until you know why it was put up. Applied to rules, habits and institutions, that is a method for steelmanning existence: find the best reason a thing exists before you call it useless."
   },
@@ -19,8 +20,9 @@
    "work": "Manifest and latent functions",
    "by": "Robert K. Merton",
    "year": 1949,
+   "url": "https://en.wikipedia.org/wiki/Manifest_and_latent_functions_and_dysfunctions",
    "inner": "function(practice) = manifest (stated, intended) + latent (hidden, unintended)",
-   "says": "Chesterton tells you to look for the reason; I tell you where it often hides. A social practice has a stated purpose and also hidden functions, like a ritual that strengthens group bonds. The strongest case for why something exists often lies in those latent functions, not in its official reason."
+   "says": "Chesterton tells you to look for the reason; I tell you where it often hides. A social practice has a stated purpose and also hidden functions, like a ritual that strengthens group bonds. The strongest case for why something exists often lies in those latent functions, not in its official reason. It is like a family dinner whose stated purpose is eating but whose real work is keeping everyone talking to each other."
   },
   {
    "work": "Principle of charity",
@@ -28,7 +30,7 @@
    "year": 1959,
    "url": "https://en.wikipedia.org/wiki/Principle_of_charity",
    "inner": "choose interpretation I* = argmax_I  (truth + rationality of I)",
-   "says": "Merton and Chesterton look at things; I look at how we read them. Interpret others in the way that makes their words most rational and true. Steelmanning is my principle used on purpose: build the strongest form of a view, or of a reason for something to exist, before you argue with it."
+   "says": "Merton and Chesterton look at things; I look at how we read them. Interpret others in the way that makes their words most rational and true. Steelmanning is my principle used on purpose: build the strongest form of a view, or of a reason for something to exist, before you argue with it. It is like reading a friend's late-night message in the kindest sensible way before replying."
   }
  ],
  "ideas": "The question has two readings. For why anything exists at all, the tradition runs from Leibniz's principle of sufficient reason to current debate about whether nothing is even possible. For why a particular thing exists (a rule, an institution, a habit), Chesterton's fence and Merton's latent functions give a method, guided by the principle of charity: look for the strongest reason it arose and still survives, including reasons nobody states.",

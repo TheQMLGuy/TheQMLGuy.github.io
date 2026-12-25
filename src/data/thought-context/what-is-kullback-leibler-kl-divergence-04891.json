@@ -6,7 +6,7 @@
    "year": 1951,
    "url": "https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence",
    "inner": "D(P‖Q) = Σₓ P(x) · log₂ (P(x) / Q(x))\nrain: P = (0.1, 0.9), Q = (0.3, 0.7)  ⇒  D(P‖Q) ≈ 0.17 bits,  D(Q‖P) ≈ 0.22 bits",
-   "says": "We introduced this measure as the information for telling two distributions apart: the expected log-ratio of their probabilities. With the note's weather, true rain 10% and an app saying 30%, the cost is about 0.17 bits per day, while the reverse direction gives about 0.22. So the note is right that it is not symmetric; we also discussed adding both directions to get a symmetric version."
+   "says": "We introduced this measure as the information for telling two distributions apart: the expected log-ratio of their probabilities. With the note's weather, true rain 10% and an app saying 30%, the cost is about 0.17 bits per day, while the reverse direction gives about 0.22. So the note is right that it is not symmetric; we also discussed adding both directions to get a symmetric version. It is like carrying an umbrella every day because your app says 30% rain when the real chance is 10%: the extra hassle is the price of trusting the wrong forecast."
   },
   {
    "work": "A new look at the statistical model identification (AIC)",
@@ -14,14 +14,15 @@
    "year": 1974,
    "url": "https://en.wikipedia.org/wiki/Akaike_information_criterion",
    "inner": "AIC = 2k − 2 ln L̂\nlowest AIC ≈ smallest expected D(truth ‖ model)",
-   "says": "Kullback and Leibler defined the loss; I put it to work. My criterion estimates the divergence between the true process and a fitted model, so picking the lowest AIC means picking the model expected to lose the least information. That is the note's reading, information lost by the model, turned into a daily tool."
+   "says": "Kullback and Leibler defined the loss; I put it to work. My criterion estimates the divergence between the true process and a fitted model, so picking the lowest AIC means picking the model expected to lose the least information. That is the note's reading, information lost by the model, turned into a daily tool. It is like choosing between tailors by whose suit will need the fewest alterations later."
   },
   {
    "work": "Elements of Information Theory",
    "by": "Thomas Cover and Joy Thomas",
    "year": 1991,
+   "url": "https://doi.org/10.1002/047174882X",
    "inner": "E_P[−log₂ Q(x)] = H(P) + D(P‖Q)      (cross-entropy = entropy + extra bits)\nD(P‖Q) ≥ 0,  = 0  ⇔  P = Q",
-   "says": "Akaike uses the divergence; we explain it in the note's own compression terms. Coding data from the true distribution with a code built for the wrong one costs the true entropy plus exactly the divergence in extra bits per symbol. We also prove it is never negative and is zero only when the two distributions match."
+   "says": "Akaike uses the divergence; we explain it in the note's own compression terms. Coding data from the true distribution with a code built for the wrong one costs the true entropy plus exactly the divergence in extra bits per symbol. We also prove it is never negative and is zero only when the two distributions match. It is like packing a suitcase for the wrong climate: you always end up carrying more than you needed, never less."
   },
   {
    "work": "Divergence measures based on the Shannon entropy (Jensen-Shannon divergence)",
@@ -29,7 +30,7 @@
    "year": 1991,
    "url": "https://en.wikipedia.org/wiki/Jensen%E2%80%93Shannon_divergence",
    "inner": "M = (P + Q) / 2\nJSD = ½ D(P‖M) + ½ D(Q‖M),   0 ≤ JSD ≤ 1 bit,   √JSD is a true distance",
-   "says": "Cover and Thomas confirm KL is not a distance; I offer the usual fix. Compare each distribution to their average, and the result is symmetric and bounded, and its square root obeys every rule of a distance. I agree with the note and show what you reach for when you need a real ruler."
+   "says": "Cover and Thomas confirm KL is not a distance; I offer the usual fix. Compare each distribution to their average, and the result is symmetric and bounded, and its square root obeys every rule of a distance. I agree with the note and show what you reach for when you need a real ruler. It is like judging how far apart two friends live by how far each one is from a café halfway between them."
   }
  ],
  "ideas": "The note's explanation agrees with the classic sources: KL divergence is the extra bits paid for using a wrong model, never negative, zero only for a perfect match, and not symmetric. With the note's weather example the cost is about 0.17 bits per day one way and 0.22 the other, showing the asymmetry in numbers. Model selection (AIC), cross-entropy training and the Jensen-Shannon divergence all build on it.",

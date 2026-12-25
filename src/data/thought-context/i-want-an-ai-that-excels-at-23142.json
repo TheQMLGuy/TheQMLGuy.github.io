@@ -6,12 +6,13 @@
    "year": 1972,
    "url": "https://en.wikipedia.org/wiki/Tf%E2%80%93idf",
    "inner": "idf(t) = log(N / n_t)\ntf-idf(t, d) = tf(t, d) · idf(t)\nkey words of d = the top-k terms by tf-idf",
-   "says": "If the key words are in text, you hardly need a neural network. A word that is frequent in one document but rare across the collection is that document's key word, and my weighting finds it with a count and a logarithm. It runs on almost any hardware, which is as minimal as resources get."
+   "says": "If the key words are in text, you hardly need a neural network. A word that is frequent in one document but rare across the collection is that document's key word, and my weighting finds it with a count and a logarithm. It runs on almost any hardware, which is as minimal as resources get. It is like spotting what a shop sells by the word that is everywhere on its own signs but rare on the rest of the street."
   },
   {
    "work": "Small-footprint keyword spotting using deep neural networks",
    "by": "Guoguo Chen, Carolina Parada, Georg Heigold",
    "year": 2014,
+   "url": "https://www.clsp.jhu.edu/wp-content/uploads/2015/11/icassp2014_dnn_hotword.pdf",
    "inner": "audio frames → small neural network → P(keyword | frames)\nsmooth the outputs over a window; fire if above a threshold\nno full speech recogniser, no hidden-Markov-model decoding",
    "says": "Spärck Jones handles written words; we handled spoken ones, such as a phone's wake word. A small neural network listening continuously and outputting the probability of each keyword beat older hidden-Markov-model systems while using little memory and computation. So for speech too, a narrow task allows a tiny model."
   },
@@ -21,7 +22,7 @@
    "year": 2017,
    "url": "https://arxiv.org/abs/1711.07128",
    "inner": "budget: memory ≤ a few hundred KB, operations ≤ a few million per inference\ncompare: DNN, CNN, LSTM, CRNN, DS-CNN\nbest accuracy per byte: depthwise-separable CNN",
-   "says": "We pushed Chen's idea down to microcontrollers with only a few hundred kilobytes. Comparing network types under those limits, depthwise-separable convolutional networks gave the best accuracy for their size. So minimal resources is not a slogan here; it is a budget you can state in kilobytes and design against."
+   "says": "We pushed Chen's idea down to microcontrollers with only a few hundred kilobytes. Comparing network types under those limits, depthwise-separable convolutional networks gave the best accuracy for their size. So minimal resources is not a slogan here; it is a budget you can state in kilobytes and design against. It is like packing a school bag with a fixed weight limit: you choose the books that teach the most per gram."
   },
   {
    "work": "Speech Commands: A Dataset for Limited-Vocabulary Speech Recognition",
@@ -29,7 +30,7 @@
    "year": 2018,
    "url": "https://arxiv.org/abs/1804.03209",
    "inner": "dataset = one-second clips of about 35 words from thousands of speakers\nbenchmark: accuracy(model) under a fixed size budget",
-   "says": "My predecessors' small models could not be compared fairly without a shared test, so I released one: many short recordings of spoken command words, made for training and comparing tiny on-device models. It made small-footprint keyword spotting a standard benchmark, which is where the note's AI could be measured."
+   "says": "My predecessors' small models could not be compared fairly without a shared test, so I released one: many short recordings of spoken command words, made for training and comparing tiny on-device models. It made small-footprint keyword spotting a standard benchmark, which is where the note's AI could be measured. It is like a common exam paper for all schools: only with the same paper can you compare who taught best."
   }
  ],
  "ideas": "Recognising key words cheaply is a well-studied problem in two forms. In text, frequency statistics like TF-IDF already find key words with almost no resources. In speech, small convolutional networks trained on benchmarks like Speech Commands listen continuously on microcontrollers, so the real design question is how much accuracy each extra kilobyte buys.",

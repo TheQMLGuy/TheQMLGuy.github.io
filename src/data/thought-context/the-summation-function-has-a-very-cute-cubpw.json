@@ -6,7 +6,7 @@
    "year": 1735,
    "url": "https://en.wikipedia.org/wiki/Euler%E2%80%93Maclaurin_formula",
    "inner": "Σ_{k=0}^{n} f(k) = ∫₀ⁿ f(x) dx + (f(0) + f(n))/2 + Σⱼ B₂ⱼ/(2j)! · (f⁽²ʲ⁻¹⁾(n) − f⁽²ʲ⁻¹⁾(0)) + remainder",
-   "says": "I tie a sum to an integral plus corrections built from derivatives at the ends. That gives a sum a smooth meaning between whole numbers, so in a sense I answered the note's last question first. It is how Stirling's formula for factorials comes out."
+   "says": "I tie a sum to an integral plus corrections built from derivatives at the ends. That gives a sum a smooth meaning between whole numbers, so in a sense I answered the note's last question first. It is how Stirling's formula for factorials comes out. It is like estimating a staircase's height by drawing a smooth ramp beside it and then correcting for the steps at the top and bottom."
   },
   {
    "work": "A Treatise on the Calculus of Finite Differences",
@@ -14,7 +14,7 @@
    "year": 1860,
    "url": "https://en.wikipedia.org/wiki/Finite_difference",
    "inner": "ΔS(x) = S(x+1) − S(x) = f(x+1)      (Δ plays d/dx, Σ plays ∫)\nS(−1) = S(0) − f(0) = −f(0)\nS + p  also works whenever  p(x+1) = p(x)",
-   "says": "Euler and Maclaurin compare sums with integrals; I built the full discrete calculus. The note has rediscovered my central theorem: the difference of S gives back f, the starting value S(0) is the constant, and stepping backward defines sums to negative limits, so the sum up to minus one is minus f(0). But note my last line: any function that repeats every 1 can be added to S without breaking the rule, so between the integers S is far from unique."
+   "says": "Euler and Maclaurin compare sums with integrals; I built the full discrete calculus. The note has rediscovered my central theorem: the difference of S gives back f, the starting value S(0) is the constant, and stepping backward defines sums to negative limits, so the sum up to minus one is minus f(0). But note my last line: any function that repeats every 1 can be added to S without breaking the rule, so between the integers S is far from unique. It is like reading a bank passbook: each day's change gives the deposit, the opening balance is the constant, and going back before day one means taking deposits away."
   },
   {
    "work": "Bohr-Mollerup theorem",
@@ -22,7 +22,7 @@
    "year": 1922,
    "url": "https://en.wikipedia.org/wiki/Bohr%E2%80%93Mollerup_theorem",
    "inner": "log n! = Σ_{k=1}^{n} log k\nf(x+1) = x·f(x),  f(1) = 1,  log f convex   ⇒   f = Γ",
-   "says": "Boole's warning is real, and we show how to beat it. The log of the factorial is a sum of logs, and there are infinitely many smooth ways to extend it to fractions. We proved the gamma function is the only one that is log-convex, so extending S to non-integers needs one extra rule to become unique."
+   "says": "Boole's warning is real, and we show how to beat it. The log of the factorial is a sum of logs, and there are infinitely many smooth ways to extend it to fractions. We proved the gamma function is the only one that is log-convex, so extending S to non-integers needs one extra rule to become unique. It is like many roads that pass through the same milestones: you need one extra rule, such as never wobbling back and forth, to name the road."
   },
   {
    "work": "How to Add a Noninteger Number of Terms: From Axioms to New Identities",
@@ -30,7 +30,7 @@
    "year": 2011,
    "url": "https://arxiv.org/abs/1001.4695",
    "inner": "Σ_{k=1}^{x} f(k)  defined by axioms + behaviour as k → ∞\nΣ_{k=1}^{−1/2} 1/k = −2·ln 2",
-   "says": "Bohr and Mollerup fixed one function; we give a general recipe. We set out natural axioms for sums with a fractional number of terms, and for functions that settle down toward polynomials far out they pick a single answer. So the note's question has a yes: for example, the sum of 1/k from 1 to minus one half is minus 2 ln 2."
+   "says": "Bohr and Mollerup fixed one function; we give a general recipe. We set out natural axioms for sums with a fractional number of terms, and for functions that settle down toward polynomials far out they pick a single answer. So the note's question has a yes: for example, the sum of 1/k from 1 to minus one half is minus 2 ln 2. It is like a shop that sells rice by weight: once everyone agrees how to price a full kilo, they agree on the price of half a kilo too."
   }
  ],
  "ideas": "The note has rediscovered the basic theorem of the calculus of finite differences, including how sums run backward to negative limits. Extending to non-integers is possible but not automatic: any function with period 1 can be added without breaking the rule, so an extra condition is needed, such as log-convexity for the gamma function or Müller and Schleicher's condition on behaviour far out. With that condition, fractional sums have definite values.",

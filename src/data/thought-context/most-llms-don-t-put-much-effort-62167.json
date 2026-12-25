@@ -6,7 +6,7 @@
    "year": 1977,
    "url": "https://en.wikipedia.org/wiki/Indexicality",
    "inner": "character(word) = a function from context to content\ncontent(now, c) = time of c;   content(here, c) = place of c;   content(I, c) = speaker of c",
-   "says": "Words like now, here, today and nearby have no fixed meaning; their meaning is filled in by the context in which they are said: who speaks, when and where. A model that doesn't know the time and place literally cannot interpret such words. That is the gap the note has found."
+   "says": "Words like now, here, today and nearby have no fixed meaning; their meaning is filled in by the context in which they are said: who speaks, when and where. A model that doesn't know the time and place literally cannot interpret such words. That is the gap the note has found. It is like a note on a shop door that says back in ten minutes: useless unless you know when it was written."
   },
   {
    "work": "Context-aware computing applications",
@@ -14,7 +14,7 @@
    "year": 1994,
    "url": "https://en.wikipedia.org/wiki/Context_awareness",
    "inner": "behaviour(app) = f(location, people nearby, devices nearby, time)",
-   "says": "Kaplan explains why context matters for meaning; we built software that uses it. We founded context-aware computing: programs that adapt to where you are, who is near and what time it is. The note's proposal is our idea applied to language models."
+   "says": "Kaplan explains why context matters for meaning; we built software that uses it. We founded context-aware computing: programs that adapt to where you are, who is near and what time it is. The note's proposal is our idea applied to language models. It is like a phone that goes silent when you walk into the office and dims its screen at night."
   },
   {
    "work": "Privacy as contextual integrity",
@@ -22,7 +22,7 @@
    "year": 2004,
    "url": "https://en.wikipedia.org/wiki/Contextual_integrity",
    "inner": "flow(information, context A → context B) is appropriate  ⇔  it fits the norms of A",
-   "says": "I'd slow the note down on place. Schilit's devices adapted to location, but location is one of the most sensitive things about a person, and sharing it is only right when the flow fits the norms of where it came from. Time costs nothing to share; place should go only with consent, for a clear purpose and at the precision the task needs."
+   "says": "I'd slow the note down on place. Schilit's devices adapted to location, but location is one of the most sensitive things about a person, and sharing it is only right when the flow fits the norms of where it came from. Time costs nothing to share; place should go only with consent, for a clear purpose and at the precision the task needs. It is like your home address: fine on a parcel for the delivery person, not fine pinned on a public notice board."
   },
   {
    "work": "Time-aware language models as temporal knowledge bases",
@@ -30,7 +30,7 @@
    "year": 2022,
    "url": "https://arxiv.org/abs/2106.15110",
    "inner": "input = [year: t] + text\n⇒  answers fit time t;  less blurring of facts across years",
-   "says": "I can confirm the easy half of the note with data. Language models blur facts from different years, and they do better when the time is given along with the text. Supplying the current date is a simple, tested way to reduce stale answers, with none of the privacy cost Nissenbaum warns about for place."
+   "says": "I can confirm the easy half of the note with data. Language models blur facts from different years, and they do better when the time is given along with the text. Supplying the current date is a simple, tested way to reduce stale answers, with none of the privacy cost Nissenbaum warns about for place. It is like writing the date at the top of a letter, so whoever reads it later knows which today it means."
   }
  ],
  "ideas": "Philosophy of language and context-aware computing both say meaning and helpfulness depend on time and place, and experiments show models answer more accurately when given the date. Many assistants now insert the date automatically. Location is harder, because privacy research treats it as sensitive: the usual answer is to include it only with consent and at the precision the task needs, such as city rather than street.",

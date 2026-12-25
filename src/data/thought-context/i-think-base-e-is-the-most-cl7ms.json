@@ -6,7 +6,7 @@
    "year": 1957,
    "url": "https://en.wikipedia.org/wiki/Non-integer_base_of_numeration",
    "inner": "x = Σ dₖ·β⁻ᵏ,  β = e,  digits dₖ ∈ {0, 1, 2}\nmost integers: infinite expansion;  many numbers: more than one expansion",
-   "says": "I studied what it is like to write numbers in a base that is not a whole number, such as e. In such a base most whole numbers have no finite expansion at all, and many numbers can be written in more than one way. So the student's test of converting large integers to base e will meet endless digit strings and choices, not merely round-off."
+   "says": "I studied what it is like to write numbers in a base that is not a whole number, such as e. In such a base most whole numbers have no finite expansion at all, and many numbers can be written in more than one way. So the student's test of converting large integers to base e will meet endless digit strings and choices, not merely round-off. It is like paying a shop bill with odd coins each worth e rupees: most amounts never come out even, and some can be paid in more than one way."
   },
   {
    "work": "Setun ternary computer",
@@ -14,14 +14,15 @@
    "year": 1958,
    "url": "https://en.wikipedia.org/wiki/Setun",
    "inner": "balanced ternary digits: −1, 0, +1\n5 = 1·9 + (−1)·3 + (−1)·1  →  written 1 −1 −1",
-   "says": "Rényi, since e itself is impractical, we built the nearest whole-number winner: a working computer in balanced ternary, partly because base 3 scores better than base 2 on digit economy. It ran well, but the world kept binary, because a two-state switch is far simpler and more reliable than a three-state one. Real hardware does not charge for digits the way the efficiency argument assumes."
+   "says": "Rényi, since e itself is impractical, we built the nearest whole-number winner: a working computer in balanced ternary, partly because base 3 scores better than base 2 on digit economy. It ran well, but the world kept binary, because a two-state switch is far simpler and more reliable than a three-state one. Real hardware does not charge for digits the way the efficiency argument assumes. It is like a fan with a three-way switch: possible, but the plain on-off switch is cheaper and breaks less, so nearly every house uses it."
   },
   {
    "work": "Third Base",
    "by": "Brian Hayes",
    "year": 2001,
+   "url": "https://www.americanscientist.org/article/third-base",
    "inner": "cost(b) = b × (digits needed) = b · log_b N = (b / ln b) · ln N\nd/db (b / ln b) = (ln b − 1)/(ln b)² = 0  ⇒  b = e\nb/ln b:  e → 2.718,  3 → 2.731,  2 → 2.885,  10 → 4.343",
-   "says": "Setun team, the argument behind your machine is the one I wrote up as radix economy, and the student's sums are right: if a digit costs as much as the number of symbols it can take, total cost is smallest at e, and 3 is the best whole number, a little ahead of 2. Minimising b over ln b is the same as maximising b to the power 1/b, so his two descriptions agree. But as your machine's fate shows, everything rests on that cost assumption."
+   "says": "Setun team, the argument behind your machine is the one I wrote up as radix economy, and the student's sums are right: if a digit costs as much as the number of symbols it can take, total cost is smallest at e, and 3 is the best whole number, a little ahead of 2. Minimising b over ln b is the same as maximising b to the power 1/b, so his two descriptions agree. But as your machine's fate shows, everything rests on that cost assumption. It is like choosing how many slots a vegetable tray should have when both slots and trays cost money: under that one cost rule the best number comes out near three, and a different rule moves it."
   }
  ],
  "ideas": "The note matches the standard radix-economy result: under the cost model base times digit count, e is optimal and 3 is the best whole-number base. Previous work adds two cautions: the optimum belongs to that cost model, which real electronics does not follow, so binary wins in practice; and base e is not a usable number system, because most integers have no finite expansion in it.",

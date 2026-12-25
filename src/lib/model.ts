@@ -34,3 +34,9 @@ for (const v of versions) {
   const words = e.rawContent().replace(/^---[\s\S]*?---/, '').split(/\s+/).filter(Boolean).length;
   if (words < ESSAY_MIN_WORDS) throw new Error(`essay for version ${v.version} has ${words} words; each version needs a full essay of at least ${ESSAY_MIN_WORDS}`);
 }
+
+/** Summary text with [words](https://...) links turned into anchors; everything else escaped. */
+export const summaryHtml = (v: ModelVersion) => {
+  const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return esc(v.summary).replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, (_m, t, u) => `<a href="${u}">${t}</a>`);
+};

@@ -6,7 +6,7 @@
    "year": 1978,
    "url": "https://en.wikipedia.org/wiki/Unix_philosophy",
    "inner": "$ cat words | sort | uniq -c | sort -rn | head\n# small programs, each doing one thing, joined by pipes",
-   "says": "Our rule for Unix was: make each program do one thing well, and make programs work together. Small, single-purpose pieces are easier to read, test and learn from. The note's small function workers are our philosophy at the scale of functions."
+   "says": "Our rule for Unix was: make each program do one thing well, and make programs work together. Small, single-purpose pieces are easier to read, test and learn from. The note's small function workers are our philosophy at the scale of functions. It is like kitchen tools: a peeler, a knife and a grater each do one job well and work together, while an all-in-one gadget is hard to clean and hard to learn."
   },
   {
    "work": "Literate Programming",
@@ -14,7 +14,7 @@
    "year": 1984,
    "url": "https://en.wikipedia.org/wiki/Literate_programming",
    "inner": "@ Read the input and count the words.\n@<Count the words@>=\nwhile ((c = getchar()) != EOF) ...\n# code woven into an explanation for people",
-   "says": "McIlroy and his colleagues make code readable by keeping pieces small; I go further and write the program as an essay for people, with the code woven into the explanation. A change log that explains every version with snapshots is literate programming told step by step through time."
+   "says": "McIlroy and his colleagues make code readable by keeping pieces small; I go further and write the program as an essay for people, with the code woven into the explanation. A change log that explains every version with snapshots is literate programming told step by step through time. It is like a cooking show that explains each step while cooking, rather than handing you the finished plate."
   },
   {
    "work": "The use of worked examples as a substitute for problem solving in learning algebra",
@@ -22,7 +22,7 @@
    "year": 1985,
    "url": "https://en.wikipedia.org/wiki/Worked-example_effect",
    "inner": "beginners: learn(study worked examples) > learn(solve problems unaided)\nas skill grows: the advantage fades",
-   "says": "Knuth writes for readers; we measured what readers learn. Beginners learned more algebra by studying worked examples than by solving the same problems unaided, and explained versions of generated code are worked examples. But later research found the benefit fades as learners gain skill, so the note's learner will eventually need to predict, write and change code, not only read it."
+   "says": "Knuth writes for readers; we measured what readers learn. Beginners learned more algebra by studying worked examples than by solving the same problems unaided, and explained versions of generated code are worked examples. But later research found the benefit fades as learners gain skill, so the note's learner will eventually need to predict, write and change code, not only read it. It is like learning to tie a tie by watching someone do it slowly: great at first, but eventually you have to do it yourself."
   },
   {
    "work": "Vibe coding",
@@ -30,7 +30,7 @@
    "year": 2025,
    "url": "https://en.wikipedia.org/wiki/Vibe_coding",
    "inner": "while app != wanted:\n    ask(ai, wish)\n    accept_all(changes)   # without reading them closely",
-   "says": "The others assume someone reads the code. I named the habit of not reading it: describe what you want, accept what the AI writes and keep going by feel, which I meant for throwaway weekend projects. The note keeps my speed and puts back the reading and explaining I skip, a fair repair for anyone who wants to learn from what gets built."
+   "says": "The others assume someone reads the code. I named the habit of not reading it: describe what you want, accept what the AI writes and keep going by feel, which I meant for throwaway weekend projects. The note keeps my speed and puts back the reading and explaining I skip, a fair repair for anyone who wants to learn from what gets built. It is like cooking by taste without a recipe: quick and fun for a weekend meal, but you cannot teach anyone how you made it."
   }
  ],
  "ideas": "Explaining code to people as it is built has a long history, from literate programming to the Unix habit of small, single-purpose pieces. Learning research supports studying worked examples for beginners, which is what explained version histories provide. The same research says learning deepens when learners move from reading examples to producing code, so explanations work best paired with chances to predict or change the next step.",

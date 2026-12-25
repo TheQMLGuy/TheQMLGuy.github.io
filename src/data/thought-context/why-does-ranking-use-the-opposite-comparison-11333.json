@@ -6,7 +6,7 @@
    "year": 1883,
    "url": "https://en.wikipedia.org/wiki/Ordinal_number",
    "inner": "cardinal: |{a, b}| = 2          (how many)\nordinal:  b is 2nd in (a, b)     (which position)",
-   "says": "I separated numbers that say how many from numbers that say position in an order. A rank is an ordinal: 1st names a place in a line, not a quantity. So there is no reason it should obey more is bigger; the same numeral is doing two different jobs."
+   "says": "I separated numbers that say how many from numbers that say position in an order. A rank is an ordinal: 1st names a place in a line, not a quantity. So there is no reason it should obey more is bigger; the same numeral is doing two different jobs. It is like house numbers on a street: house 3 is not more than house 1, it is just further along."
   },
   {
    "work": "On the Theory of Scales of Measurement",
@@ -14,7 +14,7 @@
    "year": 1946,
    "url": "https://en.wikipedia.org/wiki/Level_of_measurement",
    "inner": "ordinal scale: only order matters\nany strictly monotone relabelling is allowed:  1, 2, 3  ≅  3, 2, 1 (reversed)  ≅  10, 20, 30",
-   "says": "Cantor names the two kinds of number; I classify measurements. Ranks are ordinal: they keep order but not size, so which end counts as best is a convention, not a mathematical fact. Sports could have ranked the winner last and no arithmetic would object."
+   "says": "Cantor names the two kinds of number; I classify measurements. Ranks are ordinal: they keep order but not size, so which end counts as best is a convention, not a mathematical fact. Sports could have ranked the winner last and no arithmetic would object. It is like the floor buttons in a lift: whether the ground floor is marked 0 or G is a choice, not a fact."
   },
   {
    "work": "Metaphors We Live By",
@@ -22,7 +22,7 @@
    "year": 1980,
    "url": "https://en.wikipedia.org/wiki/Metaphors_We_Live_By",
    "inner": "MORE IS UP:  2 > 1  ⇒  2 is higher\nGOOD IS UP:  1st is best  ⇒  1st is higher",
-   "says": "Stevens says the direction is a convention; we say where the convention comes from. Everyday language runs on orientation metaphors such as more is up and good is up. Counting uses more is up, ranking uses good is up, and when the best position gets the smallest number, the two metaphors point in opposite directions, which is the flip the note noticed."
+   "says": "Stevens says the direction is a convention; we say where the convention comes from. Everyday language runs on orientation metaphors such as more is up and good is up. Counting uses more is up, ranking uses good is up, and when the best position gets the smallest number, the two metaphors point in opposite directions, which is the flip the note noticed. It is like a podium where the winner stands highest but holds the smallest number."
   }
  ],
  "ideas": "Ranking and counting answer different questions: counting says how many, ranking says which position in a line ordered from best. A rank is in fact also a count, of the people ahead of you: rank equals one plus that number, so 1st means nobody is ahead, and fewer ahead is better. The flip in the word higher comes from language using two metaphors, more is up and good is up, which point opposite ways when small rank numbers mean better positions.",

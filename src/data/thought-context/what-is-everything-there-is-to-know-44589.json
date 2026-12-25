@@ -5,7 +5,7 @@
    "by": "Aristotle",
    "url": "https://en.wikipedia.org/wiki/Four_causes",
    "inner": "know(X)  ⇔  know material(X) ∧ form(X) ∧ maker(X) ∧ purpose(X)",
-   "says": "I said that to know a thing is to know four answers: what it is made of, what form it has, what brought it about, and what it is for. For television that means its parts, its design, who made it and how, and what it is meant to do. That is an old, short checklist for knowing anything fully."
+   "says": "I said that to know a thing is to know four answers: what it is made of, what form it has, what brought it about, and what it is for. For television that means its parts, its design, who made it and how, and what it is meant to do. That is an old, short checklist for knowing anything fully. It is like knowing a chair: the wood, the shape, the carpenter and the sitting."
   },
   {
    "work": "Encyclopédie and its figurative system of human knowledge",
@@ -13,7 +13,7 @@
    "year": 1751,
    "url": "https://en.wikipedia.org/wiki/Encyclopédie",
    "inner": "knowledge → memory → history\n          → reason → philosophy, science\n          → imagination → poetry, arts\n+ cross-references between articles",
-   "says": "Aristotle, your questions fit one thing at a time; we tried to map all of knowledge at once. We drew it as a tree growing from memory, reason and imagination, and tied articles together with cross-references. It was built for exactly the note's wish: to see the whole extent so a reader can choose where to go."
+   "says": "Aristotle, your questions fit one thing at a time; we tried to map all of knowledge at once. We drew it as a tree growing from memory, reason and imagination, and tied articles together with cross-references. It was built for exactly the note's wish: to see the whole extent so a reader can choose where to go. It is like a big library map showing which shelf leads to which, so you can wander from one topic to the next."
   },
   {
    "work": "Colon classification (faceted classification)",
@@ -21,7 +21,7 @@
    "year": 1933,
    "url": "https://en.wikipedia.org/wiki/Colon_classification",
    "inner": "subject = [Personality] : [Matter] ; [Energy] . [Space] ' [Time]",
-   "says": "Diderot and d'Alembert, a single tree forces every topic onto one branch. I describe any subject by five facets instead: the core thing, its materials, the processes acting on it, its place and its time. Applied to television, that gives the device, what it is made of, how it is built and watched, where, and its history, a reusable grid for seeing a topic's full extent."
+   "says": "Diderot and d'Alembert, a single tree forces every topic onto one branch. I describe any subject by five facets instead: the core thing, its materials, the processes acting on it, its place and its time. Applied to television, that gives the device, what it is made of, how it is built and watched, where, and its history, a reusable grid for seeing a topic's full extent. It is like the filters on a shopping site, item, material, use, place and year, which let you look at any product from five sides."
   },
   {
    "work": "Designing Organizations for an Information-Rich World",
@@ -29,7 +29,7 @@
    "year": 1971,
    "url": "https://en.wikipedia.org/wiki/Attention_economy",
    "inner": "attention budget A fixed\ninformation I grows  ⇒  attention per item A / I shrinks",
-   "says": "Ranganathan, your grid shows everything; my warning is about choosing within it. When information is abundant, attention becomes the scarce resource. That is why the note's question grows sharper in an age of AI: when everything is reachable, the hard part is deciding what deserves your attention, and a map is what makes that choice possible."
+   "says": "Ranganathan, your grid shows everything; my warning is about choosing within it. When information is abundant, attention becomes the scarce resource. That is why the note's question grows sharper in an age of AI: when everything is reachable, the hard part is deciding what deserves your attention, and a map is what makes that choice possible. It is like a buffet with a hundred dishes: the problem is no longer finding food but choosing what fits on one plate."
   }
  ],
  "ideas": "Everything about anything can be approached with a reusable set of questions or facets rather than an endless list. Aristotle's four causes, the Encyclopédie's tree and Ranganathan's facets are such maps, each showing a topic's full extent from a different angle. Simon explains why such maps matter more when information is abundant: they turn an infinite field into a set of choices.",

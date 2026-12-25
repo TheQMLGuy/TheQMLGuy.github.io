@@ -6,7 +6,7 @@
    "year": 1984,
    "url": "https://en.wikipedia.org/wiki/Literate_programming",
    "inner": "source.web → tangle → code for the machine\nsource.web → weave  → document for people",
-   "says": "I argued that a program should be written as a document for people, with the code woven into the explanation, and kept as a work in its own right. A prompt is a new kind of program, so my view backs the student: keep prompts with their reasoning attached, not as throwaway strings."
+   "says": "I argued that a program should be written as a document for people, with the code woven into the explanation, and kept as a work in its own right. A prompt is a new kind of program, so my view backs the student: keep prompts with their reasoning attached, not as throwaway strings. It is like a family recipe written as a story with notes on why each spice goes in, so the next cook can change it wisely."
   },
   {
    "work": "Prompt Programming for Large Language Models: Beyond the Few-Shot Paradigm",
@@ -14,7 +14,7 @@
    "year": 2021,
    "url": "https://arxiv.org/abs/2102.07350",
    "inner": "prompt = program\nmodel  = interpreter\noutput = run(model, prompt)",
-   "says": "Knuth, we took your hint literally: prompts are programs written in natural language, and careful prompt design can match or beat giving a model worked examples. If a prompt is a program, it deserves what code gets: a name, reuse and revision."
+   "says": "Knuth, we took your hint literally: prompts are programs written in natural language, and careful prompt design can match or beat giving a model worked examples. If a prompt is a program, it deserves what code gets: a name, reuse and revision. It is like a well-written note of instructions for a new cook: the wording itself does the teaching, so it is worth keeping and improving."
   },
   {
    "work": "PromptSource: An Integrated Development Environment and Repository for Natural Language Prompts",
@@ -22,7 +22,7 @@
    "year": 2022,
    "url": "https://arxiv.org/abs/2202.01279",
    "inner": "{{premise}} Question: does this imply \"{{hypothesis}}\"? ||| {{answer_choices[label]}}",
-   "says": "Reynolds and McDonell, we built the library your view calls for. We collected thousands of prompts as templates, each written, reviewed and versioned, and used them to build training data. It is a working example of prompts treated as lasting artifacts with authors and history, exactly what the student wants."
+   "says": "Reynolds and McDonell, we built the library your view calls for. We collected thousands of prompts as templates, each written, reviewed and versioned, and used them to build training data. It is a working example of prompts treated as lasting artifacts with authors and history, exactly what the student wants. It is like a shared recipe book in a hostel kitchen, where every recipe carries the cook's name and a date for each change."
   },
   {
    "work": "DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines",
@@ -30,7 +30,7 @@
    "year": 2023,
    "url": "https://arxiv.org/abs/2310.03714",
    "inner": "qa = dspy.ChainOfThought(\"question -> answer\")\ncompiled = optimizer.compile(qa, trainset=examples)   # judged by a metric\n# prompt text is generated, not hand-written",
-   "says": "I agree prompts deserve care, but I push back on which part to keep. Hand-written prompt strings are brittle and tied to one model, so I generate and optimise them from a declared task, examples and a metric. My counterpoint to PromptSource and the student: the lasting artifact may be the task, the examples and the test, with the exact wording regenerated as models change."
+   "says": "I agree prompts deserve care, but I push back on which part to keep. Hand-written prompt strings are brittle and tied to one model, so I generate and optimise them from a declared task, examples and a metric. My counterpoint to PromptSource and the student: the lasting artifact may be the task, the examples and the test, with the exact wording regenerated as models change. It is like keeping the dish you want, a tasting test and a few sample plates, and letting each new cook write their own recipe card to hit it."
   }
  ],
  "ideas": "The characters agree prompts behave like programs and benefit from documentation, review and versioning, and shared prompt libraries already exist. They add a caution: a prompt's exact wording is tied to the model it was written for, so what keeps its value longest is the intent, the examples and the test of whether the output was right, with the wording revised over time.",

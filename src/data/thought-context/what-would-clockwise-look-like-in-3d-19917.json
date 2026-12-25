@@ -1,38 +1,38 @@
 {
-  "previous": [
-    {
-      "work": "Concerning the Ultimate Ground of the Differentiation of Directions in Space",
-      "by": "Immanuel Kant",
-      "year": 1768,
-      "url": null,
-      "inner": "P1: a left hand L and a right hand R have identical internal relations\nP2: no motion makes L coincide with R\n∴ handedness is not fixed by internal relations alone; it needs space as a whole",
-      "says": "A left and a right hand match in every internal measurement, yet no motion makes one fit where the other was. So handedness is real but cannot be read off the object alone; it needs a relation to space as a whole. That is the deep form of the note's discovery that clockwise depends on where you stand."
-    },
-    {
-      "work": "Molecular chirality in tartaric acid",
-      "by": "Louis Pasteur",
-      "year": 1848,
-      "url": "https://en.wikipedia.org/wiki/Chirality_(chemistry)",
-      "inner": "molecule M, mirror image M*\nno rotation R with R(M) = M*\nM and M* turn polarised light in opposite directions",
-      "says": "Kant spoke of hands; I found them in molecules. Crystals of tartaric acid came in mirror-image forms, and their solutions turned polarised light in opposite directions. Like the note's right-handed screw, a handed molecule stays itself under every rotation and flips only in a mirror."
-    },
-    {
-      "work": "Wu experiment",
-      "by": "Chien-Shiung Wu and colleagues",
-      "year": 1957,
-      "url": "https://en.wikipedia.org/wiki/Wu_experiment",
-      "inner": "⟨J · p_e⟩ < 0   (electrons leave mostly opposite the nuclear spin)\n⇒ the mirror image is not equally likely: parity is violated",
-      "says": "Pasteur's two forms are mirror twins with equal rights in chemistry; I found that nature does not always treat mirror twins equally. Cobalt-60 nuclei lined up by spin shoot their electrons mostly in one direction relative to that spin. So there is a left and right written into the weak force itself, not chosen by convention."
-    },
-    {
-      "work": "The Ambidextrous Universe",
-      "by": "Martin Gardner",
-      "year": 1964,
-      "url": "https://en.wikipedia.org/wiki/The_Ambidextrous_Universe",
-      "inner": "Ozma problem: tell a distant alien which way is clockwise, by radio only\ndescriptions ✗   cobalt-60 experiment ✓",
-      "says": "Wu's result solves my puzzle. Imagine telling a distant alien by radio which way is clockwise: no description of shapes works, since their picture could be our mirror image. But you can say, run the cobalt-60 experiment and see which way the electrons go, with one catch I also noted: an alien made of antimatter would get the mirror answer. Clockwise in full 3D becomes an axis plus the handedness nature itself prefers."
-    }
-  ],
-  "ideas": "Clockwise is meaningful only with an axis and a viewing side; the viewpoint-free notion is handedness, such as a right-handed screw or helix, which no rotation changes and only a mirror reverses. Physics encodes this by treating angular velocity as an arrow along the axis fixed by the right-hand rule. Kant saw that handedness cannot come from internal measurements alone, and the Wu experiment showed nature itself prefers one hand, which gives an absolute reference.",
-  "turn": "Kant, Pasteur, Wu and Gardner turn to Divyansh: now that handedness can be told without a viewpoint, what is clockwise in his 3D picture?"
+ "previous": [
+  {
+   "work": "Concerning the Ultimate Ground of the Differentiation of Directions in Space",
+   "by": "Immanuel Kant",
+   "year": 1768,
+   "url": "https://en.wikipedia.org/wiki/Immanuel_Kant",
+   "inner": "P1: a left hand L and a right hand R have identical internal relations\nP2: no motion makes L coincide with R\n∴ handedness is not fixed by internal relations alone; it needs space as a whole",
+   "says": "A left and a right hand match in every internal measurement, yet no motion makes one fit where the other was. So handedness is real but cannot be read off the object alone; it needs a relation to space as a whole. That is the deep form of the note's discovery that clockwise depends on where you stand."
+  },
+  {
+   "work": "Molecular chirality in tartaric acid",
+   "by": "Louis Pasteur",
+   "year": 1848,
+   "url": "https://en.wikipedia.org/wiki/Chirality_(chemistry)",
+   "inner": "molecule M, mirror image M*\nno rotation R with R(M) = M*\nM and M* turn polarised light in opposite directions",
+   "says": "Kant spoke of hands; I found them in molecules. Crystals of tartaric acid came in mirror-image forms, and their solutions turned polarised light in opposite directions. Like the note's right-handed screw, a handed molecule stays itself under every rotation and flips only in a mirror. It is like a right-hand glove that stays a right-hand glove however you turn it and becomes a left one only in the mirror."
+  },
+  {
+   "work": "Wu experiment",
+   "by": "Chien-Shiung Wu and colleagues",
+   "year": 1957,
+   "url": "https://en.wikipedia.org/wiki/Wu_experiment",
+   "inner": "⟨J · p_e⟩ < 0   (electrons leave mostly opposite the nuclear spin)\n⇒ the mirror image is not equally likely: parity is violated",
+   "says": "Pasteur's two forms are mirror twins with equal rights in chemistry; I found that nature does not always treat mirror twins equally. Cobalt-60 nuclei lined up by spin shoot their electrons mostly in one direction relative to that spin. So there is a left and right written into the weak force itself, not chosen by convention. It is like finding that nature favours one hand, the way most people write with one hand, instead of using both equally."
+  },
+  {
+   "work": "The Ambidextrous Universe",
+   "by": "Martin Gardner",
+   "year": 1964,
+   "url": "https://en.wikipedia.org/wiki/The_Ambidextrous_Universe",
+   "inner": "Ozma problem: tell a distant alien which way is clockwise, by radio only\ndescriptions ✗   cobalt-60 experiment ✓",
+   "says": "Wu's result solves my puzzle. Imagine telling a distant alien by radio which way is clockwise: no description of shapes works, since their picture could be our mirror image. But you can say, run the cobalt-60 experiment and see which way the electrons go, with one catch I also noted: an alien made of antimatter would get the mirror answer. Clockwise in full 3D becomes an axis plus the handedness nature itself prefers. It is like explaining left and right over the phone to someone who cannot see you: describing shapes fails, so you need something both of you can watch."
+  }
+ ],
+ "ideas": "Clockwise is meaningful only with an axis and a viewing side; the viewpoint-free notion is handedness, such as a right-handed screw or helix, which no rotation changes and only a mirror reverses. Physics encodes this by treating angular velocity as an arrow along the axis fixed by the right-hand rule. Kant saw that handedness cannot come from internal measurements alone, and the Wu experiment showed nature itself prefers one hand, which gives an absolute reference.",
+ "turn": "Kant, Pasteur, Wu and Gardner turn to Divyansh: now that handedness can be told without a viewpoint, what is clockwise in his 3D picture?"
 }

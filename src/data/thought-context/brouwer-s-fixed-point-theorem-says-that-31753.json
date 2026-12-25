@@ -6,7 +6,7 @@
    "year": 1817,
    "url": "https://en.wikipedia.org/wiki/Intermediate_value_theorem",
    "inner": "g(x) = f(x) − x on [a, b]\ng(a) ≥ 0,  g(b) ≤ 0  ⇒  ∃c: g(c) = 0  ⇒  f(c) = c",
-   "says": "In one dimension the theorem is mine. If f maps [a, b] into itself, then f(x) − x is at least 0 at a and at most 0 at b, so somewhere it crosses 0. The note's open interval (0, 1) shows what breaks without closedness: x ↦ x/2 slides every point toward 0, and 0 is not there to be the fixed point. Two separate intervals show what breaks without connectedness: a map can just jump across the gap."
+   "says": "In one dimension the theorem is mine. If f maps [a, b] into itself, then f(x) − x is at least 0 at a and at most 0 at b, so somewhere it crosses 0. The note's open interval (0, 1) shows what breaks without closedness: x ↦ x/2 slides every point toward 0, and 0 is not there to be the fixed point. Two separate intervals show what breaks without connectedness: a map can just jump across the gap. It is like a day that starts below 25 degrees in the morning and ends above it in the afternoon: at some moment it was exactly 25."
   },
   {
    "work": "Brouwer's fixed-point theorem",
@@ -14,7 +14,7 @@
    "year": 1912,
    "url": "https://en.wikipedia.org/wiki/Brouwer_fixed-point_theorem",
    "inner": "no continuous r: Dⁿ → Sⁿ⁻¹ with r = id on Sⁿ⁻¹\nif f(x) ≠ x for all x: ray from f(x) through x hits Sⁿ⁻¹ at r(x)  ⇒  contradiction",
-   "says": "Bolzano, in higher dimensions there is no single crossing to watch, so I argue by contradiction. If f moved every point, I could draw a ray from f(x) through x and push the whole ball continuously onto its boundary sphere, and that is impossible. So the real requirement is shape: the set must be like a closed ball. Compact plus convex is a handy guarantee of that, but convexity is not necessary, since a filled-in star works too, while a ring fails because rotating it moves every point."
+   "says": "Bolzano, in higher dimensions there is no single crossing to watch, so I argue by contradiction. If f moved every point, I could draw a ray from f(x) through x and push the whole ball continuously onto its boundary sphere, and that is impossible. So the real requirement is shape: the set must be like a closed ball. Compact plus convex is a handy guarantee of that, but convexity is not necessary, since a filled-in star works too, while a ring fails because rotating it moves every point. It is like stirring a cup of tea: however you stir, once it settles, some point of the tea is right back where it started."
   },
   {
    "work": "Sperner's lemma",
@@ -22,7 +22,7 @@
    "year": 1928,
    "url": "https://en.wikipedia.org/wiki/Sperner's_lemma",
    "inner": "any Sperner colouring of a triangulated simplex has a fully coloured cell\nmesh → 0  ⇒  points x_k with |f(x_k) − x_k| → 0\ncompact  ⇒  x_k → x*,  f(x*) = x*",
-   "says": "Brouwer, I can make your proof almost a counting game. Colour the corners of a finely cut triangle by the direction f pushes them, and some small cell always gets every colour; there f nearly fixes points. Then compactness does exactly the job the note suspects: it lets me pick a sequence of these near-fixed points that converges to a point inside the set, and that limit is truly fixed."
+   "says": "Brouwer, I can make your proof almost a counting game. Colour the corners of a finely cut triangle by the direction f pushes them, and some small cell always gets every colour; there f nearly fixes points. Then compactness does exactly the job the note suspects: it lets me pick a sequence of these near-fixed points that converges to a point inside the set, and that limit is truly fixed. It is like a big jigsaw coloured in three shades with fixed colours along its edges: somewhere inside, one small piece is forced to show all three."
   },
   {
    "work": "Schauder fixed-point theorem",
@@ -30,7 +30,7 @@
    "year": 1930,
    "url": "https://en.wikipedia.org/wiki/Schauder_fixed-point_theorem",
    "inner": "unit ball B ⊂ ℓ²: closed, bounded, convex, NOT compact  ⇒  a fixed-point-free continuous f: B → B exists (Kakutani)\nK compact convex,  f: K → K continuous  ⇒  ∃x: f(x) = x",
-   "says": "Sperner, your last step is the one that fails in infinite dimensions. There a closed, bounded ball need not be compact, and Kakutani later wrote down a continuous map of the unit ball of ℓ² with no fixed point. I restored the theorem by demanding genuine compactness, which shows that the note's closed and bounded was only standing in for compactness, and only in finite dimensions."
+   "says": "Sperner, your last step is the one that fails in infinite dimensions. There a closed, bounded ball need not be compact, and Kakutani later wrote down a continuous map of the unit ball of ℓ² with no fixed point. I restored the theorem by demanding genuine compactness, which shows that the note's closed and bounded was only standing in for compactness, and only in finite dimensions. It is like a hotel corridor with no last room: everyone can step one door along and no one stays put, because there is always another door to move into."
   }
  ],
  "ideas": "Compactness is what stops near-fixed points from escaping to a missing edge or to infinity, while convexity is just a simple way to guarantee the set has the shape of a ball, with no holes or gaps. The note is right that this is not the Extreme Value Theorem, yet both lean on compactness the same way: a sequence that gets ever closer to the goal must settle on a point that is still inside the set.",

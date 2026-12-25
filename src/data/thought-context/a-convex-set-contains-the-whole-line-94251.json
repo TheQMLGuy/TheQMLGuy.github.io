@@ -14,7 +14,7 @@
    "year": 1906,
    "url": "https://en.wikipedia.org/wiki/Jensen%27s_inequality",
    "inner": "f((1−t)x + ty) ≤ (1−t)·f(x) + t·f(y)\nf convex  ⇔  {(x, r) : r ≥ f(x)} is a convex set",
-   "says": "Minkowski, I borrowed your mixing formula and pointed it at functions. A function is convex when its value at a blend of two points never rises above the blend of its two values, so the chord always lies on or above the curve. Put differently, a function is convex exactly when the region above its graph passes your segment test, and that is the bridge from the student's shapes to his optimisation claim."
+   "says": "Minkowski, I borrowed your mixing formula and pointed it at functions. A function is convex when its value at a blend of two points never rises above the blend of its two values, so the chord always lies on or above the curve. Put differently, a function is convex exactly when the region above its graph passes your segment test, and that is the bridge from the student's shapes to his optimisation claim. It is like a bowl on the kitchen shelf: lay a chopstick across any two points of its inner surface and the stick stays above the curve, never dipping below it."
   },
   {
    "work": "Hyperplane separation theorem",
@@ -29,7 +29,7 @@
    "year": 2004,
    "url": "https://web.stanford.edu/~boyd/cvxbook/",
    "inner": "x* local min; suppose y ∈ C with f(y) < f(x*)\nz = (1−t)x* + ty ∈ C,  f(z) ≤ (1−t)f(x*) + t·f(y) < f(x*) for every small t > 0\n⇒ x* was not a local min. Contradiction.",
-   "says": "I put all three of you to work at once. Minkowski's segment keeps the point z inside the set, Jensen's inequality says f is lower there, and since z can be as close to the local minimum as we like, no better point can exist anywhere: every local minimum is global, exactly as the student wrote. This is why convex problems are solved reliably, while non-convex ones, like most neural network training, can trap a search in a poor valley."
+   "says": "I put all three of you to work at once. Minkowski's segment keeps the point z inside the set, Jensen's inequality says f is lower there, and since z can be as close to the local minimum as we like, no better point can exist anywhere: every local minimum is global, exactly as the student wrote. This is why convex problems are solved reliably, while non-convex ones, like most neural network training, can trap a search in a poor valley. It is like rolling a marble in a kitchen bowl: wherever it settles is the bottom, while in an egg tray it can get stuck in the wrong cup."
   }
  ],
  "ideas": "The conversation confirms the note's definition and its payoff, with one wording fix: filled shapes are convex, their boundary curves are not. The same mixing formula (1−t)x + ty governs convex sets and convex functions, linked through the region above a graph. Because convex shapes have no hidden pockets, local information such as a slope or a single separating wall tells the whole story, which is what makes a local minimum global.",

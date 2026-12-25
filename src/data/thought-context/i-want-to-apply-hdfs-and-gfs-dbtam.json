@@ -6,7 +6,7 @@
    "year": 2003,
    "url": "https://en.wikipedia.org/wiki/Google_File_System",
    "inner": "file → 64 MB chunks × 3 replicas on cheap machines\nmachine dies  ⇒  copy chunk from another replica",
-   "says": "I assumed machines fail all the time, so I stored huge files as big chunks copied across many cheap computers and recovered by re-copying. My open-source twin, HDFS, became the floor under Hadoop MapReduce, which wrote every intermediate step to disk. Safe, as the note says, but slow."
+   "says": "I assumed machines fail all the time, so I stored huge files as big chunks copied across many cheap computers and recovered by re-copying. My open-source twin, HDFS, became the floor under Hadoop MapReduce, which wrote every intermediate step to disk. Safe, as the note says, but slow. It is like keeping photocopies of important papers at three relatives' houses: if one house floods, you still have the papers."
   },
   {
    "work": "Resilient Distributed Datasets (Apache Spark)",
@@ -14,7 +14,7 @@
    "year": 2012,
    "url": "https://en.wikipedia.org/wiki/Apache_Spark",
    "inner": "rdd2 = rdd1.map(f).filter(g)      # lineage: rdd1 → map f → filter g\nlost partition of rdd2  ⇒  recompute from rdd1's partition",
-   "says": "GFS protects data by copying it; I protect it by remembering how it was made. I keep working data in memory and record each dataset's lineage, so a lost piece is recomputed instead of reloaded from disk. That is exactly the principle the note wants to carry over to context windows."
+   "says": "GFS protects data by copying it; I protect it by remembering how it was made. I keep working data in memory and record each dataset's lineage, so a lost piece is recomputed instead of reloaded from disk. That is exactly the principle the note wants to carry over to context windows. It is like keeping the recipe instead of a spare cake: if the cake is dropped, you simply bake it again."
   },
   {
    "work": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
@@ -22,7 +22,7 @@
    "year": 2020,
    "url": "https://arxiv.org/abs/2005.11401",
    "inner": "p(y | x) = Σ_{z ∈ top-k(x)} p(z | x) · p(y | x, z)\nevery query: retrieve again",
-   "says": "I defined the pattern the note wants to improve: fetch relevant passages from an index, then condition the model on them. In my basic form every query retrieves from scratch and keeps no record of how earlier context was assembled. Zaharia would call that a pipeline with no lineage, and the note is right that this is a gap."
+   "says": "I defined the pattern the note wants to improve: fetch relevant passages from an index, then condition the model on them. In my basic form every query retrieves from scratch and keeps no record of how earlier context was assembled. Zaharia would call that a pipeline with no lineage, and the note is right that this is a gap. It is like a student who walks to the library from scratch for every question, never noting which books helped last time."
   },
   {
    "work": "Efficient Memory Management for Large Language Model Serving with PagedAttention (vLLM)",
@@ -30,7 +30,7 @@
    "year": 2023,
    "url": "https://arxiv.org/abs/2309.06180",
    "inner": "KV cache → fixed-size blocks (like OS pages)\nsame prefix  ⇒  share blocks; copy on write",
-   "says": "Half of the note already exists in me. I keep the model's processed context, the key-value cache, hot in GPU memory in pages that requests with the same prefix can share. What I store is computed state, not a lineage recipe, so rebuilding a lost piece from how it was made, Spark-style, is still open ground."
+   "says": "Half of the note already exists in me. I keep the model's processed context, the key-value cache, hot in GPU memory in pages that requests with the same prefix can share. What I store is computed state, not a lineage recipe, so rebuilding a lost piece from how it was made, Spark-style, is still open ground. It is like a restaurant that keeps a pot of base gravy warm for every dish that starts the same way, but keeps no note of how the gravy was made."
   }
  ],
  "ideas": "Big-data systems moved from writing everything to disk (GFS, HDFS, MapReduce) to keeping data in memory and remembering how it was made (Spark's lineage). LLM serving has already taken the first half, keeping processed context hot and shared across requests through prefix and KV caching. The less explored half is lineage for context: recording which retrievals and transformations built each part of a prompt, so it can be rebuilt or audited cheaply.",

@@ -6,7 +6,7 @@
    "year": 1847,
    "url": "https://en.wikipedia.org/wiki/Ideal_number",
    "inner": "p regular  (p does not divide the class number of ℚ(ζ_p))\n⇒  x^p + y^p = z^p has no solution with xyz ≠ 0",
-   "says": "I tried to factor x^p + y^p using p-th roots of unity and found that unique factorisation breaks in those number systems. To repair it I invented ideal numbers, the seed of modern ideal theory, and proved Fermat for every regular prime. So the note's point is my story: the equation would not yield until new tools existed."
+   "says": "I tried to factor x^p + y^p using p-th roots of unity and found that unique factorisation breaks in those number systems. To repair it I invented ideal numbers, the seed of modern ideal theory, and proved Fermat for every regular prime. So the note's point is my story: the equation would not yield until new tools existed. It is like a lock that no key in the shop fits: I had to cut a new kind of key before the door would open."
   },
   {
    "work": "Ribet's theorem (the Frey curve link)",
@@ -14,7 +14,7 @@
    "year": 1986,
    "url": "https://en.wikipedia.org/wiki/Ribet's_theorem",
    "inner": "a^p + b^p = c^p  ⇒  E: y² = x(x − a^p)(x + b^p)\nE is semistable but cannot be modular  (Ribet)",
-   "says": "Kummer, your road ran out at the irregular primes, so we changed roads entirely. Frey noticed that a solution would build an elliptic curve so strange that it could not be modular, and Ribet proved it. That turned Fermat into a consequence of the Taniyama–Shimura–Weil conjecture: prove every such curve is modular and the strange curve, and with it any solution, cannot exist."
+   "says": "Kummer, your road ran out at the irregular primes, so we changed roads entirely. Frey noticed that a solution would build an elliptic curve so strange that it could not be modular, and Ribet proved it. That turned Fermat into a consequence of the Taniyama–Shimura–Weil conjecture: prove every such curve is modular and the strange curve, and with it any solution, cannot exist. It is like proving nobody broke in by showing that a break-in would have set off an alarm that never rang."
   },
   {
    "work": "Modular elliptic curves and Fermat's Last Theorem",
@@ -22,7 +22,7 @@
    "year": 1995,
    "url": "https://doi.org/10.2307/2118559",
    "inner": "E/ℚ semistable  ⇒  E modular\n⇒  Frey curve impossible  ⇒  no solutions for n > 2",
-   "says": "Frey and Ribet, you handed me the target and I hit enough of it. I proved that every semistable elliptic curve over the rationals is modular, which covers the Frey curve, and Fermat follows. The note is right that Galois representations are the language of my proof: I compared the representations coming from the curve with those coming from modular forms."
+   "says": "Frey and Ribet, you handed me the target and I hit enough of it. I proved that every semistable elliptic curve over the rationals is modular, which covers the Frey curve, and Fermat follows. The note is right that Galois representations are the language of my proof: I compared the representations coming from the curve with those coming from modular forms. It is like matching fingerprints: I compared the print each curve leaves with the prints modular forms leave and showed they line up."
   },
   {
    "work": "The modularity theorem",
@@ -30,7 +30,7 @@
    "year": 2001,
    "url": "https://en.wikipedia.org/wiki/Modularity_theorem",
    "inner": "every E/ℚ  ↔  a weight-2 newform f\na_p(E) = a_p(f) for all primes p of good reduction",
-   "says": "Wiles, we extended your method to every elliptic curve over the rationals, finishing the full modularity theorem, which is one instance of the Langlands program. One kind correction to the note: elliptic curve cryptography uses curves over finite fields and does not rely on modularity at all. The curves are shared, the theorem is not."
+   "says": "Wiles, we extended your method to every elliptic curve over the rationals, finishing the full modularity theorem, which is one instance of the Langlands program. One kind correction to the note: elliptic curve cryptography uses curves over finite fields and does not rely on modularity at all. The curves are shared, the theorem is not. It is like a family car and a racing car built on the same kind of frame: the frame is shared, but what each is used for has nothing to do with the other."
   }
  ],
  "ideas": "The history backs the note's main claim: a simple equation pushed mathematicians to build ideal theory, to link elliptic curves with modular forms, and to work in the language of Galois representations. The proof works by showing a solution would create an object that cannot exist, which made Fermat a corollary of a deep structural theorem, one piece of the Langlands program; cryptography shares the curves but not the theorem.",

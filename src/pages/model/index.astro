@@ -14,6 +14,14 @@ import { url } from '../../lib/url';
     <HeroDoor verb="trace" tone="gilt" note="Every version stays." />
   </section>
 
+  <nav class="ver-jump" aria-label="Jump to a version">
+    <label class="ui-s" for="ver-select">Jump to</label>
+    <select id="ver-select">
+      {versions.map((v) => <option value={versionSlug(v)}>Version {v.version}: {v.title}</option>)}
+      <option value="evidence">Why every part needs an example</option>
+    </select>
+  </nav>
+
   {versions.map((v) => (
     <section class="section model-version" id={versionSlug(v)}>
       <div class="section-head">
@@ -41,6 +49,16 @@ import { url } from '../../lib/url';
   </section>
 </Base>
 
+<script>
+  const sel = document.getElementById('ver-select') as HTMLSelectElement | null;
+  if (sel) {
+    const sync = () => { const h = location.hash.slice(1); if ([...sel.options].some((o) => o.value === h)) sel.value = h; };
+    sync();
+    window.addEventListener('hashchange', sync);
+    sel.addEventListener('change', () => { location.hash = sel.value; });
+  }
+</script>
+
 <style>
   .sources { color: var(--ink-muted); }
   @media (max-width: 1100px) {
@@ -49,7 +67,7 @@ import { url } from '../../lib/url';
   .model-summary { margin: 0; color: var(--ink); font-weight: 500; }
   .ve-divider { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-6) 0; color: var(--ink-muted); max-width: var(--measure-essay); }
   .ve-divider::before, .ve-divider::after { content: ''; flex: 1; border-top: 1px solid var(--edge); }
-  .model-side { position: sticky; top: var(--space-7); max-height: calc(100vh - 2 * var(--space-7)); overflow-y: auto; }
+  .model-side { position: sticky; top: 80px; max-height: calc(100vh - 2 * var(--space-7)); overflow-y: auto; }
   .ve { color: var(--ink); max-width: var(--measure-essay); }
   .ve :global(h2) { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.25; margin: var(--space-6) 0 var(--space-3); }
   .ve :global(p) { margin: 0 0 1.1em; }
@@ -60,5 +78,8 @@ import { url } from '../../lib/url';
   .ve :global(li) { margin-bottom: var(--space-2); }
   .ve :global(.mine) { color: var(--gilt-ink); font-style: italic; border-left: 3px solid var(--edge); padding-left: var(--space-3); }
   @media (max-width: 980px) { .model-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); } .model-side { position: static; order: -1; max-height: none; overflow: visible; } .model-row :global(.model-fig) { max-width: 420px; } }
+  .ver-jump { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; background: var(--ground); border-bottom: 1px solid var(--edge); }
+  .ver-jump select { font: inherit; font-family: var(--font-sans); font-size: 15px; padding: 6px 10px; border: 1px solid var(--edge); border-radius: var(--radius-2); background: var(--ground-raised); color: var(--ink); max-width: 100%; }
+  .model-version, #evidence { scroll-margin-top: 72px; }
   .model-note { max-width: var(--measure-essay); color: var(--ink); }
 </style>

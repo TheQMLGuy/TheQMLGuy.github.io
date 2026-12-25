@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "The generalised binomial theorem (binomial series)",
+   "by": "Isaac Newton",
+   "year": 1665,
+   "url": "https://en.wikipedia.org/wiki/Binomial_series",
+   "inner": "(1 + x)^r = Σ_{k≥0} C(r, k) x^k,   C(r, k) = r(r−1)⋯(r−k+1) / k!\nC(1/2, 2) = (1/2)(−1/2) / 2 = −1/8",
+   "says": "I extended choose long before the Gamma function existed, but only in the top number. To expand (1 + x) to a fractional or negative power I needed r choose k for any r, and the falling product works for any r as long as k stays a whole number. So half of the note's idea is already old and useful."
+  },
+  {
+   "work": "The Gamma function",
+   "by": "Leonhard Euler",
+   "year": 1729,
+   "url": "https://en.wikipedia.org/wiki/Gamma_function",
+   "inner": "Γ(z) = ∫₀^∞ t^(z−1) e^(−t) dt,   Γ(n+1) = n!,   Γ(1/2) = √π\nC(z, w) = Γ(z+1) / ( Γ(w+1) · Γ(z−w+1) )\nC(1, 1/2) = 1 / Γ(3/2)² = 4/π ≈ 1.27",
+   "says": "Newton, I free the bottom number too. My function extends the factorial to almost every complex number, so the note's ratios give C(z, w) and P(z, w) for complex z and w away from the poles, which is where the formula breaks. Choosing half of one thing then gives 4/π, a perfectly good number, but it no longer counts any selection of objects; it is a value of a smooth function."
+  },
+  {
+   "work": "Vandermonde's identity (Chu–Vandermonde)",
+   "by": "Alexandre-Théophile Vandermonde",
+   "year": 1772,
+   "url": "https://en.wikipedia.org/wiki/Vandermonde's_identity",
+   "inner": "Σ_k C(m, k) · C(n, r − k) = C(m + n, r)\nholds for all complex m, n  (r and k whole numbers)",
+   "says": "Euler, I can answer part of the note's open question. My identity holds when the top numbers are any complex values, because both sides are polynomials in them that agree on infinitely many whole numbers. So identities in the upper index carry over exactly, and so does Newton's theorem; with a fractional lower index the sums run over whole numbers and do not reach those values directly."
+  },
+  {
+   "work": "Bohr–Mollerup theorem",
+   "by": "Harald Bohr, Johannes Mollerup",
+   "year": 1922,
+   "url": "https://en.wikipedia.org/wiki/Bohr–Mollerup_theorem",
+   "inner": "f(1) = 1,  f(x+1) = x·f(x),  log f convex on x > 0  ⇒  f = Γ",
+   "says": "Vandermonde, one worry remains: why trust Euler's extension rather than some other curve through the factorials? We proved that Gamma is the only function that matches the factorial rule and is log-convex. So the note's extension is not one arbitrary choice among many; it is the natural one."
+  }
+ ],
+ "ideas": "Extending nCr and nPr through Gamma is standard, and Bohr–Mollerup shows it is the natural extension. Identities that are polynomial in the upper number, like Vandermonde's and Newton's binomial series, carry over exactly to complex values. A fractional lower number has no counting meaning: its meaning comes from how the function behaves algebraically and analytically, not from choosing objects.",
+ "turn": "Newton, Euler, Vandermonde, Bohr and Mollerup turn to Divyansh: what does he think it means to choose 4/π ways, half of one thing, and does a number need to count to mean something?"
+}

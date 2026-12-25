@@ -1,0 +1,36 @@
+{
+ "previous": [
+  {
+   "work": "Man-Computer Symbiosis",
+   "by": "J. C. R. Licklider",
+   "year": 1960,
+   "url": "https://en.wikipedia.org/wiki/Man%E2%80%93Computer_Symbiosis",
+   "inner": "human: set goals, judge, decide\ncomputer: routine work, in real time\npartnership > either alone",
+   "says": "I imagined people and computers as close partners working in real time, the machine doing the routine so the person can think. A canvas that reshapes itself around your intent is my vision with today's tools. I would only remind you that in a partnership the human still sets the goals."
+  },
+  {
+   "work": "Flow: The Psychology of Optimal Experience",
+   "by": "Mihaly Csikszentmihalyi",
+   "year": 1990,
+   "url": "https://en.wikipedia.org/wiki/Flow_(psychology)",
+   "inner": "challenge ≫ skill → anxiety\nchallenge ≪ skill → boredom\nchallenge ≈ skill, clear feedback → flow",
+   "says": "Licklider gives the partnership; I describe the state the note is chasing. Flow happens when the challenge matches the person's skill and the feedback is clear. Showing just enough controls for the user's level fits my findings, as long as the screen gives clear, steady feedback rather than surprises."
+  },
+  {
+   "work": "Direct manipulation vs. interface agents (debate)",
+   "by": "Ben Shneiderman and Pattie Maes",
+   "year": 1997,
+   "inner": "Shneiderman: predictable + visible + user commands  ⇒  sense of control\nMaes: agent learns + acts for user  ⇒  less work\nnote = both at once",
+   "says": "We argued this out in public. One of us held that users want predictable, visible controls they command; the other that agents should learn and act on the user's behalf. The note wants both, which is exactly our tension: a canvas that rearranges itself can feel helpful, or can take away the user's sense of control and break the flow Csikszentmihalyi describes."
+  },
+  {
+   "work": "Principles of Mixed-Initiative User Interfaces",
+   "by": "Eric Horvitz",
+   "year": 1999,
+   "inner": "act  iff  P(goal | evidence) > threshold\nthreshold set by cost(wrong guess) vs benefit(right guess)\nmake undo cheap; learn from corrections",
+   "says": "I try to resolve Shneiderman and Maes's debate with rules. Act only when confident about the user's goal, weigh the cost of a wrong guess, make every action easy to undo or refine, and learn from corrections. These lessons came partly from the Office Assistant era, and they map straight onto the note's idea of a canvas taught by corrections."
+  }
+ ],
+ "ideas": "The note sits in a long line from Licklider's symbiosis through the agents-versus-direct-manipulation debate. That research says adaptive interfaces work when they keep users in control, stay predictable where it matters, act only on confident guesses and are cheap to correct, and that they annoy people when they guess wrong or move things unexpectedly. Inferring emotional state adds a risk of feeling intrusive, so how often and how visibly the canvas changes matters as much as what it shows.",
+ "turn": "Licklider, Csikszentmihalyi, Shneiderman, Maes and Horvitz turn to Divyansh: when the canvas guesses wrong, how should it let him take the wheel back?"
+}

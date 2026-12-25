@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "An Enquiry Concerning Human Understanding",
+   "by": "David Hume",
+   "year": 1748,
+   "url": "https://en.wikipedia.org/wiki/An_Enquiry_Concerning_Human_Understanding",
+   "inner": "P1: we observe E1, then E2, again and again.\nP2: we never observe a necessary connection between them.\n∴ cause = constant conjunction + the mind's habit of expecting E2",
+   "says": "I never once saw a cause; I saw one event regularly followed by another, and my mind came to expect the second. I also put it another way: if the first had not been, the second would never have existed. Telling because from despite begins with this problem, since watching events happen in order cannot by itself show which one it is."
+  },
+  {
+   "work": "A Probabilistic Theory of Causality",
+   "by": "Patrick Suppes",
+   "year": 1970,
+   "url": "https://plato.stanford.edu/entries/causation-probabilistic/",
+   "inner": "because:  P(E2 | E1) > P(E2 | ¬E1)\ndespite:  P(E2 | E1) < P(E2 | ¬E1),  yet E2 occurred",
+   "says": "Hume, I turned your regularity into probabilities. An earlier event is a cause if it raises the chance of the later one, and a negative cause if it lowers it. That gives the student his two words directly: because when event 1 made event 2 more likely, despite when it made it less likely and event 2 happened anyway."
+  },
+  {
+   "work": "Causation",
+   "by": "David Lewis",
+   "year": 1973,
+   "url": "https://plato.stanford.edu/entries/causation-counterfactual/",
+   "inner": "E1 causes E2  ⇔  (¬E1 □→ ¬E2)   (had E1 not happened, E2 would not have)\ndespite:  ¬E1 □→ E2, at least as readily",
+   "says": "Suppes, your probabilities can be fooled by coincidence, so I took up Hume's second phrasing instead. Event 1 caused event 2 if, in the closest world where event 1 did not happen, event 2 did not happen either. Despite then means event 2 would have happened at least as readily without event 1."
+  },
+  {
+   "work": "Causality: Models, Reasoning, and Inference",
+   "by": "Judea Pearl",
+   "year": 2000,
+   "url": "https://en.wikipedia.org/wiki/Causality_(book)",
+   "inner": "seeing:  P(E2 | E1)          doing:  P(E2 | do(E1))\nbecause ⇔ P(E2 | do(E1)) > P(E2 | do(¬E1))\nhidden common cause Z can make P(E2 | E1) mislead",
+   "says": "Lewis, your nearby worlds are hard to visit, so I gave tools to compute them from data. The key is the difference between seeing event 1 and setting it by intervention; a hidden common factor can make a despite look like a because when we merely watch. So the student's test becomes concrete: compare what happens to event 2 when event 1 is made to happen and when it is made not to."
+  }
+ ],
+ "ideas": "Philosophy and statistics turn despite versus because into a precise test: compare how likely event 2 is with and without event 1. If event 1 raises that chance it is a because; if it lowers it and event 2 happens anyway it is a despite. Pearl's interventions are the way to estimate this when hidden common causes could otherwise make one look like the other.",
+ "turn": "Hume, Suppes, Lewis and Pearl turn to Divyansh: in the events he cares about, what would he intervene on to tell despite from because?"
+}

@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "Designing Organizations for an Information-Rich World",
+   "by": "Herbert A. Simon",
+   "year": 1971,
+   "url": "https://en.wikipedia.org/wiki/Attention_economy",
+   "inner": "attention budget A is fixed\ninformation I grows  ⇒  attention per item A / I shrinks",
+   "says": "Information consumes the attention of whoever receives it, so a wealth of information makes a poverty of attention. That is the note's cost claim in my terms: every extra sentence of polite filler spends something scarce, the reader's attention, and leaves less for the one insight that mattered."
+  },
+  {
+   "work": "Logic and Conversation (the maxim of quantity)",
+   "by": "H. P. Grice",
+   "year": 1975,
+   "url": "https://en.wikipedia.org/wiki/Cooperative_principle",
+   "inner": "Quantity 1: make your contribution as informative as required\nQuantity 2: do not make it more informative than required\n⇒ right length = what this listener needs now",
+   "says": "Simon, I agree, and I turn your cost into a rule for speakers. A cooperative speaker says as much as is needed and no more. The note is close to me, but I would adjust it: length should follow what the listener needs, not the complexity of the topic alone, since a hard topic can still deserve a short answer if the question was narrow."
+  },
+  {
+   "work": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+   "by": "Jason Wei et al.",
+   "year": 2022,
+   "url": "https://arxiv.org/abs/2201.11903",
+   "inner": "P(correct | question → steps → answer) > P(correct | question → answer)\non multi-step problems, for large models",
+   "says": "Grice, your rule was written for people; for a model, the words are also the thinking. When large models wrote out intermediate steps, their accuracy on multi-step problems rose sharply. That supports the catch the note raises: cutting the reasoning can lower the quality of the answer, not just hide the work."
+  },
+  {
+   "work": "A Long Way to Go: Investigating Length Correlations in RLHF",
+   "by": "Prasann Singhal et al.",
+   "year": 2023,
+   "url": "https://arxiv.org/abs/2310.03716",
+   "inner": "reward r(y) correlates with len(y)\nmuch of the reward gain after training ≈ answers getting longer",
+   "says": "Wei, your steps earn their length, but much length does not. We found that reward models trained on human preference ratings tend to favour longer answers, and a large part of the measured improvement came from length alone. That is a concrete reason models drift toward the padding the note complains about."
+  }
+ ],
+ "ideas": "The conversation agrees that length costs attention and that a cooperative answer gives what the listener needs and no more. It also shows two tensions: models often reason better when they write out steps, and training tends to reward length for its own sake. A practical middle ground is to separate the reasoning the model needs from the answer the reader needs.",
+ "turn": "Simon, Grice, Wei and Singhal turn to Divyansh: if length should follow need, not topic, how does he want an answer to show its reasoning without spending his attention?"
+}

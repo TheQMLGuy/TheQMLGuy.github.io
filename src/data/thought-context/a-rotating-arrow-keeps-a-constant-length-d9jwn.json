@@ -1,0 +1,37 @@
+{
+ "previous": [
+  {
+   "work": "Measurement of a Circle",
+   "by": "Archimedes",
+   "url": "https://en.wikipedia.org/wiki/Measurement_of_a_Circle",
+   "inner": "regular n-gon, centre O:  longest reach = R (to a corner),  shortest = R·cos(180°/n) (to a side's middle)\nfactor(n) = 1 / cos(180°/n):  n=3 → 2,  n=4 → √2 ≈ 1.41,  n=6 → 1.15,  n=96 → 1.0005,  n→∞ → 1",
+   "says": "I squeezed the circle between polygons of 6, 12, 24, 48 and finally 96 sides, and each doubling hugged it tighter. So for regular polygons your hunch is exactly right: your factor is 1 over the cosine of 180° divided by the number of sides, and it slides down toward 1. But notice I only ever used regular polygons; my squeezing says nothing about lopsided shapes."
+  },
+  {
+   "work": "Euler's inequality for triangles (circumradius at least twice the inradius)",
+   "by": "Leonhard Euler",
+   "year": 1765,
+   "url": "https://en.wikipedia.org/wiki/Euler%27s_theorem_in_geometry",
+   "inner": "d² = R(R − 2r)  ⇒  R ≥ 2r,  equality ⇔ equilateral\nany centre O:  longest reach ≥ enclosing radius,  shortest reach ≤ r\n⇒ factor(triangle) ≥ 2, and → ∞ as the triangle flattens",
+   "says": "Archimedes, you stopped at regular shapes, so let me take the triangles. Whatever centre you pick, the arrow's longest reach is at least the radius of the smallest circle around the triangle, and its shortest reach is at most the radius of the circle inside it; for triangles that ratio never drops below 2, and it equals 2 only for the equilateral. So the equilateral is the least restrictive triangle, and there is no single most restrictive one: squash any triangle, isosceles or scalene, thin enough and the factor grows without limit."
+  },
+  {
+   "work": "John ellipsoid theorem",
+   "by": "Fritz John",
+   "year": 1948,
+   "url": "https://en.wikipedia.org/wiki/John_ellipsoid",
+   "inner": "any convex shape K in the plane:  E ⊆ K ⊆ 2·E   (E = largest ellipse inside K)\nK symmetric about its centre:  E ⊆ K ⊆ √2·E\nworst cases: triangle → 2,  square → √2",
+   "says": "Euler, your 2 for the equilateral triangle turns up in my theorem too, and so does the student's √2 for the square. I proved that every convex shape sits between an ellipse and that ellipse blown up by 2, or by only √2 if the shape is symmetric about its centre, and the triangle and the square are the shapes that need the full stretch. So the restriction factor is not a stray idea; measured against ellipses instead of circles, it is a standard yardstick for how far a shape is from round, and it also shows that sides alone do not decide it: a long, thin shape with many sides can still be very restrictive."
+  },
+  {
+   "work": "ISO 12181 (roundness measurement)",
+   "by": "International Organization for Standardization",
+   "year": 2011,
+   "url": "https://en.wikipedia.org/wiki/Roundness",
+   "inner": "choose centre O to minimise (R_max − R_min)\nroundness error = R_max − R_min   (0 for a perfect circle)",
+   "says": "You mathematicians ask the question; I am where the answer gets used. When a shaft, bearing or piston is checked, the measuring machine finds the two circles, one around the profile and one inside it, about a shared centre placed to bring them as close as possible, and reports the gap. That is the student's longest-over-shortest idea written as a difference instead of a ratio, and it is one concrete answer to what such a factor can help us do."
+  }
+ ],
+ "ideas": "For regular polygons the factor is 1 / cos(180°/n), so more sides do mean less restriction, but sides alone do not decide it: a long, thin 100-sided shape can be far more restrictive than a square. Among triangles there is no most restrictive one; the equilateral, at exactly 2, is the least restrictive, and any triangle can be made as restrictive as you like by flattening it. The same ratio already serves as a measure of how far a shape is from round, in convex geometry (John's theorem) and in factory roundness checks.",
+ "turn": "Archimedes, Euler, John and the roundness inspectors turn to Divyansh: now that the triangle question has flipped, what does he want his restriction factor to measure?"
+}

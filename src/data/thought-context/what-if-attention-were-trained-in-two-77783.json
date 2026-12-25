@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "Show, Attend and Tell (hard vs soft attention)",
+   "by": "Kelvin Xu et al.",
+   "year": 2015,
+   "url": "https://arxiv.org/abs/1502.03044",
+   "inner": "soft: z = Σᵢ αᵢ aᵢ   (differentiable)\nhard: s ~ Categorical(α),  z = a_s   (trained with REINFORCE-style sampling)",
+   "says": "We tried both kinds of looking. Soft attention weights every location and trains smoothly; hard attention picks one location and cannot be trained by plain gradients, so we used sampling estimates. The note's binary stage is a form of hard selection and will meet the same difficulty: a yes-or-no choice has no gradient."
+  },
+  {
+   "work": "The Lottery Ticket Hypothesis",
+   "by": "Jonathan Frankle, Michael Carbin",
+   "year": 2018,
+   "url": "https://arxiv.org/abs/1803.03635",
+   "inner": "train θ₀ → θ_T\nm = keep the largest |θ_T|;   reset to m ⊙ θ₀;   retrain",
+   "says": "Xu's team picks where to look on the fly; we pick which connections to keep. Large networks hide small subnetworks that train well alone, but we find them after a full training pass, by pruning and rewinding. That hints at the note's risk: deciding the connections before learning their weights may miss which ones matter."
+  },
+  {
+   "work": "Generating Long Sequences with Sparse Transformers",
+   "by": "Rewon Child et al.",
+   "year": 2019,
+   "url": "https://arxiv.org/abs/1904.10509",
+   "inner": "each token attends to O(√n) positions\nany token reaches any other in 2 hops;  cost O(n·√n)",
+   "says": "Frankle and Carbin, we fix the pattern in advance, which is close to the note's first stage. But we design it so every token can still reach every other within a couple of steps. That is the usual guard against a permanent cut: build in indirect paths so no information is fully lost."
+  },
+  {
+   "work": "Adaptively Sparse Transformers",
+   "by": "Gonçalo M. Correia, Vlad Niculae, André F. T. Martins",
+   "year": 2019,
+   "url": "https://arxiv.org/abs/1909.00015",
+   "inner": "α = entmax(z):  many αᵢ = 0 exactly\n∂loss/∂z still defined  ⇒  trained end to end",
+   "says": "Child's team fixes paths by design; we let the model learn its own zeros. Replacing softmax with entmax, attention gives exactly zero weight to many tokens yet stays trainable end to end. Where to look and how much are learned together, so a cut can be undone during training, which removes the permanent-cut risk the note worries about."
+  }
+ ],
+ "ideas": "Sparse attention is useful, but separating where to look from how much to weigh is risky, because a wrong early cut can never be recovered. The approaches that work either learn both together with differentiable sparsity, find masks only after training, or guarantee indirect paths so no token is fully cut off. A two-stage design would need one of these safeguards, for example letting the first stage revisit its cuts.",
+ "turn": "Xu, Frankle, Carbin, Child, Correia, Niculae and Martins turn to Divyansh: how would he let his first stage take back a cut it should never have made?"
+}

@@ -1,0 +1,37 @@
+{
+ "previous": [
+  {
+   "work": "Peelian principles",
+   "by": "Attributed to Sir Robert Peel and the first Metropolitan Police commissioners",
+   "year": 1829,
+   "url": "https://en.wikipedia.org/wiki/Peelian_principles",
+   "inner": "police power ∝ public approval\npolice = public,  public = police\ncooperation ↓  ⇒  need for force ↑",
+   "says": "The principles written when the London police were founded say that police power depends on public approval, and that the police are simply members of the public paid to do what every citizen should. The note's warning about police seen as an imposed authority is the very failure these principles were written to prevent."
+  },
+  {
+   "work": "The measurement of experienced burnout (Maslach Burnout Inventory)",
+   "by": "Christina Maslach and Susan Jackson",
+   "year": 1981,
+   "url": "https://en.wikipedia.org/wiki/Occupational_burnout",
+   "inner": "burnout = emotional exhaustion + depersonalisation + reduced accomplishment\ndepersonalisation: people treated as objects  ⇒  treatment of residents worsens",
+   "says": "Peel speaks for the public's side; we measure the officer's. Burnout has three parts, emotional exhaustion, depersonalisation and a falling sense of accomplishment, and the second means starting to treat people as objects. That links the note's two halves directly: an exhausted officer is more likely to treat residents in exactly the way that loses Peel's public approval."
+  },
+  {
+   "work": "Why People Obey the Law (procedural justice)",
+   "by": "Tom Tyler",
+   "year": 1990,
+   "url": "https://en.wikipedia.org/wiki/Procedural_justice",
+   "inner": "compliance ← legitimacy ← procedural fairness (voice, respect, neutrality)\nfear of punishment: a weak predictor\nlegitimacy ↑  ⇒  reporting ↑, cooperation ↑",
+   "says": "I give Peel's claim evidence. People obey the law and help the police mainly when they feel treated fairly and respectfully, much more than out of fear of punishment, and that sense of legitimacy predicts whether they report crime. Add Maslach and Jackson's finding and the loop closes: fairness needs officers with the energy to give it."
+  },
+  {
+   "work": "Final Report of the President's Task Force on 21st Century Policing",
+   "by": "U.S. President's Task Force on 21st Century Policing",
+   "year": 2015,
+   "inner": "pillar 1: building trust and legitimacy\npillar 6: officer wellness and safety\nplan = pillar 1 and … and pillar 6",
+   "says": "We put Tyler's trust and Maslach's wellness side by side as pillars of the same report. Our recommendations build trust and legitimacy with communities and, in the same document, call for counselling, peer support and officer safety. That is the pairing the note proposes."
+  }
+ ],
+ "ideas": "From the founding principles of modern policing to recent research, public cooperation is treated as the source of police effectiveness, and fair treatment is what earns it. Burnout research shows exhausted officers tend to depersonalise the people they serve, which erodes that fairness. Policy reviews therefore pair community trust with officer wellness, much as the note suggests.",
+ "turn": "Peel's commissioners, Maslach and Jackson, Tyler and the Task Force turn to Divyansh: in his view, which has to come first, the officers' well-being or the community's trust?"
+}

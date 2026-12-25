@@ -1,0 +1,36 @@
+{
+ "previous": [
+  {
+   "work": "The possible effects of the aggregation of the molecules of haemoglobin (Hill equation)",
+   "by": "Archibald V. Hill",
+   "year": 1910,
+   "url": "https://en.wikipedia.org/wiki/Hill_equation_(biochemistry)",
+   "inner": "θ = Lⁿ / (Kⁿ + Lⁿ)\nn = 1: gentle hyperbola;  n = 4: steep S-curve;  n → ∞: step at L = K\nθ ≤ 1 always",
+   "says": "I described cooperative binding, where a coefficient above 1 makes the response S-shaped and more switch-like, which is the student's sharpening knob. One correction: my curve always levels off at its maximum. Raising the coefficient pushes it toward a step function, never toward a ReLU, which keeps rising without limit."
+  },
+  {
+   "work": "Die Kinetik der Invertinwirkung (Michaelis–Menten kinetics)",
+   "by": "Leonor Michaelis and Maud Menten",
+   "year": 1913,
+   "url": "https://en.wikipedia.org/wiki/Michaelis%E2%80%93Menten_kinetics",
+   "inner": "v = V_max · [S] / (K_m + [S])\n[S] = K_m ⇒ v = V_max / 2\nsmall [S] ⇒ v ≈ (V_max / K_m) · [S]   (straight line, no threshold)",
+   "says": "Hill, ours is your curve with the coefficient set to 1. The reaction rate rises with substrate and saturates, but against substrate concentration this is a hyperbola with no threshold, not an S-shaped sigmoid; it looks sigmoid only on a logarithmic axis. So as a raw activation we act like a soft saturation, and the student needs Hill's cooperativity to get a real switch."
+  },
+  {
+   "work": "Chemical implementation of neural networks and Turing machines",
+   "by": "Allen Hjelmfelt, Edward D. Weinberger and John Ross",
+   "year": 1991,
+   "inner": "unit: input concentrations, weighted → bistable reaction network → output high or low\nnetwork of such units can in principle compute anything a computer can",
+   "says": "Michaelis and Menten give a curve; we built whole neurons from reactions on paper. Each unit was a reaction network that flips between a high and a low state, behaving like a threshold neuron, and we showed networks of them can in principle compute anything a computer can. We are an early blueprint for the student's chemical perceptron."
+  },
+  {
+   "work": "Neural network computation with DNA strand displacement cascades",
+   "by": "Lulu Qian, Erik Winfree and Jehoshua Bruck",
+   "year": 2011,
+   "inner": "s = Σ wᵢ·xᵢ             # weights set by DNA gate concentrations\nr = max(0, s − θ)       # threshold strand soaks up the first θ of signal\nout = amplify(r)        # restore a full ON signal",
+   "says": "Hjelmfelt and colleagues, we built it in a real test tube. Our DNA network computed weighted sums and thresholds through strand displacement and recalled stored patterns from partial input. Notice our threshold step: a molecule soaks up signal up to a fixed amount and passes the rest on, which is literally a ReLU shape, and that is the mechanism the student needs for a non-saturating unit, a different trick from cooperativity."
+  }
+ ],
+ "ideas": "The characters support the note's design space and its trade-off. Chemical units can implement weighted sums and thresholds, cooperativity sharpens the response toward a step, and working DNA networks exist. Two corrections follow: Michaelis–Menten is a saturating hyperbola rather than a true sigmoid, and Hill cooperativity makes responses steeper but still saturating, so a ReLU-like unit needs a subtract-then-pass mechanism such as a threshold that consumes the first part of the signal.",
+ "turn": "Hill, Michaelis and Menten, Hjelmfelt's team and Qian's team turn to Divyansh: in his chemical perceptron, will robustness or reach win, the gentle curve or the sharp switch?"
+}

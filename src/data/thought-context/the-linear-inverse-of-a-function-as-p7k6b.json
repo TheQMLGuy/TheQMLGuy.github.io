@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "Hamiltonian systems and transformation in Hilbert space (Koopman operator)",
+   "by": "Bernard O. Koopman",
+   "year": 1931,
+   "url": "https://en.wikipedia.org/wiki/Composition_operator",
+   "inner": "(K g)(x) = g(f(x))\nK(a·g + b·h) = a·K g + b·K h   — linear, even if f is not",
+   "says": "I found an operator that is always linear, however nonlinear the map f is: it acts not on points but on functions of the points, sending each observable g to g after f. That is the closest established result to the student's idea. The price is that my operator lives on an infinite-dimensional space of functions, not on the original space."
+  },
+  {
+   "work": "Carleman linearization",
+   "by": "Torsten Carleman",
+   "year": 1932,
+   "url": "https://en.wikipedia.org/wiki/Carleman_linearization",
+   "inner": "dx/dt = x²;  let yₙ = xⁿ\ndyₙ/dt = n·xⁿ⁻¹·x² = n·yₙ₊₁   — linear, but the chain never ends",
+   "says": "Koopman, I reached the same place by a hands-on road. Treat every power of the variable as a new variable, and a polynomial equation becomes a system of linear equations. Each equation calls for the next power, so the system is infinite; cut it off and you get an approximation. Linearisation is possible, but exactness usually costs infinitely many dimensions."
+  },
+  {
+   "work": "Cole–Hopf transformation",
+   "by": "Julian D. Cole and Eberhard Hopf (independently)",
+   "year": 1950,
+   "url": "https://en.wikipedia.org/wiki/Cole%E2%80%93Hopf_transformation",
+   "inner": "u_t + u·u_x = ν·u_xx\nu = −2ν·φ_x / φ   ⇒   φ_t = ν·φ_xx   (the linear heat equation)",
+   "says": "Carleman, I can do better for one famous equation: a single change of variables turns the nonlinear Burgers equation into the linear heat equation, exactly, with no infinite chain. But I must be honest with the student: such tricks exist only for special equations, not for every nonlinear function, so any theorem he writes cannot promise this in general."
+  },
+  {
+   "work": "Kernel methods (the kernel trick)",
+   "by": "Mark Aizerman and colleagues; later Bernhard Boser, Isabelle Guyon and Vladimir Vapnik",
+   "year": 1992,
+   "url": "https://en.wikipedia.org/wiki/Kernel_method",
+   "inner": "φ(x₁, x₂) = (x₁², √2·x₁x₂, x₂²)\nk(x, z) = φ(x)·φ(z) = (x·z)²\ncircle x₁² + x₂² = 1  becomes the flat plane z₁ + z₃ = 1",
+   "says": "Cole and Hopf, machine learning took Koopman's road, not yours. I lift data into a bigger feature space where a curved boundary becomes flat, so linear tools can solve a nonlinear problem. Like Koopman and Carleman, I buy linearity by moving to a larger space, never by finding a linear operator inside the original one."
+  }
+ ],
+ "ideas": "The characters agree that nonlinear functions can be handled linearly, but almost always by lifting to a larger space: functions of the state, all powers of the variable, or a feature space. Exact linearisation within the original finite space exists only for special cases like Cole–Hopf. A theorem along the note's lines would need to say which space the linear operator acts on and whether it is exact or approximate; linear inverse is not a standard term, and Koopman or composition operator is the established name for the closest idea.",
+ "turn": "Koopman, Carleman, Cole and Hopf, and the kernel builders turn to Divyansh: in his theorem, which space will his linear operator live in, and what price will it pay for its linearity?"
+}

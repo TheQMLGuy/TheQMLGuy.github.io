@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "A Mathematical Theory of Communication",
+   "by": "Claude Shannon",
+   "year": 1948,
+   "url": "https://en.wikipedia.org/wiki/A_Mathematical_Theory_of_Communication",
+   "inner": "H = −Σ p(x)·log₂ p(x)\nredundancy R = 1 − H/H_max ≈ 0.5 for ordinary English",
+   "says": "My estimate is that roughly half of ordinary English is predictable from the rest. So the urge to strip filler is sound: it raises the share of each token that carries news. But redundancy is also my protection against noise. Cut too far and a sentence turns ambiguous, and the reader guesses wrong."
+  },
+  {
+   "work": "Large Language Models Can Be Easily Distracted by Irrelevant Context",
+   "by": "Freda Shi et al.",
+   "year": 2023,
+   "url": "https://arxiv.org/abs/2302.00093",
+   "inner": "acc(problem) > acc(problem + one irrelevant sentence)",
+   "says": "Shannon talks about noise on a wire; I measured noise inside the prompt. When we added a single irrelevant sentence to grade-school math problems, models got many of them wrong. So the worry in the note is real: off-topic text does not sit there harmlessly, it pulls the model away from the point."
+  },
+  {
+   "work": "Lost in the Middle: How Language Models Use Long Contexts",
+   "by": "Nelson F. Liu et al.",
+   "year": 2023,
+   "url": "https://arxiv.org/abs/2307.03172",
+   "inner": "accuracy(position of key fact):\n  start → high, middle → lowest, end → high   (a U-shape)",
+   "says": "I agree with Shi that extra text hurts, and I add something about **where**. Models used a fact best when it sat at the start or end of a long input and worst when it was buried in the middle. So cutting filler helps, and so does moving the key points to the edges and marking them clearly."
+  },
+  {
+   "work": "LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models",
+   "by": "Huiqiang Jiang et al.",
+   "year": 2023,
+   "url": "https://arxiv.org/abs/2310.05736",
+   "inner": "for token in prompt:\n    if small_lm.surprise(token) < threshold: drop(token)\n# up to ~20× shorter, little loss",
+   "says": "I am the note's idea built as a tool. A small language model scores how surprising each token is, I drop the predictable ones, and prompts can shrink many times over with little loss in results. But I side with Shannon on one point: I judge cuts by measured performance, not by which words look like filler, because some small words carry the structure."
+  }
+ ],
+ "ideas": "Research backs the core worry: irrelevant text distracts language models, and points buried in the middle of long inputs are used less. Prompt-compression work shows that dropping low-information words can keep results nearly intact. Information theory adds a caution: some filler carries structure that prevents misreading, so placement and clear marking of key points matter alongside sheer length.",
+ "turn": "Shannon, Shi, Liu and the LLMLingua team turn to Divyansh: when he strips a prompt down, how will he tell filler from the words that hold it together?"
+}

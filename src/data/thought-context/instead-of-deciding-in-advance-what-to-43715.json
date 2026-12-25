@@ -1,0 +1,36 @@
+{
+ "previous": [
+  {
+   "work": "The Economics of Welfare (degrees of price discrimination)",
+   "by": "Arthur Cecil Pigou",
+   "year": 1920,
+   "url": "https://en.wikipedia.org/wiki/Price_discrimination",
+   "inner": "first degree:  pᵢ = WTPᵢ  (each buyer's maximum)\nconsumer surplus = Σ (WTPᵢ − pᵢ) = 0",
+   "says": "I classified price discrimination. Charging each buyer close to the most they would pay is what I called first degree, and behaviour-based offers are an attempt at it. It can raise profit, but in its pure form it moves all the value from the buyer to the seller, which is not quite the note's reasonable for them."
+  },
+  {
+   "work": "Fairness as a Constraint on Profit Seeking",
+   "by": "Daniel Kahneman, Jack Knetsch and Richard Thaler",
+   "year": 1986,
+   "inner": "store raises snow-shovel price after a snowstorm  →  82% judge it unfair\nexploit the buyer's situation  ⇒  unfair;  cover own costs  ⇒  acceptable",
+   "says": "Pigou counts money; we measured feelings. People judge a price unfair when a firm exploits the buyer's situation rather than covering its own costs. Personalised prices trigger exactly this when buyers find out others paid less, so a price that is reasonable for one player must also survive comparison with what others paid."
+  },
+  {
+   "work": "Information Rules",
+   "by": "Carl Shapiro and Hal Varian",
+   "year": 1998,
+   "inner": "menu = { basic: p₁, pro: p₂ },  same for everyone\nbuyer i picks argmax_v ( valueᵢ(v) − p_v )",
+   "says": "We offer a way around Kahneman's trap. Instead of guessing each person's price, publish a menu of versions at different prices and let buyers sort themselves. You get much of the gain of personalisation while everyone sees the same menu, which keeps it fair in the sense the note cares about."
+  },
+  {
+   "work": "Star Wars Battlefront II loot box controversy",
+   "by": "Electronic Arts",
+   "year": 2017,
+   "url": "https://en.wikipedia.org/wiki/Star_Wars_Battlefront_II_(2017_video_game)",
+   "inner": "paid items → gameplay power  ⇒  P(win) depends on spend\n⇒ backlash, regulators look at loot boxes, purchases pulled before launch",
+   "says": "I am the cautionary tale. I sold items that gave gameplay power, and the backlash from players was so large that governments examined loot boxes and the paid items were pulled before launch. The note's cap is the right instinct, and my story says to go further: selling advantage at all, even capped, can damage trust across the whole player base."
+  }
+ ],
+ "ideas": "Behaviour-based offers are personalised price discrimination, which economics says can raise sales but is often judged unfair once people compare prices. Game history adds that selling gameplay advantage, rather than cosmetics or convenience, is what angers other players most. Previous work points to transparent menus, personalising which items are shown rather than their price, and keeping purchases away from competitive power, which fits the note's fairness cap; some regions also regulate personalised pricing.",
+ "turn": "Pigou, Kahneman, Knetsch, Thaler, Shapiro, Varian and EA's story turn to Divyansh: should his personalisation change the price, or only which items each player sees?"
+}

@@ -1,0 +1,37 @@
+{
+ "previous": [
+  {
+   "work": "PEP 8, Style Guide for Python Code",
+   "by": "Guido van Rossum, Barry Warsaw and Nick Coghlan",
+   "year": 2001,
+   "url": "https://peps.python.org/pep-0008/",
+   "inner": "def snake_case_function():   # 4-space indent\n    MAX_LINE = 79              # constants in CAPS",
+   "says": "My starting belief is that code is read far more often than it is written, so a shared format saves everyone time. I cover naming, layout and formatting for one language. Today formatters enforce rules like mine automatically, which is the lesson for the note: a standard nobody has to remember is a standard that holds."
+  },
+  {
+   "work": "ISO/IEC 25010, software product quality model",
+   "by": "International Organization for Standardization and International Electrotechnical Commission",
+   "year": 2011,
+   "inner": "quality = { functional suitability, performance efficiency, compatibility,\n            usability, reliability, security, maintainability, portability }",
+   "says": "PEP 8 tells you how code should look; I tell you what good software must be. My eight qualities, such as maintainability, reliability and security, form a global checklist. Mapping each of the note's rules to one of my qualities gives every rule a reason that can be argued about."
+  },
+  {
+   "work": "llms.txt",
+   "by": "Jeremy Howard",
+   "year": 2024,
+   "url": "https://llmstxt.org/",
+   "inner": "# Project\n> one-paragraph summary\n## Docs\n- [Guide](url): what it covers",
+   "says": "PEP 8 and ISO wrote for human readers; I write for the AI reader. I propose a plain markdown file at a site's root that summarises it and links its key pages for language models. I am one of the first AI-first conventions for making a project's structure easy for a model to understand, the new era the note talks about."
+  },
+  {
+   "work": "AGENTS.md",
+   "by": "OpenAI, Google, Sourcegraph and other contributors",
+   "year": 2025,
+   "url": "https://agents.md/",
+   "inner": "## Build\n    npm install && npm test\n## Conventions\n    small functions; tests next to code",
+   "says": "llms.txt describes a site; I instruct the agent working inside a repository. I am a markdown file that tells AI coding agents how to build, test and follow the project's conventions, a README written for agents. I am close to what the note means by AI-era standards, and I am young enough that debating and iterating on me is exactly what the field is doing."
+  }
+ ],
+ "ideas": "Standards for small projects already exist at several levels: style guides for code (PEP 8), quality models for what good software means (ISO/IEC 25010), and new AI-facing conventions such as llms.txt and AGENTS.md that tell models how a project is laid out. Previous work suggests keeping standards short, enforcing them with tools rather than memory, and tying each rule to a recognised standard so it can be argued about. The AI-first layer is still forming, so debating and iterating, as the note proposes, matches where the field is.",
+ "turn": "PEP 8, ISO, llms.txt and AGENTS.md turn to Divyansh: which THL rule would he write first, and which global standard would he map it to?"
+}

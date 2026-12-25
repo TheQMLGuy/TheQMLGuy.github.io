@@ -1,0 +1,37 @@
+{
+ "previous": [
+  {
+   "work": "Understanding the difficulty of training deep feedforward neural networks",
+   "by": "Xavier Glorot and Yoshua Bengio",
+   "year": 2010,
+   "inner": "Var(a_ℓ) = n_in · Var(W) · Var(a_{ℓ−1})\nkeep forward and backward variance:  Var(W) = 2 / (n_in + n_out)\nsigmoid saturates ⇒ σ′ ≈ 0 ⇒ gradients shrink layer by layer",
+   "says": "We saw sigmoid units saturate in deep networks, so their slopes fall almost to zero and gradients shrink layer after layer. Our fix was to scale the initial weights so the signal's size stays steady both forward and backward. That supports the note's criteria: an activation is judged by whether signals and gradients keep a usable size."
+  },
+  {
+   "work": "Delving Deep into Rectifiers",
+   "by": "Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun",
+   "year": 2015,
+   "url": "https://arxiv.org/abs/1502.01852",
+   "inner": "ReLU zeroes about half its inputs  ⇒  E[ReLU(z)²] = Var(z) / 2\nto keep the variance:  Var(W) = 2 / n_in",
+   "says": "One correction to the note, building on Glorot and Bengio. ReLU zeroes about half its inputs, so on its own it halves the signal's variance at each layer; it does not preserve variance by itself. It preserves it only when paired with weights initialised at double the variance, which is our initialisation."
+  },
+  {
+   "work": "Resurrecting the sigmoid in deep learning through dynamical isometry",
+   "by": "Jeffrey Pennington, Samuel Schoenholz, Surya Ganguli",
+   "year": 2017,
+   "url": "https://arxiv.org/abs/1711.04735",
+   "inner": "J = ∂x_L/∂x_0 = Πℓ D_ℓ · W_ℓ\ndynamical isometry: all singular values of J ≈ 1\northogonal W with sigmoid-type units: achievable;  with ReLU: not achievable",
+   "says": "The note's proposed lens already has a name, dynamical isometry, and we studied it: look at the spread of singular values of the network's input-to-output Jacobian. With orthogonal weights, sigmoid-type networks can keep all singular values near 1 and train very fast, while ReLU networks cannot. So He's team is right that activation and initialisation must be chosen together, and the Jacobian is where to see it."
+  },
+  {
+   "work": "Implicit Neural Representations with Periodic Activation Functions (SIREN)",
+   "by": "Vincent Sitzmann and colleagues",
+   "year": 2020,
+   "url": "https://arxiv.org/abs/2006.09661",
+   "inner": "φ(x) = sin(ω₀·(W·x + b)),  ω₀ = 30\nW drawn uniformly from ±√(6/n) / ω₀\nthe derivative of sin is a shifted sin: gradients stay in the same family",
+   "says": "The note worries that sin's oscillating derivative will cancel signals. We found that with a carefully chosen initialisation, which keeps the oscillations under control in the spirit of Pennington's work, sine activations represent images, sounds and 3D shapes extremely well. So sin is not unusable; it suits tasks with fine periodic detail and needs its own initialisation."
+  }
+ ],
+ "ideas": "Previous work backs the note's criteria: activations are judged by whether signals and gradients keep a usable size through many layers. The Jacobian singular-value view already exists as dynamical isometry, and it shows activation and initialisation must be chosen together. Under that view sine and sigmoid can both work, and ReLU's popularity rests on cheapness and robustness more than on uniquely good gradients.",
+ "turn": "Glorot and Bengio, He's team, Pennington's team and the SIREN team turn to Divyansh: what hybrid would he design if he set the Jacobian's singular values as his target?"
+}

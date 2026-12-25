@@ -1,0 +1,37 @@
+{
+ "previous": [
+  {
+   "work": "Characteristica universalis",
+   "by": "Gottfried Wilhelm Leibniz",
+   "year": 1666,
+   "url": "https://en.wikipedia.org/wiki/Characteristica_universalis",
+   "inner": "d(x·y) = x·dy + y·dx\nthe symbols do the reasoning:  ∫ dx = x",
+   "says": "I dreamed of a universal language of signs in which arguments could be settled by calculating. My own calculus notation, dx and the long s of the integral, was chosen so that correct reasoning becomes almost automatic: push the symbols by their rules and the right answer falls out. That is my theory of notation: a good sign thinks for you."
+  },
+  {
+   "work": "Peirce's theory of signs",
+   "by": "Charles Sanders Peirce",
+   "year": 1903,
+   "url": "https://plato.stanford.edu/entries/peirce-semiotics/",
+   "inner": "sign = icon (resembles) | index (points by connection) | symbol (by convention)\na + b = b + a  is an icon of the relation it states",
+   "says": "Leibniz says notation reasons for us; I explain why it can. Signs mean in three ways: by resemblance, by pointing, or by convention. Algebra works partly as an icon, because the shape of a formula mirrors the shape of the relation it describes, so moving symbols moves the relations themselves."
+  },
+  {
+   "work": "A History of Mathematical Notations",
+   "by": "Florian Cajori",
+   "year": 1928,
+   "inner": "=  Recorde, 1557\n×  Oughtred, 1631\n∫  Leibniz, 1675",
+   "says": "Peirce gives the theory; I bring the record. I traced where symbols like the equals sign, exponents and the integral sign came from, and why some won while rivals died out. The survivors were easy to write, easy to extend and easy to calculate with, which supports both Leibniz and Peirce."
+  },
+  {
+   "work": "Notation as a Tool of Thought",
+   "by": "Kenneth Iverson",
+   "year": 1980,
+   "url": "https://doi.org/10.1145/358896.358899",
+   "inner": "+/⍳5    ⍝ 15   (sum of 1..5)\n×/⍳5    ⍝ 120  (product of 1..5)",
+   "says": "I turn Cajori's history into design rules. Good notation makes ideas easy to express, is suggestive, hides unneeded detail, is economical and is easy to calculate with. With my language APL I argued that notation shapes which thoughts are easy to have at all, so choosing a notation is choosing how you will think."
+  }
+ ],
+ "ideas": "There is no single theory of notations, but several traditions meet here: semiotics on what a sign is and how it means (Peirce), the history of mathematical symbols (Cajori), and the design view that good notation makes reasoning mechanical and suggestive (Leibniz, Iverson). Together they say a notation is good when its structure mirrors the structure of what it describes, hides irrelevant detail and lets you calculate by rule. In logic the word also has a separate technical sense, systems for naming ordinals.",
+ "turn": "Leibniz, Peirce, Cajori and Iverson turn to Divyansh: which notation has changed how he thinks, and why does he think it worked?"
+}

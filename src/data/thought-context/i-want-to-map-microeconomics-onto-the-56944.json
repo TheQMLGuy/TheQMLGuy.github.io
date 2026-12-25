@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "The Use of Knowledge in Society",
+   "by": "Friedrich Hayek",
+   "year": 1945,
+   "url": "https://en.wikipedia.org/wiki/The_Use_of_Knowledge_in_Society",
+   "inner": "agent i knows only local kᵢ\nprice p summarises what all the kᵢ imply\ni acts on (kᵢ, p)  ⇒  coordination without a planner",
+   "says": "I saw the market as a way of using knowledge no single mind holds. Each person knows only local facts, and prices pass along just enough signal for everyone to adjust. That picture of an economy as a distributed computer is the ground the note's mapping stands on."
+  },
+  {
+   "work": "More Is Different",
+   "by": "Philip W. Anderson",
+   "year": 1972,
+   "url": "https://doi.org/10.1126/science.177.4047.393",
+   "inner": "reduction ⇏ construction\nlaws(level n) ⇏ laws(level n + 1) in practice",
+   "says": "Hayek describes coordination; I speak to the note's last question. The macro level is made of the micro level, yet each larger scale shows new behaviour that needs its own concepts and laws. So macroeconomics need not be just microeconomics seen from farther away."
+  },
+  {
+   "work": "Micromotives and Macrobehavior",
+   "by": "Thomas Schelling",
+   "year": 1978,
+   "url": null,
+   "inner": "agent moves if fewer than 1/3 of its neighbours are like it\nrepeat  ⇒  near-total separation\nmild micro rule ⇒ strong macro pattern",
+   "says": "Anderson says new laws appear; I show how, with coins on a checkerboard. If each agent only wants not to be a small minority among its neighbours, the whole board still sorts into sharply separated areas that nobody intended. Micro motives and macro behaviour can look nothing alike, which is the note's emergent layer."
+  },
+  {
+   "work": "Bucket brigade algorithm in classifier systems",
+   "by": "John H. Holland",
+   "year": 1986,
+   "url": "https://en.wikipedia.org/wiki/Learning_classifier_system",
+   "inner": "rule bids b for the right to act\nwinner pays b to the rules that set it up\nreward from outside flows back along the chain",
+   "says": "Schelling's agents have wants; I built a learning system whose rules have budgets. They bid to act and pay the rules that set them up, so credit flows back through an internal economy. That shows the note's mapping has been tried. But an ordinary neural network is different: its nodes have no incentives of their own, and one global training signal sets every weight."
+  }
+ ],
+ "ideas": "Economics and complex-systems research both model a market as many local decision-makers whose interactions produce patterns no one chose, much like a network. Schelling and Anderson suggest the macro level shows regularities worth studying on their own terms, even though it is built from the micro level. The mapping strains because standard neural-network nodes have no goals of their own and are tuned together by one central signal, while economic agents pursue separate interests; agent-based and market-style learning systems are closer matches.",
+ "turn": "Hayek, Anderson, Schelling and Holland turn to Divyansh: if his nodes have no incentives of their own, what plays the part of self-interest in his network economy?"
+}

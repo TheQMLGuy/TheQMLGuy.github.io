@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "Ars Magna",
+   "by": "Gerolamo Cardano",
+   "year": 1545,
+   "url": "https://en.wikipedia.org/wiki/Ars_Magna_(Cardano_book)",
+   "inner": "x = y + 2:  x³ − 6x² + 11x − 6 = y³ − y   (p = −1, q = 0)\ny = ∛(−q/2 + √(q²/4 + p³/27)) + ∛(−q/2 − √(q²/4 + p³/27))\nq²/4 + p³/27 = −1/27 < 0",
+   "says": "I published the general solution of the cubic, building on del Ferro and Tartaglia. Fed the student's cubic, my formula has to take the square root of a negative number before the real answers 1, 2 and 3 come out, a case that puzzled me myself. His shortcut sidesteps all of that: with one root already in hand, no cubic formula is needed, only a quadratic."
+  },
+  {
+   "work": "In artem analyticem isagoge (Vieta's formulas)",
+   "by": "François Viète",
+   "year": 1591,
+   "url": "https://en.wikipedia.org/wiki/Vieta%27s_formulas",
+   "inner": "r₁ + r₂ + r₃ = 6,  r₁r₂ + r₁r₃ + r₂r₃ = 11,  r₁r₂r₃ = 6\nr₁ = 1 ⇒ r₂ + r₃ = 5, r₂r₃ = 6\n⇒ t² − 5t + 6 = 0 ⇒ t = 2, 3   (check: 1·5 + 6 = 11 ✓)",
+   "says": "Cardano, the student is using my tool, not yours. I read a polynomial's coefficients as sums and products of its roots, and with the root 1 known, the other two must add to 5 and multiply to 6, which gives 2 and 3 at once. The middle coefficient, 11, even provides a free check."
+  },
+  {
+   "work": "La Géométrie (factor theorem)",
+   "by": "René Descartes",
+   "year": 1637,
+   "url": "https://en.wikipedia.org/wiki/Factor_theorem",
+   "inner": "1 │ 1   −6   11   −6\n  │      1   −5    6\n    1   −5    6 │  0   ⇒  x² − 5x + 6",
+   "says": "Viète, I admire the shortcut, but let me be candid with the student: it is division in disguise. If a is a root then x − a is a factor, and the quadratic your formulas produce has exactly the coefficients that dividing by x − 1 would give. No division is performed, yet the same information is used, so it is a faster route to the same place rather than a new principle."
+  },
+  {
+   "work": "Abel–Ruffini theorem",
+   "by": "Paolo Ruffini and Niels Henrik Abel",
+   "year": 1824,
+   "url": "https://en.wikipedia.org/wiki/Abel%E2%80%93Ruffini_theorem",
+   "inner": "degree 5 + one known root → degree 4 (has a formula)\ndegree 4 + one known root → degree 3\ndegree n needs n − 2 known roots to reach a quadratic",
+   "says": "Descartes, I can say exactly how far the student's last sentence reaches. There is no general formula in radicals for degree five or higher, so knowing one root of a quintic, which drops it to a quartic, genuinely rescues the problem. But each root lowers the degree by only one, so a quartic with one known root still leaves a cubic, not a quadratic."
+  }
+ ],
+ "ideas": "The conversation confirms the method and places it in a long line. Vieta's formulas and the factor theorem are two views of the same fact, so getting the other roots without dividing is a convenient shortcut rather than a different principle. Each known root lowers the degree by one, which turns a quintic into a solvable quartic, but only the cubic reaches a quadratic from a single root.",
+ "turn": "Cardano, Viète, Descartes and Ruffini and Abel turn to Divyansh: what does he make of a shortcut that turns out to be the old road seen from above?"
+}

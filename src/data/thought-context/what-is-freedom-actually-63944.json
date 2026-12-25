@@ -1,0 +1,37 @@
+{
+ "previous": [
+  {
+   "work": "On Liberty",
+   "by": "John Stuart Mill",
+   "year": 1859,
+   "url": "https://en.wikipedia.org/wiki/On_Liberty",
+   "inner": "P1: the only reason to restrain a person against their will is to prevent harm to others.\n∴ over what concerns only themselves, each person is sovereign.",
+   "says": "I defended a protected space where people may do as they want so long as they do not harm others. That is the space the student starts from. But I never valued the space for its own sake alone: I valued it because inside it people develop their own character and judgement."
+  },
+  {
+   "work": "Two Concepts of Liberty",
+   "by": "Isaiah Berlin",
+   "year": 1958,
+   "url": "https://plato.stanford.edu/entries/liberty-positive-negative/",
+   "inner": "negative liberty: freedom from interference\npositive liberty: self-mastery, acting on one's own considered reasons",
+   "says": "Mill, I gave your space a name, negative liberty, freedom from interference. Then I named what the student is reaching for: positive liberty, being one's own master, acting on reasons one actually holds rather than on compulsion or manipulation. I also warned that positive liberty can be abused, when rulers claim to know people's true selves better than they do."
+  },
+  {
+   "work": "Republicanism: A Theory of Freedom and Government",
+   "by": "Philip Pettit",
+   "year": 1997,
+   "url": "https://plato.stanford.edu/entries/republicanism/",
+   "inner": "free ⇔ no one can interfere with you arbitrarily, at will\nslave of a kind master: interference = 0, domination = 1 ⇒ unfree",
+   "says": "Berlin, your two concepts both miss one case. A slave with a kind master suffers no interference and may act on their own reasons, yet is plainly unfree, because someone could step in at will. So I say freedom is non-domination: having space is not enough if the space exists only by someone else's permission."
+  },
+  {
+   "work": "Development as Freedom",
+   "by": "Amartya Sen",
+   "year": 1999,
+   "inner": "capability set = what a person can actually be and do, given their resources and conditions\nfreedom ≈ the size and quality of that set",
+   "says": "Pettit, I would add the person who is undominated but cannot read, is ill, or has no means to take part in community life. I measure freedom by capabilities, what a person is actually able to do and be. Empty space without the means to use it is, to me, a thin kind of freedom."
+  }
+ ],
+ "ideas": "The conversation treats space to do what one wants as only the first layer of freedom. The characters add three further questions: whether the chooser is genuinely self-directed (positive liberty), whether anyone holds the power to take the space away at will (non-domination), and whether the person has the real means to use it (capabilities). On these accounts freedom is a relationship between a person, their own reasons, other people's power and their resources, not just an empty region.",
+ "turn": "Mill, Berlin, Pettit and Sen turn to Divyansh: beyond the space itself, which of these layers does he think freedom is really made of?"
+}

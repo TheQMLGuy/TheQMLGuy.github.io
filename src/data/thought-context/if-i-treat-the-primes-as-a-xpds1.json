@@ -1,0 +1,37 @@
+{
+ "previous": [
+  {
+   "work": "Euler product formula",
+   "by": "Leonhard Euler",
+   "year": 1737,
+   "url": "https://en.wikipedia.org/wiki/Euler_product",
+   "inner": "ζ(s) = Σₙ 1/nˢ = Πₚ 1/(1 − p⁻ˢ)\nexpand Πₚ (1 + p⁻ˢ + p⁻²ˢ + …): pick one exponent per prime ⇒ every n appears once",
+   "says": "My product is the note's representation in disguise. Expanding the product over primes means choosing one exponent for each prime, and every whole number appears exactly once, built from its exponent list. That is how the coordinates of 1700 connect to the zeta function Riemann later studied."
+  },
+  {
+   "work": "Fundamental theorem of arithmetic",
+   "by": "Euclid; first complete proof by Carl Friedrich Gauss",
+   "year": 1801,
+   "url": "https://en.wikipedia.org/wiki/Fundamental_theorem_of_arithmetic",
+   "inner": "n = Πₚ p^(eₚ(n)), in exactly one way\n1700 = 2²·3⁰·5²·7⁰·11⁰·13⁰·17¹  →  (2, 0, 2, 0, 0, 0, 1)\ne(m·n) = e(m) + e(n)",
+   "says": "Euler used unique factorisation; I gave its first complete proof. Every whole number above 1 factors into primes in exactly one way, so the exponent list for 1700, (2, 0, 2, 0, 0, 0, 1), is well defined, and multiplying two numbers is just adding their lists. The primes really are the positions of a coordinate system, one with infinitely many axes."
+  },
+  {
+   "work": "On the Number of Primes Less Than a Given Magnitude",
+   "by": "Bernhard Riemann",
+   "year": 1859,
+   "url": "https://en.wikipedia.org/wiki/Riemann_hypothesis",
+   "inner": "ζ(ρ) = 0 with ρ nontrivial  ⇒  Re(ρ) = 1/2   (the hypothesis)\n⇔  π(x) = Li(x) + O(√x · log x)",
+   "says": "I linked the zeros of Euler's function to how the primes are spread out. My hypothesis, that all nontrivial zeros lie on one line, is equivalent to the prime count up to x staying within about √x of its smooth estimate. So it speaks about the positions of this representation, how regularly the primes are spaced, and says nothing about the exponents of one number such as 1700."
+  },
+  {
+   "work": "Liouville function",
+   "by": "Joseph Liouville",
+   "url": "https://en.wikipedia.org/wiki/Liouville_function",
+   "inner": "λ(n) = (−1)^Ω(n),   Ω(n) = Σₚ eₚ(n)\nλ(1700) = (−1)^(2+2+1) = −1\nRH  ⇔  Σ_{n≤x} λ(n) = O(x^(1/2+ε)) for every ε > 0",
+   "says": "Riemann says his hypothesis is about the positions; I can show it is also about the exponent lists. My function gives each number +1 or −1 by whether the total of its exponents is even or odd, so 1700, with total 5, gets −1. A known equivalent of the hypothesis is that the running sum of my signs grows no faster than about √x, meaning even and odd totals balance like fair coin flips."
+  }
+ ],
+ "ideas": "Writing numbers by prime exponents is unique factorisation, and Euler's product turns that fact into the zeta function. The Riemann hypothesis then speaks about the positions themselves, how regularly the primes are spaced. It also has a form about the exponent lists: across all numbers, whether the total exponent is even or odd behaves as randomly as a fair coin.",
+ "turn": "Euler, Gauss, Riemann and Liouville turn to Divyansh: in his prime coordinates, does he see the hypothesis as a fact about the axes or about the points?"
+}

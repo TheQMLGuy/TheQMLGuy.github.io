@@ -1,0 +1,37 @@
+{
+ "previous": [
+  {
+   "work": "Contributions to an Insect Fauna of the Amazon Valley (Batesian mimicry)",
+   "by": "Henry Walter Bates",
+   "year": 1862,
+   "url": "https://en.wikipedia.org/wiki/Batesian_mimicry",
+   "inner": "harmless species copies the warning colours of a toxic one\npredator learns: these colours = bad taste  ⇒  copy survives more often\nno intent required: selection does the deceiving",
+   "says": "I watched harmless butterflies in the Amazon wearing the colours of poisonous ones, so birds left them alone. That is deception with no mind behind it at all, shaped purely by which butterflies survived. It sits at the far end of the range the student describes, and it shows deception can exist without any intelligence in the deceiver."
+  },
+  {
+   "work": "The origin of speech (design features of language)",
+   "by": "Charles Hockett",
+   "year": 1960,
+   "url": "https://en.wikipedia.org/wiki/Hockett%27s_design_features",
+   "inner": "design features include: displacement (talk about the absent, past, future),\nproductivity (new sentences), arbitrariness, …\ndisplacement + productivity  ⇒  claims about what is not here and now",
+   "says": "Bates, your butterflies can only lie about the here and now, with their bodies. Human language has displacement, the power to speak of things absent, past or future, and productivity, the power to make new sentences. That is what lets humans make claims like I will be there tomorrow, which no colour pattern could fake."
+  },
+  {
+   "work": "Lying: Moral Choice in Public and Private Life",
+   "by": "Sissela Bok",
+   "year": 1978,
+   "inner": "liar's gain  vs  cost spread over everyone: trust ↓\ntrust = shared resource; each lie draws it down",
+   "says": "Hockett shows how humans can lie; I ask what it costs. Every lie draws on a shared stock of trust that social life depends on, so a lie that seems small to the liar is paid for by everyone. That is the group cost the student weighs against personal payoff, and it is why societies push back hard against liars."
+  },
+  {
+   "work": "Birds that 'cry wolf'",
+   "by": "Charles Munn",
+   "year": 1986,
+   "url": "https://www.nature.com/articles/319143a0",
+   "inner": "sentinel bird and flockmate chase the same insect\nsentinel gives false alarm → flockmate flees → sentinel takes the insect\nused mainly when it pays",
+   "says": "Bok, you might think only humans weigh a lie's payoff; I saw birds do something like it. In mixed Amazon flocks, sentinel birds sometimes gave false alarm calls during a chase, so the other bird fled and the sentinel got the insect. It shows animal false signals that are tactical and tied to the moment, between Bates's mindless mimicry and human lies about tomorrow."
+  }
+ ],
+ "ideas": "Previous work supports the note: deception is widespread in nature, from mimicry with no mind behind it to tactical false alarms in birds, and, in cuttlefish, males showing female colours on one side of the body to slip past rivals. What language adds, in Hockett's terms, is displacement, the power to lie about absent and future things, while Bok explains the social cost of lost trust that keeps lying in check. Together they suggest lying tracks particular abilities, theory of mind plus language, rather than measuring intelligence overall.",
+ "turn": "Bates, Hockett, Bok and Munn turn to Divyansh: if butterflies deceive without minds and birds without words, what is it exactly that makes a human lie a lie?"
+}

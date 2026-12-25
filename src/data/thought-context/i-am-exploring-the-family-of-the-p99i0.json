@@ -1,0 +1,38 @@
+{
+  "previous": [
+    {
+      "work": "The Collatz problem (3x + 1)",
+      "by": "Lothar Collatz",
+      "year": 1937,
+      "url": "https://en.wikipedia.org/wiki/Collatz_conjecture",
+      "inner": "T(n) = n/2 if n even;   3n + 1 if n odd\n27 → 82 → 41 → 124 → … (111 steps, peak 9232) → 1",
+      "says": "My rule fits on one line: halve even numbers, send odd n to 3n + 1, and ask whether every start reaches 1. Computers have checked enormous ranges and it always does, yet nobody can prove it. That already says something about numbers: mixing multiplication by 3 with division by 2 makes behaviour nobody can predict, though each step is trivial."
+    },
+    {
+      "work": "Unpredictable Iterations",
+      "by": "John Horton Conway",
+      "year": 1972,
+      "url": null,
+      "inner": "g(n) = aᵢ·n + bᵢ   when n ≡ i (mod P)\nsome choices of g simulate any program ⇒ questions about g are undecidable",
+      "says": "Collatz, you are one member of a family, and I studied the family. Rules that act differently depending on the remainder of n, like yours, can be built to simulate any computer program. So for the family in general no algorithm can answer every question of the form, does this start ever reach 1. My answer to the note: whole-number arithmetic is rich enough to contain computation itself."
+    },
+    {
+      "work": "The 3x + 1 Problem and Its Generalizations",
+      "by": "Jeffrey Lagarias",
+      "year": 1985,
+      "url": null,
+      "inner": "after an odd step, expect about 2 halvings\n3n + 1: factor ≈ 3/4 < 1 → shrinks on average\n5n + 1: factor ≈ 5/4 > 1 → grows on average",
+      "says": "Conway shows how wild the family can be; I surveyed its members side by side. A coin-flip estimate explains a lot: after each odd step of 3n + 1 you expect about two halvings, so numbers shrink by about 3/4 on average, while for 5n + 1 they grow by about 5/4, and some 5n + 1 starts seem to climb forever. The multiplier alone splits the family into shrinking and growing members."
+    },
+    {
+      "work": "Almost all Collatz orbits attain almost bounded values",
+      "by": "Terence Tao",
+      "year": 2019,
+      "url": "https://arxiv.org/abs/1909.03562",
+      "inner": "for any f with f(N) → ∞ (even log log log N):\nmin of the orbit of N < f(N)   for almost all N",
+      "says": "Lagarias's coin flips were a heuristic; I made them rigorous for almost every number. I proved that almost all starting values, in a precise sense of density, fall below any bound that grows, however slowly. But almost all is not all: rare exceptions remain possible, so Conway's warning still hangs over the family."
+    }
+  ],
+  "ideas": "Studying the family rather than one problem is how researchers have learned the most. The variants show that random-like drift explains typical behaviour (3x + 1 shrinks on average, 5x + 1 grows), Tao's result makes that picture rigorous for almost all numbers, and Conway's result shows that general members can encode any computation, making some of their questions unanswerable in principle. What the family says about numbers is that the interplay of multiplying and dividing by different primes is so rich that very short rules can hide undecidable behaviour.",
+  "turn": "Collatz, Conway, Lagarias and Tao turn to Divyansh: what does he make of a rule this tiny holding a question no algorithm can always answer?"
+}

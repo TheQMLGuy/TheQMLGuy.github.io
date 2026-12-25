@@ -1,0 +1,30 @@
+{
+ "previous": [
+  {
+   "work": "Raising of Chicago",
+   "by": "Chicago engineers, including George Pullman",
+   "year": 1858,
+   "url": "https://en.wikipedia.org/wiki/Raising_of_Chicago",
+   "inner": "E = m·g·h\n20,000 t × 9.8 m/s² × 15 m ≈ 2.9 × 10⁹ J ≈ 820 kWh   (energy is cheap; the structure is the hard part)",
+   "says": "We lifted whole brick buildings in Chicago, some several storeys tall, by several feet with thousands of hand-turned jackscrews, sometimes while people kept working inside. So moving a big building up and down is not fantasy, and the energy is surprisingly small. What made it slow and costly was everything else: foundations, pipes, careful even lifting. Doing that twice a year, and much deeper, would be far harder than what we did once."
+  },
+  {
+   "work": "Agrivoltaics (combining solar panels and crops)",
+   "by": "Adolf Goetzberger and Armin Zastrow",
+   "year": 1982,
+   "url": "https://en.wikipedia.org/wiki/Agrivoltaics",
+   "inner": "land equivalent ratio = (crop yield share) + (energy yield share)\nLER > 1  ⇒  one plot does more than either use alone",
+   "says": "The Chicago engineers moved buildings to free land; we asked whether you need to move anything at all. We proposed raising solar panels high enough for crops to grow beneath, so one field serves two uses at once. The student's goal, double use of scarce land, can often be reached without sinking a school."
+  },
+  {
+   "work": "The Vertical Farm",
+   "by": "Dickson Despommier",
+   "year": 2010,
+   "url": "https://en.wikipedia.org/wiki/Vertical_farming",
+   "inner": "ground needed = growing area ÷ number of stacked layers\n10 layers ⇒ one tenth of the land",
+   "says": "Goetzberger and Zastrow share a field; I go further and bring the farm indoors, stacked in layers inside the city. That is the opposite trade to the student's: rather than freeing ground for farms, put the farms in buildings. It also sidesteps a problem with his plan, since a six to eight week holiday is too short for most crops to grow on soil that must vanish when term starts."
+  }
+ ],
+ "ideas": "Lifting a building takes little energy, and history shows big buildings can be moved, but sinking one twice a year means an underground pit the size of the building, waterproofing, foundations and services that disconnect and reconnect, and soil on top that a short holiday gives too little time to use. Previous work points to dual use of land that needs no moving: rooftop gardens, crops under solar panels, or stacked indoor farms.",
+ "turn": "The Chicago engineers, Goetzberger and Zastrow, and Despommier turn to Divyansh: is the building the thing that should move, or the farm?"
+}

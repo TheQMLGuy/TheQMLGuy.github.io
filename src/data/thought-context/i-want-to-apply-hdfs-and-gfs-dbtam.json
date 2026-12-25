@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "The Google File System",
+   "by": "Sanjay Ghemawat, Howard Gobioff and Shun-Tak Leung",
+   "year": 2003,
+   "url": "https://en.wikipedia.org/wiki/Google_File_System",
+   "inner": "file → 64 MB chunks × 3 replicas on cheap machines\nmachine dies  ⇒  copy chunk from another replica",
+   "says": "I assumed machines fail all the time, so I stored huge files as big chunks copied across many cheap computers and recovered by re-copying. My open-source twin, HDFS, became the floor under Hadoop MapReduce, which wrote every intermediate step to disk. Safe, as the note says, but slow."
+  },
+  {
+   "work": "Resilient Distributed Datasets (Apache Spark)",
+   "by": "Matei Zaharia et al.",
+   "year": 2012,
+   "url": "https://en.wikipedia.org/wiki/Apache_Spark",
+   "inner": "rdd2 = rdd1.map(f).filter(g)      # lineage: rdd1 → map f → filter g\nlost partition of rdd2  ⇒  recompute from rdd1's partition",
+   "says": "GFS protects data by copying it; I protect it by remembering how it was made. I keep working data in memory and record each dataset's lineage, so a lost piece is recomputed instead of reloaded from disk. That is exactly the principle the note wants to carry over to context windows."
+  },
+  {
+   "work": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+   "by": "Patrick Lewis et al.",
+   "year": 2020,
+   "url": "https://arxiv.org/abs/2005.11401",
+   "inner": "p(y | x) = Σ_{z ∈ top-k(x)} p(z | x) · p(y | x, z)\nevery query: retrieve again",
+   "says": "I defined the pattern the note wants to improve: fetch relevant passages from an index, then condition the model on them. In my basic form every query retrieves from scratch and keeps no record of how earlier context was assembled. Zaharia would call that a pipeline with no lineage, and the note is right that this is a gap."
+  },
+  {
+   "work": "Efficient Memory Management for Large Language Model Serving with PagedAttention (vLLM)",
+   "by": "Woosuk Kwon et al.",
+   "year": 2023,
+   "url": "https://arxiv.org/abs/2309.06180",
+   "inner": "KV cache → fixed-size blocks (like OS pages)\nsame prefix  ⇒  share blocks; copy on write",
+   "says": "Half of the note already exists in me. I keep the model's processed context, the key-value cache, hot in GPU memory in pages that requests with the same prefix can share. What I store is computed state, not a lineage recipe, so rebuilding a lost piece from how it was made, Spark-style, is still open ground."
+  }
+ ],
+ "ideas": "Big-data systems moved from writing everything to disk (GFS, HDFS, MapReduce) to keeping data in memory and remembering how it was made (Spark's lineage). LLM serving has already taken the first half, keeping processed context hot and shared across requests through prefix and KV caching. The less explored half is lineage for context: recording which retrievals and transformations built each part of a prompt, so it can be rebuilt or audited cheaply.",
+ "turn": "Ghemawat, Zaharia, Lewis and Kwon turn to Divyansh: what would the lineage of a single context window look like, step by step?"
+}

@@ -1,0 +1,37 @@
+{
+ "previous": [
+  {
+   "work": "Meno",
+   "by": "Plato",
+   "url": "https://en.wikipedia.org/wiki/Meno",
+   "inner": "square of side 2 → area 4;  want area 8\nguess side 4 → area 16 ✗;  guess side 3 → area 9 ✗\nside = diagonal:  d² = 2² + 2² = 8 ✓",
+   "says": "My Socrates leads an untaught boy to double a square using only questions. The boy guesses wrong twice, sees why each guess fails, and finds the diagonal himself. That is the shape of a good Socratic prompt about Docker: let each wrong idea about deploying software fail in front of the learner before the next question."
+  },
+  {
+   "work": "chroot (Version 7 Unix)",
+   "by": "Bell Labs Unix developers",
+   "year": 1979,
+   "url": "https://en.wikipedia.org/wiki/Chroot",
+   "inner": "chroot(\"/jail\");  chdir(\"/\");\n# the program now sees /jail as the whole file system",
+   "says": "Plato gives the method; I can give the first question in the chain: what if a program could see only one folder as its whole world? I was that first step toward isolating software. Docker's isolation descends from me, through FreeBSD jails and Linux namespaces and control groups, so a Socratic path can walk my family tree."
+  },
+  {
+   "work": "The Twelve-Factor App",
+   "by": "Adam Wiggins",
+   "year": 2011,
+   "url": "https://12factor.net/",
+   "inner": "II.  declare and isolate dependencies explicitly\nIII. store config in the environment, not in code\nX.   keep development and production as similar as possible",
+   "says": "chroot isolates a program; I named the pains that made people want isolation. Undeclared dependencies, settings baked into code, and laptops that drift away from the servers they deploy to: that is configuration hell, spelled out. Each of my factors is a ready-made Socratic question about why the old way broke."
+  },
+  {
+   "work": "Docker: lightweight Linux containers for consistent development and deployment",
+   "by": "Dirk Merkel",
+   "year": 2014,
+   "url": "https://www.linuxjournal.com/content/docker-lightweight-linux-containers-consistent-development-and-deployment",
+   "inner": "FROM python:3.12\nCOPY requirements.txt .\nRUN pip install -r requirements.txt\n# same image on laptop and server; shares the host's kernel",
+   "says": "Wiggins listed the pains; I explained how Docker answers several of them. An application and its libraries are packed into an image that runs the same everywhere, lighter than a virtual machine because it shares the host's kernel. One honest point for the student's questions: Docker does not abolish configuration, it moves it into a written, repeatable recipe, and a shared kernel means containers are not fully separate machines."
+  }
+ ],
+ "ideas": "A Socratic exploration of Docker can follow the history as a chain of questions: why did software break when moved between machines, what did chroot and namespaces isolate, what does an image freeze, and what does it still leave outside. The honest answer to configuration hell is that Docker writes configuration down as a repeatable recipe rather than removing it, and that containers share the host's kernel.",
+ "turn": "Plato, the Unix developers, Wiggins and Merkel turn to Divyansh: what is the first question he would ask himself about why software breaks when it moves?"
+}

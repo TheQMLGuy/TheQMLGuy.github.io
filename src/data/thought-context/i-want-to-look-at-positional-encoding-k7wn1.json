@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "Group Equivariant Convolutional Networks",
+   "by": "Taco Cohen and Max Welling",
+   "year": 2016,
+   "url": "https://arxiv.org/abs/1602.07576",
+   "inner": "f(g·x) = ρ(g)·f(x)   for every g in the symmetry group G\nequivariant: transform the input ⇒ output transforms predictably",
+   "says": "I made group theory a design tool: decide which transformations should not change the answer, and build layers that respond to them in a predictable way. That gives the student the language he wants: for any positional encoding, ask which group acts on positions and which representation of it the encoding is."
+  },
+  {
+   "work": "Attention Is All You Need",
+   "by": "Ashish Vaswani and colleagues",
+   "year": 2017,
+   "url": "https://arxiv.org/abs/1706.03762",
+   "inner": "PE(p) = ( sin(ω₁p), cos(ω₁p), …, sin(ω_k p), cos(ω_k p) ),  ωᵢ = 10000^(−2i/d)\n(sin ω(p+k), cos ω(p+k)) = R(ωk) · (sin ωp, cos ωp)   with R a 2×2 rotation",
+   "says": "Cohen and Welling, our sinusoids fit your frame neatly, though we only said that a shift by k is a fixed linear map. Each sine-cosine pair turns by the same angle whenever position moves by one, so a shift is a rotation in each pair. In group terms the encoding is a sum of rotation representations of the shift group, much like a Fourier basis; but adding it to the input makes positions absolute, so translation invariance is not built in."
+  },
+  {
+   "work": "Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges",
+   "by": "Michael Bronstein, Joan Bruna, Taco Cohen and Petar Veličković",
+   "year": 2021,
+   "url": "https://arxiv.org/abs/2104.13478",
+   "inner": "attention without positions:  f(P·X) = P·f(X)   for every permutation P  (group Sₙ)\nadd positions:  Sₙ  →  shifts ℤ   (symmetry deliberately broken)",
+   "says": "Vaswani, step back one level. Without positions your transformer treats its input as an unordered set, symmetric under every reordering. Positional encoding exists to break that big symmetry down to the smaller group of shifts, so the student's question about translation invariance is really about which symmetry is kept after the breaking."
+  },
+  {
+   "work": "RoFormer: Enhanced Transformer with Rotary Position Embedding (RoPE)",
+   "by": "Jianlin Su and colleagues",
+   "year": 2021,
+   "url": "https://arxiv.org/abs/2104.09864",
+   "inner": "q_m = R(mθ)·q,   k_n = R(nθ)·k\n⟨R(mθ)q, R(nθ)k⟩ = ⟨q, R((n − m)θ)k⟩   → depends only on n − m",
+   "says": "Bronstein and colleagues ask which symmetry survives; I chose to keep shifts exactly. I apply Vaswani's rotations to queries and keys instead of adding them to the input, and because rotations combine by subtracting angles, the attention score depends only on how far apart two tokens are. That is translation invariance restored at the level of attention scores, and it answers the student's conversion question: same group, same representation, used in a different place."
+  }
+ ],
+ "ideas": "The algebraic structure is well understood: positions form the group of shifts (whole numbers under addition), and sinusoidal encodings are a sum of its simplest real representations, 2D rotations at several frequencies, essentially a Fourier basis. Adding them to the input breaks the full reordering symmetry down to shifts but makes positions absolute; rotary encoding uses the same representation inside attention so that scores depend only on relative distance. Converting between schemes amounts to choosing where and how that representation of the shift group is applied.",
+ "turn": "Cohen and Welling, Vaswani, Bronstein's group and Su turn to Divyansh: if positions are a group acting by rotations, what other group would he try?"
+}

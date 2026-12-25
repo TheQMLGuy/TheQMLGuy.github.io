@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "Make",
+   "by": "Stuart Feldman",
+   "year": 1976,
+   "url": "https://en.wikipedia.org/wiki/Make_(software)",
+   "inner": "app: main.o util.o\n\tcc -o app main.o util.o     # rerun only if an input changed",
+   "says": "I record the commands needed to build a program and rerun only what changed. I am the ancestor of the dev script: write tedious, repeated developer commands down once and let a tool run them. I serve the builder, never the end user, which is the note's distinction."
+  },
+  {
+   "work": "The Twelve-Factor App",
+   "by": "Adam Wiggins (Heroku)",
+   "year": 2011,
+   "url": "https://12factor.net/",
+   "inner": "dev ≈ prod  (same code, same backing services, config in environment)\nmigrate = one-off process using the app's own code and config",
+   "says": "Make shows why dev scripts exist; I warn about drift. Keep development and production as alike as possible, and run admin tasks like migrations as one-off processes with the same code and settings as the app. So the note's dev.sh should call the same migration tool production uses, or the scaffold quietly diverges from the building."
+  },
+  {
+   "work": "Is It Worth the Time? (xkcd 1205)",
+   "by": "Randall Munroe",
+   "year": 2013,
+   "url": "https://xkcd.com/1205/",
+   "inner": "4 h of tooling = 240 min\n240 min ÷ 10 min saved per run = 24 runs to break even",
+   "says": "I put numbers on the note's warning. My chart shows how long you can spend automating a task before it costs more than it saves, over five years, given how often you do it. Four hours to save ten minutes pays off only after 24 runs; do it once and it is a loss."
+  },
+  {
+   "work": "Scripts to Rule Them All",
+   "by": "GitHub",
+   "year": 2015,
+   "url": "https://github.com/github/scripts-to-rule-them-all",
+   "inner": "script/bootstrap   script/setup   script/server\nscript/test        script/console",
+   "says": "Munroe tells you when to write a script; I tell you how to keep it from becoming magic. Give every repository the same script names in the same place, so any developer can start any project the same way. Predictable names are documentation, which answers the note's scaffold-creep worry."
+  }
+ ],
+ "ideas": "Dev scripts go back to build tools like Make: automation for the people building the product, not for its users. Previous work adds three guards: keep scripts close to production (twelve-factor dev/prod parity), name and place them predictably (Scripts to Rule Them All), and automate only when the time saved over all runs beats the time spent (xkcd 1205). The difference from production code is less about the language than about who relies on it and how much testing, review and documentation it gets.",
+ "turn": "Feldman, Wiggins, Munroe and GitHub turn to Divyansh: when a throwaway script survives a third use, what should happen to it?"
+}

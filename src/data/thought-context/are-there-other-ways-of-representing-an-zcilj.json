@@ -1,0 +1,30 @@
+{
+ "previous": [
+  {
+   "work": "Aryabhatiya",
+   "by": "Aryabhata",
+   "year": 499,
+   "url": "https://en.wikipedia.org/wiki/Aryabhatiya",
+   "inner": "S = n·(2a + (n − 1)·d) / 2\nn = ( √(8·d·S + (2a − d)²) − 2a + d ) / (2d)",
+   "says": "I wrote my rules in verse: from the first term, the difference and the count I find the sum, and from the sum I work back to the count. To me a progression is fixed by any set of facts from which the first term and the difference can be recovered. The first-term-and-difference pair is the handiest pair, not the only one."
+  },
+  {
+   "work": "Finite differences (Methodus differentialis)",
+   "by": "Isaac Newton",
+   "year": 1711,
+   "url": "https://en.wikipedia.org/wiki/Finite_difference",
+   "inner": "Δt_k = t_{k+1} − t_k = d   (constant)\nΔ²t_k = 0\nt_k = d·k + (a − d)   # a straight line in k\nt_{k+1} = 2·t_k − t_{k−1}",
+   "says": "Aryabhata, I agree, and I can say why two facts are enough. In my difference tables a progression is exactly a sequence whose second differences are all zero, so its terms lie on a straight line against their position. Any two terms anywhere, a slope with an intercept, or a starting pair with the rule next = 2·this − previous, all fix it. One caution on the mean-and-variance pair: the spread of points on a line depends on the square of the slope, so variance cannot tell a rising progression from a falling one, and it also depends on how many terms there are."
+  },
+  {
+   "work": "generatingfunctionology",
+   "by": "Herbert Wilf",
+   "year": 1990,
+   "url": "https://en.wikipedia.org/wiki/Generating_function",
+   "inner": "Σ t_k·x^k = a/(1 − x) + d·x/(1 − x)²",
+   "says": "Newton draws the progression as a line; I fold the whole infinite sequence into one function. With first term a and difference d, every term sits inside a/(1 − x) + d·x/(1 − x)² as its coefficients. So one more way to represent the progression is as a single compact object that holds all its terms at once."
+  }
+ ],
+ "ideas": "An infinite arithmetic progression has two degrees of freedom, so any two independent facts fix it: two terms at known positions, a slope and an intercept, a starting pair plus the recurrence, or a generating function. The mean-and-variance pair needs care: for n terms the variance equals d²·(n² − 1)/12, so it gives the size of the difference but not its sign, and only once n is known. Mean and variance fix a progression only together with its length and its direction.",
+ "turn": "Aryabhata, Newton and Wilf turn to Divyansh: which of these descriptions of a progression does he find most natural, and what does he make of the sign that variance loses?"
+}

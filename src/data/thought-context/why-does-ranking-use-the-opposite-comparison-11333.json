@@ -1,0 +1,30 @@
+{
+ "previous": [
+  {
+   "work": "Ordinal and cardinal numbers",
+   "by": "Georg Cantor",
+   "year": 1883,
+   "url": "https://en.wikipedia.org/wiki/Ordinal_number",
+   "inner": "cardinal: |{a, b}| = 2          (how many)\nordinal:  b is 2nd in (a, b)     (which position)",
+   "says": "I separated numbers that say how many from numbers that say position in an order. A rank is an ordinal: 1st names a place in a line, not a quantity. So there is no reason it should obey more is bigger; the same numeral is doing two different jobs."
+  },
+  {
+   "work": "On the Theory of Scales of Measurement",
+   "by": "S. S. Stevens",
+   "year": 1946,
+   "url": "https://en.wikipedia.org/wiki/Level_of_measurement",
+   "inner": "ordinal scale: only order matters\nany strictly monotone relabelling is allowed:  1, 2, 3  ≅  3, 2, 1 (reversed)  ≅  10, 20, 30",
+   "says": "Cantor names the two kinds of number; I classify measurements. Ranks are ordinal: they keep order but not size, so which end counts as best is a convention, not a mathematical fact. Sports could have ranked the winner last and no arithmetic would object."
+  },
+  {
+   "work": "Metaphors We Live By",
+   "by": "George Lakoff and Mark Johnson",
+   "year": 1980,
+   "url": "https://en.wikipedia.org/wiki/Metaphors_We_Live_By",
+   "inner": "MORE IS UP:  2 > 1  ⇒  2 is higher\nGOOD IS UP:  1st is best  ⇒  1st is higher",
+   "says": "Stevens says the direction is a convention; we say where the convention comes from. Everyday language runs on orientation metaphors such as more is up and good is up. Counting uses more is up, ranking uses good is up, and when the best position gets the smallest number, the two metaphors point in opposite directions, which is the flip the note noticed."
+  }
+ ],
+ "ideas": "Ranking and counting answer different questions: counting says how many, ranking says which position in a line ordered from best. A rank is in fact also a count, of the people ahead of you: rank equals one plus that number, so 1st means nobody is ahead, and fewer ahead is better. The flip in the word higher comes from language using two metaphors, more is up and good is up, which point opposite ways when small rank numbers mean better positions.",
+ "turn": "Cantor, Stevens, Lakoff and Johnson turn to Divyansh: if a rank is really a count of people ahead, does the flip still feel strange to him?"
+}

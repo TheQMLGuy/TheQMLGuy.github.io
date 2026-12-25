@@ -1,0 +1,30 @@
+{
+ "previous": [
+  {
+   "work": "Sieve of Eratosthenes",
+   "by": "Eratosthenes of Cyrene",
+   "year": null,
+   "url": "https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes",
+   "inner": "for p = 2, 3, 5, 7, … while p² ≤ N:\n    cross out p², p² + p, p² + 2p, … up to N\nN = 100: stop after p = 7, since 11² = 121 > 100",
+   "says": "To list the primes up to N, I cross out multiples of each prime, starting from its square, and I stop once that square passes N. Why start at p²? Every smaller multiple of p has a smaller factor and was already crossed out. The same square-root stop the note asks about is built into me."
+  },
+  {
+   "work": "Liber Abaci (trial division)",
+   "by": "Fibonacci",
+   "year": 1202,
+   "url": "https://en.wikipedia.org/wiki/Trial_division",
+   "inner": "n = a · b with a ≤ b  ⇒  a · a ≤ a · b = n  ⇒  a ≤ √n\n36 = 1·36 = 2·18 = 3·12 = 4·9 = 6·6",
+   "says": "I described testing a number by dividing by candidates one after another. The reason one may stop at the square root is a pairing: divisors come in pairs that multiply to n, and the smaller of each pair can never be bigger than √n, as the pairs for 36 show meeting at 6. So if nothing divides n up to its square root, nothing above it can either, since its partner would have shown up first."
+  },
+  {
+   "work": "Fundamental theorem of arithmetic",
+   "by": "Euclid; first complete proof by Carl Friedrich Gauss",
+   "year": 1801,
+   "url": "https://en.wikipedia.org/wiki/Fundamental_theorem_of_arithmetic",
+   "inner": "every n > 1 = product of primes, uniquely\nn composite  ⇒  smallest prime factor p ≤ √n\n91 = 7 · 13,  7 ≤ √91 ≈ 9.5;   97: try 2, 3, 5, 7 only (11² = 121 > 97)  ⇒  prime",
+   "says": "I complete Fibonacci's argument. Any divisor below √n is built from primes no bigger than itself, so a composite number always has a prime factor at or below its square root. That is why you need to try only the primes up to √n, as with 97, where four divisions settle it, rather than every number below n."
+  }
+ ],
+ "ideas": "Divisors come in pairs that multiply to n, such as 3 and 12 for 36, and in each pair one member is at most √n while the other is at least √n; the square root is where the pair meets. So if no divisor turns up up to √n, none exists above it either. Because every divisor contains a prime factor at least as small, checking only the primes up to √n is enough.",
+ "turn": "Eratosthenes, Fibonacci and Gauss turn to Divyansh: now that every divisor has a partner on the other side of the square root, what else does he think could be halved by the same pairing?"
+}

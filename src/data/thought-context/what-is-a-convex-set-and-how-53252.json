@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "Geometrie der Zahlen",
+   "by": "Hermann Minkowski",
+   "year": 1896,
+   "url": "https://en.wikipedia.org/wiki/Convex_set",
+   "inner": "C is convex  ⇔  for all x, y in C and all t in [0, 1]:  t·x + (1 − t)·y is in C",
+   "says": "I made convex bodies a central object of mathematics, and my definition is exactly the note's segment test: every point between two members must be a member. One small fix: a circle as a curve is not convex, because the segment between two points on it runs through the empty inside; the filled disc is."
+  },
+  {
+   "work": "Carathéodory's theorem",
+   "by": "Constantin Carathéodory",
+   "year": 1907,
+   "url": "https://en.wikipedia.org/wiki/Convex_hull",
+   "inner": "x in hull(S), S in d dimensions  ⇒\nx = λ₁s₁ + … + λ_{d+1}s_{d+1},   λᵢ ≥ 0,   Σλᵢ = 1",
+   "says": "I take Minkowski's segments and turn the rubber band into arithmetic. The convex hull is all the weighted averages of the given points, and in d dimensions every point of it needs at most d + 1 of them. On a flat sheet, every point inside the band sits in some triangle of three nails."
+  },
+  {
+   "work": "An efficient algorithm for determining the convex hull of a finite planar set (Graham scan)",
+   "by": "Ronald Graham",
+   "year": 1972,
+   "url": "https://en.wikipedia.org/wiki/Graham_scan",
+   "inner": "sort points by angle around the lowest point\nfor each p:  while the last two points and p turn clockwise: pop\n             push p\ncost: n · log n",
+   "says": "Carathéodory describes the hull; I compute it. I sort the nails by angle, walk around, and throw away any point where the path turns inward. The rubber band around n points comes out in about n log n steps, mostly the cost of sorting."
+  },
+  {
+   "work": "Convex Optimization",
+   "by": "Stephen Boyd and Lieven Vandenberghe",
+   "year": 2004,
+   "url": null,
+   "inner": "f convex, x* a local minimum  ⇒  f(x*) ≤ f(y) for every y\nf strictly convex  ⇒  x* unique\nf(x) = max(|x| − 1, 0):  every x in [−1, 1] is a minimum",
+   "says": "I confirm the note's reason convexity matters: for a convex function on a convex set, any local minimum is the global one, so rolling downhill can't trap you. One sharpening: the bottom need not be a single point. Unless the function is strictly convex, you may land in a flat valley of equally good points, as in our small example."
+  }
+ ],
+ "ideas": "The note's definition and test are the standard ones, with the small fix that a filled disc, not the circle line, is convex. The theory adds that the convex hull is the set of all weighted averages of the points, that it can be computed efficiently, and that convexity is what makes optimisation reliable: rolling downhill always reaches a global best, though possibly one of many equally good points.",
+ "turn": "Minkowski, Carathéodory, Graham and Boyd and Vandenberghe turn to Divyansh: once every dent and hole is gone, what does he think is left of a shape?"
+}

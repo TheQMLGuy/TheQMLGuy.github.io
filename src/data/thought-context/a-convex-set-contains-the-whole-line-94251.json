@@ -1,0 +1,37 @@
+{
+ "previous": [
+  {
+   "work": "Convex bodies and the geometry of numbers (Geometrie der Zahlen)",
+   "by": "Hermann Minkowski",
+   "year": 1896,
+   "url": "https://en.wikipedia.org/wiki/Convex_set",
+   "inner": "x, y ∈ C and 0 ≤ t ≤ 1  ⇒  (1−t)x + ty ∈ C",
+   "says": "I made shapes like these a subject of their own, and my test is exactly the student's: walk the straight path between any two points and see whether you ever step outside. One gentle correction from me: it is the filled disc, the solid square and the solid cube that pass. The circle as a curve fails, because the chord between two points on it runs through the empty middle, just as the line of sight between the tips of the C-shaped table runs over empty air."
+  },
+  {
+   "work": "Jensen's inequality",
+   "by": "Johan Jensen",
+   "year": 1906,
+   "url": "https://en.wikipedia.org/wiki/Jensen%27s_inequality",
+   "inner": "f((1−t)x + ty) ≤ (1−t)·f(x) + t·f(y)\nf convex  ⇔  {(x, r) : r ≥ f(x)} is a convex set",
+   "says": "Minkowski, I borrowed your mixing formula and pointed it at functions. A function is convex when its value at a blend of two points never rises above the blend of its two values, so the chord always lies on or above the curve. Put differently, a function is convex exactly when the region above its graph passes your segment test, and that is the bridge from the student's shapes to his optimisation claim."
+  },
+  {
+   "work": "Hyperplane separation theorem",
+   "by": "Hermann Minkowski and later Hahn and Banach",
+   "url": "https://en.wikipedia.org/wiki/Hyperplane_separation_theorem",
+   "inner": "C, D convex, C ∩ D = ∅  ⇒  ∃ w ≠ 0, b :  w·x ≤ b ≤ w·y  for all x ∈ C, y ∈ D",
+   "says": "I take Minkowski's sets one step further: two convex sets that do not overlap can always be split by one flat wall, a line in the plane or a plane in space. The round table in the note shows why: a convex shape has no hidden pockets for a neighbour to tuck into, so a single straight cut is always enough. Jensen, for your functions this means a convex curve always has a straight line touching it from below and staying under the whole graph."
+  },
+  {
+   "work": "Convex Optimization",
+   "by": "Stephen Boyd and Lieven Vandenberghe",
+   "year": 2004,
+   "url": "https://web.stanford.edu/~boyd/cvxbook/",
+   "inner": "x* local min; suppose y ∈ C with f(y) < f(x*)\nz = (1−t)x* + ty ∈ C,  f(z) ≤ (1−t)f(x*) + t·f(y) < f(x*) for every small t > 0\n⇒ x* was not a local min. Contradiction.",
+   "says": "I put all three of you to work at once. Minkowski's segment keeps the point z inside the set, Jensen's inequality says f is lower there, and since z can be as close to the local minimum as we like, no better point can exist anywhere: every local minimum is global, exactly as the student wrote. This is why convex problems are solved reliably, while non-convex ones, like most neural network training, can trap a search in a poor valley."
+  }
+ ],
+ "ideas": "The conversation confirms the note's definition and its payoff, with one wording fix: filled shapes are convex, their boundary curves are not. The same mixing formula (1−t)x + ty governs convex sets and convex functions, linked through the region above a graph. Because convex shapes have no hidden pockets, local information such as a slope or a single separating wall tells the whole story, which is what makes a local minimum global.",
+ "turn": "Minkowski, Jensen, the separation theorem and Boyd and Vandenberghe turn to Divyansh: what does he make of a world where one straight line never leaves the shape?"
+}

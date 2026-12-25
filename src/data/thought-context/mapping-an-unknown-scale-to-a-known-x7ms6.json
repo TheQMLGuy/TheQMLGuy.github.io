@@ -1,0 +1,37 @@
+{
+ "previous": [
+  {
+   "work": "The Celsius temperature scale (two fixed points)",
+   "by": "Anders Celsius",
+   "year": 1742,
+   "url": "https://en.wikipedia.org/wiki/Celsius",
+   "inner": "anchors: (0 °C, 32 °F), (100 °C, 212 °F)\ny = y₁ + (x − x₁) · (y₂ − y₁) / (x₂ − x₁)  ⇒  F = 32 + (9/5)·C",
+   "says": "I built my scale on two fixed points, the freezing and boiling of water, and split the range between them; I even first set boiling at 0 and freezing at 100 before others flipped it. Two shared anchor points are all it takes to map one linear scale onto another, which is how Celsius converts to Fahrenheit."
+  },
+  {
+   "work": "Elemente der Psychophysik (Fechner's law)",
+   "by": "Gustav Fechner",
+   "year": 1860,
+   "url": "https://en.wikipedia.org/wiki/Weber–Fechner_law",
+   "inner": "S = k · ln(I / I₀)\nI₀ = threshold intensity",
+   "says": "Celsius, both your scales were known; I tried to map an unknown one. I wanted to place felt sensation, an inner scale nobody can see, onto measured physical intensity, and proposed that sensation grows with the logarithm of the stimulus. So the map between scales need not be a straight line."
+  },
+  {
+   "work": "On the Theory of Scales of Measurement",
+   "by": "S. S. Stevens",
+   "year": 1946,
+   "url": "https://en.wikipedia.org/wiki/Level_of_measurement",
+   "inner": "nominal: any one-to-one relabelling\nordinal: any order-keeping map\ninterval: y = a·x + b  (a > 0)\nratio:    y = a·x      (a > 0)",
+   "says": "Fechner, before choosing a curve, ask what kind of scale you hold. I sorted scales into nominal, ordinal, interval and ratio, and each allows only certain transformations. An ordinal scale like a ranking only permits maps that keep the order, while Celsius's interval scales allow the straight-line map he used."
+  },
+  {
+   "work": "Test Equating, Scaling, and Linking",
+   "by": "Michael Kolen, Robert Brennan",
+   "year": 2004,
+   "inner": "equipercentile: e_Y(x) = G⁻¹( F(x) )\nF, G = score distributions of forms X and Y",
+   "says": "Stevens, when no fixed points exist we use people as anchors. Testing bodies map a score on one test form to the matching score on another, for example by giving the same percentile the same value. So mapping scales becomes a statistical problem that needs shared anchors or comparable groups."
+  }
+ ],
+ "ideas": "Mapping an unknown scale onto a known one needs three things: shared anchors or comparable data, knowledge of what type each scale is, and a choice of map shape, whether linear, logarithmic or matched by percentiles. The scale type limits which maps make sense, and the anchors pin the chosen map down.",
+ "turn": "Celsius, Fechner, Stevens, Kolen and Brennan turn to Divyansh: which unknown scale does he have in mind, and what will he use as his anchors?"
+}

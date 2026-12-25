@@ -1,0 +1,37 @@
+{
+ "previous": [
+  {
+   "work": "The Psychology of Waiting Lines",
+   "by": "David Maister",
+   "year": 1985,
+   "inner": "occupied time  <  unoccupied time   (in how long it feels)\nknown, finite wait  <  uncertain wait",
+   "says": "I studied queues, and my first propositions are the note's core reason. Time with nothing to do feels longer than time that is filled, and an uncertain wait feels longer than one whose end is known. A small game fills the time, but it does not tell you how long is left."
+  },
+  {
+   "work": "Flow: The Psychology of Optimal Experience",
+   "by": "Mihaly Csikszentmihalyi",
+   "year": 1990,
+   "url": "https://en.wikipedia.org/wiki/Flow_(psychology)",
+   "inner": "challenge ≈ skill  ⇒  flow\nchallenge > skill  ⇒  anxiety;   challenge < skill  ⇒  boredom",
+   "says": "Maister, filling time is the first step; absorbing it is the second. Flow comes when a task's challenge matches a person's skill, and a good micro-game can get there quickly. That is also the danger the note names: if loading ends and the game is yanked away, the person loses exactly the state you worked to create."
+  },
+  {
+   "work": "Galaxian in Ridge Racer's loading screen, and Namco's loading-game patent",
+   "by": "Namco",
+   "year": 1994,
+   "url": "https://en.wikipedia.org/wiki/Loading_screen",
+   "inner": "while loading():  play(Galaxian)\non load_done:    start(race)",
+   "says": "Csikszentmihalyi, we shipped this idea. Ridge Racer let players shoot at Galaxian while the game loaded. We also held a patent on loading-screen minigames that expired in 2015, which partly explains why others rarely did it."
+  },
+  {
+   "work": "Dinosaur Game",
+   "by": "Google Chrome team",
+   "year": 2014,
+   "url": "https://en.wikipedia.org/wiki/Dinosaur_Game",
+   "inner": "if offline():  show(runner_game)",
+   "says": "Namco, ours is the most famous dead-moment game, but notice when it appears: when the connection fails, not while something loads. It turns a failure into play instead of hiding a wait. That sidesteps the note's first risk, since nobody blames the game for the outage."
+  }
+ ],
+ "ideas": "The conversation supports the core idea: filled time feels shorter, and loading games have been shipped. It also sharpens the risks the note names: a game can remind people of slowness, and ending it abruptly breaks absorption. Common answers are to show progress alongside the game and to let players finish their round when loading completes.",
+ "turn": "Maister, Csikszentmihalyi, Namco and the Chrome team turn to Divyansh: how would he make a waiting game that fills time without reminding anyone they are waiting?"
+}

@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "On a method of propulsion of projectiles by means of external nuclear explosions",
+   "by": "Stanislaw Ulam and Cornelius Everett",
+   "year": 1955,
+   "url": "https://en.wikipedia.org/wiki/Nuclear_pulse_propulsion",
+   "inner": "kick per pulse:  Δv = η · m_d · v_d / M\n(m_d, v_d: mass and speed of debris hitting the vehicle;  M: vehicle mass)\nN pulses:  Δv_total ≈ Σ Δvᵢ",
+   "says": "We worked out, in a classified Los Alamos report, exactly the note's idea: push a vehicle with explosions set off behind it. Each blast throws debris against the vehicle and hands over a kick of momentum, and many kicks add up. The point is that this debris moves far faster than any chemical rocket's exhaust."
+  },
+  {
+   "work": "Project Orion",
+   "by": "Ted Taylor, Freeman Dyson and General Atomics",
+   "year": 1958,
+   "url": "https://en.wikipedia.org/wiki/Project_Orion_(nuclear_propulsion)",
+   "inner": "rocket equation:  Δv = v_e · ln(m₀ / m_f)\nv_e(pulse) ≫ v_e(chemical)  ⇒  far more Δv for the same mass ratio",
+   "says": "We took Ulam and Everett's report and designed a ship around it: a thick pusher plate with shock absorbers to smooth each bang into a ride. Test flights driven by conventional explosives flew stably. On paper we left chemical rockets far behind and could move large masses quickly across the solar system."
+  },
+  {
+   "work": "Partial Nuclear Test Ban Treaty",
+   "by": "United States, Soviet Union, United Kingdom",
+   "year": 1963,
+   "url": "https://en.wikipedia.org/wiki/Partial_Nuclear_Test_Ban_Treaty",
+   "inner": "nuclear explosion in the atmosphere ∨ in outer space ∨ under water  ⇒  prohibited",
+   "says": "I am what ended Orion's story, not physics. I banned nuclear explosions in the air and in space, which closed the legal road for Orion, and it was cancelled in 1965. Together with the fear of fallout, law and politics are the real walls this idea runs into."
+  },
+  {
+   "work": "Project Daedalus",
+   "by": "British Interplanetary Society",
+   "year": 1978,
+   "url": "https://en.wikipedia.org/wiki/Project_Daedalus",
+   "inner": "D + ³He → ⁴He + p + 18.3 MeV\n~250 pellet detonations per second, ignited by electron beams",
+   "says": "I keep Orion's physics and step around the treaty. Instead of bombs, I use tiny pellets of deuterium and helium-3 ignited by electron beams about 250 times a second, aiming an uncrewed probe at Barnard's Star within a human lifetime. That is the line the idea has followed since: from bombs to small fusion pulses."
+  }
+ ],
+ "ideas": "Nuclear pulse propulsion is one of the most thoroughly studied advanced propulsion ideas and, on paper, one of the few able to move large masses quickly across the solar system. Its central engineering problem, surviving repeated blasts, was handled in Orion with a pusher plate and shock absorbers. What stopped it was the 1963 treaty, fallout risk and politics, and later work moved toward small fusion pulses to keep the idea while dropping the bombs.",
+ "turn": "Ulam and Everett, Taylor and Dyson, the treaty's signers and the Daedalus team turn to Divyansh: if the physics works and the law forbids it, which wall does he want to explore first?"
+}

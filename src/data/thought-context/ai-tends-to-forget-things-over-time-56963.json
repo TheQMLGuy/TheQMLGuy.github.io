@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "Catastrophic interference in connectionist networks",
+   "by": "Michael McCloskey and Neal J. Cohen",
+   "year": 1989,
+   "url": "https://en.wikipedia.org/wiki/Catastrophic_interference",
+   "inner": "θ_A = train(θ₀, task A)\nθ_B = train(θ_A, task B)\nerror_A(θ_B) ≫ error_A(θ_A)",
+   "says": "I watched a network learn one set of facts, then a second set, and lose the first almost all at once, because both were written into the same weights. That is real forgetting, but it is forgetting inside the model. When a chat assistant drops something said earlier in a conversation, my mechanism is usually not the one at work, since the weights are not being retrained mid-chat."
+  },
+  {
+   "work": "Overcoming catastrophic forgetting in neural networks (Elastic Weight Consolidation)",
+   "by": "James Kirkpatrick and colleagues (DeepMind)",
+   "year": 2017,
+   "url": "https://arxiv.org/abs/1612.00796",
+   "inner": "L(θ) = L_B(θ) + Σᵢ (λ/2) · Fᵢ · (θᵢ − θ*_A,ᵢ)²\nFᵢ = how much task A depends on weight i",
+   "says": "McCloskey and Cohen, I took your problem and gave the network a way to flag what matters: weights that task A depends on heavily get a spring pulling them back to where they were. It works, but a spring is not a lock, so a strong enough pull from new training still moves them. That fits the student's experience: marking something as important lowers the chance it is lost, it does not make loss impossible."
+  },
+  {
+   "work": "Lost in the Middle: How Language Models Use Long Contexts",
+   "by": "Nelson F. Liu and colleagues",
+   "year": 2023,
+   "url": "https://arxiv.org/abs/2307.03172",
+   "inner": "accuracy(key fact at start)  high\naccuracy(key fact in middle) lowest\naccuracy(key fact at end)    high",
+   "says": "Both of you talk about weights, but the student's flag most likely lives in the conversation itself. I found that language models use what sits at the start and end of a long input far better than what sits in the middle. An instruction flagged early in a long chat slides into that weak middle zone, or falls off the edge once the chat outgrows the model's window, so it fades however loudly it was flagged."
+  },
+  {
+   "work": "MemGPT: Towards LLMs as Operating Systems",
+   "by": "Charles Packer and colleagues",
+   "year": 2023,
+   "url": "https://arxiv.org/abs/2310.08560",
+   "inner": "if context nearly full: archive.store(summarise(oldest))\non need: fact = archive.search(query); context.insert(fact)",
+   "says": "Liu, your finding is why I exist. I treat the model's window like a computer's small fast memory and give it a large slow store it can page facts in and out of. My lesson for the student is that remembering across a long stretch has to be built as a separate memory system; saying once that something matters only puts it in the fast memory, which keeps getting overwritten."
+  }
+ ],
+ "ideas": "The characters split the forgetting into two kinds: inside the weights, new training overwrites old knowledge; inside a conversation, a limited window and weak attention to the middle let early instructions fade or drop out. Both lines of work agree that importance has to be enforced by structure, such as protected weights, a separate memory store or restating key facts near the end, rather than by flagging something once.",
+ "turn": "McCloskey and Cohen, the DeepMind team, Liu and the MemGPT authors turn to Divyansh: what does he make of a mind whose forgetting comes from where a thing sits, not how much it matters?"
+}

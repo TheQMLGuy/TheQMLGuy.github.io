@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "The Wisdom of the Body (homeostasis)",
+   "by": "Walter Cannon",
+   "year": 1932,
+   "url": "https://en.wikipedia.org/wiki/Homeostasis",
+   "inner": "error = set point − measured value\ncorrection ∝ −error   (negative feedback)\nblood glucose ↑ ⇒ insulin ↑ ⇒ glucose ↓",
+   "says": "I showed that the body keeps blood sugar, temperature and much else steady by negative feedback, correcting any drift from a set point. Training a network by shrinking an error is a feedback loop of the same family. If there is one honest parallel between digestion and training, it is here, in metabolism's error correction."
+  },
+  {
+   "work": "Cybernetics: Or Control and Communication in the Animal and the Machine",
+   "by": "Norbert Wiener",
+   "year": 1948,
+   "url": "https://en.wikipedia.org/wiki/Cybernetics:_Or_Control_and_Communication_in_the_Animal_and_the_Machine",
+   "inner": "loop: sensor → comparator → effector → environment → sensor\ncompare body and machine: what is measured? what is corrected? on what signal?",
+   "says": "Cannon found feedback in the body; I made it a science shared by animals and machines. For this comparison I would ask three questions of each side: what is measured, what is corrected, and on what signal. Answer them for the gut and for gradient descent, and the real parallels separate from the merely poetic ones."
+  },
+  {
+   "work": "Learning representations by back-propagating errors",
+   "by": "David Rumelhart, Geoffrey Hinton, Ronald Williams",
+   "year": 1986,
+   "url": "https://en.wikipedia.org/wiki/Backpropagation",
+   "inner": "δ_L = ∂E/∂a_L\nδ_ℓ = (W_{ℓ+1}ᵀ · δ_{ℓ+1}) ⊙ σ′(z_ℓ)\nW_ℓ ← W_ℓ − η · δ_ℓ · a_{ℓ−1}ᵀ",
+   "says": "Applying Wiener's questions to our method gives a sharp difference. Backpropagation sends an error backward through every layer and adjusts each weight to reduce it, while digestion has no backward error pass: it breaks food down in stages and absorbs it. So digestion's closest match in machine learning is the data pipeline that breaks raw input into usable pieces, not training itself."
+  },
+  {
+   "work": "The Second Brain",
+   "by": "Michael Gershon",
+   "year": 1998,
+   "url": "https://en.wikipedia.org/wiki/Enteric_nervous_system",
+   "inner": "enteric nervous system ≈ 10⁸ neurons in the gut wall\nsense(contents) → adjust(movement, secretion), locally\nit regulates; it does not learn by backpropagation",
+   "says": "Rumelhart's team is right about the missing backward pass, but the gut is not as simple as a pipeline either. It has its own large nervous system, around a hundred million neurons, that senses what is passing and adjusts movement and secretion by itself. That is where digestion most resembles a network: a distributed web of neurons answering signals, though it regulates rather than learns."
+  }
+ ],
+ "ideas": "Both processes share the general shape of feedback control that cybernetics describes. Digestion's closest match is the data pipeline that turns raw input into usable units, while training is adaptation driven by an error signal sent backward. The gut's own nervous system is a real point of contact, but with no backward error pass the comparison holds as an analogy of stages and feedback, not of mechanism.",
+ "turn": "Cannon, Wiener, Rumelhart's team and Gershon turn to Divyansh: which part of digestion does he think plays the role of the loss?"
+}

@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "Fundamental theorem of arithmetic",
+   "by": "Euclid (essentially, in the Elements); first full proof by Carl Friedrich Gauss",
+   "year": 1801,
+   "url": "https://en.wikipedia.org/wiki/Fundamental_theorem_of_arithmetic",
+   "inner": "1700 = 2² · 3⁰ · 5² · 7⁰ · 11⁰ · 13⁰ · 17¹\n1700 ↔ (2, 0, 2, 0, 0, 0, 1)",
+   "says": "Every whole number above 1 breaks into primes in exactly one way. That uniqueness is the whole essence of the student's notation: 1700 gives exactly one exponent list, (2,0,2,0,0,0,1), and each list gives back exactly one number. Without me his digits would be ambiguous; with me they are a perfect code."
+  },
+  {
+   "work": "p-adic numbers and the p-adic valuation",
+   "by": "Kurt Hensel",
+   "year": 1897,
+   "url": "https://en.wikipedia.org/wiki/P-adic_valuation",
+   "inner": "v₂(1700) = 2,  v₅(1700) = 2,  v₁₇(1700) = 1\nv_p(a·b) = v_p(a) + v_p(b)\n1700 × 6:  (2,0,2,0,0,0,1) + (1,1,0,0,0,0,0) = (3,1,2,0,0,0,1) = 10200",
+   "says": "Euclid and Gauss guarantee the code; I name each digit. Each digit in the student's notation is how many times one prime divides the number, a central tool in number theory. In this notation multiplying numbers means adding digit by digit, like logarithms, with no carrying, and a digit can exceed 9. So it is not really a base in the usual sense, and digits need separators."
+  },
+  {
+   "work": "On formally undecidable propositions (Gödel numbering)",
+   "by": "Kurt Gödel",
+   "year": 1931,
+   "url": "https://en.wikipedia.org/wiki/G%C3%B6del_numbering",
+   "inner": "symbols with codes (c₁, c₂, c₃) → 2^c₁ · 3^c₂ · 5^c₃\ncodes (1, 3, 2) → 2 · 27 · 25 = 1350\nformula ↦ number, proof ↦ number",
+   "says": "The student runs my idea in reverse. He starts from a number and reads off its exponents; I started from a sequence of symbols, used the symbols' codes as exponents on the primes, and multiplied, so every formula and every proof became a single number. Unique factorisation means the sequence can always be decoded, and that let arithmetic talk about its own statements, which is how I reached the incompleteness theorems."
+  },
+  {
+   "work": "FRACTRAN",
+   "by": "John Horton Conway",
+   "year": 1987,
+   "url": "https://en.wikipedia.org/wiki/FRACTRAN",
+   "inner": "state n = 2ᵃ · 3ᵇ\nprogram [3/2]: multiply by 3/2 while the result is whole\n2ᵃ · 3ᵇ  →  3^(a+b)   (adds a into b)",
+   "says": "Gödel, you made numbers describe sentences; I made them compute. My language keeps its whole state in one number, with each prime's exponent acting as a register, and runs by multiplying by fractions. The single fraction 3/2 already adds two numbers, so the student's notation is not just a way of writing but can carry out any computation."
+  }
+ ],
+ "ideas": "The conversation shows the essence of the prime notation is unique factorisation: a perfect one-to-one match between whole numbers and finite lists of exponents. Gödel used the match to turn sequences of symbols into numbers, Conway used it to make numbers compute, and in number theory the digits are valuations, under which multiplication becomes addition. It behaves less like a base than like a coordinate system with one axis per prime, where every whole number is a point.",
+ "turn": "Euclid and Gauss, Hensel, Gödel and Conway turn to Divyansh: if every whole number is a point with one axis per prime, what does he want to do in that space?"
+}

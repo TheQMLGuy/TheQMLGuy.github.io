@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "The Thing (Chesterton's fence)",
+   "by": "G. K. Chesterton",
+   "year": 1929,
+   "url": null,
+   "inner": "P1: a fence stands across the road.\nP2: you do not know why it was built.\n∴ do not pull it down until you find out.",
+   "says": "The note calls rules fossils of old problems. Perhaps, I say, but find out what the old problem was before tearing the rule down. If the reason is gone, remove the rule freely; if it still holds, the fossil is still doing its job. An AI enforcer that can explain why each rule exists would pass my test."
+  },
+  {
+   "work": "The Concept of Law",
+   "by": "H. L. A. Hart",
+   "year": 1961,
+   "url": "https://en.wikipedia.org/wiki/The_Concept_of_Law",
+   "inner": "rule: no vehicles in the park\ncore: car ∈ vehicle\nedge: bicycle? toy car? a tank as a war memorial?\n⇒ judgement needed at the edges",
+   "says": "Chesterton asks why a rule exists; I add that even a good rule cannot foresee every case. Words like vehicle have a clear core and an open texture at the edges, and someone has to use judgement there. A purely mechanical enforcer handles the core well and the edges badly, and the edges are where the note's unusual ideas live."
+  },
+  {
+   "work": "Lint, a C Program Checker",
+   "by": "Stephen C. Johnson",
+   "year": 1978,
+   "url": "https://en.wikipedia.org/wiki/Lint_(software)",
+   "inner": "$ lint prog.c\nprog.c(12): x may be used before set\nprog.c(40): value returned by f is ignored",
+   "says": "Hart worries about the edges; I took care of the core. My lint checked C programs for suspicious, wasteful or non-portable code before any human read them, and nobody missed doing that by hand. Automating mechanical rules is old and settled; the new part in the note is an AI that also rewrites and judges."
+  },
+  {
+   "work": "Expectations, Outcomes, and Challenges of Modern Code Review",
+   "by": "Alberto Bacchelli and Christian Bird",
+   "year": 2013,
+   "url": "https://doi.org/10.1109/ICSE.2013.6606617",
+   "inner": "expected(review) = find defects\nobserved(review) = many style and small-fix comments + understanding + knowledge transfer",
+   "says": "Johnson shows machines can take the pedantry; we show people would gladly hand it over. At Microsoft, developers said reviews were for finding defects, yet much of what reviewers wrote was about style and small fixes, while the real value lay in understanding the change and sharing knowledge. That supports the note's split: automate the checks, keep people for intent."
+  }
+ ],
+ "ideas": "Automatic checkers have enforced style and simple correctness since the 1970s, and code-review research suggests much human review time goes on exactly that, while the deeper value is shared understanding. Legal philosophy adds that general rules always leave edge cases needing judgement, and Chesterton's fence adds that a rule's original reason should be checked before it is dropped. Together they point to enforcement that is automatic for clear cases, explains its rules, and has a route to a human for exceptions.",
+ "turn": "Chesterton, Hart, Johnson, Bacchelli and Bird turn to Divyansh: how should his AI maintainer know when a case has reached the edge of a rule and needs a human?"
+}

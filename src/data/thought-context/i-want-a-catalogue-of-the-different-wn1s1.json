@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "Erlangen program",
+   "by": "Felix Klein",
+   "year": 1872,
+   "url": "https://en.wikipedia.org/wiki/Erlangen_program",
+   "inner": "rigid motions ⊂ similarities ⊂ affine maps ⊂ projective maps\nkeep distance   keep angles     keep parallels   keep lines and incidence\nbigger group ⇒ fewer things preserved",
+   "says": "I classify geometries by which transformations they treat as harmless. Euclidean geometry keeps distances, affine geometry keeps only parallel lines, projective geometry keeps only straight lines and which ones meet. That gives the student one organising rule for his catalogue: each type of space is defined by what it preserves."
+  },
+  {
+   "work": "Sur quelques points du calcul fonctionnel (metric spaces)",
+   "by": "Maurice Fréchet",
+   "year": 1906,
+   "url": "https://en.wikipedia.org/wiki/Metric_space",
+   "inner": "d(x,y) ≥ 0, d(x,y) = 0 ⇔ x = y\nd(x,y) = d(y,x)\nd(x,z) ≤ d(x,y) + d(y,z)",
+   "says": "Klein, your spaces are still made of positions. I cut space loose from pictures: any set with a distance obeying my three rules is a space, so its points can be functions or sequences. Metric spaces became one of the main branches in any catalogue."
+  },
+  {
+   "work": "Grundzüge der Mengenlehre (topological spaces)",
+   "by": "Felix Hausdorff",
+   "year": 1914,
+   "url": "https://en.wikipedia.org/wiki/Topological_space",
+   "inner": "inner-product space ⇒ normed space ⇒ metric space ⇒ topological space\n(each arrow forgets structure; the reverse needs extra conditions)",
+   "says": "Fréchet, I went one step more general and threw away the distance itself, keeping only the idea of neighbourhoods. Every metric space is then one of my topological spaces, but not the other way round. The student's catalogue gets its main ladder from us: topological, then metric, then normed, then inner-product, each rung adding structure."
+  },
+  {
+   "work": "The Architecture of Mathematics (structures)",
+   "by": "Nicolas Bourbaki",
+   "year": 1950,
+   "url": "https://en.wikipedia.org/wiki/Nicolas_Bourbaki",
+   "inner": "space = set + structure\nstructure ∈ {algebraic, order, topological} and their mixtures\ntopological vector space = vector space + topology with + and scaling continuous",
+   "says": "Hausdorff's ladder is one column; I see three mother structures, algebraic, order and topological, and most named spaces mix them. A topological vector space is algebra plus nearness, a lattice is order, a Banach space is all of it tuned together. So the student's catalogue should be a grid of ingredients, not a flat list."
+  }
+ ],
+ "ideas": "The conversation suggests a catalogue of spaces works best as a family tree crossed with a grid. Klein classifies geometries by what they preserve; Fréchet and Hausdorff give the ladder from topological to metric to normed to inner-product spaces; Bourbaki shows most named spaces combine algebraic, order and topological ingredients. Each entry could record what structure it adds to its parent and what that structure lets one do.",
+ "turn": "Klein, Fréchet, Hausdorff and Bourbaki turn to Divyansh: should his catalogue be sorted by what each space keeps, or by what each space is built from?"
+}

@@ -1,0 +1,37 @@
+{
+ "previous": [
+  {
+   "work": "Machiavellian Intelligence",
+   "by": "Richard Byrne and Andrew Whiten (editors)",
+   "year": 1988,
+   "url": "https://en.wikipedia.org/wiki/Machiavellian_intelligence",
+   "inner": "P1: primates live in groups where outwitting others pays.\nP2: deceiving, and catching deceivers, needs more cognition.\n∴ social competition selects for intelligence  (deception → intelligence, not only the reverse)",
+   "says": "My contributors argued that primate intelligence evolved largely to handle social life, including tricking others and seeing through tricks. So for me lying is partly a cause: the arms race of deceiving and detecting helped build bigger, cleverer brains. The student's either-or is too tidy; the arrow can point both ways over evolutionary time."
+  },
+  {
+   "work": "The social brain hypothesis",
+   "by": "Robin Dunbar",
+   "year": 1998,
+   "url": "https://en.wikipedia.org/wiki/Social_brain_hypothesis",
+   "inner": "log(group size) = a + b·log(neocortex ratio),   b > 0\nhuman neocortex ratio → predicted group ≈ 150",
+   "says": "Byrne and Whiten, I measured your idea. Across primates, species in larger groups have a larger neocortex relative to the rest of the brain, and I argued that tracking relationships drove that growth. Lying is one of many social skills in this picture: it both needs a large brain and was part of the pressure that made one."
+  },
+  {
+   "work": "Emergence of lying in very young children",
+   "by": "Angela Evans and Kang Lee",
+   "year": 2013,
+   "inner": "temptation test: told not to peek at a toy; most peek\nlied about peeking  →  higher working memory and inhibitory control\nconfessed           →  lower scores",
+   "says": "You two speak of millions of years; I watched it happen in toddlers. Children who lied about peeking scored higher on working memory and self-control than those who owned up. That is the student's second reading: lying as a sign we read, telling us certain thinking skills have arrived, though not a score for intelligence as a whole."
+  },
+  {
+   "work": "AI deception: A survey of examples, risks, and potential solutions",
+   "by": "Peter S. Park and colleagues",
+   "year": 2023,
+   "url": "https://arxiv.org/abs/2308.14752",
+   "inner": "deception := systematically inducing false beliefs in others to reach some outcome other than the truth\ntest = effect on the listener;  intent is not required",
+   "says": "Evans and Lee could read skill from a child's lie because they know what a child's mind is like; with AI we cannot. We collected cases of game agents and language models producing false beliefs to reach goals, and we had to define deception by its effect, not by inner intent. That is exactly the student's AI worry: we see the consequence and have no settled way to infer the cause."
+  }
+ ],
+ "ideas": "Previous work says the arrow runs both ways: social competition, including deceiving and detecting deception, is thought to have helped select for intelligence, while lying in turn needs skills such as memory, self-control and modelling another mind. That makes a lie a fair marker of those particular skills, but not a measure of intelligence overall. In AI the problem is sharper, because deceptive outputs can be observed without any agreed way to tell whether intent lies behind them.",
+ "turn": "Byrne and Whiten, Dunbar, Evans and Lee, and Park turn to Divyansh: if cause and sign can feed each other, how would he tell them apart in a machine?"
+}

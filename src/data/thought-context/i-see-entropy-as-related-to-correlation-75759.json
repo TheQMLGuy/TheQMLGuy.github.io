@@ -1,0 +1,36 @@
+{
+ "previous": [
+  {
+   "work": "A Mathematical Theory of Communication",
+   "by": "Claude Shannon",
+   "year": 1948,
+   "url": "https://en.wikipedia.org/wiki/A_Mathematical_Theory_of_Communication",
+   "inner": "H(X) = −Σ p(x) log₂ p(x)\nI(X;Y) = H(X) − H(X|Y)\nglued dice: H(X) = log₂ 6 ≈ 2.58,  H(X|Y) = 0  ⇒  I = 2.58 bits",
+   "says": "I defined entropy as average uncertainty in bits, and the information two variables share as how much knowing one cuts your uncertainty about the other. The note's glued dice check out in my terms: each die alone carries about 2.58 bits, and seeing one removes all 2.58 bits of doubt about the other."
+  },
+  {
+   "work": "An informational measure of correlation",
+   "by": "E. H. Linfoot",
+   "year": 1957,
+   "inner": "if (X, Y) is bivariate normal:  I(X;Y) = −½ log(1 − ρ²)\nρ → 1  ⇒  I → ∞",
+   "says": "Shannon, I connected your quantity to the statistician's correlation. For two normally distributed variables, mutual information is a direct function of the correlation coefficient and grows without limit as correlation approaches 1. So in the bell-curve world the note's two ideas are tied by a formula; outside it, they can part ways."
+  },
+  {
+   "work": "Elements of Information Theory",
+   "by": "Thomas Cover and Joy Thomas",
+   "year": 1991,
+   "inner": "I(X;Y) = 0  ⇔  X ⊥ Y\nX uniform on {−1, 0, 1},  Y = X²:  ρ = 0  but  I = H(Y) ≈ 0.92 bits",
+   "says": "We pick up where Linfoot stops. Mutual information is zero exactly when two variables are independent, but correlation can be zero for variables that depend on each other completely, like Y equal to X squared with X symmetric around zero. That is the proof behind the note's claim that mutual information catches non-linear dependence."
+  },
+  {
+   "work": "Detecting Novel Associations in Large Data Sets (maximal information coefficient)",
+   "by": "David Reshef et al.",
+   "year": 2011,
+   "url": "https://www.science.org/doi/10.1126/science.1205438",
+   "inner": "MIC = max over grids of  I(X;Y) / log₂ min(n_x, n_y)",
+   "says": "Cover and Thomas compute mutual information when the distributions are known; I had to estimate it from real data. I built a statistic on it to find many kinds of relationships, linear or not, in big data sets. The debate that followed showed the practical catch: estimating mutual information from finite samples is noisy, which is one reason correlation stays popular."
+  }
+ ],
+ "ideas": "The note is correct: mutual information is the drop in one variable's entropy once the other is known, and it is zero only under independence, whereas correlation can miss non-linear links. The glued dice give 2.58 bits of entropy each and 2.58 bits of mutual information. Two refinements: for bell-shaped data the two measures are tied by a formula, and estimating mutual information from finite data is harder than computing it in theory.",
+ "turn": "Shannon, Linfoot, Cover and Thomas and Reshef turn to Divyansh: if mutual information sees every dependence, what does he think correlation is still good for?"
+}

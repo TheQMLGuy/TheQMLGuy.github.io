@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "Finding Structure in Time",
+   "by": "Jeffrey Elman",
+   "year": 1990,
+   "url": "https://en.wikipedia.org/wiki/Recurrent_neural_network",
+   "inner": "h_t = σ(W_x·x_t + W_h·h_{t−1})\ny_t = V·h_t\nthe state loops back inside the model at every step",
+   "says": "My simple recurrent network fed its own hidden state back in at every step, so the loop lived inside the model. That is recurrence in the machinery itself. The note finds the loop only outside the transformer because transformers dropped my internal loop."
+  },
+  {
+   "work": "Attention Is All You Need",
+   "by": "Ashish Vaswani and colleagues",
+   "year": 2017,
+   "url": "https://arxiv.org/abs/1706.03762",
+   "inner": "for t in 1..T:\n    p = Transformer(tokens[0:t])   # fixed depth, no loop inside\n    tokens.append(sample(p))",
+   "says": "Elman is right that we removed the internal loop: we replaced recurrence with attention over the whole sequence. The model itself is a fixed number of layers computing straight through, and the loop appears only in generation, where each output token is appended and fed back in. The note's description of a feed-forward model inside an autoregressive loop is exact."
+  },
+  {
+   "work": "Recursively Summarizing Books with Human Feedback",
+   "by": "Jeff Wu and colleagues (OpenAI)",
+   "year": 2021,
+   "url": "https://arxiv.org/abs/2109.10862",
+   "inner": "summarise(text):\n    if len(text) ≤ limit: return model(text)        # base case\n    return model(join(summarise(p) for p in split(text)))",
+   "says": "We used recursion in the full sense the note asks for: split a book, summarise the parts, then summarise the summaries until one remains, with a base case for short text. But notice where the call stack lives: in the program around the model, since Vaswani's model has none of its own."
+  },
+  {
+   "work": "The Expressive Power of Transformers with Chain of Thought",
+   "by": "William Merrill and Ashish Sabharwal",
+   "year": 2023,
+   "url": "https://arxiv.org/abs/2310.07923",
+   "inner": "T(n) = number of chain-of-thought steps\nT = 0: limited to a weak class of shallow circuits\nT polynomial in n: exactly the problems solvable in polynomial time (P)",
+   "says": "We answer the note's objection about the missing stack, and Wu's point about where it lives. Letting a transformer write intermediate steps raises what it can compute, and with polynomially many steps it can solve exactly the problems a computer solves in polynomial time. The written text works as memory, so a model can keep its stack of deferred work in its own output: not built in, but emulated."
+  }
+ ],
+ "ideas": "The transformer itself is not recursive; the loop lives in autoregressive generation. Theory shows that this outer loop, with the generated text as memory, is powerful enough to simulate recursive computation, including a stack written into the output. Recursive summarisation adds true recursion through code around the model, so a language model has no built-in call stack but can emulate one through what it writes.",
+ "turn": "Elman, Vaswani's team, Wu's team, Merrill and Sabharwal turn to Divyansh: does a stack written out as text count as real recursion to him?"
+}

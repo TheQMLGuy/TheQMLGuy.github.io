@@ -1,0 +1,36 @@
+{
+ "previous": [
+  {
+   "work": "Der Gedanke (The Thought), on colouring",
+   "by": "Gottlob Frege",
+   "year": 1918,
+   "inner": "sense(A and B) = sense(A but B)\ntrue(A but B)  ⇔  true(A) ∧ true(B)\nbut = and + colouring (a hint of contrast)",
+   "says": "I start by saying what these words do not change. A and B and A but B express the same thought and are true in exactly the same cases. What but adds is only colouring, a hint that the second part contrasts with the first."
+  },
+  {
+   "work": "Logic and Conversation (conventional implicature)",
+   "by": "H. P. Grice",
+   "year": 1975,
+   "url": "https://en.wikipedia.org/wiki/Implicature",
+   "inner": "A but B  ⊨  A ∧ B           (what is said)\nA but B  +>  contrast(A, B)  (conventionally implicated, not cancellable)",
+   "says": "Frege, I agree and give your colouring a name: conventional implicature. The word itself carries the contrast, without changing whether the sentence is true, and you cannot cancel it the way you can cancel a hint from context. Nonetheless works the same way with a stronger signal: despite what came before, this still holds."
+  },
+  {
+   "work": "Cohesion in English",
+   "by": "M. A. K. Halliday, Ruqaiya Hasan",
+   "year": 1976,
+   "inner": "additive:    and, also\nadversative: but, however, nonetheless\ncausal:      so, therefore\ntemporal:    then, next",
+   "says": "Grice, you looked at one word at a time; we sorted the whole family by the relation each signals. But, however and nonetheless are all adversative, they mark contrast. They differ in grammar: but joins two clauses and must sit between them, while nonetheless is an adverb that can move around within its sentence."
+  },
+  {
+   "work": "Discourse Markers",
+   "by": "Deborah Schiffrin",
+   "year": 1987,
+   "url": "https://en.wikipedia.org/wiki/Discourse_marker",
+   "inner": "whatever (alone, as a reply)  →  marker: dismiss(previous turn)\nwhatever (take whatever you like) → pronoun: any x you choose",
+   "says": "Halliday and Hasan, your list covers written links; I studied how words like oh, well, but and so steer live talk. Whatever on its own, as a shrugging reply, belongs here: it tells the listener how to take what was just said, by brushing it aside. But in take whatever you like it is a pronoun, so the same word can belong to different kinds depending on use."
+  }
+ ],
+ "ideas": "These words are connectives or discourse markers: they add little to what is true, but they tell the listener how to connect ideas, by contrast, concession or dismissal. But and nonetheless both signal contrast but differ in grammar and strength, while whatever is either a pronoun or a dismissive marker depending on how it is used.",
+ "turn": "Frege, Grice, Halliday, Hasan and Schiffrin turn to Divyansh: if these words change nothing about truth yet change everything about how we listen, what does he think they are really for?"
+}

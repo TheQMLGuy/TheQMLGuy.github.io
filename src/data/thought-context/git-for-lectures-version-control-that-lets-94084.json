@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "Project Xanadu",
+   "by": "Ted Nelson",
+   "year": 1960,
+   "url": "https://en.wikipedia.org/wiki/Project_Xanadu",
+   "inner": "v2 = edit(v1); keep(v1, v2)\nshow_side_by_side(v1, v2)\npassage = transclude(doc_A, span)   # reuse by reference, not copy",
+   "says": "I designed documents that never lose a version, can be laid side by side for comparison, and reuse passages by pointing at them instead of copying. That is the heart of the student's idea, long before Git. Branching and comparing teaching material is, for me, simply what documents should always have done."
+  },
+  {
+   "work": "Connexions (later OpenStax CNX)",
+   "by": "Richard Baraniuk and colleagues at Rice University",
+   "year": 1999,
+   "url": "https://en.wikipedia.org/wiki/OpenStax_CNX",
+   "inner": "course = [module₁, module₂, module₃, …]\nmy_course = fork(course) with module₃ replaced",
+   "says": "Nelson, I took your idea into classrooms. I broke courses into small modules that any teacher could copy, adapt and recombine, keeping versions as they went. Forking worked well; what stayed hard was merging, carrying one teacher's improvement back into another's version."
+  },
+  {
+   "work": "Git",
+   "by": "Linus Torvalds",
+   "year": 2005,
+   "url": "https://en.wikipedia.org/wiki/Git",
+   "inner": "git checkout -b my-lecture\ngit diff main my-lecture\ngit merge my-lecture",
+   "says": "Connexions, I made the merging you struggled with cheap and routine, so branch, compare and merge are everyday commands. But my merge reads text line by line. Lectures written as text, such as slides in Markdown or LaTeX, scripts and transcripts, fit me well; a recorded video or a binary slide file gives me nothing meaningful to compare or merge."
+  },
+  {
+   "work": "Software Carpentry: Lessons Learned",
+   "by": "Greg Wilson",
+   "year": 2013,
+   "url": "https://arxiv.org/abs/1307.5448",
+   "inner": "fork lesson repo → edit lesson.md → pull request → review → merge",
+   "says": "Git, I am your proof in practice. Software Carpentry keeps its lessons in public repositories, instructors around the world propose changes through pull requests, and maintainers review and merge them. Version-controlled lectures already exist and have run for years; the student's idea works today as long as the lecture lives as text."
+  }
+ ],
+ "ideas": "The characters show the idea is feasible and partly in use: lesson material kept as text can already be branched, compared and merged, and open textbook projects showed that teaching content can be forked and remixed. The obstacle is format, since the tools only understand text, and comparing two teachers' versions at the level of ideas rather than lines is still an open problem.",
+ "turn": "Nelson, the Connexions team, Torvalds and Wilson turn to Divyansh: what would it mean to merge two lectures at the level of ideas, not lines?"
+}

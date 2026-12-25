@@ -1,0 +1,38 @@
+{
+  "previous": [
+    {
+      "work": "Disquisitiones Arithmeticae",
+      "by": "Carl Friedrich Gauss",
+      "year": 1801,
+      "url": "https://en.wikipedia.org/wiki/Disquisitiones_Arithmeticae",
+      "inner": "a ≡ b (mod n)  ⇔  n divides a − b\nz¹⁷ = 1, roots on the circle ⇒ regular 17-gon is constructible",
+      "says": "The note joins two worlds that I joined in one book. I introduced the notation a ≡ b (mod n), and in the same book I used the 17th roots of unity on the circle to show the regular 17-sided polygon can be built with ruler and compass. For me, counting with remainders and walking around a circle were already one subject."
+    },
+    {
+      "work": "Dirichlet characters",
+      "by": "Peter Gustav Lejeune Dirichlet",
+      "year": 1837,
+      "url": "https://en.wikipedia.org/wiki/Dirichlet_character",
+      "inner": "χ(a·b) = χ(a)·χ(b),   χ depends only on a mod n\n|χ(a)| = 1  (a point on the unit circle)",
+      "says": "Gauss used the circle for polygons; I used it for remainders under multiplication. My characters send each remainder mod n to a point on the unit circle so that multiplying numbers multiplies points. With a primitive root g, every allowed remainder is a power of g, so the whole group is one rotation repeated, visiting every allowed position once."
+    },
+    {
+      "work": "Prime-factor FFT algorithm (Good–Thomas)",
+      "by": "I. J. Good and L. H. Thomas",
+      "year": 1958,
+      "url": "https://en.wikipedia.org/wiki/Prime-factor_FFT_algorithm",
+      "inner": "k mod 15 ↦ (k mod 3, k mod 5)\n7 ↦ (1, 2),   8 ↦ (2, 3),   all 15 pairs hit once",
+      "says": "Dirichlet works on one circle; the Chinese remainder theorem needs two. Counting mod 15 is the same as stepping around a circle of 3 and a circle of 5 at once, a walk on a torus, and because 3 and 5 share no factor the walk visits all 15 points before repeating. We used this to split a Fourier transform of length 15 into a 3 by 5 grid of small ones, so the note's geometric reading is also a fast algorithm."
+    },
+    {
+      "work": "Visual Complex Analysis",
+      "by": "Tristan Needham",
+      "year": 1997,
+      "url": null,
+      "inner": "multiply by e^(2πi/n) = rotate by 360°/n\nproof: draw the rotation, then read off the algebra",
+      "says": "Good and Thomas give a torus; I show how such pictures become proofs. My book proves results about complex numbers with geometry, treating multiplication as rotation and scaling, roots of unity included. It is a working model for the visual proofs the note wants to try."
+    }
+  ],
+  "ideas": "The link the note draws is exact and classical: n-th roots of unity turn addition mod n into rotation on a circle, and Gauss used it in the very book that founded modular arithmetic. Primitive roots become single rotations that visit every allowed position, Dirichlet's characters map residues onto the circle, and the Chinese remainder theorem becomes a walk around a torus that the Good–Thomas FFT uses in practice. Visual treatments like Needham's show such picture proofs are possible and illuminating.",
+  "turn": "Gauss, Dirichlet, Good and Thomas, and Needham turn to Divyansh: which theorem does he want to see as a picture first, primitive roots or the Chinese remainder theorem?"
+}

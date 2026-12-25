@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "Posterior Analytics",
+   "by": "Aristotle",
+   "year": null,
+   "url": "https://en.wikipedia.org/wiki/Posterior_Analytics",
+   "inner": "P1: every science proves from its own first principles about its own kind of thing.\nP2: principles of one kind do not prove truths of another kind.\n∴ no carrying a proof from arithmetic into geometry.",
+   "says": "I agree with the note, and I said it long ago: each science starts from its own first principles about its own kind of subject. A truth of geometry cannot be proved by the methods of arithmetic, except where one science sits under another, as optics sits under geometry. So yes, each subject brings its own way of reasoning."
+  },
+  {
+   "work": "Unity of Science as a Working Hypothesis",
+   "by": "Paul Oppenheim and Hilary Putnam",
+   "year": 1958,
+   "url": "https://en.wikipedia.org/wiki/Unity_of_science",
+   "inner": "levels: particles < atoms < molecules < cells < organisms < societies\n∀ n: theory(level n) reducible to theory(level n − 1)",
+   "says": "Aristotle, we disagree. We arrange the sciences in levels, from particles up to societies, and propose as a working hypothesis that each could in principle be reduced to the one below. On our view subjects differ in what they study, not in their basic logic: in the end there is one science."
+  },
+  {
+   "work": "The Uses of Argument",
+   "by": "Stephen Toulmin",
+   "year": 1958,
+   "url": "https://en.wikipedia.org/wiki/Stephen_Toulmin",
+   "inner": "Data → (since Warrant, on account of Backing) → [Qualifier] Claim, unless Rebuttal\nlayout: the same in every field\nbacking: depends on the field",
+   "says": "You are both half right. The layout of an argument, data leading to a claim by way of a warrant, is the same in law, physics or ethics. What changes from field to field is the backing, what counts as good grounds. So the note would be sharper as: every subject brings its own standards of evidence, inside a shared shape of reasoning."
+  },
+  {
+   "work": "More Is Different",
+   "by": "Philip W. Anderson",
+   "year": 1972,
+   "url": "https://doi.org/10.1126/science.177.4047.393",
+   "inner": "reduction ⇏ construction\nknow laws(level n) ⇏ derive behaviour(level n + 1)",
+   "says": "Oppenheim and Putnam, I grant that everything is made of particles. But reducing is not rebuilding: at each new level of complexity new properties appear, and understanding them needs new concepts and laws. Chemistry is not just applied physics, nor biology applied chemistry. That backs the note, and Aristotle, more than the single-science picture."
+  }
+ ],
+ "ideas": "Philosophy of science has argued both sides. Aristotle and Anderson hold that each field needs its own principles and concepts, because new levels of reality show behaviour that lower levels do not usefully explain. The unity-of-science tradition says all fields share one logic and could in principle reduce to physics. Toulmin's middle path: the general shape of reasoning is common, while each field sets its own standards for good evidence.",
+ "turn": "Aristotle, Oppenheim and Putnam, Toulmin and Anderson turn to Divyansh: is it the form of reasoning that changes from subject to subject, or only what each one accepts as evidence?"
+}

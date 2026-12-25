@@ -1,0 +1,30 @@
+{
+  "previous": [
+    {
+      "work": "Erlangen program",
+      "by": "Felix Klein",
+      "year": 1872,
+      "url": "https://en.wikipedia.org/wiki/Erlangen_program",
+      "inner": "orbit(v) = { R·v : R a rotation } = { x : ‖x‖ = ‖v‖ }\nn = 2: circle;   n = 3: sphere",
+      "says": "For me a geometry is a group of moves and whatever those moves leave unchanged. Apply every rotation about the origin to your vector: the set of tips you reach is its orbit, and because rotations keep length, it is the circle in 2D and the sphere in 3D. Your recipe, find the radius and then the equation, is exactly computing that orbit."
+    },
+    {
+      "work": "Geometrie der Zahlen (geometry of numbers)",
+      "by": "Hermann Minkowski",
+      "year": 1896,
+      "url": "https://en.wikipedia.org/wiki/Geometry_of_numbers",
+      "inner": "‖x‖₁ = |x₁| + |x₂| = 1   → diamond\n‖x‖∞ = max(|x₁|, |x₂|) = 1   → square\nany symmetric convex shape K → a norm whose unit circle is K",
+      "says": "Klein uses rotations, which belong to ordinary length. I showed that any symmetric convex shape can serve as the unit circle of its own way of measuring length, so the note is right: under the ℓ₁ norm the circle is a diamond, under the maximum norm a square. One caution for Klein's picture: rotations no longer keep those lengths, so the equal-length set is still a clean shape, but no longer an orbit of rotations."
+    },
+    {
+      "work": "On the Volume of Tubes",
+      "by": "Hermann Weyl",
+      "year": 1939,
+      "url": null,
+      "inner": "tube_r(C) = { x : dist(x, C) ≤ r }\nvolume = π·r²·L   (curve of length L in space, small r)",
+      "says": "Minkowski picks the shape around the tip; I let the tail travel. If the tail moves along a curve, the tips at exactly the fixed length form the skin of a tube around it, and the tips at most that length fill it. I worked out the volume: for a curve of length L in space and a small radius r it is simply π·r²·L, as if the tube were a straight cylinder."
+    }
+  ],
+  "ideas": "A fixed-length vector anchored at the origin sweeps out the orbit of the rotation group, a circle or sphere, and the exact shape depends on the norm, since Minkowski showed any symmetric convex shape can be a unit circle; outside the ordinary norm, though, that set is no longer an orbit of rotations. When the tail moves along a path, the reachable region is a tube around the path, which Weyl measured. That gives a clean recipe: choose the norm, choose the allowed tail positions, and the reachable set is the second thickened by the unit shape of the first.",
+  "turn": "Klein, Minkowski and Weyl turn to Divyansh: if he lets both the norm and the tail's path change, what shape does he expect to sweep out?"
+}

@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "The Problem of Meaning in Primitive Languages (phatic communion)",
+   "by": "Bronisław Malinowski",
+   "year": 1923,
+   "url": "https://en.wikipedia.org/wiki/Phatic_expression",
+   "inner": "utterance → function ∈ {inform, command, bond}\nhi:  information ≈ 0,  bond > 0  ⇒  phatic communion",
+   "says": "Among the Trobriand islanders I saw that much talk carries almost no information; its job is to create a bond and break the silence. I called it phatic communion. A bare hi is the classic case: its content is nearly empty, but it opens the channel and signals goodwill, which is the note's low-stakes probe."
+  },
+  {
+   "work": "Understanding Media (the medium is the message)",
+   "by": "Marshall McLuhan",
+   "year": 1964,
+   "url": "https://en.wikipedia.org/wiki/The_medium_is_the_message",
+   "inner": "meaning(message) = f(content, medium)\nchange the medium, keep the content ⇒ meaning still changes\npostcard hi ≠ Slack hi ≠ smart-speaker hi",
+   "says": "Malinowski looks at what the word does between two people; I look at what carries it. Each medium sets its own pace, permanence and audience, and so reshapes relationships before any content arrives. That is why the same two letters on a postcard, in a Slack channel or spoken to a smart speaker set up different expectations, exactly as the note lists."
+  },
+  {
+   "work": "Sequencing in Conversational Openings",
+   "by": "Emanuel Schegloff",
+   "year": 1968,
+   "url": "https://en.wikipedia.org/wiki/Adjacency_pairs",
+   "inner": "greeting₁ → makes greeting₂ expected (adjacency pair)\nreply late, missing or mismatched ⇒ noticeable absence ⇒ people infer a reason\nsummons → answer: the hi checks that the other is available",
+   "says": "I agree with Malinowski that a hi opens a channel, and I can say how. A greeting is the first half of a pair that makes a matching return expected, so a reply that is late, missing or different in tone is itself a message people read. That is why the note's instinct to watch reply speed and mirroring is sound: the silence after a hi means as much as the word."
+  },
+  {
+   "work": "Politeness: Some Universals in Language Usage",
+   "by": "Penelope Brown and Stephen Levinson",
+   "year": 1987,
+   "url": "https://en.wikipedia.org/wiki/Politeness_theory",
+   "inner": "weight(act) = Distance(speaker, hearer) + Power(hearer over speaker) + Rank(imposition)\nform of the greeting (hi / Hi! / hi… / hello sir) chosen to protect or threaten face",
+   "says": "Schegloff shows that a reply is expected; we explain why its form matters so much. Everyone guards a public self-image, and small choices of formality, punctuation and timing signal distance, closeness or power. A clipped hi… from a boss and a warm hi :) from a friend are the same word doing different face-work, which is how a greeting becomes the quiet power play the note mentions."
+  }
+ ],
+ "ideas": "Previous work agrees that a greeting carries social rather than factual meaning: it opens a channel and tests the relationship. Because a greeting makes a matching reply expected, timing and mirroring become signals in their own right. The medium and the politeness choices around the word then decide whether the same hi reads as warm, cold or status-laden.",
+ "turn": "Malinowski, McLuhan, Schegloff, Brown and Levinson turn to Divyansh: what does he read in the gap between his own hi and the reply?"
+}

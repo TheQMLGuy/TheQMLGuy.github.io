@@ -1,0 +1,37 @@
+{
+ "previous": [
+  {
+   "work": "Of Studies",
+   "by": "Francis Bacon",
+   "year": 1625,
+   "inner": "books → { taste, swallow, chew and digest }\ndepth of reading ∝ worth of the book",
+   "says": "I made this comparison long ago. Some books are only to be tasted, some swallowed whole, and a few to be chewed and digested with care. So the first carry-over from food is a choice of how deeply to process each thing before any enzyme does its work."
+  },
+  {
+   "work": "Levels of Processing: A Framework for Memory Research",
+   "by": "Fergus Craik, Robert Lockhart",
+   "year": 1972,
+   "url": "https://en.wikipedia.org/wiki/Levels_of_Processing_model",
+   "inner": "depth:   shape  <  sound  <  meaning\nrecall:  low    <  middle <  high",
+   "says": "Bacon, we gave your chewing an experiment. Words processed for meaning are remembered far better than words processed for how they look or sound. So the closest scientific match to breaking food down before absorbing it is deep processing: relating the material to meaning, not just passing it through."
+  },
+  {
+   "work": "Metaphors We Live By",
+   "by": "George Lakoff, Mark Johnson",
+   "year": 1980,
+   "url": "https://en.wikipedia.org/wiki/Metaphors_We_Live_By",
+   "inner": "IDEAS ARE FOOD\ndigest ↦ understand;  half-baked ↦ unfinished;  food for thought ↦ material to think about",
+   "says": "Craik and Lockhart, ordinary language already agrees with you. We documented that people talk about ideas as food all the time: we digest a claim, call an idea half-baked, offer food for thought. The note is building on a mapping our minds already use, which is why it feels natural."
+  },
+  {
+   "work": "Structure-mapping theory of analogy",
+   "by": "Dedre Gentner",
+   "year": 1983,
+   "url": "https://en.wikipedia.org/wiki/Structure-mapping_theory",
+   "inner": "keep relations:  breaks_down(enzyme, protein → amino acids)  ↦  breaks_down(?, text → ideas)\ndrop attributes: wet(stomach), acidic(stomach)",
+   "says": "Lakoff and Johnson, a natural metaphor is not yet a useful one. I found that good analogies carry over relations between parts, not surface features. So the note's real question is which relations transfer, such as breaking large things into small usable units, absorbing only what is needed and discarding the rest, not whether information has acids or enzymes."
+  }
+ ],
+ "ideas": "The comparison is old and partly supported. Memory research backs the idea of chewing, since deeper processing leads to better retention, and everyday language already treats ideas as food. Analogy research warns that the comparison helps only when relations carry over, so the best candidates for cognitive enzymes are processes that break material into parts, connect it to what is known, and discard what is not needed.",
+ "turn": "Bacon, Craik, Lockhart, Lakoff, Johnson and Gentner turn to Divyansh: which steps of digestion does he think truly carry over, and what would his first cognitive enzyme do?"
+}

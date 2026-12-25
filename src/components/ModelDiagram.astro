@@ -2,6 +2,7 @@
 // One version of the model of reality as an SVG: nodes carry glyphs, edges are labelled arrows, and an optional frame
 // holds them. Positions come from src/data/model.json, so the model grows by data alone.
 import { GLYPHS } from './ds-icons';
+import { versionSlug } from '../lib/model';
 import { url } from '../lib/url';
 import type { ModelVersion, ModelNode } from '../lib/model';
 interface Props { model: ModelVersion; caption?: boolean; judgments?: boolean }
@@ -112,7 +113,7 @@ const label = `My model of reality, version ${model.version}: ` +
       )}
     </div>
   )}
-  {caption && <figcaption class="ui-s">My current model of reality, version {model.version}. It grows as I study more. <a href={url('model/')}>Trace it</a>.</figcaption>}
+  {caption && <figcaption class="ui-s">My current model of reality, version {model.version}. It grows as I study more. <a href={url(`model/${versionSlug(model)}/`)}>Read the essay on it</a>, or <a href={url('model/')}>trace every version</a>.</figcaption>}
 </figure>
 
 <style>

@@ -1,0 +1,57 @@
+---
+// One page per version of the model: the diagram, then the long essay that explains it.
+import Base from '../../layouts/Base.astro';
+import Glyph from '../../components/Glyph.astro';
+import ModelDiagram from '../../components/ModelDiagram.astro';
+import { versions, fmtDate, versionSlug, essayFor } from '../../lib/model';
+import { url } from '../../lib/url';
+
+export function getStaticPaths() {
+  return versions.map((v, i) => ({ params: { version: versionSlug(v) }, props: { i } }));
+}
+const { i } = Astro.props as { i: number };
+const v = versions[i];
+const newer = versions[i - 1];
+const older = versions[i + 1];
+const { Content } = essayFor(v);
+---
+<Base title={`Version ${v.version}: ${v.title} · Model of Reality · TheQMLGuy`} description={`An essay on version ${v.version} of Divyansh's model of reality: ${v.title}.`} active="trace">
+  <section class="hero">
+    <p class="label"><Glyph name="state" size={16} /> <a href={url('model/')}>Model of Reality</a> · Version {v.version}{i === 0 ? ' (current)' : ''}</p>
+    <h1 class="display-l">{v.title}</h1>
+    <p class="ui-s numeral">{fmtDate(v.date)}</p>
+  </section>
+
+  <section class="section ve-body">
+    <article class="essay ve"><Content /></article>
+    <aside class="ve-model" aria-label={`Version ${v.version} of the model`}>
+      <ModelDiagram model={v} caption={false} />
+    </aside>
+  </section>
+
+  <nav class="section ve-nav ui-s" aria-label="Other versions">
+    {older && <a href={url(`model/${versionSlug(older)}/`)}>Earlier: version {older.version}, {older.title}</a>}
+    {newer && <a href={url(`model/${versionSlug(newer)}/`)}>Later: version {newer.version}, {newer.title}</a>}
+    <a href={url('model/')}>Every version</a>
+  </nav>
+</Base>
+
+<style>
+  .ve-body { display: grid; grid-template-columns: minmax(0, var(--measure-essay)) minmax(280px, 420px); gap: var(--space-8, 4rem); align-items: start; }
+  .ve { color: var(--ink); }
+  .ve :global(h2) { margin: var(--space-7) 0 var(--space-4); }
+  .ve :global(h2:first-child) { margin-top: 0; }
+  .ve :global(p) { margin: 0 0 1.1em; }
+  .ve :global(blockquote) { margin: 0 0 1.1em; padding-left: var(--space-4); border-left: 3px solid var(--edge); color: var(--ink-muted); }
+  .ve :global(blockquote p) { margin: 0; }
+  .ve :global(code) { font-family: var(--font-mono); color: var(--gilt-ink); }
+  .ve :global(ul) { padding-left: 1.2em; color: var(--ink-muted); }
+  .ve :global(li) { margin-bottom: var(--space-2); }
+  .ve :global(.mine) { color: var(--gilt-ink); font-style: italic; border-left: 3px solid var(--edge); padding-left: var(--space-3); }
+  .ve-model { position: sticky; top: var(--space-7); }
+  .ve-nav { display: flex; flex-wrap: wrap; gap: var(--space-5); }
+  @media (max-width: 980px) {
+    .ve-body { grid-template-columns: minmax(0, 1fr); gap: var(--space-7); }
+    .ve-model { position: static; max-width: 420px; order: -1; }
+  }
+</style>

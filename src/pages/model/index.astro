@@ -21,13 +21,75 @@ import { versions, fmtDate } from '../../lib/model';
       </div>
       <div class="model-row">
         <p class="essay model-summary">{v.summary}</p>
-        <ModelDiagram model={v} caption={false} />
+        <ModelDiagram model={v} caption={false} judgments={true} />
       </div>
     </section>
   ))}
+
+  <section class="section proof" id="evidence">
+    <div class="section-head">
+      <h2 class="heading-1">Why every part needs an example</h2>
+    </div>
+    <div class="proof-body essay">
+      <p>The rule of this model is simple: you can claim something only by producing an example of it. That rule is not mine alone. It is how Martin-Löf type theory treats every claim, and here is how the theory says it in its own language, with the rock.</p>
+
+      <h3 class="heading-2">1. A claim is a type, and evidence is a term</h3>
+      <p>The basic statement of the theory is a judgment, written <code>a : A</code>. Read it as "a is a proof of A", or "a is an example of A". A proposition is the type of its proofs, and to say "A is true" is to say that some term of type A has been built.</p>
+      <div class="judgments">
+        <div><code>rock : Entity</code><span>the rock is an example of an entity</span></div>
+        <div><code>x : Entity ⊢ Temperature(x) type</code><span>for any entity x, "x has a temperature" is a claim we can make</span></div>
+        <div><code>r45 : Temperature(rock)</code><span>a reading of 45 °C is evidence that the rock has a temperature</span></div>
+      </div>
+      <p>The first and third lines are not derived. They are our observations, the evidence we bring in from outside. In the theory they sit in the context: <code>Γ = rock : Entity, r45 : Temperature(rock)</code>.</p>
+
+      <h3 class="heading-2">2. "Something has a temperature" is a pair</h3>
+      <p>"There is an entity with a temperature" is the dependent pair type <code>Σ(x : Entity). Temperature(x)</code>. Its rules are part of the definition of the theory:</p>
+      <div class="rules">
+        <div class="rule"><div class="prem"><span>A type</span><span>x : A ⊢ B(x) type</span></div><div class="concl">Σ(x : A). B(x) type</div><div class="rname">Σ-formation</div></div>
+        <div class="rule"><div class="prem"><span>a : A</span><span>b : B(a)</span></div><div class="concl">(a, b) : Σ(x : A). B(x)</div><div class="rname">Σ-introduction</div></div>
+        <div class="rule"><div class="prem"><span>p : Σ(x : A). B(x)</span></div><div class="concl">pr₁(p) : A &nbsp;&nbsp; pr₂(p) : B(pr₁(p))</div><div class="rname">Σ-elimination</div></div>
+      </div>
+      <p>And one computation rule: <code>pr₁((a, b)) ≡ a</code>. Taking the first part of a pair gives back exactly what was put in.</p>
+
+      <h3 class="heading-2">3. The derivation, with the rock</h3>
+      <div class="rules">
+        <div class="rule big"><div class="prem"><span>Γ ⊢ rock : Entity</span><span>Γ ⊢ r45 : Temperature(rock)</span></div><div class="concl">Γ ⊢ (rock, r45) : Σ(x : Entity). Temperature(x)</div><div class="rname">Σ-introduction</div></div>
+      </div>
+      <ul>
+        <li><b>Top left:</b> the rock itself, our example of an entity.</li>
+        <li><b>Top right:</b> its reading, our evidence that this rock has a temperature.</li>
+        <li><b>Bottom:</b> the claim "something has a temperature", proved by the pair. The proof is literally the rock and its reading, handed over together.</li>
+      </ul>
+      <p>The rule works backwards too. Anyone holding a proof <code>p</code> of the claim can apply <code>pr₁</code> and get the thing out. A proof of "something has a temperature" always contains the something.</p>
+
+      <h3 class="heading-2">4. What has no example cannot be claimed</h3>
+      <p>The empty type <code>0</code> is the claim "false". It has a formation rule and an elimination rule, but no introduction rule: the theory gives no way to build a term of it. That much is a rule by definition. That no closed term of <code>0</code> can be built at all is a theorem about the system, proved from its normalization (every well-typed term computes to a canonical form, and <code>0</code> has none).</p>
+      <p>The same discipline applies to the rock's action. We have no term of <code>Action(rock)</code>, so the model makes no claim that the rock acts. That is not a proof that it never acts. To claim that, we would need a term of <code>Action(rock) → 0</code>, which is evidence of its own.</p>
+
+      <h3 class="heading-2">5. Two limits</h3>
+      <ul>
+        <li><b>Constructive, not classical:</b> classical logic can prove "something exists" by showing that "nothing exists" leads to a contradiction, without ever naming the thing. Martin-Löf type theory does not take the law of excluded middle as a rule, so every proof of a Σ claim carries its witness. Adding excluded middle as an axiom would give up that guarantee.</li>
+        <li><b>A model, not reality:</b> this shows what the theory demands of a claim inside my model. It is not a proof that reality works this way. Is this reality, or a model of reality? This page is the model.</li>
+      </ul>
+      <p class="ui-s sources">Sources: <a href="https://plato.stanford.edu/entries/type-theory-intuitionistic/">Intuitionistic Type Theory, Stanford Encyclopedia of Philosophy</a> (propositions as types, judgments, canonical pairs of Σ, excluded middle); the Univalent Foundations Program, <i>Homotopy Type Theory</i>, sections 1.6, 1.7 and 1.11 (pairing, projections, the empty type, propositions as types).</p>
+    </div>
+  </section>
 </Base>
 
 <style>
+  .proof-body { max-width: var(--measure-essay); color: var(--ink); }
+  .proof-body h3 { margin: var(--space-6) 0 var(--space-3); }
+  .proof-body p, .proof-body ul { margin: 0 0 var(--space-4); }
+  .proof-body code, .proof .rule { font-family: var(--font-mono); font-size: 15px; color: var(--gilt-ink); }
+  .judgments { display: grid; gap: var(--space-3); margin: 0 0 var(--space-4); padding: var(--space-4); background: var(--ground-raised); border: 1px solid var(--edge); border-radius: var(--radius-2); }
+  .judgments div { display: grid; gap: 2px; }
+  .judgments span { font-family: var(--font-sans); font-size: 14px; color: var(--ink-muted); }
+  .rules { display: grid; gap: var(--space-4); margin: 0 0 var(--space-4); overflow-x: auto; padding: var(--space-4); background: var(--ground-raised); border: 1px solid var(--edge); border-radius: var(--radius-2); }
+  .rule { display: grid; grid-template-columns: auto auto; grid-template-areas: 'prem name' 'concl name'; justify-content: start; align-items: center; column-gap: var(--space-3); width: max-content; }
+  .rule .prem { grid-area: prem; display: flex; gap: var(--space-5); justify-content: center; padding: 0 var(--space-2) 6px; border-bottom: 1.5px solid var(--ink); }
+  .rule .concl { grid-area: concl; text-align: center; padding: 6px var(--space-2) 0; }
+  .rule .rname { grid-area: name; font-family: var(--font-sans); font-size: 12px; color: var(--ink-muted); }
+  .sources { color: var(--ink-muted); }
   .model-row { display: grid; grid-template-columns: minmax(0, var(--measure-essay)) minmax(280px, 400px); justify-content: space-between; gap: var(--space-8); align-items: start; }
   .model-summary { margin: 0; color: var(--ink); }
   @media (max-width: 980px) { .model-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); } .model-row :global(.model-fig) { max-width: 420px; } }

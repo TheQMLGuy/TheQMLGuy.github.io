@@ -3,10 +3,10 @@ import Base from '../layouts/Base.astro';
 import Avatar from '../components/Avatar.astro';
 import { url } from '../lib/url';
 ---
-<Base title="TheQMLGuy" description="TheQMLGuy's World: a world, not a portfolio.">
+<Base title="TheQMLGuy" description="Divyansh (TheQMLGuy) on reality and our models of it: is this reality, or a model of reality?">
   <section class="hero">
     <p class="label">TheQMLGuy's World</p>
-    <h1 class="display-xl">Think in worlds.</h1>
+    <h1 class="display-xl">Reality Has No End</h1>
     <div class="hero-intro">
       <!-- The codex Avatar (size l, 104px), served at 2x and 3x for sharp phone screens. -->
       <span class="q-avatar q-avatar-l hero-photo">
@@ -15,8 +15,24 @@ import { url } from '../lib/url';
           <img src={url('images/divyansh-208.jpg')} alt="Divyansh Tripathi" width="104" height="104" decoding="async" />
         </picture>
       </span>
-      <p class="lede">I'm Divyansh. I build AI systems that do their reasoning in code before the model ever runs. Everything I think is written down here, by hand.</p>
+      <p class="ui-s home-byline">Divyansh</p>
     </div>
+    <article class="home-essay essay">
+      <p>There is one question I find myself asking about anything: is this reality, or a model of reality? I did not start with it. It came after a long time spent with philosophical questions and lectures, until I saw that reality is the thing, and every subject we study is a part of it. Physics studies the laws of nature, chemistry the chemicals, geology the rocks. Language is a part of reality too, and the philosophy of language studies it.</p>
+      <p>Philosophy has no corner of reality to itself. It asks what reality is, how we know it, and how all its parts hang together. Mathematics is the study of pattern itself, and it has grown so fast that a machine can now check a proof before any person has understood it. Computer science is about information and how it is processed, in machines and in nature. Logic gates are one way to do it, and even there I would question things.</p>
+      <p>These are not separate worlds. My current model of what lies under all of them is still very young, and I keep expanding it as I study more. For now it is entities, their properties and their actions. A rock is an entity. It has properties, and it may have no actions at all. Put entities together and you get a system, and in a system there are relationships. Every property has a state. A rock can read 45 degrees Celsius, yet temperature is not something the rock owns. It is something we assign to it and measure.</p>
+      <p>Almost everything we know about that rock is our model of it: its mass, its colour. The rock itself goes on. We can assign it property after property and there will still be something left to know.</p>
+      <p>So I do not aim to reach the end of reality. Aiming for an end is demoralising when there is none, and I find the lack of one poetic. It passes from generation to generation. Physics has a long history and is still unresolved, and the last hundred years made it far more complicated. What I want in one lifetime is to enjoy exploring, to understand what has been explored so far, and to see how its layers connect.</p>
+      <p>That is why I will not treat reality like a mathematics exercise. Take politics. You cannot think about it with only economics, or only mathematics, or only social science. You need them all. Each lens says something alone, but the beautiful things appear when you listen to them speak together.</p>
+    </article>
   </section>
   <Avatar />
 </Base>
+
+<style>
+  /* The home essay: read as an essay, in the design system's essay type at its reading measure. */
+  .home-byline { color: var(--ink-muted); margin: 0; }
+  .home-essay { max-width: var(--measure-essay); margin-top: var(--space-6); color: var(--ink); }
+  .home-essay p { margin: 0 0 1.1em; }
+  .home-essay p:last-child { margin-bottom: 0; }
+</style>

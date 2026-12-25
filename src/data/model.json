@@ -1,758 +1,1063 @@
 {
-  "about": "My current model of reality, version by version. Every part must come with a concrete example (the rock runs through all of them), so nothing enters the model without evidence. The home page draws the newest version; /model/ lists them all. Every version also has its own long essay explaining it, in src/data/essays/<version>.md; the build fails without one. To grow the model, add a new version at the top of this list and write its essay.",
-  "versions": [
+ "about": "My current model of reality, version by version. Every part must come with a concrete example (the rock runs through all of them), so nothing enters the model without evidence. The home page draws the newest version; /model/ lists them all. Every version also has its own long essay explaining it, in src/data/essays/<version>.md; the build fails without one. To grow the model, add a new version at the top of this list and write its essay.",
+ "versions": [
+  {
+   "version": "0.5",
+   "date": "2026-12-25",
+   "title": "The tick has dimensions",
+   "summary": "Version 0.5 gives the tick dimensions. A tick is still one step of change, counted by what happens and not by the clock, as in [Leslie Lamport's logical clocks (1978)](https://en.wikipedia.org/wiki/Lamport_timestamp). But it need not be one number. Leave the rock in the sun: in one step its volume grows by 1 unit and its temperature by 1 degree, so the tick points to (1, 1), the way one ball in cricket changes both runs and wickets. The space of all possible ticks has as many dimensions as the system has [degrees of freedom](https://en.wikipedia.org/wiki/Degrees_of_freedom_(physics_and_chemistry)), as a state is a point in [phase space](https://en.wikipedia.org/wiki/Phase_space) and an event in a [vector clock](https://en.wikipedia.org/wiki/Vector_clock) carries one count per process. Calculus is the study of ticks, and for now the [calculus of finite differences](https://en.wikipedia.org/wiki/Finite_difference), real steps rather than infinitely small ones, resembles my idea of a tick the most: the cooling rock reads 45, 40, 35, 30 °C, three ticks of −5. We often say that AIs are multi-dimensional; an AI itself can be seen as a tick. What that means, I want more time to think about. Query, attention and everything below them stay as they were in version 0.4.",
+   "nodes": [
     {
-      "version": "0.4",
-      "date": "2026-12-25",
-      "title": "Query: what attention is asked to find",
-      "summary": "On top of attention sits a query: what attention is asked to find. The idea of a query in my model came from attention in Transformers, where every position asks a query of the others ([Vaswani and colleagues, Attention Is All You Need, 2017](https://arxiv.org/abs/1706.03762)). Told to watch the waves on a beach, you miss the starfish. A query comes in three kinds. Familiarity drives the internal query: from what I already know, I give myself a question, as knowing granite makes me ask whether this rock is granite. If there is no analogy, there is nothing to understand, so familiarity is where my attention comes from most of the time. Novelty is the external query: something new or sudden grabs me, as a sharp crack makes me turn. A directive is the query handed to me, like a command; it comes from outside and becomes my own question once I take it in. In [Michael Posner](https://en.wikipedia.org/wiki/Michael_Posner_%28psychologist%29)'s terms, familiarity and directive are internal (endogenous) attention, since a question someone asks you becomes your own goal once you accept it; novelty is external (exogenous). Time enters as a tick: one step of change, counted by what happens, not by the clock. Each reading of the cooling rock is a tick, however far apart the readings are, as each message in a conversation is a tick, as in [Leslie Lamport's logical clocks (1978)](https://en.wikipedia.org/wiki/Lamport_timestamp). Attention still chooses whether the rock is one thing or many, but now something above it tells attention what to look for. Motivation is now said more exactly: it is the drift toward the most probable state of the thing together with its surroundings. The fall itself is gravity; entropy grows when the rock lands and its energy spreads as heat, and as it cools to the air's temperature. Whether query and motivation are one thing, I want more time to think about.",
-      "nodes": [
-        {
-          "id": "query",
-          "kind": "query",
-          "label": "Query",
-          "example": [
-            "familiarity, novelty or directive:",
-            "how warm is the rock?"
-          ],
-          "x": 28,
-          "y": 28,
-          "w": 400,
-          "h": 96
-        },
-        {
-          "id": "attention",
-          "kind": "attention",
-          "label": "Attention",
-          "example": [
-            "looking at the rock: one thing,",
-            "or a heap of grains?"
-          ],
-          "x": 28,
-          "y": 180,
-          "w": 400,
-          "h": 96
-        },
-        {
-          "id": "entity",
-          "kind": "entity",
-          "label": "Entity",
-          "example": [
-            "the rock,",
-            "seen as one thing"
-          ],
-          "x": 28,
-          "y": 332
-        },
-        {
-          "id": "system",
-          "kind": "system",
-          "label": "System",
-          "example": [
-            "the rock as grains",
-            "held together"
-          ],
-          "x": 268,
-          "y": 332
-        },
-        {
-          "id": "property",
-          "kind": "property",
-          "label": "Property",
-          "example": "its temperature",
-          "x": 28,
-          "y": 476
-        },
-        {
-          "id": "action",
-          "kind": "action",
-          "label": "Action",
-          "example": [
-            "let go, it falls,",
-            "lands and stops"
-          ],
-          "x": 268,
-          "y": 476
-        },
-        {
-          "id": "state",
-          "kind": "state",
-          "label": "State",
-          "example": [
-            "45 °C, in air",
-            "at 30 °C"
-          ],
-          "x": 28,
-          "y": 620
-        },
-        {
-          "id": "motivation",
-          "kind": "motivation",
-          "label": "Motivation",
-          "example": [
-            "drift to the most",
-            "probable state"
-          ],
-          "x": 268,
-          "y": 620
-        },
-        {
-          "id": "event",
-          "kind": "event",
-          "label": "Event",
-          "example": [
-            "it cools from",
-            "45 to 30 °C"
-          ],
-          "x": 268,
-          "y": 764
-        },
-        {
-          "id": "tick",
-          "kind": "tick",
-          "label": "Tick",
-          "example": [
-            "each reading is a tick:",
-            "45, 40, 35, 30 °C"
-          ],
-          "x": 268,
-          "y": 980
-        }
-      ],
-      "edges": [
-        {
-          "from": "query",
-          "to": "attention",
-          "label": "directs"
-        },
-        {
-          "from": "attention",
-          "to": "entity",
-          "label": "zoom out"
-        },
-        {
-          "from": "attention",
-          "to": "system",
-          "label": "zoom in"
-        },
-        {
-          "from": "entity",
-          "to": "system",
-          "label": "same rock",
-          "kind": "relationship"
-        },
-        {
-          "from": "entity",
-          "to": "property",
-          "label": "has"
-        },
-        {
-          "from": "entity",
-          "to": "action",
-          "label": "does"
-        },
-        {
-          "from": "property",
-          "to": "state",
-          "label": "reads"
-        },
-        {
-          "from": "action",
-          "to": "motivation",
-          "label": "has a"
-        },
-        {
-          "from": "motivation",
-          "to": "event",
-          "label": "drives"
-        },
-        {
-          "from": "state",
-          "to": "event",
-          "label": "changes"
-        },
-        {
-          "from": "event",
-          "to": "tick",
-          "label": "counted in"
-        }
-      ],
-      "notes": [
-        {
-          "x": 28,
-          "y": 776,
-          "lines": [
-            "we assign the 45 °C,",
-            "then measure it"
-          ]
-        },
-        {
-          "x": 28,
-          "y": 990,
-          "lines": [
-            "an event before anyone",
-            "notices? still open"
-          ]
-        },
-        {
-          "x": 28,
-          "y": 884,
-          "lines": [
-            "the fall is gravity;",
-            "entropy grows as heat",
-            "spreads on landing",
-            "and as it cools"
-          ]
-        }
-      ],
-      "evidence": {
-        "rule": "You can claim something only by producing an example of it.",
-        "intro": "In type theory's own language, a claim is a judgment term : Type, and the term is its evidence.",
-        "judgments": [
-          {
-            "part": "query",
-            "judgment": "directive : Query",
-            "reading": "a geologist asks you how warm the rock is: a directive, the query you are handed"
-          },
-          {
-            "part": "query",
-            "judgment": "familiarity : Query",
-            "reading": "you know what granite looks like, so you ask yourself whether this rock is granite: familiarity driving the internal query"
-          },
-          {
-            "part": "query",
-            "judgment": "novelty : Query",
-            "reading": "the rock splits with a sharp crack and your eyes go to it: novelty, the external query"
-          },
-          {
-            "part": "attention",
-            "judgment": "look : Attention",
-            "reading": "looking at the rock is an example of attention"
-          },
-          {
-            "part": "entity",
-            "judgment": "rock : Entity",
-            "reading": "the rock is an example of an entity"
-          },
-          {
-            "part": "system",
-            "judgment": "grains : System",
-            "reading": "the rock's grains, held together, are an example of a system"
-          },
-          {
-            "part": "property",
-            "judgment": "temperature : Property(rock)",
-            "reading": "its temperature is an example of a property of the rock"
-          },
-          {
-            "part": "state",
-            "judgment": "45 °C : State(temperature)",
-            "reading": "45 °C, in air at 30 °C, is an example of a state of that property"
-          },
-          {
-            "part": "action",
-            "judgment": "falling : Action(rock)",
-            "reading": "falling when let go is an example of an action of the rock"
-          },
-          {
-            "part": "motivation",
-            "judgment": "mostProbable : Motivation(rock)",
-            "reading": "the rock and its surroundings drift toward their most probable state: the rock at rest on the ground, its heat shared with the air. An example of motivation"
-          },
-          {
-            "part": "event",
-            "judgment": "cooling : Event(rock)",
-            "reading": "cooling from 45 to 30 °C is an example of an event"
-          },
-          {
-            "part": "tick",
-            "judgment": "reading : Tick",
-            "reading": "each time you read the rock's temperature is one tick, whether the readings are a second or an hour apart"
-          }
-        ]
-      }
+     "id": "query",
+     "kind": "query",
+     "label": "Query",
+     "example": [
+      "familiarity, novelty or directive:",
+      "how warm is the rock?"
+     ],
+     "x": 28,
+     "y": 28,
+     "w": 400,
+     "h": 96
     },
     {
-      "version": "0.3",
-      "date": "2026-12-25",
-      "title": "Motivation: reaching for equilibrium",
-      "summary": "Every action has a motivation. Let go of the rock and it falls; leave it warm in cooler air and it cools. For now I take the motivation to be the same in both: the rock reaches for its natural state, where it is in equilibrium, and entropy grows on the way. The rest of version 0.2 stays: attention chooses whether the rock is one thing or many, and an event still needs someone to notice it, or perhaps not.",
-      "nodes": [
-        {
-          "id": "attention",
-          "kind": "attention",
-          "label": "Attention",
-          "example": [
-            "looking at the rock: one thing,",
-            "or a heap of grains?"
-          ],
-          "x": 28,
-          "y": 28,
-          "w": 400,
-          "h": 96
-        },
-        {
-          "id": "entity",
-          "kind": "entity",
-          "label": "Entity",
-          "example": [
-            "the rock,",
-            "seen as one thing"
-          ],
-          "x": 28,
-          "y": 180
-        },
-        {
-          "id": "system",
-          "kind": "system",
-          "label": "System",
-          "example": [
-            "the rock as grains",
-            "held together"
-          ],
-          "x": 268,
-          "y": 180
-        },
-        {
-          "id": "property",
-          "kind": "property",
-          "label": "Property",
-          "example": "its temperature",
-          "x": 28,
-          "y": 324
-        },
-        {
-          "id": "action",
-          "kind": "action",
-          "label": "Action",
-          "example": [
-            "let go, it falls",
-            "to the ground"
-          ],
-          "x": 268,
-          "y": 324
-        },
-        {
-          "id": "state",
-          "kind": "state",
-          "label": "State",
-          "example": [
-            "45 °C, in air",
-            "at 30 °C"
-          ],
-          "x": 28,
-          "y": 468
-        },
-        {
-          "id": "motivation",
-          "kind": "motivation",
-          "label": "Motivation",
-          "example": [
-            "reach its natural",
-            "state: equilibrium"
-          ],
-          "x": 268,
-          "y": 468
-        },
-        {
-          "id": "event",
-          "kind": "event",
-          "label": "Event",
-          "example": [
-            "it cools from",
-            "45 to 30 °C"
-          ],
-          "x": 268,
-          "y": 612
-        }
-      ],
-      "edges": [
-        {
-          "from": "attention",
-          "to": "entity",
-          "label": "zoom out"
-        },
-        {
-          "from": "attention",
-          "to": "system",
-          "label": "zoom in"
-        },
-        {
-          "from": "entity",
-          "to": "system",
-          "label": "same rock",
-          "kind": "relationship"
-        },
-        {
-          "from": "entity",
-          "to": "property",
-          "label": "has"
-        },
-        {
-          "from": "entity",
-          "to": "action",
-          "label": "does"
-        },
-        {
-          "from": "property",
-          "to": "state",
-          "label": "reads"
-        },
-        {
-          "from": "action",
-          "to": "motivation",
-          "label": "has a"
-        },
-        {
-          "from": "motivation",
-          "to": "event",
-          "label": "drives"
-        },
-        {
-          "from": "state",
-          "to": "event",
-          "label": "changes"
-        }
-      ],
-      "notes": [
-        {
-          "x": 28,
-          "y": 624,
-          "lines": [
-            "we assign the 45 °C,",
-            "then measure it"
-          ]
-        },
-        {
-          "x": 28,
-          "y": 732,
-          "lines": [
-            "entropy grows as",
-            "its heat spreads out"
-          ]
-        },
-        {
-          "x": 268,
-          "y": 732,
-          "lines": [
-            "an event before anyone",
-            "notices? still open"
-          ]
-        }
-      ],
-      "evidence": {
-        "rule": "You can claim something only by producing an example of it.",
-        "intro": "In type theory's own language, a claim is a judgment term : Type, and the term is its evidence.",
-        "judgments": [
-          {
-            "part": "attention",
-            "judgment": "look : Attention",
-            "reading": "looking at the rock is an example of attention"
-          },
-          {
-            "part": "entity",
-            "judgment": "rock : Entity",
-            "reading": "the rock is an example of an entity"
-          },
-          {
-            "part": "system",
-            "judgment": "grains : System",
-            "reading": "the rock's grains, held together, are an example of a system"
-          },
-          {
-            "part": "property",
-            "judgment": "temperature : Property(rock)",
-            "reading": "its temperature is an example of a property of the rock"
-          },
-          {
-            "part": "state",
-            "judgment": "45 °C : State(temperature)",
-            "reading": "45 °C, in air at 30 °C, is an example of a state of that property"
-          },
-          {
-            "part": "action",
-            "judgment": "falling : Action(rock)",
-            "reading": "falling when let go is an example of an action of the rock"
-          },
-          {
-            "part": "motivation",
-            "judgment": "equilibrium : Motivation(falling)",
-            "reading": "reaching its natural state, the ground and the air's temperature, is an example of the action's motivation"
-          },
-          {
-            "part": "event",
-            "judgment": "cooling : Event(rock)",
-            "reading": "cooling from 45 to 30 °C is an example of an event"
-          }
-        ]
-      }
+     "id": "attention",
+     "kind": "attention",
+     "label": "Attention",
+     "example": [
+      "looking at the rock: one thing,",
+      "or a heap of grains?"
+     ],
+     "x": 28,
+     "y": 180,
+     "w": 400,
+     "h": 96
     },
     {
-      "version": "0.2",
-      "date": "2026-12-25",
-      "title": "Attention first: entities, systems and events",
-      "summary": "Attention comes first. Look at the rock and it is one entity; look closer and it is a system of grains held together. Entity and system are the same rock at two scales. The rock has a property, its temperature, and that property has a state, 45 °C right now. It has no action of its own; it rolls only when pushed. When it warms from 40 to 45 °C, that change is an event, and an event has an observer. Whether the warming counts as an event before anyone notices it is still an open question for me.",
-      "nodes": [
-        {
-          "id": "attention",
-          "kind": "attention",
-          "label": "Attention",
-          "example": [
-            "looking at the rock: one thing,",
-            "or a heap of grains?"
-          ],
-          "x": 28,
-          "y": 28,
-          "w": 400,
-          "h": 96
-        },
-        {
-          "id": "entity",
-          "kind": "entity",
-          "label": "Entity",
-          "example": [
-            "the rock,",
-            "seen as one thing"
-          ],
-          "x": 28,
-          "y": 180
-        },
-        {
-          "id": "system",
-          "kind": "system",
-          "label": "System",
-          "example": [
-            "the rock as grains",
-            "held together"
-          ],
-          "x": 268,
-          "y": 180
-        },
-        {
-          "id": "property",
-          "kind": "property",
-          "label": "Property",
-          "example": "its temperature",
-          "x": 28,
-          "y": 324
-        },
-        {
-          "id": "action",
-          "kind": "action",
-          "label": "Action",
-          "example": [
-            "none of its own:",
-            "pushed, it rolls"
-          ],
-          "x": 268,
-          "y": 324,
-          "faint": true
-        },
-        {
-          "id": "state",
-          "kind": "state",
-          "label": "State",
-          "example": "45 °C right now",
-          "x": 28,
-          "y": 468
-        },
-        {
-          "id": "event",
-          "kind": "event",
-          "label": "Event",
-          "example": [
-            "it warms from",
-            "40 to 45 °C"
-          ],
-          "x": 268,
-          "y": 468
-        }
-      ],
-      "edges": [
-        {
-          "from": "attention",
-          "to": "entity",
-          "label": "zoom out"
-        },
-        {
-          "from": "attention",
-          "to": "system",
-          "label": "zoom in"
-        },
-        {
-          "from": "entity",
-          "to": "system",
-          "label": "same rock",
-          "kind": "relationship"
-        },
-        {
-          "from": "entity",
-          "to": "property",
-          "label": "has"
-        },
-        {
-          "from": "entity",
-          "to": "action",
-          "label": "does",
-          "faint": true
-        },
-        {
-          "from": "property",
-          "to": "state",
-          "label": "reads"
-        },
-        {
-          "from": "state",
-          "to": "event",
-          "label": "changes"
-        }
-      ],
-      "notes": [
-        {
-          "x": 28,
-          "y": 588,
-          "lines": [
-            "we assign the 45 °C,",
-            "then measure it"
-          ]
-        },
-        {
-          "x": 268,
-          "y": 588,
-          "lines": [
-            "an event before anyone",
-            "notices? still open"
-          ]
-        }
-      ],
-      "evidence": {
-        "rule": "You can claim something only by producing an example of it.",
-        "intro": "In type theory's own language, a claim is a judgment term : Type, and the term is its evidence.",
-        "judgments": [
-          {
-            "part": "attention",
-            "judgment": "look : Attention",
-            "reading": "looking at the rock is an example of attention"
-          },
-          {
-            "part": "entity",
-            "judgment": "rock : Entity",
-            "reading": "the rock is an example of an entity"
-          },
-          {
-            "part": "system",
-            "judgment": "grains : System",
-            "reading": "the rock's grains, held together, are an example of a system"
-          },
-          {
-            "part": "property",
-            "judgment": "temperature : Property(rock)",
-            "reading": "its temperature is a property of the rock"
-          },
-          {
-            "part": "state",
-            "judgment": "45 °C : State(temperature)",
-            "reading": "45 °C is a state of that temperature"
-          },
-          {
-            "part": "action",
-            "judgment": "Action(rock): no term yet",
-            "reading": "no example yet, so no claim: the rock has no action of its own"
-          },
-          {
-            "part": "event",
-            "judgment": "warming : Event(rock)",
-            "reading": "the warming from 40 to 45 °C is an event of the rock"
-          }
-        ]
-      }
+     "id": "entity",
+     "kind": "entity",
+     "label": "Entity",
+     "example": [
+      "the rock,",
+      "seen as one thing"
+     ],
+     "x": 28,
+     "y": 332
     },
     {
-      "version": "0.1",
-      "date": "2026-12-25",
-      "title": "Entities, their properties and their actions",
-      "summary": "It started from object-oriented programming: a thing with attributes, which hold values, and methods, which are what it can do. Still very young. For now it is entities, their properties and their actions. Put entities together and you get a system, and in a system there are relationships. Every property has a state, and a state is something we assign and measure, not something the entity owns.",
-      "frame": {
-        "label": "System",
-        "note": "entities put together"
-      },
-      "nodes": [
-        {
-          "id": "rock",
-          "kind": "entity",
-          "label": "Entity",
-          "example": "a rock",
-          "x": 28,
-          "y": 92
-        },
-        {
-          "id": "other",
-          "kind": "entity",
-          "label": "Entity",
-          "example": "another entity",
-          "x": 268,
-          "y": 92
-        },
-        {
-          "id": "temperature",
-          "kind": "property",
-          "label": "Property",
-          "example": "temperature",
-          "x": 28,
-          "y": 236
-        },
-        {
-          "id": "reading",
-          "kind": "state",
-          "label": "State",
-          "example": "45 °C",
-          "x": 28,
-          "y": 380
-        },
-        {
-          "id": "action",
-          "kind": "action",
-          "label": "Action",
-          "example": "may have none",
-          "x": 268,
-          "y": 236,
-          "faint": true
-        }
-      ],
-      "edges": [
-        {
-          "from": "rock",
-          "to": "other",
-          "label": "relationship",
-          "kind": "relationship"
-        },
-        {
-          "from": "rock",
-          "to": "temperature",
-          "label": "has"
-        },
-        {
-          "from": "temperature",
-          "to": "reading",
-          "label": "reads"
-        },
-        {
-          "from": "rock",
-          "to": "action",
-          "label": "does",
-          "faint": true
-        }
-      ],
-      "notes": [
-        {
-          "x": 210,
-          "y": 410,
-          "lines": [
-            "assigned by us,",
-            "then measured"
-          ]
-        }
-      ]
+     "id": "system",
+     "kind": "system",
+     "label": "System",
+     "example": [
+      "the rock as grains",
+      "held together"
+     ],
+     "x": 268,
+     "y": 332
+    },
+    {
+     "id": "property",
+     "kind": "property",
+     "label": "Property",
+     "example": "its temperature",
+     "x": 28,
+     "y": 476
+    },
+    {
+     "id": "action",
+     "kind": "action",
+     "label": "Action",
+     "example": [
+      "let go, it falls,",
+      "lands and stops"
+     ],
+     "x": 268,
+     "y": 476
+    },
+    {
+     "id": "state",
+     "kind": "state",
+     "label": "State",
+     "example": [
+      "45 °C, in air",
+      "at 30 °C"
+     ],
+     "x": 28,
+     "y": 620
+    },
+    {
+     "id": "motivation",
+     "kind": "motivation",
+     "label": "Motivation",
+     "example": [
+      "drift to the most",
+      "probable state"
+     ],
+     "x": 268,
+     "y": 620
+    },
+    {
+     "id": "event",
+     "kind": "event",
+     "label": "Event",
+     "example": [
+      "it cools from",
+      "45 to 30 °C"
+     ],
+     "x": 268,
+     "y": 764
+    },
+    {
+     "id": "tick",
+     "kind": "tick",
+     "label": "Tick",
+     "example": [
+      "in the sun: volume +1,",
+      "temperature +1: (1, 1)"
+     ],
+     "x": 268,
+     "y": 980
+    },
+    {
+     "id": "space",
+     "kind": "space",
+     "label": "Tick space",
+     "example": [
+      "every possible tick;",
+      "one axis per freedom"
+     ],
+     "x": 268,
+     "y": 1124
     }
-  ]
+   ],
+   "edges": [
+    {
+     "from": "query",
+     "to": "attention",
+     "label": "directs"
+    },
+    {
+     "from": "attention",
+     "to": "entity",
+     "label": "zoom out"
+    },
+    {
+     "from": "attention",
+     "to": "system",
+     "label": "zoom in"
+    },
+    {
+     "from": "entity",
+     "to": "system",
+     "label": "same rock",
+     "kind": "relationship"
+    },
+    {
+     "from": "entity",
+     "to": "property",
+     "label": "has"
+    },
+    {
+     "from": "entity",
+     "to": "action",
+     "label": "does"
+    },
+    {
+     "from": "property",
+     "to": "state",
+     "label": "reads"
+    },
+    {
+     "from": "action",
+     "to": "motivation",
+     "label": "has a"
+    },
+    {
+     "from": "motivation",
+     "to": "event",
+     "label": "drives"
+    },
+    {
+     "from": "state",
+     "to": "event",
+     "label": "changes"
+    },
+    {
+     "from": "event",
+     "to": "tick",
+     "label": "counted in"
+    },
+    {
+     "from": "tick",
+     "to": "space",
+     "label": "a point in"
+    }
+   ],
+   "notes": [
+    {
+     "x": 28,
+     "y": 776,
+     "lines": [
+      "we assign the 45 °C,",
+      "then measure it"
+     ]
+    },
+    {
+     "x": 28,
+     "y": 990,
+     "lines": [
+      "an event before anyone",
+      "notices? still open"
+     ]
+    },
+    {
+     "x": 28,
+     "y": 884,
+     "lines": [
+      "the fall is gravity;",
+      "entropy grows as heat",
+      "spreads on landing",
+      "and as it cools"
+     ]
+    },
+    {
+     "x": 28,
+     "y": 1136,
+     "lines": [
+      "an AI, too, can be",
+      "seen as a tick"
+     ]
+    }
+   ],
+   "evidence": {
+    "rule": "You can claim something only by producing an example of it.",
+    "intro": "In type theory's own language, a claim is a judgment term : Type, and the term is its evidence.",
+    "judgments": [
+     {
+      "part": "query",
+      "judgment": "directive : Query",
+      "reading": "a geologist asks you how warm the rock is: a directive, the query you are handed"
+     },
+     {
+      "part": "query",
+      "judgment": "familiarity : Query",
+      "reading": "you know what granite looks like, so you ask yourself whether this rock is granite: familiarity driving the internal query"
+     },
+     {
+      "part": "query",
+      "judgment": "novelty : Query",
+      "reading": "the rock splits with a sharp crack and your eyes go to it: novelty, the external query"
+     },
+     {
+      "part": "attention",
+      "judgment": "look : Attention",
+      "reading": "looking at the rock is an example of attention"
+     },
+     {
+      "part": "entity",
+      "judgment": "rock : Entity",
+      "reading": "the rock is an example of an entity"
+     },
+     {
+      "part": "system",
+      "judgment": "grains : System",
+      "reading": "the rock's grains, held together, are an example of a system"
+     },
+     {
+      "part": "property",
+      "judgment": "temperature : Property(rock)",
+      "reading": "its temperature is an example of a property of the rock"
+     },
+     {
+      "part": "state",
+      "judgment": "45 °C : State(temperature)",
+      "reading": "45 °C, in air at 30 °C, is an example of a state of that property"
+     },
+     {
+      "part": "action",
+      "judgment": "falling : Action(rock)",
+      "reading": "falling when let go is an example of an action of the rock"
+     },
+     {
+      "part": "motivation",
+      "judgment": "mostProbable : Motivation(rock)",
+      "reading": "the rock and its surroundings drift toward their most probable state: the rock at rest on the ground, its heat shared with the air. An example of motivation"
+     },
+     {
+      "part": "event",
+      "judgment": "cooling : Event(rock)",
+      "reading": "cooling from 45 to 30 °C is an example of an event"
+     },
+     {
+      "part": "tick",
+      "judgment": "(1, 1) : Tick(volume, temperature)",
+      "reading": "left in the sun, the rock grows by one unit of volume and warms by one degree in the same step: one tick, pointing to (1, 1)"
+     },
+     {
+      "part": "tick",
+      "judgment": "−5 °C : Tick(temperature)",
+      "reading": "each reading of the cooling rock, 45, 40, 35, 30 °C, is one tick of −5, whether the readings are a second or an hour apart"
+     },
+     {
+      "part": "space",
+      "judgment": "volume × temperature : TickSpace(rock)",
+      "reading": "every pair of changes the rock's volume and temperature could make together: two degrees of freedom, so a space of two dimensions"
+     }
+    ]
+   }
+  },
+  {
+   "version": "0.4",
+   "date": "2026-12-25",
+   "title": "Query: what attention is asked to find",
+   "summary": "On top of attention sits a query: what attention is asked to find. The idea of a query in my model came from attention in Transformers, where every position asks a query of the others ([Vaswani and colleagues, Attention Is All You Need, 2017](https://arxiv.org/abs/1706.03762)). Told to watch the waves on a beach, you miss the starfish. A query comes in three kinds. Familiarity drives the internal query: from what I already know, I give myself a question, as knowing granite makes me ask whether this rock is granite. If there is no analogy, there is nothing to understand, so familiarity is where my attention comes from most of the time. Novelty is the external query: something new or sudden grabs me, as a sharp crack makes me turn. A directive is the query handed to me, like a command; it comes from outside and becomes my own question once I take it in. In [Michael Posner](https://en.wikipedia.org/wiki/Michael_Posner_%28psychologist%29)'s terms, familiarity and directive are internal (endogenous) attention, since a question someone asks you becomes your own goal once you accept it; novelty is external (exogenous). Time enters as a tick: one step of change, counted by what happens, not by the clock. Each reading of the cooling rock is a tick, however far apart the readings are, as each message in a conversation is a tick, as in [Leslie Lamport's logical clocks (1978)](https://en.wikipedia.org/wiki/Lamport_timestamp). Attention still chooses whether the rock is one thing or many, but now something above it tells attention what to look for. Motivation is now said more exactly: it is the drift toward the most probable state of the thing together with its surroundings. The fall itself is gravity; entropy grows when the rock lands and its energy spreads as heat, and as it cools to the air's temperature. Whether query and motivation are one thing, I want more time to think about.",
+   "nodes": [
+    {
+     "id": "query",
+     "kind": "query",
+     "label": "Query",
+     "example": [
+      "familiarity, novelty or directive:",
+      "how warm is the rock?"
+     ],
+     "x": 28,
+     "y": 28,
+     "w": 400,
+     "h": 96
+    },
+    {
+     "id": "attention",
+     "kind": "attention",
+     "label": "Attention",
+     "example": [
+      "looking at the rock: one thing,",
+      "or a heap of grains?"
+     ],
+     "x": 28,
+     "y": 180,
+     "w": 400,
+     "h": 96
+    },
+    {
+     "id": "entity",
+     "kind": "entity",
+     "label": "Entity",
+     "example": [
+      "the rock,",
+      "seen as one thing"
+     ],
+     "x": 28,
+     "y": 332
+    },
+    {
+     "id": "system",
+     "kind": "system",
+     "label": "System",
+     "example": [
+      "the rock as grains",
+      "held together"
+     ],
+     "x": 268,
+     "y": 332
+    },
+    {
+     "id": "property",
+     "kind": "property",
+     "label": "Property",
+     "example": "its temperature",
+     "x": 28,
+     "y": 476
+    },
+    {
+     "id": "action",
+     "kind": "action",
+     "label": "Action",
+     "example": [
+      "let go, it falls,",
+      "lands and stops"
+     ],
+     "x": 268,
+     "y": 476
+    },
+    {
+     "id": "state",
+     "kind": "state",
+     "label": "State",
+     "example": [
+      "45 °C, in air",
+      "at 30 °C"
+     ],
+     "x": 28,
+     "y": 620
+    },
+    {
+     "id": "motivation",
+     "kind": "motivation",
+     "label": "Motivation",
+     "example": [
+      "drift to the most",
+      "probable state"
+     ],
+     "x": 268,
+     "y": 620
+    },
+    {
+     "id": "event",
+     "kind": "event",
+     "label": "Event",
+     "example": [
+      "it cools from",
+      "45 to 30 °C"
+     ],
+     "x": 268,
+     "y": 764
+    },
+    {
+     "id": "tick",
+     "kind": "tick",
+     "label": "Tick",
+     "example": [
+      "each reading is a tick:",
+      "45, 40, 35, 30 °C"
+     ],
+     "x": 268,
+     "y": 980
+    }
+   ],
+   "edges": [
+    {
+     "from": "query",
+     "to": "attention",
+     "label": "directs"
+    },
+    {
+     "from": "attention",
+     "to": "entity",
+     "label": "zoom out"
+    },
+    {
+     "from": "attention",
+     "to": "system",
+     "label": "zoom in"
+    },
+    {
+     "from": "entity",
+     "to": "system",
+     "label": "same rock",
+     "kind": "relationship"
+    },
+    {
+     "from": "entity",
+     "to": "property",
+     "label": "has"
+    },
+    {
+     "from": "entity",
+     "to": "action",
+     "label": "does"
+    },
+    {
+     "from": "property",
+     "to": "state",
+     "label": "reads"
+    },
+    {
+     "from": "action",
+     "to": "motivation",
+     "label": "has a"
+    },
+    {
+     "from": "motivation",
+     "to": "event",
+     "label": "drives"
+    },
+    {
+     "from": "state",
+     "to": "event",
+     "label": "changes"
+    },
+    {
+     "from": "event",
+     "to": "tick",
+     "label": "counted in"
+    }
+   ],
+   "notes": [
+    {
+     "x": 28,
+     "y": 776,
+     "lines": [
+      "we assign the 45 °C,",
+      "then measure it"
+     ]
+    },
+    {
+     "x": 28,
+     "y": 990,
+     "lines": [
+      "an event before anyone",
+      "notices? still open"
+     ]
+    },
+    {
+     "x": 28,
+     "y": 884,
+     "lines": [
+      "the fall is gravity;",
+      "entropy grows as heat",
+      "spreads on landing",
+      "and as it cools"
+     ]
+    }
+   ],
+   "evidence": {
+    "rule": "You can claim something only by producing an example of it.",
+    "intro": "In type theory's own language, a claim is a judgment term : Type, and the term is its evidence.",
+    "judgments": [
+     {
+      "part": "query",
+      "judgment": "directive : Query",
+      "reading": "a geologist asks you how warm the rock is: a directive, the query you are handed"
+     },
+     {
+      "part": "query",
+      "judgment": "familiarity : Query",
+      "reading": "you know what granite looks like, so you ask yourself whether this rock is granite: familiarity driving the internal query"
+     },
+     {
+      "part": "query",
+      "judgment": "novelty : Query",
+      "reading": "the rock splits with a sharp crack and your eyes go to it: novelty, the external query"
+     },
+     {
+      "part": "attention",
+      "judgment": "look : Attention",
+      "reading": "looking at the rock is an example of attention"
+     },
+     {
+      "part": "entity",
+      "judgment": "rock : Entity",
+      "reading": "the rock is an example of an entity"
+     },
+     {
+      "part": "system",
+      "judgment": "grains : System",
+      "reading": "the rock's grains, held together, are an example of a system"
+     },
+     {
+      "part": "property",
+      "judgment": "temperature : Property(rock)",
+      "reading": "its temperature is an example of a property of the rock"
+     },
+     {
+      "part": "state",
+      "judgment": "45 °C : State(temperature)",
+      "reading": "45 °C, in air at 30 °C, is an example of a state of that property"
+     },
+     {
+      "part": "action",
+      "judgment": "falling : Action(rock)",
+      "reading": "falling when let go is an example of an action of the rock"
+     },
+     {
+      "part": "motivation",
+      "judgment": "mostProbable : Motivation(rock)",
+      "reading": "the rock and its surroundings drift toward their most probable state: the rock at rest on the ground, its heat shared with the air. An example of motivation"
+     },
+     {
+      "part": "event",
+      "judgment": "cooling : Event(rock)",
+      "reading": "cooling from 45 to 30 °C is an example of an event"
+     },
+     {
+      "part": "tick",
+      "judgment": "reading : Tick",
+      "reading": "each time you read the rock's temperature is one tick, whether the readings are a second or an hour apart"
+     }
+    ]
+   }
+  },
+  {
+   "version": "0.3",
+   "date": "2026-12-25",
+   "title": "Motivation: reaching for equilibrium",
+   "summary": "Every action has a motivation. Let go of the rock and it falls; leave it warm in cooler air and it cools. For now I take the motivation to be the same in both: the rock reaches for its natural state, where it is in equilibrium, and entropy grows on the way. The rest of version 0.2 stays: attention chooses whether the rock is one thing or many, and an event still needs someone to notice it, or perhaps not.",
+   "nodes": [
+    {
+     "id": "attention",
+     "kind": "attention",
+     "label": "Attention",
+     "example": [
+      "looking at the rock: one thing,",
+      "or a heap of grains?"
+     ],
+     "x": 28,
+     "y": 28,
+     "w": 400,
+     "h": 96
+    },
+    {
+     "id": "entity",
+     "kind": "entity",
+     "label": "Entity",
+     "example": [
+      "the rock,",
+      "seen as one thing"
+     ],
+     "x": 28,
+     "y": 180
+    },
+    {
+     "id": "system",
+     "kind": "system",
+     "label": "System",
+     "example": [
+      "the rock as grains",
+      "held together"
+     ],
+     "x": 268,
+     "y": 180
+    },
+    {
+     "id": "property",
+     "kind": "property",
+     "label": "Property",
+     "example": "its temperature",
+     "x": 28,
+     "y": 324
+    },
+    {
+     "id": "action",
+     "kind": "action",
+     "label": "Action",
+     "example": [
+      "let go, it falls",
+      "to the ground"
+     ],
+     "x": 268,
+     "y": 324
+    },
+    {
+     "id": "state",
+     "kind": "state",
+     "label": "State",
+     "example": [
+      "45 °C, in air",
+      "at 30 °C"
+     ],
+     "x": 28,
+     "y": 468
+    },
+    {
+     "id": "motivation",
+     "kind": "motivation",
+     "label": "Motivation",
+     "example": [
+      "reach its natural",
+      "state: equilibrium"
+     ],
+     "x": 268,
+     "y": 468
+    },
+    {
+     "id": "event",
+     "kind": "event",
+     "label": "Event",
+     "example": [
+      "it cools from",
+      "45 to 30 °C"
+     ],
+     "x": 268,
+     "y": 612
+    }
+   ],
+   "edges": [
+    {
+     "from": "attention",
+     "to": "entity",
+     "label": "zoom out"
+    },
+    {
+     "from": "attention",
+     "to": "system",
+     "label": "zoom in"
+    },
+    {
+     "from": "entity",
+     "to": "system",
+     "label": "same rock",
+     "kind": "relationship"
+    },
+    {
+     "from": "entity",
+     "to": "property",
+     "label": "has"
+    },
+    {
+     "from": "entity",
+     "to": "action",
+     "label": "does"
+    },
+    {
+     "from": "property",
+     "to": "state",
+     "label": "reads"
+    },
+    {
+     "from": "action",
+     "to": "motivation",
+     "label": "has a"
+    },
+    {
+     "from": "motivation",
+     "to": "event",
+     "label": "drives"
+    },
+    {
+     "from": "state",
+     "to": "event",
+     "label": "changes"
+    }
+   ],
+   "notes": [
+    {
+     "x": 28,
+     "y": 624,
+     "lines": [
+      "we assign the 45 °C,",
+      "then measure it"
+     ]
+    },
+    {
+     "x": 28,
+     "y": 732,
+     "lines": [
+      "entropy grows as",
+      "its heat spreads out"
+     ]
+    },
+    {
+     "x": 268,
+     "y": 732,
+     "lines": [
+      "an event before anyone",
+      "notices? still open"
+     ]
+    }
+   ],
+   "evidence": {
+    "rule": "You can claim something only by producing an example of it.",
+    "intro": "In type theory's own language, a claim is a judgment term : Type, and the term is its evidence.",
+    "judgments": [
+     {
+      "part": "attention",
+      "judgment": "look : Attention",
+      "reading": "looking at the rock is an example of attention"
+     },
+     {
+      "part": "entity",
+      "judgment": "rock : Entity",
+      "reading": "the rock is an example of an entity"
+     },
+     {
+      "part": "system",
+      "judgment": "grains : System",
+      "reading": "the rock's grains, held together, are an example of a system"
+     },
+     {
+      "part": "property",
+      "judgment": "temperature : Property(rock)",
+      "reading": "its temperature is an example of a property of the rock"
+     },
+     {
+      "part": "state",
+      "judgment": "45 °C : State(temperature)",
+      "reading": "45 °C, in air at 30 °C, is an example of a state of that property"
+     },
+     {
+      "part": "action",
+      "judgment": "falling : Action(rock)",
+      "reading": "falling when let go is an example of an action of the rock"
+     },
+     {
+      "part": "motivation",
+      "judgment": "equilibrium : Motivation(falling)",
+      "reading": "reaching its natural state, the ground and the air's temperature, is an example of the action's motivation"
+     },
+     {
+      "part": "event",
+      "judgment": "cooling : Event(rock)",
+      "reading": "cooling from 45 to 30 °C is an example of an event"
+     }
+    ]
+   }
+  },
+  {
+   "version": "0.2",
+   "date": "2026-12-25",
+   "title": "Attention first: entities, systems and events",
+   "summary": "Attention comes first. Look at the rock and it is one entity; look closer and it is a system of grains held together. Entity and system are the same rock at two scales. The rock has a property, its temperature, and that property has a state, 45 °C right now. It has no action of its own; it rolls only when pushed. When it warms from 40 to 45 °C, that change is an event, and an event has an observer. Whether the warming counts as an event before anyone notices it is still an open question for me.",
+   "nodes": [
+    {
+     "id": "attention",
+     "kind": "attention",
+     "label": "Attention",
+     "example": [
+      "looking at the rock: one thing,",
+      "or a heap of grains?"
+     ],
+     "x": 28,
+     "y": 28,
+     "w": 400,
+     "h": 96
+    },
+    {
+     "id": "entity",
+     "kind": "entity",
+     "label": "Entity",
+     "example": [
+      "the rock,",
+      "seen as one thing"
+     ],
+     "x": 28,
+     "y": 180
+    },
+    {
+     "id": "system",
+     "kind": "system",
+     "label": "System",
+     "example": [
+      "the rock as grains",
+      "held together"
+     ],
+     "x": 268,
+     "y": 180
+    },
+    {
+     "id": "property",
+     "kind": "property",
+     "label": "Property",
+     "example": "its temperature",
+     "x": 28,
+     "y": 324
+    },
+    {
+     "id": "action",
+     "kind": "action",
+     "label": "Action",
+     "example": [
+      "none of its own:",
+      "pushed, it rolls"
+     ],
+     "x": 268,
+     "y": 324,
+     "faint": true
+    },
+    {
+     "id": "state",
+     "kind": "state",
+     "label": "State",
+     "example": "45 °C right now",
+     "x": 28,
+     "y": 468
+    },
+    {
+     "id": "event",
+     "kind": "event",
+     "label": "Event",
+     "example": [
+      "it warms from",
+      "40 to 45 °C"
+     ],
+     "x": 268,
+     "y": 468
+    }
+   ],
+   "edges": [
+    {
+     "from": "attention",
+     "to": "entity",
+     "label": "zoom out"
+    },
+    {
+     "from": "attention",
+     "to": "system",
+     "label": "zoom in"
+    },
+    {
+     "from": "entity",
+     "to": "system",
+     "label": "same rock",
+     "kind": "relationship"
+    },
+    {
+     "from": "entity",
+     "to": "property",
+     "label": "has"
+    },
+    {
+     "from": "entity",
+     "to": "action",
+     "label": "does",
+     "faint": true
+    },
+    {
+     "from": "property",
+     "to": "state",
+     "label": "reads"
+    },
+    {
+     "from": "state",
+     "to": "event",
+     "label": "changes"
+    }
+   ],
+   "notes": [
+    {
+     "x": 28,
+     "y": 588,
+     "lines": [
+      "we assign the 45 °C,",
+      "then measure it"
+     ]
+    },
+    {
+     "x": 268,
+     "y": 588,
+     "lines": [
+      "an event before anyone",
+      "notices? still open"
+     ]
+    }
+   ],
+   "evidence": {
+    "rule": "You can claim something only by producing an example of it.",
+    "intro": "In type theory's own language, a claim is a judgment term : Type, and the term is its evidence.",
+    "judgments": [
+     {
+      "part": "attention",
+      "judgment": "look : Attention",
+      "reading": "looking at the rock is an example of attention"
+     },
+     {
+      "part": "entity",
+      "judgment": "rock : Entity",
+      "reading": "the rock is an example of an entity"
+     },
+     {
+      "part": "system",
+      "judgment": "grains : System",
+      "reading": "the rock's grains, held together, are an example of a system"
+     },
+     {
+      "part": "property",
+      "judgment": "temperature : Property(rock)",
+      "reading": "its temperature is a property of the rock"
+     },
+     {
+      "part": "state",
+      "judgment": "45 °C : State(temperature)",
+      "reading": "45 °C is a state of that temperature"
+     },
+     {
+      "part": "action",
+      "judgment": "Action(rock): no term yet",
+      "reading": "no example yet, so no claim: the rock has no action of its own"
+     },
+     {
+      "part": "event",
+      "judgment": "warming : Event(rock)",
+      "reading": "the warming from 40 to 45 °C is an event of the rock"
+     }
+    ]
+   }
+  },
+  {
+   "version": "0.1",
+   "date": "2026-12-25",
+   "title": "Entities, their properties and their actions",
+   "summary": "It started from object-oriented programming: a thing with attributes, which hold values, and methods, which are what it can do. Still very young. For now it is entities, their properties and their actions. Put entities together and you get a system, and in a system there are relationships. Every property has a state, and a state is something we assign and measure, not something the entity owns.",
+   "frame": {
+    "label": "System",
+    "note": "entities put together"
+   },
+   "nodes": [
+    {
+     "id": "rock",
+     "kind": "entity",
+     "label": "Entity",
+     "example": "a rock",
+     "x": 28,
+     "y": 92
+    },
+    {
+     "id": "other",
+     "kind": "entity",
+     "label": "Entity",
+     "example": "another entity",
+     "x": 268,
+     "y": 92
+    },
+    {
+     "id": "temperature",
+     "kind": "property",
+     "label": "Property",
+     "example": "temperature",
+     "x": 28,
+     "y": 236
+    },
+    {
+     "id": "reading",
+     "kind": "state",
+     "label": "State",
+     "example": "45 °C",
+     "x": 28,
+     "y": 380
+    },
+    {
+     "id": "action",
+     "kind": "action",
+     "label": "Action",
+     "example": "may have none",
+     "x": 268,
+     "y": 236,
+     "faint": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "rock",
+     "to": "other",
+     "label": "relationship",
+     "kind": "relationship"
+    },
+    {
+     "from": "rock",
+     "to": "temperature",
+     "label": "has"
+    },
+    {
+     "from": "temperature",
+     "to": "reading",
+     "label": "reads"
+    },
+    {
+     "from": "rock",
+     "to": "action",
+     "label": "does",
+     "faint": true
+    }
+   ],
+   "notes": [
+    {
+     "x": 210,
+     "y": 410,
+     "lines": [
+      "assigned by us,",
+      "then measured"
+     ]
+    }
+   ]
+  }
+ ]
 }

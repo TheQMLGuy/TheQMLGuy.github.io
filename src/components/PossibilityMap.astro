@@ -5,8 +5,8 @@
 import { pversions, pslug } from '../lib/possibility';
 import type { PVersion } from '../lib/possibility';
 import { url } from '../lib/url';
-interface Props { v: PVersion }
-const { v } = Astro.props;
+interface Props { v: PVersion; compact?: boolean }
+const { v, compact = false } = Astro.props;
 const has = (p: string) => v.parts.includes(p as any);
 // Each part links to the version where it was born: the oldest version that has it.
 const NAMES: Record<string, string> = { map: 'The map', rings: 'Two rings', directive: 'A directive on either side', shrink: 'Bad evidence shrinks the map', reality: 'Inside reality', curiosity: 'Curiosity at the edge' };
@@ -29,7 +29,7 @@ const label = `My map of possibility, version ${v.version}: ` + [
 ].filter(Boolean).join('; ');
 ---
 <figure class="pmap-fig">
-  <div class="pmap-scroll"><svg class="pmap" viewBox="0 0 900 780" role="img" aria-label={label}>
+  <div class="pmap-scroll"><svg class:list={['pmap', { compact }]} viewBox="0 0 900 780" role="img" aria-label={label}>
     <defs>
       <marker id={`${id}-a`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="pm-arrowhead" /></marker>
       <marker id={`${id}-g`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="pm-arrowhead-gilt" /></marker>
@@ -76,7 +76,7 @@ const label = `My map of possibility, version ${v.version}: ` + [
     {has('directive') && (
       <a {...link('directive')}><g class="pm-directive">
         <rect x="706" y="128" width="150" height="44" rx="10" />
-        <text x="781" y="157" text-anchor="middle" class="pm-label">Directive</text>
+        <text x="781" y="157" text-anchor="middle" class="pm-label pm-keep">Directive</text>
         <line x1="726" y1="174" x2={at(38, RI + 56)[0]} y2={at(38, RI + 56)[1]} class="pm-line" marker-end={`url(#${id}-a)`} />
         <text x="694" y="156" text-anchor="end" class="pm-small">inside: I think it is possible</text>
         <line x1="836" y1="174" x2="866" y2="262" class="pm-line" marker-end={`url(#${id}-a)`} />
@@ -99,6 +99,11 @@ const label = `My map of possibility, version ${v.version}: ` + [
 
 <style>
   .pmap-fig { margin: 0; }
+  /* Compact: a small copy, as on the home page, keeps only the big names and the shapes, in larger type. */
+  .pmap.compact .pm-small, .pmap.compact .pm-label, .pmap.compact .pm-cross { display: none; }
+  .pmap.compact .pm-title { font-size: 38px; }
+  .pmap.compact .pm-label.pm-keep { display: inline; font-size: 26px; }
+  .pmap.compact .pm-label-l { font-size: 40px; }
   .pmap-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .pmap { display: block; width: 100%; min-width: 600px; height: auto; }
   .pm-link { cursor: pointer; }

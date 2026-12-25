@@ -2,9 +2,11 @@
 import Base from '../layouts/Base.astro';
 import Avatar from '../components/Avatar.astro';
 import { url } from '../lib/url';
+import ModelDiagram from '../components/ModelDiagram.astro';
+import { latest } from '../lib/model';
 ---
 <Base title="TheQMLGuy" description="Divyansh (TheQMLGuy) on reality and our models of it: is this reality, or a model of reality?">
-  <section class="hero">
+  <section class="hero home-hero">
     <p class="label">TheQMLGuy's World</p>
     <h1 class="display-xl">Reality Has No End</h1>
     <div class="hero-intro">
@@ -17,6 +19,7 @@ import { url } from '../lib/url';
       </span>
       <p class="ui-s home-byline">Divyansh</p>
     </div>
+    <div class="home-body">
     <article class="home-essay essay">
       <p>There is one question I find myself asking about anything: is this reality, or a model of reality? I did not start with it. It came after a long time spent with philosophical questions and lectures, until I saw that reality is the thing, and every subject we study is a part of it. Physics studies the laws of nature, chemistry the chemicals, geology the rocks. Language is a part of reality too, and the philosophy of language studies it.</p>
       <p>Philosophy has no corner of reality to itself. It asks what reality is, how we know it, and how all its parts hang together. Mathematics is the study of pattern itself, and it has grown so fast that a machine can now check a proof before any person has understood it. Computer science is about information and how it is processed, in machines and in nature. Logic gates are one way to do it, and even there I would question things.</p>
@@ -25,6 +28,10 @@ import { url } from '../lib/url';
       <p>So I do not aim to reach the end of reality. Aiming for an end is demoralising when there is none, and I find the lack of one poetic. It passes from generation to generation. Physics has a long history and is still unresolved, and the last hundred years made it far more complicated. What I want in one lifetime is to enjoy exploring, to understand what has been explored so far, and to see how its layers connect.</p>
       <p>That is why I will not treat reality like a mathematics exercise. Take politics. You cannot think about it with only economics, or only mathematics, or only social science. You need them all. Each lens says something alone, but the beautiful things appear when you listen to them speak together.</p>
     </article>
+    <aside class="home-model" aria-label="My current model of reality">
+      <ModelDiagram model={latest} />
+    </aside>
+    </div>
     <!-- A plain HTML page outside the router (it hosts a model worker), so it loads normally. -->
     <p><a class="q-btn q-btn-plain q-btn-s" href={url('assistant/')} data-astro-reload>ask this site anything, answered on your device</a></p>
   </section>
@@ -34,7 +41,15 @@ import { url } from '../lib/url';
 <style>
   /* The home essay: read as an essay, in the design system's essay type at its reading measure. */
   .home-byline { color: var(--ink-muted); margin: 0; }
-  .home-essay { max-width: var(--measure-essay); margin-top: var(--space-6); color: var(--ink); }
+  /* The essay keeps its reading width; the model of reality fills the space beside it, and stacks under it on narrow screens. */
+  .home-hero { max-width: none; }
+  .home-body { display: grid; grid-template-columns: minmax(0, var(--measure-essay)) minmax(280px, 400px); justify-content: space-between; gap: var(--space-8); margin-top: var(--space-6); align-items: start; }
+  .home-essay { max-width: var(--measure-essay); color: var(--ink); }
+  .home-model { position: sticky; top: var(--space-7); }
+  @media (max-width: 980px) {
+    .home-body { grid-template-columns: minmax(0, 1fr); gap: var(--space-7); }
+    .home-model { position: static; max-width: 420px; }
+  }
   .home-essay p { margin: 0 0 1.1em; }
   .home-essay p:last-child { margin-bottom: 0; }
 </style>

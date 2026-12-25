@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import Glyph from '../../components/Glyph.astro';
+import HeroDoor from '../../components/HeroDoor.astro';
+import ModelDiagram from '../../components/ModelDiagram.astro';
+import { versions, fmtDate } from '../../lib/model';
+---
+<Base title="Model of Reality · TheQMLGuy" description="Divyansh's model of reality, version by version, as it grows." active="trace">
+  <section class="hero">
+    <p class="label"><Glyph name="state" size={16} /> Model of Reality</p>
+    <h1 class="display-l">A model that keeps growing.</h1>
+    <p class="lede">What I think lies under every subject, drawn as it stands and dated each time it changes. {versions.length} {versions.length === 1 ? 'version' : 'versions'} so far, newest first.</p>
+    <HeroDoor verb="trace" tone="gilt" note="Every version stays." />
+  </section>
+
+  {versions.map((v) => (
+    <section class="section model-version">
+      <div class="section-head">
+        <h2 class="heading-1">Version {v.version}: {v.title}</h2>
+        <span class="ui-s numeral">{fmtDate(v.date)}</span>
+      </div>
+      <div class="model-row">
+        <p class="essay model-summary">{v.summary}</p>
+        <ModelDiagram model={v} caption={false} />
+      </div>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .model-row { display: grid; grid-template-columns: minmax(0, var(--measure-essay)) minmax(280px, 400px); justify-content: space-between; gap: var(--space-8); align-items: start; }
+  .model-summary { margin: 0; color: var(--ink); }
+  @media (max-width: 980px) { .model-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); } .model-row :global(.model-fig) { max-width: 420px; } }
+</style>

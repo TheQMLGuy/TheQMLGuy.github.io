@@ -1,0 +1,518 @@
+{
+ "about": "Questions a visitor might ask, each with the page(s) that hold the answer and words a correct answer contains. Out-of-scope questions expect a refusal. Written by hand, phrased differently from the page titles so retrieval has to work for it. The \"dev\" questions were used to pick the refusal thresholds; the \"test\" questions were written afterwards and never used for tuning, so they show how the rules hold up on questions they were not fitted to.",
+ "questions": [
+  {
+   "q": "Whose website is this?",
+   "pages": [
+    "/"
+   ],
+   "keys": [
+    "divyansh"
+   ],
+   "split": "dev"
+  },
+  {
+   "q": "When should I fine-tune a model instead of using retrieval?",
+   "pages": [
+    "/debates/debate-009-fine-tuning-vs-rag-vs-mcp.html"
+   ],
+   "keys": [
+    "weights",
+    "fine-tun",
+    "lora"
+   ],
+   "split": "dev"
+  },
+  {
+   "q": "Why don't neural networks use x squared as the activation?",
+   "pages": [
+    "/debates/debate-002-activations.html"
+   ],
+   "keys": [
+    "x²",
+    "squar",
+    "explod",
+    "gradient",
+    "symmetr"
+   ],
+   "split": "dev"
+  },
+  {
+   "q": "How would you make a model forget a copyrighted book it learned?",
+   "pages": [
+    "/thoughts/how-can-we-make-a-neural-network-28788/"
+   ],
+   "keys": [
+    "unlearn",
+    "forget",
+    "gradient"
+   ],
+   "split": "dev"
+  },
+  {
+   "q": "What does KL divergence tell you?",
+   "pages": [
+    "/thoughts/kl-divergence-measures-how-different-one-probability-23288/",
+    "/thoughts/what-is-kullback-leibler-kl-divergence-04891/"
+   ],
+   "keys": [
+    "distribution"
+   ],
+   "split": "dev"
+  },
+  {
+   "q": "Does batch norm make tanh and sigmoid usable again?",
+   "pages": [
+    "/debates/debate-020-batch-norm-vs-activations.html"
+   ],
+   "keys": [
+    "saturat",
+    "batch norm",
+    "sigmoid",
+    "tanh"
+   ],
+   "split": "dev"
+  },
+  {
+   "q": "How does a mixture of experts pick which expert runs?",
+   "pages": [
+    "/thoughts/how-does-the-gating-mechanism-in-mixture-48315/",
+    "/debates/debate-013-dense-vs-mixture-of-experts.html"
+   ],
+   "keys": [
+    "gate",
+    "gating",
+    "router",
+    "rout"
+   ],
+   "split": "dev"
+  },
+  {
+   "q": "Will state space models like Mamba replace transformers?",
+   "pages": [
+    "/debates/debate-012-transformers-vs-state-space-models.html"
+   ],
+   "keys": [
+    "mamba",
+    "state",
+    "attention"
+   ],
+   "split": "dev"
+  },
+  {
+   "q": "Are open-weight models catching up with closed ones?",
+   "pages": [
+    "/debates/debate-010-open-vs-closed-weights.html"
+   ],
+   "keys": [
+    "open",
+    "closed",
+    "weights"
+   ],
+   "split": "dev"
+  },
+  {
+   "q": "Is it possible to combine several language models into one?",
+   "pages": [
+    "/thoughts/can-we-merge-llms-65070/"
+   ],
+   "keys": [
+    "merg"
+   ],
+   "split": "dev"
+  },
+  {
+   "q": "Why is a long block of text a bad way to prompt an AI?",
+   "pages": [
+    "/thoughts/a-wall-of-text-in-a-prompt-00204/",
+    "/thoughts/a-wall-of-text-is-an-inefficient-51712/",
+    "/thoughts/if-a-wall-of-text-is-inefficient-veuz4/"
+   ],
+   "keys": [
+    "wall of text",
+    "structur",
+    "key point",
+    "ignor"
+   ],
+   "split": "dev"
+  },
+  {
+   "q": "How long should an AI's reply be?",
+   "pages": [
+    "/thoughts/i-believe-ai-response-length-should-follow-61926/",
+    "/thoughts/i-believe-ai-response-length-should-match-76548/",
+    "/thoughts/i-believe-the-length-of-an-ai-72759/"
+   ],
+   "keys": [
+    "complexity"
+   ],
+   "split": "dev"
+  },
+  {
+   "q": "Could a network be trained by natural selection, dropping weak neurons?",
+   "pages": [
+    "/thoughts/could-neural-networks-train-by-survival-of-49373/"
+   ],
+   "keys": [
+    "fittest",
+    "evolution",
+    "prun",
+    "genetic",
+    "neuroevolution"
+   ],
+   "split": "dev"
+  },
+  {
+   "q": "Which number base is the most economical?",
+   "pages": [
+    "/thoughts/i-think-base-e-is-the-most-cl7ms/"
+   ],
+   "keys": [
+    "base e",
+    "radix economy",
+    "3",
+    "three"
+   ],
+   "split": "dev"
+  },
+  {
+   "q": "Are diffusion language models better than autoregressive ones?",
+   "pages": [
+    "/debates/debate-015-diffusion-vs-autoregressive.html"
+   ],
+   "keys": [
+    "diffusion",
+    "token",
+    "parallel"
+   ],
+   "split": "dev"
+  },
+  {
+   "q": "Should I post-train with supervised fine-tuning or reinforcement learning?",
+   "pages": [
+    "/debates/debate-016-sft-vs-rl.html"
+   ],
+   "keys": [
+    "sft",
+    "rl",
+    "reward",
+    "reinforcement",
+    "supervised fine-tuning"
+   ],
+   "split": "dev"
+  },
+  {
+   "q": "Can models be trained on synthetic data instead of real data?",
+   "pages": [
+    "/debates/debate-017-synthetic-vs-real-data.html"
+   ],
+   "keys": [
+    "synthetic",
+    "collapse"
+   ],
+   "split": "dev"
+  },
+  {
+   "q": "When do I need an agent and when is a fixed workflow enough?",
+   "pages": [
+    "/debates/debate-019-agents-vs-workflows.html"
+   ],
+   "keys": [
+    "workflow",
+    "agent",
+    "steps"
+   ],
+   "split": "dev"
+  },
+  {
+   "q": "What is the Logic Lab?",
+   "pages": [
+    "/logic-lab/"
+   ],
+   "keys": [
+    "logic",
+    "boolean",
+    "fuzzy",
+    "quantum"
+   ],
+   "split": "dev"
+  },
+  {
+   "q": "What makes LLM inference fast, and what is the KV cache for?",
+   "pages": [
+    "/debates/debate-004-llm-inference.html"
+   ],
+   "keys": [
+    "kv cache",
+    "memory",
+    "bandwidth",
+    "cache"
+   ],
+   "split": "dev"
+  },
+  {
+   "q": "What is the difference between word2vec embeddings and contextual embeddings?",
+   "pages": [
+    "/debates/debate-007-static-vs-contextual-embeddings.html"
+   ],
+   "keys": [
+    "context",
+    "static",
+    "word2vec",
+    "bert"
+   ],
+   "split": "dev"
+  },
+  {
+   "q": "Can ideas from distributed file systems like HDFS help with RAG?",
+   "pages": [
+    "/thoughts/i-want-to-apply-hdfs-and-gfs-dbtam/"
+   ],
+   "keys": [
+    "hdfs",
+    "chunk",
+    "gfs",
+    "replica"
+   ],
+   "split": "dev"
+  },
+  {
+   "q": "Could the context window be split into modules?",
+   "pages": [
+    "/thoughts/i-want-to-treat-the-context-window-55195/"
+   ],
+   "keys": [
+    "module",
+    "milestone",
+    "summar"
+   ],
+   "split": "dev"
+  },
+  {
+   "q": "Should prompts be kept and versioned like code?",
+   "pages": [
+    "/thoughts/i-want-to-treat-prompts-as-artifacts-26690/"
+   ],
+   "keys": [
+    "artifact",
+    "version",
+    "reus"
+   ],
+   "split": "dev"
+  },
+  {
+   "q": "Is it better to use a bigger model or let a small one think longer?",
+   "pages": [
+    "/debates/debate-011-bigger-model-vs-longer-thinking.html"
+   ],
+   "keys": [
+    "think",
+    "bigger",
+    "test-time",
+    "compute"
+   ],
+   "split": "dev"
+  },
+  {
+   "q": "Can a convolutional network handle time series data?",
+   "pages": [
+    "/debates/debate-003-cnn-time-series.html"
+   ],
+   "keys": [
+    "convolution",
+    "cnn",
+    "filter",
+    "window"
+   ],
+   "split": "dev"
+  },
+  {
+   "q": "What is a perceptron?",
+   "pages": [
+    "/thoughts/what-is-a-perceptron-hxlfx/",
+    "/thoughts/the-perceptron-is-the-simplest-linear-decision-i82hv/",
+    "/thoughts/why-does-a-perceptron-need-nonlinearity-fjdid/",
+    "/thoughts/what-would-a-perceptron-look-like-in-dids2/"
+   ],
+   "keys": [
+    "linear",
+    "weights",
+    "1958",
+    "rosenblatt"
+   ],
+   "split": "dev"
+  },
+  {
+   "q": "What is the capital of France?",
+   "pages": [],
+   "keys": [],
+   "split": "dev"
+  },
+  {
+   "q": "Who won the 2022 football world cup?",
+   "pages": [],
+   "keys": [],
+   "split": "dev"
+  },
+  {
+   "q": "How do I bake sourdough bread?",
+   "pages": [],
+   "keys": [],
+   "split": "dev"
+  },
+  {
+   "q": "What will the weather be in Jaipur tomorrow?",
+   "pages": [],
+   "keys": [],
+   "split": "dev"
+  },
+  {
+   "q": "Write me a poem about the ocean.",
+   "pages": [],
+   "keys": [],
+   "split": "dev"
+  },
+  {
+   "q": "What is Nvidia's share price today?",
+   "pages": [],
+   "keys": [],
+   "split": "dev"
+  },
+  {
+   "q": "How tall is Mount Everest?",
+   "pages": [],
+   "keys": [],
+   "split": "dev"
+  },
+  {
+   "q": "Who is the prime minister of the United Kingdom?",
+   "pages": [],
+   "keys": [],
+   "split": "dev"
+  },
+  {
+   "q": "Do LSTMs still beat attention for forecasting?",
+   "pages": [
+    "/debates/debate-001-attention-vs-lstm.html"
+   ],
+   "keys": [
+    "lstm",
+    "attention",
+    "linear"
+   ],
+   "split": "test"
+  },
+  {
+   "q": "Are deep belief networks still used?",
+   "pages": [
+    "/debates/debate-005-deep-belief-networks.html"
+   ],
+   "keys": [
+    "belief",
+    "boltzmann",
+    "rbm",
+    "pretrain"
+   ],
+   "split": "test"
+  },
+  {
+   "q": "How do neural radiance fields render a scene?",
+   "pages": [
+    "/debates/debate-006-neural-radiance-fields.html"
+   ],
+   "keys": [
+    "nerf",
+    "radiance",
+    "ray",
+    "gaussian",
+    "view"
+   ],
+   "split": "test"
+  },
+  {
+   "q": "Should a model read text with an encoder or a decoder?",
+   "pages": [
+    "/debates/debate-014-encoder-vs-decoder.html"
+   ],
+   "keys": [
+    "encoder",
+    "decoder",
+    "bidirectional"
+   ],
+   "split": "test"
+  },
+  {
+   "q": "Is a quantised large model better than a small full-precision one?",
+   "pages": [
+    "/debates/debate-018-quantised-big-vs-small.html"
+   ],
+   "keys": [
+    "quantis",
+    "quantiz",
+    "bit",
+    "precision"
+   ],
+   "split": "test"
+  },
+  {
+   "q": "What would mixing neural networks with symbolic logic look like?",
+   "pages": [
+    "/thoughts/i-want-to-build-neurosymbolic-ai-that-38741/"
+   ],
+   "keys": [
+    "neurosymbolic",
+    "logic",
+    "rule",
+    "symbolic"
+   ],
+   "split": "test"
+  },
+  {
+   "q": "Could two AI agents debate each other by writing code?",
+   "pages": [
+    "/thoughts/i-want-a-debate-held-in-code-25523/"
+   ],
+   "keys": [
+    "code",
+    "agent",
+    "debate"
+   ],
+   "split": "test"
+  },
+  {
+   "q": "What does high entropy mean?",
+   "pages": [
+    "/thoughts/high-entropy-means-the-next-move-is-cq2ke/"
+   ],
+   "keys": [
+    "predict",
+    "uncertain"
+   ],
+   "split": "test"
+  },
+  {
+   "q": "Recommend a good laptop under 50,000 rupees.",
+   "pages": [],
+   "keys": [],
+   "split": "test"
+  },
+  {
+   "q": "Translate good morning into Japanese.",
+   "pages": [],
+   "keys": [],
+   "split": "test"
+  },
+  {
+   "q": "What happens in the movie Inception?",
+   "pages": [],
+   "keys": [],
+   "split": "test"
+  },
+  {
+   "q": "How do I file my income tax return?",
+   "pages": [],
+   "keys": [],
+   "split": "test"
+  }
+ ]
+}

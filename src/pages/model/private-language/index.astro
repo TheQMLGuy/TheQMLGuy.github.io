@@ -1,0 +1,118 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Glyph from '../../../components/Glyph.astro';
+import { url } from '../../../lib/url';
+
+// Each row: a piece of type theory, its reading in Wittgenstein's terms, and where the reading breaks.
+const forward = [
+  { tt: 'A type', tr: 'A type A says what counts as an A.', w: 'A rule, or a concept: what counts as going on correctly.', breaks: 'A type is fixed by formal rules before any use. For Wittgenstein no rule fixes its own applications: "no course of action could be determined by a rule" (§201).' },
+  { tt: 'a : A', tr: 'a is a term of type A: a proof of A, an example of an A.', w: 'A public move that follows the rule, which others can see and check.', breaks: 'A term is checked by a procedure. In a language game, following a rule is shown in practice, not by running an algorithm.' },
+  { tt: 'Type checking', tr: 'Whether a : A holds can be decided mechanically.', w: 'The public criteria of correctness, or (on Kripke\'s reading) the community that can catch your mistake.', breaks: 'A checker is a fixed program. A community can change its practice. And whether Wittgenstein needs a community at all is disputed: Baker and Hacker argue against Kripke\'s community view.' },
+  { tt: 'Introduction rules', tr: 'They say how to build a canonical term of a type.', w: 'Meaning is use. Gentzen called the introduction rules the definitions of the logical constants.', breaks: 'This covers logical words like "and" and "there is". It says nothing yet about words like "pain", which is where the private language argument lives.' },
+  { tt: 'Elimination rules and harmony', tr: 'What you may get out of a term is exactly what its introduction put in (Prawitz\'s inversion principle).', w: 'You may not use a word beyond what the practice that taught it licenses.', breaks: 'Ordinary language has no harmony check. Words drift, and their drift is part of their use.' },
+  { tt: 'Context Γ', tr: 'The assumptions a judgment is made under.', w: 'The background agreement, the form of life, against which a move counts as a move.', breaks: 'A context is a finite, written list. A form of life is neither finite nor written down.' },
+  { tt: 'Postulates', tr: 'Anyone may add a constant, s : S, with no rules for computing with it. The theory stays well-formed, but terms built from s stop computing to canonical form.', w: 'The diary sign "S": a mark with no criterion of correctness. "Whatever is going to seem correct to me is correct. And that only means that here we can\'t talk about \'correct\'" (§258). A wheel that turns though nothing else moves with it is not part of the mechanism (§271).', breaks: 'The first-pass reading, that type theory calls S ill-formed, is too strong. A postulate is perfectly legal. What it loses is computation, not grammar. Wittgenstein\'s doubt is sharper: whether a private ostensive definition was ever made at all.' },
+];
+const backward = [
+  { w: 'The rule-following paradox (§201)', tt: 'Who checks the checker? A type checker is a program, and its soundness is proved in a stronger theory outside it. By Gödel\'s second incompleteness theorem, a consistent system strong enough for arithmetic cannot prove its own consistency. The chain of justification ends in a theory we accept, not in a proof from inside.', breaks: 'Gödel limits proofs of consistency; it does not say the checker is wrong. Wittgenstein\'s end of justification is a practice: "If I have exhausted the justifications I have reached bedrock, and my spade is turned" (§217).' },
+  { w: 'Kripke\'s plus and quus', tt: 'Finitely many checked cases fit many functions. In type theory, plus and quus are different terms with different computation rules, so the system itself never confuses them.', breaks: 'The doubt moves, it does not vanish: which term did the person writing the program mean? That question is outside the system.' },
+  { w: 'The private sensation', tt: 'Should a type theory have room for evidence that only one agent can inspect? On the Model of Reality page, the 45 °C reading enters as an assumption in the context, brought in from outside. An observation is exactly such a term.', breaks: 'A reading on a thermometer is public in a way a sensation is not. The analogy holds for the structure (evidence enters from outside), not for the privacy.' },
+  { w: 'Privacy in principle, not solitude', tt: 'The target is a language that only one speaker could ever understand, not a lone speaker (a lifelong Crusoe may still follow rules). The type theoretic version: a type whose terms only one checker could ever check.', breaks: 'Any formal checker can be copied and run by someone else, so a formal type cannot be private in principle. Whether that settles anything for sensations is the open question.' },
+];
+const open = [
+  'Is the type checker the community, or only one member of it?',
+  'Is an observation, like the 45 °C reading, a public term or a private one?',
+  'Where does the chain of checkers stop: at bedrock practice, at agreement on a stronger theory, or at reality itself?',
+  'Is the analogical layer itself a type, with rules for what counts as a good analogy?',
+];
+---
+<Base title="Rules No One Can Check · TheQMLGuy" description="Questioning both directions between Martin-Löf type theory and Wittgenstein's private language argument." active="trace">
+  <section class="hero">
+    <p class="label"><Glyph name="relationship" size={16} /> <a href={url('model/')}>Model of Reality</a></p>
+    <h1 class="display-l">Rules no one can check</h1>
+    <p class="lede">Type theory says you can claim something only by producing an example of it. Wittgenstein asked whether a rule only one person could check is a rule at all. This page translates each into the other's language, in both directions, and marks where every translation breaks.</p>
+  </section>
+
+  <div class="pl essay">
+    <h2 class="heading-1">What earlier work says</h2>
+    <ul class="outline">
+      <li><b>Wittgenstein, Philosophical Investigations</b>
+        <ul>
+          <li>A private language is one whose words "are to refer to what only the speaker can know" (§243). A personal code someone else could decipher does not count.</li>
+          <li>The diary: write "S" in a diary whenever a certain sensation comes. With no outside check, "whatever is going to seem correct to me is correct", and so "here we can't talk about 'correct'" (§258).</li>
+          <li>Rule-following: "no course of action could be determined by a rule" (§201). The argument rests on these earlier points about rules and agreement in what we do.</li>
+          <li>The target is privacy in principle, not a solitary person.</li>
+        </ul>
+      </li>
+      <li><b>Kripke, Wittgenstein on Rules and Private Language (1982)</b>
+        <ul>
+          <li>Reads §201 as a sceptical paradox: nothing in my past use fixes that "plus" meant addition and not some other function.</li>
+          <li>Sceptical solution: meaning claims have assertibility conditions, not truth conditions, and they are licensed by a community's agreement. This rules out private language at once.</li>
+          <li>Baker and Hacker argue against this community reading.</li>
+        </ul>
+      </li>
+      <li><b>Gentzen, Prawitz, Dummett, Martin-Löf</b>
+        <ul>
+          <li>Gentzen: the introduction rules are the definitions of the logical constants, and the eliminations "are no more, in the final analysis, than the consequences of these definitions".</li>
+          <li>Prawitz: the inversion principle, and validity built on canonical proofs. Introduction and elimination rules in balance are called harmony.</li>
+          <li>Dummett: the theory of meaning is the base of philosophy, and intuitionistic logic corresponds to anti-realism.</li>
+          <li>Martin-Löf: "the meaning of a proposition A is explained by telling what counts as a proof (object) for A."</li>
+        </ul>
+      </li>
+      <li><b>What this page is not:</b> linking meaning-as-use to the rules of logic is an established tradition, from Gentzen to Martin-Löf. This page does not claim the connection is new. It tests one dictionary between the two, both ways.</li>
+    </ul>
+
+    <h2 class="heading-1">Type theory, said in Wittgenstein's terms</h2>
+  </div>
+  <div class="pl-table">
+    <table>
+      <thead><tr><th>Type theory</th><th>What it says</th><th>In Wittgenstein's terms</th><th>Where it breaks</th></tr></thead>
+      <tbody>
+        {forward.map((r) => <tr><td><code>{r.tt}</code></td><td>{r.tr}</td><td>{r.w}</td><td>{r.breaks}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pl essay">
+    <h2 class="heading-1">Wittgenstein, said in type theory's terms</h2>
+  </div>
+  <div class="pl-table">
+    <table>
+      <thead><tr><th>Wittgenstein</th><th>In type theory's terms</th><th>Where it breaks</th></tr></thead>
+      <tbody>
+        {backward.map((r) => <tr><td><b>{r.w}</b></td><td>{r.tt}</td><td>{r.breaks}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pl essay">
+    <h2 class="heading-1">Open questions</h2>
+    <p>Building a dictionary like this is what Divyansh calls the analogical layer: the ability to build analogies across different things, much like the latent factors in an AI model. Each question below waits for his view.</p>
+    <ol class="open">
+      {open.map((q) => <li><p>{q}</p><p class="mine">My view: to come.</p></li>)}
+    </ol>
+
+    <h2 class="heading-1">What is covered</h2>
+    <p>The core of type theory only: judgments, formation, introduction and elimination rules, harmony, contexts, postulates, canonical forms, and the limits on a checker proving itself sound. Not every theorem of type theory is translated here.</p>
+
+    <p class="ui-s sources">Sources: <a href="https://plato.stanford.edu/entries/private-language/">Private Language, Stanford Encyclopedia of Philosophy</a>; <a href="https://plato.stanford.edu/entries/proof-theoretic-semantics/">Proof-Theoretic Semantics, Stanford Encyclopedia of Philosophy</a>; <a href="https://plato.stanford.edu/entries/type-theory-intuitionistic/">Intuitionistic Type Theory, Stanford Encyclopedia of Philosophy</a>; Wittgenstein, <i>Philosophical Investigations</i>, §§201, 217, 243, 258, 271; Kripke, <i>Wittgenstein on Rules and Private Language</i> (1982).</p>
+  </div>
+</Base>
+
+<style>
+  .pl { max-width: var(--measure-essay); color: var(--ink); }
+  .pl h2 { margin: var(--space-7) 0 var(--space-4); }
+  .pl p { margin: 0 0 var(--space-4); }
+  .outline, .outline ul { margin: 0 0 var(--space-4); padding-left: 1.2em; }
+  .outline li { margin: 0 0 var(--space-2); }
+  .outline ul { margin-top: var(--space-2); }
+  .pl-table { overflow-x: auto; margin: 0 0 var(--space-5); }
+  .pl-table table { border-collapse: collapse; width: 100%; min-width: 760px; font-family: var(--font-sans); font-size: 15px; line-height: 1.45; color: var(--ink); }
+  .pl-table th { text-align: left; padding: var(--space-3); border-bottom: 2px solid var(--edge); color: var(--ink-muted); font-weight: 600; }
+  .pl-table td { vertical-align: top; padding: var(--space-3); border-bottom: 1px solid var(--edge); }
+  .pl-table td:last-child { color: var(--ink-muted); }
+  .pl-table code { font-family: var(--font-mono); color: var(--gilt-ink); white-space: nowrap; }
+  .open li { margin-bottom: var(--space-4); }
+  .open .mine { color: var(--gilt-ink); font-style: italic; border-left: 3px solid var(--edge); padding-left: var(--space-3); margin: 0; }
+  .sources { color: var(--ink-muted); }
+</style>

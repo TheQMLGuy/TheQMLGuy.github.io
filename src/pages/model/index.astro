@@ -4,6 +4,7 @@ import Glyph from '../../components/Glyph.astro';
 import HeroDoor from '../../components/HeroDoor.astro';
 import ModelDiagram from '../../components/ModelDiagram.astro';
 import { versions, fmtDate } from '../../lib/model';
+import { url } from '../../lib/url';
 ---
 <Base title="Model of Reality · TheQMLGuy" description="Divyansh's model of reality, version by version, as it grows." active="trace">
   <section class="hero">
@@ -71,6 +72,7 @@ import { versions, fmtDate } from '../../lib/model';
         <li><b>Constructive, not classical:</b> classical logic can prove "something exists" by showing that "nothing exists" leads to a contradiction, without ever naming the thing. Martin-Löf type theory does not take the law of excluded middle as a rule, so every proof of a Σ claim carries its witness. Adding excluded middle as an axiom would give up that guarantee.</li>
         <li><b>A model, not reality:</b> this shows what the theory demands of a claim inside my model. It is not a proof that reality works this way. Is this reality, or a model of reality? This page is the model.</li>
       </ul>
+      <p>Does this rule echo Wittgenstein's private language argument, and does his argument have something to teach type theory? <a href={url('model/private-language/')}>Rules no one can check</a> questions both directions.</p>
       <p class="ui-s sources">Sources: <a href="https://plato.stanford.edu/entries/type-theory-intuitionistic/">Intuitionistic Type Theory, Stanford Encyclopedia of Philosophy</a> (propositions as types, judgments, canonical pairs of Σ, excluded middle); the Univalent Foundations Program, <i>Homotopy Type Theory</i>, sections 1.6, 1.7 and 1.11 (pairing, projections, the empty type, propositions as types).</p>
     </div>
   </section>

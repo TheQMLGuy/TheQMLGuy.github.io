@@ -44,7 +44,7 @@ def tile(d, gilt=False):
             f'<div class="q-tile-meta">{state("open", title="Open: not settled")}{ket("draft " + d["draft"])}<span class="go">argue {arrow()}</span></div></a></li>')
 newest = list(reversed(data))
 tiles = '\n'.join([tile(newest[0], True)] + [tile(d) for d in newest[1:]])
-idx = head + f'''<meta name="description" content="Simple questions in AI, argued from every side. Written by AI, directed by Divyansh.">
+idx = head + f'''<meta name="description" content="Simple questions in AI, argued from every side. Written by AI, directed by Divyansh Tripathi.">
 {LAYER}{PLAY_LAYER}
 </head>
 <body>

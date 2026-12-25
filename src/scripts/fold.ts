@@ -42,7 +42,6 @@ const editOps = (a: string, b: string): Op[] => {
   }
   return ops.reverse();
 };
-const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const busy = new WeakSet<Element>();
 const show = (seg: Element, v: View) => {
@@ -67,19 +66,18 @@ const show = (seg: Element, v: View) => {
   let ia = 0;
   const step = () => {
     let budget = per;
-    let mark = '';
     while (k < ops.length && budget > 0) {
       const o = ops[k++];
       if (o === 0) { out.push(a[ia++]); continue; }
-      if (o === 1) { mark += b[out.length]; out.push(b[out.length]); ia++; }
+      if (o === 1) { out.push(b[out.length]); ia++; }
       else if (o === 2) ia++;
-      else { mark += b[out.length]; out.push(b[out.length]); }
+      else { out.push(b[out.length]); }
       budget--; done++;
     }
     while (k < ops.length && ops[k] === 0) { out.push(a[ia++]); k++; }
     const head = out.join('');
     const tail = a.slice(ia);
-    anim.innerHTML = esc(head.slice(0, head.length - mark.length)) + (mark ? `<mark class="s-edit">${esc(mark)}</mark>` : '') + esc(tail);
+    anim.textContent = head + tail;
     if (k < ops.length) requestAnimationFrame(step);
     else { anim.remove(); busy.delete(seg); finish(seg, v); }
   };

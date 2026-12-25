@@ -81,3 +81,5 @@ div.s-short:hover, div.s-short:focus-visible { border-left-color: var(--gilt-ink
 .s-proj[hidden] { display: none; }
 .s-proj:focus { outline: none; }
 .s-short { -webkit-touch-callout: none; }
+/* The edit-distance transition: the letters change in the normal text colour, with no highlight. */
+.s-anim { color: inherit; text-decoration: none; }

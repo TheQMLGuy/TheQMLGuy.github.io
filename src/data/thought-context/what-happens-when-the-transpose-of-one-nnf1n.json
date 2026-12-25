@@ -6,7 +6,7 @@
    "year": 1858,
    "url": "https://en.wikipedia.org/wiki/Arthur_Cayley",
    "inner": "Aᵀ = B⁻¹  ⇔  AᵀB = I  ⇔  B = (Aᵀ)⁻¹ = (A⁻¹)ᵀ\nif A = B:  AᵀA = I   (orthogonal)",
-   "says": "In my algebra of matrices the answer is short: if the transpose of A is the inverse of B, then B is the transpose of A's inverse. And if A and B are the same matrix, it is orthogonal: it rotates or reflects without stretching anything."
+   "says": "In my algebra of matrices the answer is short: if the transpose of A is the inverse of B, then B is the transpose of A's inverse. And if A and B are the same matrix, it is orthogonal: it rotates or reflects without stretching anything. It is like turning a book round on a table: it rotates but never gets bigger or smaller."
   },
   {
    "work": "Reciprocal system of vectors (Elements of Vector Analysis)",
@@ -14,7 +14,7 @@
    "year": 1881,
    "url": "https://en.wikipedia.org/wiki/Reciprocal_lattice",
    "inner": "AᵀB = I  ⇔  aᵢ · bⱼ = 1 if i = j, else 0\nb₁ = (a₂ × a₃) / (a₁ · (a₂ × a₃))",
-   "says": "Cayley writes it as one equation; I read it column by column. Each column of A has dot product 1 with its partner column of B and 0 with all the others, so the two sets of columns are reciprocal systems of vectors. Crystallographers call the second set the reciprocal lattice."
+   "says": "Cayley writes it as one equation; I read it column by column. Each column of A has dot product 1 with its partner column of B and 0 with all the others, so the two sets of columns are reciprocal systems of vectors. Crystallographers call the second set the reciprocal lattice. It is like a bunch of keys and locks where each key opens its own lock and none of the others."
   },
   {
    "work": "Méthodes de calcul différentiel absolu et leurs applications",
@@ -22,15 +22,15 @@
    "year": 1900,
    "url": "https://en.wikipedia.org/wiki/Covariance_and_contravariance_of_vectors",
    "inner": "v' = M·v            (contravariant)\nw' = (M⁻¹)ᵀ·w        (covariant)\nw'ᵀv' = wᵀM⁻¹M·v = wᵀv   (unchanged)",
-   "says": "Gibbs pairs two sets of vectors; we pair two kinds of quantities. When coordinates change by a matrix, some quantities change with it and others change by its inverse transpose, and pairing one of each gives a number every coordinate system agrees on. The note's relation is the handshake between these two kinds."
+   "says": "Gibbs pairs two sets of vectors; we pair two kinds of quantities. When coordinates change by a matrix, some quantities change with it and others change by its inverse transpose, and pairing one of each gives a number every coordinate system agrees on. The note's relation is the handshake between these two kinds. It is like a price per kilo and a weight: switch from kilos to grams and one number grows while the other shrinks, so the bill stays the same."
   },
   {
    "work": "Properties of Surface-Normal Transformations (Graphics Gems)",
    "by": "Ken Turkowski",
    "year": 1990,
-   "url": null,
+   "url": "https://en.wikipedia.org/wiki/Normal_(geometry)",
    "inner": "point:   p' = M·p\nnormal:  n' = (M⁻¹)ᵀ·n\nn'·(p' − q') = n·(p − q) = 0   (still perpendicular)",
-   "says": "Ricci and Levi-Civita sound abstract, but their handshake runs in every 3D frame. When a shape is transformed by a matrix, its surface normals must be transformed by the inverse transpose, or they stop being perpendicular to the surface. If the matrix is a pure rotation, the inverse transpose is the matrix itself, which brings us back to Cayley's orthogonal case."
+   "says": "Ricci and Levi-Civita sound abstract, but their handshake runs in every 3D frame. When a shape is transformed by a matrix, its surface normals must be transformed by the inverse transpose, or they stop being perpendicular to the surface. If the matrix is a pure rotation, the inverse transpose is the matrix itself, which brings us back to Cayley's orthogonal case. It is like stretching a sheet of rubber with a pin stuck straight up in it: if the pin is simply stretched along with the sheet it ends up leaning, so it has to be corrected separately."
   }
  ],
  "ideas": "If the transpose of A is the inverse of B, each column of A has dot product 1 with the matching column of B and 0 with all the others: the two matrices hold dual, or reciprocal, bases. When the two matrices are the same, this is the definition of an orthogonal matrix, which rotates or reflects without stretching. The relation appears across fields, as reciprocal lattices in crystals, covariant and contravariant quantities in tensor calculus, and surface normals in 3D graphics.",

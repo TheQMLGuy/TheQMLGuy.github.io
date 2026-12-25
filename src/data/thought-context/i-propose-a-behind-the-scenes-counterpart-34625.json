@@ -5,7 +5,7 @@
    "by": "Alexander Hamilton, James Madison, John Jay",
    "year": 1788,
    "url": "https://en.wikipedia.org/wiki/The_Federalist_Papers",
-   "says": "We wrote essays alongside the US Constitution explaining why each rule was chosen, and Madison kept notes of the Convention's debates. We are a real, partial version of the note's record, and courts still cite us to read the text's intention. But be careful with us: our essays were arguments written to win ratification, not neutral minutes."
+   "says": "We wrote essays alongside the US Constitution explaining why each rule was chosen, and Madison kept notes of the Convention's debates. We are a real, partial version of the note's record, and courts still cite us to read the text's intention. But be careful with us: our essays were arguments written to win ratification, not neutral minutes. It is like the minutes of a housing society meeting written by the side that wanted the new rule: useful for knowing why, but not neutral."
   },
   {
    "work": "Vienna Convention on the Law of Treaties, Article 32",
@@ -13,7 +13,7 @@
    "year": 1969,
    "url": "https://en.wikipedia.org/wiki/Vienna_Convention_on_the_Law_of_Treaties",
    "inner": "if meaning(text) is ambiguous or obscure, or the reading is absurd:\n    may consult preparatory work (drafts, negotiation records)\nelse: the text governs",
-   "says": "I turned what the Federalists offered informally into a rule for treaties. When a treaty's text is unclear or leads to an absurd result, you may consult its drafts and negotiation records. So international law already has the note's behind-the-scenes counterpart, but I keep it second: the text comes first."
+   "says": "I turned what the Federalists offered informally into a rule for treaties. When a treaty's text is unclear or leads to an absurd result, you may consult its drafts and negotiation records. So international law already has the note's behind-the-scenes counterpart, but I keep it second: the text comes first. It is like reading the rent agreement first and the chat messages about it only when a clause is unclear."
   },
   {
    "work": "Pepper v Hart",
@@ -21,7 +21,7 @@
    "year": 1993,
    "url": "https://en.wikipedia.org/wiki/Pepper_v_Hart",
    "inner": "parliamentary debates admissible  ⇔\n    statute ambiguous  ∧  statement by a minister or promoter  ∧  statement clear",
-   "says": "We let English courts read parliamentary debates to interpret a statute, but only under those three conditions, much as the Vienna Convention keeps such records second. Our caution is a reply to the note: a record of every debate holds many voices, and that is not the same as one intention."
+   "says": "We let English courts read parliamentary debates to interpret a statute, but only under those three conditions, much as the Vienna Convention keeps such records second. Our caution is a reply to the note: a record of every debate holds many voices, and that is not the same as one intention. It is like a family deciding what grandfather meant in his will: hearing every relative's memory gives many voices, not his one intention."
   },
   {
    "work": "A Matter of Interpretation",
@@ -29,7 +29,7 @@
    "year": 1997,
    "url": null,
    "inner": "P1: only the enacted text was voted on.\nP2: a body of hundreds has no single intention.\nP3: records can be padded to sway later courts.\n∴ legislative intent should not decide what a law means.",
-   "says": "I am the objection the note has to answer. Only the words were enacted, so a ledger of debates is not law; a large assembly has no one mind behind it; and once people know the record will be read, they write into it to win future cases. A ledger that grows over time makes that last danger bigger, not smaller."
+   "says": "I am the objection the note has to answer. Only the words were enacted, so a ledger of debates is not law; a large assembly has no one mind behind it; and once people know the record will be read, they write into it to win future cases. A ledger that grows over time makes that last danger bigger, not smaller. It is like players who know every match will be reviewed on replay: they start playing to the camera, not the game."
   }
  ],
  "ideas": "Records of why a law exists already appear in many systems, from treaty preparatory work to parliamentary debates and official explanatory notes, so the idea is well grounded. The long-running debate is about weight: such records help with unclear text, but they can hold conflicting intentions and can be written strategically. An evolving ledger would make the history easier to find; the open question is whether it should only explain the law or be allowed to change what the law means.",

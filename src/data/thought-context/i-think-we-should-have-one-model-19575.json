@@ -6,7 +6,7 @@
    "year": 1928,
    "url": "https://en.wikipedia.org/wiki/Extreme_value_theory",
    "inner": "max(X₁, …, Xₙ), suitably rescaled  →  G(x) = exp( −(1 + ξx)^(−1/ξ) )",
-   "says": "We showed that extremes obey their own family of distributions, different from the bulk of the data. Modern practice builds on us by modelling the tail on its own, above a threshold. That is a statistical version of the note's separate outlier model."
+   "says": "We showed that extremes obey their own family of distributions, different from the bulk of the data. Modern practice builds on us by modelling the tail on its own, above a threshold. That is a statistical version of the note's separate outlier model. It is like planning a city drain for the heaviest monsoon day rather than the average day: the worst days follow their own pattern."
   },
   {
    "work": "Robust Estimation of a Location Parameter",
@@ -14,14 +14,15 @@
    "year": 1964,
    "url": "https://en.wikipedia.org/wiki/Robust_statistics",
    "inner": "ρ(r) = r² / 2              if |r| ≤ k\nρ(r) = k·|r| − k² / 2      if |r| > k",
-   "says": "Fisher and Tippett, I agree the extremes are different, and I confirm the note's worry that one model serving both gets dragged away from the dense centre. But my answer is not a second model. I let large errors count only linearly instead of squared, so outliers pull the fit far less."
+   "says": "Fisher and Tippett, I agree the extremes are different, and I confirm the note's worry that one model serving both gets dragged away from the dense centre. But my answer is not a second model. I let large errors count only linearly instead of squared, so outliers pull the fit far less. It is like a class average where one zero entered by mistake counts only a little, not enough to drag the whole class down."
   },
   {
    "work": "A New Approach to the Economic Analysis of Nonstationary Time Series and the Business Cycle (regime switching)",
    "by": "James D. Hamilton",
    "year": 1989,
+   "url": "https://www.econometricsociety.org/publications/econometrica/1989/03/01/new-approach-economic-analysis-nonstationary-time-series-and",
    "inner": "y_t = μ_{s_t} + ε_t\nP(s_t = j | s_{t−1} = i) = p_ij   (hidden regime s_t)",
-   "says": "Huber, you treat outliers as nuisances to down-weight; I treat some of them as a different world. My data switch between hidden regimes, each with its own equations, and I estimate the probability of being in each one. That matches the note exactly: a blizzard is not noise in the usual traffic, it is another regime."
+   "says": "Huber, you treat outliers as nuisances to down-weight; I treat some of them as a different world. My data switch between hidden regimes, each with its own equations, and I estimate the probability of being in each one. That matches the note exactly: a blizzard is not noise in the usual traffic, it is another regime. It is like a city's traffic on a normal day and during a festival: not the same roads with extra noise, but a different pattern altogether."
   },
   {
    "work": "Adaptive Mixtures of Local Experts",
@@ -29,7 +30,7 @@
    "year": 1991,
    "url": "https://en.wikipedia.org/wiki/Mixture_of_experts",
    "inner": "ŷ = g(x) · f_usual(x) + (1 − g(x)) · f_storm(x)\ng(x) ∈ [0, 1] learned",
-   "says": "Hamilton, your regimes need a way to decide which one applies, and that is our gate. A learned gate softly weights the experts for each input, so a borderline delivery on a snowy but not stormy day gets a blend of both. That is a known answer to the hand-off danger the note names: a point is never forced to fall between two models."
+   "says": "Hamilton, your regimes need a way to decide which one applies, and that is our gate. A learned gate softly weights the experts for each input, so a borderline delivery on a snowy but not stormy day gets a blend of both. That is a known answer to the hand-off danger the note names: a point is never forced to fall between two models. It is like mixing hot and cold water for a bath: a day that is neither calm nor stormy gets a blend, not a hard switch."
   }
  ],
  "ideas": "The conversation backs both halves of the note: extremes behave differently and can distort a single model, and some outliers are a separate regime worth its own model. The tools differ mainly at the boundary: robust methods down-weight extremes, extreme value theory models the tail, and regime-switching or mixture models give each regime its own model with a soft, learned hand-off.",

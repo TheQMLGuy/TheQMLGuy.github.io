@@ -14,7 +14,7 @@
    "year": 1937,
    "url": "https://en.wikipedia.org/wiki/P%C3%B3lya_enumeration_theorem",
    "inner": "Z(C₄) = (x₁⁴ + x₂² + 2·x₄) / 4\nsubstitute xᵢ = rⁱ + bⁱ  ⇒  r⁴ + r³b + 2r²b² + rb³ + b⁴",
-   "says": "Burnside gives one total; I split it by colour. My cycle index summarises how each symmetry cycles the positions, and substituting colours tells you how many necklaces use each mix, here one, one, two, one, one, adding up to Burnside's 6. I used it to count chemical isomers, one of the note's own examples."
+   "says": "Burnside gives one total; I split it by colour. My cycle index summarises how each symmetry cycles the positions, and substituting colours tells you how many necklaces use each mix, here one, one, two, one, one, adding up to Burnside's 6. I used it to count chemical isomers, one of the note's own examples. It is like sorting a box of bead bangles into piles by how many red beads each has, and then counting each pile."
   },
   {
    "work": "Dynamic Programming",
@@ -22,14 +22,15 @@
    "year": 1957,
    "url": "https://en.wikipedia.org/wiki/Dynamic_programming",
    "inner": "V(s) = max_a [ r(s, a) + V(next(s, a)) ]\nif V(g·s) = V(s) for all g ∈ G:  store V only for one s per orbit",
-   "says": "Pólya counts; I compute. I solve problems by breaking them into overlapping subproblems and storing each answer once. The note's move is sound in my framework: if the value of a state does not change under a symmetry, one representative per orbit is enough, and the table can shrink by up to the size of the group."
+   "says": "Pólya counts; I compute. I solve problems by breaking them into overlapping subproblems and storing each answer once. The note's move is sound in my framework: if the value of a state does not change under a symmetry, one representative per orbit is enough, and the table can shrink by up to the size of the group. It is like drawing only the left half of a symmetric rangoli and copying it to the right half instead of working out both sides."
   },
   {
    "work": "Isomorph-free exhaustive generation",
    "by": "Brendan McKay",
    "year": 1998,
+   "url": "https://doi.org/10.1006/jagm.1997.0898",
    "inner": "extend(parent):\n  for child in augment(parent):\n    if canonical_parent(child) == parent: keep(child)",
-   "says": "Bellman's reduction needs a way to pick the representative; I supply one. My canonical augmentation builds objects step by step and keeps a child only if this parent is its canonical parent, so each symmetry class is explored exactly once. It is the note's one representative per orbit search, and it is how graphs and designs get counted in practice."
+   "says": "Bellman's reduction needs a way to pick the representative; I supply one. My canonical augmentation builds objects step by step and keeps a child only if this parent is its canonical parent, so each symmetry class is explored exactly once. It is the note's one representative per orbit search, and it is how graphs and designs get counted in practice. It is like a family keeping only one copy of each group photo, chosen by a fixed rule, so no picture is ever filed twice."
   }
  ],
  "ideas": "Group theory and combinatorics are already tightly joined through Burnside's lemma and Pólya's theorem, which count objects up to symmetry. Joining symmetry with step-by-step computation is also established: symmetry reduction in dynamic programming and canonical augmentation keep one representative per orbit and can shrink exponential state spaces. Mixing the cycle index with dynamic programming does appear in practice, for example counting necklaces with extra constraints, so the thread is sound and the work lies in each problem's details.",

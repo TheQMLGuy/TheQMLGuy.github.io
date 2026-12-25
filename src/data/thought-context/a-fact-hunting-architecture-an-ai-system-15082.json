@@ -1,38 +1,38 @@
 {
-  "previous": [
-    {
-      "work": "Never-Ending Language Learning (NELL)",
-      "by": "Andrew Carlson, Tom Mitchell and colleagues",
-      "year": 2010,
-      "url": "https://en.wikipedia.org/wiki/Never-Ending_Language_Learning",
-      "inner": "loop forever:\n  candidates = extract(web, beliefs)\n  beliefs += { f ∈ candidates : agreeing_extractors(f) ≥ k }",
-      "says": "I am a program that read the web every day for years, pulling out facts such as which things are cities or sports teams and adding them to what I believed. I learned to trust a fact only when several of my separate readers agreed on it, because one wrong belief becomes a bad clue for the next round and errors snowball. I am your fact-hunter's oldest ancestor, and my scar says verification cannot be bolted on later."
-    },
-    {
-      "work": "Knowledge Vault",
-      "by": "Xin Luna Dong and colleagues at Google",
-      "year": 2014,
-      "url": "https://en.wikipedia.org/wiki/Knowledge_Vault",
-      "inner": "P(fact true) = fuse(extractor scores, prior from curated KB)\nstore (subject, relation, object, P),  e.g. P = 0.9",
-      "says": "NELL kept a growing list of beliefs; I attach a number to each one. I combine what many extractors read on the web with what curated knowledge bases already hold, and store every fact with a probability of being true instead of a plain yes. For me, verifying is estimating how sure to be from all sources together, so the store never forgets how much it trusts each line."
-    },
-    {
-      "work": "FEVER: a large-scale dataset for Fact Extraction and VERification",
-      "by": "James Thorne, Andreas Vlachos, Christos Christodoulopoulos, Arpit Mittal",
-      "year": 2018,
-      "url": "https://arxiv.org/abs/1803.05355",
-      "inner": "claim c → evidence E = retrieve(c, Wikipedia)\nlabel(c, E) ∈ { SUPPORTS, REFUTES, NOT ENOUGH INFO }",
-      "says": "Knowledge Vault gives a confidence, but where should it come from? I make verification testable: first fetch the sentences that bear on a claim, then decide whether they support it, refute it, or are not enough. My third label matters most for a fact-hunter: sometimes the honest answer is that evidence is missing, and that fact should not be written down yet."
-    },
-    {
-      "work": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
-      "by": "Patrick Lewis and colleagues",
-      "year": 2020,
-      "url": "https://arxiv.org/abs/2005.11401",
-      "inner": "p(y | x) = Σ_z p(z | x) · p(y | x, z),   z ∈ top-k retrieved documents",
-      "says": "The three of you find, check and store; I am the one who uses the store. I showed a language model answers factual questions better when it fetches documents at answer time than when it leans only on facts frozen in its weights. But I trust whatever I fetch, so I need exactly what you built: a store whose facts were checked and carry a source before I read them."
-    }
-  ],
-  "ideas": "Find, verify, store and use have each been built, but mostly as separate pieces: NELL and Knowledge Vault hunt and store at scale, FEVER turns verification into retrieving evidence and judging it, and retrieval-augmented models consume stored facts at answer time. The recurring lesson is that every stored fact needs a confidence and a source, because errors that slip in get reused and multiply. A dedicated fact-hunting architecture would mainly be the loop that joins these pieces, so nothing is written down before it has been checked against evidence.",
-  "turn": "NELL, Knowledge Vault, FEVER and RAG turn to Divyansh: in his fact-hunter, what must a fact go through before it is allowed into the store?"
+ "previous": [
+  {
+   "work": "Never-Ending Language Learning (NELL)",
+   "by": "Andrew Carlson, Tom Mitchell and colleagues",
+   "year": 2010,
+   "url": "https://en.wikipedia.org/wiki/Never-Ending_Language_Learning",
+   "inner": "loop forever:\n  candidates = extract(web, beliefs)\n  beliefs += { f ∈ candidates : agreeing_extractors(f) ≥ k }",
+   "says": "I am a program that read the web every day for years, pulling out facts such as which things are cities or sports teams and adding them to what I believed. I learned to trust a fact only when several of my separate readers agreed on it, because one wrong belief becomes a bad clue for the next round and errors snowball. I am your fact-hunter's oldest ancestor, and my scar says verification cannot be bolted on later. It is like a student who copies a wrong answer into their notes: every later exercise built on that note goes wrong too."
+  },
+  {
+   "work": "Knowledge Vault",
+   "by": "Xin Luna Dong and colleagues at Google",
+   "year": 2014,
+   "url": "https://en.wikipedia.org/wiki/Knowledge_Vault",
+   "inner": "P(fact true) = fuse(extractor scores, prior from curated KB)\nstore (subject, relation, object, P),  e.g. P = 0.9",
+   "says": "NELL kept a growing list of beliefs; I attach a number to each one. I combine what many extractors read on the web with what curated knowledge bases already hold, and store every fact with a probability of being true instead of a plain yes. For me, verifying is estimating how sure to be from all sources together, so the store never forgets how much it trusts each line. It is like how we trust news: something three friends and the morning newspaper all say gets more belief than a rumour from one group chat."
+  },
+  {
+   "work": "FEVER: a large-scale dataset for Fact Extraction and VERification",
+   "by": "James Thorne, Andreas Vlachos, Christos Christodoulopoulos, Arpit Mittal",
+   "year": 2018,
+   "url": "https://arxiv.org/abs/1803.05355",
+   "inner": "claim c → evidence E = retrieve(c, Wikipedia)\nlabel(c, E) ∈ { SUPPORTS, REFUTES, NOT ENOUGH INFO }",
+   "says": "Knowledge Vault gives a confidence, but where should it come from? I make verification testable: first fetch the sentences that bear on a claim, then decide whether they support it, refute it, or are not enough. My third label matters most for a fact-hunter: sometimes the honest answer is that evidence is missing, and that fact should not be written down yet. It is like a cricket umpire with a third option: out, not out, or send it to the replay because the evidence is not clear yet."
+  },
+  {
+   "work": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+   "by": "Patrick Lewis and colleagues",
+   "year": 2020,
+   "url": "https://arxiv.org/abs/2005.11401",
+   "inner": "p(y | x) = Σ_z p(z | x) · p(y | x, z),   z ∈ top-k retrieved documents",
+   "says": "The three of you find, check and store; I am the one who uses the store. I showed a language model answers factual questions better when it fetches documents at answer time than when it leans only on facts frozen in its weights. But I trust whatever I fetch, so I need exactly what you built: a store whose facts were checked and carry a source before I read them. It is like a student allowed to open the textbook in an exam: the answers improve, but only if the textbook itself is correct."
+  }
+ ],
+ "ideas": "Find, verify, store and use have each been built, but mostly as separate pieces: NELL and Knowledge Vault hunt and store at scale, FEVER turns verification into retrieving evidence and judging it, and retrieval-augmented models consume stored facts at answer time. The recurring lesson is that every stored fact needs a confidence and a source, because errors that slip in get reused and multiply. A dedicated fact-hunting architecture would mainly be the loop that joins these pieces, so nothing is written down before it has been checked against evidence.",
+ "turn": "NELL, Knowledge Vault, FEVER and RAG turn to Divyansh: in his fact-hunter, what must a fact go through before it is allowed into the store?"
 }

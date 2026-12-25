@@ -6,7 +6,7 @@
    "year": 1949,
    "url": "https://en.wikipedia.org/wiki/Shannon%E2%80%93Weaver_model",
    "inner": "H = −Σ pᵢ·log₂ pᵢ   (bits per symbol)\nC = B·log₂(1 + S/N)\nlevel A: did the symbols arrive?  level B: was the meaning grasped?  level C: did it change behaviour?",
-   "says": "My mathematics counts symbols and nothing else: it tells you whether the bits got through, never whether they were understood. Weaver, writing beside me, split communication into three levels, technical, semantic and effectiveness, and admitted my theory covers only the first. So the note is right: a chat can deliver every byte and still lose meaning or trust, because those live on levels my equations never touch."
+   "says": "My mathematics counts symbols and nothing else: it tells you whether the bits got through, never whether they were understood. Weaver, writing beside me, split communication into three levels, technical, semantic and effectiveness, and admitted my theory covers only the first. So the note is right: a chat can deliver every byte and still lose meaning or trust, because those live on levels my equations never touch. It is like a postman who delivers every letter on time but cannot tell whether you could read the handwriting."
   },
   {
    "work": "Congestion Avoidance and Control",
@@ -14,7 +14,7 @@
    "year": 1988,
    "url": "https://en.wikipedia.org/wiki/Network_congestion",
    "inner": "on loss:  cwnd ← cwnd / 2         (back off)\non ack:   cwnd ← cwnd + 1/cwnd   (probe gently)\nafter each timeout: RTO ← 2·RTO",
-   "says": "Shannon speaks of a channel with a fixed capacity, but I watched a shared channel collapse in 1986 because its users kept resending whenever packets went missing. Every retransmission added load, more packets were lost, and throughput fell to a tiny fraction of what the links could carry. The cure was to make senders slow down when loss appears and speed up only cautiously, which is exactly the back-off this note proposes, and it worked for machines long before anyone tried it on people."
+   "says": "Shannon speaks of a channel with a fixed capacity, but I watched a shared channel collapse in 1986 because its users kept resending whenever packets went missing. Every retransmission added load, more packets were lost, and throughput fell to a tiny fraction of what the links could carry. The cure was to make senders slow down when loss appears and speed up only cautiously, which is exactly the back-off this note proposes, and it worked for machines long before anyone tried it on people. It is like a traffic jam made worse by everyone honking and edging forward: easing off is what clears the road."
   },
   {
    "work": "The Design of Everyday Things (gulfs of execution and evaluation)",
@@ -22,7 +22,7 @@
    "year": 1988,
    "url": "https://en.wikipedia.org/wiki/The_Design_of_Everyday_Things",
    "inner": "gulf of execution  = distance(what I want, what the interface lets me do)\ngulf of evaluation = distance(what happened, what the interface shows me)\ninvisible state ⇒ guess ⇒ repeat the action",
-   "says": "Jacobson's senders could at least detect a lost packet; human users often cannot even see whether their message left. When a system hides its state, people bridge the gulf of evaluation by guessing, and a common guess is to press send again. Clear feedback such as sent, delivered or reconnecting closes that gulf, so I would put the note's status cues at the centre, not treat them as decoration."
+   "says": "Jacobson's senders could at least detect a lost packet; human users often cannot even see whether their message left. When a system hides its state, people bridge the gulf of evaluation by guessing, and a common guess is to press send again. Clear feedback such as sent, delivered or reconnecting closes that gulf, so I would put the note's status cues at the centre, not treat them as decoration. It is like pressing the lift button again and again because no light came on to say it heard you."
   },
   {
    "work": "Grounding in communication",
@@ -30,7 +30,7 @@
    "year": 1991,
    "url": "https://en.wikipedia.org/wiki/Grounding_in_communication",
    "inner": "contribution = presentation + acceptance\ngrounded(m) ⇔ both believe m was understood well enough for current purposes\ncost(grounding) depends on the medium: copresence, audibility, simultaneity, revisability",
-   "says": "I agree with Norman and go one step further: a conversation is a joint project, and a message is only finished when both sides have signalled it was understood. Every medium makes those signals cheaper or dearer; strip out tone of voice, typing indicators or read receipts and grounding becomes expensive. That is why a missing cue can feel like a broken connection even when all of Shannon's bits arrived, and why people over-communicate to rebuild common ground."
+   "says": "I agree with Norman and go one step further: a conversation is a joint project, and a message is only finished when both sides have signalled it was understood. Every medium makes those signals cheaper or dearer; strip out tone of voice, typing indicators or read receipts and grounding becomes expensive. That is why a missing cue can feel like a broken connection even when all of Shannon's bits arrived, and why people over-communicate to rebuild common ground. It is like a phone call where the other side goes quiet: without a small mm-hmm you start asking whether they can hear you."
   }
  ],
  "ideas": "Together they split a failed conversation into layers: bits can arrive while meaning, grounding or trust fails. Networking learned in 1986 that well-meant retries turn small losses into collapse, and the cure was back-off guided by signals about the network's state. The human half is the same loop: people re-send because they cannot see what happened, so visible status cues act as congestion control for humans.",

@@ -6,7 +6,7 @@
    "year": 1969,
    "url": "https://en.wikipedia.org/wiki/Perceptrons_(book)",
    "inner": "XOR with one unit: output 1 ⇔ w₁x₁ + w₂x₂ ≥ b\n(0,0)→0: b > 0;  (1,0)→1: w₁ ≥ b;  (0,1)→1: w₂ ≥ b;  (1,1)→0: w₁ + w₂ < b\nbut w₁ + w₂ ≥ 2b > b. Contradiction.",
-   "says": "We proved that a single-layer perceptron cannot compute some simple functions, the best known being XOR, true when exactly one input is on. Four inequalities, and they cannot all hold, because no single straight cut separates the cases. That is the flat-hyperplane limit the student describes."
+   "says": "We proved that a single-layer perceptron cannot compute some simple functions, the best known being XOR, true when exactly one input is on. Four inequalities, and they cannot all hold, because no single straight cut separates the cases. That is the flat-hyperplane limit the student describes. It is like trying to separate the black and white squares of a two-by-two chessboard with one straight cut of a knife."
   },
   {
    "work": "Approximation by superpositions of a sigmoidal function",
@@ -14,7 +14,7 @@
    "year": 1989,
    "url": "https://en.wikipedia.org/wiki/Universal_approximation_theorem",
    "inner": "G(x) = Σⱼ αⱼ · σ(wⱼ·x + bⱼ)\nfor any continuous f on [0,1]ⁿ and any ε > 0, some G has |G(x) − f(x)| < ε everywhere",
-   "says": "Minsky and Papert, your limit is real for one layer, and I showed how far the fix goes. One hidden layer of sigmoid units, wide enough, can approximate any continuous function on a bounded region as closely as wanted. This is the result the student places around 1990; it appeared in 1989."
+   "says": "Minsky and Papert, your limit is real for one layer, and I showed how far the fix goes. One hidden layer of sigmoid units, wide enough, can approximate any continuous function on a bounded region as closely as wanted. This is the result the student places around 1990; it appeared in 1989. It is like building any hill shape you like out of enough small sandbags."
   },
   {
    "work": "Multilayer feedforward networks are universal approximators",
@@ -22,7 +22,7 @@
    "year": 1989,
    "url": "https://doi.org/10.1016/0893-6080(89)90020-8",
    "inner": "W₂(W₁x + b₁) + b₂ = (W₂W₁)x + (W₂b₁ + b₂)   — still one linear map\nW₂·σ(W₁x + b₁) + b₂, σ any squashing function ⇒ universal",
-   "says": "Cybenko, we proved the same for a broad class of squashing activations, so the sigmoid's exact shape is not the secret. Our first line is the student's collapse argument: two linear layers multiply into one. Put any squashing nonlinearity between them and the collapse is gone; it is the layered structure with a nonlinearity that gives the power."
+   "says": "Cybenko, we proved the same for a broad class of squashing activations, so the sigmoid's exact shape is not the secret. Our first line is the student's collapse argument: two linear layers multiply into one. Put any squashing nonlinearity between them and the collapse is gone; it is the layered structure with a nonlinearity that gives the power. It is like two photocopiers in a row that only resize: together they are just one resize, unless something in between bends the image."
   },
   {
    "work": "Multilayer feedforward networks with a nonpolynomial activation function can approximate any function",
@@ -30,7 +30,7 @@
    "year": 1993,
    "url": "https://doi.org/10.1016/S0893-6080(05)80131-5",
    "inner": "one hidden layer is universal ⇔ σ is not a polynomial\nσ(z) = z² ⇒ Σⱼ αⱼ(wⱼ·x + bⱼ)² is always a quadratic, never more",
-   "says": "Hornik and colleagues, we sharpened your condition to an exact one: a network is a universal approximator exactly when its activation is not a polynomial. So the student's word nonlinearity is nearly but not quite enough. Squaring is nonlinear, yet a layer of squares only ever produces a quadratic, while sigmoid, tanh and ReLU all escape that trap."
+   "says": "Hornik and colleagues, we sharpened your condition to an exact one: a network is a universal approximator exactly when its activation is not a polynomial. So the student's word nonlinearity is nearly but not quite enough. Squaring is nonlinear, yet a layer of squares only ever produces a quadratic, while sigmoid, tanh and ReLU all escape that trap. It is like a box of bricks that are all the same square shape: however many you stack, some rounded shapes stay out of reach until a differently shaped brick is allowed."
   }
  ],
  "ideas": "The conversation confirms the note's reasoning and its dates, with Cybenko's and Hornik's results both published in 1989. A single linear unit draws one flat boundary, stacked linear layers collapse into one linear map, and a nonlinear activation between layers removes the collapse. The precise condition is slightly stronger than nonlinearity: the activation must not be a polynomial, which is why sigmoid, tanh and ReLU all work.",

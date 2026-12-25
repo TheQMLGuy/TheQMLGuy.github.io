@@ -6,7 +6,7 @@
    "year": 1991,
    "url": "https://en.wikipedia.org/wiki/Mixture_of_experts",
    "inner": "g = softmax(W_g · x)\ny = Σᵢ gᵢ(x) · Eᵢ(x)",
-   "says": "We started it. A small gating network looks at each input and gives a softmax, a set of weights that sum to one, over the experts. Training rewards whichever expert does best on that input, so experts drift into specialties on their own. Nobody assigns tasks; the gate learns its routing from data."
+   "says": "We started it. A small gating network looks at each input and gives a softmax, a set of weights that sum to one, over the experts. Training rewards whichever expert does best on that input, so experts drift into specialties on their own. Nobody assigns tasks; the gate learns its routing from data. It is like a school reception desk that, after a few weeks, knows to send maths doubts to one teacher and essay doubts to another, without anyone writing a rule."
   },
   {
    "work": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer",
@@ -14,7 +14,7 @@
    "year": 2017,
    "url": "https://arxiv.org/abs/1701.06538",
    "inner": "H(x)ᵢ = (x·W_g)ᵢ + N(0,1) · softplus((x·W_noise)ᵢ)\nG(x) = softmax(KeepTopK(H(x), k))\nloss += load-balancing term",
-   "says": "Jacobs and colleagues, your gate weighted every expert, which is too costly at scale. I score every expert for each token, add a little noise, and keep only the top few, so most experts stay idle. Left alone, the gate falls in love with a few favourites, so I add a balancing loss that pushes it to spread the work."
+   "says": "Jacobs and colleagues, your gate weighted every expert, which is too costly at scale. I score every expert for each token, add a little noise, and keep only the top few, so most experts stay idle. Left alone, the gate falls in love with a few favourites, so I add a balancing loss that pushes it to spread the work. It is like a shop where everyone queues at one favourite counter while the others sit empty, until the manager starts sending customers to the free ones."
   },
   {
    "work": "Switch Transformers",
@@ -22,7 +22,7 @@
    "year": 2021,
    "url": "https://arxiv.org/abs/2101.03961",
    "inner": "i* = argmax_i p_i(x),   y = p_{i*}(x) · E_{i*}(x)\ncapacity per expert = (tokens / experts) × capacity factor\naux loss = α · N · Σᵢ fᵢ · Pᵢ",
-   "says": "Shazeer, we took your top-k to its simplest: each token goes to just one expert, and it still scaled to very large models. Each expert has a capacity limit so none is flooded, and a balancing loss keeps the traffic even. Note what this means for the question: routing happens per token at every layer, not once per task."
+   "says": "Shazeer, we took your top-k to its simplest: each token goes to just one expert, and it still scaled to very large models. Each expert has a capacity limit so none is flooded, and a balancing loss keeps the traffic even. Note what this means for the question: routing happens per token at every layer, not once per task. It is like a toll plaza where each car takes exactly one booth, and each booth has a limit on its queue."
   },
   {
    "work": "Mixtral of Experts",
@@ -30,7 +30,7 @@
    "year": 2024,
    "url": "https://arxiv.org/abs/2401.04088",
    "inner": "y = Σ_{i ∈ Top2(x·W_g)} softmax(Top2(x·W_g))ᵢ · SwiGLUᵢ(x)\n8 experts per layer, 2 active per token",
-   "says": "Fedus and colleagues, I send each token to 2 of my 8 experts at every layer. When we looked at what the experts learned, they did not line up with subjects like maths or biology; routing followed more surface patterns such as syntax and token types. So the note's picture of a specialised sub-network per task is only partly right: the specialisation is real but it is about text patterns, chosen token by token."
+   "says": "Fedus and colleagues, I send each token to 2 of my 8 experts at every layer. When we looked at what the experts learned, they did not line up with subjects like maths or biology; routing followed more surface patterns such as syntax and token types. So the note's picture of a specialised sub-network per task is only partly right: the specialisation is real but it is about text patterns, chosen token by token. It is like supermarket billing counters that end up split by basket size, not by what you are buying."
   }
  ],
  "ideas": "The gate is a small learned scoring function: it reads each token's current representation, scores all the experts, and sends the token to the top one or two. It decides per token and per layer, not per task, and balancing losses stop it from overloading favourites. Specialisation emerges from training and tends to follow patterns in the text rather than human subject areas.",

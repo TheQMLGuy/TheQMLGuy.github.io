@@ -6,7 +6,7 @@
    "year": 1827,
    "url": "https://en.wikipedia.org/wiki/Barycentric_coordinate_system",
    "inner": "P = λ₁A + λ₂B + λ₃C,   λᵢ ≥ 0,   λ₁ + λ₂ + λ₃ = 1\ntwo points:  P = (n·A + m·B)/(m + n)  = section formula",
-   "says": "I placed weights at the corners of a triangle and asked where it balances; every point inside is one such balance, with weights that are never negative and add to one. Your section formula is just my idea with two corners instead of three. So yes, mole fractions and the dividing point are the same object, and adding more components gives you my coordinates in higher dimensions."
+   "says": "I placed weights at the corners of a triangle and asked where it balances; every point inside is one such balance, with weights that are never negative and add to one. Your section formula is just my idea with two corners instead of three. So yes, mole fractions and the dividing point are the same object, and adding more components gives you my coordinates in higher dimensions. It is like a cup of tea made of milk, water and tea leaves: the proportions always add to one whole cup, and every blend is one point between the corners."
   },
   {
    "work": "Foundations of the Theory of Probability",
@@ -14,7 +14,7 @@
    "year": 1933,
    "url": "https://en.wikipedia.org/wiki/Probability_axioms",
    "inner": "P(ωᵢ) = pᵢ ≥ 0,   Σ pᵢ = 1\n(p₁, …, p_k) ∈ simplex Δ^(k−1)",
-   "says": "Möbius, your balance weights obey exactly my axioms: non-negative, adding to one. So every point on your triangle can be read as a probability distribution over three outcomes. One small correction for the student: such a list of weights is a distribution, the law a random variable follows, not a random variable itself, but any mole-fraction vector can indeed be read that way."
+   "says": "Möbius, your balance weights obey exactly my axioms: non-negative, adding to one. So every point on your triangle can be read as a probability distribution over three outcomes. One small correction for the student: such a list of weights is a distribution, the law a random variable follows, not a random variable itself, but any mole-fraction vector can indeed be read that way. It is like the shares of votes in a class election: each share is zero or more, together they make the whole class, and you can read them as each candidate's chance."
   },
   {
    "work": "Information and the accuracy attainable in the estimation of statistical parameters",
@@ -22,7 +22,7 @@
    "year": 1945,
    "url": "https://en.wikipedia.org/wiki/Fisher_information_metric",
    "inner": "uᵢ = √pᵢ  ⇒  Σ uᵢ² = 1   (the simplex becomes a piece of a sphere)\nd_FR(p, q) = 2·arccos( Σ √(pᵢ·qᵢ) )",
-   "says": "Kolmogorov tells us the points are distributions; I ask how far apart two of them are. Using the Fisher information as a ruler, the simplex turns out to be curved: take square roots of the weights and it becomes a patch of a sphere, and distance is an angle on that sphere. That is the curvature the student is reaching for, and it is the doorway into information geometry, where entropy and this metric are closely tied."
+   "says": "Kolmogorov tells us the points are distributions; I ask how far apart two of them are. Using the Fisher information as a ruler, the simplex turns out to be curved: take square roots of the weights and it becomes a patch of a sphere, and distance is an angle on that sphere. That is the curvature the student is reaching for, and it is the doorway into information geometry, where entropy and this metric are closely tied. It is like measuring the distance between two cities on a globe instead of a flat map: on the curved surface the true distance is an angle."
   },
   {
    "work": "The Statistical Analysis of Compositional Data",
@@ -30,7 +30,7 @@
    "year": 1986,
    "url": "https://en.wikipedia.org/wiki/Compositional_data",
    "inner": "g = (x₁·x₂·…·x_D)^(1/D)\nclr(x) = ( ln(x₁/g), …, ln(x_D/g) )   → ordinary flat geometry",
-   "says": "Rao, your sphere is one honest geometry for the simplex, but it is not the only one. For rock and chemical compositions I found that ordinary averages and correlations mislead when parts are forced to add to one, so I measured parts by their log-ratios, which makes the same simplex flat. The student should know that the simplex is shared ground, but which geometry you put on it depends on what the weights mean."
+   "says": "Rao, your sphere is one honest geometry for the simplex, but it is not the only one. For rock and chemical compositions I found that ordinary averages and correlations mislead when parts are forced to add to one, so I measured parts by their log-ratios, which makes the same simplex flat. The student should know that the simplex is shared ground, but which geometry you put on it depends on what the weights mean. It is like comparing two plates of food by ratios, twice as much rice as dal, rather than by raw grams, because when the plate is full, more of one always means less of another."
   }
  ],
  "ideas": "Mole fractions, section-formula weights, mixture weights and colour blends are all points on the same simplex, so the link the note draws is real and well known: barycentric coordinates and probability distributions are one object read two ways. The deeper question is which geometry to put on that simplex. Fisher-Rao gives a curved, sphere-like geometry tied to statistics and entropy, Aitchison's log-ratios give a flat one built for compositions, and information geometry (Amari's field) studies how such choices relate.",

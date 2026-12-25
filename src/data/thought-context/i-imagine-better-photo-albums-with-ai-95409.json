@@ -6,7 +6,7 @@
    "year": 1945,
    "url": "https://en.wikipedia.org/wiki/As_We_May_Think",
    "inner": "record = (photo, owner's note)\ntrail = record₁ → record₂ → record₃ …",
-   "says": "I imagined the memex, a desk that stores a person's records with their own notes attached and trails linking one record to the next. My point was that the owner's commentary should travel with the material. A photo carrying its own recorded backstory is a small, personal version of my desk."
+   "says": "I imagined the memex, a desk that stores a person's records with their own notes attached and trails linking one record to the next. My point was that the owner's commentary should travel with the material. A photo carrying its own recorded backstory is a small, personal version of my desk. It is like a family scrapbook where grandparents write a line under each photo, so the story stays with the picture."
   },
   {
    "work": "The life review",
@@ -14,21 +14,22 @@
    "year": 1963,
    "url": "https://en.wikipedia.org/wiki/Reminiscence_therapy",
    "inner": "P1: recalling and retelling one's past is a normal process, strongest later in life.\nP2: done well, it helps a person make sense of their life.\n∴ prompts that invite the telling, like photographs, have real value.",
-   "says": "Bush, your desk stores notes; I care about why people want to make them. Recalling and retelling one's past is normal and valuable, and the reminiscence work built on my idea often uses photographs to prompt recorded stories. That supports the student's instinct that the narration matters as much as the picture."
+   "says": "Bush, your desk stores notes; I care about why people want to make them. Recalling and retelling one's past is normal and valuable, and the reminiscence work built on my idea often uses photographs to prompt recorded stories. That supports the student's instinct that the narration matters as much as the picture. It is like grandparents opening the old album at a family gathering: the photos start the stories, and the stories are what everyone remembers."
   },
   {
    "work": "Audiophotography: Bringing Photos to Life with Sounds",
    "by": "David M. Frohlich",
    "year": 2004,
+   "url": "https://link.springer.com/978-1-4020-2209-8",
    "inner": "audiophoto = image + sound clip (spoken story, ambient sound or music)",
-   "says": "Butler, I tested something very close to the student's backstory button. I studied photos paired with recorded sound, including spoken stories about the picture, and people valued the recordings for bringing back the context and feeling behind the image. The voice, it turns out, carries what the picture cannot."
+   "says": "Butler, I tested something very close to the student's backstory button. I studied photos paired with recorded sound, including spoken stories about the picture, and people valued the recordings for bringing back the context and feeling behind the image. The voice, it turns out, carries what the picture cannot. It is like a voice note from a parent saved with a photo: years later, the voice brings back the day better than the picture does."
   },
   {
    "work": "MyLifeBits (and the book Total Recall)",
    "by": "Gordon Bell and Jim Gemmell",
    "url": "https://en.wikipedia.org/wiki/MyLifeBits",
    "inner": "cost(capture) → nearly 0\ncost(finding and making meaning) → dominant",
-   "says": "Frohlich, I went to the extreme and stored a whole life: photos, recordings, documents, all annotated. Capture turned out to be easy; finding things and turning the archive into something worth revisiting was the hard part. That is exactly the gap the student hands to AI, turning a parent's recorded feelings into a film, so his design puts the machine where the real difficulty lies."
+   "says": "Frohlich, I went to the extreme and stored a whole life: photos, recordings, documents, all annotated. Capture turned out to be easy; finding things and turning the archive into something worth revisiting was the hard part. That is exactly the gap the student hands to AI, turning a parent's recorded feelings into a film, so his design puts the machine where the real difficulty lies. It is like a phone with ten thousand photos: taking them is effortless, but finding the one you want, or making something worth watching, is the hard part."
   }
  ],
  "ideas": "The characters back both halves of the note. Research on narrated photos and reminiscence shows the owner's story is what makes a picture meaningful years later, and lifelogging shows the bottleneck in big personal archives is turning them into something worth revisiting. Keeping human narration at the core and using AI for the second step matches where earlier projects found both the value and the difficulty.",

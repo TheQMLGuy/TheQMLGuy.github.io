@@ -1,38 +1,38 @@
 {
-  "previous": [
-    {
-      "work": "Mindstorms: Children, Computers, and Powerful Ideas (constructionism)",
-      "by": "Seymour Papert",
-      "year": 1980,
-      "url": "https://en.wikipedia.org/wiki/Constructionism_(learning_theory)",
-      "inner": "P1: we learn deepest while building a thing that can be shown and shared\nP2: we keep building only what matters to us\n∴ build something that matters to you, real enough to show",
-      "says": "I argued that people learn best by building things that matter personally to them, especially things others can see, like a program or a sandcastle. So I back the note's order, with a twist: build for yourself first, but make it real enough to show, because showing it is part of the learning."
-    },
-    {
-      "work": "The Cathedral and the Bazaar",
-      "by": "Eric S. Raymond",
-      "year": 1997,
-      "url": "https://en.wikipedia.org/wiki/The_Cathedral_and_the_Bazaar",
-      "inner": "good_software = scratch(own_itch)\nthen: release early, release often, treat users as co-developers",
-      "says": "Papert talks of children; I talk of programmers, and I agree. Every good work of software starts by scratching a developer's personal itch. Then comes the part the note calls practising for others: release early, listen to users, and treat them as co-developers."
-    },
-    {
-      "work": "Democratizing Innovation",
-      "by": "Eric von Hippel",
-      "year": 2005,
-      "url": "https://en.wikipedia.org/wiki/Lead_user",
-      "inner": "lead user: needs it at time t, market offers it at t + Δ\nbuilt for self → later adopted by many",
-      "says": "Raymond saw it in software; I found it across industries. Many important products were first built by lead users for their own use, years before any company sold them. So building for yourself is not only the best teacher; it is often where things for everyone begin."
-    },
-    {
-      "work": "How to Get Startup Ideas",
-      "by": "Paul Graham",
-      "year": 2012,
-      "url": "http://www.paulgraham.com/startupideas.html",
-      "inner": "best idea = founders want it ∧ founders can build it ∧ few others see it is worth doing\nthen check: some users need it badly",
-      "says": "Von Hippel, I give founders the same advice: the best ideas are things the founders themselves want and can build, which few others see as worth doing, because then the need is known to be real. But your own want is a start, not proof; some other people must need it badly too. That second check is the separate skill of building for others, which the note rightly puts second, not nowhere."
-    }
-  ],
-  "ideas": "The view that self-directed building teaches the most and should come first is well supported: constructionism ties deep learning to personal meaning, open source starts from a personal itch, and innovation studies find many products began as tools built by their users. The same sources add limits: the thing should be real enough to show, and your own taste guides well only where others share the need, so building for people unlike yourself remains a separate, later skill.",
-  "turn": "Papert, Raymond, von Hippel and Graham turn to Divyansh: when is something built for himself ready to be built for others?"
+ "previous": [
+  {
+   "work": "Mindstorms: Children, Computers, and Powerful Ideas (constructionism)",
+   "by": "Seymour Papert",
+   "year": 1980,
+   "url": "https://en.wikipedia.org/wiki/Constructionism_(learning_theory)",
+   "inner": "P1: we learn deepest while building a thing that can be shown and shared\nP2: we keep building only what matters to us\n∴ build something that matters to you, real enough to show",
+   "says": "I argued that people learn best by building things that matter personally to them, especially things others can see, like a program or a sandcastle. So I back the note's order, with a twist: build for yourself first, but make it real enough to show, because showing it is part of the learning."
+  },
+  {
+   "work": "The Cathedral and the Bazaar",
+   "by": "Eric S. Raymond",
+   "year": 1997,
+   "url": "https://en.wikipedia.org/wiki/The_Cathedral_and_the_Bazaar",
+   "inner": "good_software = scratch(own_itch)\nthen: release early, release often, treat users as co-developers",
+   "says": "Papert talks of children; I talk of programmers, and I agree. Every good work of software starts by scratching a developer's personal itch. Then comes the part the note calls practising for others: release early, listen to users, and treat them as co-developers."
+  },
+  {
+   "work": "Democratizing Innovation",
+   "by": "Eric von Hippel",
+   "year": 2005,
+   "url": "https://en.wikipedia.org/wiki/Lead_user",
+   "inner": "lead user: needs it at time t, market offers it at t + Δ\nbuilt for self → later adopted by many",
+   "says": "Raymond saw it in software; I found it across industries. Many important products were first built by lead users for their own use, years before any company sold them. So building for yourself is not only the best teacher; it is often where things for everyone begin. It is like a home cook who makes a kitchen gadget for their own use long before any company sells one in shops."
+  },
+  {
+   "work": "How to Get Startup Ideas",
+   "by": "Paul Graham",
+   "year": 2012,
+   "url": "http://www.paulgraham.com/startupideas.html",
+   "inner": "best idea = founders want it ∧ founders can build it ∧ few others see it is worth doing\nthen check: some users need it badly",
+   "says": "Von Hippel, I give founders the same advice: the best ideas are things the founders themselves want and can build, which few others see as worth doing, because then the need is known to be real. But your own want is a start, not proof; some other people must need it badly too. That second check is the separate skill of building for others, which the note rightly puts second, not nowhere. It is like opening a tea stall: loving tea yourself is a good start, but you still need people on the street who want a cup."
+  }
+ ],
+ "ideas": "The view that self-directed building teaches the most and should come first is well supported: constructionism ties deep learning to personal meaning, open source starts from a personal itch, and innovation studies find many products began as tools built by their users. The same sources add limits: the thing should be real enough to show, and your own taste guides well only where others share the need, so building for people unlike yourself remains a separate, later skill.",
+ "turn": "Papert, Raymond, von Hippel and Graham turn to Divyansh: when is something built for himself ready to be built for others?"
 }

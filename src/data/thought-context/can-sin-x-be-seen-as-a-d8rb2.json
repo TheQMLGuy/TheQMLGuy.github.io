@@ -1,38 +1,38 @@
 {
-  "previous": [
-    {
-      "work": "Hyperbolic functions",
-      "by": "Vincenzo Riccati and Johann Heinrich Lambert",
-      "year": 1757,
-      "url": "https://en.wikipedia.org/wiki/Hyperbolic_functions",
-      "inner": "y'' − y = 0 ⇒ y = cosh t, y' = sinh t\ncosh²t − sinh²t = 1   (a hyperbola)",
-      "says": "Sine and cosine trace the circle; my cosh and sinh trace the hyperbola, and they solve y'' − y = 0. So in y'' + λy = 0 the sign of λ is already a switch: positive gives ovals in the (y, y') plane, zero gives straight lines, negative gives hyperbolas. One gentle correction: sine itself does not change, it only speeds up to sin(√λ·x); what stretches the circle into an ellipse is the quantity (y')² + λy², which stays fixed."
-    },
-    {
-      "work": "Jacobi elliptic functions (Fundamenta nova theoriae functionum ellipticarum)",
-      "by": "Carl Gustav Jacobi",
-      "year": 1829,
-      "url": "https://en.wikipedia.org/wiki/Jacobi_elliptic_functions",
-      "inner": "sn² + cn² = 1,   dn² + k²·sn² = 1\nk → 0: sn → sin, cn → cos;   k → 1: sn → tanh",
-      "says": "Riccati's switch jumps between circle and hyperbola; I give you a dial instead. My sn and cn obey the circle rule plus a second rule with a shape number k, and they solve nonlinear equations such as the pendulum swinging at large angles. Turn k to 0 and I become sine and cosine; turn it to 1 and I become hyperbolic functions. So the note's hunch is right: nonlinear equations are where a true gateway between conics lives."
-    },
-    {
-      "work": "Dixon elliptic functions",
-      "by": "Alfred Cardew Dixon",
-      "year": 1890,
-      "url": "https://en.wikipedia.org/wiki/Dixon_elliptic_functions",
-      "inner": "sm³ + cm³ = 1\n(the role sin² + cos² = 1 plays, for the curve x³ + y³ = 1)",
-      "says": "Jacobi bridges the conics; I step past them to a curve of degree three. My two functions play sine and cosine for x³ + y³ = 1 instead of x² + y² = 1. I am a finished example of what the note wants to hunt: a pair of functions that walks around a higher-degree curve."
-    },
-    {
-      "work": "Uniformization theorem",
-      "by": "Paul Koebe and Henri Poincaré",
-      "year": 1907,
-      "url": "https://en.wikipedia.org/wiki/Uniformization_theorem",
-      "inner": "genus 0 (every conic) → rational or trigonometric functions\ngenus 1 (e.g. x³ + y³ = 1) → elliptic functions\ngenus ≥ 2 → automorphic functions",
-      "says": "Each of you found one gateway; I say which kind exists for every curve. For a curve from a two-variable polynomial equation, count its genus, roughly its number of holes: genus 0, like every conic, is traced by rational or trigonometric functions; genus 1, like Dixon's cubic, by elliptic functions; higher genus needs more elaborate automorphic functions. The note's search already has a map, and the genus says where to look."
-    }
-  ],
-  "ideas": "In y'' + λy = 0 the solution is sin(√λ·x) for λ > 0, so sine only changes speed; the ellipse comes from the conserved quantity (y')² + λy², and the sign of λ moves between ellipse, line and hyperbola. The wider idea is real and well studied: trigonometric, hyperbolic, Jacobi and Dixon functions each parametrise a curve, nonlinear equations are where Jacobi's bridge between circle and hyperbola appears, and the uniformization theorem says exactly which family of functions each kind of curve needs.",
-  "turn": "Riccati, Jacobi, Dixon and the uniformization theorem turn to Divyansh: which curve does he want to find a gateway function for first?"
+ "previous": [
+  {
+   "work": "Hyperbolic functions",
+   "by": "Vincenzo Riccati and Johann Heinrich Lambert",
+   "year": 1757,
+   "url": "https://en.wikipedia.org/wiki/Hyperbolic_functions",
+   "inner": "y'' − y = 0 ⇒ y = cosh t, y' = sinh t\ncosh²t − sinh²t = 1   (a hyperbola)",
+   "says": "Sine and cosine trace the circle; my cosh and sinh trace the hyperbola, and they solve y'' − y = 0. So in y'' + λy = 0 the sign of λ is already a switch: positive gives ovals in the (y, y') plane, zero gives straight lines, negative gives hyperbolas. One gentle correction: sine itself does not change, it only speeds up to sin(√λ·x); what stretches the circle into an ellipse is the quantity (y')² + λy², which stays fixed. It is like a playground swing versus a ball rolling off a hilltop: one keeps coming back, the other runs away faster and faster, and the sign of λ decides which."
+  },
+  {
+   "work": "Jacobi elliptic functions (Fundamenta nova theoriae functionum ellipticarum)",
+   "by": "Carl Gustav Jacobi",
+   "year": 1829,
+   "url": "https://en.wikipedia.org/wiki/Jacobi_elliptic_functions",
+   "inner": "sn² + cn² = 1,   dn² + k²·sn² = 1\nk → 0: sn → sin, cn → cos;   k → 1: sn → tanh",
+   "says": "Riccati's switch jumps between circle and hyperbola; I give you a dial instead. My sn and cn obey the circle rule plus a second rule with a shape number k, and they solve nonlinear equations such as the pendulum swinging at large angles. Turn k to 0 and I become sine and cosine; turn it to 1 and I become hyperbolic functions. So the note's hunch is right: nonlinear equations are where a true gateway between conics lives. It is like a fan regulator rather than an on-off switch: turn the knob and the speed slides smoothly from one end to the other."
+  },
+  {
+   "work": "Dixon elliptic functions",
+   "by": "Alfred Cardew Dixon",
+   "year": 1890,
+   "url": "https://en.wikipedia.org/wiki/Dixon_elliptic_functions",
+   "inner": "sm³ + cm³ = 1\n(the role sin² + cos² = 1 plays, for the curve x³ + y³ = 1)",
+   "says": "Jacobi bridges the conics; I step past them to a curve of degree three. My two functions play sine and cosine for x³ + y³ = 1 instead of x² + y² = 1. I am a finished example of what the note wants to hunt: a pair of functions that walks around a higher-degree curve. It is like walking around a rounded triangular park instead of a circular one: I am the step-by-step directions for that new loop."
+  },
+  {
+   "work": "Uniformization theorem",
+   "by": "Paul Koebe and Henri Poincaré",
+   "year": 1907,
+   "url": "https://en.wikipedia.org/wiki/Uniformization_theorem",
+   "inner": "genus 0 (every conic) → rational or trigonometric functions\ngenus 1 (e.g. x³ + y³ = 1) → elliptic functions\ngenus ≥ 2 → automorphic functions",
+   "says": "Each of you found one gateway; I say which kind exists for every curve. For a curve from a two-variable polynomial equation, count its genus, roughly its number of holes: genus 0, like every conic, is traced by rational or trigonometric functions; genus 1, like Dixon's cubic, by elliptic functions; higher genus needs more elaborate automorphic functions. The note's search already has a map, and the genus says where to look. It is like sorting bakery items by their holes, a bun, a doughnut, a pretzel: the number of holes tells you which kind of wrapping fits."
+  }
+ ],
+ "ideas": "In y'' + λy = 0 the solution is sin(√λ·x) for λ > 0, so sine only changes speed; the ellipse comes from the conserved quantity (y')² + λy², and the sign of λ moves between ellipse, line and hyperbola. The wider idea is real and well studied: trigonometric, hyperbolic, Jacobi and Dixon functions each parametrise a curve, nonlinear equations are where Jacobi's bridge between circle and hyperbola appears, and the uniformization theorem says exactly which family of functions each kind of curve needs.",
+ "turn": "Riccati, Jacobi, Dixon and the uniformization theorem turn to Divyansh: which curve does he want to find a gateway function for first?"
 }

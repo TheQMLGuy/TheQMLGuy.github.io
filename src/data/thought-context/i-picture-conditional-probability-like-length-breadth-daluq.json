@@ -1,38 +1,38 @@
 {
-  "previous": [
-    {
-      "work": "Markov chains and stochastic matrices",
-      "by": "Andrey Markov",
-      "year": 1906,
-      "url": "https://en.wikipedia.org/wiki/Stochastic_matrix",
-      "inner": "p_next = p · M,   each row of M sums to 1\n[0.5 0.5] · [0.9 0.1; 0.2 0.8] = [0.55 0.45]",
-      "says": "Your width times length is my matrix at work. Each row of my matrix is the distribution of what comes next given where you are, so it is a conditional; multiply a distribution vector by it and you get a new distribution. Your marginals as vectors and conditionals as stochastic matrices is exactly how I worked."
-    },
-    {
-      "work": "The expression of a tensor or a polyadic as a sum of products (CP decomposition)",
-      "by": "Frank Lauren Hitchcock",
-      "year": 1927,
-      "url": "https://en.wikipedia.org/wiki/Tensor_rank_decomposition",
-      "inner": "T = Σ_{r=1}^{R} a_r ⊗ b_r ⊗ c_r\nrank(T) = the smallest such R",
-      "says": "Markov stays with two variables; your height adds a third, and then the joint is a three-way array, which is my territory. I write such an array as a sum of simple outer products, and the fewest terms needed is its rank. For you, low rank means the joint distribution is a short sum of product-shaped pieces, boxes whose sides are independent."
-    },
-    {
-      "work": "Probabilistic Reasoning in Intelligent Systems (Bayesian networks)",
-      "by": "Judea Pearl",
-      "year": 1988,
-      "url": "https://en.wikipedia.org/wiki/Bayesian_network",
-      "inner": "if C ⊥ A given B:\nP(A, B, C) = P(A) · P(B | A) · P(C | B)\nthree small tables instead of one full cube",
-      "says": "Hitchcock counts terms; I look at who depends on whom. When a variable is independent of another once a third is known, the big joint factors into small conditional tables linked in a graph. That is my answer to the note's closing question: a high-dimensional distribution becomes simple whenever conditional independence lets you multiply small tables instead of storing the whole cube."
-    },
-    {
-      "work": "Tensor Decompositions for Learning Latent Variable Models",
-      "by": "Animashree Anandkumar, Rong Ge, Daniel Hsu, Sham Kakade, Matus Telgarsky",
-      "year": 2014,
-      "url": "https://arxiv.org/abs/1210.7559",
-      "inner": "P(x₁, x₂, x₃) = Σ_h P(h) · P(x₁|h) ⊗ P(x₂|h) ⊗ P(x₃|h)\nrank ≤ number of hidden states",
-      "says": "Pearl and Hitchcock, you describe one thing from two sides. If three observed variables become independent once a hidden variable is known, the joint is exactly a sum of outer products, one per hidden state, so its rank is at most the number of hidden states. We showed the decomposition can be recovered efficiently, which turns the note's tensor picture into a way to discover hidden causes."
-    }
-  ],
-  "ideas": "The length-times-width picture is a faithful way to see P(A and B) = P(B) × P(A given B), and the linear-algebra extension is standard: marginals as vectors, conditionals as stochastic matrices, joints as multi-way arrays. The closing question has a precise answer: a joint distribution has a low-rank form when a hidden cause makes the variables independent once it is known, with rank at most the number of hidden states, and it has a compact factored form whenever conditional independence holds, as in Bayesian networks.",
-  "turn": "Markov, Hitchcock, Pearl and Anandkumar turn to Divyansh: in his length, breadth and height picture, what would a hidden cause look like?"
+ "previous": [
+  {
+   "work": "Markov chains and stochastic matrices",
+   "by": "Andrey Markov",
+   "year": 1906,
+   "url": "https://en.wikipedia.org/wiki/Stochastic_matrix",
+   "inner": "p_next = p · M,   each row of M sums to 1\n[0.5 0.5] · [0.9 0.1; 0.2 0.8] = [0.55 0.45]",
+   "says": "Your width times length is my matrix at work. Each row of my matrix is the distribution of what comes next given where you are, so it is a conditional; multiply a distribution vector by it and you get a new distribution. Your marginals as vectors and conditionals as stochastic matrices is exactly how I worked. It is like a weather chart that says, if today is sunny, here is the chance of rain tomorrow: each row is a forecast given today."
+  },
+  {
+   "work": "The expression of a tensor or a polyadic as a sum of products (CP decomposition)",
+   "by": "Frank Lauren Hitchcock",
+   "year": 1927,
+   "url": "https://en.wikipedia.org/wiki/Tensor_rank_decomposition",
+   "inner": "T = Σ_{r=1}^{R} a_r ⊗ b_r ⊗ c_r\nrank(T) = the smallest such R",
+   "says": "Markov stays with two variables; your height adds a third, and then the joint is a three-way array, which is my territory. I write such an array as a sum of simple outer products, and the fewest terms needed is its rank. For you, low rank means the joint distribution is a short sum of product-shaped pieces, boxes whose sides are independent. It is like describing a big Lego model as a few solid blocks put together: the fewer blocks you need, the simpler the model."
+  },
+  {
+   "work": "Probabilistic Reasoning in Intelligent Systems (Bayesian networks)",
+   "by": "Judea Pearl",
+   "year": 1988,
+   "url": "https://en.wikipedia.org/wiki/Bayesian_network",
+   "inner": "if C ⊥ A given B:\nP(A, B, C) = P(A) · P(B | A) · P(C | B)\nthree small tables instead of one full cube",
+   "says": "Hitchcock counts terms; I look at who depends on whom. When a variable is independent of another once a third is known, the big joint factors into small conditional tables linked in a graph. That is my answer to the note's closing question: a high-dimensional distribution becomes simple whenever conditional independence lets you multiply small tables instead of storing the whole cube. It is like a family where a child's height depends on the parents, and once you know the parents the grandparents add nothing: small tables replace one giant chart."
+  },
+  {
+   "work": "Tensor Decompositions for Learning Latent Variable Models",
+   "by": "Animashree Anandkumar, Rong Ge, Daniel Hsu, Sham Kakade, Matus Telgarsky",
+   "year": 2014,
+   "url": "https://arxiv.org/abs/1210.7559",
+   "inner": "P(x₁, x₂, x₃) = Σ_h P(h) · P(x₁|h) ⊗ P(x₂|h) ⊗ P(x₃|h)\nrank ≤ number of hidden states",
+   "says": "Pearl and Hitchcock, you describe one thing from two sides. If three observed variables become independent once a hidden variable is known, the joint is exactly a sum of outer products, one per hidden state, so its rank is at most the number of hidden states. We showed the decomposition can be recovered efficiently, which turns the note's tensor picture into a way to discover hidden causes. It is like guessing a city's neighbourhoods from household bills: once you know which area a family lives in, their grocery, clothes and fuel spending stop telling you about each other, and that pattern reveals the areas."
+  }
+ ],
+ "ideas": "The length-times-width picture is a faithful way to see P(A and B) = P(B) × P(A given B), and the linear-algebra extension is standard: marginals as vectors, conditionals as stochastic matrices, joints as multi-way arrays. The closing question has a precise answer: a joint distribution has a low-rank form when a hidden cause makes the variables independent once it is known, with rank at most the number of hidden states, and it has a compact factored form whenever conditional independence holds, as in Bayesian networks.",
+ "turn": "Markov, Hitchcock, Pearl and Anandkumar turn to Divyansh: in his length, breadth and height picture, what would a hidden cause look like?"
 }

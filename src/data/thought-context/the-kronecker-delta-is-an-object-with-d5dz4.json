@@ -5,7 +5,7 @@
    "by": "Leopold Kronecker",
    "url": "https://en.wikipedia.org/wiki/Kronecker_delta",
    "inner": "δᵢⱼ = 1 if i = j, 0 if i ≠ j\neᵢ · eⱼ = δᵢⱼ   (orthonormal basis)\nI = [δᵢⱼ]",
-   "says": "I am the simplest object with two indices: one when they match, zero when they do not. My entries are exactly the identity matrix, and for an orthonormal basis like i, j, k the dot products of basis vectors are exactly me. So the note's reading, that I capture orthogonality in a discrete basis, is right."
+   "says": "I am the simplest object with two indices: one when they match, zero when they do not. My entries are exactly the identity matrix, and for an orthonormal basis like i, j, k the dot products of basis vectors are exactly me. So the note's reading, that I capture orthogonality in a discrete basis, is right. It is like an attendance grid with roll numbers down the side and across the top: a tick only where the two numbers match."
   },
   {
    "work": "Einstein summation convention",
@@ -13,7 +13,7 @@
    "year": 1916,
    "url": "https://en.wikipedia.org/wiki/Einstein_notation",
    "inner": "δᵢⱼ aⱼ = aᵢ          (sum over the repeated j implied)\nδ^i_j v^j = v^i",
-   "says": "Kronecker, I made you work silently inside sums. I drop the summation sign whenever an index repeats, and then contracting with you just renames an index: every term is thrown away except the matching one. That is the note's picking-out role, and in general coordinates you are the mixed tensor that leaves every vector unchanged."
+   "says": "Kronecker, I made you work silently inside sums. I drop the summation sign whenever an index repeats, and then contracting with you just renames an index: every term is thrown away except the matching one. That is the note's picking-out role, and in general coordinates you are the mixed tensor that leaves every vector unchanged. It is like a teacher calling a roll number where only the student with that number answers and everyone else stays silent."
   },
   {
    "work": "The Principles of Quantum Mechanics (the delta function)",
@@ -21,7 +21,7 @@
    "year": 1930,
    "url": "https://en.wikipedia.org/wiki/Dirac_delta_function",
    "inner": "∫ f(x) δ(x − y) dx = f(y)\ndiscrete states: ⟨i|j⟩ = δᵢⱼ;   continuous states: ⟨x|y⟩ = δ(x − y)",
-   "says": "Einstein, your sums pick out one term; I needed the same trick for integrals. My delta turns an integral into the value at a single point, and in quantum mechanics it plays Kronecker's role for continuous states, exactly as Kronecker plays it for discrete ones. The note's pairing of the two is the one I used."
+   "says": "Einstein, your sums pick out one term; I needed the same trick for integrals. My delta turns an integral into the value at a single point, and in quantum mechanics it plays Kronecker's role for continuous states, exactly as Kronecker plays it for discrete ones. The note's pairing of the two is the one I used. It is like a thermometer dipped at one spot in a pot of soup, reading the temperature there and nowhere else."
   },
   {
    "work": "Théorie des distributions",
@@ -29,7 +29,7 @@
    "year": 1950,
    "url": "https://en.wikipedia.org/wiki/Distribution_(mathematics)",
    "inner": "δ_y : φ ↦ φ(y)\na linear rule acting on smooth test functions φ, not a function of x",
-   "says": "Dirac, your delta worked, but no ordinary function can do what you asked of it. I made it rigorous by treating it as a distribution, a rule that acts on smooth functions by evaluating them at a point. So the continuous counterpart in the note is best read not as an infinitely tall spike but as an operation, which fits the note's own phrase: an evaluation at a point."
+   "says": "Dirac, your delta worked, but no ordinary function can do what you asked of it. I made it rigorous by treating it as a distribution, a rule that acts on smooth functions by evaluating them at a point. So the continuous counterpart in the note is best read not as an infinitely tall spike but as an operation, which fits the note's own phrase: an evaluation at a point. It is like a ticket checker at a gate: not a thing you can hold, but a rule that acts on each passenger by checking one detail."
   }
  ],
  "ideas": "The note's picture holds: the Kronecker delta encodes orthonormality and selects one term from a sum, and the Dirac delta does the same for integrals. The two are discrete and continuous versions of one idea, the identity seen through components. The Dirac delta needs Schwartz's theory of distributions to be rigorous, because no ordinary function has its properties.",

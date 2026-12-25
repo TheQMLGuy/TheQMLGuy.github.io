@@ -6,7 +6,7 @@
    "year": null,
    "url": "https://en.wikipedia.org/wiki/Similarity_(geometry)",
    "inner": "S is a similarity  ⇔  |S(p) − S(q)| = r · |p − q| for all points p, q\n⇒  every angle is preserved",
-   "says": "Long before anyone wrote vectors, I knew that scaling every distance by the same factor keeps shape and every angle. The note's uniform k is one of my similarities: lengths change by |k|, angles stay put."
+   "says": "Long before anyone wrote vectors, I knew that scaling every distance by the same factor keeps shape and every angle. The note's uniform k is one of my similarities: lengths change by |k|, angles stay put. It is like zooming a photo on a phone: the faces grow but no angle in the picture changes."
   },
   {
    "work": "Gram–Schmidt process",
@@ -14,7 +14,7 @@
    "year": 1907,
    "url": "https://en.wikipedia.org/wiki/Gram%E2%80%93Schmidt_process",
    "inner": "u₂ = v₂ − (v₂ · e₁) e₁        (step 1: make orthogonal)\ne₂ = u₂ / ‖u₂‖                (step 2: make unit length)",
-   "says": "My process has two separate steps: first make the vectors orthogonal, then shrink or stretch each to length 1. The note has found that these steps are independent. Scaling by k undoes only my second step, so the vectors stay orthogonal and lose only their unit length, exactly as Euclid's similarity would predict."
+   "says": "My process has two separate steps: first make the vectors orthogonal, then shrink or stretch each to length 1. The note has found that these steps are independent. Scaling by k undoes only my second step, so the vectors stay orthogonal and lose only their unit length, exactly as Euclid's similarity would predict. It is like first squaring a table's legs and then cutting them to equal length: two separate jobs, and resizing the table undoes only the second."
   },
   {
    "work": "Orthogonal matrix",
@@ -22,7 +22,7 @@
    "year": null,
    "url": "https://en.wikipedia.org/wiki/Orthogonal_matrix",
    "inner": "QᵀQ = I\n(kQ)ᵀ(kQ) = k² I\n(QD)ᵀ(QD) = D²,  D = diag(d₁, …, dₙ)\nQ = I, D = diag(1, 2):  (1, 1) ↦ (1, 2),  angle to x-axis 45° → 63.4°",
-   "says": "The note's algebra is correct line by line. kQ keeps every angle but scales every length by |k|, and it counts as orthogonal in the strict sense only when |k| = 1. QD keeps the columns orthogonal with lengths |dᵢ|, but unlike Euclid's similarity it bends the angles between other vectors, as the little example shows: only the angles between the basis vectors themselves survive."
+   "says": "The note's algebra is correct line by line. kQ keeps every angle but scales every length by |k|, and it counts as orthogonal in the strict sense only when |k| = 1. QD keeps the columns orthogonal with lengths |dᵢ|, but unlike Euclid's similarity it bends the angles between other vectors, as the little example shows: only the angles between the basis vectors themselves survive. It is like stretching a photo only sideways: the grid lines stay at right angles, but a diagonal line in the picture tilts."
   }
  ],
  "ideas": "The note is correct throughout. Orthogonality is about directions and normalisation about lengths, so scaling by any non-zero constant keeps orthogonality and breaks unit length, and per-vector scaling keeps the columns orthogonal with QᵀQ becoming a diagonal matrix of squared lengths. Geometry adds the difference between the two: uniform scaling is a similarity that preserves every angle, while unequal scaling preserves only the angles between the basis vectors themselves.",

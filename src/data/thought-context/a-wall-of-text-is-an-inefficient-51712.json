@@ -6,7 +6,7 @@
    "year": 1956,
    "url": "https://en.wikipedia.org/wiki/The_Magical_Number_Seven,_Plus_or_Minus_Two",
    "inner": "working-memory span ≈ 7 ± 2 chunks\nmore items → regroup into fewer, bigger chunks",
-   "says": "I measured people, not machines. A person holds only a handful of items at once and copes by grouping them into chunks, which is why a list of clear points is easier for the human who writes the prompt and the human who reads the answer. But my finding is about human memory, so on its own it does not prove that a language model reads a wall of text worse."
+   "says": "I measured people, not machines. A person holds only a handful of items at once and copes by grouping them into chunks, which is why a list of clear points is easier for the human who writes the prompt and the human who reads the answer. But my finding is about human memory, so on its own it does not prove that a language model reads a wall of text worse. It is like a phone number: ten digits in a row are hard to hold, but split into three chunks they stick."
   },
   {
    "work": "Large Language Models Can Be Easily Distracted by Irrelevant Context",
@@ -14,7 +14,7 @@
    "year": 2023,
    "url": "https://arxiv.org/abs/2302.00093",
    "inner": "acc(problem) > acc(problem + one irrelevant sentence)\nmeasured on grade-school maths word problems",
-   "says": "Miller, we tested the machine side directly. We added a single irrelevant sentence to maths word problems and model accuracy dropped noticeably. So what hurts a model is clutter and a buried request, which a wall of text often carries, more than the missing bullet points themselves."
+   "says": "Miller, we tested the machine side directly. We added a single irrelevant sentence to maths word problems and model accuracy dropped noticeably. So what hurts a model is clutter and a buried request, which a wall of text often carries, more than the missing bullet points themselves. It is like a teacher's notice buried in a page of school news: what makes you miss it is the clutter around it, not the missing bullets."
   },
   {
    "work": "Lost in the Middle: How Language Models Use Long Contexts",
@@ -22,7 +22,7 @@
    "year": 2023,
    "url": "https://arxiv.org/abs/2307.03172",
    "inner": "accuracy vs position of the key fact:\nstart → high,  middle → lowest,  end → high   (a U-shape)",
-   "says": "I agree with Shi's team and add a second effect: position. Models used a fact best when it sat at the start or end of a long input and worst when it was buried in the middle. One unbroken block makes it easy for the actual request to sink into that weak middle zone."
+   "says": "I agree with Shi's team and add a second effect: position. Models used a fact best when it sat at the start or end of a long input and worst when it was buried in the middle. One unbroken block makes it easy for the actual request to sink into that weak middle zone. It is like a long forwarded message in a family group: the one line that actually asks something gets lost in the middle."
   },
   {
    "work": "Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design",
@@ -30,7 +30,7 @@
    "year": 2023,
    "url": "https://arxiv.org/abs/2310.11324",
    "inner": "same task, only format changes (separators, spacing, casing)\n⇒ accuracy spread up to 76 points;  best format differs per model",
-   "says": "Shi and Liu, you are both right that layout matters, and I measured how much: changing only separators, spacing or casing swung accuracy by huge amounts. But no single format won across models, so I have to correct the note kindly: bullet points are not reliably better than prose for every model and task. What reliably helps is a clear goal and no clutter."
+   "says": "Shi and Liu, you are both right that layout matters, and I measured how much: changing only separators, spacing or casing swung accuracy by huge amounts. But no single format won across models, so I have to correct the note kindly: bullet points are not reliably better than prose for every model and task. What reliably helps is a clear goal and no clutter. It is like customers in a market: one likes a neat price board, another a shopkeeper who just talks, and the only thing all of them need is to know what is being sold."
   }
  ],
  "ideas": "The conversation agrees that layout changes answers and that clutter and buried requests hurt accuracy. It does not show that bullet points always beat paragraphs: the gains come from stating the goal clearly, cutting irrelevant material and putting the key request where it is easy to find, at the start or the end. Structure is a good tool for those aims, and it also helps the person writing the prompt think in chunks.",

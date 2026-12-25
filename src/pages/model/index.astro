@@ -3,34 +3,36 @@ import Base from '../../layouts/Base.astro';
 import Glyph from '../../components/Glyph.astro';
 import HeroDoor from '../../components/HeroDoor.astro';
 import ModelDiagram from '../../components/ModelDiagram.astro';
-import { versions, fmtDate, versionSlug, essayFor } from '../../lib/model';
+import { versions, fmtDate, versionSlug, essayFor, summaryHtml } from '../../lib/model';
 import { url } from '../../lib/url';
 ---
 <Base title="Model of Reality · TheQMLGuy" description="Divyansh's model of reality, version by version, as it grows." active="trace">
   <section class="hero">
     <p class="label"><Glyph name="state" size={16} /> Model of Reality</p>
     <h1 class="display-l">A model that keeps growing.</h1>
-    <p class="lede">What I think lies under every subject, drawn as it stands and dated each time it changes. {versions.length} {versions.length === 1 ? 'version' : 'versions'} so far, newest first, each with its short version and then the full essay that explains it. One reading, top to bottom.</p>
+    <p class="lede">What I think lies under every subject, drawn as it stands and dated each time it changes. {versions.length} {versions.length === 1 ? 'version' : 'versions'} so far, newest first. Each version is one page: its short version, then the full essay that explains it. Turn the pages with the arrows or the tabs.</p>
     <HeroDoor verb="trace" tone="gilt" note="Every version stays." />
   </section>
 
-  <nav class="ver-jump" aria-label="Jump to a version">
-    <label class="ui-s" for="ver-select">Jump to</label>
-    <select id="ver-select">
-      {versions.map((v) => <option value={versionSlug(v)}>Version {v.version}: {v.title}</option>)}
-      <option value="evidence">Why every part needs an example</option>
-    </select>
+  <nav class="book-bar" aria-label="Versions">
+    <button type="button" class="flip prev" data-dir="-1" aria-label="Previous page">&larr;</button>
+    <div class="tabs" role="tablist">
+      {versions.map((v) => <button type="button" role="tab" class="tab" data-page={versionSlug(v)}>v{v.version}</button>)}
+      <button type="button" role="tab" class="tab" data-page="evidence">Why examples</button>
+    </div>
+    <button type="button" class="flip next" data-dir="1" aria-label="Next page">&rarr;</button>
   </nav>
 
+  <div class="book" id="book">
   {versions.map((v) => (
-    <section class="section model-version" id={versionSlug(v)}>
+    <section class="section model-version page" id={versionSlug(v)} data-page={versionSlug(v)}>
       <div class="section-head">
         <h2 class="heading-1">Version {v.version}: {v.title}</h2>
         <span class="ui-s numeral">{fmtDate(v.date)}</span>
       </div>
       <div class="model-row">
         <div class="model-text">
-          <p class="essay model-summary">{v.summary}</p>
+          <p class="essay model-summary" set:html={summaryHtml(v)} />
           <div class="ve-divider" role="separator"><span class="ui-s">The full essay</span></div>
           <article class="essay ve">{(() => { const { Content } = essayFor(v); return <Content />; })()}</article>
         </div>
@@ -39,7 +41,7 @@ import { url } from '../../lib/url';
     </section>
   ))}
 
-  <section class="section" id="evidence">
+  <section class="section page" id="evidence" data-page="evidence">
     <div class="section-head">
       <h2 class="heading-1">Why every part needs an example</h2>
     </div>
@@ -47,15 +49,35 @@ import { url } from '../../lib/url';
       <p>Every part of every version comes with an example, the rock, because of one rule: you can claim something only by producing an example of it. The rule comes from type theory. How type theory says it in its own language, with the rock written out as a full proof, and how it meets Wittgenstein's private language argument and category theory, is in a thought of its own: <a href={url('thoughts/rules-types-and-arrows/')}>Rules, types and arrows</a>.</p>
     </div>
   </section>
+  </div>
 </Base>
 
 <script>
-  const sel = document.getElementById('ver-select') as HTMLSelectElement | null;
-  if (sel) {
-    const sync = () => { const h = location.hash.slice(1); if ([...sel.options].some((o) => o.value === h)) sel.value = h; };
-    sync();
-    window.addEventListener('hashchange', sync);
-    sel.addEventListener('change', () => { location.hash = sel.value; });
+  const book = document.getElementById('book');
+  const pages = [...document.querySelectorAll<HTMLElement>('.book .page')];
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.book-bar .tab')];
+  if (book && pages.length) {
+    document.documentElement.classList.add('flip-on');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur = Math.max(0, pages.findIndex((p) => p.dataset.page === location.hash.slice(1)));
+    const show = (i: number, dir = 0) => {
+      i = (i + pages.length) % pages.length;
+      pages.forEach((p, k) => { p.hidden = k !== i; p.classList.remove('turn-fwd', 'turn-back'); });
+      tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); });
+      if (dir && !still) pages[i].classList.add(dir > 0 ? 'turn-fwd' : 'turn-back');
+      cur = i;
+      history.replaceState(null, '', '#' + pages[i].dataset.page);
+      const top = book.getBoundingClientRect().top + window.scrollY - 64;
+      if (dir && window.scrollY > top) window.scrollTo({ top, behavior: 'auto' });
+    };
+    show(cur);
+    document.querySelectorAll<HTMLButtonElement>('.book-bar .flip').forEach((b) => b.addEventListener('click', () => show(cur + Number(b.dataset.dir), Number(b.dataset.dir))));
+    tabs.forEach((t, k) => t.addEventListener('click', () => show(k, k >= cur ? 1 : -1)));
+    document.addEventListener('keydown', (e) => {
+      if ((e.target as HTMLElement).closest('input, textarea, select')) return;
+      if (e.key === 'ArrowRight') show(cur + 1, 1);
+      if (e.key === 'ArrowLeft') show(cur - 1, -1);
+    });
   }
 </script>
 
@@ -78,8 +100,17 @@ import { url } from '../../lib/url';
   .ve :global(li) { margin-bottom: var(--space-2); }
   .ve :global(.mine) { color: var(--gilt-ink); font-style: italic; border-left: 3px solid var(--edge); padding-left: var(--space-3); }
   @media (max-width: 980px) { .model-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); } .model-side { position: static; order: -1; max-height: none; overflow: visible; } .model-row :global(.model-fig) { max-width: 420px; } }
-  .ver-jump { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; background: var(--ground); border-bottom: 1px solid var(--edge); }
-  .ver-jump select { font: inherit; font-family: var(--font-sans); font-size: 15px; padding: 6px 10px; border: 1px solid var(--edge); border-radius: var(--radius-2); background: var(--ground-raised); color: var(--ink); max-width: 100%; }
-  .model-version, #evidence { scroll-margin-top: 72px; }
+  .book-bar { display: none; }
+  :global(.flip-on) .book-bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; background: var(--ground); border-bottom: 1px solid var(--edge); }
+  .book-bar .tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); flex: 1; }
+  .book-bar button { font: inherit; font-family: var(--font-sans); font-size: 15px; padding: 6px 12px; border: 1px solid var(--edge); border-radius: var(--radius-2); background: var(--ground-raised); color: var(--ink); cursor: pointer; }
+  .book-bar .tab[aria-selected="true"] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+  .book { perspective: 1600px; }
+  .book .page[hidden] { display: none !important; }
+  .page.turn-fwd { animation: turn-fwd 420ms ease-out; transform-origin: left center; }
+  .page.turn-back { animation: turn-back 420ms ease-out; transform-origin: right center; }
+  @keyframes turn-fwd { from { opacity: 0; transform: rotateY(-12deg) translateX(24px); } to { opacity: 1; transform: none; } }
+  @keyframes turn-back { from { opacity: 0; transform: rotateY(12deg) translateX(-24px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .page.turn-fwd, .page.turn-back { animation: none; } }
   .model-note { max-width: var(--measure-essay); color: var(--ink); }
 </style>

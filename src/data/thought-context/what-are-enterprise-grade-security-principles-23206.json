@@ -6,7 +6,7 @@
    "year": 1975,
    "url": "https://en.wikipedia.org/wiki/The_Protection_of_Information_in_Computer_Systems",
    "inner": "allow(req)  iff  explicitly_granted(req)      # fail-safe default: deny\ncheck every access, every time              # complete mediation\nprivilege(user) = minimum needed            # least privilege",
-   "says": "We wrote eight design principles that are still taught, among them least privilege, fail-safe defaults, complete mediation, keeping the mechanism simple, and separating privilege. They are the base of what enterprise-grade means. Working code asks whether something is possible; our principles ask who should be stopped, and by default the answer is everyone."
+   "says": "We wrote eight design principles that are still taught, among them least privilege, fail-safe defaults, complete mediation, keeping the mechanism simple, and separating privilege. They are the base of what enterprise-grade means. Working code asks whether something is possible; our principles ask who should be stopped, and by default the answer is everyone. It is like an office where each keycard opens only the rooms its owner needs, and every door stays locked unless a card opens it."
   },
   {
    "work": "OWASP Top 10",
@@ -14,7 +14,7 @@
    "year": 2003,
    "url": "https://owasp.org/www-project-top-ten/",
    "inner": "sql = \"SELECT * FROM users WHERE name='\" + user_input + \"'\"   # injection\nfix: db.execute(\"... WHERE name = ?\", [user_input])",
-   "says": "Saltzer and Schroeder give principles; I list the mistakes people actually make. Broken access control, injection and misconfiguration top my regularly updated list. I am the practical checklist for the note's gap, because most code that works but breaks under attack fails in one of my ten ways."
+   "says": "Saltzer and Schroeder give principles; I list the mistakes people actually make. Broken access control, injection and misconfiguration top my regularly updated list. I am the practical checklist for the note's gap, because most code that works but breaks under attack fails in one of my ten ways. It is like a list of the ten most common ways houses get burgled, so you check those doors and windows first."
   },
   {
    "work": "NIST SP 800-207, Zero Trust Architecture",
@@ -22,7 +22,7 @@
    "year": 2020,
    "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
    "inner": "for each request:\n  verify(identity) ∧ verify(device health) ∧ authorize(resource)\n  never: trust(network location)",
-   "says": "I extend Saltzer's complete mediation to the whole company. No user or device is trusted just for being inside the network; every request is checked for identity, device health and permission. I grew out of Google's BeyondCorp and I am now the standard enterprise model."
+   "says": "I extend Saltzer's complete mediation to the whole company. No user or device is trusted just for being inside the network; every request is checked for identity, device health and permission. I grew out of Google's BeyondCorp and I am now the standard enterprise model. It is like a hospital that checks your ID badge at every ward door, not just at the main gate."
   },
   {
    "work": "Building Secure and Reliable Systems",
@@ -30,7 +30,7 @@
    "year": 2020,
    "url": "https://sre.google/books/",
    "inner": "assume failure and breach\nlimit blast radius;  log everything;  rehearse recovery",
-   "says": "Zero trust assumes the attacker may already be in; I add that something will always break. I treat security and reliability as one discipline at scale: design for failure, limit the blast radius, keep systems understandable, plan recovery and log everything. That is the note's exact gap between working and resilient."
+   "says": "Zero trust assumes the attacker may already be in; I add that something will always break. I treat security and reliability as one discipline at scale: design for failure, limit the blast radius, keep systems understandable, plan recovery and log everything. That is the note's exact gap between working and resilient. It is like a house wired with a separate fuse for each room, so one fault cuts power to one room and not the whole house."
   }
  ],
  "ideas": "Previous work gives a layered answer: lasting design principles (least privilege, fail-safe defaults, simplicity), a list of the common real-world mistakes (OWASP), an architecture that assumes breach and checks every request (zero trust), and the view that security at scale means planning for failure and recovery. Moving from it works to it is resilient mostly means adding identity and access control, defence in depth, monitoring and incident response, and doing them consistently.",

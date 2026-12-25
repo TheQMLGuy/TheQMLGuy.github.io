@@ -1,38 +1,38 @@
 {
-  "previous": [
-    {
-      "work": "Nicomachean Ethics",
-      "by": "Aristotle",
-      "year": null,
-      "url": "https://en.wikipedia.org/wiki/Nicomachean_Ethics",
-      "inner": "P1: virtues are formed by doing the acts they later produce\nP2: we become brave by doing brave acts\n∴ practised confident action is how confidence is made",
-      "says": "We become just by doing just acts and brave by doing brave acts; character is formed by practice, before it feels natural. For me acting confident is not lying, it is training. I also say the acts become a virtue only when done from a settled character that takes pleasure in them, so early discomfort is simply what training feels like."
-    },
-    {
-      "work": "A Theory of Cognitive Dissonance",
-      "by": "Leon Festinger",
-      "year": 1957,
-      "url": "https://en.wikipedia.org/wiki/Cognitive_dissonance",
-      "inner": "action: I act confident;   belief: I am not confident\nclash ⇒ discomfort ⇒ change the action or change the belief",
-      "says": "Aristotle explains the making; I explain the wrongness. When an action and a belief clash, like acting confident while believing you are not, people feel real discomfort and are driven to reduce it, by dropping the act or by changing the belief. The feeling the note describes is that dissonance, and if the act continues, the belief is what tends to give way."
-    },
-    {
-      "work": "Self-perception theory",
-      "by": "Daryl Bem",
-      "year": 1972,
-      "url": "https://en.wikipedia.org/wiki/Self-perception_theory",
-      "inner": "observe(own behaviour) → infer(own attitude)\nmany confident acts ⇒ I must be a confident person",
-      "says": "Festinger, I offer a cooler mechanism. People often learn their own attitudes the way an outsider would, by watching what they do. Repeat confident actions and you start to conclude that you are a confident person, so the make-it half can happen without any inner struggle at all."
-    },
-    {
-      "work": "The Impostor Phenomenon in High Achieving Women",
-      "by": "Pauline Rose Clance, Suzanne Imes",
-      "year": 1978,
-      "url": "https://en.wikipedia.org/wiki/Impostor_syndrome",
-      "inner": "competence real ∧ feeling of fraud persists\n⇒ feeling of faking ≠ evidence of faking",
-      "says": "All three of you assume the feeling of faking tracks something. We studied capable, successful women who still felt like frauds and feared being found out. The feeling of faking can outlast real competence, so it is not a reliable sign that you are actually faking."
-    }
-  ],
-  "ideas": "Both sides of the puzzle have support. Behaviour shapes self-view, from Aristotle's virtue by practice to Bem's self-perception, so acting confident can build real confidence, while the gap between act and belief produces the dissonance that makes it feel wrong. Impostor research adds that the feeling often outlasts real competence. Together they suggest the discomfort is a normal side effect of changing, and that the distinction that matters is between practising a trait and claiming a skill one does not have.",
-  "turn": "Aristotle, Festinger, Bem, and Clance and Imes turn to Divyansh: is the wrong feeling a warning, or the sound of change happening?"
+ "previous": [
+  {
+   "work": "Nicomachean Ethics",
+   "by": "Aristotle",
+   "year": null,
+   "url": "https://en.wikipedia.org/wiki/Nicomachean_Ethics",
+   "inner": "P1: virtues are formed by doing the acts they later produce\nP2: we become brave by doing brave acts\n∴ practised confident action is how confidence is made",
+   "says": "We become just by doing just acts and brave by doing brave acts; character is formed by practice, before it feels natural. For me acting confident is not lying, it is training. I also say the acts become a virtue only when done from a settled character that takes pleasure in them, so early discomfort is simply what training feels like. It is like learning to drive: the first weeks feel clumsy and put on, and then one day it is simply how you drive."
+  },
+  {
+   "work": "A Theory of Cognitive Dissonance",
+   "by": "Leon Festinger",
+   "year": 1957,
+   "url": "https://en.wikipedia.org/wiki/Cognitive_dissonance",
+   "inner": "action: I act confident;   belief: I am not confident\nclash ⇒ discomfort ⇒ change the action or change the belief",
+   "says": "Aristotle explains the making; I explain the wrongness. When an action and a belief clash, like acting confident while believing you are not, people feel real discomfort and are driven to reduce it, by dropping the act or by changing the belief. The feeling the note describes is that dissonance, and if the act continues, the belief is what tends to give way. It is like new shoes that pinch: either you take them off or your feet adjust."
+  },
+  {
+   "work": "Self-perception theory",
+   "by": "Daryl Bem",
+   "year": 1972,
+   "url": "https://en.wikipedia.org/wiki/Self-perception_theory",
+   "inner": "observe(own behaviour) → infer(own attitude)\nmany confident acts ⇒ I must be a confident person",
+   "says": "Festinger, I offer a cooler mechanism. People often learn their own attitudes the way an outsider would, by watching what they do. Repeat confident actions and you start to conclude that you are a confident person, so the make-it half can happen without any inner struggle at all. It is like noticing that you always order tea and concluding that you must be a tea person."
+  },
+  {
+   "work": "The Impostor Phenomenon in High Achieving Women",
+   "by": "Pauline Rose Clance, Suzanne Imes",
+   "year": 1978,
+   "url": "https://en.wikipedia.org/wiki/Impostor_syndrome",
+   "inner": "competence real ∧ feeling of fraud persists\n⇒ feeling of faking ≠ evidence of faking",
+   "says": "All three of you assume the feeling of faking tracks something. We studied capable, successful women who still felt like frauds and feared being found out. The feeling of faking can outlast real competence, so it is not a reliable sign that you are actually faking. It is like a batter who has scored centuries for years yet still feels that each innings will expose them."
+  }
+ ],
+ "ideas": "Both sides of the puzzle have support. Behaviour shapes self-view, from Aristotle's virtue by practice to Bem's self-perception, so acting confident can build real confidence, while the gap between act and belief produces the dissonance that makes it feel wrong. Impostor research adds that the feeling often outlasts real competence. Together they suggest the discomfort is a normal side effect of changing, and that the distinction that matters is between practising a trait and claiming a skill one does not have.",
+ "turn": "Aristotle, Festinger, Bem, and Clance and Imes turn to Divyansh: is the wrong feeling a warning, or the sound of change happening?"
 }

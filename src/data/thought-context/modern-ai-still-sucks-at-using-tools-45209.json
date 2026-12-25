@@ -6,7 +6,7 @@
    "year": 2022,
    "url": "https://arxiv.org/abs/2106.15110",
    "inner": "training text ⊆ documents written before T_cutoff\nmodel's sense of now ≈ T_cutoff, never marked as such\nanswer(who holds office X?) = answer as of T_cutoff",
-   "says": "I start with why the student's complaint happens at all. A language model learns from a frozen snapshot of text with no built-in sense of when now is, so it answers time-sensitive questions as of its training data. Nothing in its training marks the present as different from the past, so it does not naturally think to check the clock."
+   "says": "I start with why the student's complaint happens at all. A language model learns from a frozen snapshot of text with no built-in sense of when now is, so it answers time-sensitive questions as of its training data. Nothing in its training marks the present as different from the past, so it does not naturally think to check the clock. It is like someone waking from a long sleep who tells you yesterday's news as today's, because nothing in the room shows that the date has changed."
   },
   {
    "work": "ReAct: Synergizing Reasoning and Acting in Language Models",
@@ -14,7 +14,7 @@
    "year": 2022,
    "url": "https://arxiv.org/abs/2210.03629",
    "inner": "Thought: this depends on today's date\nAction: get_time()\nObservation: <date>\nThought: now I can answer",
-   "says": "Dhingra, given that blind spot, I let the model interleave reasoning with actions such as searches, and that cuts made-up facts. My framing sharpens the student's point: calling a tool is the easy part. The hard part is the first Thought, noticing in the middle of reasoning that an outside check is needed at all."
+   "says": "Dhingra, given that blind spot, I let the model interleave reasoning with actions such as searches, and that cuts made-up facts. My framing sharpens the student's point: calling a tool is the easy part. The hard part is the first Thought, noticing in the middle of reasoning that an outside check is needed at all. It is like a student doing homework who must first notice that a word is unfamiliar before thinking to open the dictionary."
   },
   {
    "work": "Toolformer: Language Models Can Teach Themselves to Use Tools",
@@ -22,7 +22,7 @@
    "year": 2023,
    "url": "https://arxiv.org/abs/2302.04761",
    "inner": "keep API call c at position i  ⇔  loss(without c) − loss(with c and its result) ≥ τ\ntools: calculator, search, calendar (returns the current date), …",
-   "says": "Yao, I tried to teach that first Thought rather than hope for it. My model inserted calls to tools, including a calendar that returns today's date, and kept a call only where it made the following text easier to predict. It shows checking the date can be learned, but only where training teaches the model when a call pays off."
+   "says": "Yao, I tried to teach that first Thought rather than hope for it. My model inserted calls to tools, including a calendar that returns today's date, and kept a call only where it made the following text easier to predict. It shows checking the date can be learned, but only where training teaches the model when a call pays off. It is like a child who learns to glance at the wall clock only after being late a few times has taught them when it matters."
   },
   {
    "work": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
@@ -30,7 +30,7 @@
    "year": 2024,
    "url": "https://arxiv.org/abs/2406.12045",
    "inner": "pass^k = chance that all k tries at the same task succeed\nstrong models: pass^1 < 50%; pass^8 far lower",
-   "says": "Toolformer, your training helps in the lab; I measured agents in realistic customer-service tasks with tools and rules. Even strong models succeeded on fewer than half the tasks and grew much less reliable when the same task was repeated several times. That is measured support for the student's claim."
+   "says": "Toolformer, your training helps in the lab; I measured agents in realistic customer-service tasks with tools and rules. Even strong models succeeded on fewer than half the tasks and grew much less reliable when the same task was repeated several times. That is measured support for the student's claim. It is like a new call-centre worker who handles one call well but gives a different answer each time the same customer calls back."
   }
  ],
  "ideas": "The characters agree tool use remains unreliable and locate the weakness in judgement rather than mechanics: models can call tools once they decide to, but often fail to notice that a question depends on the present or on facts outside their training. Because training data has no notion of now, the fixes are to train the habit of checking, interleave reasoning with actions, or have the surrounding system supply facts like the current date up front.",

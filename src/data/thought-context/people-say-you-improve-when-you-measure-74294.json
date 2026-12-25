@@ -6,7 +6,7 @@
    "year": 1939,
    "url": "https://en.wikipedia.org/wiki/PDCA",
    "inner": "plan → do → check → act → plan → …\ncheck needs a running process to measure",
-   "says": "I laid out the cycle that Deming later made famous as plan, do, check, act: start a process, measure it, adjust, and go round again. The loop only turns if something is already running to check. So I agree with the student: the process has to exist before measurement can improve it."
+   "says": "I laid out the cycle that Deming later made famous as plan, do, check, act: start a process, measure it, adjust, and go round again. The loop only turns if something is already running to check. So I agree with the student: the process has to exist before measurement can improve it. It is like adjusting the salt in a curry: you can only taste and correct once the curry is on the stove."
   },
   {
    "work": "Systemantics (Gall's law)",
@@ -14,7 +14,7 @@
    "year": 1975,
    "url": "https://en.wikipedia.org/wiki/John_Gall_(author)",
    "inner": "complex system that works ⇐ grew from a simple system that worked\ncomplex system designed from scratch ⇒ never works; cannot be patched to work",
-   "says": "Shewhart assumes a process exists; I say what kind should exist first. A complex system that works has always grown from a simple one that worked, and one designed complete from scratch does not work. That is the student's warning against waiting for the perfect system, stated as a law."
+   "says": "Shewhart assumes a process exists; I say what kind should exist first. A complex system that works has always grown from a simple one that worked, and one designed complete from scratch does not work. That is the student's warning against waiting for the perfect system, stated as a law. It is like a child who learns to walk before running; nobody starts with a marathon."
   },
   {
    "work": "Goodhart's law",
@@ -22,7 +22,7 @@
    "year": 1975,
    "url": "https://en.wikipedia.org/wiki/Goodhart%27s_law",
    "inner": "measure M tracks goal G\nmake M the target  ⇒  people optimise M directly  ⇒  link between M and G weakens",
-   "says": "Shewhart and Gall, I accept your loops, but I add a warning. Once a measure becomes a target, people learn to push the number rather than the thing it stood for. So a system that improves by measuring must also keep checking that its measures still track the real goal, or it will improve the wrong thing."
+   "says": "Shewhart and Gall, I accept your loops, but I add a warning. Once a measure becomes a target, people learn to push the number rather than the thing it stood for. So a system that improves by measuring must also keep checking that its measures still track the real goal, or it will improve the wrong thing. It is like a student who memorises past papers to raise the mark without understanding the subject."
   },
   {
    "work": "The Lean Startup",
@@ -30,7 +30,7 @@
    "year": 2011,
    "url": "https://en.wikipedia.org/wiki/Lean_startup",
    "inner": "build (minimum viable product) → measure → learn → build …\nprefer actionable metrics over vanity metrics",
-   "says": "I carried Shewhart's loop into business and Gall's law into product design: ship the smallest thing that works, measure how people use it, learn, repeat. And to Goodhart's point, I warned against vanity numbers that look good but guide nothing. The student's line, that the system must exist before it is perfect, is the core of my book."
+   "says": "I carried Shewhart's loop into business and Gall's law into product design: ship the smallest thing that works, measure how people use it, learn, repeat. And to Goodhart's point, I warned against vanity numbers that look good but guide nothing. The student's line, that the system must exist before it is perfect, is the core of my book. It is like a home baker who sells a few cakes to the neighbours and changes the recipe from their reactions before opening a shop."
   }
  ],
  "ideas": "Quality control, systems thinking and startup practice converge on the note's claim: improvement loops need something running to measure, and working systems grow from simple working ones rather than perfect designs. Goodhart's law adds the needed caution that the measures themselves must be revisited, or the system learns to improve the number instead of the thing.",

@@ -6,7 +6,7 @@
    "year": 1814,
    "url": "https://en.wikipedia.org/wiki/Laplace%27s_demon",
    "inner": "state now (all positions, all forces) + laws  ⇒  state at any time\nprobability = measure of our ignorance, not of nature",
-   "says": "Imagine an intellect that knew every position and every force: for it nothing would be uncertain, past or future. So for me probability measures our ignorance, not chance in nature. The student's coin flip and lava lamp fit me perfectly: physics all the way down, random only to us."
+   "says": "Imagine an intellect that knew every position and every force: for it nothing would be uncertain, past or future. So for me probability measures our ignorance, not chance in nature. The student's coin flip and lava lamp fit me perfectly: physics all the way down, random only to us. It is like a dice throw that only looks random because nobody watched the hand and the table closely enough."
   },
   {
    "work": "Bell's theorem (On the Einstein Podolsky Rosen paradox)",
@@ -14,7 +14,7 @@
    "year": 1964,
    "url": "https://en.wikipedia.org/wiki/Bell%27s_theorem",
    "inner": "local hidden variables  ⇒  |S| ≤ 2   (CHSH form)\nquantum prediction:  |S| up to 2√2 ≈ 2.83;   experiments agree with quantum",
-   "says": "Laplace, your demon cannot work in the way you pictured for quantum events. I showed that no theory in which outcomes are fixed by hidden local details can match the predictions of quantum mechanics, and experiments since have sided with quantum mechanics. So quantum randomness is not simply ignorance of local hidden facts, though interpretations that are deterministic but non-local, such as Bohm's, remain open."
+   "says": "Laplace, your demon cannot work in the way you pictured for quantum events. I showed that no theory in which outcomes are fixed by hidden local details can match the predictions of quantum mechanics, and experiments since have sided with quantum mechanics. So quantum randomness is not simply ignorance of local hidden facts, though interpretations that are deterministic but non-local, such as Bohm's, remain open. It is like two sealed envelopes opened in two cities that agree in ways no pair of letters written in advance could manage."
   },
   {
    "work": "Three approaches to the quantitative definition of information",
@@ -22,12 +22,13 @@
    "year": 1965,
    "url": "https://en.wikipedia.org/wiki/Kolmogorov_complexity",
    "inner": "x random  ⇔  K(x) ≥ |x| − c   (no much shorter program prints x)\nprograms shorter than n − c bits: fewer than 2^(n−c)  ⇒  fraction of n-bit strings compressible by c bits < 2^(−c)",
-   "says": "Laplace and Bell argue about where randomness comes from; I define it in the object itself. A sequence is random if no program much shorter than it can produce it, and simple counting shows almost every long sequence is like that. That gives the student's feeling an exact sense: patterned, compressible sequences are a tiny fenced-off minority, and disorder is the default."
+   "says": "Laplace and Bell argue about where randomness comes from; I define it in the object itself. A sequence is random if no program much shorter than it can produce it, and simple counting shows almost every long sequence is like that. That gives the student's feeling an exact sense: patterned, compressible sequences are a tiny fenced-off minority, and disorder is the default. It is like phone numbers: 99999 99999 is easy to say in a few words, while most numbers can only be read out digit by digit."
   },
   {
    "work": "Dynamical Bias in the Coin Toss",
    "by": "Persi Diaconis, Susan Holmes and Richard Montgomery",
    "year": 2007,
+   "url": "https://doi.org/10.1137/S0036144504446436",
    "inner": "P(lands on the side it started) ≈ 0.51\nmechanical flipper with fixed initial conditions → same side every time",
    "says": "Kolmogorov speaks of sequences; we went back to the student's coin. Modelling the physics of a real flip, we found a coin lands on its starting side about 51% of the time, and a machine can make it land the same way every time. That confirms Laplace for coins: a flip is physics, and its randomness lives in our imprecise thumbs."
   }

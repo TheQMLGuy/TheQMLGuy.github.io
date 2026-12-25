@@ -6,7 +6,7 @@
    "year": 1948,
    "url": "https://en.wikipedia.org/wiki/Entropy_(information_theory)",
    "inner": "average bits per message ≥ H(X)\nwith knowledge Y shared by both sides:  ≥ H(X | Y) ≤ H(X)\nchannel rate ≤ C = max I(X; Y)",
-   "says": "The most efficient code spends bits only on what the receiver cannot already predict, and every channel has a top speed it cannot exceed. So for two AIs there is no single best form: efficiency depends on how much they already share. The more shared, the less must be sent."
+   "says": "The most efficient code spends bits only on what the receiver cannot already predict, and every channel has a top speed it cannot exceed. So for two AIs there is no single best form: efficiency depends on how much they already share. The more shared, the less must be sent. It is like two old friends who can tell a whole story with one word, because they already share the rest."
   },
   {
    "work": "Convention",
@@ -14,7 +14,7 @@
    "year": 1969,
    "url": "https://en.wikipedia.org/wiki/Signaling_game",
    "inner": "states s, signals m, acts a\nsender σ(s) = m,  receiver ρ(m) = a\nconvention: ρ(σ(s)) = the right act for every s, and neither side gains by deviating",
-   "says": "Shannon tells you how short a message can be once a code exists; I explain how a code can exist at all. A sender and receiver with shared interests can settle on meanings with no prior language, simply because sticking to them pays. Two AIs need not inherit English; they can learn a convention of their own."
+   "says": "Shannon tells you how short a message can be once a code exists; I explain how a code can exist at all. A sender and receiver with shared interests can settle on meanings with no prior language, simply because sticking to them pays. Two AIs need not inherit English; they can learn a convention of their own. It is like two batters at the crease who come to treat a nod as run without ever discussing it, simply because it worked once."
   },
   {
    "work": "Learning to communicate with deep multi-agent reinforcement learning",
@@ -22,7 +22,7 @@
    "year": 2016,
    "url": "https://arxiv.org/abs/1605.06676",
    "inner": "agents share one reward\nmessage m learned end to end;  gradients pass through the channel during training",
-   "says": "We watched Lewis's conventions form in neural agents. Given a shared task, our agents invented their own message codes, often far more compact than human language. The catch for the note: those codes worked for the agents and were hard for people to read."
+   "says": "We watched Lewis's conventions form in neural agents. Given a shared task, our agents invented their own message codes, often far more compact than human language. The catch for the note: those codes worked for the agents and were hard for people to read. It is like siblings with a private shorthand that works perfectly between them and baffles everyone else at the dinner table."
   },
   {
    "work": "Let Models Speak Ciphers: multiagent debate through embeddings",
@@ -30,7 +30,7 @@
    "year": 2023,
    "url": "https://arxiv.org/abs/2310.06272",
    "inner": "word message:    pick one token w = argmax p(w)\ncipher message:  send Σ_w p(w) · embedding(w)",
-   "says": "We go further than Foerster's agents: we let language models skip words altogether and exchange the probability-weighted embeddings behind them. Picking one word throws away the model's uncertainty; our message keeps it, and debates between models improved. Shannon would recognise what we did, sending more of what the receiver could not have guessed, at the cost that humans can no longer read along."
+   "says": "We go further than Foerster's agents: we let language models skip words altogether and exchange the probability-weighted embeddings behind them. Picking one word throws away the model's uncertainty; our message keeps it, and debates between models improved. Shannon would recognise what we did, sending more of what the receiver could not have guessed, at the cost that humans can no longer read along. It is like sending a voice note instead of a text: tone and hesitation come along, but nobody else can skim it."
   }
  ],
  "ideas": "There is no single optimal form: Shannon's theory says the best code depends on the task and on what both sides already know, so the ideal is to send only the surprising part relative to shared knowledge. Research shows AIs can invent compact codes or exchange internal vectors instead of words, both more efficient than English. The trade-off is that the more efficient the code, the harder it is for humans to inspect, which matters for safety and debugging.",

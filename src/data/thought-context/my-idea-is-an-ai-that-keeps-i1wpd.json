@@ -6,7 +6,7 @@
    "year": 1966,
    "url": "https://en.wikipedia.org/wiki/Cache_replacement_policies",
    "inner": "on a miss with a full cache: evict the item whose next use is farthest in the future\nthis policy is optimal but needs the future request sequence\nhit rate ≤ quality of the prediction",
-   "says": "I proved that the best possible cache keeps whatever will be needed soonest, which requires knowing the future. Real caches can only approximate that by predicting. So the note's plan stands or falls on one thing: how well the AI can predict what Divyansh will ask."
+   "says": "I proved that the best possible cache keeps whatever will be needed soonest, which requires knowing the future. Real caches can only approximate that by predicting. So the note's plan stands or falls on one thing: how well the AI can predict what Divyansh will ask. It is like packing a school bag with exactly the books tomorrow's timetable needs; without the timetable you can only guess."
   },
   {
    "work": "Memo Functions and Machine Learning",
@@ -14,7 +14,7 @@
    "year": 1968,
    "url": "https://en.wikipedia.org/wiki/Memoization",
    "inner": "memo f(x):\n    if x in table: return table[x]\n    table[x] = f(x); return table[x]",
-   "says": "Bélády speaks about what to keep; I gave the habit of keeping. Memoization stores the result of a computation and reuses it when the same input comes back. The note stretches my idea in two ways: answers are prepared before the question is ever asked, and reuse is allowed for questions that are only similar."
+   "says": "Bélády speaks about what to keep; I gave the habit of keeping. Memoization stores the result of a computation and reuses it when the same input comes back. The note stretches my idea in two ways: answers are prepared before the question is ever asked, and reuse is allowed for questions that are only similar. It is like writing the answer to a hard sum in the margin, so the next time the same sum comes up you just read it off."
   },
   {
    "work": "GPTCache: An Open-Source Semantic Cache for LLM Applications",
@@ -22,7 +22,7 @@
    "year": 2023,
    "url": "https://aclanthology.org/2023.nlposs-1.24/",
    "inner": "e = embed(query)\nbest = the stored query with the highest cos(e, e_k)\nif cos(e, e_best) ≥ τ and the check passes: return answer_best, else call the model",
-   "says": "We built the similar-question version of Michie's memo table for language models: store past answers, embed each new question, and serve a stored answer when the meanings are close enough. It shows the note's check-the-cache-first step is practical. It also shows the main risk: a near-match can return an answer to a subtly different question, so the quality check the note describes matters."
+   "says": "We built the similar-question version of Michie's memo table for language models: store past answers, embed each new question, and serve a stored answer when the meanings are close enough. It shows the note's check-the-cache-first step is practical. It also shows the main risk: a near-match can return an answer to a subtly different question, so the quality check the note describes matters. It is like a waiter who hears an order that sounds familiar and brings yesterday's dish: quick, but sometimes the wrong dish."
   },
   {
    "work": "Sleep-time Compute: Beyond Inference Scaling at Test-time",
@@ -30,7 +30,7 @@
    "year": 2025,
    "url": "https://arxiv.org/abs/2504.13171",
    "inner": "idle time:  c′ = think(context c)   (anticipated inferences)\nquery time: answer(q, c′) uses fewer tokens than answer(q, c)\nsavings grow as q becomes more predictable from c",
-   "says": "We add the round-the-clock part that GPTCache lacks: let the model think about a known context during idle time, anticipating likely questions, so later answers need less computation. It cut test-time compute substantially, with the biggest gains when questions were predictable from the context. That is Bélády's lesson again: anticipation pays exactly as much as the prediction is good."
+   "says": "We add the round-the-clock part that GPTCache lacks: let the model think about a known context during idle time, anticipating likely questions, so later answers need less computation. It cut test-time compute substantially, with the biggest gains when questions were predictable from the context. That is Bélády's lesson again: anticipation pays exactly as much as the prediction is good. It is like a cook who chops vegetables in the quiet afternoon because the dinner orders are easy to guess."
   }
  ],
  "ideas": "Caching theory says a cache is only as good as its prediction of future requests, and memoization shows the payoff when predictions hit. Semantic caches for language models already reuse answers by similarity, and recent work on idle-time thinking confirms that anticipating questions saves effort when they are predictable. The open costs are computation spent on questions never asked and stale or near-miss answers, so the check before serving matters most.",

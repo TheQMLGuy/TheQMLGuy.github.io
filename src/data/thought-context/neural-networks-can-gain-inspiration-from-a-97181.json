@@ -6,7 +6,7 @@
    "year": 1943,
    "url": "https://en.wikipedia.org/wiki/Artificial_neuron",
    "inner": "y = 1 if Σ wᵢ·xᵢ ≥ θ else 0\nAND: w = (1, 1), θ = 2     OR: w = (1, 1), θ = 1",
-   "says": "Neural networks began as a borrowing. We took the neuron from physiology and treated it as a logic unit that fires when enough inputs are on, and showed that networks of such units can compute logical statements. So the note is in good company: the field itself was born from joining two subjects."
+   "says": "Neural networks began as a borrowing. We took the neuron from physiology and treated it as a logic unit that fires when enough inputs are on, and showed that networks of such units can compute logical statements. So the note is in good company: the field itself was born from joining two subjects. It is like a doorbell wired to ring only when enough of its buttons are pressed at once."
   },
   {
    "work": "Neural networks and physical systems with emergent collective computational abilities",
@@ -14,7 +14,7 @@
    "year": 1982,
    "url": "https://doi.org/10.1073/pnas.79.8.2554",
    "inner": "E = −½·Σᵢⱼ wᵢⱼ·sᵢ·sⱼ\nsᵢ ← sign(Σⱼ wᵢⱼ·sⱼ)  ⇒  E never rises\nmemories = valleys of E",
-   "says": "McCulloch and Pitts borrowed from biology; I borrowed from the physics of magnetic materials. I gave the network an energy that never rises as it updates, so stored memories sit at the bottoms of valleys and a partial cue rolls down to the whole memory. It was a physics idea that produced a working model, not just a metaphor."
+   "says": "McCulloch and Pitts borrowed from biology; I borrowed from the physics of magnetic materials. I gave the network an energy that never rises as it updates, so stored memories sit at the bottoms of valleys and a partial cue rolls down to the whole memory. It was a physics idea that produced a working model, not just a metaphor. It is like hearing the first two notes of a familiar song and the whole tune rolling back into your head."
   },
   {
    "work": "Structure-mapping: A theoretical framework for analogy",
@@ -22,7 +22,7 @@
    "year": 1983,
    "url": "https://en.wikipedia.org/wiki/Structure-mapping_theory",
    "inner": "base → target\nkeep relations: revolves-around(planet, sun), attracts(sun, planet)\ndrop attributes: hot(sun), yellow(sun)\n⇒ atom ≈ solar system",
-   "says": "McCulloch, Pitts and Hopfield show that borrowing works; I explain when it does. A good analogy carries over a system of relations, not surface features: the atom is like the solar system because of what revolves around what, not because anything is hot or yellow. So the note's how is: look for fields whose relationships, such as flows, constraints and feedback, match those inside a network."
+   "says": "McCulloch, Pitts and Hopfield show that borrowing works; I explain when it does. A good analogy carries over a system of relations, not surface features: the atom is like the solar system because of what revolves around what, not because anything is hot or yellow. So the note's how is: look for fields whose relationships, such as flows, constraints and feedback, match those inside a network. It is like learning to ride a scooter after a bicycle: what carries over is balance and steering, not the colour of the frame."
   },
   {
    "work": "Deep Unsupervised Learning using Nonequilibrium Thermodynamics",
@@ -30,7 +30,7 @@
    "year": 2015,
    "url": "https://arxiv.org/abs/1503.03585",
    "inner": "forward:  x₀ → x₁ → … → x_T   (add a little noise each step)\nlearn reverse:  p(x_{t−1} | x_t)\ngenerate:  noise → … → x₀",
-   "says": "Gentner's rule fits my story. We took the idea of slowly destroying structure by diffusion from nonequilibrium thermodynamics and learned to run the process backwards, turning noise into data. That became the basis of diffusion models, so borrowing from other fields still produces major advances."
+   "says": "Gentner's rule fits my story. We took the idea of slowly destroying structure by diffusion from nonequilibrium thermodynamics and learned to run the process backwards, turning noise into data. That became the basis of diffusion models, so borrowing from other fields still produces major advances. It is like watching a drop of ink spread through a glass of water and learning to play that video backwards."
   }
  ],
  "ideas": "Neural networks have repeatedly gained from other fields: neuroscience and logic at the start, statistical physics for memory and energy-based models, thermodynamics for diffusion models, with evolution, economics and control theory also lending ideas. Research on analogy suggests the useful borrowings share deep structure, the same pattern of relationships, rather than surface resemblance. A practical approach is to find a field whose core equations or constraints match a problem in learning, then test whether its tools actually improve a model.",

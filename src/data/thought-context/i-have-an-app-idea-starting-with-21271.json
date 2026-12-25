@@ -6,7 +6,7 @@
    "year": 1883,
    "url": "https://en.wikipedia.org/wiki/Bertrand_competition",
    "inner": "two sellers, identical room, cost c\nbuyer picks min(p₁, p₂)\nequilibrium:  p₁ = p₂ = c",
-   "says": "My model says that when sellers offer the same product and buyers simply pick the cheapest, competition already drives prices down to cost, even with only two sellers. Booking sites selling the same hotel room are close to my case. So the reward does not create the pressure to cut prices; it adds speed and intensity to a force that already exists."
+   "says": "My model says that when sellers offer the same product and buyers simply pick the cheapest, competition already drives prices down to cost, even with only two sellers. Booking sites selling the same hotel room are close to my case. So the reward does not create the pressure to cut prices; it adds speed and intensity to a force that already exists. It is like two tea stalls side by side selling the same chai: if one charges less, everyone walks over, so prices fall towards cost on their own."
   },
   {
    "work": "Counterspeculation, Auctions, and Competitive Sealed Tenders",
@@ -14,14 +14,15 @@
    "year": 1961,
    "url": "https://en.wikipedia.org/wiki/Vickrey_auction",
    "inner": "payoff(seller) = 3·p_paid  if p is the lowest at the booking instant, else 0\nbest response: post a very low p only around the booking instant, raise it afterwards",
-   "says": "Bertrand assumes prices just sit there; I study how the payment rule changes what people post. Paying three times the booking to whoever is cheapest at that instant is a payment rule, and it invites sellers to flash a low price exactly when bookings happen rather than keep a genuinely low price. The app needs to define what counts as a posted price and for how long, or the rule will be gamed."
+   "says": "Bertrand assumes prices just sit there; I study how the payment rule changes what people post. Paying three times the booking to whoever is cheapest at that instant is a payment rule, and it invites sellers to flash a low price exactly when bookings happen rather than keep a genuinely low price. The app needs to define what counts as a posted price and for how long, or the rule will be gamed. It is like a vegetable seller who drops the price only while the inspector is watching: the rule must say how long a price has to hold."
   },
   {
    "work": "Practices that (Credibly) Facilitate Oligopoly Co-ordination",
    "by": "Steven Salop",
    "year": 1986,
+   "url": "https://link.springer.com/doi/10.1007/978-1-349-18058-5_9",
    "inner": "best-price promise: if a rival is cheaper, I match\n⇒ undercutting wins no customers\n⇒ high prices can last among a few sellers",
-   "says": "Vickrey worries about gaming at one instant; I worry about collusion over time. I showed that price-matching and best-price promises can make it easier for a few sellers to hold prices high rather than compete, because undercutting no longer wins customers. A scheme built on price comparison should check that it cannot become a signalling device among a few large sellers."
+   "says": "Vickrey worries about gaming at one instant; I worry about collusion over time. I showed that price-matching and best-price promises can make it easier for a few sellers to hold prices high rather than compete, because undercutting no longer wins customers. A scheme built on price comparison should check that it cannot become a signalling device among a few large sellers. It is like two shops on one street both promising to match any lower price: neither gains by cutting, so both quietly keep prices high."
   },
   {
    "work": "Mechanism design",
@@ -29,7 +30,7 @@
    "year": 2007,
    "url": "https://en.wikipedia.org/wiki/Mechanism_design",
    "inner": "budget balance:  money paid in = money paid out\npayout = 3·p  ⇒  who funds it?  the app, the losing sellers or the buyer\nneeds: incentive compatibility + voluntary participation + budget balance",
-   "says": "All three before us judge incentives; we would first ask who pays. Mechanism design asks that a rule be funded: a reward of three times the booking has to come from the app, from the losing sellers or from the buyer, and each choice changes who joins and whether the scheme survives. Until the source of the money is fixed, the incentives cannot really be judged."
+   "says": "All three before us judge incentives; we would first ask who pays. Mechanism design asks that a rule be funded: a reward of three times the booking has to come from the app, from the losing sellers or from the buyer, and each choice changes who joins and whether the scheme survives. Until the source of the money is fixed, the incentives cannot really be judged. It is like a cashback offer: before judging it, ask who pays for the cashback, the shop, the bank or you."
   }
  ],
  "ideas": "Economics suggests competition among identical offers is already fierce, so the reward speeds up an existing force rather than adding a new one. Payment rules shape behaviour in ways designers do not always intend, here rewarding being cheapest at one instant, and price-comparison schemes can even help sellers coordinate. The hardest open part is funding: the mechanism must say where a threefold payout comes from.",

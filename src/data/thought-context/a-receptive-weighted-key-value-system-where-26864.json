@@ -6,7 +6,7 @@
    "year": 1973,
    "url": "https://en.wikipedia.org/wiki/Encoding_specificity_principle",
    "inner": "P(recall | cue) is high  ⇔  cue ≈ context at storage\nstate at test = state at learning  ⇒  recall ↑",
-   "says": "I study human memory, and I found that a cue only works to the extent that it matches how the memory was stored. Later diving experiments showed it vividly: words learned underwater came back better underwater. So yes, what you retrieve depends on the state you are in when you ask; your note describes the mind I measured."
+   "says": "I study human memory, and I found that a cue only works to the extent that it matches how the memory was stored. Later diving experiments showed it vividly: words learned underwater came back better underwater. So yes, what you retrieve depends on the state you are in when you ask; your note describes the mind I measured. It is like walking into the kitchen and forgetting why, then remembering the moment you are back at your desk."
   },
   {
    "work": "Neural networks and physical systems with emergent collective computational abilities (Hopfield network)",
@@ -14,7 +14,7 @@
    "year": 1982,
    "url": "https://en.wikipedia.org/wiki/Hopfield_network",
    "inner": "E(s) = −½ Σᵢⱼ wᵢⱼ sᵢ sⱼ\nstart at s₀  →  roll downhill  →  nearest stored minimum",
-   "says": "Tulving, I built a machine that behaves like your rememberer. My network stores patterns as valleys in an energy landscape; you hand it a partial or noisy state and it rolls into the closest valley. Where it ends up depends entirely on where it starts, so the observer's current state chooses the memory."
+   "says": "Tulving, I built a machine that behaves like your rememberer. My network stores patterns as valleys in an energy landscape; you hand it a partial or noisy state and it rolls into the closest valley. Where it ends up depends entirely on where it starts, so the observer's current state chooses the memory. It is like a marble dropped on a bumpy tray: it rolls into whichever dip is nearest to where you let go."
   },
   {
    "work": "Attention Is All You Need",
@@ -22,7 +22,7 @@
    "year": 2017,
    "url": "https://arxiv.org/abs/1706.03762",
    "inner": "Attention(Q, K, V) = softmax(Q·Kᵀ / √d) · V\nQ from the current state; K, V from what is stored",
-   "says": "Hopfield, I made your idea soft and weighted. The current state produces a query, every stored item carries a key and a value, and each value is blended in proportion to how well its key matches the query. That is exactly a receptive, weighted key-value system, and it already runs today's language models."
+   "says": "Hopfield, I made your idea soft and weighted. The current state produces a query, every stored item carries a key and a value, and each value is blended in proportion to how well its key matches the query. That is exactly a receptive, weighted key-value system, and it already runs today's language models. It is like asking a market for mangoes: every stall's sign is checked against your ask, and you take more from the stalls whose signs match best."
   },
   {
    "work": "Hopfield Networks is All You Need",
@@ -30,7 +30,7 @@
    "year": 2020,
    "url": "https://arxiv.org/abs/2008.02217",
    "inner": "ξ_new = X · softmax(β · Xᵀ · ξ)\n≡ attention with Q = ξ, K = V = X",
-   "says": "I came to settle the argument between the last two speakers: they are the same mechanism. A modern, continuous Hopfield network has an update rule identical to transformer attention. So the note's system is one idea seen from psychology, physics and deep learning at once."
+   "says": "I came to settle the argument between the last two speakers: they are the same mechanism. A modern, continuous Hopfield network has an update rule identical to transformer attention. So the note's system is one idea seen from psychology, physics and deep learning at once. It is like finding out that the family's nickname for an uncle and the name on his office door point to the same man."
   }
  ],
  "ideas": "Psychology found that recall depends on the match between cue and stored context, Hopfield built a memory whose answer depends on its starting state, and attention turned that into a weighted key-value lookup driven by a query from the current state; Ramsauer and colleagues showed the last two are mathematically one. The mechanism the note describes therefore exists. The open ground is what counts as the observer's state (only the current text, or also goals, mood and long history) and how the stored keys should change as the observer changes.",

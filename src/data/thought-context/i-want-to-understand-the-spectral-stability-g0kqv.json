@@ -6,7 +6,7 @@
    "year": 1968,
    "url": "https://en.wikipedia.org/wiki/Strang_splitting",
    "inner": "e^{h(A+B)} ≈ e^{hA/2} · e^{hB} · e^{hA/2}   (error O(h³) per step)\nsame scheme run backwards undoes itself",
-   "says": "I split a hard evolution into two easy parts, half a step of one, a full step of the other, then the other half, which gives a second-order method that runs the same forwards and backwards. My step-size limits come from the stability of each part and how the two interact. When the parts do not commute, their product can behave in ways neither part's eigenvalues predict, and that is where the note's worry can creep in."
+   "says": "I split a hard evolution into two easy parts, half a step of one, a full step of the other, then the other half, which gives a second-order method that runs the same forwards and backwards. My step-size limits come from the stability of each part and how the two interact. When the parts do not commute, their product can behave in ways neither part's eigenvalues predict, and that is where the note's worry can creep in. It is like getting dressed: socks then shoes works, shoes then socks does not, so the order of two simple moves changes the result."
   },
   {
    "work": "Spectra and Pseudospectra",
@@ -14,7 +14,7 @@
    "year": 2005,
    "url": "https://en.wikipedia.org/wiki/Pseudospectrum",
    "inner": "A = [0.9 10; 0 0.9]:  every eigenvalue = 0.9 < 1\nA² = [0.81 18; 0 0.81]  ⇒  ‖A²‖ ≈ 18  (growth before decay)\nσ_ε(A) = { z : ‖(zI − A)⁻¹‖ > 1/ε }",
-   "says": "The note has it exactly right, and Strang's warning is our whole book. For a non-normal matrix, eigenvalues inside the unit circle promise decay only in the long run; before that, the size of Aᵏ can grow enormously, as in our little example. Pseudospectra, the eigenvalues of slightly disturbed versions of the matrix, show how large that transient can get."
+   "says": "The note has it exactly right, and Strang's warning is our whole book. For a non-normal matrix, eigenvalues inside the unit circle promise decay only in the long run; before that, the size of Aᵏ can grow enormously, as in our little example. Pseudospectra, the eigenvalues of slightly disturbed versions of the matrix, show how large that transient can get. It is like a bouncing ball that will surely come to rest, yet whose first bounce can still hit the ceiling."
   },
   {
    "work": "On the difficulty of training recurrent neural networks",
@@ -22,7 +22,7 @@
    "year": 2013,
    "url": "https://arxiv.org/abs/1211.5063",
    "inner": "∂L/∂h₀ = (J₁ J₂ … J_T)ᵀ · ∂L/∂h_T\n‖J₁ … J_T‖ ≤ Π σ_max(Jₜ)\nσ_max < 1 everywhere ⇒ vanishing;  explosion needs σ_max > 1",
-   "says": "In recurrent networks I see what Trefethen and Embree describe. Backpropagation multiplies the gradient by transposed Jacobians, one per time step, so what matters is the size of their product, which singular values govern, not eigenvalues. And a matrix and its transpose share singular values, so the forward push and the backward pull are limited by the same numbers."
+   "says": "In recurrent networks I see what Trefethen and Embree describe. Backpropagation multiplies the gradient by transposed Jacobians, one per time step, so what matters is the size of their product, which singular values govern, not eigenvalues. And a matrix and its transpose share singular values, so the forward push and the backward pull are limited by the same numbers. It is like a message passed down a long line of people, each saying it a little louder or softer: after many people it is either a shout or a whisper."
   },
   {
    "work": "Resurrecting the sigmoid in deep learning through dynamical isometry",
@@ -30,7 +30,7 @@
    "year": 2017,
    "url": "https://arxiv.org/abs/1711.04735",
    "inner": "J = Π_l (D_l · W_l)\ngoal: every singular value of J ≈ 1  (dynamical isometry)\nchoose each W_l orthogonal",
-   "says": "I turn Pascanu's diagnosis into a design. Keep every singular value of the whole input-output Jacobian near one, using orthogonal weights, and even very deep sigmoid networks train fast. That is reading the singular-value spectrum, as Trefethen and Embree advise, to make backpropagation stable. Tying pseudospectral bounds to step sizes in reversible networks built like Strang's scheme is a thread none of us has closed."
+   "says": "I turn Pascanu's diagnosis into a design. Keep every singular value of the whole input-output Jacobian near one, using orthogonal weights, and even very deep sigmoid networks train fast. That is reading the singular-value spectrum, as Trefethen and Embree advise, to make backpropagation stable. Tying pseudospectral bounds to step sizes in reversible networks built like Strang's scheme is a thread none of us has closed. It is like a line of people trained to repeat a message at exactly the volume they heard it: then it survives a line of any length."
   }
  ],
  "ideas": "The note's instinct is well supported: eigenvalues can hide transient growth in non-normal operators, and pseudospectra and singular values reveal it. In deep learning, stable training has come from keeping Jacobian singular values near one through orthogonal or isometric designs, and reversible networks have borrowed ideas from symmetric integrators like Strang splitting. Linking pseudospectral bounds to step-size limits in reversible networks is a reasonable open thread rather than a settled result.",

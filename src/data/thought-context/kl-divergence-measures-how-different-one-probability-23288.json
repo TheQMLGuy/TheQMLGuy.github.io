@@ -6,7 +6,7 @@
    "year": 1948,
    "url": "https://en.wikipedia.org/wiki/A_Mathematical_Theory_of_Communication",
    "inner": "H(p) = −Σ p(x)·log₂ p(x)\nH(0.9, 0.1) ≈ 0.469 bits",
-   "says": "I measured information as the average number of bits the best possible code needs. For a city that is sunny 90% of the time, that best code needs only about 0.47 bits per day. Any code built for the wrong odds costs more, and that extra cost is what the note is describing."
+   "says": "I measured information as the average number of bits the best possible code needs. For a city that is sunny 90% of the time, that best code needs only about 0.47 bits per day. Any code built for the wrong odds costs more, and that extra cost is what the note is describing. It is like a weather text where a one-letter code means sunny because you send it most often, and a longer code means rain."
   },
   {
    "work": "On Information and Sufficiency",
@@ -14,7 +14,7 @@
    "year": 1951,
    "url": "https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence",
    "inner": "D(p‖q) = Σ p(x)·log₂(p(x)/q(x))\n       = 0.9·log₂(1.8) + 0.1·log₂(0.2) ≈ 0.531 bits\nD(q‖p) ≈ 0.737 bits  ≠  D(p‖q)",
-   "says": "Shannon counted bits for the right code; we measure the gap. For the note's city, coding with 50/50 when the truth is 90/10 wastes about 0.53 bits per day, so the note's reading is correct. And the note is right about asymmetry: swap the roles and the answer becomes about 0.74 bits."
+   "says": "Shannon counted bits for the right code; we measure the gap. For the note's city, coding with 50/50 when the truth is 90/10 wastes about 0.53 bits per day, so the note's reading is correct. And the note is right about asymmetry: swap the roles and the answer becomes about 0.74 bits. It is like packing for a trip with the wrong forecast: the raincoat and umbrella carried through a sunny holiday are the wasted weight."
   },
   {
    "work": "Divergence measures based on the Shannon entropy",
@@ -22,15 +22,15 @@
    "year": 1991,
    "url": "https://en.wikipedia.org/wiki/Jensen%E2%80%93Shannon_divergence",
    "inner": "M = (p + q)/2\nJS(p, q) = ½·D(p‖M) + ½·D(q‖M)\nJS(p, q) = JS(q, p),   0 ≤ JS ≤ 1 bit",
-   "says": "Kullback and Leibler make you choose a reference; I do not. I compare each distribution with their average, which gives a measure that is symmetric, always finite and at most one bit. Use me when neither distribution deserves to be called the truth."
+   "says": "Kullback and Leibler make you choose a reference; I do not. I compare each distribution with their average, which gives a measure that is symmetric, always finite and at most one bit. Use me when neither distribution deserves to be called the truth. It is like two friends settling an argument by comparing both versions with a middle account instead of declaring one of them right."
   },
   {
    "work": "Divergence measures and message passing",
    "by": "Tom Minka",
    "year": 2005,
-   "url": null,
+   "url": "https://www.microsoft.com/en-us/research/publication/divergence-measures-and-message-passing/",
    "inner": "min over q of D(p‖q)  →  q spreads over everything p covers\nmin over q of D(q‖p)  →  q settles on one main peak of p",
-   "says": "Lin removes the asymmetry; I show what it does when you keep it. Minimising the divergence one way forces a model to cover every region the truth uses; the other way lets it settle on one main peak and ignore the rest. That is the practical meaning of the note's point that the choice of reference changes what is optimised."
+   "says": "Lin removes the asymmetry; I show what it does when you keep it. Minimising the divergence one way forces a model to cover every region the truth uses; the other way lets it settle on one main peak and ignore the rest. That is the practical meaning of the note's point that the choice of reference changes what is optimised. It is like planning a party menu: one way you cook a little of everything so every guest finds something, the other you cook the one dish most people like and ignore the rest."
   }
  ],
  "ideas": "KL divergence comes from information theory as the extra coding cost of using a wrong model, and the note's 90/10 versus 50/50 example works out to about half a bit per prediction. Its asymmetry matters: one direction punishes missing what the truth does, the other punishes predicting what the truth never does. Because it averages over the true distribution, rare but costly outcomes count for little, which is why a low KL can still hide differences that matter for a task.",

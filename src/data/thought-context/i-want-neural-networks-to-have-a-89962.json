@@ -1,38 +1,38 @@
 {
-  "previous": [
-    {
-      "work": "On the Logic of Theory Change (AGM belief revision)",
-      "by": "Carlos Alchourrón, Peter Gärdenfors, David Makinson",
-      "year": 1985,
-      "url": "https://plato.stanford.edu/entries/logic-belief-revision/",
-      "inner": "K * p = (K ÷ ¬p) + p   (Levi identity)\nrevise: remove just enough to stay consistent, then add p",
-      "says": "Your update problem is the one I was built for. When a new rule contradicts what a store believes, first remove just enough to make room for it, then add it, and keep everything else. My rules say what a rational Clerk must do once a rule changes; they do not say who gets to announce the change, the Orator or an auditor."
-    },
-    {
-      "work": "Memory Networks",
-      "by": "Jason Weston, Sumit Chopra, Antoine Bordes",
-      "year": 2014,
-      "url": "https://arxiv.org/abs/1410.3916",
-      "inner": "m ← G(m, x)     # write to memory\no = O(x, m)     # read the relevant memories\nr = R(o)        # respond",
-      "says": "AGM speaks of beliefs in logic; I put a memory inside a neural network. My architecture has a store that the reasoning part writes to and reads from, choosing the memories relevant to a question before answering. I am an early, simple Clerk beside an Orator in one system, though my Clerk only retrieves; it never pushes back."
-    },
-    {
-      "work": "AI Safety via Debate",
-      "by": "Geoffrey Irving, Paul Christiano, Dario Amodei",
-      "year": 2018,
-      "url": "https://arxiv.org/abs/1805.00899",
-      "inner": "agent A argues x,  agent B argues ¬x\njudge(transcript) → winner\nchecking an argument ≪ producing one",
-      "says": "The Clerk in Memory Networks is silent; I make the agents argue. Two AIs take opposite sides and a judge decides who is right, on the bet that checking an argument is easier than producing one. That is the note's third supervisory process: when Orator and Clerk disagree about a rule, a judge who only weighs their exchange may be the safest referee."
-    },
-    {
-      "work": "Locating and Editing Factual Associations in GPT (ROME)",
-      "by": "Kevin Meng, David Bau, Alex Andonian, Yonatan Belinkov",
-      "year": 2022,
-      "url": "https://arxiv.org/abs/2202.05262",
-      "inner": "W' = W + Λ · (C⁻¹ k*)ᵀ     # rank-one edit of one middle-layer MLP\n(subject, relation, old) → (subject, relation, new)",
-      "says": "AGM gives the ideal; I show what happens inside a real model. Facts in GPT sit largely in specific middle layers, and I can rewrite one with a single small edit to one layer. But later studies of edits like mine found they often fail to carry over to facts that follow from the changed one, so a changed rule leaves stale neighbours, which is why the note is right to worry about updates."
-    }
-  ],
-  "ideas": "A dedicated fact-and-rule partner inside a network has precedents in memory-augmented networks, and the push-back between proposer and checker resembles debate setups with a judge. The update problem is the hardest part and is well studied: belief revision says how a consistent store should change, while model-editing research shows that changing one stored fact often leaves related facts stale. Existing work therefore leans toward an explicit, editable store plus an outside check, rather than letting the reasoning part simply talk the store into a change.",
-  "turn": "AGM, Memory Networks, Debate and ROME turn to Divyansh: when a rule changes, who should have the last word, the Orator, the Clerk, or a judge?"
+ "previous": [
+  {
+   "work": "On the Logic of Theory Change (AGM belief revision)",
+   "by": "Carlos Alchourrón, Peter Gärdenfors, David Makinson",
+   "year": 1985,
+   "url": "https://plato.stanford.edu/entries/logic-belief-revision/",
+   "inner": "K * p = (K ÷ ¬p) + p   (Levi identity)\nrevise: remove just enough to stay consistent, then add p",
+   "says": "Your update problem is the one I was built for. When a new rule contradicts what a store believes, first remove just enough to make room for it, then add it, and keep everything else. My rules say what a rational Clerk must do once a rule changes; they do not say who gets to announce the change, the Orator or an auditor. It is like updating a family recipe when someone turns out to be allergic to nuts: take out only what must go and keep the rest of the dish."
+  },
+  {
+   "work": "Memory Networks",
+   "by": "Jason Weston, Sumit Chopra, Antoine Bordes",
+   "year": 2014,
+   "url": "https://arxiv.org/abs/1410.3916",
+   "inner": "m ← G(m, x)     # write to memory\no = O(x, m)     # read the relevant memories\nr = R(o)        # respond",
+   "says": "AGM speaks of beliefs in logic; I put a memory inside a neural network. My architecture has a store that the reasoning part writes to and reads from, choosing the memories relevant to a question before answering. I am an early, simple Clerk beside an Orator in one system, though my Clerk only retrieves; it never pushes back. It is like a student with a notebook open beside them: they look up the right page before answering, but the notebook never argues back."
+  },
+  {
+   "work": "AI Safety via Debate",
+   "by": "Geoffrey Irving, Paul Christiano, Dario Amodei",
+   "year": 2018,
+   "url": "https://arxiv.org/abs/1805.00899",
+   "inner": "agent A argues x,  agent B argues ¬x\njudge(transcript) → winner\nchecking an argument ≪ producing one",
+   "says": "The Clerk in Memory Networks is silent; I make the agents argue. Two AIs take opposite sides and a judge decides who is right, on the bet that checking an argument is easier than producing one. That is the note's third supervisory process: when Orator and Clerk disagree about a rule, a judge who only weighs their exchange may be the safest referee. It is like two siblings arguing over who broke the vase while a parent listens: the parent need not have seen it, only weigh the two stories."
+  },
+  {
+   "work": "Locating and Editing Factual Associations in GPT (ROME)",
+   "by": "Kevin Meng, David Bau, Alex Andonian, Yonatan Belinkov",
+   "year": 2022,
+   "url": "https://arxiv.org/abs/2202.05262",
+   "inner": "W' = W + Λ · (C⁻¹ k*)ᵀ     # rank-one edit of one middle-layer MLP\n(subject, relation, old) → (subject, relation, new)",
+   "says": "AGM gives the ideal; I show what happens inside a real model. Facts in GPT sit largely in specific middle layers, and I can rewrite one with a single small edit to one layer. But later studies of edits like mine found they often fail to carry over to facts that follow from the changed one, so a changed rule leaves stale neighbours, which is why the note is right to worry about updates. It is like saving a friend's new address in your phone but forgetting that the old one is still on the wedding invitation list."
+  }
+ ],
+ "ideas": "A dedicated fact-and-rule partner inside a network has precedents in memory-augmented networks, and the push-back between proposer and checker resembles debate setups with a judge. The update problem is the hardest part and is well studied: belief revision says how a consistent store should change, while model-editing research shows that changing one stored fact often leaves related facts stale. Existing work therefore leans toward an explicit, editable store plus an outside check, rather than letting the reasoning part simply talk the store into a change.",
+ "turn": "AGM, Memory Networks, Debate and ROME turn to Divyansh: when a rule changes, who should have the last word, the Orator, the Clerk, or a judge?"
 }

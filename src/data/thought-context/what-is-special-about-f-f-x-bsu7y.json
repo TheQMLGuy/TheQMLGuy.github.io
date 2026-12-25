@@ -4,8 +4,9 @@
    "work": "An Essay Towards the Calculus of Functions",
    "by": "Charles Babbage",
    "year": 1815,
+   "url": "https://doi.org/10.1098/rstl.1815.0024",
    "inner": "find every ψ with ψ(ψ(x)) = x\nψ(x) = −x:  −(−x) = x ✓     ψ(x) = 1/x:  1/(1/x) = x ✓\nif ω works, so does φ⁻¹∘ω∘φ for any invertible φ",
-   "says": "I studied functional equations as a calculus of their own, and one of my questions was the note's: which functions undo themselves when applied twice? Examples like −x and 1/x are easy, and once you have one, disguising it with any invertible change of variable gives many more. These self-undoing functions are what are now called involutions."
+   "says": "I studied functional equations as a calculus of their own, and one of my questions was the note's: which functions undo themselves when applied twice? Examples like −x and 1/x are easy, and once you have one, disguising it with any invertible change of variable gives many more. These self-undoing functions are what are now called involutions. It is like a light switch: press it once for on, press it again for off, and you are back where you started."
   },
   {
    "work": "Linear Associative Algebra (idempotence)",
@@ -13,7 +14,7 @@
    "year": 1870,
    "url": "https://en.wikipedia.org/wiki/Idempotence",
    "inner": "a² = a   (idempotent)\nf∘f = f:  ⌊⌊x⌋⌋ = ⌊x⌋,  ||x|| = |x|,  P² = P for a projection\nevery output of f is a point f leaves unchanged",
-   "says": "Babbage's functions return to the start after two steps; mine stop after one. I coined the word idempotent for things equal to their own square, and a function with f(f(x)) = f(x) is one: rounding, absolute value and projections all reach a resting state at the first application. Everything such a function outputs is a point it leaves unchanged."
+   "says": "Babbage's functions return to the start after two steps; mine stop after one. I coined the word idempotent for things equal to their own square, and a function with f(f(x)) = f(x) is one: rounding, absolute value and projections all reach a resting state at the first application. Everything such a function outputs is a point it leaves unchanged. It is like pressing a lift button that is already lit: once it is on, pressing again changes nothing."
   },
   {
    "work": "Über iterierte Funktionen (Schröder's equation)",
@@ -21,7 +22,7 @@
    "year": 1870,
    "url": "https://en.wikipedia.org/wiki/Schr%C3%B6der%27s_equation",
    "inner": "Ψ(f(x)) = s·Ψ(x)\n⇒ fⁿ(x) = Ψ⁻¹(sⁿ·Ψ(x)) for any real n\nn = 1/2:  g(x) = Ψ⁻¹(√s·Ψ(x)) gives g(g(x)) = f(x)",
-   "says": "Babbage and Peirce describe the simplest patterns; I give a machine for all iterates. If my equation can be solved for a change of variable Ψ, applying f becomes multiplying by a constant s, and applying f n times becomes multiplying by sⁿ. Then n can be one half, which answers the note's question of which g gives g(g(x)) = f(x)."
+   "says": "Babbage and Peirce describe the simplest patterns; I give a machine for all iterates. If my equation can be solved for a change of variable Ψ, applying f becomes multiplying by a constant s, and applying f n times becomes multiplying by sⁿ. Then n can be one half, which answers the note's question of which g gives g(g(x)) = f(x). It is like a fixed deposit growing by the same factor each year: once growth is one multiplier, half a year's growth is just its square root."
   },
   {
    "work": "Reelle analytische Lösungen der Gleichung φ(φ(x)) = e^x",
@@ -29,7 +30,7 @@
    "year": 1950,
    "url": "https://en.wikipedia.org/wiki/Functional_square_root",
    "inner": "there is a real-analytic φ with φ(φ(x)) = eˣ\nφ is not unique; it has no closed form",
-   "says": "I took Schröder's question to the hardest everyday case, the exponential, whose iterates explode. I constructed a smooth real function whose double application equals eˣ, a functional square root of the exponential. So g(g(x)) = f(x) has answers even for eˣ, but they are not unique and have no simple formula."
+   "says": "I took Schröder's question to the hardest everyday case, the exponential, whose iterates explode. I constructed a smooth real function whose double application equals eˣ, a functional square root of the exponential. So g(g(x)) = f(x) has answers even for eˣ, but they are not unique and have no simple formula. It is like finding a cooking step that, done twice, gives the full dish: possible, but there are several such half-steps and none fits on a card in one line."
   }
  ],
  "ideas": "Composing a function with itself has two centuries of history: involutions and idempotents are the two simplest fixed patterns, and functional square roots exist even for eˣ, though they are not unique. Iteration theory turns these questions into solving equations like Schröder's. An equation like f′(x) = f(f(x)), mixing a derivative with self-composition, is a functional differential equation, a harder class where the classical tools give no general closed form; even the natural guess f(x) = c·xʳ fails, because matching powers demands r² = r − 1, which has no real root.",

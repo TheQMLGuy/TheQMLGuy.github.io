@@ -6,7 +6,7 @@
    "year": 1905,
    "url": "https://en.wikipedia.org/wiki/Special_relativity",
    "inner": "γ = 1/√(1 − v²/c²)\nΔt' = γ·Δt,   L' = L/γ\nlaws: same form in every inertial frame",
-   "says": "In my theory the observer matters a great deal: lengths, durations and even which events are simultaneous depend on how the observer moves. But my observer is a frame of reference, a set of rulers and clocks, not a mind. And I built the laws so that every observer agrees on the physics itself."
+   "says": "In my theory the observer matters a great deal: lengths, durations and even which events are simultaneous depend on how the observer moves. But my observer is a frame of reference, a set of rulers and clocks, not a mind. And I built the laws so that every observer agrees on the physics itself. It is like two people, one on a moving train and one on the platform, timing the same ball toss differently while both use the same rules of physics."
   },
   {
    "work": "Mathematical Foundations of Quantum Mechanics",
@@ -14,7 +14,7 @@
    "year": 1932,
    "url": "https://en.wikipedia.org/wiki/Mathematical_Foundations_of_Quantum_Mechanics",
    "inner": "|ψ⟩ = Σ cᵢ|i⟩  —measure→  |i⟩ with probability |cᵢ|²\nsystem | apparatus | eye | brain …  (cut anywhere: same predictions)",
-   "says": "Einstein's observer only reads clocks; mine changes the state. I made measurement a formal step of quantum theory, a jump unlike the smooth evolution in between, and showed that the line between what is measured and who measures can be moved along the chain without changing any prediction. That is where the note's question became sharp: where does the observer begin?"
+   "says": "Einstein's observer only reads clocks; mine changes the state. I made measurement a formal step of quantum theory, a jump unlike the smooth evolution in between, and showed that the line between what is measured and who measures can be moved along the chain without changing any prediction. That is where the note's question became sharp: where does the observer begin? It is like weighing vegetables at a market: you can call the scale, the shopkeeper's eye or the printed slip the point of measurement, and the bill comes out the same."
   },
   {
    "work": "Relational Quantum Mechanics",
@@ -22,7 +22,7 @@
    "year": 1996,
    "url": "https://arxiv.org/abs/quant-ph/9609002",
    "inner": "value(q of S) is defined relative to O, not absolutely\nO = any physical system that interacts with S",
-   "says": "Von Neumann leaves us asking where the cut goes; I say there is no special place. A system's properties exist only relative to another system it interacts with, and any physical system can play observer. That strongly backs the note's active actor, but without giving minds any special role."
+   "says": "Von Neumann leaves us asking where the cut goes; I say there is no special place. A system's properties exist only relative to another system it interacts with, and any physical system can play observer. That strongly backs the note's active actor, but without giving minds any special role. It is like a person being a parent to one relative and a child to another: there is no relation-free fact about which one they are."
   },
   {
    "work": "Decoherence, einselection, and the quantum origins of the classical",
@@ -30,7 +30,7 @@
    "year": 2003,
    "url": "https://arxiv.org/abs/quant-ph/0105127",
    "inner": "ρ = Σᵢⱼ cᵢcⱼ*|i⟩⟨j|  —environment→  Σᵢ |cᵢ|²|i⟩⟨i|\n(off-diagonal terms decay)",
-   "says": "Rovelli makes every interaction an observation; I add a counterweight. Much of what looks like the observer's influence is ordinary contact with the environment, which quickly washes out quantum interference and leaves a classical-looking world, with no conscious observer needed. So the note should ask which role the observer plays, not assume a mind is doing the work."
+   "says": "Rovelli makes every interaction an observation; I add a counterweight. Much of what looks like the observer's influence is ordinary contact with the environment, which quickly washes out quantum interference and leaves a classical-looking world, with no conscious observer needed. So the note should ask which role the observer plays, not assume a mind is doing the work. It is like ripples in a crowded pool: they fade not because someone watched them but because they bump into everything else."
   }
  ],
  "ideas": "The observer is already central in modern physics: in relativity as the reference frame, in quantum theory as the act of measurement. Physicists disagree about how much weight it carries; some interpretations treat every interaction as an observation, while decoherence explains many observer effects as plain contact with the environment. In most physics an observer means any system that interacts and records, not necessarily a mind, so the open question is which role it plays rather than whether it matters.",

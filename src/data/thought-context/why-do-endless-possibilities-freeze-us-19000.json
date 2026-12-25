@@ -6,7 +6,7 @@
    "year": 1956,
    "url": "https://en.wikipedia.org/wiki/Satisficing",
    "inner": "maximise: search every option, pick the one with the highest U\nsatisfice: search until U(option) ≥ aspiration level, then stop\nsearch has a cost  ⇒  satisficing can be the rational choice",
-   "says": "I argued that people have limited time and attention, so they satisfice: they take the first option that is good enough instead of searching for the best. Endless options are a problem mainly for someone trying to maximise. Showing three choices makes satisficing easy, which is why the note's idea can get someone moving."
+   "says": "I argued that people have limited time and attention, so they satisfice: they take the first option that is good enough instead of searching for the best. Endless options are a problem mainly for someone trying to maximise. Showing three choices makes satisficing easy, which is why the note's idea can get someone moving. It is like choosing a restaurant on a road trip: you stop at the first decent one instead of driving the whole highway to find the best."
   },
   {
    "work": "Adding Asymmetrically Dominated Alternatives (decoy effect)",
@@ -14,7 +14,7 @@
    "year": 1982,
    "url": "https://en.wikipedia.org/wiki/Decoy_effect",
    "inner": "menu {A, B}:  share(A) = s\nadd decoy A′ (worse than A, not clearly worse than B)\nnew share(A) > s",
-   "says": "Simon makes small menus sound neutral; we showed they are not. Adding a clearly worse option shifts choices toward the option it most resembles, so whoever selects the three can steer what gets picked. The note's system therefore needs to be trustworthy in how it chooses its three."
+   "says": "Simon makes small menus sound neutral; we showed they are not. Adding a clearly worse option shifts choices toward the option it most resembles, so whoever selects the three can steer what gets picked. The note's system therefore needs to be trustworthy in how it chooses its three. It is like a café selling a small cup, a large cup and a medium priced almost like the large, so everyone suddenly finds the large a bargain."
   },
   {
    "work": "When Choice is Demotivating (the jam study)",
@@ -28,8 +28,9 @@
    "work": "Can There Ever Be Too Many Options? A Meta-Analytic Review of Choice Overload",
    "by": "Benjamin Scheibehenne, Rainer Greifeneder, Peter Todd",
    "year": 2010,
+   "url": "https://doi.org/10.1086/651235",
    "inner": "pooled 50 experiments: mean overload effect ≈ 0\noverload appears when: no clear preference, options hard to compare, complex choices",
-   "says": "We pooled many studies, including attempts to repeat Iyengar and Lepper's, and found the average choice-overload effect close to zero. Overload does appear, but only under certain conditions, such as having no clear preference or options that are hard to compare. So endless possibilities do not always freeze people, and a three-choice system helps most exactly in those conditions."
+   "says": "We pooled many studies, including attempts to repeat Iyengar and Lepper's, and found the average choice-overload effect close to zero. Overload does appear, but only under certain conditions, such as having no clear preference or options that are hard to compare. So endless possibilities do not always freeze people, and a three-choice system helps most exactly in those conditions. It is like a long menu: it freezes you on a first visit to an unfamiliar cuisine, but not at your usual place where you already know what you like."
   }
  ],
  "ideas": "Bounded-rationality research explains why settling for good enough is sensible, and the jam study made choice overload famous. Later meta-analysis shows the effect is real but conditional, strongest when preferences are unclear and options are hard to compare. A three-choice system helps in those conditions, but research on decoys warns that the selection of the three shapes the outcome.",

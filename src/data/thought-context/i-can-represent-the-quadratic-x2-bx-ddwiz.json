@@ -1,38 +1,38 @@
 {
-  "previous": [
-    {
-      "work": "A Memoir on the Theory of Matrices (Cayley–Hamilton theorem)",
-      "by": "Arthur Cayley",
-      "year": 1858,
-      "url": "https://en.wikipedia.org/wiki/Cayley%E2%80%93Hamilton_theorem",
-      "inner": "A = [0 −1; c −b]\nxI − A = [x 1; −c x+b]\ndet(xI − A) = x² + bx + c",
-      "says": "Your matrix is my characteristic matrix in disguise: it equals xI − A for A = [0 −1; c −b]. Its determinant is the characteristic polynomial of A, which is your quadratic, and its eigenvalues are x − r₁ and x − r₂, where r₁ and r₂ are the roots. That is why they give the linear factors, why their product is x² + bx + c and their sum 2x + b."
-    },
-    {
-      "work": "Traité des substitutions (Jordan normal form)",
-      "by": "Camille Jordan",
-      "year": 1870,
-      "url": "https://en.wikipedia.org/wiki/Jordan_normal_form",
-      "inner": "b² − 4c > 0 → [r₁ 0; 0 r₂]: stretch along two directions\nb² − 4c = 0 → [r 1; 0 r]: shear (with scaling)\nb² − 4c < 0 → rotation combined with scaling",
-      "says": "Cayley names the matrix; I say what it does to the plane. Any 2×2 real matrix can be brought to a standard form, and for your A the discriminant b² − 4c decides which: two real roots mean stretching along two directions, a repeated root means a shear, complex roots mean a rotation with scaling. So the answer to shear, rotation or scaling is: all three, and the polynomial chooses."
-    },
-    {
-      "work": "Companion matrix",
-      "by": "Ferdinand Georg Frobenius and others",
-      "year": null,
-      "url": "https://en.wikipedia.org/wiki/Companion_matrix",
-      "inner": "p(x) = x³ + a₂x² + a₁x + a₀\nC = [0 0 −a₀; 1 0 −a₁; 0 1 −a₂]\ndet(xI − C) = p(x)",
-      "says": "Jordan answers for 2×2; I answer the note's second question. Every polynomial of degree n has an n×n companion matrix whose characteristic polynomial is that polynomial; it acts like multiplying by x when polynomials are taken modulo p(x). Its eigenvalues are the roots, so the same structure carries to every degree."
-    },
-    {
-      "work": "Polynomial Roots from Companion Matrix Eigenvalues",
-      "by": "Alan Edelman, H. Murakami",
-      "year": 1995,
-      "url": null,
-      "inner": "roots(p) = eig(companion(p))   # how MATLAB's roots works",
-      "says": "Frobenius gives the matrix; we checked whether it is safe to compute with. We analysed the errors of finding roots as eigenvalues of the companion matrix and found the method well behaved, which is why tools like MATLAB's roots function factor polynomials this way. The note has rediscovered not a curiosity but the standard method."
-    }
-  ],
-  "ideas": "The note's matrix is the characteristic matrix xI − A of a 2×2 companion matrix, so factoring the quadratic is the same as finding A's eigenvalues. Geometrically, A stretches along two directions, shears, or rotates with scaling, depending on whether the discriminant is positive, zero or negative. The construction extends to every degree through the n×n companion matrix, and it is how software actually finds roots.",
-  "turn": "Cayley, Jordan, Frobenius and Edelman turn to Divyansh: what does he see as the discriminant moves the plane from stretch to shear to spin?"
+ "previous": [
+  {
+   "work": "A Memoir on the Theory of Matrices (Cayley–Hamilton theorem)",
+   "by": "Arthur Cayley",
+   "year": 1858,
+   "url": "https://en.wikipedia.org/wiki/Cayley%E2%80%93Hamilton_theorem",
+   "inner": "A = [0 −1; c −b]\nxI − A = [x 1; −c x+b]\ndet(xI − A) = x² + bx + c",
+   "says": "Your matrix is my characteristic matrix in disguise: it equals xI − A for A = [0 −1; c −b]. Its determinant is the characteristic polynomial of A, which is your quadratic, and its eigenvalues are x − r₁ and x − r₂, where r₁ and r₂ are the roots. That is why they give the linear factors, why their product is x² + bx + c and their sum 2x + b. It is like a recipe card and the dish: the matrix is the card, and expanding its determinant cooks it back into your quadratic."
+  },
+  {
+   "work": "Traité des substitutions (Jordan normal form)",
+   "by": "Camille Jordan",
+   "year": 1870,
+   "url": "https://en.wikipedia.org/wiki/Jordan_normal_form",
+   "inner": "b² − 4c > 0 → [r₁ 0; 0 r₂]: stretch along two directions\nb² − 4c = 0 → [r 1; 0 r]: shear (with scaling)\nb² − 4c < 0 → rotation combined with scaling",
+   "says": "Cayley names the matrix; I say what it does to the plane. Any 2×2 real matrix can be brought to a standard form, and for your A the discriminant b² − 4c decides which: two real roots mean stretching along two directions, a repeated root means a shear, complex roots mean a rotation with scaling. So the answer to shear, rotation or scaling is: all three, and the polynomial chooses. It is like what hands do to a lump of dough: stretch it two ways, push it sideways, or twist it, and the discriminant tells you which."
+  },
+  {
+   "work": "Companion matrix",
+   "by": "Ferdinand Georg Frobenius and others",
+   "year": null,
+   "url": "https://en.wikipedia.org/wiki/Companion_matrix",
+   "inner": "p(x) = x³ + a₂x² + a₁x + a₀\nC = [0 0 −a₀; 1 0 −a₁; 0 1 −a₂]\ndet(xI − C) = p(x)",
+   "says": "Jordan answers for 2×2; I answer the note's second question. Every polynomial of degree n has an n×n companion matrix whose characteristic polynomial is that polynomial; it acts like multiplying by x when polynomials are taken modulo p(x). Its eigenvalues are the roots, so the same structure carries to every degree. It is like a 12-hour clock: adding hours wraps around the dial, and my matrix does the same with multiplying by x."
+  },
+  {
+   "work": "Polynomial Roots from Companion Matrix Eigenvalues",
+   "by": "Alan Edelman, H. Murakami",
+   "year": 1995,
+   "url": null,
+   "inner": "roots(p) = eig(companion(p))   # how MATLAB's roots works",
+   "says": "Frobenius gives the matrix; we checked whether it is safe to compute with. We analysed the errors of finding roots as eigenvalues of the companion matrix and found the method well behaved, which is why tools like MATLAB's roots function factor polynomials this way. The note has rediscovered not a curiosity but the standard method. It is like finding that a shortcut through the market is not only quick but also safe at night: after that, everyone uses it."
+  }
+ ],
+ "ideas": "The note's matrix is the characteristic matrix xI − A of a 2×2 companion matrix, so factoring the quadratic is the same as finding A's eigenvalues. Geometrically, A stretches along two directions, shears, or rotates with scaling, depending on whether the discriminant is positive, zero or negative. The construction extends to every degree through the n×n companion matrix, and it is how software actually finds roots.",
+ "turn": "Cayley, Jordan, Frobenius and Edelman turn to Divyansh: what does he see as the discriminant moves the plane from stretch to shear to spin?"
 }

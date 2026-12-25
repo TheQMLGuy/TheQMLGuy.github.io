@@ -6,15 +6,15 @@
    "year": 1948,
    "url": "https://en.wikipedia.org/wiki/Vigilance_(psychology)",
    "inner": "detection rate(t): falls clearly within the first 30 minutes of watch,\nthen keeps sliding for the rest of the shift",
-   "says": "I had people watch a clock-like radar display for rare signals, and their detection dropped within the first half hour. The note's guard who starts auto-approving after many bags is my vigilance decrement. It is not laziness; long, dull watching wears attention down."
+   "says": "I had people watch a clock-like radar display for rare signals, and their detection dropped within the first half hour. The note's guard who starts auto-approving after many bags is my vigilance decrement. It is not laziness; long, dull watching wears attention down. It is like a night-shift guard staring at CCTV screens who notices less as the hours drag on."
   },
   {
    "work": "Rare items often missed in visual searches",
    "by": "Jeremy Wolfe, Todd Horowitz, Naomi Kenner",
    "year": 2005,
-   "url": null,
+   "url": "https://doi.org/10.1038/435439a",
    "inner": "target present in 50% of searches  ⇒  about 7% missed\ntarget present in 1% of searches   ⇒  about 30% missed",
-   "says": "I'd add a second reason to Mackworth's. When the thing you look for is rare, people miss far more of it, and the gap is stubborn. Theft is rare among bags, so the human check is weakest exactly where it matters. That supports letting a machine screen everyone first."
+   "says": "I'd add a second reason to Mackworth's. When the thing you look for is rare, people miss far more of it, and the gap is stubborn. Theft is rare among bags, so the human check is weakest exactly where it matters. That supports letting a machine screen everyone first. It is like proofreading a long essay for a single typo: when mistakes are rare, the eye slides right past them."
   },
   {
    "work": "Checkweigher",
@@ -22,7 +22,7 @@
    "year": null,
    "url": "https://en.wikipedia.org/wiki/Checkweigher",
    "inner": "if |measured weight − target weight| ≤ tolerance: pass\nelse: reject",
-   "says": "I am the machine Wolfe is asking for. Factories weigh every package on a moving belt and push out anything outside a set tolerance, and I never get bored. The note's exit scale is me, applied to a shopping bag against a weight predicted from the bill."
+   "says": "I am the machine Wolfe is asking for. Factories weigh every package on a moving belt and push out anything outside a set tolerance, and I never get bored. The note's exit scale is me, applied to a shopping bag against a weight predicted from the bill. It is like the airport baggage scale that flags every suitcase over the limit without ever getting tired."
   },
   {
    "work": "Self-checkout weight verification",
@@ -30,7 +30,7 @@
    "year": null,
    "url": "https://en.wikipedia.org/wiki/Self-checkout",
    "inner": "expected = Σ item weights + bag weight\nalarm if |scale − expected| > tolerance\nswap item of weight w₁ for item of weight w₂ ≈ w₁  ⇒  no alarm",
-   "says": "I already run the checkweigher's idea in shops, comparing a bagging-area scale with expected item weights, so learn from my record. Set the tolerance too tight and natural variation in products sets off constant false alarms; set it loose and a cheap item swapped for a costly one of similar weight passes silently. The note's design will meet both problems."
+   "says": "I already run the checkweigher's idea in shops, comparing a bagging-area scale with expected item weights, so learn from my record. Set the tolerance too tight and natural variation in products sets off constant false alarms; set it loose and a cheap item swapped for a costly one of similar weight passes silently. The note's design will meet both problems. It is like a self-checkout machine that complains about an unexpected item in the bagging area when you put down your own bag."
   }
  ],
  "ideas": "Psychology research backs the note's diagnosis: attention fades over long shifts and rare problems are missed most often, so letting a scale screen everyone and saving full human attention for flagged cases fits the evidence. Weight checking is proven in factories and self-checkouts. The design challenges those systems reveal are choosing a tolerance that avoids constant false alarms, and the fact that weight alone cannot catch a swap of goods with similar weights.",

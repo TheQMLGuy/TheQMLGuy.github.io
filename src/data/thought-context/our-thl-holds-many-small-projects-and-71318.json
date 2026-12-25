@@ -6,14 +6,15 @@
    "year": 2001,
    "url": "https://peps.python.org/pep-0008/",
    "inner": "def snake_case_function():   # 4-space indent\n    MAX_LINE = 79              # constants in CAPS",
-   "says": "My starting belief is that code is read far more often than it is written, so a shared format saves everyone time. I cover naming, layout and formatting for one language. Today formatters enforce rules like mine automatically, which is the lesson for the note: a standard nobody has to remember is a standard that holds."
+   "says": "My starting belief is that code is read far more often than it is written, so a shared format saves everyone time. I cover naming, layout and formatting for one language. Today formatters enforce rules like mine automatically, which is the lesson for the note: a standard nobody has to remember is a standard that holds. It is like a family keeping the spice jars in the same order, so anyone can cook in that kitchen."
   },
   {
    "work": "ISO/IEC 25010, software product quality model",
    "by": "International Organization for Standardization and International Electrotechnical Commission",
    "year": 2011,
+   "url": "https://www.iso.org/standard/35733.html",
    "inner": "quality = { functional suitability, performance efficiency, compatibility,\n            usability, reliability, security, maintainability, portability }",
-   "says": "PEP 8 tells you how code should look; I tell you what good software must be. My eight qualities, such as maintainability, reliability and security, form a global checklist. Mapping each of the note's rules to one of my qualities gives every rule a reason that can be argued about."
+   "says": "PEP 8 tells you how code should look; I tell you what good software must be. My eight qualities, such as maintainability, reliability and security, form a global checklist. Mapping each of the note's rules to one of my qualities gives every rule a reason that can be argued about. It is like a report card with fixed subjects, so every remark a teacher makes belongs under one of them."
   },
   {
    "work": "llms.txt",
@@ -21,7 +22,7 @@
    "year": 2024,
    "url": "https://llmstxt.org/",
    "inner": "# Project\n> one-paragraph summary\n## Docs\n- [Guide](url): what it covers",
-   "says": "PEP 8 and ISO wrote for human readers; I write for the AI reader. I propose a plain markdown file at a site's root that summarises it and links its key pages for language models. I am one of the first AI-first conventions for making a project's structure easy for a model to understand, the new era the note talks about."
+   "says": "PEP 8 and ISO wrote for human readers; I write for the AI reader. I propose a plain markdown file at a site's root that summarises it and links its key pages for language models. I am one of the first AI-first conventions for making a project's structure easy for a model to understand, the new era the note talks about. It is like the map board at the entrance of a mall that tells a visitor where every shop is."
   },
   {
    "work": "AGENTS.md",
@@ -29,7 +30,7 @@
    "year": 2025,
    "url": "https://agents.md/",
    "inner": "## Build\n    npm install && npm test\n## Conventions\n    small functions; tests next to code",
-   "says": "llms.txt describes a site; I instruct the agent working inside a repository. I am a markdown file that tells AI coding agents how to build, test and follow the project's conventions, a README written for agents. I am close to what the note means by AI-era standards, and I am young enough that debating and iterating on me is exactly what the field is doing."
+   "says": "llms.txt describes a site; I instruct the agent working inside a repository. I am a markdown file that tells AI coding agents how to build, test and follow the project's conventions, a README written for agents. I am close to what the note means by AI-era standards, and I am young enough that debating and iterating on me is exactly what the field is doing. It is like the house rules a family leaves on the fridge for a new babysitter."
   }
  ],
  "ideas": "Standards for small projects already exist at several levels: style guides for code (PEP 8), quality models for what good software means (ISO/IEC 25010), and new AI-facing conventions such as llms.txt and AGENTS.md that tell models how a project is laid out. Previous work suggests keeping standards short, enforcing them with tools rather than memory, and tying each rule to a recognised standard so it can be argued about. The AI-first layer is still forming, so debating and iterating, as the note proposes, matches where the field is.",

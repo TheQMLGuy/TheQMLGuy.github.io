@@ -6,7 +6,7 @@
    "year": 1829,
    "url": "https://en.wikipedia.org/wiki/Spectral_theorem",
    "inner": "A = Aᵀ  ⇒  b = c\nD = (a − d)² + 4b² ≥ 0  ⇒  both eigenvalues are real",
-   "says": "I proved that real symmetric matrices have only real eigenvalues. In the note's formula, symmetry means b = c, so the quantity under the root becomes (a − d)² + 4b², a sum of squares that can never be negative. The third case, the complex pair, therefore never happens for a symmetric matrix."
+   "says": "I proved that real symmetric matrices have only real eigenvalues. In the note's formula, symmetry means b = c, so the quantity under the root becomes (a − d)² + 4b², a sum of squares that can never be negative. The third case, the complex pair, therefore never happens for a symmetric matrix. It is like kneading dough by pressing straight down in two directions: it stretches and squashes but never twists."
   },
   {
    "work": "A Memoir on the Theory of Matrices (Cayley–Hamilton theorem)",
@@ -14,7 +14,7 @@
    "year": 1858,
    "url": "https://en.wikipedia.org/wiki/Cayley%E2%80%93Hamilton_theorem",
    "inner": "p(λ) = det(A − λI) = λ² − (a + d)·λ + (ad − bc)\np(A) = A² − T·A + det·I = 0\nD = T² − 4·det = (a − d)² + 4bc",
-   "says": "Cauchy speaks for one family; I speak for every 2×2 matrix. A matrix satisfies its own characteristic equation, and for a 2×2 that is A² − T·A + det·I = 0, the same quadratic the note solves. Expanding T² − 4·det gives exactly (a − d)² + 4bc, so the note's formula is right."
+   "says": "Cauchy speaks for one family; I speak for every 2×2 matrix. A matrix satisfies its own characteristic equation, and for a 2×2 that is A² − T·A + det·I = 0, the same quadratic the note solves. Expanding T² − 4·det gives exactly (a − d)² + 4bc, so the note's formula is right. It is like a key that fits the lock it was cut from: put the matrix into its own equation and everything cancels to zero."
   },
   {
    "work": "Traité des substitutions (Jordan normal form)",
@@ -22,14 +22,15 @@
    "year": 1870,
    "url": "https://en.wikipedia.org/wiki/Jordan_normal_form",
    "inner": "D = 0  ⇒  λ₁ = λ₂ = T/2\nA = (T/2)·I    or    A is similar to [[T/2, 1], [0, T/2]]",
-   "says": "Cayley's quadratic says when the roots coincide; I say what the matrix then looks like. Every matrix is similar to a block form, and with a zero discriminant there are only two options: a multiple of the identity, or a single block with a 1 above the diagonal that cannot be diagonalised. Those are exactly the two cases in the note."
+   "says": "Cayley's quadratic says when the roots coincide; I say what the matrix then looks like. Every matrix is similar to a block form, and with a zero discriminant there are only two options: a multiple of the identity, or a single block with a 1 above the diagonal that cannot be diagonalised. Those are exactly the two cases in the note. It is like a pair of shoes: either they are two separate shoes you can wear apart, or two shoes knotted together by the laces that can never be separated."
   },
   {
    "work": "Nonlinear Dynamics and Chaos (trace-determinant classification)",
    "by": "Steven Strogatz",
    "year": 1994,
+   "url": "https://en.wikipedia.org/wiki/Steven_Strogatz",
    "inner": "dx/dt = A·x\nT² − 4·det > 0:  nodes or a saddle (motion along straight directions)\nT² − 4·det < 0:  spirals or a centre (rotation; grows if T > 0, decays if T < 0)",
-   "says": "I put all three of my predecessors on one picture, the trace-determinant plane for two-dimensional systems. The parabola T² = 4·det separates real eigenvalues, where motion runs along straight directions, from complex ones, where it spirals: rotation with growth or decay. That is the note's reading of a negative discriminant as rotation with scaling, and the sign of the trace says whether the scaling grows or shrinks."
+   "says": "I put all three of my predecessors on one picture, the trace-determinant plane for two-dimensional systems. The parabola T² = 4·det separates real eigenvalues, where motion runs along straight directions, from complex ones, where it spirals: rotation with growth or decay. That is the note's reading of a negative discriminant as rotation with scaling, and the sign of the trace says whether the scaling grows or shrinks. It is like water leaving a basin: sometimes it runs straight to the plughole, sometimes it swirls round as it goes down."
   }
  ],
  "ideas": "The note's formula and case analysis are correct: (a − d)² + 4bc equals T² − 4·det, the discriminant of the characteristic quadratic. Classical results add that symmetric matrices always land in the real case, that the repeated case splits into scalar matrices and Jordan blocks, and that in dynamics the sign of the discriminant decides whether a system spirals or moves straight.",

@@ -1,38 +1,38 @@
 {
-  "previous": [
-    {
-      "work": "Of Studies (Essays)",
-      "by": "Francis Bacon",
-      "year": 1597,
-      "url": null,
-      "inner": "books = tasted ∪ swallowed ∪ (chewed and digested)\n|chewed and digested| ≪ |books|",
-      "says": "In my essay I said that some books are only to be tasted, some swallowed, and a few chewed and digested, read with full care and attention. So the note's comparison is old, and it already carries a lesson: not everything deserves full digestion, and knowing what to taste and what to chew is part of the skill."
-    },
-    {
-      "work": "The Magical Number Seven, Plus or Minus Two",
-      "by": "George A. Miller",
-      "year": 1956,
-      "url": "https://en.wikipedia.org/wiki/The_Magical_Number_Seven,_Plus_or_Minus_Two",
-      "inner": "short-term span ≈ 7 ± 2 chunks\n1 4 9 2 1 7 7 6 (8 items) → 1492, 1776 (2 chunks)",
-      "says": "Bacon speaks of chewing; I measured the mouth. People hold only about seven items in short-term memory, but they get around this by grouping items into chunks, as eight digits become two famous years. That is the closest match to breaking food into pieces small enough to swallow."
-    },
-    {
-      "work": "Levels of Processing: A Framework for Memory Research",
-      "by": "Fergus Craik, Robert Lockhart",
-      "year": 1972,
-      "url": "https://en.wikipedia.org/wiki/Levels-of-processing_effect",
-      "inner": "depth: appearance < sound < meaning\nrecall(meaning) > recall(sound) > recall(appearance)",
-      "says": "Miller cuts information into pieces; we ask what you do with the pieces. Words processed for their meaning are remembered far better than words processed only for how they look or sound. In the digestion picture, shallow processing is swallowing whole, and deep processing, linking the new to what you know, is real absorption."
-    },
-    {
-      "work": "Metaphors We Live By",
-      "by": "George Lakoff, Mark Johnson",
-      "year": 1980,
-      "url": "https://en.wikipedia.org/wiki/Metaphors_We_Live_By",
-      "inner": "IDEAS ARE FOOD:\nraw facts, half-baked idea, hard to swallow, food for thought, digest this",
-      "says": "All three of you reached for food, and we explain why it comes so easily. Everyday language already treats ideas as food, and we argued such metaphors shape how people think, not just how they speak. A metaphor lights up some features and hides others, so the places where digestion and understanding differ deserve as much attention as the places where they match."
-    }
-  ],
-  "ideas": "The digestion comparison is old and built into everyday language, and cognitive psychology supports parts of it: complex information must be broken into chunks the mind can hold, and it is retained mainly when processed for meaning, much as food must be broken down before it can be absorbed. Metaphor research adds a caution: such comparisons guide thinking but also steer it, so the mismatches are as informative as the matches.",
-  "turn": "Bacon, Miller, Craik and Lockhart, and Lakoff and Johnson turn to Divyansh: in his comparison, what plays the stomach, and what finally gets absorbed?"
+ "previous": [
+  {
+   "work": "Of Studies (Essays)",
+   "by": "Francis Bacon",
+   "year": 1597,
+   "url": null,
+   "inner": "books = tasted ∪ swallowed ∪ (chewed and digested)\n|chewed and digested| ≪ |books|",
+   "says": "In my essay I said that some books are only to be tasted, some swallowed, and a few chewed and digested, read with full care and attention. So the note's comparison is old, and it already carries a lesson: not everything deserves full digestion, and knowing what to taste and what to chew is part of the skill."
+  },
+  {
+   "work": "The Magical Number Seven, Plus or Minus Two",
+   "by": "George A. Miller",
+   "year": 1956,
+   "url": "https://en.wikipedia.org/wiki/The_Magical_Number_Seven,_Plus_or_Minus_Two",
+   "inner": "short-term span ≈ 7 ± 2 chunks\n1 4 9 2 1 7 7 6 (8 items) → 1492, 1776 (2 chunks)",
+   "says": "Bacon speaks of chewing; I measured the mouth. People hold only about seven items in short-term memory, but they get around this by grouping items into chunks, as eight digits become two famous years. That is the closest match to breaking food into pieces small enough to swallow."
+  },
+  {
+   "work": "Levels of Processing: A Framework for Memory Research",
+   "by": "Fergus Craik, Robert Lockhart",
+   "year": 1972,
+   "url": "https://en.wikipedia.org/wiki/Levels-of-processing_effect",
+   "inner": "depth: appearance < sound < meaning\nrecall(meaning) > recall(sound) > recall(appearance)",
+   "says": "Miller cuts information into pieces; we ask what you do with the pieces. Words processed for their meaning are remembered far better than words processed only for how they look or sound. In the digestion picture, shallow processing is swallowing whole, and deep processing, linking the new to what you know, is real absorption."
+  },
+  {
+   "work": "Metaphors We Live By",
+   "by": "George Lakoff, Mark Johnson",
+   "year": 1980,
+   "url": "https://en.wikipedia.org/wiki/Metaphors_We_Live_By",
+   "inner": "IDEAS ARE FOOD:\nraw facts, half-baked idea, hard to swallow, food for thought, digest this",
+   "says": "All three of you reached for food, and we explain why it comes so easily. Everyday language already treats ideas as food, and we argued such metaphors shape how people think, not just how they speak. A metaphor lights up some features and hides others, so the places where digestion and understanding differ deserve as much attention as the places where they match. It is like calling a school a factory: the picture lights up timetables and output, and hides the play and friendship that also happen there."
+  }
+ ],
+ "ideas": "The digestion comparison is old and built into everyday language, and cognitive psychology supports parts of it: complex information must be broken into chunks the mind can hold, and it is retained mainly when processed for meaning, much as food must be broken down before it can be absorbed. Metaphor research adds a caution: such comparisons guide thinking but also steer it, so the mismatches are as informative as the matches.",
+ "turn": "Bacon, Miller, Craik and Lockhart, and Lakoff and Johnson turn to Divyansh: in his comparison, what plays the stomach, and what finally gets absorbed?"
 }

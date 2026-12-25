@@ -6,7 +6,7 @@
    "year": 2019,
    "url": "https://arxiv.org/abs/1907.06554",
    "inner": "if ambiguous(q):\n    c* = argmax_c expected_gain(c)   # best question\n    q = refine(q, answer(c*))",
-   "says": "We studied asking before acting. When a request was ambiguous, one well-chosen clarifying question improved what the system retrieved. That supports the note's step of consulting the user before cutting, as long as the questions are few and genuinely useful."
+   "says": "We studied asking before acting. When a request was ambiguous, one well-chosen clarifying question improved what the system retrieved. That supports the note's step of consulting the user before cutting, as long as the questions are few and genuinely useful. It is like a shopkeeper asking whether you want the big packet or the small one before ringing up your order."
   },
   {
    "work": "Large Language Models Can Be Easily Distracted by Irrelevant Context",
@@ -14,7 +14,7 @@
    "year": 2023,
    "url": "https://arxiv.org/abs/2302.00093",
    "inner": "acc(problem) > acc(problem + irrelevant sentence)",
-   "says": "Aliannejadi's team shows how to ask; we show why the filter is worth building. Adding irrelevant sentences to problems lowered model accuracy. So clutter does real harm to the answer, it does not just waste space."
+   "says": "Aliannejadi's team shows how to ask; we show why the filter is worth building. Adding irrelevant sentences to problems lowered model accuracy. So clutter does real harm to the answer, it does not just waste space. It is like following directions from someone who keeps adding stories about the neighbours: the extra talk makes you miss the turn."
   },
   {
    "work": "LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models",
@@ -22,7 +22,7 @@
    "year": 2023,
    "url": "https://arxiv.org/abs/2310.05736",
    "inner": "keep token t  if  −log p_small(t | context) > threshold\nbudget split across instruction, examples and question",
-   "says": "Shi's team names the harm; I am one cure. A small language model scores each token by how surprising it is and drops the predictable ones, compressing prompts many times over with little loss. But I prune automatically and never ask, so I am the opposite of the note's user-in-the-loop design."
+   "says": "Shi's team names the harm; I am one cure. A small language model scores each token by how surprising it is and drops the predictable ones, compressing prompts many times over with little loss. But I prune automatically and never ask, so I am the opposite of the note's user-in-the-loop design. It is like shortening a long text message by deleting the words anyone could guess, without asking the sender what mattered."
   },
   {
    "work": "System 2 Attention (is something you might need too)",
@@ -30,7 +30,7 @@
    "year": 2023,
    "url": "https://arxiv.org/abs/2311.11829",
    "inner": "x′ = rewrite_keep_relevant_and_question(LLM, x)\ny  = LLM(x′)",
-   "says": "Jiang's team prunes by surprise; we prune by meaning. The model first rewrites the input, keeping only the relevant parts and the actual question, then answers from that rewrite, and accuracy and objectivity improved. That is close to the note's filter that understands intent before pruning; what the note adds is asking the user before anything is cut."
+   "says": "Jiang's team prunes by surprise; we prune by meaning. The model first rewrites the input, keeping only the relevant parts and the actual question, then answers from that rewrite, and accuracy and objectivity improved. That is close to the note's filter that understands intent before pruning; what the note adds is asking the user before anything is cut. It is like a student who rewrites a long exam question in their own words, keeping only what is asked, before solving it."
   }
  ],
  "ideas": "Clutter harms model answers, and both automatic compression and intent-aware rewriting can help. The note's new element is asking the user before cutting, which research on clarifying questions supports when the questions are few and targeted. That the filter helps small models more than large ones is plausible but less directly tested.",

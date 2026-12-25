@@ -6,7 +6,7 @@
    "year": 1824,
    "url": "https://en.wikipedia.org/wiki/Carnot_cycle",
    "inner": "best cooling per unit of work:  COP = T_c / (T_h − T_c)\nT_c = 4 K,  T_h = 300 K:  4/296  ⇒  at least 74 W of work per 1 W removed\nT_c = 0.01 K:  ⇒  about 30,000 W per 1 W removed",
-   "says": "I showed that a heat engine's best efficiency is set by its hot and cold temperatures. Run backwards it becomes a refrigerator, and the same reasoning, written with the absolute temperature scale built on it later, gives the best possible cooling per unit of work, which collapses as the cold side gets colder. Removing one watt at 4 kelvin while dumping heat into a 300-kelvin room takes at least 74 watts of work, and at a hundredth of a kelvin about 30,000 watts."
+   "says": "I showed that a heat engine's best efficiency is set by its hot and cold temperatures. Run backwards it becomes a refrigerator, and the same reasoning, written with the absolute temperature scale built on it later, gives the best possible cooling per unit of work, which collapses as the cold side gets colder. Removing one watt at 4 kelvin while dumping heat into a 300-kelvin room takes at least 74 watts of work, and at a hundredth of a kelvin about 30,000 watts. It is like carrying buckets of water uphill: the higher the hill, the more effort each bucket costs."
   },
   {
    "work": "Second law of thermodynamics (Clausius statement)",
@@ -14,7 +14,7 @@
    "year": 1850,
    "url": "https://en.wikipedia.org/wiki/Second_law_of_thermodynamics",
    "inner": "heat flows hot → cold by itself\ncold → hot needs work W\nheat dumped = heat removed + W  >  heat removed",
-   "says": "Carnot gives the price; I give the reason. Heat does not flow from a colder body to a hotter one by itself, while friction, electric current and computation turn energy into heat with no help at all. So making heat is going downhill and making cold is pushing heat uphill, which always costs work and dumps even more heat somewhere else."
+   "says": "Carnot gives the price; I give the reason. Heat does not flow from a colder body to a hotter one by itself, while friction, electric current and computation turn energy into heat with no help at all. So making heat is going downhill and making cold is pushing heat uphill, which always costs work and dumps even more heat somewhere else. It is like a cup of hot tea that cools on its own, while getting a glass of water ice-cold needs a fridge plugged into the wall."
   },
   {
    "work": "Third law of thermodynamics (unattainability principle)",
@@ -22,7 +22,7 @@
    "year": 1912,
    "url": "https://en.wikipedia.org/wiki/Third_law_of_thermodynamics",
    "inner": "reaching T = 0 would take infinitely many steps\neach cooling step removes a smaller share of the remaining entropy\nS(T) → S₀ as T → 0",
-   "says": "Clausius explains why cold costs; I explain why the very coldest costs most. Absolute zero cannot be reached in any finite number of steps, and each step closer gets harder. That is why the fridges that hold qubits at thousandths of a kelvin are elaborate dilution refrigerators rather than stronger kitchen fridges."
+   "says": "Clausius explains why cold costs; I explain why the very coldest costs most. Absolute zero cannot be reached in any finite number of steps, and each step closer gets harder. That is why the fridges that hold qubits at thousandths of a kelvin are elaborate dilution refrigerators rather than stronger kitchen fridges. It is like walking halfway to a wall, then half of what is left, again and again: each step is shorter and the wall is never touched."
   },
   {
    "work": "Irreversibility and Heat Generation in the Computing Process (Landauer's principle)",
@@ -30,7 +30,7 @@
    "year": 1961,
    "url": "https://en.wikipedia.org/wiki/Landauer%27s_principle",
    "inner": "minimum heat per erased bit = k_B · T · ln 2\nT = 300 K:   ≈ 2.9 × 10⁻²¹ J\nT = 0.01 K:  ≈ 10⁻²⁵ J",
-   "says": "I tie the data centres into this story. Erasing a single bit of information must release at least a tiny, fixed amount of heat that grows with temperature, so computation produces heat in principle and Clausius's uphill cost of removing it is built in. The colder the computer, the smaller that minimum, though Carnot's numbers show the cooling then costs far more."
+   "says": "I tie the data centres into this story. Erasing a single bit of information must release at least a tiny, fixed amount of heat that grows with temperature, so computation produces heat in principle and Clausius's uphill cost of removing it is built in. The colder the computer, the smaller that minimum, though Carnot's numbers show the cooling then costs far more. It is like an eraser warming the page slightly as it rubs out pencil marks: wiping out information always leaves a little heat behind."
   }
  ],
  "ideas": "Thermodynamics explains the asymmetry: heat is where energy ends up by itself, while cold requires moving heat against its natural flow, paying with work and releasing extra heat. The cost per watt removed grows steeply as the target temperature drops, and absolute zero is unreachable, so the extreme cold that qubits need is especially expensive. Because every computation sheds heat, cooling is a built-in running cost from data centres to quantum chips.",

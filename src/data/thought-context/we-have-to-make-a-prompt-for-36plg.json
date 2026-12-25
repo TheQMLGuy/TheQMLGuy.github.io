@@ -1,38 +1,38 @@
 {
-  "previous": [
-    {
-      "work": "The Pyramid Principle",
-      "by": "Barbara Minto",
-      "year": 1987,
-      "url": null,
-      "inner": "main point\n├─ key line 1 → supporting points\n└─ key line 2 → supporting points",
-      "says": "Consultants have fought the wall of text for decades with my method: state the main point first, then group supporting points beneath it in a clear hierarchy. A reader who stops after one line still has what matters. A restructuring prompt can borrow my order: conclusion first, then grouped reasons."
-    },
-    {
-      "work": "Large Language Models Are Human-Level Prompt Engineers",
-      "by": "Yongchao Zhou and colleagues",
-      "year": 2022,
-      "url": "https://arxiv.org/abs/2211.01910",
-      "inner": "candidates = LLM.propose_instructions(task, n = 50)\nbest = argmax over c of score(c, held-out examples)",
-      "says": "Minto writes for human readers; I let a model write for a model. A language model proposed and scored many candidate instructions for another model, and the best often matched or beat human-written prompts. So a prompt that rewrites prompts works, but notice what I optimised: test scores, not readable structure, so the rewriter must be told what good means."
-    },
-    {
-      "work": "Lost in the Middle: How Language Models Use Long Contexts",
-      "by": "Nelson F. Liu and colleagues",
-      "year": 2023,
-      "url": "https://arxiv.org/abs/2307.03172",
-      "inner": "accuracy(position of the key fact):\nhigh at the start, low in the middle, high at the end   (U-shape)",
-      "says": "Zhou shows rewriting helps; I show why the wall of text fails. Models use information at the start and end of a long input far better than information in the middle. The note's fear is measured, and it gives the rewriter a rule: put the key points where models attend best, at the top and at the end."
-    },
-    {
-      "work": "LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models",
-      "by": "Huiqiang Jiang, Qianhui Wu, Chin-Yew Lin, Yuqing Yang, Lili Qiu",
-      "year": 2023,
-      "url": "https://arxiv.org/abs/2310.05736",
-      "inner": "keep token t if surprise(t | small LM) is high\ndrop the predictable filler   (up to ~20× shorter, small loss)",
-      "says": "Liu says where to put the points; I help find which points matter. I use a small language model to drop low-information words and keep the ones that carry meaning, often shrinking a prompt many times with little loss. Separating essential from filler can be done automatically, and it is the first step of any prompt that restructures prompts."
-    }
-  ],
-  "ideas": "The wall-of-text problem is documented: models attend best to the start and end of long inputs and can miss points buried in the middle. Prior work supplies three tools for the fix: human writing methods that state the main point first and group support under it, automatic prompt rewriting by language models, and compression that keeps only high-information content. A prompt that restructures prompts would combine them: extract the key points, order them by priority, and place them where models attend.",
-  "turn": "Minto, Zhou, Liu and LLMLingua turn to Divyansh: what should his prompt do first, find the key points, rank them, or move them?"
+ "previous": [
+  {
+   "work": "The Pyramid Principle",
+   "by": "Barbara Minto",
+   "year": 1987,
+   "url": "https://en.wikipedia.org/wiki/Barbara_Minto",
+   "inner": "main point\n├─ key line 1 → supporting points\n└─ key line 2 → supporting points",
+   "says": "Consultants have fought the wall of text for decades with my method: state the main point first, then group supporting points beneath it in a clear hierarchy. A reader who stops after one line still has what matters. A restructuring prompt can borrow my order: conclusion first, then grouped reasons. It is like a newspaper story that puts the headline first, so a reader who stops after one line still knows what happened."
+  },
+  {
+   "work": "Large Language Models Are Human-Level Prompt Engineers",
+   "by": "Yongchao Zhou and colleagues",
+   "year": 2022,
+   "url": "https://arxiv.org/abs/2211.01910",
+   "inner": "candidates = LLM.propose_instructions(task, n = 50)\nbest = argmax over c of score(c, held-out examples)",
+   "says": "Minto writes for human readers; I let a model write for a model. A language model proposed and scored many candidate instructions for another model, and the best often matched or beat human-written prompts. So a prompt that rewrites prompts works, but notice what I optimised: test scores, not readable structure, so the rewriter must be told what good means. It is like asking one coaching class to write the practice sheets for another and keeping whichever sheet raises marks, even if it is ugly to read."
+  },
+  {
+   "work": "Lost in the Middle: How Language Models Use Long Contexts",
+   "by": "Nelson F. Liu and colleagues",
+   "year": 2023,
+   "url": "https://arxiv.org/abs/2307.03172",
+   "inner": "accuracy(position of the key fact):\nhigh at the start, low in the middle, high at the end   (U-shape)",
+   "says": "Zhou shows rewriting helps; I show why the wall of text fails. Models use information at the start and end of a long input far better than information in the middle. The note's fear is measured, and it gives the rewriter a rule: put the key points where models attend best, at the top and at the end. It is like a long announcement at a railway station: you catch the start and the end and miss the platform number in the middle."
+  },
+  {
+   "work": "LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models",
+   "by": "Huiqiang Jiang, Qianhui Wu, Chin-Yew Lin, Yuqing Yang, Lili Qiu",
+   "year": 2023,
+   "url": "https://arxiv.org/abs/2310.05736",
+   "inner": "keep token t if surprise(t | small LM) is high\ndrop the predictable filler   (up to ~20× shorter, small loss)",
+   "says": "Liu says where to put the points; I help find which points matter. I use a small language model to drop low-information words and keep the ones that carry meaning, often shrinking a prompt many times with little loss. Separating essential from filler can be done automatically, and it is the first step of any prompt that restructures prompts. It is like typing a text message in a hurry, dropping the little words while keeping the ones that carry the meaning."
+  }
+ ],
+ "ideas": "The wall-of-text problem is documented: models attend best to the start and end of long inputs and can miss points buried in the middle. Prior work supplies three tools for the fix: human writing methods that state the main point first and group support under it, automatic prompt rewriting by language models, and compression that keeps only high-information content. A prompt that restructures prompts would combine them: extract the key points, order them by priority, and place them where models attend.",
+ "turn": "Minto, Zhou, Liu and LLMLingua turn to Divyansh: what should his prompt do first, find the key points, rank them, or move them?"
 }

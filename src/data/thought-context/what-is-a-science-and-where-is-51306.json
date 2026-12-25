@@ -6,7 +6,7 @@
    "year": 1843,
    "url": "https://en.wikipedia.org/wiki/Mill%27s_Methods",
    "inner": "case 1: light, warmth, humidity     → growth\ncase 2: no light, warmth, humidity  → no growth\n∴ light is the cause, or part of it   (method of difference)",
-   "says": "My method of difference compares cases that differ in only one circumstance; whatever differs in the outcome is due to that circumstance. The note's window example is my method: vary the light, hold temperature and humidity fixed, and keep a control group. Done that way, an observation becomes a test."
+   "says": "My method of difference compares cases that differ in only one circumstance; whatever differs in the outcome is due to that circumstance. The note's window example is my method: vary the light, hold temperature and humidity fixed, and keep a control group. Done that way, an observation becomes a test. It is like testing a new fertiliser by growing two pots side by side, same soil, same water, only one of them fed."
   },
   {
    "work": "The Logic of Scientific Discovery (falsifiability)",
@@ -14,7 +14,7 @@
    "year": 1934,
    "url": "https://plato.stanford.edu/entries/popper/",
    "inner": "T ⇒ O,  not O,  ∴ not T     (a refutation is valid)\nT ⇒ O,  O,  ⊬ T              (a confirmation proves nothing)\nscientific(T)  ⇔  some possible observation contradicts T",
-   "says": "Mill says how to find a cause; I say what makes a claim scientific at all. A theory is scientific only if some possible observation could refute it, because no number of confirmations proves it but one clear failure can sink it. The note's definition of science as trying to prove yourself wrong is mine, and its line about conviction is my demarcation."
+   "says": "Mill says how to find a cause; I say what makes a claim scientific at all. A theory is scientific only if some possible observation could refute it, because no number of confirmations proves it but one clear failure can sink it. The note's definition of science as trying to prove yourself wrong is mine, and its line about conviction is my demarcation. It is like a claim that every mango in a crate is sweet: a hundred sweet ones do not prove it, but one sour mango settles it."
   },
   {
    "work": "The Structure of Scientific Revolutions",
@@ -22,7 +22,7 @@
    "year": 1962,
    "url": "https://plato.stanford.edu/entries/thomas-kuhn/",
    "inner": "normal science: solve puzzles inside paradigm P\nanomaly ⇒ set aside, P not abandoned\nanomalies pile up ⇒ crisis ⇒ revolution: P → P′",
-   "says": "I have to complicate Popper's picture, and so the note's. When I looked at how scientists actually work, they mostly do not try to refute their framework; they solve puzzles within it and set anomalies aside until a crisis forces change. So real science includes long stretches of committed work that can look like conviction from outside."
+   "says": "I have to complicate Popper's picture, and so the note's. When I looked at how scientists actually work, they mostly do not try to refute their framework; they solve puzzles within it and set anomalies aside until a crisis forces change. So real science includes long stretches of committed work that can look like conviction from outside. It is like a cricket team that keeps its batting order through a few bad matches and changes it only after a losing season."
   },
   {
    "work": "Falsification and the Methodology of Scientific Research Programmes",
@@ -30,7 +30,7 @@
    "year": 1970,
    "url": "https://plato.stanford.edu/entries/lakatos/",
    "inner": "research programme = hard core + protective belt of auxiliary hypotheses\nprogressive  ⇔  predicts new facts that are then confirmed\ndegenerating ⇔  only patches itself after each surprise",
-   "says": "I stand between Popper and Kuhn. A single refutation rarely kills a theory, because auxiliary assumptions can absorb it, as Kuhn saw; but that does not make every defence acceptable. I draw the line between progressive programmes, which keep predicting new facts that come true, and degenerating ones, which only patch themselves after each surprise."
+   "says": "I stand between Popper and Kuhn. A single refutation rarely kills a theory, because auxiliary assumptions can absorb it, as Kuhn saw; but that does not make every defence acceptable. I draw the line between progressive programmes, which keep predicting new facts that come true, and degenerating ones, which only patch themselves after each surprise. It is like two shops: one keeps launching new products that sell, the other only keeps patching old ones after each complaint."
   }
  ],
  "ideas": "The note's view matches Popper, and its window example is Mill's method of difference with a control group. Later philosophers kept the spirit but moved the line: scientists often defend theories against single failures, so the better test is whether a theory keeps making risky new predictions that come true. There is still no single agreed criterion; most accounts treat demarcation as a cluster of signs, with openness to refutation central among them.",

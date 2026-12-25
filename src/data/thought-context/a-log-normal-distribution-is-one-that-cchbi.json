@@ -6,7 +6,7 @@
    "year": 1810,
    "url": "https://en.wikipedia.org/wiki/Central_limit_theorem",
    "inner": "X₁, …, Xₙ independent, mean μ, variance σ², none dominating\n(X₁ + … + Xₙ − nμ) / (σ√n) → Normal(0, 1)",
-   "says": "I am the force that pulls sums into a bell curve. I don't care about products at all: give me many small independent pieces that add, none of them dominant, and the bell appears. Whatever the logarithm does, my work only starts once something has been turned into a sum."
+   "says": "I am the force that pulls sums into a bell curve. I don't care about products at all: give me many small independent pieces that add, none of them dominant, and the bell appears. Whatever the logarithm does, my work only starts once something has been turned into a sum. It is like the total of many dice thrown together in a board game: no single die decides, and the totals pile up into a bell."
   },
   {
    "work": "The law of the geometric mean",
@@ -14,7 +14,7 @@
    "year": 1879,
    "url": null,
    "inner": "Y = F₁ · F₂ · … · Fₙ\nlog Y = log F₁ + log F₂ + … + log Fₙ  → Normal(μ, σ²)\nY = e^(log Y),  geometric mean of Y = e^μ",
-   "says": "I took Laplace's law and fed it logarithms. When effects multiply, their logs add, so Laplace's bell shows up in log space, and that is my law. Because the log is one-to-one on positive numbers, I lose nothing: the centre of my bell is simply the log of the geometric mean, and I can walk back with the exponential whenever I like. So to the note's question, my answer is a restatement, not a loss."
+   "says": "I took Laplace's law and fed it logarithms. When effects multiply, their logs add, so Laplace's bell shows up in log space, and that is my law. Because the log is one-to-one on positive numbers, I lose nothing: the centre of my bell is simply the log of the geometric mean, and I can walk back with the exponential whenever I like. So to the note's question, my answer is a restatement, not a loss. It is like the storage bar on a phone that jumps from KB to MB to GB: the scale moves in multiples, yet every size converts back exactly."
   },
   {
    "work": "Gibrat's law (Les inégalités économiques)",
@@ -22,7 +22,7 @@
    "year": 1931,
    "url": "https://en.wikipedia.org/wiki/Gibrat%27s_law",
    "inner": "Sₜ₊₁ = Sₜ · (1 + εₜ),  εₜ independent of Sₜ\nlog Sₜ = log S₀ + Σ log(1 + εₖ)  ≈ Normal\nmean = e^(μ + σ²/2)  >  median = e^μ",
-   "says": "I agree with McAlister and carry him into firms and cities: if each one grows by a random percentage that has nothing to do with its size, sizes end up log-normal. The note's skewed wealth, cities and prices are my territory. But I'd point out what the translation changes: the ordinary average gets dragged up by a few giants, while the average of the logs tracks the typical firm. Same information, different summary looks natural."
+   "says": "I agree with McAlister and carry him into firms and cities: if each one grows by a random percentage that has nothing to do with its size, sizes end up log-normal. The note's skewed wealth, cities and prices are my territory. But I'd point out what the translation changes: the ordinary average gets dragged up by a few giants, while the average of the logs tracks the typical firm. Same information, different summary looks natural. It is like salaries rising by a percentage each year: a 10 percent raise adds far more to a big salary than to a small one, so the gap keeps stretching."
   },
   {
    "work": "A brief history of generative models for power law and lognormal distributions",
@@ -30,7 +30,7 @@
    "year": 2004,
    "url": null,
    "inner": "multiplicative growth  ⇒  log-normal\nmultiplicative growth + floor on size (or random lifetimes)  ⇒  P(S > s) ∝ s^(−α)",
-   "says": "I want to adjust Gibrat's story a little. Change the process only slightly, a minimum size, or things born and dying at random times, and the log-normal turns into a power law with an even heavier tail. Top wealth usually looks more like that power law than like a log-normal, so the note's examples are only partly log-normal. The logarithm loses nothing about the numbers; the real forgetting happens when a whole growth process is boiled down to one histogram, because quite different processes leave near-identical shapes."
+   "says": "I want to adjust Gibrat's story a little. Change the process only slightly, a minimum size, or things born and dying at random times, and the log-normal turns into a power law with an even heavier tail. Top wealth usually looks more like that power law than like a log-normal, so the note's examples are only partly log-normal. The logarithm loses nothing about the numbers; the real forgetting happens when a whole growth process is boiled down to one histogram, because quite different processes leave near-identical shapes. It is like two cakes that look the same on the plate though one was baked and one was steamed: the finished shape alone cannot tell you the recipe."
   }
  ],
  "ideas": "The logarithm is one-to-one on positive numbers, so taking it loses no information about the values: every statement about the product can be translated back exactly. What changes is which summaries look natural, since the average of the logs is the geometric mean and the ordinary mean is pulled up by the tail. Information is lost earlier, in going from a detailed growth process to a single distribution, because pure multiplicative growth, growth with a floor and growth with random lifetimes can produce log-normal or power-law shapes that are hard to tell apart from data.",

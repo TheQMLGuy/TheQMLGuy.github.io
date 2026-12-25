@@ -6,7 +6,7 @@
    "year": 1880,
    "url": "https://en.wikipedia.org/wiki/Venn_diagram",
    "inner": "n sets ⇒ 2ⁿ regions\nregion = A₁ or A₁ᶜ  ∩  A₂ or A₂ᶜ  ∩ … ∩  Aₙ or Aₙᶜ",
-   "says": "I draw n sets so that every one of the 2ⁿ possible overlaps gets its own region. Each region is an atom of a Boolean algebra, and unions of regions make up the whole lattice of subsets ordered by inclusion. So the student is right that my diagrams live in the lattice of subsets."
+   "says": "I draw n sets so that every one of the 2ⁿ possible overlaps gets its own region. Each region is an atom of a Boolean algebra, and unions of regions make up the whole lattice of subsets ordered by inclusion. So the student is right that my diagrams live in the lattice of subsets. It is like sorting a class by who plays cricket, who sings and who paints: every mix, even none of the three, gets its own corner of the room."
   },
   {
    "work": "On the abstract properties of linear dependence",
@@ -14,7 +14,7 @@
    "year": 1935,
    "url": "https://en.wikipedia.org/wiki/Matroid",
    "inner": "closure cl on subsets of E, plus exchange:\ny ∈ cl(X ∪ {x}) and y ∉ cl(X)  ⇒  x ∈ cl(X ∪ {y})",
-   "says": "Venn, you picture sets; I tried to capture what independence means in general, and I did it with a closure operator, a rule saying what a set of elements already spans. My matroids need one extra law, the exchange property, which makes dependence symmetric. Keep that law in mind, because it decides whether I fit the student's bridge."
+   "says": "Venn, you picture sets; I tried to capture what independence means in general, and I did it with a closure operator, a rule saying what a set of elements already spans. My matroids need one extra law, the exchange property, which makes dependence symmetric. Keep that law in mind, because it decides whether I fit the student's bridge. It is like two complete line-ups picked from one squad: if one has more players, one of its extra players can always fill a gap in the other, and that swapping rule is what I insist on."
   },
   {
    "work": "Dependency structures of data base relationships (Armstrong's axioms)",
@@ -22,7 +22,7 @@
    "year": 1974,
    "url": "https://en.wikipedia.org/wiki/Armstrong%27s_axioms",
    "inner": "Y ⊆ X ⇒ X→Y;   X→Y ⇒ XZ→YZ;   X→Y, Y→Z ⇒ X→Z\nX⁺ = everything X determines: X ⊆ X⁺,  X ⊆ Y ⇒ X⁺ ⊆ Y⁺,  (X⁺)⁺ = X⁺\nwith only A→B:  B ∈ {A}⁺ but A ∉ {B}⁺  (exchange fails)",
-   "says": "My three rules generate every functional dependency, and the set of everything X determines behaves as a closure operator on the subsets of attributes, which is the student's which-things-must-go-together idea. Whitney, my closure usually lacks your exchange law: with just A determines B, B lies in A's closure but A does not lie in B's. So matroids are a narrower special case, not the general frame for dependencies."
+   "says": "My three rules generate every functional dependency, and the set of everything X determines behaves as a closure operator on the subsets of attributes, which is the student's which-things-must-go-together idea. Whitney, my closure usually lacks your exchange law: with just A determines B, B lies in A's closure but A does not lie in B's. So matroids are a narrower special case, not the general frame for dependencies. It is like a roll number and a student's name: knowing the roll number tells you the name, but knowing the name does not tell you the roll number."
   },
   {
    "work": "Restructuring lattice theory (Formal concept analysis)",
@@ -30,7 +30,7 @@
    "year": 1982,
    "url": "https://en.wikipedia.org/wiki/Formal_concept_analysis",
    "inner": "context (objects G, attributes M, relation I)\nA′ = attributes shared by all of A;  B′ = objects having all of B\nconcept = (A, B) with A′ = B and B′ = A\nimplication X→Y holds ⇔ Y ⊆ X″",
-   "says": "Armstrong, I can take your dependencies in directly. From a table of objects and attributes I build a lattice of concepts, and the implications between attributes obey exactly your three rules; the dependencies of a database table can be computed as implications of a derived table. Venn's regions and your closures both sit inside this one picture, so I am the most direct existing bridge for the student's claim."
+   "says": "Armstrong, I can take your dependencies in directly. From a table of objects and attributes I build a lattice of concepts, and the implications between attributes obey exactly your three rules; the dependencies of a database table can be computed as implications of a derived table. Venn's regions and your closures both sit inside this one picture, so I am the most direct existing bridge for the student's claim. It is like a shop's product chart with tick marks: you can read off rules such as every frozen item is also refrigerated straight from the columns."
   }
  ],
  "ideas": "The conversation supports the note's core with one refinement. Venn regions are atoms of the subset lattice of the sets drawn, while functional dependencies act on the subset lattice of attributes; the shared structure is a closure system on a powerset, a family of subsets closed under intersection. Formal concept analysis already makes the dependency side precise, while matroids require an exchange law that dependencies usually lack.",

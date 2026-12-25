@@ -14,7 +14,7 @@
    "year": 1996,
    "url": "https://datatracker.ietf.org/doc/html/rfc1939",
    "inner": "C: USER name;  C: PASS …\nC: LIST\nC: RETR 1\nC: DELE 1;  C: QUIT",
-   "says": "Once Postel has dropped the mail off, I let your program collect it: download each message and, usually, delete it from the server. That works for one computer. With a phone and a laptop, the mail ends up scattered, which is the problem IMAP was built to solve."
+   "says": "Once Postel has dropped the mail off, I let your program collect it: download each message and, usually, delete it from the server. That works for one computer. With a phone and a laptop, the mail ends up scattered, which is the problem IMAP was built to solve. It is like collecting letters from a post office box and taking them home, so each letter ends up in only one house."
   },
   {
    "work": "Internet Message Access Protocol version 4rev1, RFC 3501",
@@ -22,7 +22,7 @@
    "year": 2003,
    "url": "https://datatracker.ietf.org/doc/html/rfc3501",
    "inner": "C: a1 LOGIN name …\nC: a2 SELECT INBOX\nC: a3 FETCH 1 (FLAGS BODY[HEADER])\nC: a4 STORE 1 +FLAGS (\\Seen)",
-   "says": "I designed IMAP in 1986 to do the opposite of POP3: keep the mail on the server and let every device look at the same copy. Your program logs in, opens a mailbox, and sends tagged commands to list, search and fetch messages or set flags like seen, and I answer line by line. That is why reading a message on your phone marks it read on your laptop too."
+   "says": "I designed IMAP in 1986 to do the opposite of POP3: keep the mail on the server and let every device look at the same copy. Your program logs in, opens a mailbox, and sends tagged commands to list, search and fetch messages or set flags like seen, and I answer line by line. That is why reading a message on your phone marks it read on your laptop too. It is like a shared family notice board: everyone reads the same board, so a note crossed off by one person is crossed off for all."
   },
   {
    "work": "IMAP version 4rev2, RFC 9051",
@@ -30,7 +30,7 @@
    "year": 2021,
    "url": "https://datatracker.ietf.org/doc/html/rfc9051",
    "inner": "C: a5 MOVE 1 Archive\nC: a6 IDLE\nS: * 4 EXISTS        (new mail pushed while waiting)",
-   "says": "We are Crispin's protocol brought up to date. We folded in extensions that had grown up around it: moving a message between folders in one step, waiting for new mail without asking over and over, and proper support for text in every language. The idea stays his: one true copy on the server, many windows onto it."
+   "says": "We are Crispin's protocol brought up to date. We folded in extensions that had grown up around it: moving a message between folders in one step, waiting for new mail without asking over and over, and proper support for text in every language. The idea stays his: one true copy on the server, many windows onto it. It is like that shared notice board getting a bell that rings when a new note goes up, so nobody has to keep walking over to check."
   }
  ],
  "ideas": "Email uses separate protocols for separate jobs: SMTP carries mail between servers, while IMAP lets apps read and organise mail kept on the server, unlike POP3, which downloads it away. IMAP is a text conversation over a usually encrypted connection in which the client asks for message lists, headers or bodies and changes flags or folders, and the server keeps the single true copy. That shared copy is why every device shows the same inbox.",

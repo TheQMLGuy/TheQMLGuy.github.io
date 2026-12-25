@@ -6,7 +6,7 @@
    "year": 1609,
    "url": "https://en.wikipedia.org/wiki/Kepler's_laws_of_planetary_motion",
    "inner": "r(θ) = a(1 − e²) / (1 + e·cos θ),   Earth: e ≈ 0.0167\nr² · dθ/dt = constant  (equal areas in equal times)",
-   "says": "I watched the planets and found they do not move on circles at steady speed. Earth goes around the Sun on an ellipse and moves faster when it is closer. Its spin about its own axis is close to steady turning and fits a rotating unit vector well, but its revolution is only approximately a steady circle, so one plain exponential is an approximation."
+   "says": "I watched the planets and found they do not move on circles at steady speed. Earth goes around the Sun on an ellipse and moves faster when it is closer. Its spin about its own axis is close to steady turning and fits a rotating unit vector well, but its revolution is only approximately a steady circle, so one plain exponential is an approximation. It is like a cyclist on an oval track who speeds up on the near bend and slows on the far one, so one steady pace cannot describe the whole lap."
   },
   {
    "work": "Introductio in analysin infinitorum (Euler's formula)",
@@ -14,7 +14,7 @@
    "year": 1748,
    "url": "https://en.wikipedia.org/wiki/Euler's_formula",
    "inner": "e^(iθ) = cos θ + i·sin θ\nθ = ωt  ⇒  z(t) = e^(iωt)  (steady rotation)\nhour k  ↦  i · e^(−2πik/12)",
-   "says": "Kepler, for steady turning I am exactly what the note wants. Put the angle in the exponent, let the angle grow with time, and a point goes round the unit circle, returning after each full turn. The twelve clock marks are the 12th roots of unity, turned so 12 sits at the top and running clockwise. Your ellipse can also be written with complex numbers, just not as a single steady e^(iωt)."
+   "says": "Kepler, for steady turning I am exactly what the note wants. Put the angle in the exponent, let the angle grow with time, and a point goes round the unit circle, returning after each full turn. The twelve clock marks are the 12th roots of unity, turned so 12 sits at the top and running clockwise. Your ellipse can also be written with complex numbers, just not as a single steady e^(iωt). It is like the tip of a ceiling fan blade, going round at one speed and coming back to the same spot every turn."
   },
   {
    "work": "Disquisitiones Arithmeticae (cyclotomy and constructible polygons)",
@@ -22,7 +22,7 @@
    "year": 1801,
    "url": "https://en.wikipedia.org/wiki/Constructible_polygon",
    "inner": "x^p − 1 = (x − 1)(x^(p−1) + … + x + 1)\nregular p-gon (p prime) constructible  ⇔  p = 2^(2^m) + 1",
-   "says": "Euler, I used your roots of unity to answer the note's second question long before it was asked. For a prime number of parts, I studied the equation those roots satisfy and proved that a regular polygon with a prime number of sides can be drawn with ruler and compass exactly when the prime is a Fermat prime, such as 17. So yes, the complex plane proves things about circles cut into prime parts."
+   "says": "Euler, I used your roots of unity to answer the note's second question long before it was asked. For a prime number of parts, I studied the equation those roots satisfy and proved that a regular polygon with a prime number of sides can be drawn with ruler and compass exactly when the prime is a Fermat prime, such as 17. So yes, the complex plane proves things about circles cut into prime parts. It is like being told in advance whether a round cake can be cut into 17 equal slices using only a ruler and compass."
   },
   {
    "work": "Théorie analytique de la chaleur (Fourier series)",
@@ -30,7 +30,7 @@
    "year": 1822,
    "url": "https://en.wikipedia.org/wiki/Fourier_series",
    "inner": "∫₀^{2π} e^(inθ) dθ = 2π if n = 0, else 0\n∫_a^b e^(inθ) dθ = (e^(inb) − e^(ina)) / (in),  n ≠ 0\nc_n = (1/2π) ∫₀^{2π} f(θ) e^(−inθ) dθ",
-   "says": "Gauss, Euler, the note's last question is mine: how to integrate over a range of angles. Write the quantity in terms of e^(inθ), and integrating over any arc is a one-line formula; over the full circle every term vanishes except the constant one. That is how I pick apart any repeating pattern, from heat to a clock's ticking, into its turning pieces."
+   "says": "Gauss, Euler, the note's last question is mine: how to integrate over a range of angles. Write the quantity in terms of e^(inθ), and integrating over any arc is a one-line formula; over the full circle every term vanishes except the constant one. That is how I pick apart any repeating pattern, from heat to a clock's ticking, into its turning pieces. It is like a music app's equaliser splitting a song into bass, middle and treble, each one a steady turning piece."
   }
  ],
  "ideas": "The clock-as-roots-of-unity view is standard and productive: Euler gives steady rotation as e^(iωt), Gauss uses roots of unity to settle which prime-sided polygons can be constructed, and Fourier gives the tool for integrating over ranges of angles. Earth's spin fits steady rotation well, while its revolution follows Kepler's non-uniform ellipse, which complex numbers can describe but not as a single unit-circle exponential.",

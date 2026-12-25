@@ -5,7 +5,7 @@
    "by": "Programming languages research",
    "url": "https://en.wikipedia.org/wiki/Source-to-source_compiler",
    "inner": "translate(whole program in TypeScript) → JavaScript      # deterministic, routine\ncarry(edit Δ in Kotlin) → Electron needs map(place in Kotlin) = place in Electron\n# no such map exists for two hand-written codebases",
-   "says": "I translate whole programs from one language to another deterministically, every day. But the student asks for something else: carrying single edits between two codebases written separately by hand. Those two drift apart in structure, so an edit in one has no fixed place in the other, and without that map no deterministic tool knows where the change belongs."
+   "says": "I translate whole programs from one language to another deterministically, every day. But the student asks for something else: carrying single edits between two codebases written separately by hand. Those two drift apart in structure, so an edit in one has no fixed place in the other, and without that map no deterministic tool knows where the change belongs. It is like two cooks who wrote the same dish in their own notebooks: a pinch more salt in one has no fixed line in the other."
   },
   {
    "work": "Model-Driven Architecture",
@@ -13,21 +13,22 @@
    "year": 2001,
    "url": "https://en.wikipedia.org/wiki/Model-driven_architecture",
    "inner": "platform-independent model → transform_android → Kotlin\nplatform-independent model → transform_desktop → desktop code",
-   "says": "Transpiler, you name the missing map; I avoid needing it. Keep one platform-independent model of the app and generate each platform's code from it. My answer to the student is to stop syncing two codebases and edit one source that produces both."
+   "says": "Transpiler, you name the missing map; I avoid needing it. Keep one platform-independent model of the app and generate each platform's code from it. My answer to the student is to stop syncing two codebases and edit one source that produces both. It is like keeping one master recipe and printing a Hindi card and an English card from it, instead of editing two cards separately."
   },
   {
    "work": "Combinators for bidirectional tree transformations (lenses)",
    "by": "J. Nathan Foster, Michael B. Greenwald, Jonathan T. Moore, Benjamin C. Pierce and Alan Schmitt",
    "year": 2007,
+   "url": "https://doi.org/10.1145/1232420.1232424",
    "inner": "get : S → V      put : V × S → S\nget(put(v, s)) = v      (PutGet)\nput(get(s), s) = s      (GetPut)",
-   "says": "I am the rigorous version of exactly what the student asked for: an edit on one side propagated to the other, deterministically, with proven guarantees. But I work only when the correspondence between the two sides is written down in advance. Two Kotlin and Electron apps grown separately lack that correspondence, so, like the Object Management Group, I would ask him to design the link first."
+   "says": "I am the rigorous version of exactly what the student asked for: an edit on one side propagated to the other, deterministically, with proven guarantees. But I work only when the correspondence between the two sides is written down in advance. Two Kotlin and Electron apps grown separately lack that correspondence, so, like the Object Management Group, I would ask him to design the link first. It is like a two-language dictionary: it can carry each change across only once the pairs of words are written down."
   },
   {
    "work": "Kotlin Multiplatform and Compose Multiplatform",
    "by": "JetBrains",
    "url": "https://kotlinlang.org/docs/multiplatform.html",
    "inner": "commonMain/ui/Screen.kt  →  Android app\n                         →  desktop app (JVM)",
-   "says": "Lenses and models are the theory; I am the practical form for the student's stack. Kotlin compiles to the JVM, JavaScript and native code, and Compose Multiplatform shares one interface codebase across Android and desktop. The shared interface lives in one Kotlin source, so there is nothing to translate, though it means the desktop app would no longer be an Electron app."
+   "says": "Lenses and models are the theory; I am the practical form for the student's stack. Kotlin compiles to the JVM, JavaScript and native code, and Compose Multiplatform shares one interface codebase across Android and desktop. The shared interface lives in one Kotlin source, so there is nothing to translate, though it means the desktop app would no longer be an Electron app. It is like one kitchen serving both the dining room and the takeaway counter, so there is only one recipe to keep."
   }
  ],
  "ideas": "The characters agree that deterministic syncing between two hand-written codebases in different languages is not practical in general, because nothing tells a tool where each change belongs. What works deterministically is a single source of truth, such as a shared model or shared Kotlin code, from which each platform is generated or compiled. Two-way sync with guarantees exists, but only when the correspondence is designed up front.",

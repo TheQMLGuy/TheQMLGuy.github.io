@@ -6,7 +6,7 @@
    "year": 2023,
    "url": "https://arxiv.org/abs/2302.00093",
    "inner": "prompt = maths problem                    ⇒  accuracy high\nprompt = maths problem + one irrelevant sentence  ⇒  accuracy drops sharply",
-   "says": "I added a single unrelated sentence to grade-school maths problems, and models got many more of them wrong. So unstructured input costs quality, not just tokens. The note's starting point holds: a wall of text is not neutral packaging."
+   "says": "I added a single unrelated sentence to grade-school maths problems, and models got many more of them wrong. So unstructured input costs quality, not just tokens. The note's starting point holds: a wall of text is not neutral packaging. It is like a teacher slipping a line about the weather into a word problem and watching half the class get confused."
   },
   {
    "work": "Lost in the Middle: How language models use long contexts",
@@ -14,7 +14,7 @@
    "year": 2023,
    "url": "https://arxiv.org/abs/2307.03172",
    "inner": "accuracy(position of the relevant passage):\n    start → high,   middle → lowest,   end → high   (a U shape)",
-   "says": "Shi shows that extra text distracts; I show that placement matters even when nothing is irrelevant. Models used information best at the start or end of a long input and worst in the middle. So priority is not only something you state, it is something you place, which backs the note's idea of encoding priority in the input."
+   "says": "Shi shows that extra text distracts; I show that placement matters even when nothing is irrelevant. Models used information best at the start or end of a long input and worst in the middle. So priority is not only something you state, it is something you place, which backs the note's idea of encoding priority in the input. It is like a long shopping list where you remember the first and last items and forget the ones in the middle."
   },
   {
    "work": "Quantifying language models' sensitivity to spurious features in prompt design",
@@ -22,7 +22,7 @@
    "year": 2023,
    "url": "https://arxiv.org/abs/2310.11324",
    "inner": "same task, same content;  change only separators, spacing, casing\n⇒  accuracy spread of up to tens of points (up to 76 in one model)",
-   "says": "I agree with Liu that structure matters, but I'd warn the note not to trust any single recipe. Changing only formatting, a colon here, a line break there, swung accuracy by large margins on the same task, and the best format for one model was not the best for another. Structure has to be tested, not assumed."
+   "says": "I agree with Liu that structure matters, but I'd warn the note not to trust any single recipe. Changing only formatting, a colon here, a line break there, swung accuracy by large margins on the same task, and the best format for one model was not the best for another. Structure has to be tested, not assumed. It is like two cooks who each follow a different layout of the same recipe best, one numbered steps and one a paragraph, so you test which card works in your kitchen."
   },
   {
    "work": "Let Me Speak Freely? A study on the impact of format restrictions on performance of LLMs",
@@ -30,7 +30,7 @@
    "year": 2024,
    "url": "https://arxiv.org/abs/2408.02442",
    "inner": "answer must be strict JSON from the start  ⇒  reasoning accuracy ↓\nreason freely, then convert to the format  ⇒  most of the loss avoided",
-   "says": "I am evidence for the note's tension. Forcing a strict output format like JSON hurt reasoning on several tasks, so tight rules can crowd out the room an answer needs. Letting the model think freely first and format afterwards recovered most of it, which is one way to have both the precision and the room."
+   "says": "I am evidence for the note's tension. Forcing a strict output format like JSON hurt reasoning on several tasks, so tight rules can crowd out the room an answer needs. Letting the model think freely first and format afterwards recovered most of it, which is one way to have both the precision and the room. It is like being made to solve a maths problem only inside small form boxes; you do better working on rough paper first and copying the answer into the boxes."
   }
  ],
  "ideas": "Research supports structuring input: irrelevant text distracts models, placement affects what they use, and formatting choices change results in model-specific ways that need testing. It also supports the balance the note seeks, since rigid format constraints can hurt reasoning. A common practical pattern is to be strict about the task, the priorities and the final output, while leaving the reasoning step free.",

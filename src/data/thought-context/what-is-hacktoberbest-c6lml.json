@@ -1,38 +1,38 @@
 {
-  "previous": [
-    {
-      "work": "Goodhart's law",
-      "by": "Charles Goodhart",
-      "year": 1975,
-      "url": "https://en.wikipedia.org/wiki/Goodhart%27s_law",
-      "inner": "measure M tracks goal G\nmake M the target ⇒ people push M directly ⇒ M stops tracking G",
-      "says": "My law is a warning to every leaderboard: once a measure becomes a target, people optimise the measure instead of the goal, and it stops measuring well. Counting pull requests invited spam for exactly this reason. Your new score will feel the same pressure the moment badges depend on it."
-    },
-    {
-      "work": "Hacktoberfest",
-      "by": "DigitalOcean",
-      "year": 2014,
-      "url": "https://hacktoberfest.com/about",
-      "inner": "early years: reward = n pull requests opened in October\n2020 on: count only if the repository opts in ∧ maintainers accept",
-      "says": "Goodhart describes me in my bad year. I rewarded contributors for a set number of pull requests each October, and in 2020 maintainers were flooded with low-quality ones. I changed the rules: repositories opt in, and a pull request counts only once maintainers accept it. That is a step toward the quality focus the note proposes, but it is still a count."
-    },
-    {
-      "work": "A systematic literature review on the barriers faced by newcomers to open source software projects",
-      "by": "Igor Steinmacher, Marco Silva, Marco Gerosa, David Redmiles",
-      "year": 2015,
-      "url": null,
-      "inner": "barriers = { finding a first task, unclear docs, slow or unwelcoming replies, no mentor, … }",
-      "says": "Hacktoberfest fixed the spam; we ask why good newcomers still fail. Our review of the research catalogued the barriers: finding a first task, unclear documentation, unwelcoming replies, missing mentorship. That is a ready-made list for the note's case studies on onboarding and mentorship."
-    },
-    {
-      "work": "CHAOSS (Community Health Analytics in Open Source Software)",
-      "by": "Linux Foundation project",
-      "year": 2017,
-      "url": "https://chaoss.community/",
-      "inner": "health = { time to first response, issue resolution time, contributor retention, … }",
-      "says": "Steinmacher's barriers need numbers, and we define them: standard community-health metrics such as time to first response, issue resolution time and contributor retention. These are close to the measures the note suggests. Heeding Goodhart, combine several with human review, so no single number becomes the target."
-    }
-  ],
-  "ideas": "The proposal answers a known failure: counting pull requests invited spam, Hacktoberfest's own rule changes moved toward rewarding accepted work, and Goodhart's law predicts the same pressure on any single score. Community-health metrics and research on newcomer barriers provide ready-made measures for response time, documentation and mentorship. The literature points to several metrics plus peer review, so that no one number is worth gaming.",
-  "turn": "Goodhart, Hacktoberfest, Steinmacher and CHAOSS turn to Divyansh: how would Hacktoberbest reward the best work without making any one number worth gaming?"
+ "previous": [
+  {
+   "work": "Goodhart's law",
+   "by": "Charles Goodhart",
+   "year": 1975,
+   "url": "https://en.wikipedia.org/wiki/Goodhart%27s_law",
+   "inner": "measure M tracks goal G\nmake M the target ⇒ people push M directly ⇒ M stops tracking G",
+   "says": "My law is a warning to every leaderboard: once a measure becomes a target, people optimise the measure instead of the goal, and it stops measuring well. Counting pull requests invited spam for exactly this reason. Your new score will feel the same pressure the moment badges depend on it. It is like a school that ranks students by pages written, which soon fills notebooks with very large handwriting."
+  },
+  {
+   "work": "Hacktoberfest",
+   "by": "DigitalOcean",
+   "year": 2014,
+   "url": "https://hacktoberfest.com/about",
+   "inner": "early years: reward = n pull requests opened in October\n2020 on: count only if the repository opts in ∧ maintainers accept",
+   "says": "Goodhart describes me in my bad year. I rewarded contributors for a set number of pull requests each October, and in 2020 maintainers were flooded with low-quality ones. I changed the rules: repositories opt in, and a pull request counts only once maintainers accept it. That is a step toward the quality focus the note proposes, but it is still a count. It is like giving a free T-shirt for every form filled in: the office drowns in forms, so the rule changes to count only forms the clerk accepts."
+  },
+  {
+   "work": "A systematic literature review on the barriers faced by newcomers to open source software projects",
+   "by": "Igor Steinmacher, Marco Silva, Marco Gerosa, David Redmiles",
+   "year": 2015,
+   "url": "https://doi.org/10.1016/j.infsof.2014.11.001",
+   "inner": "barriers = { finding a first task, unclear docs, slow or unwelcoming replies, no mentor, … }",
+   "says": "Hacktoberfest fixed the spam; we ask why good newcomers still fail. Our review of the research catalogued the barriers: finding a first task, unclear documentation, unwelcoming replies, missing mentorship. That is a ready-made list for the note's case studies on onboarding and mentorship. It is like a new student who cannot find the right classroom, gets no map, and meets a grumpy reply at the front desk."
+  },
+  {
+   "work": "CHAOSS (Community Health Analytics in Open Source Software)",
+   "by": "Linux Foundation project",
+   "year": 2017,
+   "url": "https://chaoss.community/",
+   "inner": "health = { time to first response, issue resolution time, contributor retention, … }",
+   "says": "Steinmacher's barriers need numbers, and we define them: standard community-health metrics such as time to first response, issue resolution time and contributor retention. These are close to the measures the note suggests. Heeding Goodhart, combine several with human review, so no single number becomes the target. It is like a doctor checking pulse, temperature and blood pressure together rather than trusting one reading."
+  }
+ ],
+ "ideas": "The proposal answers a known failure: counting pull requests invited spam, Hacktoberfest's own rule changes moved toward rewarding accepted work, and Goodhart's law predicts the same pressure on any single score. Community-health metrics and research on newcomer barriers provide ready-made measures for response time, documentation and mentorship. The literature points to several metrics plus peer review, so that no one number is worth gaming.",
+ "turn": "Goodhart, Hacktoberfest, Steinmacher and CHAOSS turn to Divyansh: how would Hacktoberbest reward the best work without making any one number worth gaming?"
 }

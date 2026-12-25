@@ -6,7 +6,7 @@
    "year": 1948,
    "url": "https://en.wikipedia.org/wiki/Entropy_(information_theory)",
    "inner": "H(X) = −Σ p(x) · log₂ p(x)\nfair coin: −(½·log₂½ + ½·log₂½) = 1 bit\ncertain next term: −(1·log₂1) = 0 bits",
-   "says": "I measure the average surprise of a source, so a fair coin gives 1 bit per toss, just as the note says. But my entropy belongs to a probability model, not to one string of symbols. An arithmetic progression has zero entropy only once your model treats the next term as certain."
+   "says": "I measure the average surprise of a source, so a fair coin gives 1 bit per toss, just as the note says. But my entropy belongs to a probability model, not to one string of symbols. An arithmetic progression has zero entropy only once your model treats the next term as certain. It is like the weather: the same sky is a surprise to someone who expected sun and no surprise at all to someone who checked the forecast."
   },
   {
    "work": "Three approaches to the quantitative definition of information (Kolmogorov complexity)",
@@ -14,7 +14,7 @@
    "year": 1965,
    "url": "https://en.wikipedia.org/wiki/Kolmogorov_complexity",
    "inner": "K(x) = min { length(p) : U(p) = x }\nK(a, a+d, …, a+(n−1)d) ≤ c + O(log n)\nK is not computable",
-   "says": "Shannon and I measure different things. I take one specific string and ask for the shortest program that prints it, which is exactly the note's tiny program for an arithmetic progression. My catch is that no program can compute my measure in general, so nobody can certify that a string has no hidden short rule behind it."
+   "says": "Shannon and I measure different things. I take one specific string and ask for the shortest program that prints it, which is exactly the note's tiny program for an arithmetic progression. My catch is that no program can compute my measure in general, so nobody can certify that a string has no hidden short rule behind it. It is like giving directions: a road with one rule, keep going straight, takes a short sentence, while a twisting lane needs every turn spelled out."
   },
   {
    "work": "Pseudorandom generators",
@@ -22,7 +22,7 @@
    "year": 1982,
    "url": "https://en.wikipedia.org/wiki/Pseudorandom_generator",
    "inner": "G : k-bit seed → n-bit output,  n ≫ k\nfor every efficient test D:  |P[D(G(s)) = 1] − P[D(random) = 1]| ≈ 0",
-   "says": "I am the note's misleading case, built on purpose. From a short seed I stretch out a long sequence that no efficient test can tell apart from true randomness. Kolmogorov would call my output simple, just seed plus program, while anyone without the seed measures nearly the full Shannon entropy."
+   "says": "I am the note's misleading case, built on purpose. From a short seed I stretch out a long sequence that no efficient test can tell apart from true randomness. Kolmogorov would call my output simple, just seed plus program, while anyone without the seed measures nearly the full Shannon entropy. It is like a deck of cards dealt from a secret order: to the players it looks random, to the one who knows the order it is just a list."
   },
   {
    "work": "Brudno's theorem",
@@ -30,7 +30,7 @@
    "year": 1983,
    "url": null,
    "inner": "for almost every trajectory x of an ergodic source:\nlim_{n→∞} K(x₁…xₙ) / n = h  (the entropy rate)",
-   "says": "Let me make peace between Shannon and Kolmogorov. For typical outputs of a random source, Kolmogorov complexity per symbol equals Shannon's entropy rate, so on genuinely random data the two agree. They part ways only on rare, special strings, and the pseudo-random ones Blum, Micali and Yao manufacture are exactly such special strings."
+   "says": "Let me make peace between Shannon and Kolmogorov. For typical outputs of a random source, Kolmogorov complexity per symbol equals Shannon's entropy rate, so on genuinely random data the two agree. They part ways only on rare, special strings, and the pseudo-random ones Blum, Micali and Yao manufacture are exactly such special strings. It is like writing down a run of coin tosses: for an ordinary run, the shortest note you can write is as long as the average surprise says, and only a rigged run can be written shorter."
   }
  ],
  "ideas": "The note is right, with one sharpening: Shannon entropy belongs to a guessing model and averages, while Kolmogorov complexity belongs to one object and its shortest description, and on truly random data the two match. A pseudo-random sequence looks high-entropy only to an observer who does not know the rule, so measured entropy depends on what the observer can model. Cryptography relies on that gap being impossible to close in practice.",

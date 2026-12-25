@@ -6,7 +6,7 @@
    "year": 1779,
    "url": "https://en.wikipedia.org/wiki/Lagrange_polynomial",
    "inner": "p(x) = Σᵢ yᵢ·ℓᵢ(x),   ℓᵢ(x) = Πⱼ≠ᵢ (x − xⱼ)/(xᵢ − xⱼ)\nℓᵢ(xⱼ) = 1 if i = j, else 0   ⇒  the inverse of the Vandermonde map, written out",
-   "says": "I wrote down the unique polynomial of degree n through n + 1 points directly, without ever forming a matrix. Seen through the student's eyes, my formula is the inverse of the coefficients-to-values map, written out in closed form. So his claim that interpolation means inverting that map is right."
+   "says": "I wrote down the unique polynomial of degree n through n + 1 points directly, without ever forming a matrix. Seen through the student's eyes, my formula is the inverse of the coefficients-to-values map, written out in closed form. So his claim that interpolation means inverting that map is right. It is like reading a recipe backwards: from the finished dishes you work out exactly how much of each ingredient went in."
   },
   {
    "work": "De determinantibus functionalibus",
@@ -14,21 +14,23 @@
    "year": 1841,
    "url": "https://en.wikipedia.org/wiki/Jacobian_matrix_and_determinant",
    "inner": "v = V·c,  vᵢ = Σⱼ cⱼ·xᵢʲ\n∂vᵢ/∂cⱼ = xᵢʲ = Vᵢⱼ   ⇒   J = V\nany linear map v = A·c has Jacobian A",
-   "says": "Waring and Lagrange inverted the map; I study its derivatives. The student's surprise is correct, and it is less of a coincidence than it looks: evaluating a polynomial is linear in its coefficients, and the Jacobian of any linear map is simply its own matrix. So the Vandermonde matrix had to be the Jacobian here."
+   "says": "Waring and Lagrange inverted the map; I study its derivatives. The student's surprise is correct, and it is less of a coincidence than it looks: evaluating a polynomial is linear in its coefficients, and the Jacobian of any linear map is simply its own matrix. So the Vandermonde matrix had to be the Jacobian here. It is like a shop bill made of price times quantity: how much the bill changes when you add one more of an item is just its price, already on the list."
   },
   {
    "work": "Lower bounds for the condition number of Vandermonde matrices",
    "by": "Walter Gautschi and Gabriele Inglese",
    "year": 1988,
+   "url": "https://doi.org/10.1007/BF01398878",
    "inner": "κ(V) = ‖V‖·‖V⁻¹‖   (how much relative error can be amplified)\nreal nodes:  κ(Vₙ) grows at least exponentially in n",
-   "says": "Jacobi's matrix tells you how sensitive the map is, and we measured it. For real interpolation points the condition number grows at least exponentially as points are added. So the student reads it rightly: with many points, a tiny change in the data can throw the coefficients wildly."
+   "says": "Jacobi's matrix tells you how sensitive the map is, and we measured it. For real interpolation points the condition number grows at least exponentially as points are added. So the student reads it rightly: with many points, a tiny change in the data can throw the coefficients wildly. It is like balancing a tall stack of plates: each plate added makes the slightest nudge more likely to topple it."
   },
   {
    "work": "Barycentric Lagrange Interpolation",
    "by": "Jean-Paul Berrut and Lloyd N. Trefethen",
    "year": 2004,
+   "url": "https://doi.org/10.1137/S0036144502417715",
    "inner": "p(x) = [Σⱼ wⱼ·yⱼ/(x − xⱼ)] / [Σⱼ wⱼ/(x − xⱼ)]\nChebyshev nodes xⱼ = cos(jπ/n)  ⇒  stable",
-   "says": "Gautschi and Inglese, your bad news is about the basis 1, x, x², not about interpolation itself. Use Lagrange's idea in barycentric form, with well-spread points such as Chebyshev points, and the values interpolate stably. The cure is a better basis and better points, not a cleverer inverse of the Vandermonde matrix."
+   "says": "Gautschi and Inglese, your bad news is about the basis 1, x, x², not about interpolation itself. Use Lagrange's idea in barycentric form, with well-spread points such as Chebyshev points, and the values interpolate stably. The cure is a better basis and better points, not a cleverer inverse of the Vandermonde matrix. It is like carrying the same plates on several small trays instead of one tall stack: the plates do not change, only the way you hold them."
   }
  ],
  "ideas": "The note is right: the Vandermonde matrix is the Jacobian of the coefficients-to-values map, and necessarily so, because any linear map's Jacobian is its own matrix. Interpolation is inverting that map, and its condition number measures sensitivity, growing at least exponentially for real nodes. Numerical analysis concludes that the fix is a better basis and better nodes rather than a better way to invert the matrix.",

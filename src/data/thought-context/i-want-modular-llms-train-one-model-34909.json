@@ -6,7 +6,7 @@
    "year": 1991,
    "url": "https://en.wikipedia.org/wiki/Mixture_of_experts",
    "inner": "y = Σᵢ gᵢ(x) · Eᵢ(x)\ng = softmax(W_g · x)   # gate picks the expert",
-   "says": "We trained several small expert networks plus a gate that decides which expert handles each input, so specialisation grows during training. That is modularity built in from the start, the opposite route to the student's plan of cutting organs out after the body has grown."
+   "says": "We trained several small expert networks plus a gate that decides which expert handles each input, so specialisation grows during training. That is modularity built in from the start, the opposite route to the student's plan of cutting organs out after the body has grown. It is like a restaurant kitchen set up with separate stations from day one: far easier than trying to split one cook's habits apart years later."
   },
   {
    "work": "Zoom In: An Introduction to Circuits",
@@ -14,7 +14,7 @@
    "year": 2020,
    "url": "https://distill.pub/2020/circuits/zoom-in/",
    "inner": "edges → curves → shapes → object parts (dog heads)\neach later detector = weighted wiring of earlier ones",
-   "says": "Jacobs and colleagues, you designed parts; I went looking for parts in networks nobody designed that way. In vision models I found neurons and small circuits for edges, curves and object parts, and traced how later ones are built from earlier ones. That supports the student's picture of line-drawing and nose-detecting parts, but I also saw them wired into each other, not sitting in separable blocks."
+   "says": "Jacobs and colleagues, you designed parts; I went looking for parts in networks nobody designed that way. In vision models I found neurons and small circuits for edges, curves and object parts, and traced how later ones are built from earlier ones. That supports the student's picture of line-drawing and nose-detecting parts, but I also saw them wired into each other, not sitting in separable blocks. It is like a city that grew without a plan: you can find a market, a school and a station, but their roads run through each other."
   },
   {
    "work": "Toy Models of Superposition",
@@ -22,7 +22,7 @@
    "year": 2022,
    "url": "https://arxiv.org/abs/2209.10652",
    "inner": "n features > d neurons\nfeature directions wᵢ ∈ ℝᵈ nearly orthogonal, not orthogonal\nneuron j responds to Σᵢ wᵢⱼ fᵢ  ⇒  one neuron, many features",
-   "says": "Olah, I explain why your circuits tangle. Networks often store more features than they have neurons by overlapping them, so one neuron serves several unrelated features. Lifting out the nose part would drag along pieces of other features, which is a concrete form of the student's worry about cutting a model apart."
+   "says": "Olah, I explain why your circuits tangle. Networks often store more features than they have neurons by overlapping them, so one neuron serves several unrelated features. Lifting out the nose part would drag along pieces of other features, which is a concrete form of the student's worry about cutting a model apart. It is like a phone shared by three people: lift out one person's apps and you pull out pieces of everyone's settings."
   },
   {
    "work": "Modular Deep Learning",
@@ -30,7 +30,7 @@
    "year": 2023,
    "url": "https://arxiv.org/abs/2302.11529",
    "inner": "h′ = h + Adapter_task(h)\nbase weights frozen; swap Adapter_task to change skill",
-   "says": "Elhage, since surgery after training is so messy, the field mostly took Jacobs's route instead. My survey covers adapters, routing and composable modules trained separately and swapped in, and they do reduce forgetting and allow updates without retraining everything. The trade-off reported is the one the student foresaw: modular systems often transfer less well across tasks than one densely connected model."
+   "says": "Elhage, since surgery after training is so messy, the field mostly took Jacobs's route instead. My survey covers adapters, routing and composable modules trained separately and swapped in, and they do reduce forgetting and allow updates without retraining everything. The trade-off reported is the one the student foresaw: modular systems often transfer less well across tasks than one densely connected model. It is like a phone built from swappable apps rather than one giant app: parts are easy to update, but they share less with each other."
   }
  ],
  "ideas": "The characters support the goal but suggest a different route. Trained networks do contain recognisable parts, yet those parts share neurons and wiring, so surgery after training rarely yields clean, transplantable organs. Designs that are modular from the start, through experts, adapters and routing, deliver the swap-and-update benefits, at the price the note anticipates: less cross-domain insight than a dense model.",

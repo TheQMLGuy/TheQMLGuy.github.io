@@ -6,7 +6,7 @@
    "year": 1801,
    "url": "https://en.wikipedia.org/wiki/Fundamental_theorem_of_arithmetic",
    "inner": "1700 = 2² · 3⁰ · 5² · 7⁰ · 11⁰ · 13⁰ · 17¹\n1700 ↔ (2, 0, 2, 0, 0, 0, 1)",
-   "says": "Every whole number above 1 breaks into primes in exactly one way. That uniqueness is the whole essence of the student's notation: 1700 gives exactly one exponent list, (2,0,2,0,0,0,1), and each list gives back exactly one number. Without me his digits would be ambiguous; with me they are a perfect code."
+   "says": "Every whole number above 1 breaks into primes in exactly one way. That uniqueness is the whole essence of the student's notation: 1700 gives exactly one exponent list, (2,0,2,0,0,0,1), and each list gives back exactly one number. Without me his digits would be ambiguous; with me they are a perfect code. It is like a house number that leads to exactly one house, and a house that has exactly one number."
   },
   {
    "work": "p-adic numbers and the p-adic valuation",
@@ -14,7 +14,7 @@
    "year": 1897,
    "url": "https://en.wikipedia.org/wiki/P-adic_valuation",
    "inner": "v₂(1700) = 2,  v₅(1700) = 2,  v₁₇(1700) = 1\nv_p(a·b) = v_p(a) + v_p(b)\n1700 × 6:  (2,0,2,0,0,0,1) + (1,1,0,0,0,0,0) = (3,1,2,0,0,0,1) = 10200",
-   "says": "Euclid and Gauss guarantee the code; I name each digit. Each digit in the student's notation is how many times one prime divides the number, a central tool in number theory. In this notation multiplying numbers means adding digit by digit, like logarithms, with no carrying, and a digit can exceed 9. So it is not really a base in the usual sense, and digits need separators."
+   "says": "Euclid and Gauss guarantee the code; I name each digit. Each digit in the student's notation is how many times one prime divides the number, a central tool in number theory. In this notation multiplying numbers means adding digit by digit, like logarithms, with no carrying, and a digit can exceed 9. So it is not really a base in the usual sense, and digits need separators. It is like a shopping list with a count beside each item: combining two lists means adding the counts item by item, and a count can easily go past nine."
   },
   {
    "work": "On formally undecidable propositions (Gödel numbering)",
@@ -22,7 +22,7 @@
    "year": 1931,
    "url": "https://en.wikipedia.org/wiki/G%C3%B6del_numbering",
    "inner": "symbols with codes (c₁, c₂, c₃) → 2^c₁ · 3^c₂ · 5^c₃\ncodes (1, 3, 2) → 2 · 27 · 25 = 1350\nformula ↦ number, proof ↦ number",
-   "says": "The student runs my idea in reverse. He starts from a number and reads off its exponents; I started from a sequence of symbols, used the symbols' codes as exponents on the primes, and multiplied, so every formula and every proof became a single number. Unique factorisation means the sequence can always be decoded, and that let arithmetic talk about its own statements, which is how I reached the incompleteness theorems."
+   "says": "The student runs my idea in reverse. He starts from a number and reads off its exponents; I started from a sequence of symbols, used the symbols' codes as exponents on the primes, and multiplied, so every formula and every proof became a single number. Unique factorisation means the sequence can always be decoded, and that let arithmetic talk about its own statements, which is how I reached the incompleteness theorems. It is like turning every sentence into a single phone number from which the sentence can always be read back."
   },
   {
    "work": "FRACTRAN",
@@ -30,7 +30,7 @@
    "year": 1987,
    "url": "https://en.wikipedia.org/wiki/FRACTRAN",
    "inner": "state n = 2ᵃ · 3ᵇ\nprogram [3/2]: multiply by 3/2 while the result is whole\n2ᵃ · 3ᵇ  →  3^(a+b)   (adds a into b)",
-   "says": "Gödel, you made numbers describe sentences; I made them compute. My language keeps its whole state in one number, with each prime's exponent acting as a register, and runs by multiplying by fractions. The single fraction 3/2 already adds two numbers, so the student's notation is not just a way of writing but can carry out any computation."
+   "says": "Gödel, you made numbers describe sentences; I made them compute. My language keeps its whole state in one number, with each prime's exponent acting as a register, and runs by multiplying by fractions. The single fraction 3/2 already adds two numbers, so the student's notation is not just a way of writing but can carry out any computation. It is like a row of labelled jars on a shelf, where each instruction moves sweets from one jar to another, and that alone can do any sum."
   }
  ],
  "ideas": "The conversation shows the essence of the prime notation is unique factorisation: a perfect one-to-one match between whole numbers and finite lists of exponents. Gödel used the match to turn sequences of symbols into numbers, Conway used it to make numbers compute, and in number theory the digits are valuations, under which multiplication becomes addition. It behaves less like a base than like a coordinate system with one axis per prime, where every whole number is a point.",

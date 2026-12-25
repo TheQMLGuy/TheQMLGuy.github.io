@@ -6,7 +6,7 @@
    "year": 1991,
    "url": "https://en.wikipedia.org/wiki/Mixture_of_experts",
    "inner": "y(x) = Σᵢ gᵢ(x) · Eᵢ(x),   g(x) = softmax(W·x)\ntrain gate and experts together",
-   "says": "I invented the mixture of experts: several small networks plus a gate that learns, for each input, how much to trust each one. The key detail for this note is that the experts and the gate are trained together, so specialisation grows during training. I do not glue finished models together."
+   "says": "I invented the mixture of experts: several small networks plus a gate that learns, for each input, how much to trust each one. The key detail for this note is that the experts and the gate are trained together, so specialisation grows during training. I do not glue finished models together. It is like a hospital where the doctors and the front desk learn together, so the desk learns whom to send each patient to as the doctors grow into their specialties."
   },
   {
    "work": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer",
@@ -14,7 +14,7 @@
    "year": 2017,
    "url": "https://arxiv.org/abs/1701.06538",
    "inner": "G(x) = softmax(KeepTopK(H(x), k))\ny = Σ_{i ∈ topk} Gᵢ(x) · Eᵢ(x)   (per token, per layer)",
-   "says": "I took Jacobs's gate inside a single layer and scaled it up: a router sends each token to only a few of many experts, so the model is huge but cheap to run. That is how models like Mixtral work. But my experts are parts of one jointly trained model, and they specialise in token patterns, not clean topics like maths or law, so they are not three separate specialists."
+   "says": "I took Jacobs's gate inside a single layer and scaled it up: a router sends each token to only a few of many experts, so the model is huge but cheap to run. That is how models like Mixtral work. But my experts are parts of one jointly trained model, and they specialise in token patterns, not clean topics like maths or law, so they are not three separate specialists. It is like a big call centre where each call is routed to only a couple of agents: the centre is huge, but each call costs little."
   },
   {
    "work": "Model soups",
@@ -22,7 +22,7 @@
    "year": 2022,
    "url": "https://arxiv.org/abs/2203.05482",
    "inner": "θ_soup = (1/N) · Σᵢ θᵢ\nworks if all θᵢ were fine-tuned from the same θ₀",
-   "says": "Shazeer's route is not the only one; you can merge finished models too. I averaged the weights of several models fine-tuned from the same starting point and often got one model better than each, at no extra running cost. The catch is that they must share that ancestor and stay close in weight space; averaging unrelated models usually breaks them."
+   "says": "Shazeer's route is not the only one; you can merge finished models too. I averaged the weights of several models fine-tuned from the same starting point and often got one model better than each, at no extra running cost. The catch is that they must share that ancestor and stay close in weight space; averaging unrelated models usually breaks them. It is like blending two batches of the same family curry recipe: it works because they share a base, while mixing curry with dessert does not."
   },
   {
    "work": "Editing Models with Task Arithmetic",
@@ -30,7 +30,7 @@
    "year": 2022,
    "url": "https://arxiv.org/abs/2212.04089",
    "inner": "τ_task = θ_finetuned − θ_base\nθ_merged = θ_base + λ · (τ_A + τ_B + τ_C)",
-   "says": "I sharpen the soup into something closer to the note's dream. Each fine-tune leaves a task vector, the change it made to the base weights, and adding several task vectors to the base combines skills. Three specialists from one base can be merged this way, though their skills sometimes interfere and need tuning."
+   "says": "I sharpen the soup into something closer to the note's dream. Each fine-tune leaves a task vector, the change it made to the base weights, and adding several task vectors to the base combines skills. Three specialists from one base can be merged this way, though their skills sometimes interfere and need tuning. It is like writing down only the changes each cousin made to grandmother's recipe: you can add several cousins' changes to the base, though sometimes two changes clash."
   }
  ],
  "ideas": "LLMs can be merged, mostly when they are fine-tuned copies of the same base model: averaging weights or adding task vectors combines skills, with some interference. Mixture of experts is a different thing: experts are sub-networks inside one model, trained together, with a router picking a few per token at each layer. So three specialists merged into one is closer to task arithmetic, or to routing between whole models, than to how MoE models actually work.",

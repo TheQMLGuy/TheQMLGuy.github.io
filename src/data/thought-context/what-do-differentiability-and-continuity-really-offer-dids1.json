@@ -4,8 +4,9 @@
    "work": "Optimization and Nonsmooth Analysis (generalised gradients)",
    "by": "Frank Clarke",
    "year": 1983,
+   "url": "https://en.wikipedia.org/wiki/Clarke_generalized_derivative",
    "inner": "∂f(x) = convex hull of { lim ∇f(xᵢ) : xᵢ → x }\nf(x) = max(0, x):  ∂f(0) = [0, 1]\nany g ∈ ∂f(x) can serve as the slope in a gradient method",
-   "says": "I built gradients for functions with corners, like max(0, x). At the kink, every slope between 0 and 1 counts as a valid generalised gradient, and gradient methods work with any of them. So the note is right that learning needs a slope almost everywhere, not smoothness everywhere."
+   "says": "I built gradients for functions with corners, like max(0, x). At the kink, every slope between 0 and 1 counts as a valid generalised gradient, and gradient methods work with any of them. So the note is right that learning needs a slope almost everywhere, not smoothness everywhere. It is like a speed breaker on a road: the slope changes suddenly at its edge, but you can still tell which way is uphill."
   },
   {
    "work": "Untersuchungen zu dynamischen neuronalen Netzen (vanishing gradient)",
@@ -13,7 +14,7 @@
    "year": 1991,
    "url": "https://en.wikipedia.org/wiki/Vanishing_gradient_problem",
    "inner": "σ′(x) = σ(x)·(1 − σ(x)) ≤ 1/4\n∂E/∂a₁ ∝ Πℓ σ′(z_ℓ)·w_ℓ  ≈  (1/4)ᴸ when |w| ≈ 1\nL = 10:  (1/4)¹⁰ ≈ 10⁻⁶",
-   "says": "Clarke shows that a kink does no harm; I showed what does. The sigmoid's slope is at most a quarter, and backpropagation multiplies one slope per layer, so over ten layers the error signal can shrink by a factor of about a million. That is the starving of weight updates the note describes, and it comes from small slopes, not from any lack of smoothness."
+   "says": "Clarke shows that a kink does no harm; I showed what does. The sigmoid's slope is at most a quarter, and backpropagation multiplies one slope per layer, so over ten layers the error signal can shrink by a factor of about a million. That is the starving of weight updates the note describes, and it comes from small slopes, not from any lack of smoothness. It is like passing a message down a line where each person repeats only a quarter of what they heard: after ten people almost nothing is left."
   },
   {
    "work": "Multilayer feedforward networks with a nonpolynomial activation function can approximate any function",
@@ -21,14 +22,15 @@
    "year": 1993,
    "url": "https://en.wikipedia.org/wiki/Universal_approximation_theorem",
    "inner": "σ continuous (or piecewise continuous and locally bounded)\nshallow networks with σ can approximate every continuous function  ⇔  σ is not a polynomial\nReLU is not a polynomial  ⇒  universal",
-   "says": "We settle what smoothness buys in expressive power: nothing essential. A network can approximate any continuous function as long as its activation is not a polynomial, smooth or not. ReLU qualifies, so its kink costs nothing in what it can represent, which leaves Hochreiter's gradient flow as the real difference."
+   "says": "We settle what smoothness buys in expressive power: nothing essential. A network can approximate any continuous function as long as its activation is not a polynomial, smooth or not. ReLU qualifies, so its kink costs nothing in what it can represent, which leaves Hochreiter's gradient flow as the real difference. It is like Lego bricks with sharp corners: the corners do not stop you building any shape you like."
   },
   {
    "work": "Deep Sparse Rectifier Neural Networks",
    "by": "Xavier Glorot, Antoine Bordes, Yoshua Bengio",
    "year": 2011,
+   "url": "https://proceedings.mlr.press/v15/glorot11a.html",
    "inner": "ReLU′(x) = 1 for x > 0,  0 for x < 0\nactive path: the gradient passes through unchanged\nabout half the units exactly 0  ⇒  sparse representations",
-   "says": "We tested rectifiers in deep networks and found they trained well despite the corner at zero. We credited two things: on the active side the slope is exactly 1, so Hochreiter's shrinking product disappears, and many units sit exactly at zero, giving sparse representations. So we agree with the note's conclusion and add sparsity as a second reason."
+   "says": "We tested rectifiers in deep networks and found they trained well despite the corner at zero. We credited two things: on the active side the slope is exactly 1, so Hochreiter's shrinking product disappears, and many units sit exactly at zero, giving sparse representations. So we agree with the note's conclusion and add sparsity as a second reason. It is like a row of street lights where most are off and the ones that are on shine at full strength, so the road is easy to read and nothing dims along the way."
   }
  ],
  "ideas": "Previous work supports the note: learning needs a usable slope almost everywhere, which nonsmooth analysis provides, and expressive power needs only a non-polynomial activation. Sigmoid's problem was a small slope multiplied down through the layers, while ReLU keeps a slope of 1 where active and makes many units sparse. Smoothness is not irrelevant: later smooth variants such as GELU sometimes edge out ReLU, so it is a secondary factor rather than the main one.",

@@ -6,7 +6,7 @@
    "year": 1822,
    "url": "https://en.wikipedia.org/wiki/Fourier_series",
    "inner": "f(t + T) = f(t)\nf(t) = Σₖ cₖ · e^(ikωt),  ω = 2π/T,  k = …, −1, 0, 1, 2, …",
-   "says": "Any reasonable periodic motion is a sum of circles turning at whole-number multiples of one base speed. I agree with the heart of the note. But my circles turn smoothly around the whole unit circle; the period T sets the base speed ω, it does not pick out a number n of points."
+   "says": "Any reasonable periodic motion is a sum of circles turning at whole-number multiples of one base speed. I agree with the heart of the note. But my circles turn smoothly around the whole unit circle; the period T sets the base speed ω, it does not pick out a number n of points. It is like the hands of a clock: the minute hand turns twelve times for each turn of the hour hand, and neither one stops at fixed points."
   },
   {
    "work": "Equidistribution theorem",
@@ -14,7 +14,7 @@
    "year": 1916,
    "url": "https://en.wikipedia.org/wiki/Equidistribution_theorem",
    "inner": "α irrational  ⇒  nα mod 1 never repeats\n(1/N) · #{n ≤ N : nα mod 1 ∈ [a, b]}  →  b − a",
-   "says": "Fourier needs whole-number multiples; I take up the note's question of what happens when each step is an irrational fraction of a turn. Then you never land on the same point twice, and the points you visit spread evenly over the whole circle. Irrational rotation doesn't break the circle picture: instead of tracing a finite polygon of roots, it fills the circle."
+   "says": "Fourier needs whole-number multiples; I take up the note's question of what happens when each step is an irrational fraction of a turn. Then you never land on the same point twice, and the points you visit spread evenly over the whole circle. Irrational rotation doesn't break the circle picture: instead of tracing a finite polygon of roots, it fills the circle. It is like a clock that gains an odd fraction of a minute each day: it never shows the same reading at noon twice, and over the years every reading turns up."
   },
   {
    "work": "Almost periodic functions",
@@ -22,7 +22,7 @@
    "year": 1925,
    "url": "https://en.wikipedia.org/wiki/Almost_periodic_function",
    "inner": "f(t) ~ Σₖ aₖ · e^(iλₖt),  λₖ any real numbers\nλ₁/λ₂ irrational  ⇒  path winds over a torus, never closing",
-   "says": "I build on both of them. Weyl showed one irrational rotation fills its circle; I let a signal use several rotation speeds that share no common beat, and I still write it as a sum of turning circles. That is quasi-periodic motion, like a planet whose orbit mixes incommensurate frequencies, and with two such speeds the path wraps around a torus instead of a circle. So the note's idea stretches far, but it needs several independent speeds, not one n."
+   "says": "I build on both of them. Weyl showed one irrational rotation fills its circle; I let a signal use several rotation speeds that share no common beat, and I still write it as a sum of turning circles. That is quasi-periodic motion, like a planet whose orbit mixes incommensurate frequencies, and with two such speeds the path wraps around a torus instead of a circle. So the note's idea stretches far, but it needs several independent speeds, not one n. It is like two ceiling fans turning at speeds that never line up: their blades never return to the same pattern, yet each one keeps a steady beat."
   },
   {
    "work": "Discrete Fourier transform and the fast Fourier transform",
@@ -30,7 +30,7 @@
    "year": 1965,
    "url": "https://en.wikipedia.org/wiki/Discrete_Fourier_transform",
    "inner": "ω_N = e^(−2πi/N)\nX_k = Σ_{n=0}^{N−1} x_n · ω_N^(kn)\nω_N² = ω_{N/2}  ⇒  cost N·log N instead of N²",
-   "says": "Here is where the note's roots of unity truly live. Sample one period at N equal steps and Fourier's smooth circles collapse onto the N-th roots of unity; my transform is built from them, and their symmetry is what makes the fast algorithm fast. So I'd gently correct the note: n is the number of samples per period, not the period or the wavelength itself."
+   "says": "Here is where the note's roots of unity truly live. Sample one period at N equal steps and Fourier's smooth circles collapse onto the N-th roots of unity; my transform is built from them, and their symmetry is what makes the fast algorithm fast. So I'd gently correct the note: n is the number of samples per period, not the period or the wavelength itself. It is like a wall clock read only at its twelve hour marks: the smooth sweep becomes twelve equal stops, and the count of stops is the number of samples."
   }
  ],
  "ideas": "The core claim holds with one correction: periodic motion is a sum of rotations on the unit circle, and the n-th roots of unity enter when one period is cut into n equal time steps. For quasi-periodic motion the picture survives but needs several independent rotation speeds, which together trace a path on a torus rather than a circle; Weyl's theorem says such a path spreads evenly, and Bohr's theory still gives it a Fourier-like expansion. Real planets and many oscillators are quasi-periodic rather than exactly periodic.",

@@ -6,7 +6,7 @@
    "year": 1975,
    "url": "https://en.wikipedia.org/wiki/Cooperative_principle",
    "inner": "Quantity 1: give as much information as the purpose requires.\nQuantity 2: give no more than it requires.\n⇒ right length = f(purpose), not f(topic)",
-   "says": "My maxim agrees with the note: give as much as the purpose needs and no more. But I tie length to the purpose of the exchange, not to how complex the topic is. That is exactly why one sharp sentence can be the right length for a hard subject: it fully serves the purpose."
+   "says": "My maxim agrees with the note: give as much as the purpose needs and no more. But I tie length to the purpose of the exchange, not to how complex the topic is. That is exactly why one sharp sentence can be the right length for a hard subject: it fully serves the purpose. It is like a doctor asked whether a cut needs stitches: yes, today, is the full answer, however complex medicine is."
   },
   {
    "work": "Relevance: Communication and Cognition",
@@ -14,7 +14,7 @@
    "year": 1986,
    "url": "https://en.wikipedia.org/wiki/Relevance_theory",
    "inner": "relevance ↑ with cognitive effects, ↓ with processing effort\nextra word: effort ↑, so it must buy effects ↑",
-   "says": "Grice speaks of what a cooperative speaker owes; we look inside the listener. A message is relevant when it gives the most insight for the least effort, so every extra word is a cost that must be paid back in insight, whatever the topic. A long answer to a simple question fails that test, and so does a thin answer to a hard one."
+   "says": "Grice speaks of what a cooperative speaker owes; we look inside the listener. A message is relevant when it gives the most insight for the least effort, so every extra word is a cost that must be paid back in insight, whatever the topic. A long answer to a simple question fails that test, and so does a thin answer to a hard one. It is like a road sign: it is worth reading only if what it tells you pays back the glance it costs."
   },
   {
    "work": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
@@ -22,7 +22,7 @@
    "year": 2023,
    "url": "https://arxiv.org/abs/2306.05685",
    "inner": "P(judge prefers A) rises with len(A), quality held equal\n# verbosity bias",
-   "says": "Grice and Sperber describe the ideal; we found one reason machines drift from it. When language models act as judges, they tend to prefer the longer answer even when it is not better. If models are graded that way, padding gets rewarded."
+   "says": "Grice and Sperber describe the ideal; we found one reason machines drift from it. When language models act as judges, they tend to prefer the longer answer even when it is not better. If models are graded that way, padding gets rewarded. It is like a teacher who gives higher marks to thicker answer sheets: students soon learn to fill pages."
   },
   {
    "work": "A Long Way to Go: Investigating Length Correlations in RLHF",
@@ -30,7 +30,7 @@
    "year": 2023,
    "url": "https://arxiv.org/abs/2310.03716",
    "inner": "reward gain from RLHF ≈ largely explained by Δ length\nreward = length alone  ⇒  recovers much of the improvement",
-   "says": "Zheng saw it in the judges; we saw it in training. Much of the reward gained from human-feedback training came from simply making answers longer, and in some settings optimising for length alone reproduced most of the improvement. So the note is right that the comfortable middle length is an artefact of incentives, not of what questions need."
+   "says": "Zheng saw it in the judges; we saw it in training. Much of the reward gained from human-feedback training came from simply making answers longer, and in some settings optimising for length alone reproduced most of the improvement. So the note is right that the comfortable middle length is an artefact of incentives, not of what questions need. It is like a restaurant judged by the size of its plates: cooks learn to pile on rice, not to make the dish better."
   }
  ],
  "ideas": "Pragmatics has long held that a good answer gives as much as the purpose requires and no more, and that every extra word costs the listener. Recent studies show AI training and evaluation reward length for its own sake, pushing models away from that ideal. The classic theories measure enough by what the asker needs to do or understand rather than by topic complexity, which is why a single decisive sentence can be the right length for a hard subject.",

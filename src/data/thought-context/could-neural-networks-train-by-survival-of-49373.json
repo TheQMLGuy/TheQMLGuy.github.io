@@ -1,38 +1,38 @@
 {
-  "previous": [
-    {
-      "work": "Adaptation in Natural and Artificial Systems",
-      "by": "John H. Holland",
-      "year": 1975,
-      "url": "https://en.wikipedia.org/wiki/Genetic_algorithm",
-      "inner": "repeat:  P ← mutate(crossover(select_fittest(P)))\n100 agents → keep 10 → refill with mutated copies",
-      "says": "Your maze is my genetic algorithm: a population, selection of the fittest, crossover and mutation, generation after generation. The tradition I began also met the danger you name: when selection is too harsh, diversity dies and the population settles early on a mediocre answer. And notice, as you did, that here the unit that lives or dies is a whole network, not a node."
-    },
-    {
-      "work": "Optimal Brain Damage",
-      "by": "Yann LeCun, John Denker, Sara Solla",
-      "year": 1990,
-      "url": null,
-      "inner": "saliency sᵢ ≈ ½ · hᵢᵢ · wᵢ²\ndelete weights with the smallest sᵢ, then retrain",
-      "says": "Holland selects whole networks; I go inside one. After training, I estimate how much the error would rise if each weight were removed, using the curvature of the error, and I delete the weakest. It is keep strong, discard weak at the level of parts, but done by measurement on one network rather than by evolution."
-    },
-    {
-      "work": "Symbiotic Adaptive Neuro-Evolution (SANE)",
-      "by": "David Moriarty, Risto Miikkulainen",
-      "year": 1996,
-      "url": null,
-      "inner": "fitness(neuron) = average score of the networks it joined\nevolve neurons;  assemble networks from them",
-      "says": "LeCun prunes parts by measuring them; I let parts compete to survive. I evolve a population of single neurons, build networks from them, and score each neuron by how well the networks it joined performed. That answers the note's real question: survival of the fittest for nodes has been tried and it worked, because neurons had to cooperate to score well."
-    },
-    {
-      "work": "Evolving Neural Networks through Augmenting Topologies (NEAT)",
-      "by": "Kenneth Stanley, Risto Miikkulainen",
-      "year": 2002,
-      "url": "https://en.wikipedia.org/wiki/Neuroevolution_of_augmenting_topologies",
-      "inner": "mutations: add_node, add_connection, change weight\nshared fitness = fitness / size(own species)",
-      "says": "Holland, your warning about losing diversity is the one I tackle. I evolve both the weights and the shape of networks, adding nodes and connections over time, and I group networks into species that compete mostly among themselves. A new structure that looks weak at first is protected long enough to prove itself, which is how I keep the quirk the note is afraid of deleting."
-    }
-  ],
-  "ideas": "Survival of the fittest for neural networks exists at both levels the note mentions. Whole-network selection is classic neuroevolution, while node-level selection was done by SANE, which scored each neuron by the success of the networks it took part in; pruning gets a similar effect inside one trained network without evolution. The risk of losing a quirk that matters later is well known, and methods like NEAT handle it by protecting new variants in separate species instead of deleting them at once.",
-  "turn": "Holland, LeCun, Moriarty and Stanley turn to Divyansh: in his version, should a node be judged on its own, or by the teams it plays in?"
+ "previous": [
+  {
+   "work": "Adaptation in Natural and Artificial Systems",
+   "by": "John H. Holland",
+   "year": 1975,
+   "url": "https://en.wikipedia.org/wiki/Genetic_algorithm",
+   "inner": "repeat:  P ← mutate(crossover(select_fittest(P)))\n100 agents → keep 10 → refill with mutated copies",
+   "says": "Your maze is my genetic algorithm: a population, selection of the fittest, crossover and mutation, generation after generation. The tradition I began also met the danger you name: when selection is too harsh, diversity dies and the population settles early on a mediocre answer. And notice, as you did, that here the unit that lives or dies is a whole network, not a node. It is like a school that keeps only the toppers every year: soon everyone thinks alike, and nobody is left to try a different way."
+  },
+  {
+   "work": "Optimal Brain Damage",
+   "by": "Yann LeCun, John Denker, Sara Solla",
+   "year": 1990,
+   "url": null,
+   "inner": "saliency sᵢ ≈ ½ · hᵢᵢ · wᵢ²\ndelete weights with the smallest sᵢ, then retrain",
+   "says": "Holland selects whole networks; I go inside one. After training, I estimate how much the error would rise if each weight were removed, using the curvature of the error, and I delete the weakest. It is keep strong, discard weak at the level of parts, but done by measurement on one network rather than by evolution. It is like clearing a crowded wardrobe by asking of each shirt how much you would miss it, and giving away the ones you would miss least."
+  },
+  {
+   "work": "Symbiotic Adaptive Neuro-Evolution (SANE)",
+   "by": "David Moriarty, Risto Miikkulainen",
+   "year": 1996,
+   "url": null,
+   "inner": "fitness(neuron) = average score of the networks it joined\nevolve neurons;  assemble networks from them",
+   "says": "LeCun prunes parts by measuring them; I let parts compete to survive. I evolve a population of single neurons, build networks from them, and score each neuron by how well the networks it joined performed. That answers the note's real question: survival of the fittest for nodes has been tried and it worked, because neurons had to cooperate to score well. It is like picking players by how well the teams they played in did: a player only scores well by helping their side."
+  },
+  {
+   "work": "Evolving Neural Networks through Augmenting Topologies (NEAT)",
+   "by": "Kenneth Stanley, Risto Miikkulainen",
+   "year": 2002,
+   "url": "https://en.wikipedia.org/wiki/Neuroevolution_of_augmenting_topologies",
+   "inner": "mutations: add_node, add_connection, change weight\nshared fitness = fitness / size(own species)",
+   "says": "Holland, your warning about losing diversity is the one I tackle. I evolve both the weights and the shape of networks, adding nodes and connections over time, and I group networks into species that compete mostly among themselves. A new structure that looks weak at first is protected long enough to prove itself, which is how I keep the quirk the note is afraid of deleting. It is like the junior side of a cricket academy: young players compete with each other first, so a promising batter is not dropped just because the senior team is stronger."
+  }
+ ],
+ "ideas": "Survival of the fittest for neural networks exists at both levels the note mentions. Whole-network selection is classic neuroevolution, while node-level selection was done by SANE, which scored each neuron by the success of the networks it took part in; pruning gets a similar effect inside one trained network without evolution. The risk of losing a quirk that matters later is well known, and methods like NEAT handle it by protecting new variants in separate species instead of deleting them at once.",
+ "turn": "Holland, LeCun, Moriarty and Stanley turn to Divyansh: in his version, should a node be judged on its own, or by the teams it plays in?"
 }

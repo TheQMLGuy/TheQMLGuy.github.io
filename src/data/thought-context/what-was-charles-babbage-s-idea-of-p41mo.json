@@ -6,7 +6,7 @@
    "year": 1837,
    "url": "https://en.wikipedia.org/wiki/Analytical_engine",
    "inner": "Difference Engine: n² table by adding only (2nd difference = 2): 1, 4, 9, 16, 25 …\nAnalytical Engine: store ↔ mill;  operation cards + variable cards\nif result < 0: jump to another card",
-   "says": "I began with my Difference Engine, which built mathematical tables by repeated addition alone. Then I designed something far bigger: a general-purpose machine of gears with a mill for processing, a store for memory, punched cards for programs, and the ability to branch on a result. It held the main parts of a modern computer, but it was never fully built in my lifetime."
+   "says": "I began with my Difference Engine, which built mathematical tables by repeated addition alone. Then I designed something far bigger: a general-purpose machine of gears with a mill for processing, a store for memory, punched cards for programs, and the ability to branch on a result. It held the main parts of a modern computer, but it was never fully built in my lifetime. It is like a kitchen with a stove for cooking, a pantry for storing and recipe cards that tell the cook what to do next."
   },
   {
    "work": "Notes on the Analytical Engine",
@@ -14,14 +14,15 @@
    "year": 1843,
    "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
    "inner": "B₀ = 1;   Σ_{k=0}^{m} C(m+1, k) · B_k = 0  ⇒  B₁, B₂, …  (m ≥ 1)\noperations on symbols, not only on numbers",
-   "says": "Babbage, you saw a calculator of great power; I saw a machine for any symbols at all. I argued that the engine could manipulate anything that can be expressed as symbols and rules, even music, not just numbers. I also wrote out a step-by-step method for computing Bernoulli numbers, often called the first published program."
+   "says": "Babbage, you saw a calculator of great power; I saw a machine for any symbols at all. I argued that the engine could manipulate anything that can be expressed as symbols and rules, even music, not just numbers. I also wrote out a step-by-step method for computing Bernoulli numbers, often called the first published program. It is like seeing that a phone keypad can type not only numbers but any message, once letters are assigned to the keys."
   },
   {
    "work": "A Symbolic Analysis of Relay and Switching Circuits",
    "by": "Claude Shannon",
    "year": 1937,
+   "url": "https://en.wikipedia.org/wiki/A_Symbolic_Analysis_of_Relay_and_Switching_Circuits",
    "inner": "switches in series  ↔  X AND Y\nswitches in parallel ↔  X OR Y\nBoolean algebra  ⇒  circuit design",
-   "says": "Lovelace, your symbols needed a new body, and I found it in electric switches. I showed that circuits of relays carry out Boolean logic exactly, so logic could be designed on paper and built in wire. That was the key step from gears to switches, which later became vacuum tubes and then transistors."
+   "says": "Lovelace, your symbols needed a new body, and I found it in electric switches. I showed that circuits of relays carry out Boolean logic exactly, so logic could be designed on paper and built in wire. That was the key step from gears to switches, which later became vacuum tubes and then transistors. It is like the two light switches at the top and bottom of a staircase, which together carry out a small piece of logic."
   },
   {
    "work": "First Draft of a Report on the EDVAC",
@@ -29,7 +30,7 @@
    "year": 1945,
    "url": "https://en.wikipedia.org/wiki/First_Draft_of_a_Report_on_the_EDVAC",
    "inner": "memory[] holds program AND data\nloop:  instr = memory[pc];  execute(instr);  pc = next(pc)",
-   "says": "Shannon, you gave logic its switches; I gave the electronic machine its plan. I described a computer that keeps both program and data in the same memory, so a program can be loaded, changed and even treated as data. Together with machines like ENIAC, which showed electronic speed, this design became the pattern most computers have followed since, Babbage's mill and store reborn in electronics."
+   "says": "Shannon, you gave logic its switches; I gave the electronic machine its plan. I described a computer that keeps both program and data in the same memory, so a program can be loaded, changed and even treated as data. Together with machines like ENIAC, which showed electronic speed, this design became the pattern most computers have followed since, Babbage's mill and store reborn in electronics. It is like keeping the cookbook on the same shelf as the ingredients, so a cook can rewrite a recipe as easily as use it."
   }
  ],
  "ideas": "The path runs from Babbage's mechanical general-purpose design, through Lovelace's insight that such a machine processes any symbols, to Shannon's logic built from electric switches and von Neumann's stored-program electronic computer. The logical architecture, a processor, a memory and a program that can branch, stayed remarkably similar while the technology changed from gears to relays, vacuum tubes and transistors.",

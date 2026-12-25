@@ -4,8 +4,9 @@
    "work": "The Cascade-Correlation Learning Architecture",
    "by": "Scott Fahlman and Christian Lebiere",
    "year": 1990,
+   "url": "https://en.wikipedia.org/wiki/Scott_Fahlman",
    "inner": "net = inputs → outputs (no hidden units)\nwhile error > target:\n    h = train_candidate(maximise corr(h, residual_error)); freeze(h); add(h)\n    retrain(output_weights)",
-   "says": "I start with no hidden units at all. Each time the error stops falling, I train a new unit to soak up whatever error is left, freeze it, and wire it in. So yes, a network can grow its own shape as the problem demands; I was doing it in 1990."
+   "says": "I start with no hidden units at all. Each time the error stops falling, I train a new unit to soak up whatever error is left, freeze it, and wire it in. So yes, a network can grow its own shape as the problem demands; I was doing it in 1990. It is like adding one more helper to the kitchen each time the orders pile up, and giving each new helper only the jobs nobody else covers."
   },
   {
    "work": "Evolving Neural Networks through Augmenting Topologies (NEAT)",
@@ -13,7 +14,7 @@
    "year": 2002,
    "url": "https://en.wikipedia.org/wiki/Neuroevolution_of_augmenting_topologies",
    "inner": "population = minimal networks\nrepeat: mutate(add_node | add_connection | change_weight); crossover by matching gene IDs\n        group into species (protect new structure); keep the fittest",
-   "says": "Cascade-Correlation only adds; I let the wiring change in every direction, adding nodes and connections over generations and shielding new structures until they prove themselves. But be clear with the student: I choose the shape by evolution, not by backpropagation, so I answer whether shapes can be searched, not whether they can be trained by gradient."
+   "says": "Cascade-Correlation only adds; I let the wiring change in every direction, adding nodes and connections over generations and shielding new structures until they prove themselves. But be clear with the student: I choose the shape by evolution, not by backpropagation, so I answer whether shapes can be searched, not whether they can be trained by gradient. It is like a city growing its roads by trial over the years: new roads get time before anyone judges them, but no engineer computes them from a formula."
   },
   {
    "work": "DARTS: Differentiable Architecture Search",
@@ -21,7 +22,7 @@
    "year": 2018,
    "url": "https://arxiv.org/abs/1806.09055",
    "inner": "mixed_op(x) = Σₒ softmax(α)ₒ · o(x),   o ∈ {conv, pool, skip, zero, …}\nalternate:  w ← w − η∇_w L_train,   α ← α − η∇_α L_val\nfinal shape = argmax(α)",
-   "says": "NEAT, I took the step you did not: I made the choice between operations soft, a weighted blend, so the architecture weights can be trained by gradient descent right alongside the ordinary weights, then rounded to one design. That is very close to what the student asks, backpropagating through the form itself, including choosing between operations much like choosing activations."
+   "says": "NEAT, I took the step you did not: I made the choice between operations soft, a weighted blend, so the architecture weights can be trained by gradient descent right alongside the ordinary weights, then rounded to one design. That is very close to what the student asks, backpropagating through the form itself, including choosing between operations much like choosing activations. It is like a mixer tap between hot and cold instead of a choice of one: you turn it smoothly until it feels right, then leave it there."
   },
   {
    "work": "The Lottery Ticket Hypothesis",
@@ -29,7 +30,7 @@
    "year": 2018,
    "url": "https://arxiv.org/abs/1803.03635",
    "inner": "train θ₀ → θ;  m = keep largest |θ|  (prune the rest)\nretrain m ⊙ θ₀  ⇒  same accuracy with far fewer weights",
-   "says": "All three of you build a shape; I found that a big fixed network already hides one. Train it, prune the smallest weights, rewind the survivors to their starting values, and the small subnetwork matches the full one. That backs the student's own doubt: an oversized fixed network plus pruning may reach the right shape without the cost of rewiring."
+   "says": "All three of you build a shape; I found that a big fixed network already hides one. Train it, prune the smallest weights, rewind the survivors to their starting values, and the small subnetwork matches the full one. That backs the student's own doubt: an oversized fixed network plus pruning may reach the right shape without the cost of rewiring. It is like trimming an overgrown hedge into shape: the shape was already inside the bush, you only cut away the rest."
   }
  ],
  "ideas": "Growing a network (Cascade-Correlation), evolving its wiring (NEAT) and training the architecture by gradient (DARTS) all exist, so the open question is no longer whether a network can shape itself but whether doing so beats a large fixed network. The lottery ticket results support the note's doubt: over-sized networks plus pruning often reach the same place more cheaply. On exact logic, NAND and NOR (NOR is also called the Webb operation) are each universal on their own, but hard gates have no useful gradient, so mixing them into backpropagation needs soft, differentiable stand-ins.",

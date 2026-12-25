@@ -113,7 +113,7 @@ const label = `My model of reality, version ${model.version}: ` +
       )}
     </div>
   )}
-  {caption && <figcaption class="ui-s">My current model of reality, version {model.version}. It grows as I study more. <a href={url(`model/${versionSlug(model)}/`)}>Read the essay on it</a>, or <a href={url('model/')}>trace every version</a>.</figcaption>}
+  {caption && <figcaption class="ui-s">My current model of reality, version {model.version}. It grows as I study more. <a href={url(`model/#${versionSlug(model)}`)}>Read the essay on it</a>, or <a href={url('model/')}>trace every version</a>.</figcaption>}
 </figure>
 
 <style>

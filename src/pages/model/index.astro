@@ -5,6 +5,7 @@ import HeroDoor from '../../components/HeroDoor.astro';
 import ModelDiagram from '../../components/ModelDiagram.astro';
 import { versions, fmtDate, versionSlug, essayFor, summaryHtml } from '../../lib/model';
 import { url } from '../../lib/url';
+import { Content as Origin } from '../../data/origin.md';
 ---
 <Base title="Model of Reality · TheQMLGuy" description="Divyansh's model of reality, version by version, as it grows." active="trace">
   <section class="hero">
@@ -18,6 +19,7 @@ import { url } from '../../lib/url';
     <button type="button" class="flip prev" data-dir="-1" aria-label="Previous page">&larr;</button>
     <div class="tabs" role="tablist">
       {versions.map((v) => <button type="button" role="tab" class="tab" data-page={versionSlug(v)}>v{v.version}</button>)}
+      <button type="button" role="tab" class="tab" data-page="origin">Origin story</button>
       <button type="button" role="tab" class="tab" data-page="evidence">Why examples</button>
     </div>
     <button type="button" class="flip next" data-dir="1" aria-label="Next page">&rarr;</button>
@@ -41,6 +43,13 @@ import { url } from '../../lib/url';
     </section>
   ))}
 
+  <section class="section page" id="origin" data-page="origin">
+    <div class="section-head">
+      <h2 class="heading-1">Origin story: where the model started</h2>
+    </div>
+    <article class="essay ve"><Origin /></article>
+  </section>
+
   <section class="section page" id="evidence" data-page="evidence">
     <div class="section-head">
       <h2 class="heading-1">Why every part needs an example</h2>
@@ -58,21 +67,62 @@ import { url } from '../../lib/url';
   const tabs = [...document.querySelectorAll<HTMLButtonElement>('.book-bar .tab')];
   if (book && pages.length) {
     document.documentElement.classList.add('flip-on');
+    const nav = document.querySelector<HTMLElement>('.site-nav');
+    const bar = document.querySelector<HTMLElement>('.book-bar');
+    const setNav = () => document.documentElement.style.setProperty('--nav-h', (nav ? nav.offsetHeight : 0) + 'px');
+    setNav(); window.addEventListener('resize', setNav);
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let cur = Math.max(0, pages.findIndex((p) => p.dataset.page === location.hash.slice(1)));
+    let busy = false;
+    const mark = (i: number) => {
+      tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === i)));
+      history.replaceState(null, '', '#' + pages[i].dataset.page);
+    };
+    const showOnly = (i: number) => pages.forEach((p, k) => { p.hidden = k !== i; });
+    // A sheet: a copy of one page, cut to the screen, hinged at its left edge.
+    const sheet = (from: HTMLElement) => {
+      const s = document.createElement('div');
+      s.className = 'turn-sheet';
+      s.style.height = window.innerHeight + 'px';
+      const copy = from.cloneNode(true) as HTMLElement;
+      copy.hidden = false; copy.removeAttribute('id');
+      s.appendChild(copy);
+      const shade = document.createElement('div');
+      shade.className = 'turn-shade';
+      s.appendChild(shade);
+      book.appendChild(s);
+      return { s, shade };
+    };
     const show = (i: number, dir = 0) => {
       i = (i + pages.length) % pages.length;
-      pages.forEach((p, k) => { p.hidden = k !== i; p.classList.remove('turn-fwd', 'turn-back'); });
-      tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); });
-      if (dir && !still) pages[i].classList.add(dir > 0 ? 'turn-fwd' : 'turn-back');
-      cur = i;
-      history.replaceState(null, '', '#' + pages[i].dataset.page);
-      const top = book.getBoundingClientRect().top + window.scrollY - 64;
-      if (dir && window.scrollY > top) window.scrollTo({ top, behavior: 'auto' });
+      if (i === cur || busy) { if (!dir) { showOnly(i); mark(i); cur = i; } return; }
+      const top = book.getBoundingClientRect().top + window.scrollY - (nav ? nav.offsetHeight : 0) - (bar ? bar.offsetHeight : 0) - 8;
+      if (window.scrollY > top) window.scrollTo({ top, behavior: 'auto' });
+      const out = pages[cur], inn = pages[i];
+      cur = i; mark(i);
+      if (still || !dir || !book.animate) { showOnly(i); return; }
+      busy = true;
+      const ease = 'cubic-bezier(0.645, 0.045, 0.355, 1)';
+      const ms = 760;
+      if (dir > 0) {
+        // Forward: the current page lifts at its right edge and turns over to the left.
+        const { s, shade } = sheet(out);
+        showOnly(i);
+        s.animate([{ transform: 'perspective(2400px) rotateY(0deg)' }, { transform: 'perspective(2400px) rotateY(-180deg)' }], { duration: ms, easing: ease, fill: 'forwards' });
+        shade.animate([{ opacity: 0 }, { opacity: 0.5, offset: 0.5 }, { opacity: 0 }], { duration: ms, easing: ease });
+        setTimeout(() => { s.remove(); busy = false; }, ms + 20);
+
+      } else {
+        // Back: the previous page comes back over from the left and lays down on top.
+        const { s, shade } = sheet(inn);
+        s.animate([{ transform: 'perspective(2400px) rotateY(-180deg)' }, { transform: 'perspective(2400px) rotateY(0deg)' }], { duration: ms, easing: ease, fill: 'forwards' });
+        shade.animate([{ opacity: 0 }, { opacity: 0.5, offset: 0.5 }, { opacity: 0 }], { duration: ms, easing: ease });
+        setTimeout(() => { showOnly(i); s.remove(); busy = false; }, ms + 20);
+      }
     };
-    show(cur);
+    showOnly(cur); mark(cur);
     document.querySelectorAll<HTMLButtonElement>('.book-bar .flip').forEach((b) => b.addEventListener('click', () => show(cur + Number(b.dataset.dir), Number(b.dataset.dir))));
-    tabs.forEach((t, k) => t.addEventListener('click', () => show(k, k >= cur ? 1 : -1)));
+    tabs.forEach((t, k) => t.addEventListener('click', () => show(k, k > cur ? 1 : -1)));
     document.addEventListener('keydown', (e) => {
       if ((e.target as HTMLElement).closest('input, textarea, select')) return;
       if (e.key === 'ArrowRight') show(cur + 1, 1);
@@ -101,16 +151,13 @@ import { url } from '../../lib/url';
   .ve :global(.mine) { color: var(--gilt-ink); font-style: italic; border-left: 3px solid var(--edge); padding-left: var(--space-3); }
   @media (max-width: 980px) { .model-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); } .model-side { position: static; order: -1; max-height: none; overflow: visible; } .model-row :global(.model-fig) { max-width: 420px; } }
   .book-bar { display: none; }
-  :global(.flip-on) .book-bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; background: var(--ground); border-bottom: 1px solid var(--edge); }
+  :global(.flip-on) .book-bar { position: sticky; top: var(--nav-h, 61px); z-index: 50; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; background: var(--ground); border-bottom: 1px solid var(--edge); }
   .book-bar .tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); flex: 1; }
   .book-bar button { font: inherit; font-family: var(--font-sans); font-size: 15px; padding: 6px 12px; border: 1px solid var(--edge); border-radius: var(--radius-2); background: var(--ground-raised); color: var(--ink); cursor: pointer; }
   .book-bar .tab[aria-selected="true"] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
-  .book { perspective: 1600px; }
+  .book { position: relative; }
   .book .page[hidden] { display: none !important; }
-  .page.turn-fwd { animation: turn-fwd 420ms ease-out; transform-origin: left center; }
-  .page.turn-back { animation: turn-back 420ms ease-out; transform-origin: right center; }
-  @keyframes turn-fwd { from { opacity: 0; transform: rotateY(-12deg) translateX(24px); } to { opacity: 1; transform: none; } }
-  @keyframes turn-back { from { opacity: 0; transform: rotateY(12deg) translateX(-24px); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .page.turn-fwd, .page.turn-back { animation: none; } }
+  .book :global(.turn-sheet) { position: absolute; top: 0; left: 0; right: 0; overflow: hidden; background: var(--ground); transform-origin: left center; backface-visibility: hidden; transform-style: preserve-3d; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18); z-index: 4; will-change: transform; }
+  .book :global(.turn-shade) { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to left, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.05) 60%, transparent); opacity: 0; }
   .model-note { max-width: var(--measure-essay); color: var(--ink); }
 </style>

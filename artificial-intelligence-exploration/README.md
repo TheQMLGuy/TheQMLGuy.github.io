@@ -54,6 +54,7 @@ the editor says so; every artifact carries a status line and a draft number.
 | 018 | A big model at 4 bits or a small model at full size? | open — draft 0.1 |
 | 019 | Agents vs fixed workflows | open — draft 0.1 |
 | 020 | Doesn't tanh already do batch norm's job? | open — draft 0.1 |
+| 021 | Can everyday language be a programming language? | open — draft 0.1 |
 
 ## Files
 

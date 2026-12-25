@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Debate 021: Can everyday language be a programming language? &middot; AI debates &middot; TheQMLGuy</title>
+<meta name="theme-color" content="#19050f">
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="preload" href="/codex/fonts/FrauncesCodex-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/codex/fonts/RecursiveSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<!-- The TheQMLGuy design system: tokens, fonts and components, the site layer, then the theme state. -->
+<link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="/codex/site.css">
+<script src="/codex/codex.js"></script>
+<style>
+
+  /* ---- visual blocks, in the TheQMLGuy design system: three inks, gilded extrusions ----
+     Line art in pearl, connections as gold hairlines, the one important node as a pearl block,
+     numbers in Recursive Mono. No fourth colour, no gradients, no coloured left borders. */
+  .vis{margin:var(--space-7) 0 var(--space-6); border:var(--stroke-edge) solid var(--edge); border-radius:var(--radius-2); box-shadow:var(--extrude-2); background:var(--ground-raised); padding:var(--space-6) var(--space-5) var(--space-5); position:relative;}
+  .vis__label{position:absolute; top:-14px; left:var(--space-4); display:inline-flex; align-items:center; gap:6px; padding:4px 10px 4px 8px; background:var(--ground-raised); color:var(--ink); border:var(--stroke-edge) solid var(--edge); border-radius:var(--radius-1); box-shadow:var(--extrude-1); font:720 11px/14px var(--font-sans); letter-spacing:.09em; text-transform:uppercase;}
+  .vis__label .q-glyph{color:var(--gilt-ink);}
+  .vis__cap{font:500 13px/18px var(--font-sans); color:var(--ink-muted); margin:var(--space-4) 0 0;}
+  .pts{list-style:none; margin:var(--space-2) 0 var(--space-6); padding:0;}
+  .pts li{position:relative; padding:5px 0 5px 22px; line-height:1.55;}
+  .pts > li::before{content:""; position:absolute; left:3px; top:16px; width:7px; height:7px; border:var(--stroke-edge) solid var(--edge); border-radius:1px; transform:rotate(45deg);}
+  .pts > li > b:first-child{color:var(--ink); font-weight:640;}
+  .pts ul{list-style:none; margin:4px 0 2px; padding:0 0 0 2px; border-left:var(--stroke-hair) solid var(--edge);}
+  .pts ul li{padding:3px 0 3px 18px; font-size:.93em; color:var(--ink);}
+  .pts ul li::before{content:""; position:absolute; left:0; top:15px; width:10px; height:1px; background:var(--edge);}
+  .pts ul ul li{font-size:.95em; color:var(--ink-muted);}
+  /* flow: pearl boxes joined by gold hairline arrows; the highlighted step is the pearl block */
+  .flow{display:flex; flex-wrap:wrap; align-items:stretch; gap:var(--space-2) 0;}
+  .flow + .flow{margin-top:var(--space-3);}
+  .flow__step{display:flex; align-items:center;}
+  .flow__box{border:var(--stroke-edge) solid var(--ink); border-radius:var(--radius-1); background:var(--ground); padding:8px 12px; font:600 13px/18px var(--font-sans); color:var(--ink); max-width:180px; text-align:center;}
+  .flow__box small{display:block; font:400 12px/16px var(--font-sans); color:var(--ink-muted); margin-top:3px;}
+  .flow__box.hi{background:var(--ink); color:var(--on-ink); border-color:var(--ink); box-shadow:var(--extrude-1);}
+  .flow__box.hi small{color:var(--on-ink); opacity:.8;}
+  .flow__arrow{font-family:var(--font-mono); color:var(--gilt-ink); padding:0 8px; font-size:18px;}
+  /* lanes: each band is a raised row; its name sits in a sunk well */
+  .lanes{display:grid; gap:var(--space-2);}
+  .lane{display:grid; grid-template-columns:160px 1fr; border:var(--stroke-hair) solid var(--line); border-radius:var(--radius-1); background:var(--ground); overflow:hidden;}
+  .lane__name{font-family:var(--font-display); font-weight:700; font-variation-settings:'opsz' 24; font-size:17px; line-height:1.2; color:var(--ink); background:var(--ground-sunk); padding:12px 14px; display:flex; align-items:center; border-right:var(--stroke-hair) solid var(--line);}
+  .lane:first-child .lane__name{background:var(--ink); color:var(--on-ink);}
+  .lane__body{padding:10px 12px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
+  .chip{font:600 12px/16px var(--font-sans); border:var(--stroke-hair) solid var(--edge); border-radius:var(--radius-1); padding:3px 8px; color:var(--ink); background:var(--ground-raised);}
+  .lane__note{width:100%; font-size:14px; line-height:1.4; color:var(--ink-muted); margin-top:2px;}
+  /* matrix: fit dots; the best fit in the row is gilded */
+  .matrix{width:100%; border-collapse:collapse; font:440 14.5px/1.4 var(--font-sans); min-width:0;}
+  .matrix th{font:720 12px/16px var(--font-sans); color:var(--ink); text-align:center; padding:8px 6px; background:var(--ground-sunk); border-bottom:var(--stroke-edge) solid var(--edge); vertical-align:bottom; text-transform:none; letter-spacing:0;}
+  .matrix th:first-child{text-align:left;}
+  .matrix td{padding:9px 6px; border-bottom:var(--stroke-hair) solid var(--line); text-align:center;}
+  .matrix td:first-child{text-align:left; color:var(--ink); font-weight:600;}
+  .matrix tbody tr:hover{background:var(--gilt-wash);}
+  .dots{display:inline-flex; gap:3px;} .dots i{width:10px; height:10px; border-radius:50%; border:var(--stroke-edge) solid var(--ink-muted); display:inline-block;} .dots i.on{background:var(--ink); border-color:var(--ink);}
+  .dots.best i{border-color:var(--gilt-ink);} .dots.best i.on{background:var(--gilt); border-color:var(--edge);}
+  .na{color:var(--ink-faint); font-family:var(--font-mono);}
+  .matrix .note{display:block; font-size:11.5px; color:var(--ink-muted); line-height:1.3; margin-top:3px;}
+  /* bars: a sunk track holding a pearl bar; the second series is the pearl wash */
+  .bars{display:grid; gap:var(--space-3);}
+  .bar{display:grid; grid-template-columns:minmax(120px,34%) 1fr; gap:var(--space-3); align-items:center;}
+  .bar__label{font:600 14px/1.3 var(--font-sans); color:var(--ink);}
+  .bar__label small{display:block; color:var(--ink-muted); font-weight:440; font-size:12.5px;}
+  .bar__track{background:var(--ground-sunk); box-shadow:var(--well); border-radius:var(--radius-1); height:26px; position:relative; overflow:hidden;}
+  .bar__fill{background:var(--ink); height:100%; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; min-width:fit-content; border-radius:var(--radius-1);}
+  .bar__fill.alt{background:var(--ink-wash);}
+  .bar__fill span{font:700 12px/1 var(--font-mono); color:var(--on-ink); padding-left:6px; white-space:nowrap;}
+  .bar__fill.alt span{color:var(--ink);}
+  /* stats: each number is a small Tile; the number is the point, so it is gold */
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:var(--space-4);}
+  .stat{border:var(--stroke-edge) solid var(--edge); border-radius:var(--radius-2); background:var(--ground); box-shadow:var(--extrude-1); padding:var(--space-4);}
+  .stat b{display:block; font-family:var(--font-mono); font-weight:700; font-size:clamp(28px,3.6vw,38px); line-height:1; color:var(--gilt-ink); letter-spacing:-.02em;}
+  .stat span{display:block; font-size:14px; line-height:1.35; color:var(--ink-muted); margin-top:var(--space-2);}
+  /* versus: two blocks; + and - are told apart by glyph, not colour */
+  .versus{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:var(--space-4);}
+  .side{border:var(--stroke-edge) solid var(--edge); border-radius:var(--radius-2); background:var(--ground); padding:var(--space-4);}
+  .side:first-child{background:var(--ink); color:var(--on-ink); border-color:var(--ink); box-shadow:var(--extrude-1);}
+  .side h4{margin:0 0 var(--space-2); font-family:var(--font-display); font-weight:700; font-variation-settings:'opsz' 24; font-size:19px; color:inherit;}
+  .side ul{margin:0; padding:0; list-style:none;} .side li{position:relative; padding:4px 0 4px 18px; font-size:15px; line-height:1.45;}
+  .side li::before{content:"+"; position:absolute; left:0; top:4px; font-family:var(--font-mono); font-weight:700;}
+  .side li.con::before{content:"\2212";}
+  /* timeline: a gold hairline with dated stops */
+  .tl{position:relative; padding-left:22px; border-left:var(--stroke-edge) solid var(--edge);}
+  .tl__item{position:relative; padding:0 0 var(--space-4);}
+  .tl__item::before{content:""; position:absolute; left:-30px; top:6px; width:12px; height:12px; border-radius:50%; background:var(--ground-raised); border:var(--stroke-edge) solid var(--edge);}
+  .tl__date{font:700 12px/16px var(--font-mono); color:var(--gilt-ink);}
+  .tl__text{font-size:15.5px; line-height:1.45;}
+  /* decision tree: the question is the pearl block; the answers end in raised results */
+  .decide{font-size:15px;}
+  .decide .q{display:inline-block; border:var(--stroke-edge) solid var(--ink); border-radius:var(--radius-1); background:var(--ground); padding:7px 12px; font-family:var(--font-display); font-weight:700; font-variation-settings:'opsz' 20; color:var(--ink); line-height:1.3;}
+  .decide > .q{background:var(--ink); color:var(--on-ink); box-shadow:var(--extrude-1);}
+  .decide ul{list-style:none; margin:0; padding:0 0 0 26px; position:relative;}
+  .decide li{position:relative; padding:10px 0 0 20px;}
+  .decide li::before{content:""; position:absolute; left:0; top:0; bottom:0; border-left:var(--stroke-hair) solid var(--edge);}
+  .decide li:last-child::before{bottom:auto; height:24px;}
+  .decide li::after{content:""; position:absolute; left:0; top:24px; width:16px; border-top:var(--stroke-hair) solid var(--edge);}
+  .decide .a{font:720 11px/14px var(--font-sans); text-transform:uppercase; letter-spacing:.09em; color:var(--ink-muted); margin-right:8px;}
+  .decide .r{display:inline-block; background:var(--ground-raised); color:var(--ink); border:var(--stroke-edge) solid var(--edge); border-radius:var(--radius-1); box-shadow:var(--extrude-1); padding:4px 10px; font:700 13px/18px var(--font-sans);}
+  /* spectrum: a gold hairline axis, items placed on it */
+  .spec{position:relative; padding:44px 0 10px;}
+  .spec__axis{height:var(--stroke-edge); background:var(--edge); position:relative;}
+  .spec__ends{display:flex; justify-content:space-between; font:720 11px/14px var(--font-sans); letter-spacing:.09em; text-transform:uppercase; color:var(--ink-muted); margin-top:var(--space-3);}
+  .spec__pt{position:absolute; bottom:-7px; transform:translateX(-50%); text-align:center; font:600 12.5px/1.2 var(--font-sans); color:var(--ink); width:110px;}
+  .spec.has-lift{padding-top:84px;} .spec__pt.lift::after{margin-top:34px;} .spec__pt.lift::before{content:""; position:absolute; left:50%; bottom:12px; height:28px; border-left:var(--stroke-hair) solid var(--edge);}
+  .spec__pt::after{content:""; display:block; width:12px; height:12px; border-radius:50%; background:var(--ground); border:var(--stroke-edge) solid var(--ink); margin:5px auto 0;}
+  /* argue: one camp's speech card, a raised block with a gilded edge.
+     Left camp: raised. Right camp: the pearl block. Middle (the blur): a dashed edge. */
+  .argue{margin:var(--space-6) 0; max-width:88%; border:var(--stroke-edge) solid var(--edge); border-radius:var(--radius-2); box-shadow:var(--extrude-2); background:var(--ground-raised); position:relative; padding:var(--space-4) var(--space-5);}
+  .argue.right{margin-left:auto; background:var(--ink); color:var(--on-ink); border-color:var(--ink);}
+  .argue.mid{margin-left:auto; margin-right:auto; border-style:dashed; box-shadow:none; background:var(--ground);}
+  .argue__who{display:flex; justify-content:space-between; gap:10px; font:720 11px/14px var(--font-sans); letter-spacing:.09em; text-transform:uppercase; margin-bottom:var(--space-2); color:var(--gilt-ink);}
+  .argue.right .argue__who{color:var(--on-ink);}
+  .argue.mid .argue__who{color:var(--ink-muted);}
+  .argue__who em{font-style:normal; opacity:.75; letter-spacing:.06em;}
+  .argue__claim{font-family:var(--font-display); font-weight:720; font-variation-settings:'opsz' 30; font-size:clamp(20px,2.4vw,24px); line-height:1.2; color:inherit; margin:0 0 var(--space-2);}
+  .argue ul{list-style:none; margin:0; padding:0;}
+  .argue li{position:relative; padding:4px 0 4px 20px; font-size:15.5px; line-height:1.5;}
+  .argue li::before{content:"\203A"; position:absolute; left:2px; top:2px; font-family:var(--font-display); font-weight:900; color:var(--gilt-ink);}
+  .argue.right li::before{color:inherit;}
+  .argue__tail{position:absolute; bottom:-10px; left:28px; width:16px; height:16px; background:inherit; border-right:var(--stroke-edge) solid var(--edge); border-bottom:var(--stroke-edge) solid var(--edge); transform:rotate(45deg);}
+  .argue.right .argue__tail{left:auto; right:28px; border-color:var(--ink);}
+  .argue.mid .argue__tail{display:none;}
+  .round{display:flex; align-items:center; gap:var(--space-3); margin:var(--space-8) 0 var(--space-2); font:720 11px/14px var(--font-sans); letter-spacing:.09em; text-transform:uppercase; color:var(--ink-muted);}
+  .round::before,.round::after{content:""; flex:1; height:var(--stroke-hair); background:var(--edge);}
+  @media (max-width:640px){ .lane{grid-template-columns:1fr;} .lane__name{border-right:0;} .bar{grid-template-columns:1fr; gap:4px;} .spec__pt{width:80px; font-size:11px;} .argue{max-width:100%;} }
+</style>
+<link rel="stylesheet" href="/codex/debates.css">
+<link rel="stylesheet" href="/codex/debates-play.css">
+<script src="/codex/debates-play.js" defer></script><meta name="description" content="Language models now turn plain English into working code. One side says this is where programming was always heading. The other says the strictness of a formal notation is the whole point, and everyday language gives it away.">
+</head>
+<body>
+<a class="skip" href="#main">skip to the debate</a>
+<header class="site-nav"><nav class="q-nav" aria-label="Primary"><a class="q-nav-brand" href="/" aria-label="TheQMLGuy, home"><span class="q-mark"><svg class="q-mark-svg" viewBox="-42.4 -172.8 299.7 209.5" aria-hidden="true" focusable="false"><rect x="-35.6" y="-166.0" width="27.0" height="196.0" rx="13.5" fill="currentColor"/><path d="M73.2 -142.0Q89.60000000000001 -142.0 103.05000000000001 -136.85000000000002Q116.5 -131.70000000000002 126.2 -122.30000000000001Q135.9 -112.9 141.15 -99.80000000000001Q146.4 -86.7 146.4 -70.9Q146.4 -54.6 141.4 -41.150000000000006Q136.4 -27.700000000000003 127.15 -18.1Q117.9 -8.5 105.10000000000001 -3.25Q92.30000000000001 2.0 76.60000000000001 2.0Q59.5 2.0 45.95 -3.0Q32.4 -8.0 22.85 -17.450000000000003Q13.3 -26.900000000000002 8.350000000000001 -40.35Q3.4000000000000004 -53.800000000000004 3.4000000000000004 -70.8Q3.4000000000000004 -86.4 8.55 -99.45Q13.700000000000001 -112.5 23.000000000000004 -122.0Q32.300000000000004 -131.5 45.10000000000001 -136.75Q57.900000000000006 -142.0 73.2 -142.0ZM105.4 -39.900000000000006Q105.4 -54.800000000000004 103.15 -69.30000000000001Q100.9 -83.80000000000001 96.9 -96.55000000000001Q92.9 -109.30000000000001 87.75 -119.10000000000001Q82.60000000000001 -128.9 76.65 -134.45Q70.7 -140.0 64.60000000000001 -140.0Q58.2 -140.0 53.650000000000006 -135.65Q49.1 -131.3 46.75 -122.80000000000001Q44.400000000000006 -114.30000000000001 44.400000000000006 -101.9Q44.400000000000006 -86.7 46.650000000000006 -71.85Q48.900000000000006 -57.0 52.85000000000001 -44.05Q56.800000000000004 -31.1 62.0 -21.200000000000003Q67.2 -11.3 73.1 -5.65Q79.0 0.0 85.2 0.0Q92.0 0.0 96.5 -4.2Q101.0 -8.4 103.2 -17.25Q105.4 -26.1 105.4 -39.900000000000006ZM80.2 -38.7Q80.10000000000001 -39.300000000000004 80.30000000000001 -39.75Q80.5 -40.2 80.80000000000001 -40.300000000000004Q81.2 -40.400000000000006 81.5 -39.95Q81.80000000000001 -39.5 81.9 -38.800000000000004Q85.5 -22.6 89.80000000000001 -12.600000000000001Q94.10000000000001 -2.6 99.70000000000002 2.6500000000000004Q105.30000000000001 7.9 112.55000000000001 9.8Q119.80000000000001 11.700000000000001 129.3 11.700000000000001Q135.3 11.700000000000001 138.75 11.100000000000001Q142.20000000000002 10.5 144.15 9.350000000000001Q146.1 8.200000000000001 147.0 6.9Q147.5 6.1000000000000005 148.10000000000002 5.9Q148.70000000000002 5.7 149.1 6.0Q149.6 6.300000000000001 149.6 6.950000000000001Q149.6 7.6000000000000005 148.9 8.700000000000001L137.70000000000002 27.8Q136.4 30.0 133.8 31.2Q131.20000000000002 32.4 127.30000000000001 32.4Q118.9 32.4 112.0 28.75Q105.10000000000001 25.1 99.4 16.8Q93.7 8.5 89.0 -5.15Q84.30000000000001 -18.8 80.2 -38.7Z" fill="currentColor"/><path d="M175.1 -152.5 L237.1 -68.0 L175.1 16.5" fill="none" stroke="currentColor" stroke-width="27.0" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="q-mark-name">TheQMLGuy</span></span></a><ul class="q-nav-list"><li><a class="q-nav-verb" href="/thoughts/" title="Thoughts">read</a></li><li><a class="q-nav-verb is-current" href="/debates/" title="AI Debates" aria-current="page">argue</a></li><li><a class="q-nav-verb" href="/catalogue/" title="Catalogue">ask</a></li><li><a class="q-nav-verb" href="/Tools/" title="Tools">tinker</a></li><li><a class="q-nav-verb" href="/model/" title="Model of Reality">trace</a></li></ul><label class="q-qubit" title="Codex (dark) or Vellum (light)"><button type="button" role="switch" aria-checked="false" class="q-qubit-track" data-codex-toggle aria-label="Vellum theme"><span class="q-qubit-zero" aria-hidden="true">0</span><span class="q-qubit-one" aria-hidden="true">1</span><span class="q-qubit-knob" aria-hidden="true"></span></button><span class="q-qubit-label ui-s">vellum</span></label></nav></header>
+
+<div class="page" id="main">
+  <section class="hero">
+    <p class="label"><svg class="q-glyph" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="66" cy="190" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="190" cy="66" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 168 L168 88" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg> <a href="index.html">AI debates</a> &middot; Debate 021 &middot; Programming and language</p>
+    <h1 class="display-l">Can everyday language be a programming language?</h1>
+    <p class="lede">Language models now turn plain English into working code. One side says this is where programming was always heading. The other says the strictness of a formal notation is the whole point, and everyday language gives it away.</p>
+    <div class="meta">
+      <span class="q-state q-state-open"><svg class="q-state-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span>open, not settled</span></span>
+      <span class="numeral">draft <b>0.1</b></span>
+      <span class="numeral">opened <b>25 Dec 2026</b></span>
+      <span class="numeral">editor <b>Divyansh Tripathi</b></span>
+      <a class="q-btn q-btn-plain q-btn-s" href="index.html">all debates</a>
+    </div>
+    <div class="hero-side"><div class="q-portal q-portal-s q-portal-pearl hero-door" aria-hidden="true"><span class="q-portal-arch"><span class="q-portal-ring q-portal-ring-1"></span><span class="q-portal-ring q-portal-ring-2"></span><span class="q-portal-ring q-portal-ring-3"></span><span class="q-portal-world">argue</span></span></div><aside class="q-note q-note-gilt q-note-up hero-note"><svg class="q-note-arrow" viewBox="0 0 50 20" aria-hidden="true"><path d="M46 7 C33 1, 16 3, 6 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M5.5 14.5 L8.5 4.5 M5.5 14.5 L15.5 15.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Pick a side.</span></aside></div>
+  </section>
+
+  <section class="play-gut" id="play-gut" hidden></section>
+  <script type="application/json" id="play-data">{"num": "021", "title": "Can everyday language be a programming language?", "camps": []}</script>
+
+  <article class="debate">
+  <h2 class="dsec"><span class="num">00</span><span>The motion: can everyday language take the place of a formal programming notation?</span></h2>
+  <figure class="vis"><span class="vis__label"><svg class="q-glyph" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true" focusable="false"><path d="M128 32 L211 80 L211 176 L128 224 L45 176 L45 80 Z M45 80 L128 128 L211 80 M128 128 L128 224" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The three camps</span></span>
+<div class="lanes"><div class="lane"><div class="lane__name">The Formalists</div><div class="lane__body"><span class="chip">Dijkstra</span><span class="chip">Iverson</span><span class="chip">Backus</span><span class="lane__note">A strict notation filters out nonsense. Everyday language makes nonsense easy to say.</span></div></div><div class="lane"><div class="lane__name">The Natural-Language Programmers</div><div class="lane__body"><span class="chip">FLOW-MATIC</span><span class="chip">COBOL</span><span class="chip">code-writing language models</span><span class="lane__note">Let people say what they want in words they already have, and let the machine do the translating.</span></div></div><div class="lane"><div class="lane__name">The Theory Builders</div><div class="lane__body"><span class="chip">Naur</span><span class="chip">Knuth</span><span class="lane__note">Code was never the real product. The understanding behind it is, and words and code must carry it together.</span></div></div></div>
+  <p class="vis__cap">The first two camps argue about the surface people type. The third says both miss where the meaning lives.</p></figure>
+  <ul class="pts"><li><b>What is being asked</b><ul><li>Not whether a machine can follow simple English commands; it has done that since the 1950s</li><li>Whether everyday language can be the main notation people program in, the way Python or C is today</li></ul></li><li><b>Why now</b><ul><li>Language models trained on code solve many programming tasks from a plain-English description</li></ul></li></ul>
+  <h2 class="dsec"><span class="num">01</span><span>The weapons each camp brings</span></h2>
+  <figure class="vis"><span class="vis__label"><svg class="q-glyph" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="66" cy="190" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="190" cy="66" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 168 L168 88" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The Formalists' chain</span></span>
+<div class="flow"><div class="flow__step"><div class="flow__box">Everyday words</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">many readings<small>ambiguity</small></div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">the machine must guess</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box hi">errors no one can see</div></div></div>
+  </figure>
+  <figure class="vis"><span class="vis__label"><svg class="q-glyph" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="66" cy="190" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="190" cy="66" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 168 L168 88" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The Natural-Language Programmers' chain</span></span>
+<div class="flow"><div class="flow__step"><div class="flow__box">What I want, in my words</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">the model writes code</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">run it and check</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box hi">fix by saying more</div></div></div>
+  </figure>
+  <figure class="vis"><span class="vis__label"><svg class="q-glyph" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="66" cy="190" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="190" cy="66" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 168 L168 88" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The Theory Builders' chain</span></span>
+<div class="flow"><div class="flow__step"><div class="flow__box">The world</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">the programmer's theory of it</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box">code as one trace of that theory</div><span class="flow__arrow">&rarr;</span></div><div class="flow__step"><div class="flow__box hi">lose the theory, lose the program</div></div></div>
+  </figure>
+  <h2 class="dsec"><span class="num">02</span><span>Round 1: opening statements</span></h2>
+  <div class="argue left twist"><div class="argue__who"><span>The Formalists</span></div><p class="argue__claim">Everyday language is the wrong tool. Its looseness is exactly what programming has to remove.</p><ul><li>Edsger Dijkstra, in EWD 667, argues that programming in natural language would make the machine far more complex and the human's work no easier</li><li>He holds that a formal notation's strict rules are its value: they stop us from writing things that make no sense</li><li>Kenneth Iverson (1980) argues that a good notation is a tool of thought: it lets you see and say what would be clumsy in words</li><li>John Backus (1978) argues for building programs by combining functions with an algebra you can reason about, the opposite of loose description</li></ul><span class="argue__tail"></span></div>
+  <div class="argue right twist"><div class="argue__who"><span>The Natural-Language Programmers</span></div><p class="argue__claim">Programming has been moving toward everyday words for seventy years, and the machines have finally caught up.</p><ul><li>Grace Hopper's FLOW-MATIC brought English command words into programming in the 1950s</li><li>COBOL, specified in 1960 by a CODASYL committee including Jean Sammet, was designed to be English-like, so that non-specialists could read it</li><li>Mark Chen and colleagues (2021) report that Codex, a language model trained on code, solved 28.8 percent of their HumanEval problems from a description, and 70.2 percent when allowed 100 tries per problem</li><li>A description in words, checked by running the result, gives a way to program for people who never learned a formal notation</li></ul><span class="argue__tail"></span></div>
+  <div class="argue mid twist"><div class="argue__who"><span>The Theory Builders</span></div><p class="argue__claim">Both of you are arguing about the surface. The program lives in the head.</p><ul><li>Peter Naur (1985) argues that programming is theory building: the real product is the programmers' understanding of how the code maps onto the world</li><li>When that understanding is lost, Naur argues, the code becomes hard to change, however well it is written</li><li>Donald Knuth (1984) proposed literate programming: write programs as explanations for people, with the code woven into the prose</li><li>So the question is not words or symbols, but whether the theory survives the translation</li></ul><span class="argue__tail"></span></div>
+  <h2 class="dsec"><span class="num">03</span><span>Round 2: the attacks</span></h2>
+  <div class="round">The Formalists attack the Natural-Language Programmers</div>
+  <div class="argue left twist"><div class="argue__who"><span>The Formalists</span><em>&rarr; The Natural-Language Programmers</em></div><p class="argue__claim">A model that writes code from your words has only moved the formal notation out of sight.</p><ul><li>The code the model writes is still formal; someone still has to read it when it is wrong</li><li>A description that fits many programs leaves the model to choose, and the choice is invisible</li><li>COBOL's English-like style did not remove the need for trained programmers, and critics called it verbose</li></ul><span class="argue__tail"></span></div>
+  <div class="round">The Natural-Language Programmers answer</div>
+  <div class="argue right twist"><div class="argue__who"><span>The Natural-Language Programmers</span><em>&rarr; The Formalists</em></div><p class="argue__claim">Ambiguity is not fatal if you can run the result and say more.</p><ul><li>People already program by conversation: describe, run, look, correct</li><li>The 70.2 percent with 100 tries shows that many tries plus a check can stand in for a perfect first description</li><li>Formal notations were a workaround for machines that could not understand people</li></ul><span class="argue__tail"></span></div>
+  <div class="round">The Theory Builders speak to both</div>
+  <div class="argue mid twist"><div class="argue__who"><span>The Theory Builders</span><em>&rarr; Both camps</em></div><p class="argue__claim">The real risk is a program nobody holds a theory of.</p><ul><li>If the model writes code and the person never builds Naur's theory of it, nobody can change it safely</li><li>If the formal notation is so strict that only its authors can read it, the theory dies with them</li><li>Knuth's answer was to write for people first, which is closer to everyday language than either camp admits</li></ul><span class="argue__tail"></span></div>
+  <h2 class="dsec"><span class="num">04</span><span>The scoreboard: every camp wins somewhere</span></h2>
+  <figure class="vis"><span class="vis__label"><svg class="q-glyph" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="66" cy="190" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="190" cy="66" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 168 L168 88" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The two cases</span></span>
+<div class="versus" data-play="versus"><div class="side"><h4>The Formalists</h4><ul><li class="">Strictness catches errors before they run</li><li class="">A good notation helps thinking, not only recording</li><li class="con">Shuts out people who never learned the notation</li></ul></div><div class="side"><h4>The Natural-Language Programmers</h4><ul><li class="">Lets anyone describe what they want</li><li class="">Code models now solve many real tasks from words</li><li class="con">Hides the choices the model makes</li></ul></div></div>
+  </figure>
+  <ul class="pts"><li><b>The Theory Builders</b> win on one point that the others share: whatever the surface, someone has to understand the program</li></ul>
+
+  <section class="q-callout q-callout-relation cross"><div class="q-callout-tab"><svg class="q-glyph" viewBox="0 0 256 256" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="66" cy="190" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="190" cy="66" r="30" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 168 L168 88" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cross-debate notes</span></div>
+    <div class="q-callout-body"><ul>
+      <li><strong>Debate 019</strong> asks whether agents or fixed workflows should run AI systems. Its question of who holds the plan is Naur's question in another form.</li>
+    </ul></div>
+  </section>
+
+  <h2 class="dsec"><span class="num">05</span><span>Open forks &mdash; your call</span></h2>
+  <p class="lead">Nothing below is decided. Each fork has a real trade-off, surfaced rather than guessed.</p>
+  <ul class="tiles tiles-2 forks">
+    <li class="q-tile q-tile-raised"><div class="q-tile-kicker"><span class="q-ket q-tone-gilt"><span class="q-ket-bar" aria-hidden="true"></span><span class="q-ket-label">F1</span><svg class="q-ket-angle" viewBox="0 0 11 24" aria-hidden="true" focusable="false"><path d="M2.5 2.5 L8.5 12 L2.5 21.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="q-state q-state-open"><svg class="q-state-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span>open fork</span></span></div><h3 class="q-tile-title">Where does everyday language sit in a programming stack?</h3><div class="q-tile-body">The origin story of the Model of Reality puts object-oriented programming at the top, with functional programming beside it. Does natural language sit above both, or does it only translate into them?</div></li>
+    <li class="q-tile q-tile-raised"><div class="q-tile-kicker"><span class="q-ket q-tone-gilt"><span class="q-ket-bar" aria-hidden="true"></span><span class="q-ket-label">F2</span><svg class="q-ket-angle" viewBox="0 0 11 24" aria-hidden="true" focusable="false"><path d="M2.5 2.5 L8.5 12 L2.5 21.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="q-state q-state-open"><svg class="q-state-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span>open fork</span></span></div><h3 class="q-tile-title">Answer Dijkstra.</h3><div class="q-tile-body">His case is that strictness is the value. Is there a way to keep his strictness while letting people speak in their own words, for example a vocabulary built on earlier philosophical and linguistic work?</div></li>
+    <li class="q-tile q-tile-raised"><div class="q-tile-kicker"><span class="q-ket q-tone-gilt"><span class="q-ket-bar" aria-hidden="true"></span><span class="q-ket-label">F3</span><svg class="q-ket-angle" viewBox="0 0 11 24" aria-hidden="true" focusable="false"><path d="M2.5 2.5 L8.5 12 L2.5 21.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="q-state q-state-open"><svg class="q-state-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span>open fork</span></span></div><h3 class="q-tile-title">Run a small test.</h3><div class="q-tile-body">Give a code model ten short descriptions with one ambiguous word each, and count how often it picks the reading that was meant.</div></li>
+    <li class="q-tile q-tile-raised"><div class="q-tile-kicker"><span class="q-ket q-tone-gilt"><span class="q-ket-bar" aria-hidden="true"></span><span class="q-ket-label">F4</span><svg class="q-ket-angle" viewBox="0 0 11 24" aria-hidden="true" focusable="false"><path d="M2.5 2.5 L8.5 12 L2.5 21.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="q-state q-state-open"><svg class="q-state-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span>open fork</span></span></div><h3 class="q-tile-title">Does Naur's theory survive generated code?</h3><div class="q-tile-body">A follow-up debate could ask whether people who generate code ever build the theory of it.</div></li>
+  </ul>
+  </article>
+
+
+
+  <nav class="pager tiles tiles-2" aria-label="More debates"><a class="q-tile q-tile-raised is-link" href="debate-020-batch-norm-vs-activations.html"><div class="q-tile-kicker"><svg class="q-glyph" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="62" cy="194" r="22" fill="currentColor"/><path d="M94 162 L200 56 M124 56 H200 V132" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Before this</span></div><h3 class="q-tile-title">Debate 020</h3><div class="q-tile-meta"><span class="go">go back <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a></nav>
+</div>
+
+<footer class="site-foot"><div class="page"><img class="seal" src="/codex/favicon.svg" alt="TheQMLGuy seal" width="64" height="64"><div><span class="sig">Divyansh</span><p class="ui-s">The debates are written by AI and directed by me. <a href="https://github.com/TheQMLGuy/theqmlguy.github.io/tree/main/artificial-intelligence-exploration">Source on GitHub</a>.</p></div><div class="verbs"><a class="q-btn q-btn-ghost q-btn-s" href="/thoughts/">read</a><a class="q-btn q-btn-ghost q-btn-s" href="/debates/">argue</a><a class="q-btn q-btn-ghost q-btn-s" href="/catalogue/">ask</a><a class="q-btn q-btn-ghost q-btn-s" href="/Tools/">tinker</a><a class="q-btn q-btn-ghost q-btn-s" href="/model/">trace</a></div></div></footer>
+</body>
+</html>

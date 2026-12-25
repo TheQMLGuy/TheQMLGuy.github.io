@@ -10,12 +10,14 @@ const { model, caption = true, judgments = false } = Astro.props;
 
 const { box, edges, VW, VH } = layout(model);
 // Each part links to the version where it was born: the oldest version that has it.
+const topOf = (id: string) => model.nodes.find((n) => n.id === id)?.y ?? 0;
+const maxTop = Math.max(...model.nodes.map((n) => n.y));
 const born = (id: string) => [...versions].reverse().find((v) => v.nodes.some((n) => n.id === id)) ?? model;
 const label = `My model of reality, version ${model.version}: ` +
   model.nodes.map((n) => `${n.label}${n.example ? ` (${lines(n.example).join(' ')})` : ''}`).join(', ');
 ---
 <figure class="model-fig">
-  <div class="model-scroll"><svg class="model" viewBox={`0 0 ${VW} ${VH}`} role="img" aria-label={label}>
+  <div class="model-scroll"><svg class="model" viewBox={`0 0 ${VW} ${VH}`} data-vw={VW} data-vh={VH} data-maxtop={maxTop} role="img" aria-label={label}>
     <defs>
       <marker id={`arr-${model.version}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
         <path d="M0 0 L10 5 L0 10 Z" class="m-arrow" />
@@ -30,13 +32,13 @@ const label = `My model of reality, version ${model.version}: ` +
     )}
     {edges.map((e) => (
       <g class:list={['m-edge', { 'is-faint': e.faint, 'is-rel': e.kind === 'relationship' }]}>
-        <line x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} marker-end={`url(#arr-${model.version})`} marker-start={e.kind === 'relationship' ? `url(#arr-${model.version})` : undefined} />
+        <line x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} data-y1={e.y1} data-y2={e.y2} data-a={topOf(e.from)} data-b={topOf(e.to)} marker-end={`url(#arr-${model.version})`} marker-start={e.kind === 'relationship' ? `url(#arr-${model.version})` : undefined} />
       </g>
     ))}
     {model.nodes.map((n) => {
       const b = box(n);
       return (
-        <a class="m-link" href={url(`model/#${versionSlug(born(n.id))}`)} aria-label={`${n.label}: born in version ${born(n.id).version}`}><g class:list={['m-node', `m-${n.kind}`, { 'is-faint': n.faint }]}>
+        <a class="m-link" href={url(`model/#${versionSlug(born(n.id))}`)} aria-label={`${n.label}: born in version ${born(n.id).version}`}><g class:list={['m-node', `m-${n.kind}`, { 'is-faint': n.faint }]} data-top={n.y}>
           <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="10" />
           <svg x={b.x + 12} y={b.y + 12} width="22" height="22" viewBox="0 0 256 256" class="m-glyph" set:html={glyph(n.kind)} />
           <text x={b.x + 42} y={b.y + 29} class="m-node-label">{n.label}</text>
@@ -45,7 +47,7 @@ const label = `My model of reality, version ${model.version}: ` +
       );
     })}
     {edges.filter((e) => e.label).map((e) => (
-      <text x={e.vertical ? e.mx + 8 : e.mx} y={e.vertical ? e.my + 4 : e.my - 10} text-anchor={e.vertical ? 'start' : 'middle'} class="m-edge-label">{e.label}</text>
+      <text x={e.vertical ? e.mx + 8 : e.mx} y={e.vertical ? e.my + 4 : e.my - 10} data-top={(topOf(e.from) + topOf(e.to)) / 2} text-anchor={e.vertical ? 'start' : 'middle'} class="m-edge-label">{e.label}</text>
     ))}
   </svg></div>
   {model.evidence && (
@@ -71,8 +73,9 @@ const label = `My model of reality, version ${model.version}: ` +
 <style>
   .model-fig { margin: 0; }
   /* The diagram keeps a readable size: on a narrow screen it scrolls sideways instead of shrinking past reading. */
-  .model-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .model { display: block; width: 100%; min-width: 600px; height: auto; overflow: visible; }
+  /* The whole drawing always fits in view: it scales to the width it has, never scrolls. */
+  .model-scroll { overflow: visible; }
+  .model { display: block; width: 100%; height: auto; overflow: visible; }
   .m-frame rect { fill: none; stroke: var(--ink-muted); stroke-width: 1.5; stroke-dasharray: 6 6; opacity: 0.7; }
   .m-frame-label { fill: var(--ink); font-family: var(--font-display); font-weight: 760; font-size: 18px; }
   .m-frame-note { fill: var(--ink-muted); font-family: var(--font-sans); font-size: 12px; }

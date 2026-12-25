@@ -10,9 +10,9 @@ import { fmtDate, summaryHtml } from '../../lib/model';
 import { url } from '../../lib/url';
 import { Content as FirstEssay } from '../../data/projection/essay.md';
 ---
-<Base title="Projection Hypothesis · TheQMLGuy" description="Divyansh Tripathi's third core lens, version by version: everything is a projection of reality, and for a rule, the intention is the reality." active="project">
+<Base title="The Projection Hypothesis · TheQMLGuy" description="Divyansh Tripathi's third core lens, version by version: everything is a projection of reality, and for a rule, the intention is the reality." active="project">
   <section class="hero">
-    <p class="label"><Glyph name="state" size={16} /> Projection Hypothesis</p>
+    <p class="label"><Glyph name="state" size={16} /> The Projection Hypothesis</p>
     <h1 class="display-l">Everything is a projection.</h1>
     <p class="lede">My third core lens, a sister to reality and possibility. {pversions.length} versions so far, newest first. Each version is one page: its drawing, its short version, then the full essay. Turn the pages with the arrows or the tabs.</p>
     <HeroDoor verb="project" tone="gilt" note="Intention first, then the rule." />
@@ -55,6 +55,13 @@ import { Content as FirstEssay } from '../../data/projection/essay.md';
 </Base>
 
 <script>
+  // Runs on every arrival, also when the site's router swaps pages in without a reload, so the book always opens on
+  // one page. Listeners from an earlier arrival are dropped first.
+  let ac: AbortController | undefined;
+  const init = () => {
+  ac?.abort();
+  ac = new AbortController();
+  const signal = ac.signal;
   const book = document.getElementById('book');
   const pages = [...document.querySelectorAll<HTMLElement>('.book .page')];
   const tabs = [...document.querySelectorAll<HTMLButtonElement>('.book-bar .tab')];
@@ -63,7 +70,7 @@ import { Content as FirstEssay } from '../../data/projection/essay.md';
     const nav = document.querySelector<HTMLElement>('.site-nav');
     const bar = document.querySelector<HTMLElement>('.book-bar');
     const setNav = () => document.documentElement.style.setProperty('--nav-h', (nav ? nav.offsetHeight : 0) + 'px');
-    setNav(); window.addEventListener('resize', setNav);
+    setNav(); window.addEventListener('resize', setNav, { signal });
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let cur = Math.max(0, pages.findIndex((p) => p.dataset.page === location.hash.slice(1)));
     let busy = false;
@@ -124,7 +131,7 @@ import { Content as FirstEssay } from '../../data/projection/essay.md';
       if (i < 0) return;
       e.preventDefault();
       if (i !== cur) show(i, i > cur ? 1 : -1);
-    }, true);
+    }, { capture: true, signal });
     showOnly(cur); mark(cur);
     document.querySelectorAll<HTMLButtonElement>('.book-bar .flip').forEach((b) => b.addEventListener('click', () => show(cur + Number(b.dataset.dir), Number(b.dataset.dir))));
     tabs.forEach((t, k) => t.addEventListener('click', () => show(k, k > cur ? 1 : -1)));
@@ -132,8 +139,10 @@ import { Content as FirstEssay } from '../../data/projection/essay.md';
       if ((e.target as HTMLElement).closest('input, textarea, select')) return;
       if (e.key === 'ArrowRight') show(cur + 1, 1);
       if (e.key === 'ArrowLeft') show(cur - 1, -1);
-    });
+    }, { signal });
   }
+  };
+  document.addEventListener('astro:page-load', init);
 </script>
 
 <style>

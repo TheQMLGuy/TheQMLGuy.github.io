@@ -1,0 +1,97 @@
+---
+// One version of the projection hypothesis as an SVG. Each version adds parts to the same picture: a lamp, an
+// intention and its shadow, the rule (0.1); several rules that make the same behaviour, read backwards (0.2); layers of
+// projection, none of them the reality itself (0.3). Only the diagram: shapes, arrows and short labels. Each part links
+// to the version where it was born.
+import { jversions, jslug } from '../lib/projection';
+import type { JVersion } from '../lib/projection';
+import { url } from '../lib/url';
+interface Props { v: JVersion }
+const { v } = Astro.props;
+const has = (p: string) => v.parts.includes(p as any);
+const id = `jd-${v.version.replace('.', '-')}`;
+const NAMES: Record<string, string> = { shadow: 'Everything is a projection', rules: 'From behaviour back to rules', layers: 'Layers of projection' };
+const bornIn = (p: string) => [...jversions].reverse().find((x) => x.parts.includes(p as any)) ?? v;
+const link = (p: string) => ({ class: 'jd-link', href: url(`projection/#${jslug(bornIn(p))}`), 'aria-label': `${NAMES[p]}: born in version ${bornIn(p).version}` });
+const H = has('rules') || has('layers') ? 660 : 380;
+const label = `The projection hypothesis, version ${v.version}: ` + [
+  'an intention casts a rule as its shadow; is the intention right, does the shadow keep its shape',
+  has('rules') && 'several rules can make the same behaviour, so work back from the behaviour to the rules',
+  has('layers') && 'layers of projection, each a projection of the one before, none of them reality itself',
+].filter(Boolean).join('; ');
+---
+<figure class="jd-fig">
+  <div class="jd-scroll"><svg class="jd" viewBox={`0 0 900 ${H}`} role="img" aria-label={label}>
+    <defs>
+      <marker id={`${id}-a`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="jd-arrowhead" /></marker>
+    </defs>
+    <a {...link('shadow')}><g>
+      <circle cx="80" cy="190" r="30" class="jd-lamp" />
+      <path d="M80 140 V124 M80 240 V256 M30 190 H14 M45 155 L34 144 M45 225 L34 236" class="jd-ray" />
+      <text x="80" y="290" text-anchor="middle" class="jd-small">light</text>
+      <line x1="110" y1="182" x2="300" y2="130" class="jd-beam" /><line x1="110" y1="198" x2="300" y2="250" class="jd-beam" />
+      <line x1="300" y1="130" x2="640" y2="40" class="jd-beam" /><line x1="300" y1="250" x2="640" y2="340" class="jd-beam" />
+      <rect x="250" y="120" width="120" height="140" rx="16" class="jd-thing" />
+      <text x="310" y="184" text-anchor="middle" class="jd-title">Intention</text>
+      <text x="310" y="206" text-anchor="middle" class="jd-small">the reality,</text>
+      <text x="310" y="224" text-anchor="middle" class="jd-small">for a rule</text>
+      <rect x="640" y="24" width="18" height="332" class="jd-screen" />
+      <rect x="600" y="70" width="40" height="240" rx="6" class="jd-shadow" />
+      <text x="680" y="176" class="jd-title">Rule</text>
+      <text x="680" y="198" class="jd-small">its projection</text>
+      <text x="310" y="104" text-anchor="middle" class="jd-label">is it right?</text>
+      <text x="680" y="226" class="jd-label">does it keep</text>
+      <text x="680" y="248" class="jd-label">the shape?</text>
+    </g></a>
+    {has('rules') && (
+      <a {...link('rules')}><g>
+        <rect x="40" y="430" width="150" height="50" rx="10" class="jd-box" /><text x="115" y="461" text-anchor="middle" class="jd-label">Rule A</text>
+        <rect x="40" y="510" width="150" height="50" rx="10" class="jd-box" /><text x="115" y="541" text-anchor="middle" class="jd-label">Rule B</text>
+        <rect x="290" y="470" width="170" height="50" rx="10" class="jd-thing" /><text x="375" y="501" text-anchor="middle" class="jd-label">Same behaviour</text>
+        <line x1="192" y1="455" x2="286" y2="487" class="jd-line" marker-end={`url(#${id}-a)`} />
+        <line x1="192" y1="535" x2="286" y2="503" class="jd-line" marker-end={`url(#${id}-a)`} />
+        <path d="M375 524 C 375 610, 115 620, 115 566" class="jd-back" marker-end={`url(#${id}-a)`} />
+        <text x="245" y="626" text-anchor="middle" class="jd-small">work back from the behaviour to the rules</text>
+        <text x="250" y="410" text-anchor="middle" class="jd-small">many rules, one behaviour</text>
+      </g></a>
+    )}
+    {has('layers') && (
+      <a {...link('layers')}><g>
+        <path d="M560 420 L820 420 L860 470 L600 470 Z" class="jd-layer jd-layer-0" />
+        <text x="710" y="451" text-anchor="middle" class="jd-label">Reality</text>
+        <path d="M560 500 L820 500 L860 550 L600 550 Z" class="jd-layer" />
+        <text x="710" y="531" text-anchor="middle" class="jd-small">a projection</text>
+        <path d="M560 580 L820 580 L860 630 L600 630 Z" class="jd-layer" />
+        <text x="710" y="611" text-anchor="middle" class="jd-small">a projection of a projection</text>
+        <line x1="540" y1="446" x2="540" y2="606" class="jd-line" marker-end={`url(#${id}-a)`} />
+        <text x="530" y="530" text-anchor="end" class="jd-small">none is</text>
+        <text x="530" y="550" text-anchor="end" class="jd-small">reality itself</text>
+      </g></a>
+    )}
+  </svg></div>
+</figure>
+
+<style>
+  .jd-fig { margin: 0; }
+  .jd-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .jd { display: block; width: 100%; min-width: 600px; height: auto; }
+  .jd-lamp { fill: var(--gilt); stroke: var(--edge); stroke-width: 2; }
+  .jd-ray { stroke: var(--gilt-ink); stroke-width: 3; stroke-linecap: round; fill: none; }
+  .jd-beam { stroke: var(--gilt-ink); stroke-width: 1.4; stroke-dasharray: 6 6; opacity: 0.7; }
+  .jd-thing { fill: var(--gilt-wash, var(--ground-raised)); stroke: var(--edge); stroke-width: 2.4; }
+  .jd-box { fill: var(--ground-raised); stroke: var(--edge); stroke-width: 2; }
+  .jd-screen { fill: var(--ground-raised); stroke: var(--ink-muted); stroke-width: 1.6; }
+  .jd-shadow { fill: var(--ink); opacity: 0.22; }
+  .jd-layer { fill: var(--ground-raised); stroke: var(--edge); stroke-width: 2; opacity: 0.9; }
+  .jd-layer-0 { fill: var(--gilt-wash, var(--ground-raised)); }
+  .jd-title { fill: var(--ink); font-family: var(--font-display); font-weight: 740; font-size: 24px; }
+  .jd-label { fill: var(--ink); font-family: var(--font-sans); font-weight: 650; font-size: 18px; }
+  .jd-small { fill: var(--ink-muted); font-family: var(--font-sans); font-size: 16px; }
+  .jd-line { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+  .jd-back { stroke: var(--gilt-ink); stroke-width: 2; fill: none; stroke-dasharray: 6 5; }
+  .jd-arrowhead { fill: var(--ink); }
+  .jd-link { cursor: pointer; }
+  .jd-link:focus-visible { outline: none; }
+  .jd-link:hover .jd-thing, .jd-link:focus-visible .jd-thing, .jd-link:hover .jd-box, .jd-link:hover .jd-layer { stroke: var(--gilt-ink); stroke-width: 3.4; }
+  .jd-link:hover .jd-title, .jd-link:hover .jd-label { fill: var(--gilt-ink); }
+</style>

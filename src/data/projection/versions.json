@@ -1,0 +1,29 @@
+{
+  "about": "The projection hypothesis, version by version. Each version adds one part, and every older version stays.",
+  "versions": [
+    {
+      "version": "0.3",
+      "analogy": "A photo of a photo of a painting: each copy is faithful to the one before it, and none of them is the painting. I think what I meet comes in layers like that, a shadow of a shadow, and no layer is the reality itself.",
+      "date": "2026-12-25",
+      "title": "Layers of projection",
+      "parts": ["shadow", "rules", "layers"],
+      "summary": "There is an ultimate reality, and then there are layers of projection. One thing can be a projection of another and still not be a reality in itself, as [Plotinus](https://en.wikipedia.org/wiki/Plotinus) had everything flow from the One in steps and [Kant](https://en.wikipedia.org/wiki/Noumenon) kept the thing in itself apart from how it appears."
+    },
+    {
+      "version": "0.2",
+      "analogy": "Watch a dance from a balcony and you can try to work out the steps each dancer is following. Many different sets of steps could make the same pattern on the floor, so working back from the pattern to the steps is a search, not a lookup.",
+      "date": "2026-12-25",
+      "title": "From behaviour back to rules",
+      "parts": ["shadow", "rules"],
+      "summary": "Take an emergent behaviour, which for a rule is its intention, and map out the rules that can achieve it or explain how a phenomenon emerges. The study of what simple rules do is [ruliology](https://writings.stephenwolfram.com/2026/01/what-is-ruliology/); many different rules can give the same behaviour ([multiple realizability](https://en.wikipedia.org/wiki/Multiple_realizability))."
+    },
+    {
+      "version": "0.1",
+      "analogy": "Hold a toy in front of a lamp: the shadow on the wall keeps the outline and loses the depth. A rule is the shadow of an intention, so I ask two things: is the intention right, and does the shadow still have its shape?",
+      "date": "2026-12-25",
+      "title": "Everything is a projection",
+      "parts": ["shadow"],
+      "summary": "Everything is a projection of reality. For rules made by someone whose intention we can assess, the intention is the reality and the rule is its projection. So I ask whether the intention is right, and whether the rule projects it without drifting, as in [the letter and the spirit of the law](https://en.wikipedia.org/wiki/Letter_and_spirit_of_the_law)."
+    }
+  ]
+}

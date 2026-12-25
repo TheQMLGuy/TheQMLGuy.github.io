@@ -5,6 +5,7 @@ import HeroDoor from '../../components/HeroDoor.astro';
 import ModelDiagram from '../../components/ModelDiagram.astro';
 import { versions, fmtDate, versionSlug, essayFor, summaryHtml } from '../../lib/model';
 import { url } from '../../lib/url';
+import { Content as Origin } from '../../data/origin.md';
 ---
 <Base title="Model of Reality · TheQMLGuy" description="Divyansh's model of reality, version by version, as it grows." active="trace">
   <section class="hero">
@@ -18,6 +19,7 @@ import { url } from '../../lib/url';
     <button type="button" class="flip prev" data-dir="-1" aria-label="Previous page">&larr;</button>
     <div class="tabs" role="tablist">
       {versions.map((v) => <button type="button" role="tab" class="tab" data-page={versionSlug(v)}>v{v.version}</button>)}
+      <button type="button" role="tab" class="tab" data-page="origin">Origin story</button>
       <button type="button" role="tab" class="tab" data-page="evidence">Why examples</button>
     </div>
     <button type="button" class="flip next" data-dir="1" aria-label="Next page">&rarr;</button>
@@ -40,6 +42,13 @@ import { url } from '../../lib/url';
       </div>
     </section>
   ))}
+
+  <section class="section page" id="origin" data-page="origin">
+    <div class="section-head">
+      <h2 class="heading-1">Origin story: where the model started</h2>
+    </div>
+    <article class="essay ve"><Origin /></article>
+  </section>
 
   <section class="section page" id="evidence" data-page="evidence">
     <div class="section-head">

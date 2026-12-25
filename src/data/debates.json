@@ -158,5 +158,13 @@
     "deck": "Sigmoid and tanh squash every layer's output into a fixed range, so why normalise as well? One side says the two are fighting over the same numbers. The other says a squashed output tells you nothing about the input that was squashed, and three inputs of 8, 10 and 12 all come out as 1.",
     "draft": "0.1",
     "category": "Neural network basics"
+  },
+  {
+    "num": "021",
+    "file": "debate-021-natural-language-programming.html",
+    "title": "Can everyday language be a programming language?",
+    "deck": "Language models now turn plain English into working code. One side says this is where programming was always heading. The other says the strictness of a formal notation is the whole point, and everyday language gives it away.",
+    "draft": "0.1",
+    "category": "Programming and language"
   }
 ]

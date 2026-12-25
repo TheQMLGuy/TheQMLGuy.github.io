@@ -12,7 +12,8 @@ import '../styles/warp.css';
  *   ask     (Catalogue)                  a spiral of points, the way seeds pack a sunflower
  *   tinker  (Tools)                      rings of hexagons turning like gears
  * The gate opens and grows until the screen is inside it, the journey runs, and the far end
- * opens in one soft flash. The page you land on comes out of that flash.
+ * burns open: the new page shows through a hole with a glowing, scorched edge that grows until
+ * the scene is gone. Where the browser can, the journey is real 3D (see warp3d.ts).
  *
  * Coming back: when you return to the page with the gate (Back, or the site's own links),
  * the same journey runs backwards and the screen shrinks back into the gate you used.
@@ -23,9 +24,9 @@ import '../styles/warp.css';
 
 const ARRIVE = 'warp-arrive';
 const RETURN = 'warp-return';
-const TOTAL = 1500;   // ms from click to the page
+const TOTAL = 1500;   // ms from click until the page starts to open through the scene
 const OPEN = 420;     // the arch growing to fill the screen
-const BANG = 1180;    // the flash starts
+const BANG = 1300;    // the journey reaches its heart
 const BACK = 900;     // the way back
 
 type Colors = { gilt: string; ink: string; ground: string };
@@ -242,6 +243,35 @@ const qubit: Scene = () => {
 const SCENES: Record<string, Scene> = { home: qubit,  trace: web, stretch: ripples, project: beams, read: letters, argue: collide, ask: spiral, tinker: gears };
 const sceneFor = (verb?: string) => SCENES[verb ?? ''] ?? beams;
 
+// ---------- Real 3D, when the browser can ----------
+
+type Three = typeof import('./warp3d');
+let three: Three | null = null;
+let loading = false;
+
+/** Fetch the 3D journeys in the background once the page is idle. Skipped for reduced motion
+ *  and for devices with little memory; if it never arrives, the flat journeys play instead. */
+export function preload3d() {
+  if (three || loading || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const mem = (navigator as any).deviceMemory;
+  if (mem && mem < 2) return;
+  loading = true;
+  const go = () => import('./warp3d').then((m) => { if (m.webglOK()) { three = m; m.warm(); } }).catch(() => {}).finally(() => (loading = false));
+  ('requestIdleCallback' in window ? (window as any).requestIdleCallback : (f: () => void) => setTimeout(f, 1200))(go);
+}
+
+/** A drawing surface for one trip: the 3D stage if it is ready, else the flat canvas. */
+function surface(root: HTMLElement, verb: string | undefined, vw: number, vh: number, c: Colors) {
+  if (three && three.has3d(verb)) {
+    try {
+      const st = three.stage(verb, vw, vh, c);
+      root.append(st.canvas);
+      return { three: st, ctx: null as CanvasRenderingContext2D | null, draw: null as ((f: Frame) => void) | null };
+    } catch { /* fall through to the flat journey */ }
+  }
+  return { three: null, ctx: canvasFor(root, vw, vh), draw: sceneFor(verb)(vw, vh) };
+}
+
 // ---------- The way in ----------
 
 let active: (() => void) | null = null;
@@ -280,52 +310,57 @@ export function warp(el: HTMLElement, go: () => void) {
   clip(root, r, vw, vh);
   root.style.setProperty('--open', `${OPEN}ms`);
   root.style.background = c.ground;
-  const ctx = canvasFor(root, vw, vh);
-  const flash = document.createElement('div');
-  flash.className = 'warp-flash';
-  flash.style.setProperty('--bang', `${TOTAL - BANG}ms`);
-  root.append(flash);
+  const srf = surface(root, verb, vw, vh, c);
   document.body.append(root);
   el.classList.add('warp-from', `warp-from-${verb ?? 'door'}`);
 
   const cx = r.left + r.width / 2, cy = r.top + r.height * 0.55;
   const W = Math.max(vw, vh) * 0.5;
-  const draw = sceneFor(verb)(vw, vh);
   const start = performance.now();
-  let last = start, raf = 0, done = false;
+  let last = start, raf = 0, done = false, ox = cx, oy = cy;
 
+  // The scene keeps moving until the page has fully opened through it.
   const frame = (now: number) => {
     const t = now - start, dt = Math.min(now - last, 50); last = now;
     const k = Math.min(t / BANG, 1);
     const v = 0.004 + 0.03 * k * k;   // the journey gathers pace
     const o = Math.min(t / OPEN, 1);
-    const ox = cx + (vw / 2 - cx) * o, oy = cy + (vh / 2 - cy) * o;
-    paint(ctx, () => draw({ ctx, t, dt, v, k, ox, oy, W, vw, vh, c }), ox, oy, vw, vh, k, c);
-    if (t >= BANG && !flash.classList.contains('on')) {
-      flash.style.setProperty('--x', `${ox}px`); flash.style.setProperty('--y', `${oy}px`);
-      flash.classList.add('on');
-    }
-    if (t >= TOTAL) { finish(); return; }
+    ox = cx + (vw / 2 - cx) * o; oy = cy + (vh / 2 - cy) * o;
+    if (srf.three) srf.three.render(t, dt, v, k, ox, oy);
+    else { const ctx = srf.ctx!; paint(ctx, () => srf.draw!({ ctx, t, dt, v, k, ox, oy, W, vw, vh, c }), ox, oy, vw, vh, k, c); }
+    if (t >= TOTAL) finish();
     raf = requestAnimationFrame(frame);
   };
 
   const skip = (e: Event) => { e.preventDefault(); e.stopPropagation(); finish(); };
   const finish = () => {
     if (done) return; done = true;
-    cancelAnimationFrame(raf);
     window.removeEventListener('pointerdown', skip, true);
     window.removeEventListener('keydown', skip, true);
     try {
-      if (!el.hasAttribute('data-external')) sessionStorage.setItem(ARRIVE, tone);
       if (verb !== 'home') sessionStorage.setItem(RETURN, JSON.stringify({ from: location.pathname, href: el.dataset.portal, verb, tone }));
     } catch {}
-    flash.classList.add('on', 'full');
+    const external = el.hasAttribute('data-external');
+    if (external) { go(); return; }   // a plain page loads fresh: the scene simply holds until it does
+    // Keep the scene over the page while the router swaps it in, then open the page through it.
+    root.classList.add('warp-exit');
+    document.documentElement.dataset.warping = '';   // no cross-fade: the scene itself reveals the page
+    let opened = false;
+    const open = () => {
+      if (opened) return; opened = true;
+      document.removeEventListener('astro:after-swap', keep);
+      const f = srf.three ? srf.three.focus() : { x: ox, y: oy };
+      burn(root, f.x, f.y, vw, vh, c, false, () => { cancelAnimationFrame(raf); root.remove(); srf.three?.dispose(); active = null; delete document.documentElement.dataset.warping; });
+    };
+    const keep = () => { document.body.append(root); requestAnimationFrame(open); };
+    document.addEventListener('astro:after-swap', keep);
+    setTimeout(open, 4000);   // if the page is slow to arrive, open anyway
     go();
   };
   active = finish;
   setTimeout(finish, TOTAL + 500);
 
-  ctx.fillStyle = c.ground; ctx.fillRect(0, 0, vw, vh);
+  if (srf.ctx) { srf.ctx.fillStyle = c.ground; srf.ctx.fillRect(0, 0, vw, vh); }
   requestAnimationFrame(() => {
     root.classList.add('opening');
     raf = requestAnimationFrame(frame);
@@ -334,6 +369,44 @@ export function warp(el: HTMLElement, go: () => void) {
   });
 }
 
+/** A torn, uneven circle: a coastline more than a circle, slowly shifting like a flame's edge. */
+function ragged(x: number, y: number, r: number, t: number, seed: number) {
+  const n = 96; let d = '';
+  for (let i = 0; i <= n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    const w = 1 + 0.16 * Math.sin(a * 3 + seed) + 0.09 * Math.sin(a * 7 + seed * 2.3 + t * 0.004) + 0.05 * Math.sin(a * 17 + seed * 4.1 - t * 0.007);
+    d += (i ? 'L' : 'M') + (x + Math.cos(a) * r * w).toFixed(1) + ' ' + (y + Math.sin(a) * r * w).toFixed(1);
+  }
+  return d + 'Z';
+}
+
+/**
+ * The page opens through the scene: a hole burns outward from (x, y), its edge glowing gold with
+ * a scorched rim, until the scene is gone. With closing true it runs the other way: the scene
+ * burns in from the edges of the screen until it covers the page.
+ */
+function burn(root: HTMLElement, x: number, y: number, vw: number, vh: number, c: Colors, closing: boolean, done: () => void) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', 'warp-edge'); svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
+  svg.innerHTML = `<path class="warp-edge-scorch" fill="none" stroke="#2a1006" stroke-width="22" stroke-linejoin="round"/><path class="warp-edge-fire" fill="none" stroke="${c.gilt}" stroke-width="3.2" stroke-linejoin="round"/>`;
+  const [scorch, fire] = Array.from(svg.querySelectorAll('path'));
+  document.body.append(svg);
+  const far = Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y)) * 1.35;
+  const seed = Math.random() * 10, start = performance.now(), D = closing ? 420 : 820;
+  const step = (now: number) => {
+    const t = now - start, u = Math.min(t / D, 1);
+    const e = closing ? 1 - (1 - u) * (1 - u) : u * u * (3 - 2 * u);
+    const r = Math.max(0.5, (closing ? 1 - e : e) * far);
+    const d = ragged(x, y, r, t, seed);
+    root.style.clipPath = `path(evenodd, 'M0 0H${vw}V${vh}H0Z${d}')`;
+    scorch.setAttribute('d', d); fire.setAttribute('d', d);
+    svg.style.opacity = String(closing ? Math.min(1, (1 - u) * 3) : Math.min(1, (1 - u) * 2.5));
+    if (u < 1) requestAnimationFrame(step);
+    else { svg.remove(); if (closing) root.style.clipPath = ''; done(); }
+  };
+  requestAnimationFrame(step);
+}
 
 let bloomCanvas: HTMLCanvasElement | null = null;
 
@@ -380,25 +453,14 @@ function glow(ctx: CanvasRenderingContext2D, x: number, y: number, k: number, c:
 
 /** Clear whatever a gate left on screen: a new page, or this one shown again from the browser's back cache. */
 export function clearWarp() {
-  active = null;
-  document.querySelectorAll('.warp').forEach((n) => n.remove());
+  document.querySelectorAll('.warp:not(.warp-exit)').forEach((n) => n.remove());
+  if (!document.querySelector('.warp-exit')) active = null;
   document.querySelectorAll('.warp-from').forEach((n) => n.className = n.className.replace(/\bwarp-from\S*/g, '').trim());
 }
 
-/** On the page a gate led to: come out of the flash, with one ring rolling outward. */
+/** Older trips left a note for a landing flash; the page now opens through the scene itself. */
 export function arrive() {
-  let tone: string | null = null;
-  try { tone = sessionStorage.getItem(ARRIVE); sessionStorage.removeItem(ARRIVE); } catch {}
-  // landing out of a flash: a way-back from an older trip would only crowd it
-  if (tone) { try { const tr = JSON.parse(sessionStorage.getItem(RETURN) || 'null'); if (tr && tr.from === location.pathname) sessionStorage.removeItem(RETURN); } catch {} }
-  if (!tone || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const land = document.createElement('div');
-  land.className = 'warp-land';
-  land.dataset.tone = tone;
-  land.setAttribute('aria-hidden', 'true');
-  land.innerHTML = '<span class="warp-land-flash"></span><span class="warp-land-ring"></span><span class="warp-land-ring warp-land-ring-2"></span>';
-  document.body.append(land);
-  setTimeout(() => land.remove(), 1300);
+  try { sessionStorage.removeItem(ARRIVE); } catch {}
 }
 
 // ---------- The way back ----------
@@ -427,12 +489,13 @@ export function comeBack() {
     root.setAttribute('aria-hidden', 'true');
     root.style.background = c.ground;
     root.style.setProperty('--open', `${Math.round(BACK * 0.45)}ms`);
-    const ctx = canvasFor(root, vw, vh);
+    const srf = surface(root, trip!.verb, vw, vh, c);
+    root.style.clipPath = `path(evenodd, 'M0 0H${vw}V${vh}H0Z')`;
     document.body.append(root);
     gate.classList.add('warp-home');
+    burn(root, vw / 2, vh / 2, vw, vh, c, true, () => {});
 
     const W = Math.max(vw, vh) * 0.5;
-    const draw = sceneFor(trip!.verb)(vw, vh);
     const cx = inView ? r.left + r.width / 2 : vw / 2, cy = inView ? r.top + r.height * 0.55 : vh / 2;
     const start = performance.now();
     let last = start, shrinking = false;
@@ -442,14 +505,15 @@ export function comeBack() {
       const v = -(0.004 + 0.026 * k * k);   // backwards: everything falls away into the distance
       const o = Math.min(t / BACK, 1);
       const ox = vw / 2 + (cx - vw / 2) * o, oy = vh / 2 + (cy - vh / 2) * o;
-      paint(ctx, () => draw({ ctx, t, dt, v, k, ox, oy, W, vw, vh, c }), ox, oy, vw, vh, k * 0.6, c);
+      if (srf.three) srf.three.render(t, dt, v, k * 0.6, ox, oy);
+      else { const ctx = srf.ctx!; paint(ctx, () => srf.draw!({ ctx, t, dt, v, k, ox, oy, W, vw, vh, c }), ox, oy, vw, vh, k * 0.6, c); }
       if (!shrinking && t > BACK * 0.5) {
         shrinking = true;
-        if (inView) { clip(root, r, vw, vh); root.classList.add('closing'); }
+        if (inView) { root.style.clipPath = ''; clip(root, r, vw, vh); root.classList.add('closing'); }
         else root.classList.add('fading');
       }
       if (t >= BACK) {
-        root.remove();
+        root.remove(); srf.three?.dispose();
         setTimeout(() => gate.classList.remove('warp-home'), 700);
         return;
       }

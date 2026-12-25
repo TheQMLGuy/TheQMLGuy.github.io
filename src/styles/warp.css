@@ -6,7 +6,15 @@
 .warp.opening { transition: clip-path var(--open, 420ms) cubic-bezier(0.7, 0, 0.15, 1); clip-path: inset(-20vh -20vw -2px -20vw round 140vw 140vw 0 0); }
 .warp canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
-/* The far end opens: one soft flash, no strobing. */
+html[data-warping]::view-transition-old(root), html[data-warping]::view-transition-new(root) { animation: none; }
+
+/* The burning edge as the page opens through the scene. */
+.warp-edge { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 121; pointer-events: none; overflow: visible; }
+.warp-edge-scorch { filter: blur(6px); opacity: 0.85; }
+.warp-edge-fire { filter: drop-shadow(0 0 6px var(--gilt)) drop-shadow(0 0 14px var(--gilt)); }
+.warp.warp-exit { pointer-events: none; }
+
+/* (no longer used) The far end opens: one soft flash, no strobing. */
 .warp-flash {
   position: absolute; inset: 0; opacity: 0;
   background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #fffbe8 0%, var(--gilt) 30%, color-mix(in srgb, var(--gilt) 60%, var(--ground)) 65%, transparent 100%);

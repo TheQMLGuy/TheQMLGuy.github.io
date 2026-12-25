@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "Logarithms (Mirifici Logarithmorum Canonis Descriptio)",
+   "by": "John Napier",
+   "year": 1614,
+   "url": "https://en.wikipedia.org/wiki/Logarithm",
+   "inner": "log(a·b) = log a + log b\nlog₁₀(10·x) = log₁₀ x + 1",
+   "says": "I was built to save astronomers from long multiplications: I turn every product into a sum. So when a quantity is multiplied by 10, on my scale it simply moves up by one fixed step. The note's rule is my rule, read off a sound engineer's ruler."
+  },
+  {
+   "work": "Weber–Fechner law (Elemente der Psychophysik)",
+   "by": "Gustav Fechner (building on Ernst Weber)",
+   "year": 1860,
+   "url": "https://en.wikipedia.org/wiki/Weber%E2%80%93Fechner_law",
+   "inner": "S = k·log(I/I₀)\nI → 10·I  ⇒  S → S + k",
+   "says": "I agree with Napier, and I add why anyone wanted his scale for sound. The senses respond to ratios, not differences, so ten times the stimulus feels roughly like one more equal step. That is why a scale where multiplying becomes adding fits the way loudness is felt."
+  },
+  {
+   "work": "The bel and the decibel",
+   "by": "Bell Telephone Laboratories",
+   "year": 1928,
+   "url": "https://en.wikipedia.org/wiki/Decibel",
+   "inner": "L = 10·log₁₀(P₂/P₁) dB\n10·log₁₀(10) = 10 dB\nP ∝ V²  ⇒  20·log₁₀(10) = 20 dB",
+   "says": "Napier gave me the logarithm and Fechner gave me the reason; I gave it a unit. One bel is a tenfold ratio of power and a decibel is a tenth of a bel, so +10 dB means ×10 **power**, exactly as the note says. But for voltage or sound pressure, power goes as the square, so ×10 in those is +20 dB. The rule is right once it names which kind of quantity is multiplied."
+  },
+  {
+   "work": "Richter magnitude scale",
+   "by": "Charles Richter",
+   "year": 1935,
+   "url": "https://en.wikipedia.org/wiki/Richter_magnitude_scale",
+   "inner": "M = log₁₀(A/A₀)\nA → 10·A  ⇒  M → M + 1",
+   "says": "The Bell engineers tell this as a story about sound, but I use the same move for earthquakes: one whole step on my scale means ten times the recorded wave amplitude. So the note's rule is not special to decibels; every base-10 log scale does it. Only the size of the step changes: 1 for me, 10 dB for power, 20 dB for amplitude."
+  }
+ ],
+ "ideas": "Every base-10 logarithmic scale turns times 10 into plus one fixed step; for the decibel that step is 10 dB because a decibel is a tenth of a bel. The note's rule holds for power-like quantities. For amplitude-like quantities (voltage, pressure, field strength) the same tenfold change is 20 dB, because power goes as the square of amplitude.",
+ "turn": "Napier, Fechner, the Bell engineers and Richter turn to Divyansh: what does he make of a scale where adding means multiplying, and of the factor of 20 that amplitude brings in?"
+}

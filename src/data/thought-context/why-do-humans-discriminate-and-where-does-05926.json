@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "The Nature of Prejudice",
+   "by": "Gordon Allport",
+   "year": 1954,
+   "url": "https://en.wikipedia.org/wiki/The_Nature_of_Prejudice",
+   "inner": "P1: the mind must think with categories to function.\nP2: categories resist change; contrary cases get set aside as exceptions.\n∴ prejudice = a rigid category about people, held against evidence.",
+   "says": "I begin where the note does: sorting the world into categories is normal and necessary, the same habit that picks one fruit over another. Prejudice starts when a category about people becomes rigid and pushes away the evidence against it. The machinery is ordinary; the rigidity is the problem."
+  },
+  {
+   "work": "An Integrative Theory of Intergroup Conflict (social identity theory)",
+   "by": "Henri Tajfel and John Turner",
+   "year": 1979,
+   "url": "https://en.wikipedia.org/wiki/Social_identity_theory",
+   "inner": "self-esteem ← positive distinctiveness of my group\nminimal groups (trivial or random assignment) ⇒ still favour the ingroup",
+   "says": "Allport explains the sorting; we explain the status motive. In our experiments people favoured their own group even when groups were formed on trivial grounds. We proposed that people draw self-esteem from their group's standing, so lowering another group raises one's own, which matches the note's second source."
+  },
+  {
+   "work": "The Psychology of Prejudice: Ingroup Love or Outgroup Hate?",
+   "by": "Marilynn Brewer",
+   "year": 1999,
+   "url": "https://doi.org/10.1111/0022-4537.00126",
+   "inner": "ingroup love ≠ outgroup hate\nfavour(ingroup) can rise while hostility(outgroup) stays near 0",
+   "says": "Tajfel and Turner found favouritism; I separated it from hatred. Loving one's own group does not require hostility toward others; the two are largely independent. That speaks to the note's final worry: strong bonds and loyalties need not depend on discrimination."
+  },
+  {
+   "work": "Can race be erased? Coalitional computation and social categorization",
+   "by": "Robert Kurzban, John Tooby and Leda Cosmides",
+   "year": 2001,
+   "url": "https://doi.org/10.1073/pnas.251541498",
+   "inner": "people encode race where it predicts alliances\nteams that cut across race ⇒ race encoding drops sharply",
+   "says": "Brewer separates love from hate; we show the sorting itself can be redirected. When team membership cut across race in our memory experiments, people's tendency to sort others by race dropped sharply. The machinery seems to track alliances rather than any fixed trait, so it can be pointed elsewhere."
+  }
+ ],
+ "ideas": "Social psychology broadly supports both of the note's sources: everyday categorising makes prejudice easy, and people boost their self-worth through their group's status. Research also shows the sorting is flexible, with categories like race losing force when people are grouped by other alliances. Brewer's work suggests the loyalty and closeness of communities can exist without hostility to outsiders, so reducing discrimination need not mean losing those bonds.",
+ "turn": "Allport, Tajfel and Turner, Brewer, and Kurzban, Tooby and Cosmides turn to Divyansh: if loyalty can live without hostility, what does he think a community would need to keep its bonds and drop the discrimination?"
+}

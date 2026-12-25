@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "My System",
+   "by": "Aron Nimzowitsch",
+   "year": 1925,
+   "url": "https://en.wikipedia.org/wiki/My_System",
+   "inner": "control(centre) ⇒ mobility ↑ ⇒ long-run advantage\nblockade(passed pawn), occupy(open file), overprotect(strong point)\npayoff time: not specified",
+   "says": "I wrote down positional rules such as controlling the centre, blockading passed pawns and seizing open files. They are advantages that pay off at no fixed moment, the kind of rule the note wants to fetch. I found mine by study and argument; the note wants a machine to find them."
+  },
+  {
+   "work": "Efficient Capital Markets: A Review of Theory and Empirical Work",
+   "by": "Eugene Fama",
+   "year": 1970,
+   "url": "https://en.wikipedia.org/wiki/Efficient-market_hypothesis",
+   "inner": "price(t) = expected value given all public information at t\nrule becomes public ⇒ already priced in ⇒ expected extra return = 0",
+   "says": "Nimzowitsch's rules became famous and therefore common property, and I can say what happens next. In markets, once information is widely known, prices already reflect it and the edge disappears. The note's catch is the same effect in games: when everyone knows a rule, opponents adapt and the meta shifts."
+  },
+  {
+   "work": "Acquisition of Chess Knowledge in AlphaZero",
+   "by": "Thomas McGrath and colleagues (DeepMind)",
+   "year": 2022,
+   "url": "https://arxiv.org/abs/2111.09259",
+   "inner": "probe: concept(position) ≈ linear readout of AlphaZero's layer-ℓ activations\nfor concept in {material, king safety, mobility, …}: track readout accuracy over training",
+   "says": "We looked inside AlphaZero, a chess program that taught itself, and found many concepts of Nimzowitsch's kind, such as material and king safety, encoded in its layers. We could even see when during training each one emerged. So rules can be read out of a trained reinforcement-learning player, not only out of grandmasters' books."
+  },
+  {
+   "work": "Bridging the Human-AI Knowledge Gap: Concept Discovery and Transfer in AlphaZero",
+   "by": "Lisa Schut and colleagues (DeepMind)",
+   "year": 2023,
+   "url": "https://arxiv.org/abs/2310.16410",
+   "inner": "find concept vectors c in AlphaZero that humans lack\nbuild puzzles where c decides the best move\ngrandmaster accuracy before studying c < accuracy after",
+   "says": "We go a step beyond McGrath's team: we extracted concepts AlphaZero uses that humans do not, built puzzles around them and taught them to grandmasters, who then solved those puzzles better. That is close to the note's plan of mining new, teachable rules. Fama's warning still applies, which is why such discovery has to keep running."
+  }
+ ],
+ "ideas": "Humans have long distilled strategic advantages into rules, and recent work shows such rules can be read out of a strong reinforcement-learning player, including genuinely new ones that grandmasters could learn. Studying failures and near-wins fits this approach, since a network's evaluations already encode why positions win or lose. The market analogy predicts the catch: a rule's value falls as it spreads, so discovery has to be continuous.",
+ "turn": "Nimzowitsch, Fama and the two DeepMind teams turn to Divyansh: how would he keep finding new rules faster than the meta absorbs the old ones?"
+}

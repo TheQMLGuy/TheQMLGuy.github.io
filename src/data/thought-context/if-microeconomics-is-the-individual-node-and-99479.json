@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "Self-organized criticality",
+   "by": "Per Bak, Chao Tang and Kurt Wiesenfeld",
+   "year": 1987,
+   "url": "https://en.wikipedia.org/wiki/Self-organized_criticality",
+   "inner": "if z(x, y) ≥ 4:  z(x, y) −= 4;  each neighbour += 1\nP(avalanche of size s) ∝ s^(−τ)",
+   "says": "Our sandpile drives itself to a tipping point: add grains one at a time and it settles where a single grain can set off an avalanche of any size. Nobody tunes it there. That supports the note: small local changes can build quietly into a system-wide event, with no big cause needed."
+  },
+  {
+   "work": "A Theory of Fads, Fashion, Custom, and Cultural Change as Informational Cascades",
+   "by": "Sushil Bikhchandani, David Hirshleifer and Ivo Welch",
+   "year": 1992,
+   "url": "https://en.wikipedia.org/wiki/Information_cascade",
+   "inner": "if evidence(from others' actions) outweighs my private signal: copy them\n⇒ after a few early choices, everyone follows  (a cascade)",
+   "says": "Bak's grains topple by physics; our people topple by watching each other. When people start acting on what others did instead of on their own information, a whole group can lock onto one choice, and the lock is fragile, so it can flip suddenly. That is the mechanism behind the note's picture of every node acting in unison."
+  },
+  {
+   "work": "Why Stock Markets Crash: Critical Events in Complex Financial Systems",
+   "by": "Didier Sornette",
+   "year": 2003,
+   "url": null,
+   "inner": "p(t) ≈ A + B·(t_c − t)^m·[1 + C·cos(ω·ln(t_c − t) + φ)]\nt_c = critical time of the crash",
+   "says": "Bikhchandani and his colleagues explain herding; I turned it into a model of crashes as critical points, like phase transitions. As traders imitate each other, a bubble grows with a telltale accelerating, wobbling pattern toward a critical time. It is a published version of the note's hypothesis, though my crash forecasts are still debated."
+  },
+  {
+   "work": "Early-warning signals for critical transitions",
+   "by": "Marten Scheffer et al.",
+   "year": 2009,
+   "url": "https://doi.org/10.1038/nature08227",
+   "inner": "near a tipping point: recovery rate → 0\n⇒ variance ↑, autocorrelation ↑   (critical slowing down)",
+   "says": "Sornette fits curves; we offer something more general to check. Systems near a tipping point recover more slowly from small shocks and fluctuate more, whether a lake, the climate or a market. If the note's phase-transition idea is right, these warning signs should appear before a crash, so the analogy can be tested."
+  }
+ ],
+ "ideas": "Physicists and economists have modelled market crashes as phase transitions, where imitation between traders builds until behaviour suddenly lines up across the whole system. Cascade models explain how one shared signal can override private information and move everyone at once, and self-organised criticality shows systems can drift toward such tipping points on their own. Critical-transition research adds measurable warning signs, turning the analogy into something that can be checked against data.",
+ "turn": "Bak and his colleagues, Bikhchandani's team, Sornette and Scheffer's team turn to Divyansh: what would he measure in his network to see the frost coming before every vendor moves at once?"
+}

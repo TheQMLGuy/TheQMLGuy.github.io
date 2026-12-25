@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "Young-Helmholtz trichromatic theory",
+   "by": "Thomas Young and Hermann von Helmholtz",
+   "year": 1802,
+   "url": "https://en.wikipedia.org/wiki/Trichromacy",
+   "inner": "(L, M, S) = ∫ S(λ) · (l(λ), m(λ), s(λ)) dλ\n∞-dimensional spectrum  →  3 numbers",
+   "says": "We proposed that the eye has three kinds of colour receptors, so every light spectrum, however complicated, is reduced to three responses. That is the projection the note describes. Because it is an integral, it is linear: twice the light gives twice the response, and two lights give the sum of their responses."
+  },
+  {
+   "work": "Grassmann's laws",
+   "by": "Hermann Grassmann",
+   "year": 1853,
+   "url": "https://en.wikipedia.org/wiki/Grassmann%27s_laws_(color_science)",
+   "inner": "A ~ B  ⇒  A + C ~ B + C\nA ~ B  ⇒  k·A ~ k·B   (k > 0)",
+   "says": "Young and Helmholtz gave the theory; I gave the experimental rules. If two lights match, adding the same third light to both keeps the match, and scaling both keeps it too. These are the vector-space laws the note relies on, and they hold for mixing light, not for mixing paint."
+  },
+  {
+   "work": "CIE 1931 colour space",
+   "by": "International Commission on Illumination (CIE)",
+   "year": 1931,
+   "url": "https://en.wikipedia.org/wiki/CIE_1931_color_space",
+   "inner": "r̄(λ) < 0 for some λ  →  choose X, Y, Z ≥ 0 for every real light\nreal colours = { a·c₁ + b·c₂ : a, b ≥ 0 }  (a convex cone)",
+   "says": "I built Grassmann's laws into a standard coordinate system. Matching with real red, green and blue lights needed negative amounts for some colours, so I chose X, Y, Z axes that keep every real colour positive. I agree with the note and make it precise: real colours fill a convex cone, closed under adding and positive scaling but not under subtraction, because negative light does not exist."
+  },
+  {
+   "work": "MacAdam ellipses",
+   "by": "David MacAdam",
+   "year": 1942,
+   "url": "https://en.wikipedia.org/wiki/MacAdam_ellipse",
+   "inner": "just-noticeable difference:  g₁₁·dx² + 2g₁₂·dx·dy + g₂₂·dy² = 1\ng changes from place to place  ⇒  ellipses, not equal circles",
+   "says": "The CIE space is linear for light, but I measured how far you must move before people see a difference, and the answer is ellipses of different sizes and shapes all over the diagram. So perceived difference is not straight-line distance in that space. This is why sRGB's gamma curve and Lab bend the space: they trade linearity for matching human vision, as the note suspects."
+  }
+ ],
+ "ideas": "The note is right on the main point: physical light and cone responses are linear, so mixing light behaves like adding vectors (Grassmann's laws). The sharper statement is that real colours form a convex cone rather than a full vector space, since negative light does not exist. Perception is a separate layer: MacAdam showed perceived difference is not linear distance, so gamma-encoded sRGB and Lab give up linearity to match the eye.",
+ "turn": "Young, Helmholtz, Grassmann, the CIE and MacAdam turn to Divyansh: is colour, for him, the light, the three cone numbers, or what we see?"
+}

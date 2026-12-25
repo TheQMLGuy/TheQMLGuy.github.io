@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "GNU General Public License",
+   "by": "Richard Stallman / Free Software Foundation",
+   "year": 1989,
+   "url": "https://en.wikipedia.org/wiki/GNU_General_Public_License",
+   "inner": "if distribute(work_based_on(gpl_code)):\n    licence(work) = GPL\n    provide(source(work))",
+   "says": "I am the original copyleft. Anyone may use, study, change and share my code, but whoever distributes a work based on it must pass on the same freedoms under the same licence, with the source. The note's strong copyleft family starts with me."
+  },
+  {
+   "work": "The Open Source Definition",
+   "by": "Bruce Perens / Open Source Initiative",
+   "year": 1998,
+   "url": "https://opensource.org/osd",
+   "inner": "open_source(L) ⇔ free redistribution ∧ source available ∧ derived works allowed\n                 ∧ … ∧ no discrimination against fields of use   (10 criteria)",
+   "says": "The GPL protects freedom by requirement; I define the family it belongs to. A licence is open source only if it meets my ten criteria, including free redistribution and no discrimination against any field of use. Licences like SSPL and the Business Source License fail that test, so the note is right to call them source-available."
+  },
+  {
+   "work": "Apache License 2.0",
+   "by": "Apache Software Foundation",
+   "year": 2004,
+   "url": "https://www.apache.org/licenses/LICENSE-2.0",
+   "inner": "grant(copyright: use, modify, redistribute) with notices kept\ngrant(patents: from each contributor)\nif licensee sues over patents in the work: patent grant ends",
+   "says": "The definition admits permissive licences as readily as copyleft ones; I am a permissive one with an extra shield. Use, change and redistribute my code with attribution and notice of changes, and every contributor grants you a licence to their patents in it. Sue anyone over those patents and the grant ends. The note describes me correctly."
+  },
+  {
+   "work": "Server Side Public License",
+   "by": "MongoDB",
+   "year": 2018,
+   "url": "https://en.wikipedia.org/wiki/Server_Side_Public_License",
+   "inner": "if offer_as_service(program):\n    release_source(program + the whole service stack)",
+   "says": "I was born from the tension the note names. MongoDB wrote me so that anyone offering the software as a service must release the source of their whole service stack, a guard against cloud providers profiting without giving back. The Open Source Initiative never approved me, so by the definition's line I sit among the source-available licences."
+  }
+ ],
+ "ideas": "The note's map matches the standard one: permissive licences (MIT, BSD, Apache), weak copyleft (LGPL, MPL) that applies to the licensed files or library, and strong copyleft (GPL, AGPL) that extends to works built on the code. The Open Source Definition is the usual line between open-source and source-available licences such as SSPL and the Business Source License. Recent licence changes by companies show the tension the note names, a business protecting revenue while users and contributors seek lasting freedom to use the code.",
+ "turn": "The GPL, the Open Source Definition, the Apache License and the SSPL turn to Divyansh: for the club's own projects, which matters more to him, freedom for whoever uses the code or protection for whoever wrote it?"
+}

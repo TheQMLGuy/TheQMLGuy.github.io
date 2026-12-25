@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "Traité des propriétés projectives des figures (the circular points at infinity)",
+   "by": "Jean-Victor Poncelet",
+   "year": 1822,
+   "url": "https://en.wikipedia.org/wiki/Circular_points_at_infinity",
+   "inner": "circle: x² + y² + 2gxz + 2fyz + cz² = 0\nat infinity z = 0  ⇒  x² + y² = 0  ⇒  (x:y:z) = (1:i:0) or (1:−i:0)",
+   "says": "I start where the note starts. When I close the plane up with a line at infinity and let coordinates be complex, the circle's equation at infinity collapses to x² + y² = 0, and every circle, whatever its centre and radius, passes through the same two points I and J. So yes, a circle does meet infinity, just not anywhere a real eye can see."
+  },
+  {
+   "work": "Laguerre's formula for angles",
+   "by": "Edmond Laguerre",
+   "year": 1853,
+   "url": "https://en.wikipedia.org/wiki/Laguerre_formula",
+   "inner": "θ = (1/2i) · ln CR(ℓ₁, ℓ₂ ; ℓ_I, ℓ_J)\nℓ_I, ℓ_J = the two lines joining the meeting point to I and J",
+   "says": "Poncelet, your two points do more work than you let on. Draw from any point the two lines to I and J: these are the isotropic lines, the same kind that touch the circle at infinity and act as its imaginary asymptotes. I found that the angle between any two real lines is just a cross-ratio taken against that imaginary pair, so the note's imaginary asymptotes are secretly what measures every Euclidean angle."
+  },
+  {
+   "work": "The absolute and Cayley–Klein metrics",
+   "by": "Arthur Cayley; Felix Klein",
+   "year": 1859,
+   "url": "https://en.wikipedia.org/wiki/Cayley–Klein_metric",
+   "inner": "distance from a fixed conic Q (the absolute):  d(P, R) = k · ln CR(P, R ; A, B)\nEuclid: Q degenerates to {x² + y² = 0, z = 0} = {I, J}",
+   "says": "Laguerre, we push your idea to its end. Pick any fixed conic, call it the absolute, and you can build distance and angle out of it with cross-ratios; choose a different absolute and you get hyperbolic or elliptic geometry. Euclidean geometry is the case where the absolute shrinks to Poncelet's pair I and J, which are exactly where the note's form x² + y² vanishes at infinity. So the note is right that the pair and that form belong together."
+  },
+  {
+   "work": "Spacetime and the light cone",
+   "by": "Hermann Minkowski",
+   "year": 1908,
+   "url": "https://en.wikipedia.org/wiki/Light_cone",
+   "inner": "Euclid:  x² + y² = 0  ⇒  y = ±i·x   (imaginary null lines)\nput y = i·ct:  x² − c²t² = 0  ⇒  x = ±ct   (real light rays)",
+   "says": "Cayley and Klein, my spacetime runs on the same kind of form with one sign flipped, x² + y² + z² − c²t², and its zero set is the light cone of directions with zero length. The note's link is real but it passes through a swap: replace one real coordinate by an imaginary one and the circle's imaginary null lines become my real light rays. I would call the circular points the Euclidean, complexified shadow of null directions, not the null cone itself."
+  }
+ ],
+ "ideas": "Projective geometry fully backs the note: every circle passes through the two circular points, and its asymptotes are the two imaginary lines (x − a) ± i(y − b) = 0 through its centre that touch it there. Laguerre and Cayley–Klein show that this imaginary pair is not a curiosity but the thing that makes a geometry Euclidean, since angle and distance can be built from it. The bridge to relativity holds as an analogy through complexification: flip one sign of the same quadratic form and the imaginary null lines become real light rays.",
+ "turn": "Poncelet, Laguerre, Cayley, Klein and Minkowski turn to Divyansh: what does he make of a circle whose hidden asymptotes turn out to carry every angle, and of the one sign that separates them from light?"
+}

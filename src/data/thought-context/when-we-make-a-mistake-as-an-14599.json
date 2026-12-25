@@ -1,0 +1,34 @@
+{
+ "previous": [
+  {
+   "work": "Nicomachean Ethics, Book III",
+   "by": "Aristotle",
+   "url": "https://plato.stanford.edu/entries/aristotle-ethics/",
+   "inner": "P1: character is built by repeated voluntary acts\nP2: we are responsible for voluntary acts and their foreseeable results\n∴ we are responsible for our character, even once it is hard to change",
+   "says": "We build our character through repeated choices, so we are answerable for it, even when it has hardened, like someone who throws a stone and can no longer call it back. I grant that upbringing matters enormously. Still, I hold the adult responsible for the habits they formed."
+  },
+  {
+   "work": "Responsibility and the Limits of Evil",
+   "by": "Gary Watson",
+   "year": 1987,
+   "inner": "blame(act) given cruel act  →  high\nblame(act) given cruel act + abusive childhood  →  lower, not zero",
+   "says": "Aristotle is confident; I study the case where that confidence wavers. I examined a murderer who suffered severe abuse as a child and showed how learning his history softens our blame without erasing it. Both reactions are reasonable, which is the very tension the note feels."
+  },
+  {
+   "work": "The Impossibility of Moral Responsibility",
+   "by": "Galen Strawson",
+   "year": 1994,
+   "inner": "P1: you act as you do because of how you are\nP2: to be ultimately responsible for the act, you must be responsible for how you are\nP3: to have made how you are, you needed a prior how you are … (regress)\n∴ no one is ultimately responsible",
+   "says": "Watson leaves blame softened; I argue it cannot be ultimate at all. You act from who you are, and who you are comes from genes and upbringing you did not choose, and any choice to change yourself came from an earlier self you also did not choose. This is the strongest version of the note's it traces back to childhood side, and I directly disagree with Aristotle."
+  },
+  {
+   "work": "Adverse Childhood Experiences (ACE) Study",
+   "by": "Vincent Felitti, Robert Anda et al.",
+   "year": 1998,
+   "inner": "ACE score ↑  ⇒  risk of later harm ↑\n≥ 4 categories vs 0:  4 to 12 times the risk of alcoholism, drug abuse, depression, suicide attempt",
+   "says": "The philosophers argue; we counted. Adults who suffered more kinds of childhood adversity had much higher rates of later health and behaviour problems. So childhood does shape the adult, as the note says, but as raised risk, not destiny: many people with hard childhoods do well."
+  }
+ ],
+ "ideas": "Philosophers disagree: Aristotle holds adults responsible for the habits they built, Galen Strawson argues ultimate responsibility is impossible because no one created their starting self, and Watson shows both pulls are real in hard cases. The ACE research confirms childhood strongly shapes adult behaviour as a matter of probability. A common middle view separates explaining a mistake, where childhood matters a lot, from being answerable for it now and for changing the habit.",
+ "turn": "Aristotle, Watson, Strawson and the ACE researchers turn to Divyansh: where does he draw the line between explaining a mistake and owning it?"
+}

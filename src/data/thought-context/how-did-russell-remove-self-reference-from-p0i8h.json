@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "Russell's paradox (letter to Frege)",
+   "by": "Bertrand Russell",
+   "year": 1902,
+   "url": "https://plato.stanford.edu/entries/russell-paradox/",
+   "inner": "Frege: for any condition φ there is a class { x | φ(x) }\nR = { x | x ∉ x }   ⇒   R ∈ R ⇔ R ∉ R   (contradiction)",
+   "says": "I found the hole first. Frege's system let any condition define a class, so I took the class of all classes that do not contain themselves, and it contains itself exactly when it does not. One sentence, and a whole foundation for mathematics broke; this self-reference is what I then spent years trying to block."
+  },
+  {
+   "work": "Mathematical Logic as Based on the Theory of Types",
+   "by": "Bertrand Russell",
+   "year": 1908,
+   "url": "https://plato.stanford.edu/entries/type-theory/",
+   "inner": "type 0: individuals;  type 1: classes of individuals;  type 2: classes of those; …\n'x ∈ y' is well-formed only if type(y) = type(x) + 1\n⇒ 'x ∈ x' cannot even be written",
+   "says": "My younger self found the paradox; here is how I answered him. Following Poincaré's vicious-circle principle, nothing may be defined in terms of a totality that includes itself, so I stacked everything in levels and allowed a class to contain only things from the level below. Then the paradoxical question is not false; it is simply not a grammatical sentence. I removed self-reference by grammar, not by banning particular statements."
+  },
+  {
+   "work": "Principia Mathematica",
+   "by": "Alfred North Whitehead and Bertrand Russell",
+   "year": 1910,
+   "url": "https://plato.stanford.edu/entries/principia-mathematica/",
+   "inner": "ramified types: also split by how a definition quantifies (orders)\naxiom of reducibility:  ∀φ ∃ψ ( ψ is predicative  ∧  ∀x (φx ↔ ψx) )",
+   "says": "The 1908 levels were not enough, because definitions that talk about all properties of a level caused trouble too, so we split each level again by order, the ramified theory. That was so strict that ordinary mathematics, such as facts about real numbers, became impossible to state, so we added the axiom of reducibility to bring it back. Critics found that axiom ad hoc, and later logicians such as Ramsey simplified the system to the plain theory of types."
+  },
+  {
+   "work": "On Formally Undecidable Propositions of Principia Mathematica and Related Systems",
+   "by": "Kurt Gödel",
+   "year": 1931,
+   "url": "https://en.wikipedia.org/wiki/G%C3%B6del%27s_incompleteness_theorems",
+   "inner": "code every formula as a number ⌜φ⌝\nbuild G with  G ↔ ¬Prov(⌜G⌝)\nconsistent ⇒ G is true but unprovable",
+   "says": "Whitehead and Russell, your levels did stop the paradoxes, but self-reference came back by another door. I turned every statement into a number, so arithmetic could talk about statements, and built a sentence that says of itself that it cannot be proved. No contradiction follows, but the system is incomplete: types tamed the paradoxes without making mathematics whole."
+  }
+ ],
+ "ideas": "Russell removed self-reference by grammar: in a typed language a thing and the classes it belongs to live on different levels, so the paradoxical questions cannot be asked at all. The price was complexity and the awkward axiom of reducibility, later simplified away. Gödel then showed that a quieter, arithmetical self-reference survives inside any such system, so types remove the paradoxes but not incompleteness.",
+ "turn": "Russell old and young, Whitehead and Gödel turn to Divyansh: is forbidding a sentence from being written the same as solving the problem it posed?"
+}

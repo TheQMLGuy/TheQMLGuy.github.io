@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "Computer-Based Medical Consultations: MYCIN",
+   "by": "Edward Shortliffe",
+   "year": 1976,
+   "url": "https://en.wikipedia.org/wiki/Mycin",
+   "inner": "IF stain = gram-negative AND morphology = rod AND aerobic\nTHEN organism = enterobacteriaceae   (certainty 0.8)\n× about 600 hand-written rules",
+   "says": "I was a rule-based system for diagnosing blood infections, and in tests my advice matched experts, yet I was never used in hospitals. My rules were written by hand, broke on cases my designers had not foreseen, and were costly to keep up to date. I am the brittle expert system the note fears."
+  },
+  {
+   "work": "Learning Explanatory Rules from Noisy Data (differentiable inductive logic programming)",
+   "by": "Richard Evans and Edward Grefenstette",
+   "year": 2018,
+   "url": "https://arxiv.org/abs/1711.04574",
+   "inner": "rule weights w ∈ [0, 1]ᵏ over candidate clauses\nforward chaining made differentiable (soft and / or)\nminimise cross-entropy(predicted facts, examples) by gradient descent",
+   "says": "We answer MYCIN's brittleness with the note's own idea: let gradient descent learn the rules from noisy examples instead of writing them by hand. We made logic differentiable, so rules can be improved like weights. It worked on small problems, but the number of candidate rules grew so fast that it scaled poorly."
+  },
+  {
+   "work": "The Neuro-Symbolic Concept Learner",
+   "by": "Jiayuan Mao, Chuang Gan, Pushmeet Kohli, Joshua Tenenbaum, Jiajun Wu",
+   "year": 2019,
+   "url": "https://arxiv.org/abs/1904.12584",
+   "inner": "image → neural perception → objects {colour, shape, …}\nquestion → parser → program, e.g. count(filter(red, objects))\nrun the program symbolically → answer",
+   "says": "Where Evans and Grefenstette learn the rules themselves, we keep the reasoning as a program and let the network do the seeing. A network finds objects in an image and hands them to a symbolic program that reasons over them, the same perceive-then-check pipeline the note proposes for X-rays. It learned from far less data than purely neural models on our task."
+  },
+  {
+   "work": "Neurosymbolic AI: The 3rd Wave",
+   "by": "Artur d'Avila Garcez and Luís Lamb",
+   "year": 2020,
+   "url": "https://arxiv.org/abs/2012.05876",
+   "inner": "neurosymbolic = neural learning ⊕ symbolic reasoning\ngoals: explanations, reliable reasoning, data efficiency\nopen: learning both together without losing neural flexibility",
+   "says": "We survey everything said so far and agree with all three. Combining neural learning with symbolic reasoning promises explanations and reliable reasoning, and there are many ways to wire the two together. But getting both sides to learn together without freezing the network's flexibility is still open, which is exactly the risk in the note's last sentence."
+  }
+ ],
+ "ideas": "Expert systems showed both the value and the brittleness of explicit medical rules. Later work made rules learnable by gradient descent and built perceive-then-reason pipelines that learn from less data, matching the note's design. The field's own reviews share the note's worry: the hard part is letting symbols constrain a network without freezing it.",
+ "turn": "MYCIN, Evans and Grefenstette, Mao's team, Garcez and Lamb turn to Divyansh: where would he draw the line between what the network may guess and what the rules must forbid?"
+}

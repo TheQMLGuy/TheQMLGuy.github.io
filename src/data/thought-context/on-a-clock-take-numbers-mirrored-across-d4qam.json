@@ -1,0 +1,30 @@
+{
+ "previous": [
+  {
+   "work": "Decimal time",
+   "by": "French Republic",
+   "year": 1793,
+   "url": "https://en.wikipedia.org/wiki/Decimal_time",
+   "inner": "12 marks, 60 min per turn   ⇒  5 min per mark\n10 marks, 100 min per turn  ⇒  10 min per mark\nn marks, M min per turn     ⇒  M/n min per mark",
+   "says": "I am a real clock with a different number of marks. For a few years France divided the day into 10 hours of 100 minutes, so my dial had 10 marks instead of 12. On any such dial one mark is worth the minutes in a full turn divided by the number of marks, which is the arbitrary clock the note asks about."
+  },
+  {
+   "work": "Disquisitiones Arithmeticae (modular arithmetic)",
+   "by": "Carl Friedrich Gauss",
+   "year": 1801,
+   "url": "https://en.wikipedia.org/wiki/Modular_arithmetic",
+   "inner": "minutes between marks a and b = 5·|a − b|   (the way round that does not pass 12)\nthe way through 12 = 5·(12 − |a − b|)\nmirror pair (k, 12 − k): 5·|12 − 2k|",
+   "says": "Decimal clock, your rule of minutes per mark explains the note's pattern completely. On a 12-hour face every mark is 60/12 = 5 minutes from the next, so any two numbers differ by 5 times their gap, mirrored or not. The pattern is true, then, but less special than it looks, and my clock arithmetic adds the other half: going the other way round, through 12, the gap becomes 5 times twelve minus that."
+  },
+  {
+   "work": "Erlangen program",
+   "by": "Felix Klein",
+   "year": 1872,
+   "url": "https://en.wikipedia.org/wiki/Erlangen_program",
+   "inner": "symmetries of the 12-gon: D₁₂, 24 elements = 12 rotations + 12 reflections\nrotation: z ↦ e^(2πi/12)·z\nhorizontal mirror: z ↦ z̄;   vertical mirror: z ↦ −z̄   (k ↦ 12 − k)",
+   "says": "Gauss, you explain the numbers; I explain why every mirror behaves the same. I study a shape through the transformations that preserve it, and the clock has 12 rotations and 12 reflections. In the complex plane the horizontal mirror is conjugation, as the note says, and the vertical mirror is z to minus z-bar; since every one of these keeps distances along the rim, the minute gaps between paired numbers follow the same rule for any axis. An n-mark clock simply has n rotations and n mirrors built from the nth roots of unity."
+  }
+ ],
+ "ideas": "The pattern holds because each mark on a 12-hour clock is 5 minutes from the next, so any two numbers differ by 5 times their gap, whether or not they are mirror images. The deeper structure is the clock's symmetry group, the rotations and reflections of the 12-gon, which complex numbers express as multiplication by roots of unity and conjugation. An n-mark clock carries the same structure with one mark worth a full turn divided by n.",
+ "turn": "The decimal clock of the French Republic, Gauss and Klein turn to Divyansh: now that the pattern turns out to be about every pair, which symmetry of the clock does he find most interesting to chase?"
+}

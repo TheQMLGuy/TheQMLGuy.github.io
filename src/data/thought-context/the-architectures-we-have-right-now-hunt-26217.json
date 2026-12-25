@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "Cyc",
+   "by": "Douglas Lenat",
+   "year": 1984,
+   "url": "https://en.wikipedia.org/wiki/Cyc",
+   "inner": "(#$isa #$India #$Country)\n(#$implies (#$isa ?X #$Dog) (#$isa ?X #$Mammal))",
+   "says": "I spent decades hand-entering millions of common-sense facts and rules so a computer could reason logically. I show the strength of the note's fact-based partner, exact and explainable answers, and its price: every fact must be entered and maintained by hand, and I struggle with messy everyday language."
+  },
+  {
+   "work": "Resource Description Framework (RDF)",
+   "by": "World Wide Web Consortium (W3C)",
+   "year": 1999,
+   "url": "https://en.wikipedia.org/wiki/Resource_Description_Framework",
+   "inner": "<India>  <capital>  <New_Delhi> .\nWikidata:  Q668 —P36→ Q987",
+   "says": "Cyc used its own language; I made the triple the web's standard. Subject, predicate, object: the same shape as the note's examples, and knowledge graphs like Wikidata hold billions of them for exact lookup. One small correction, in the spirit of exact facts: the capital of India is New Delhi, which sits inside Delhi."
+  },
+  {
+   "work": "Deep Learning: A Critical Appraisal",
+   "by": "Gary Marcus",
+   "year": 2018,
+   "url": "https://arxiv.org/abs/1801.00631",
+   "inner": "P1: deep nets excel at pattern-matching\nP2: deep nets are weak at abstract rules and reliable facts\n∴ combine nets with symbolic systems (neuro-symbolic)",
+   "says": "Cyc and RDF are the symbolic half; I argue the two halves need each other. Deep networks are good at pattern-matching but weak at abstract rules, exact reasoning and reliable facts. The note's diagnosis and its proposal, a pattern learner working with a logical partner, are what I called for."
+  },
+  {
+   "work": "Language Models as Knowledge Bases?",
+   "by": "Fabio Petroni et al.",
+   "year": 2019,
+   "url": "https://arxiv.org/abs/1909.01066",
+   "inner": "query: Dante was born in [MASK]  →  Florence\nmany facts recovered, but unreliably, no way to check or update",
+   "says": "I tested Marcus's claim directly by asking a pretrained model to fill in triples. It knew many facts, which surprised people, but unreliably, and there was no way to check or update them. That is precisely the gap a separate triple store is meant to fill."
+  }
+ ],
+ "ideas": "Pairing a pattern learner with a fact store is the neuro-symbolic approach: Marcus argues for it, RDF and knowledge graphs provide the triple format, and Cyc shows both the value and the upkeep cost of curated facts. Petroni's study shows neural models hold facts only loosely. Today's common middle ground is having the model look up facts in a knowledge graph, database or search index at answer time; the harder open part is the note's find the correct fact with logic, since extracting and verifying facts automatically is error-prone.",
+ "turn": "Lenat, the W3C, Marcus and Petroni turn to Divyansh: how would his fact partner decide that a new triple is true before storing it?"
+}

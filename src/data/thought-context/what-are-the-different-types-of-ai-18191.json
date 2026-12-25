@@ -1,0 +1,36 @@
+{
+ "previous": [
+  {
+   "work": "Mindstorms: Children, Computers, and Powerful Ideas",
+   "by": "Seymour Papert",
+   "year": 1980,
+   "inner": "REPEAT 4 [FORWARD 100 RIGHT 90]     ; a square\nREPEAT 3 [FORWARD 100 RIGHT 120]    ; a triangle: why 120, not 60?",
+   "says": "I argued that people learn most deeply inside microworlds, small worlds whose rules they can poke and change, like the Logo turtle. When the triangle comes out wrong, the child debugs their own idea of turning. An AI playground should be a microworld of that kind, small enough that every surprise can be traced to a rule."
+  },
+  {
+   "work": "Explorable Explanations",
+   "by": "Bret Victor",
+   "year": 2011,
+   "url": "http://worrydream.com/ExplorableExplanations/",
+   "inner": "drag parameter a: 0.1 → 0.5\nevery result that depends on a updates instantly",
+   "says": "Papert, your microworlds let you change the rules; I want readers to change one number and watch every consequence move at once. That suggests a second kind of playground for the student: a knob for one quantity, such as learning rate or depth, and an immediate view of what it does."
+  },
+  {
+   "work": "OpenAI Gym",
+   "by": "Greg Brockman and colleagues",
+   "year": 2016,
+   "url": "https://arxiv.org/abs/1606.01540",
+   "inner": "obs = env.reset()\nobs, reward, done, info = env.step(action)\nsame interface for every world",
+   "says": "Victor's documents explain; our worlds push back. We gathered environments behind one shared interface so learning agents could act, fail and be compared. That is a third kind of playground, where intuition comes from watching an agent learn to act, not from fitting data."
+  },
+  {
+   "work": "Direct-Manipulation Visualization of Deep Networks (TensorFlow Playground)",
+   "by": "Daniel Smilkov, Shan Carter and colleagues",
+   "year": 2017,
+   "inner": "inputs (x₁, x₂) → hidden layers → output\nshow every neuron's decision region as training runs",
+   "says": "We put Papert's microworld and Victor's knobs together for neural networks: train a tiny network in the browser and watch each neuron's region take shape. People use it to feel how layers, activations and overfitting behave. The student could build his own versions for things our playground leaves out."
+  }
+ ],
+ "ideas": "Previous work suggests several distinct kinds of playground: microworlds where every part is visible and changeable (Papert, TensorFlow Playground), explorable explanations where one parameter is dragged and its effect watched (Victor), and environments where agents act and learn (Gym). Natural additions are from-scratch builds where the whole training loop is written by hand, and interpretability sandboxes on tiny models. The shared principle is immediate feedback on a system small enough to see whole.",
+ "turn": "Papert, Victor, the Gym team and the TensorFlow Playground authors turn to Divyansh: which of his blind spots in AI would he turn into a microworld first?"
+}

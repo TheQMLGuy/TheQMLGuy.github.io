@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "The perceptron: a probabilistic model for information storage and organization in the brain",
+   "by": "Frank Rosenblatt",
+   "year": 1958,
+   "url": "https://en.wikipedia.org/wiki/Perceptron",
+   "inner": "ŷ = sign(w · x + b)\nif y · (w · x + b) ≤ 0:   w ← w + y·x,   b ← b + y",
+   "says": "I am the mistake-driven rule the note describes. I change nothing while I'm right; when I misclassify a point, I add it, with its label's sign, to my weights, which turns and shifts the boundary toward getting it right."
+  },
+  {
+   "work": "On convergence proofs on perceptrons",
+   "by": "Albert Novikoff",
+   "year": 1962,
+   "url": null,
+   "inner": "‖xᵢ‖ ≤ R,   some unit u with yᵢ(u · xᵢ) ≥ γ for all i\n⇒  number of mistakes ≤ (R/γ)²\nR = 10, γ = 1  ⇒  at most 100 mistakes",
+   "says": "I proved Rosenblatt's rule finishes, and I can answer the note's trade-off exactly. The number of mistakes is at most the square of data scale over margin: large-scaled or barely separable data means more updates, a wide margin means few. And the number of features never appears in my bound."
+  },
+  {
+   "work": "Support-vector networks",
+   "by": "Corinna Cortes and Vladimir Vapnik",
+   "year": 1995,
+   "url": "https://en.wikipedia.org/wiki/Support_vector_machine",
+   "inner": "maximise margin 2/‖w‖   subject to   yᵢ(w · xᵢ + b) ≥ 1\n⇔  minimise ½‖w‖² under the same constraints",
+   "says": "Novikoff's bound rewards a wide margin, but Rosenblatt's rule settles for any separator it stumbles on. We made the margin the goal itself: among all separating lines, pick the widest street. That separator tends to generalise better, and it is the large-margin method the note is reaching for."
+  },
+  {
+   "work": "Large margin classification using the perceptron algorithm",
+   "by": "Yoav Freund and Robert Schapire",
+   "year": 1999,
+   "url": null,
+   "inner": "keep every intermediate wₖ with its survival count cₖ\npredict sign( Σₖ cₖ · sign(wₖ · x) )",
+   "says": "We are the bridge the note hopes for. Instead of keeping only the last perceptron, we let every intermediate weight vector vote, weighted by how long it survived. That earns generalisation guarantees tied to the margin and performs close to Cortes and Vapnik's machine, while staying mistake-driven like Rosenblatt."
+  }
+ ],
+ "ideas": "The thread the note picks has been pulled: Novikoff's bound ties the number of updates to the ratio of data scale to margin, so a wide margin means fast, robust learning, independent of the number of features. The perceptron does not maximise the margin itself, which led to support vector machines that do, and to the voted perceptron, which recovers margin-based guarantees while staying mistake-driven. Modern online learning and hinge-loss training descend from this line.",
+ "turn": "Rosenblatt, Novikoff, Cortes and Vapnik, and Freund and Schapire turn to Divyansh: if the margin decides both how fast and how well it learns, should a learner hunt for its mistakes or for its widest street?"
+}

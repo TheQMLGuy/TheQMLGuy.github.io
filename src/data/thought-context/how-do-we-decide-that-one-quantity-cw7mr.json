@@ -1,0 +1,37 @@
+{
+ "previous": [
+  {
+   "work": "The Direction of Time (principle of the common cause)",
+   "by": "Hans Reichenbach",
+   "year": 1956,
+   "url": "https://plato.stanford.edu/entries/physics-Rpcc/",
+   "inner": "corr(A, B) ≠ 0  ⇒  A → B,  or  B → A,  or  some C with C → A and C → B\ngiven the common cause C:  P(A and B | C) = P(A | C)·P(B | C)",
+   "says": "The note is right that correlation cannot settle direction, and my principle says why. When two things move together, either one causes the other or a third thing causes both, and the data can look the same in all three cases. Conditioning on a common cause makes the correlation vanish, which is the first clue for telling the cases apart."
+  },
+  {
+   "work": "Investigating Causal Relations by Econometric Models and Cross-spectral Methods (Granger causality)",
+   "by": "Clive Granger",
+   "year": 1969,
+   "url": "https://en.wikipedia.org/wiki/Granger_causality",
+   "inner": "model 1:  Yₜ = Σ aᵢ·Yₜ₋ᵢ + ε\nmodel 2:  Yₜ = Σ aᵢ·Yₜ₋ᵢ + Σ bᵢ·Xₜ₋ᵢ + ε′\nX Granger-causes Y  ⇔  Var(ε′) is significantly smaller than Var(ε)",
+   "says": "Reichenbach leaves all three possibilities open; I use time to break the tie. If X's past improves forecasts of Y beyond Y's own past, and not the other way round, my test points an arrow from X to Y. But I measure predictive precedence, not causation itself, so a hidden common driver acting with different delays can still fool me, just as Reichenbach warned."
+  },
+  {
+   "work": "Causality: Models, Reasoning, and Inference",
+   "by": "Judea Pearl",
+   "year": 2000,
+   "url": "https://en.wikipedia.org/wiki/Judea_Pearl",
+   "inner": "P(Y | X = x) ≠ P(Y | do(X = x)) in general\nback-door adjustment:  P(Y | do(x)) = Σ_z P(Y | x, z)·P(z)\nX → Y and Y → X predict different results under do(·)",
+   "says": "Granger watches; I ask what happens when you intervene. Seeing X and setting X are different, and only intervention, or an assumed causal diagram, breaks the symmetry that correlation and the note's mutual information share. My do-calculus says when an interventional answer can be computed from observational data, which shows that direction comes from data plus assumptions about the graph, never from data alone."
+  },
+  {
+   "work": "Nonlinear causal discovery with additive noise models",
+   "by": "Patrik Hoyer, Dominik Janzing, Joris Mooij, Jonas Peters, Bernhard Schölkopf",
+   "year": 2008,
+   "inner": "fit Y = f(X) + N,  test whether N is independent of X\nfit X = g(Y) + M,  test whether M is independent of Y\nchoose the direction with independent noise; fails if f is linear and the noise Gaussian",
+   "says": "We make the note's swap-the-roles test exact, and we answer Pearl's need for a diagram in some cases. Fit Y as a function of X plus noise, then the reverse, and prefer the direction in which the leftover noise is independent of the input. It only works when the relation is nonlinear or the noise is non-Gaussian; in the linear Gaussian case both directions fit equally well, so the choice of model really does decide what can be concluded."
+  }
+ ],
+ "ideas": "Correlation and mutual information are symmetric and cannot point an arrow, as the note says. Previous work offers three ways to break the symmetry: time order (Granger), intervention or an assumed causal diagram (Pearl), and asymmetries in how noise enters a model (additive noise methods). Each rests on assumptions, and the simple swap-and-compare test fails in the linear Gaussian case, so the model chosen first decides what can be concluded.",
+ "turn": "Reichenbach, Granger, Pearl and Hoyer's team turn to Divyansh: which of time, intervention or noise does he trust to draw the arrow?"
+}

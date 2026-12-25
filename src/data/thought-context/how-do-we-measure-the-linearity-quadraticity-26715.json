@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "An Analysis of Transformations",
+   "by": "George Box and David Cox",
+   "year": 1964,
+   "url": "https://en.wikipedia.org/wiki/Power_transform",
+   "inner": "y(λ) = (y^λ − 1)/λ  (λ ≠ 0),   log y  (λ = 0)\npick λ that makes the fit straightest with even errors\ns = ½·g·t²  ⇒  s against t² is a straight line",
+   "says": "The note has spotted what we built a method for: linear is a property of the coordinates as much as of the data. We search over powers of a variable for the one that makes the relationship straightest and the scatter most even. A dropped object's distance is a parabola in time but a straight line in time squared."
+  },
+  {
+   "work": "Graphs in Statistical Analysis (Anscombe's quartet)",
+   "by": "Francis Anscombe",
+   "year": 1973,
+   "url": "https://en.wikipedia.org/wiki/Anscombe%27s_quartet",
+   "inner": "4 datasets: same x̄, ȳ, variances, r ≈ 0.816, same fit ŷ = 3 + 0.5·x\nonly the plots differ: one is a clean curve",
+   "says": "Box and Cox transform; I first insist on looking. I made four datasets with the same means, variances, correlation and fitted line, and one of them is a smooth curve. Summary numbers cannot say how polynomial data is; the U-shaped residual plot in the note is exactly the right check."
+  },
+  {
+   "work": "A New Look at the Statistical Model Identification (AIC)",
+   "by": "Hirotugu Akaike",
+   "year": 1974,
+   "url": "https://en.wikipedia.org/wiki/Akaike_information_criterion",
+   "inner": "AIC = 2k − 2·ln L̂\nadd a t² term: k → k + 1, so keep it only if ln L̂ rises by more than 1",
+   "says": "Anscombe's plot shows something is curved; I say whether the curve earns its keep. My score charges 2 for every extra parameter against twice the log-likelihood, so a quadratic term stays only if it lifts the log-likelihood by more than 1. That is the note's question, how much error one extra parameter must buy, made exact."
+  },
+  {
+   "work": "Representation Learning: A Review and New Perspectives",
+   "by": "Yoshua Bengio, Aaron Courville and Pascal Vincent",
+   "year": 2013,
+   "url": "https://arxiv.org/abs/1206.5538",
+   "inner": "h₁ = f(W₁·x),  h₂ = f(W₂·h₁),  …,  ŷ = w·h_L\n# learn h so that the last step can be simple",
+   "says": "Box and Cox pick one power by hand; a deep network learns a whole chain of transformations from data. We describe good representations as ones that untangle the factors behind the data, so a simple, often linear, readout can do the task. So the note's guess is close, with one nuance: a network seeks whatever makes the task easy, not linearity for its own sake."
+  }
+ ],
+ "ideas": "Statistics measures how polynomial data is with residual patterns and with scores that charge for each extra parameter. It also accepts that such labels depend on the chosen scale, and has tools that search for a transformation that straightens a relationship. Deep learning is often described the same way: hidden layers learn a representation in which a simple, nearly linear readout solves the task.",
+ "turn": "Box and Cox, Anscombe, Akaike and Bengio's team turn to Divyansh: if straightness depends on the coordinates, what does he think a dataset's degree really measures?"
+}

@@ -1,0 +1,37 @@
+{
+ "previous": [
+  {
+   "work": "Categories",
+   "by": "Aristotle",
+   "url": "https://plato.stanford.edu/entries/aristotle-categories/",
+   "inner": "every predicate ∈ {substance, quantity, quality, relation, place, time, position, state, action, affection}\nsubstance is primary; the other nine are said of a substance",
+   "says": "I proposed ten basic kinds under which anything that is can be described, with substance first and quantity, quality, relation and the rest said of it. It was the first attempt at ontological primitives, the fewest categories from which a world can be built. This note's question begins where mine did."
+  },
+  {
+   "work": "The Architecture of Complexity",
+   "by": "Herbert Simon",
+   "year": 1962,
+   "url": "https://en.wikipedia.org/wiki/Herbert_A._Simon",
+   "inner": "watchmaker A builds 1000 parts at once: one interruption ⇒ start over\nwatchmaker B builds stable subassemblies of 10: one interruption ⇒ lose one subassembly at most\nnear-decomposable: links inside modules ≫ links between modules",
+   "says": "Aristotle lists kinds; I explain why the world tends to be built from parts. Of my two watchmakers, the one who builds stable subassemblies finishes, while the one who builds everything at once keeps losing his work. So complex systems, living or designed, tend to be hierarchies of nearly independent modules, and stable primitives combine into larger stable blocks."
+  },
+  {
+   "work": "On the Criteria To Be Used in Decomposing Systems into Modules",
+   "by": "David Parnas",
+   "year": 1972,
+   "url": "https://en.wikipedia.org/wiki/Information_hiding",
+   "inner": "module boundary = a design decision likely to change\ninterface: stable;  implementation: hidden\ndecompose by secrets, not by processing steps",
+   "says": "I agree with Simon that systems should be modular, and I add how to cut them. Each module should hide a design decision that is likely to change behind a stable interface, rather than follow the steps of a process. Good primitives are therefore chosen by what they hide, not only by what they do."
+  },
+  {
+   "work": "A Translation Approach to Portable Ontology Specifications",
+   "by": "Thomas Gruber",
+   "year": 1993,
+   "url": "https://en.wikipedia.org/wiki/Ontology_(information_science)",
+   "inner": "ontology = an explicit specification of a conceptualisation\n         = ⟨concepts, relations, axioms⟩ agreed for a domain",
+   "says": "Aristotle's categories were for all of being; I made ontology a working tool for software. In computing, an ontology is an explicit specification of a conceptualisation: the agreed concepts, relations and rules a system uses. It is the bridge between Aristotle's question and Parnas's modules, because the modules end up implementing the ontology."
+  }
+ ],
+ "ideas": "The three words meet in one question: what are the smallest building blocks, and how should they combine. Aristotle sought basic categories of being, Simon showed that stable systems are hierarchies of near-independent modules, Parnas said modules should hide what may change, and Gruber made an ontology the explicit list of a system's concepts and relations. Together they point to primitives that are few, stable and composable.",
+ "turn": "Aristotle, Simon, Parnas and Gruber turn to Divyansh: what would he choose as the primitives of his own world, and where would he cut it into modules?"
+}

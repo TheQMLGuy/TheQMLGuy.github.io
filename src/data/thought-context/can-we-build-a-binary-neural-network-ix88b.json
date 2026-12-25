@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "A logical calculus of the ideas immanent in nervous activity",
+   "by": "Warren McCulloch and Walter Pitts",
+   "year": 1943,
+   "url": null,
+   "inner": "y = 1  if (number of active excitatory inputs ≥ θ) and (no inhibitory input active)\ny = 0  otherwise",
+   "says": "My neurons were all-or-nothing and my wiring was fixed: a connection was there or it wasn't. With that alone I could compute any logical function. But only because I allowed a second kind of edge, an inhibitory one that vetoes firing. Edges that can only add would leave the network weaker."
+  },
+  {
+   "work": "BinaryConnect",
+   "by": "Matthieu Courbariaux, Yoshua Bengio, Jean-Pierre David",
+   "year": 2015,
+   "url": "https://arxiv.org/abs/1511.00363",
+   "inner": "w_b = sign(w_real) ∈ {−1, +1}\nforward pass uses w_b;  backward pass updates w_real",
+   "says": "I agree with McCulloch and Pitts that two values can be enough: my deep networks use only +1 and −1 at run time and lose little accuracy. My two values are signs, not present and absent, so my edges can still cancel each other. And I keep a hidden real-valued copy of each weight while training, because an on/off switch has no smooth slope to follow."
+  },
+  {
+   "work": "Weight Agnostic Neural Networks",
+   "by": "Adam Gaier and David Ha",
+   "year": 2019,
+   "url": "https://arxiv.org/abs/1906.04358",
+   "inner": "every edge: w = w_shared\nsearch over wiring G only\nscore(G) = average reward over w_shared ∈ {−2, −1, −0.5, 0.5, 1, 2}",
+   "says": "I go further toward the note than BinaryConnect: every edge carries one and the same weight, and I search only for which edges exist. I found wirings that balance a pole or drive a car whatever that shared value is, so the knowledge sits in the pattern of connections. My nodes may use different activation functions, which is how I get around the need to subtract that McCulloch and Pitts raised."
+  },
+  {
+   "work": "What's hidden in a randomly weighted neural network?",
+   "by": "Vivek Ramanujan, Mitchell Wortsman, Aniruddha Kembhavi, Ali Farhadi, Mohammad Rastegari",
+   "year": 2019,
+   "url": "https://arxiv.org/abs/1911.13299",
+   "inner": "W random and frozen;  learn a score s per edge\nmask m = keep top k% of s\ny = (W ⊙ m) · x",
+   "says": "I answer BinaryConnect's training problem a different way: I freeze random weights and learn only a mask of which edges to keep, using scores and a straight-through trick for the slope. A large enough random network hides a subnetwork that classifies images well. So yes, the note's network can be built, but notice my kept edges still carry random signed values, so subtraction survives."
+  }
+ ],
+ "ideas": "Networks where learning only decides whether each edge exists have been built several ways and they work, especially when there are many edges to choose from or the edges carry fixed random or shared values. The recurring catch is that pure present-or-absent edges can only add, so some way to subtract is needed: inhibitory edges, signs, or node functions that can flip. Training is harder because an on/off choice has no smooth slope, which is why these methods use scores or straight-through estimates.",
+ "turn": "McCulloch and Pitts, Courbariaux, Gaier and Ha, and Ramanujan turn to Divyansh: if a pure on/off edge can only add, where does he want his network's power to subtract to come from?"
+}

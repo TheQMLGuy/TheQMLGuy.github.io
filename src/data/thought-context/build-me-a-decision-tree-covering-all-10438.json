@@ -1,0 +1,37 @@
+{
+ "previous": [
+  {
+   "work": "Truth tables",
+   "by": "Emil Post and Ludwig Wittgenstein (independently)",
+   "year": 1921,
+   "url": "https://en.wikipedia.org/wiki/Truth_table",
+   "inner": "states = {0,1}⁴ = {dark?} × {home?} × {armed?} × {weekday?}\n|states| = 2 × 2 × 2 × 2 = 16",
+   "says": "I list every combination of yes-or-no inputs, one row each, and with four questions that is exactly the 16 states the student wants to walk. Writing my table first guarantees no state is skipped. A tree drawn by hand can quietly miss a branch; a table counted to 16 cannot."
+  },
+  {
+   "work": "The map method for synthesis of combinational logic circuits (Karnaugh map)",
+   "by": "Maurice Karnaugh",
+   "year": 1953,
+   "url": "https://en.wikipedia.org/wiki/Karnaugh_map",
+   "inner": "rows: dark,home = 00 01 11 10\ncols: armed,weekday = 00 01 11 10\ncell = action, or X for don't-care (cannot happen)",
+   "says": "Post and Wittgenstein, I fold your 16 rows into a 4 × 4 grid where neighbouring cells differ in only one answer, so patterns jump out. I also have a mark for states that cannot happen, the don't-care cell, which is precisely the student's idea of impossible states; marking them exposes the hidden constraints and also shrinks the final rules. A word of caution: check before calling a state impossible. The student's conflict case, someone home with the alarm armed, is common at night, so it needs a real action, not an X."
+  },
+  {
+   "work": "Decision tables",
+   "by": "Software engineering practice",
+   "url": "https://en.wikipedia.org/wiki/Decision_table",
+   "inner": "complete:   for every state s, |actions(s)| ≥ 1\nconsistent: for every state s, |actions(s)| ≤ 1",
+   "says": "Karnaugh, your grid finds patterns; I am the auditor that checks the rules before deployment. Every column of mine is one combination of conditions with its action, and I test two things: no state left without an action, and no state given two clashing actions. The student's panic alert versus recognising the homeowner is exactly a consistency failure, and my table puts it in plain sight."
+  },
+  {
+   "work": "Graph-based algorithms for Boolean function manipulation (binary decision diagrams)",
+   "by": "Randal E. Bryant",
+   "year": 1986,
+   "url": "https://en.wikipedia.org/wiki/Binary_decision_diagram",
+   "inner": "full tree: 16 leaves, 15 questions\nreduce: merge identical subtrees; drop any question whose two branches agree\nsize of result depends on the order the questions are asked",
+   "says": "I take the student's full tree and shrink it: identical sub-branches merge, and any question whose yes and no lead to the same place is removed. What survives shows which questions actually matter in each situation. The size of the result depends heavily on the order of questions, so asking whether someone is home before asking whether it is dark may give a much smaller, clearer system."
+  }
+ ],
+ "ideas": "Together the characters give a pipeline for the note's plan: enumerate all 16 states, mark the truly impossible ones as don't-cares, audit for missing and clashing actions, then compress the tree by merging identical branches. Each impossible state records a real constraint the system should state explicitly, while a state that only seems impossible, like being home with the alarm armed, often turns out to be a mode the design must handle.",
+ "turn": "Post and Wittgenstein, Karnaugh, the decision-table auditors and Bryant turn to Divyansh: what does he make of the states that cannot happen, and what do they say about his house?"
+}

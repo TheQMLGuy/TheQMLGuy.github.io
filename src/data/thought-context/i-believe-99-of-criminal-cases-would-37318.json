@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "Panopticon",
+   "by": "Jeremy Bentham",
+   "year": 1791,
+   "url": "https://en.wikipedia.org/wiki/Panopticon",
+   "inner": "P1: one watcher can see every cell; no prisoner knows when.\nP2: people behave as if watched whenever they might be.\n∴ total visibility controls behaviour cheaply",
+   "says": "I designed a prison where one hidden watcher could see every cell, arguing that the mere chance of being seen changes what people do. Your replay television carries my idea to its end: nothing ever goes unseen. I would add what my critics later stressed: such visibility shapes innocent lives as well as guilty ones."
+  },
+  {
+   "work": "Reconstruction of automobile destruction",
+   "by": "Elizabeth Loftus and John Palmer",
+   "year": 1974,
+   "url": "https://en.wikipedia.org/wiki/Misinformation_effect",
+   "inner": "verb in question → estimated speed:  smashed ≈ 40.5 mph,  hit ≈ 34 mph\none week later, recalled broken glass (there was none):  smashed 32%,  hit 14%",
+   "says": "Bentham talks of deterring crime; I want to talk about the courtroom afterwards. Changing a single word in a question changed how fast witnesses thought the cars were going, and even made them remember glass that was never there. So the student's motive is sound: memory rebuilds events, and judges badly need something more faithful."
+  },
+  {
+   "work": "The Transparent Society",
+   "by": "David Brin",
+   "year": 1998,
+   "url": "https://en.wikipedia.org/wiki/The_Transparent_Society",
+   "inner": "cameras everywhere: inevitable\nreal variable = who controls viewing\nsafe ⇔ citizens can watch the watchers",
+   "says": "Loftus, I agree a faithful record beats memory, and I think cameras everywhere are coming anyway. But the real question is who controls the viewing. In the student's machine, whoever writes the trigger that decides what counts as criminal holds enormous power over everyone recorded, so I would ask who watches that trigger."
+  },
+  {
+   "work": "Privacy by Design",
+   "by": "Ann Cavoukian",
+   "year": 2009,
+   "url": "https://en.wikipedia.org/wiki/Privacy_by_design",
+   "inner": "for frame in stream:\n    if not looks_criminal(frame): delete(frame)        # privacy by default\n    else: keep(heat_map(frame) + face)                # data minimisation",
+   "says": "Brin, the student has actually built some of my principles in: collect the least, delete by default, keep only a reduced form. I would still point out two things kindly. A face is personal biometric data, not a harmless leftover, and the on-the-spot judgement of what looks criminal is exactly where errors and bias would enter."
+  }
+ ],
+ "ideas": "Previous work supports the motive, since eyewitness memory is easily distorted, and supports the design instinct of keeping as little as possible. It also raises problems the idea must face: whoever decides in real time what is criminal gains power over everyone recorded, faces are sensitive data, and many crimes, such as fraud or abuse behind closed doors, are invisible to any camera, so 99% is unlikely. Seeing back to a moment that was never recorded is not possible with known physics, so any version depends on recording first.",
+ "turn": "Bentham, Loftus, Brin and Cavoukian turn to Divyansh: who should hold the switch that decides what counts as a crime?"
+}

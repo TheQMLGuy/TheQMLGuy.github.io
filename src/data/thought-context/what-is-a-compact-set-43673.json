@@ -1,0 +1,38 @@
+{
+  "previous": [
+    {
+      "work": "Bolzano–Weierstrass theorem",
+      "by": "Bernard Bolzano and Karl Weierstrass",
+      "year": 1817,
+      "url": "https://en.wikipedia.org/wiki/Bolzano%E2%80%93Weierstrass_theorem",
+      "inner": "(xₙ) bounded in ℝ ⇒ some subsequence converges\n0.1, 0.01, 0.001, … → 0,   0 ∉ (0, 1),   0 ∈ [0, 1]",
+      "says": "Every bounded sequence of real numbers has a subsequence that settles down to a limit. The real question is whether that limit stays inside your set. In the note's example the points 0.1, 0.01, 0.001 do settle, at 0, but 0 is missing from (0, 1), while [0, 1] keeps it waiting; that is compactness seen through sequences."
+    },
+    {
+      "work": "Heine–Borel theorem",
+      "by": "Eduard Heine and Émile Borel",
+      "year": 1895,
+      "url": "https://en.wikipedia.org/wiki/Heine%E2%80%93Borel_theorem",
+      "inner": "K ⊂ ℝⁿ: every open cover has a finite subcover ⇔ K closed and bounded\n(0, 1) = ∪ₙ (1/n, 1): no finitely many of these cover it",
+      "says": "Bolzano and Weierstrass speak of sequences; I speak of covers. In ordinary n-dimensional space, a set has the finite-subcover property exactly when it is closed and bounded. So the note's intuition and its formal definition agree, but only because of me, and only in finite dimensions."
+    },
+    {
+      "work": "Sur quelques points du calcul fonctionnel",
+      "by": "Maurice Fréchet",
+      "year": 1906,
+      "url": "https://en.wikipedia.org/wiki/Compact_space",
+      "inner": "compact: every sequence has a subsequence converging inside the set\n(in metric spaces, later shown ⇔ complete and totally bounded)",
+      "says": "Heine and Borel live in ordinary space; I carried the idea into spaces of functions and gave it the name compact. Once you leave ordinary space, closed and bounded stops being the right test; the work I began led to the right one, complete and totally bounded, meaning that for any size you can cover the set with finitely many balls of that size. That is the finite essence the note senses."
+    },
+    {
+      "work": "Riesz's lemma",
+      "by": "Frigyes Riesz",
+      "year": 1918,
+      "url": "https://en.wikipedia.org/wiki/Riesz%27s_lemma",
+      "inner": "dim = ∞: ∃ unit vectors e₁, e₂, … with ‖eᵢ − eⱼ‖ ≥ ½ for all i ≠ j\n⇒ no convergent subsequence ⇒ closed unit ball not compact",
+      "says": "Fréchet asks how to recognise compact sets among functions; I show why closed and bounded fails there. In any infinite-dimensional normed space you can pick infinitely many unit vectors all far apart from one another, so no subsequence can settle and the closed unit ball is never compact. That is the exact reason behind the note's last sentence: infinite dimensions always leave room to escape sideways."
+    }
+  ],
+  "ideas": "The note's picture matches the standard story. In ordinary space, compact means closed and bounded (Heine–Borel), which fits the intuition that nothing escapes or leaks, and the finite-subcover definition is the one that generalises; in general metric spaces the right test becomes complete and totally bounded. The (0, 1) example is the textbook counterexample, and Riesz's lemma explains the infinite-dimensional failure: there is always room for infinitely many points that stay far apart.",
+  "turn": "Bolzano and Weierstrass, Heine and Borel, Fréchet and Riesz turn to Divyansh: if compactness is a finite essence, what is the finite thing hiding inside [0, 1]?"
+}

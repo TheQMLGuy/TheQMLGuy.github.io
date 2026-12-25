@@ -1,0 +1,37 @@
+{
+ "previous": [
+  {
+   "work": "Dense-Captioning Events in Videos",
+   "by": "Ranjay Krishna et al.",
+   "year": 2017,
+   "url": "https://arxiv.org/abs/1705.00754",
+   "inner": "video  →  { (t_start, t_end, sentence) }ₖ\nevents may overlap in time",
+   "says": "We made the first half of the note into a research task. Our model finds many events in a video and describes each one in a sentence, with its start and end time, even when events overlap. That is describing actions as they happen, in words that can later be searched."
+  },
+  {
+   "work": "Real-world Anomaly Detection in Surveillance Videos",
+   "by": "Waqas Sultani, Chen Chen, Mubarak Shah",
+   "year": 2018,
+   "url": "https://arxiv.org/abs/1801.04264",
+   "inner": "bag = video split into segments;  label only per video\nmax_{i ∈ abnormal bag} f(vᵢ)  >  max_{j ∈ normal bag} f(vⱼ)   (ranking loss)",
+   "says": "Krishna's team describes everything; we only flag the strange. Given just a label saying whether a whole video contains something abnormal, our model learned to score which moments hold fights, accidents or theft. That is the note's tagging half, and we warn that false alarms are a real problem an owner will feel."
+  },
+  {
+   "work": "CLIP4Clip: An Empirical Study of CLIP for End to End Video Clip Retrieval",
+   "by": "Huaishao Luo et al.",
+   "year": 2021,
+   "url": "https://arxiv.org/abs/2104.08860",
+   "inner": "score(q, clip) = cos( E_text(q), mean_t E_image(frame_t) )\nresult = argmax over clips",
+   "says": "Krishna's team writes a caption for every moment, but I show search can work even without one. Building on CLIP, which places images and text in the same space, I match a typed description straight against the frames of each clip. So finding a moment by saying what happened is already practical, with captions or without."
+  },
+  {
+   "work": "Artificial Intelligence Act",
+   "by": "European Union",
+   "year": 2024,
+   "url": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+   "says": "All three of you build capability; I speak for the people being watched. I sharply restrict real-time remote biometric identification in public spaces and treat many surveillance uses as high risk. A home camera for its owner is a different case, but describing and indexing people's actions still brings duties about consent, storage and who else is on camera."
+  }
+ ],
+ "ideas": "Each part of the idea already exists in research: describing events in video, flagging unusual moments, and searching footage by text. Running them together live is mainly an engineering problem of speed, cost and false alarms. Privacy, consent and how long descriptions are kept are the other half of the design, especially when the camera sees people other than the owner.",
+ "turn": "Krishna, Sultani, Luo and the lawmakers of the EU turn to Divyansh: how does he want his watcher to balance seeing everything with the people it sees?"
+}

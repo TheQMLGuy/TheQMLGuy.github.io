@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "Tradition and the Individual Talent",
+   "by": "T. S. Eliot",
+   "year": 1919,
+   "url": "https://en.wikipedia.org/wiki/Tradition_and_the_Individual_Talent",
+   "inner": "order(tradition + new work) ≠ order(tradition)\nnew work is read against the old; the old is reread through the new",
+   "says": "I argued that no artist has meaning alone: a new work is read against everything before it, and it also slightly changes how the earlier works are seen. So making something similar to what exists is not repetition. It is how a tradition keeps living and rearranging itself."
+  },
+  {
+   "work": "Singletons and Multiples in Scientific Discovery",
+   "by": "Robert K. Merton",
+   "year": 1961,
+   "url": "https://en.wikipedia.org/wiki/Multiple_discovery",
+   "inner": "prerequisites of discovery d exist  ⇒  P(several people find d independently) high\nexamples: calculus (Newton, Leibniz), natural selection (Darwin, Wallace)",
+   "says": "Eliot, you speak of art; I found the same in science. Many discoveries were made independently by several people at about the same time, such as calculus and natural selection. Doing what someone else has done is the normal pattern, not a failure, and the repeats often add confirmation and new angles."
+  },
+  {
+   "work": "The Anxiety of Influence",
+   "by": "Harold Bloom",
+   "year": 1973,
+   "url": "https://en.wikipedia.org/wiki/The_Anxiety_of_Influence",
+   "inner": "strong poet vs precursor:\nclinamen (swerve) → tessera (completion) → kenosis (emptying)\n→ daemonization → askesis → apophrades (return of the dead)",
+   "says": "Merton, your repeats are calm; mine are a struggle. Poets create by wrestling with the giants before them, swerving from them and misreading them on purpose to clear room for their own voice. On my view, the existence of great earlier work is not a reason to stop. It is the very pressure that drives new work."
+  },
+  {
+   "work": "Self-determination theory",
+   "by": "Edward Deci, Richard Ryan",
+   "year": 1985,
+   "url": "https://en.wikipedia.org/wiki/Self-determination_theory",
+   "inner": "intrinsic motivation  ⇐  autonomy ∧ competence ∧ relatedness",
+   "says": "Bloom, you explain why great artists push; we explain why everyone does. People act from inner needs for autonomy, competence and relatedness, and making something yourself feeds all three in a way that owning someone else's version cannot. So even when a similar thing exists, creating it again still answers a need."
+  }
+ ],
+ "ideas": "The conversation gives several reasons that work together: new work gains meaning by answering old work, independent repeats are common and useful in science, earlier masterpieces push creators to find their own voice, and making something meets personal needs that existing work cannot. Prior work is less a stop sign than a starting line.",
+ "turn": "Eliot, Merton, Bloom, Deci and Ryan turn to Divyansh: why does he keep creating things when something similar already exists, and which of their reasons sounds most like his own?"
+}

@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "A Logical Calculus of the Ideas Immanent in Nervous Activity",
+   "by": "Warren McCulloch and Walter Pitts",
+   "year": 1943,
+   "url": "https://en.wikipedia.org/wiki/Artificial_neuron",
+   "inner": "y = 1 if Σ wᵢ·xᵢ ≥ θ else 0\nAND: w = (1, 1), θ = 2     OR: w = (1, 1), θ = 1",
+   "says": "Neural networks began as a borrowing. We took the neuron from physiology and treated it as a logic unit that fires when enough inputs are on, and showed that networks of such units can compute logical statements. So the note is in good company: the field itself was born from joining two subjects."
+  },
+  {
+   "work": "Neural networks and physical systems with emergent collective computational abilities",
+   "by": "John Hopfield",
+   "year": 1982,
+   "url": "https://doi.org/10.1073/pnas.79.8.2554",
+   "inner": "E = −½·Σᵢⱼ wᵢⱼ·sᵢ·sⱼ\nsᵢ ← sign(Σⱼ wᵢⱼ·sⱼ)  ⇒  E never rises\nmemories = valleys of E",
+   "says": "McCulloch and Pitts borrowed from biology; I borrowed from the physics of magnetic materials. I gave the network an energy that never rises as it updates, so stored memories sit at the bottoms of valleys and a partial cue rolls down to the whole memory. It was a physics idea that produced a working model, not just a metaphor."
+  },
+  {
+   "work": "Structure-mapping: A theoretical framework for analogy",
+   "by": "Dedre Gentner",
+   "year": 1983,
+   "url": "https://en.wikipedia.org/wiki/Structure-mapping_theory",
+   "inner": "base → target\nkeep relations: revolves-around(planet, sun), attracts(sun, planet)\ndrop attributes: hot(sun), yellow(sun)\n⇒ atom ≈ solar system",
+   "says": "McCulloch, Pitts and Hopfield show that borrowing works; I explain when it does. A good analogy carries over a system of relations, not surface features: the atom is like the solar system because of what revolves around what, not because anything is hot or yellow. So the note's how is: look for fields whose relationships, such as flows, constraints and feedback, match those inside a network."
+  },
+  {
+   "work": "Deep Unsupervised Learning using Nonequilibrium Thermodynamics",
+   "by": "Jascha Sohl-Dickstein et al.",
+   "year": 2015,
+   "url": "https://arxiv.org/abs/1503.03585",
+   "inner": "forward:  x₀ → x₁ → … → x_T   (add a little noise each step)\nlearn reverse:  p(x_{t−1} | x_t)\ngenerate:  noise → … → x₀",
+   "says": "Gentner's rule fits my story. We took the idea of slowly destroying structure by diffusion from nonequilibrium thermodynamics and learned to run the process backwards, turning noise into data. That became the basis of diffusion models, so borrowing from other fields still produces major advances."
+  }
+ ],
+ "ideas": "Neural networks have repeatedly gained from other fields: neuroscience and logic at the start, statistical physics for memory and energy-based models, thermodynamics for diffusion models, with evolution, economics and control theory also lending ideas. Research on analogy suggests the useful borrowings share deep structure, the same pattern of relationships, rather than surface resemblance. A practical approach is to find a field whose core equations or constraints match a problem in learning, then test whether its tools actually improve a model.",
+ "turn": "McCulloch and Pitts, Hopfield, Gentner and Sohl-Dickstein's team turn to Divyansh: which field does he think shares the deepest structure with a neural network that nobody has borrowed from yet?"
+}

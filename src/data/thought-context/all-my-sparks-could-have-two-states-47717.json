@@ -1,0 +1,38 @@
+{
+  "previous": [
+    {
+      "work": "Memory: A Contribution to Experimental Psychology (the forgetting curve)",
+      "by": "Hermann Ebbinghaus",
+      "year": 1885,
+      "url": "https://en.wikipedia.org/wiki/Forgetting_curve",
+      "inner": "retention R(t) ≈ e^(−t/S)   (a common modern fit)\nreview at time t ⇒ R back near 1, and S grows",
+      "says": "I memorised nonsense syllables and timed how fast they faded. Memory falls quickly at first and then more slowly, and a review just as it slips restores it and makes the next fall slower. That is why an archived spark returning after a week is worth anything: the return catches the idea before it is gone."
+    },
+    {
+      "work": "The Leitner system (So lernt man lernen)",
+      "by": "Sebastian Leitner",
+      "year": 1972,
+      "url": "https://en.wikipedia.org/wiki/Leitner_system",
+      "inner": "box 1: every day, box 2: every 2 days, box 3: every 4 days, …\nknown → next box;  missed → back to box 1",
+      "says": "Ebbinghaus, I turned your curve into cardboard boxes. A card I know moves to a box I open less often; a card I miss goes back to the first box. A fixed one-week return is my system with a single box, and my advice is to let the gap grow each time a spark is archived again: a week, then two, then a month."
+    },
+    {
+      "work": "Getting Things Done (the tickler file)",
+      "by": "David Allen",
+      "year": 2001,
+      "url": "https://en.wikipedia.org/wiki/Getting_Things_Done",
+      "inner": "43 folders = 31 days + 12 months\ndrop(item, date) → item reappears on that date",
+      "says": "Leitner speaks of memory; I care about attention. My tickler file is 43 folders, one per day of the month and one per month, where you drop anything you want to see again on a chosen date. Archiving a spark is exactly my move: setting it aside on purpose so it comes back, which frees the mind from holding it now."
+    },
+    {
+      "work": "Anki (daily review limits)",
+      "by": "Damien Elmes",
+      "year": 2006,
+      "url": "https://en.wikipedia.org/wiki/Anki_(software)",
+      "inner": "due = archived_on + 7 days\nshow(due[:10]);  due[10:] → wait for tomorrow",
+      "says": "I put Leitner's growing gaps and Allen's dates into software, and I already have the piece the note invented on its own: a daily limit. You set how many new cards and reviews may appear each day, and whatever goes over waits for a later day. Eleven sparks returning under a cap of ten is my everyday case: ten today, one tomorrow."
+    }
+  ],
+  "ideas": "The design matches well-tested practice: a tickler file for resurfacing items on a date, and daily caps from spaced-repetition apps to stop a flood. Memory research adds one refinement: returns work best when the gap grows each time an item comes back and is set aside again, instead of always being one week. A daily cap with overflow to the next day is standard and keeps the queue predictable.",
+  "turn": "Ebbinghaus, Leitner, Allen and Anki turn to Divyansh: should a spark that keeps getting archived wait longer each time, or always just a week?"
+}

@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "Goodhart's law",
+   "by": "Charles Goodhart",
+   "year": 1975,
+   "url": "https://en.wikipedia.org/wiki/Goodhart%27s_law",
+   "inner": "pick measure M as a stand-in for goal G\npush hard on M  ⇒  the link between M and G breaks",
+   "says": "I speak first because I am the note's worry. Once a measure becomes a target, it stops being a good measure. A fixed set of tests will be beaten by code that passes every one and is still unreadable or solves the wrong problem."
+  },
+  {
+   "work": "Introspective sorting and selection algorithms (introsort)",
+   "by": "David Musser",
+   "year": 1997,
+   "url": "https://en.wikipedia.org/wiki/Introsort",
+   "inner": "introsort(A, depth = 2·⌊log₂ n⌋):\n    if depth == 0: heapsort(A)\n    else: partition(A); recurse on each side with depth − 1",
+   "says": "Let me show the note's exchange happening in real history. Quicksort's worst case is real; my reply was to watch how deep the recursion goes and switch to heapsort when it gets too deep, keeping quicksort's speed while capping the damage at n·log n. That is the standard defence in libraries, more than Timsort, which shines on data that is already partly sorted."
+  },
+  {
+   "work": "A killer adversary for quicksort",
+   "by": "M. Douglas McIlroy",
+   "year": 1999,
+   "url": null,
+   "inner": "values start undecided;  on compare(x, y) the adversary fixes them as late as possible\n⇒  nearly any quicksort is forced into about n² comparisons",
+   "says": "And I am the challenger's move. I build the bad input on the fly while your sort is running, deciding each value only when it is compared, and I drive almost any quicksort to its slowest case. Musser's depth cap is the kind of defence that survives me. So a debate in code already happened in sorting, and the code got sturdier from it."
+  },
+  {
+   "work": "AI safety via debate",
+   "by": "Geoffrey Irving, Paul Christiano, Dario Amodei",
+   "year": 2018,
+   "url": "https://arxiv.org/abs/1805.00899",
+   "inner": "agents A and B argue in turns;  judge J picks a winner\nbet: pointing out a flaw is easier than checking a whole argument",
+   "says": "I give the note a formal frame: two agents argue and a judge decides, on the bet that spotting a flaw is easier than producing or checking a full proof. The note swaps my judge for compilers and tests, which removes rhetoric. But in my setup the judge is what everything hangs on, and Goodhart is right that a fixed judge gets gamed, so a code debate is only as good as its tests and whoever can add new ones."
+  }
+ ],
+ "ideas": "The attack-and-defend loop in the note has a real history in algorithms, where adversarial inputs led to sturdier hybrid sorts, and AI debate research gives it a formal frame. The persistent weakness is the judge: automated tests reward whatever they measure. A debate in code therefore still needs a way to judge intent, readability and fit to the real problem, for instance by letting the challenger add new tests and keeping a human or a rubric for what tests cannot capture.",
+ "turn": "Goodhart, Musser, McIlroy and the debate researchers turn to Divyansh: if every judge made of tests can be gamed, who or what does he want sitting in the judge's chair?"
+}

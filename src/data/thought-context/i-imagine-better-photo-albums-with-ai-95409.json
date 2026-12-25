@@ -1,0 +1,36 @@
+{
+ "previous": [
+  {
+   "work": "As We May Think",
+   "by": "Vannevar Bush",
+   "year": 1945,
+   "url": "https://en.wikipedia.org/wiki/As_We_May_Think",
+   "inner": "record = (photo, owner's note)\ntrail = record₁ → record₂ → record₃ …",
+   "says": "I imagined the memex, a desk that stores a person's records with their own notes attached and trails linking one record to the next. My point was that the owner's commentary should travel with the material. A photo carrying its own recorded backstory is a small, personal version of my desk."
+  },
+  {
+   "work": "The life review",
+   "by": "Robert N. Butler",
+   "year": 1963,
+   "url": "https://en.wikipedia.org/wiki/Reminiscence_therapy",
+   "inner": "P1: recalling and retelling one's past is a normal process, strongest later in life.\nP2: done well, it helps a person make sense of their life.\n∴ prompts that invite the telling, like photographs, have real value.",
+   "says": "Bush, your desk stores notes; I care about why people want to make them. Recalling and retelling one's past is normal and valuable, and the reminiscence work built on my idea often uses photographs to prompt recorded stories. That supports the student's instinct that the narration matters as much as the picture."
+  },
+  {
+   "work": "Audiophotography: Bringing Photos to Life with Sounds",
+   "by": "David M. Frohlich",
+   "year": 2004,
+   "inner": "audiophoto = image + sound clip (spoken story, ambient sound or music)",
+   "says": "Butler, I tested something very close to the student's backstory button. I studied photos paired with recorded sound, including spoken stories about the picture, and people valued the recordings for bringing back the context and feeling behind the image. The voice, it turns out, carries what the picture cannot."
+  },
+  {
+   "work": "MyLifeBits (and the book Total Recall)",
+   "by": "Gordon Bell and Jim Gemmell",
+   "url": "https://en.wikipedia.org/wiki/MyLifeBits",
+   "inner": "cost(capture) → nearly 0\ncost(finding and making meaning) → dominant",
+   "says": "Frohlich, I went to the extreme and stored a whole life: photos, recordings, documents, all annotated. Capture turned out to be easy; finding things and turning the archive into something worth revisiting was the hard part. That is exactly the gap the student hands to AI, turning a parent's recorded feelings into a film, so his design puts the machine where the real difficulty lies."
+  }
+ ],
+ "ideas": "The characters back both halves of the note. Research on narrated photos and reminiscence shows the owner's story is what makes a picture meaningful years later, and lifelogging shows the bottleneck in big personal archives is turning them into something worth revisiting. Keeping human narration at the core and using AI for the second step matches where earlier projects found both the value and the difficulty.",
+ "turn": "Bush, Butler, Frohlich and Bell and Gemmell turn to Divyansh: in his album, who should have the last word, the voice on the recording or the film the machine makes from it?"
+}

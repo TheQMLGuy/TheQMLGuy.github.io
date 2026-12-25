@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "Vandermonde matrix",
+   "by": "Alexandre-Théophile Vandermonde",
+   "year": null,
+   "url": "https://en.wikipedia.org/wiki/Vandermonde_matrix",
+   "inner": "F_ij = x_i^j,  j = 0, 1, …, n−1\ndet F = Π_{i<k} (x_k − x_i)  ≠ 0  ⇔  all points distinct",
+   "says": "With powers of x as the functions, the note's matrix is me. I am invertible whenever the sample points are distinct, since my determinant is the product of all their gaps. But as the degree grows I become badly conditioned: high powers look almost alike on a handful of points."
+  },
+  {
+   "work": "Method of least squares (design matrix)",
+   "by": "Adrien-Marie Legendre and Carl Friedrich Gauss",
+   "year": 1805,
+   "url": "https://en.wikipedia.org/wiki/Design_matrix",
+   "inner": "minimise ‖F·c − y‖²\n⇒  (FᵀF) · c = Fᵀ · y",
+   "says": "I'd call Vandermonde a special case of my design matrix: rows are sample points, columns are functions. Fitting a combination of the functions to data means solving with FᵀF, the function-by-function matrix the note mentions. When Vandermonde's columns nearly coincide, FᵀF is nearly singular and my fit starts to wobble."
+  },
+  {
+   "work": "Singular value decomposition and the Eckart–Young theorem",
+   "by": "Carl Eckart and Gale Young",
+   "year": 1936,
+   "url": "https://en.wikipedia.org/wiki/Singular_value_decomposition",
+   "inner": "F = U · Σ · Vᵀ\nFFᵀ = U Σ² Uᵀ,   FᵀF = V Σ² Vᵀ\nbest rank-k summary: F_k = Σ_{i≤k} σᵢ · uᵢ · vᵢᵀ",
+   "says": "A gentle correction first: F is usually not square, so it has no eigenvalues; it has singular values. The note's key observation is exactly right, though: FFᵀ and FᵀF share their non-zero eigenvalues, the squared singular values. My U holds patterns across sample points, my V patterns across functions, paired and ranked by strength, and the tiny σ are the very combinations Legendre and Vandermonde struggle with: functions that look identical on these points."
+  },
+  {
+   "work": "Kernel principal component analysis",
+   "by": "Bernhard Schölkopf, Alexander Smola, Klaus-Robert Müller",
+   "year": 1998,
+   "url": "https://en.wikipedia.org/wiki/Kernel_principal_component_analysis",
+   "inner": "K = FFᵀ,   K_ik = Σ_j f_j(x_i) · f_j(x_k) = k(x_i, x_k)\nkernel PCA: eigenvectors of the centred K",
+   "says": "I take the point-by-point side of Eckart and Young's pair. FFᵀ is the Gram matrix of a kernel, and I compute its eigenvectors without ever writing the functions down. Mercer's theorem of 1909 runs the other way, writing a kernel as a sum over eigenfunctions, so the two sides of F are dual descriptions of one structure, just as the note suspected."
+  }
+ ],
+ "ideas": "The note's matrix is well studied: it is the design matrix of regression and the feature matrix of kernel methods. The right tool is the singular value decomposition, which pairs patterns across sample points with patterns across functions and ranks them by strength. Large singular values show directions the samples can tell apart; tiny ones show combinations of functions that look identical on those points, the source of ill-conditioning in polynomial fitting.",
+ "turn": "Vandermonde, Legendre and Gauss, Eckart and Young, and Schölkopf turn to Divyansh: when the points side and the functions side tell the same story in two languages, which one does he want to read his questions in?"
+}

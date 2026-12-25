@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "A Mathematical Theory of Communication",
+   "by": "Claude Shannon",
+   "year": 1948,
+   "url": "https://en.wikipedia.org/wiki/A_Mathematical_Theory_of_Communication",
+   "inner": "H(X) = − Σ p(x)·log₂ p(x)\nlossless code:  average length ≥ H(X)",
+   "says": "No exact description can, on average, be shorter than the information it carries. So the explainer's account of the missing 80% must contain at least that many bits, however clever its words. In my terms the student's test is a lossless compression problem between two machines."
+  },
+  {
+   "work": "Three approaches to the quantitative definition of information",
+   "by": "Andrey Kolmogorov",
+   "year": 1965,
+   "url": "https://en.wikipedia.org/wiki/Kolmogorov_complexity",
+   "inner": "K_U(x) = min { |d| : U(d) = x }\nhere U = the rebuilding AI,  d = the explanation",
+   "says": "Shannon speaks of averages over many messages; I speak of one object. The information in a single thing is the length of its shortest exact description for a fixed decoder. In the student's test the rebuilding AI is the decoder, so the test asks how close one model can come to my shortest description, as judged by another."
+  },
+  {
+   "work": "Hutter Prize",
+   "by": "Marcus Hutter",
+   "year": 2006,
+   "url": "https://en.wikipedia.org/wiki/Hutter_Prize",
+   "inner": "score = size(compressor + compressed Wikipedia slice)\nsmaller ⇒ better model ⇒ (argued) better understanding",
+   "says": "Kolmogorov's quantity cannot be computed exactly, so I turned it into a contest: compress a fixed slice of Wikipedia losslessly, and the smaller the result, the better. The idea behind it is the student's: exact reconstruction as a measure of understanding. His twist, keeping 20% of the source and making a second model do the rebuilding, is new packaging for the same test."
+  },
+  {
+   "work": "Multi-agent cooperation and the emergence of (natural) language",
+   "by": "Angeliki Lazaridou, Alexander Peysakhovich and Marco Baroni",
+   "year": 2016,
+   "url": "https://arxiv.org/abs/1612.07182",
+   "inner": "sender sees target → sends symbol s;  receiver sees images + s → picks one\nreward if correct  ⇒  a private code emerges\n+ grounding in human labels  ⇒  code drifts toward human words",
+   "says": "Hutter's contest has one program; the student has two that must cooperate, and we watched what happens then. Our agents, playing a describe-and-pick game, invented their own signals, and keeping those signals close to human language took extra pressure. So his guess about a private lossless language is likely right, and the third translator is a real, studied need; the known danger is a code that wins by smuggling raw data instead of explaining."
+  }
+ ],
+ "ideas": "The recreatability test is a compression and communication problem in disguise: Shannon and Kolmogorov set the floor on how short an exact description can be, and the Hutter Prize already treats exact reconstruction as a stand-in for understanding. Emergent-communication research suggests two models will drift into an efficient private code, so a translator or a penalty for leaving human language would be needed, and the test must guard against codes that hide raw data rather than explain it.",
+ "turn": "Shannon, Kolmogorov, Hutter and the emergent-language researchers turn to Divyansh: how would his test tell a true explanation from a cleverly hidden copy?"
+}

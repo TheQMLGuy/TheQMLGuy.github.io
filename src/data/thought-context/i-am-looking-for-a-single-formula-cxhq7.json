@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "Triangle inequality (Elements, Book I, Proposition 20)",
+   "by": "Euclid",
+   "year": null,
+   "url": "https://en.wikipedia.org/wiki/Triangle_inequality",
+   "inner": "a < b + c,  b < a + c,  c < a + b\n⇔  (b + c − a) > 0,  (a + c − b) > 0,  (a + b − c) > 0",
+   "says": "Three lengths make a triangle exactly when each is shorter than the other two together. The note's product is positive when all three of my brackets are positive. You might worry that two negative brackets also give a positive product, but for positive lengths that cannot happen: adding two of them would make a side negative. So the note's test is sound."
+  },
+  {
+   "work": "Law of cosines",
+   "by": "Euclid (Book II), later al-Kashi",
+   "year": null,
+   "url": "https://en.wikipedia.org/wiki/Law_of_cosines",
+   "inner": "c² = a² + b² − 2ab · cos C\nc = longest side:  a² + b² − c²  > 0 acute,  = 0 right,  < 0 obtuse\n3, 4, 5:  9 + 16 − 25 = 0  ⇒  right",
+   "says": "I take over the angle question from my own earlier book. Sort the sides so c is the longest, and the sign of a² + b² − c² tells you right, acute or obtuse. The note picked the right expression, with one care: on anything but the longest side it always comes out positive and says nothing."
+  },
+  {
+   "work": "Heron's formula",
+   "by": "Heron of Alexandria",
+   "year": null,
+   "url": "https://en.wikipedia.org/wiki/Heron%27s_formula",
+   "inner": "s = (a + b + c)/2\nArea² = s(s−a)(s−b)(s−c) = (a+b+c)(b+c−a)(a+c−b)(a+b−c) / 16\n3, 4, 5:  12 · 4 · 2 · 6 / 16 = 36  ⇒  Area = 6",
+   "says": "Euclid, your test is hiding inside my area formula. The note's product, times the perimeter and divided by 16, is the area squared. Positive means a real triangle, zero means the three points lie flat on one line. So the note's lead is not just a test; it is the area."
+  },
+  {
+   "work": "The Art of Software Testing (triangle classification problem)",
+   "by": "Glenford Myers",
+   "year": 1979,
+   "url": null,
+   "inner": "if not triangle(a, b, c): return invalid\nif a == b == c: return equilateral\nif a == b or b == c or a == c: return isosceles\nreturn scalene",
+   "says": "I used exactly this problem to show how many cases people forget to test. The categories overlap: an equilateral is a special isosceles, and a right triangle can also be isosceles, as Euclid's angle test sits on top of my side test. So one number cannot carry every answer without being decoded again; the honest output is a small set of flags. The note's mean deviation over the mean measures distance from equilateral, but it cannot tell isosceles from scalene."
+  }
+ ],
+ "ideas": "Each question has a clean algebraic test: Heron's product for existence, (a−b)(b−c)(c−a) being zero for at least two equal sides, the relative spread of the sides being zero only for equilateral, and the law of cosines on the longest side for the angle type. Because these properties overlap, one real number cannot report all of them without being decoded again, so the standard answer is a small tuple of tests. The note's relative mean deviation is a good measure of how far a triangle is from equilateral, but it does not separate isosceles from scalene.",
+ "turn": "Euclid, Heron and Myers turn to Divyansh: now that each question has its own vanishing expression, does he still want one formula, or a small set of answers read together?"
+}

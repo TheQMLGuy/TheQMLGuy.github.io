@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "On the Electrodynamics of Moving Bodies (special relativity)",
+   "by": "Albert Einstein",
+   "year": 1905,
+   "url": "https://en.wikipedia.org/wiki/Special_relativity",
+   "inner": "γ = 1/√(1 − v²/c²)\nΔt' = γ·Δt,   L' = L/γ\nlaws: same form in every inertial frame",
+   "says": "In my theory the observer matters a great deal: lengths, durations and even which events are simultaneous depend on how the observer moves. But my observer is a frame of reference, a set of rulers and clocks, not a mind. And I built the laws so that every observer agrees on the physics itself."
+  },
+  {
+   "work": "Mathematical Foundations of Quantum Mechanics",
+   "by": "John von Neumann",
+   "year": 1932,
+   "url": "https://en.wikipedia.org/wiki/Mathematical_Foundations_of_Quantum_Mechanics",
+   "inner": "|ψ⟩ = Σ cᵢ|i⟩  —measure→  |i⟩ with probability |cᵢ|²\nsystem | apparatus | eye | brain …  (cut anywhere: same predictions)",
+   "says": "Einstein's observer only reads clocks; mine changes the state. I made measurement a formal step of quantum theory, a jump unlike the smooth evolution in between, and showed that the line between what is measured and who measures can be moved along the chain without changing any prediction. That is where the note's question became sharp: where does the observer begin?"
+  },
+  {
+   "work": "Relational Quantum Mechanics",
+   "by": "Carlo Rovelli",
+   "year": 1996,
+   "url": "https://arxiv.org/abs/quant-ph/9609002",
+   "inner": "value(q of S) is defined relative to O, not absolutely\nO = any physical system that interacts with S",
+   "says": "Von Neumann leaves us asking where the cut goes; I say there is no special place. A system's properties exist only relative to another system it interacts with, and any physical system can play observer. That strongly backs the note's active actor, but without giving minds any special role."
+  },
+  {
+   "work": "Decoherence, einselection, and the quantum origins of the classical",
+   "by": "Wojciech Zurek",
+   "year": 2003,
+   "url": "https://arxiv.org/abs/quant-ph/0105127",
+   "inner": "ρ = Σᵢⱼ cᵢcⱼ*|i⟩⟨j|  —environment→  Σᵢ |cᵢ|²|i⟩⟨i|\n(off-diagonal terms decay)",
+   "says": "Rovelli makes every interaction an observation; I add a counterweight. Much of what looks like the observer's influence is ordinary contact with the environment, which quickly washes out quantum interference and leaves a classical-looking world, with no conscious observer needed. So the note should ask which role the observer plays, not assume a mind is doing the work."
+  }
+ ],
+ "ideas": "The observer is already central in modern physics: in relativity as the reference frame, in quantum theory as the act of measurement. Physicists disagree about how much weight it carries; some interpretations treat every interaction as an observation, while decoherence explains many observer effects as plain contact with the environment. In most physics an observer means any system that interacts and records, not necessarily a mind, so the open question is which role it plays rather than whether it matters.",
+ "turn": "Einstein, von Neumann, Rovelli and Zurek turn to Divyansh: in his picture, is the observer a frame, a measuring act, any interacting system, or something more?"
+}

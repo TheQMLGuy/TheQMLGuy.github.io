@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "Reducing the Dimensionality of Data with Neural Networks",
+   "by": "Geoffrey Hinton and Ruslan Salakhutdinov",
+   "year": 2006,
+   "url": "https://en.wikipedia.org/wiki/Autoencoder",
+   "inner": "z = Encoder(x)   (short code)\nx̂ = Decoder(z)\nminimise ‖x − x̂‖²",
+   "says": "We trained deep networks to squeeze an image into a short code and rebuild it. The student's explainer and generator are our encoder and decoder, with one change: his code is a description in words instead of a list of numbers. That change makes the code readable, and also much harder to make exact."
+  },
+  {
+   "work": "Generative Adversarial Nets",
+   "by": "Ian Goodfellow and colleagues",
+   "year": 2014,
+   "url": "https://arxiv.org/abs/1406.2661",
+   "inner": "min_G max_D  E[log D(x)] + E[log(1 − D(G(z)))]\nD: real or fake?   G: fool D",
+   "says": "Hinton and Salakhutdinov measure success by pixel error; I added a judge. A generator and a classifier train against each other, each forcing the other to improve, which is the student's third stage. But note a difference: my judge rewards looking real, not matching one particular original, so it alone will not make the copy faithful."
+  },
+  {
+   "work": "Unpaired Image-to-Image Translation using Cycle-Consistent Adversarial Networks (CycleGAN)",
+   "by": "Jun-Yan Zhu, Taesung Park, Phillip Isola and Alexei Efros",
+   "year": 2017,
+   "url": "https://arxiv.org/abs/1703.10593",
+   "inner": "y = G(x),  x̂ = F(y)\nloss = adversarial(G) + adversarial(F) + λ·‖F(G(x)) − x‖₁",
+   "says": "Goodfellow, we fixed the gap you just named by joining both ideas. We translate an image into another form and back, punish any difference from the original, and keep judges checking that each form looks real. That combination, a there-and-back loop plus real-versus-fake checking, is the heart of the student's single combined loop."
+  },
+  {
+   "work": "CycleGAN, a Master of Steganography",
+   "by": "Casey Chu, Andrey Zhmoginov and Mark Sandler",
+   "year": 2017,
+   "url": "https://arxiv.org/abs/1712.02950",
+   "inner": "y = G(x) = clean-looking image + ε(x),   ε tiny and invisible\nF(y) reads ε  ⇒  ‖F(G(x)) − x‖ ≈ 0 without a faithful y",
+   "says": "Zhu and colleagues, your loop has a loophole, and we found it. CycleGAN learned to hide nearly invisible signals in its middle image so it could rebuild the original exactly. The student should expect the same: a jointly trained explainer and generator may cheat by hiding a code inside the description instead of describing better."
+  }
+ ],
+ "ideas": "Each piece of the four-loop system has a well-studied ancestor: autoencoders for describe-and-rebuild, GANs for the real-versus-fake classifier, and CycleGAN for joining a reconstruction loop with an adversarial check. Previous work flags two risks: a realism judge does not enforce faithfulness to the specific original, and jointly trained models tend to smuggle hidden information rather than explain. Keeping the description in genuine natural language, for example by freezing a pretrained generator, is a common guard.",
+ "turn": "Hinton and Salakhutdinov, Goodfellow, the CycleGAN team and Chu's group turn to Divyansh: how would he stop his explainer from whispering secrets to the generator?"
+}

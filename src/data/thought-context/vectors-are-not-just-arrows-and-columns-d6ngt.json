@@ -1,0 +1,37 @@
+{
+ "previous": [
+  {
+   "work": "Essai sur une manière de représenter les quantités imaginaires (complex plane)",
+   "by": "Jean-Robert Argand (with Caspar Wessel earlier, 1799)",
+   "year": 1806,
+   "url": "https://en.wikipedia.org/wiki/Complex_plane",
+   "inner": "z = a·1 + b·i  ↔  (a, b)\nz + w  ↔  arrow sum\ni·z    ↔  z turned by 90°",
+   "says": "I pictured complex numbers as points in a plane, with 1 and i as two perpendicular directions. That makes the complex numbers a two-dimensional real vector space, which is exactly the link the student asks about: 1 and i are his x and y."
+  },
+  {
+   "work": "Die lineale Ausdehnungslehre",
+   "by": "Hermann Grassmann",
+   "year": 1844,
+   "inner": "v = a₁e₁ + a₂e₂ + … + aₙeₙ\ndimension = number of independent e's",
+   "says": "Argand, your plane is one example; I wanted the general idea behind it. I developed vectors, linear combinations and dimension abstractly, with no arrows required, decades before most mathematicians accepted it. The student's main claim, that a vector is anything that combines by addition and scaling, starts with me."
+  },
+  {
+   "work": "Calcolo geometrico (axioms of a vector space)",
+   "by": "Giuseppe Peano",
+   "year": 1888,
+   "url": "https://en.wikipedia.org/wiki/Vector_space",
+   "inner": "(u + v) + w = u + (v + w)      a(b·u) = (ab)·u\nfor every u there is −u with u + (−u) = 0\n3 + 2x − x²  ↔  (3, 2, −1, 0, 0, …)",
+   "says": "Grassmann, I wrote your idea down as axioms, the first such definition. The student's list is close but misses two rules I include: adding three vectors gives the same result however they are grouped, and every vector has an opposite that cancels it. Polynomials pass every rule, with 1, x, x², … as an infinite set of directions, just as he says."
+  },
+  {
+   "work": "Schauder basis",
+   "by": "Juliusz Schauder",
+   "year": 1927,
+   "url": "https://en.wikipedia.org/wiki/Schauder_basis",
+   "inner": "eˣ = 1 + x + x²/2! + x³/3! + …   (infinitely many terms)\nneeds a size ‖·‖ and  ‖eˣ − (first N terms)‖ → 0 as N → ∞",
+   "says": "Peano, your axioms allow only finite sums, so every polynomial is a vector but an infinite Taylor series is not yet one; I allow infinite sums once there is a way to measure size and convergence, which is the extra step the student needs. On his complex question: the complex plane has two directions while polynomials need infinitely many, so they cannot all be drawn in one complex plane. If their coefficients are complex, each direction gets a complex plane of its own."
+  }
+ ],
+ "ideas": "The conversation fully supports the note's main point and adds two refinements: the complete axiom list includes grouping (associativity) and opposites (additive inverses), and going from polynomials to Taylor series requires a notion of convergence. The complex numbers form a two-dimensional real vector space, the polynomials an infinite-dimensional one, so polynomials with complex coefficients give one complex plane per direction rather than one plane overall.",
+ "turn": "Argand, Grassmann, Peano and Schauder turn to Divyansh: if every direction in his polynomial space can carry its own complex plane, what picture does he want to draw?"
+}

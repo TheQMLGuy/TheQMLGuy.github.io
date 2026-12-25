@@ -1,0 +1,37 @@
+{
+ "previous": [
+  {
+   "work": "The perceptron: a probabilistic model for information storage and organization in the brain",
+   "by": "Frank Rosenblatt",
+   "year": 1958,
+   "url": "https://en.wikipedia.org/wiki/Perceptron",
+   "inner": "ŷ = sign(w·x + b)\nif y·(w·x + b) ≤ 0:   w ← w + y·x,   b ← b + y",
+   "says": "My machine predicts with the sign of a weighted sum, and when it is wrong it nudges the weights toward the example it missed. The student is right that the boundary is only a flat plane and the learning rule is the interesting part. In modern terms my rule is a stochastic gradient step on a simple error; the general method of stochastic approximation (Robbins and Monro, 1951) slightly predates me, though it became the standard way to train networks only decades later."
+  },
+  {
+   "work": "On convergence proofs on perceptrons",
+   "by": "Albert Novikoff",
+   "year": 1962,
+   "inner": "‖xᵢ‖ ≤ R,   some unit u with yᵢ·(u·xᵢ) ≥ γ for all i\n⇒ number of mistakes ≤ (R/γ)²",
+   "says": "Rosenblatt, I proved your rule must stop making mistakes when the data can be separated. If every point lies within radius R and some plane separates the classes with margin γ, you make at most (R/γ)² mistakes. Notice the dimension never appears: a wide margin makes learning fast however many features there are, which is the link the student points to."
+  },
+  {
+   "work": "Theoretical foundations of the potential function method in pattern recognition learning",
+   "by": "Mark Aizerman, Emmanuel Braverman and Lev Rozonoer",
+   "year": 1964,
+   "url": "https://en.wikipedia.org/wiki/Kernel_perceptron",
+   "inner": "w = Σᵢ αᵢ·yᵢ·xᵢ   ⇒   f(x) = Σᵢ αᵢ·yᵢ·(xᵢ·x)\nreplace xᵢ·x by K(xᵢ, x)   (αᵢ counts mistakes on example i)",
+   "says": "Novikoff, your bound only needs dot products, and so does the whole perceptron: its weights are just a sum of the examples it got wrong. We replaced each dot product with a kernel function, which acts like a dot product in a larger hidden space. The kernel perceptron then draws curved boundaries while still being a flat classifier in that hidden space, as the student says."
+  },
+  {
+   "work": "Neural Tangent Kernel: Convergence and Generalization in Neural Networks",
+   "by": "Arthur Jacot, Franck Gabriel and Clément Hongler",
+   "year": 2018,
+   "url": "https://arxiv.org/abs/1806.07572",
+   "inner": "Θ(x, x′) = ∇_θ f(x) · ∇_θ f(x′)\nwidth → ∞:  Θ stays fixed during training  ⇒  training ≈ kernel regression with Θ",
+   "says": "Aizerman and colleagues chose their kernel by hand; in very wide networks we found one arising by itself from the architecture, and gradient descent then behaves like a kernel method with it fixed. So the student's line to us is fair, but it is a family resemblance rather than a direct line: our training is closer to kernel regression than to perceptron mistake updates."
+  }
+ ],
+ "ideas": "The note's account matches the classical story: a linear threshold unit, Rosenblatt's mistake-driven updates, Novikoff's (R/γ)² bound that depends on the margin and not the dimension, and the kernel trick from Aizerman and colleagues. Two refinements come from the record: stochastic approximation existed from 1951, although it became the standard training method for networks much later, and the neural tangent kernel is a cousin of the kernel perceptron rather than its direct descendant.",
+ "turn": "Rosenblatt, Novikoff, Aizerman's group and Jacot's group turn to Divyansh: if the margin decides how fast learning goes, what does he think deep networks are really widening?"
+}

@@ -1,0 +1,37 @@
+{
+ "previous": [
+  {
+   "work": "Methodus Incrementorum Directa et Inversa",
+   "by": "Brook Taylor",
+   "year": 1715,
+   "url": "https://en.wikipedia.org/wiki/Taylor_series",
+   "inner": "Newton: f(a + kh) = Σₙ C(k, n)·Δⁿf(a)\nlet h → 0 with x = kh:  Δⁿf/hⁿ → f⁽ⁿ⁾(a)\n⇒ f(a + x) = Σₙ f⁽ⁿ⁾(a)·xⁿ/n!",
+   "says": "I reached my series by taking Newton's interpolation formula, built from differences between equally spaced values, and letting the spacing shrink to nothing. So the student is right that interpolation and my series are relatives; one is the limit of the other."
+  },
+  {
+   "work": "Miscellanea Analytica (generating functions for recurrences)",
+   "by": "Abraham de Moivre",
+   "year": 1730,
+   "url": "https://en.wikipedia.org/wiki/Generating_function",
+   "inner": "aₙ = aₙ₋₁ + d  ⇒  A(x) = Σ (a + nd)·xⁿ = a/(1 − x) + d·x/(1 − x)²\nlinear recurrence  ⇔  rational generating function",
+   "says": "Taylor, I used your kind of power series as a filing system for sequences: a sequence that obeys a linear recurrence has a generating function that is a ratio of polynomials, and the student's arithmetic progression is the simplest case. One gentle correction to his note: a Taylor series lists the derivatives divided by n factorial, so it is what is now called an exponential generating function of the derivatives, not an ordinary one."
+  },
+  {
+   "work": "Sur la représentation approchée d'une fonction par des fractions rationnelles",
+   "by": "Henri Padé",
+   "year": 1892,
+   "url": "https://en.wikipedia.org/wiki/Pad%C3%A9_approximant",
+   "inner": "[L/M](x) = P_L(x)/Q_M(x)  with  f(x) − P_L/Q_M = O(x^(L+M+1))\nstaircase path [0/0], [1/0], [1/1], [2/1], … = successive truncations of a continued fraction",
+   "says": "De Moivre, your rational functions come out exactly; I asked for the best rational function when the series goes on forever. I laid these approximations out in a table and showed that a staircase path through it gives the successive truncations of a continued fraction. That is the bridge the student wants between series, rational approximation and continued fractions."
+  },
+  {
+   "work": "Combinatorial aspects of continued fractions",
+   "by": "Philippe Flajolet",
+   "year": 1980,
+   "inner": "C(x) = 1 + x·C(x)²  ⇒  C = 1/(1 − x·C)\n⇒ C = 1/(1 − x/(1 − x/(1 − x/(1 − …))))\ncoefficients: 1, 1, 2, 5, 14, 42, …  (Catalan numbers)",
+   "says": "Padé gives the bridge; I can give the student a clean test case. Continued fractions count lattice paths, and the Catalan generating function folds into an endless continued fraction in one line, so its truncations are successive approximations he can check against 1, 1, 2, 5, 14. For his sin x example, Lambert's continued fraction for tan x is the natural companion."
+  }
+ ],
+ "ideas": "The threads in the note are historically joined: Taylor series grew out of Newton's interpolation, linear recurrences are exactly the sequences with rational generating functions, and Padé approximants connect series to continued-fraction truncations. Catalan numbers give a one-line worked example, and Lambert's continued fraction for tan x suits the sin x plan. The one correction is that a Taylor series is an exponential, not ordinary, generating function of the derivatives.",
+ "turn": "Taylor, de Moivre, Padé and Flajolet turn to Divyansh: which approximation does he want to watch converge first, the Catalan fraction or tan x?"
+}

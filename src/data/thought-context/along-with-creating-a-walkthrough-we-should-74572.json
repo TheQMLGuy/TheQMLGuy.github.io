@@ -1,0 +1,37 @@
+{
+ "previous": [
+  {
+   "work": "The Design of Everyday Things",
+   "by": "Don Norman",
+   "year": 1988,
+   "url": "https://en.wikipedia.org/wiki/The_Design_of_Everyday_Things",
+   "inner": "discoverable(action) ⇐ visible signifier\ntriple_tap has no signifier  ⇒  ¬discoverable",
+   "says": "My rule is that good design makes possible actions visible. A triple tap is invisible, so the very people who are unsure, the ones this help is for, may never find it. I like help living on the element, but it needs some small visible hint that it is there."
+  },
+  {
+   "work": "The Nurnberg Funnel (minimalist instruction)",
+   "by": "John M. Carroll",
+   "year": 1990,
+   "inner": "loop: try task → stuck? → want help HERE, NOW → resume",
+   "says": "Norman worries about finding the help; I can say why it is worth finding. Watching real learners, I saw them skip manuals and tours and dive into tasks, wanting help only at the moment they got stuck. Help that stays on the element and can be summoned any time fits how people actually learn far better than a one-off walkthrough."
+  },
+  {
+   "work": "Balloon Help",
+   "by": "Apple (Mac OS System 7)",
+   "year": 1991,
+   "url": "https://en.wikipedia.org/wiki/Balloon_help",
+   "inner": "if help_on and hover(el): show_balloon(el.explanation)",
+   "says": "I was Carroll's idea shipped to millions: switch me on and every control explains itself when you point at it. My lesson is a warning, though. Left on, I got in the way, and many users found me intrusive, so per-element help should be summoned on demand, as the note proposes, not hover over everything."
+  },
+  {
+   "work": "Context-sensitive help (the What's This? button)",
+   "by": "Microsoft (Windows 95)",
+   "year": 1995,
+   "url": "https://en.wikipedia.org/wiki/Context-sensitive_help",
+   "inner": "click(?) ; click(el)  →  popup(el.explanation)",
+   "says": "I answered both Norman and Balloon Help: a visible question-mark button that you press, then press any control to learn what it does. That is the note's idea with a visible trigger instead of a secret gesture. Text popups were my form; the note's step is a short video, which shows rather than tells."
+  }
+ ],
+ "ideas": "Help attached to each element is decades old (Balloon Help, What's This?, tooltips), and research on minimalist instruction backs the note's core claim that people want help at the point of need rather than in an upfront tour. What the note adds is a baked-in video instead of text. The known weak spot is discoverability: a hidden gesture must itself be signalled, and it can clash with gestures the element already uses.",
+ "turn": "Norman, Carroll, Apple and Microsoft turn to Divyansh: how would he let an unsure user know the secret gesture exists without spoiling the clean screen?"
+}

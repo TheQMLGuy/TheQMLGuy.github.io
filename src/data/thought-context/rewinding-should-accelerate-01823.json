@@ -1,0 +1,28 @@
+{
+ "previous": [
+  {
+   "work": "The information capacity of the human motor system (Fitts's law)",
+   "by": "Paul Fitts",
+   "year": 1954,
+   "url": "https://en.wikipedia.org/wiki/Fitts's_law",
+   "inner": "movement time MT = a + b · log₂(2D / W)\nD = distance to target, W = target width",
+   "says": "I measured how long people take to reach a target: it grows with distance and shrinks as the target gets wider. An accelerating rewind attacks the distance part, crossing long stretches quickly. But at high speed the moment you want is a tiny target that flies past, so landing on it exactly gets harder."
+  },
+  {
+   "work": "TiVo's overshoot correction",
+   "by": "TiVo",
+   "year": 1999,
+   "inner": "speed steps on each press: slow → faster → fastest\non_release:  position −= speed × reaction_time",
+   "says": "Fitts, we met your problem in living rooms. Our rewind and fast-forward had several speeds, and when the viewer let go we jumped back a little to make up for the time it took them to react. So speeding up works in practice, but it needs a correction for overshooting."
+  },
+  {
+   "work": "Speed-dependent automatic zooming for browsing large documents",
+   "by": "Takeo Igarashi, Ken Hinckley",
+   "year": 2000,
+   "inner": "zoom_out = f(scroll_speed)   with f increasing\nfast ⇒ wide view;  slow ⇒ close view",
+   "says": "TiVo, you corrected after the fact; we keep people oriented during the rush. As scrolling speeds up, our view zooms out so the user still sees where they are, then zooms back in as they slow. Applied to the note, an accelerating rewind could show a wider strip of thumbnails the faster it goes."
+  }
+ ],
+ "ideas": "Previous work supports accelerating through long media: distance dominates the time to reach a far-off moment, and speeding up cuts it. The cost is precision, since at high speed it is hard to stop at the right place. Common fixes are stepped speeds, a small automatic jump-back on release, and zoomed-out previews at high speed, which keep acceleration useful without losing the target.",
+ "turn": "Fitts, the TiVo engineers, Igarashi and Hinckley turn to Divyansh: how would he let a long hold build speed and still let him land exactly where he meant to?"
+}

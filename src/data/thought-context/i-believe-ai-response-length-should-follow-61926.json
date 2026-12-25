@@ -1,0 +1,37 @@
+{
+ "previous": [
+  {
+   "work": "Logic and Conversation (maxim of quantity)",
+   "by": "H. P. Grice",
+   "year": 1975,
+   "url": "https://en.wikipedia.org/wiki/Cooperative_principle",
+   "inner": "Quantity 1: contribution ≥ information required\nQuantity 2: contribution ≤ information required\nbreaking a maxim ⇒ the hearer infers something extra was meant",
+   "says": "My cooperative principle says a good contribution is as informative as the exchange needs, and no more. A wall of text for a simple question breaks my second maxim just as surely as a one-liner for a deep question breaks the first. So I side with the note: length should follow what the question needs."
+  },
+  {
+   "work": "The Eyes Have It (visual information-seeking mantra)",
+   "by": "Ben Shneiderman",
+   "year": 1996,
+   "inner": "overview first → zoom and filter → details on demand\nscreen = f(level of detail the user chose)",
+   "says": "Grice says how much to say; I say how to let the reader choose. My rule for information displays was overview first, zoom and filter, then details on demand, which is the map-zooming the note describes. The catch is that the short version must be a complete overview, not a teaser, so that zooming adds depth rather than repairing gaps."
+  },
+  {
+   "work": "Is Google Making Us Stupid?",
+   "by": "Nicholas Carr",
+   "year": 2008,
+   "url": "https://en.wikipedia.org/wiki/Is_Google_Making_Us_Stupid%3F",
+   "inner": "skimming ↑  ⇒  capacity for deep attention ↓  (a habit forms)\nsnippet always first  ⇒  snippet becomes the destination",
+   "says": "I worry about what Shneiderman's overview does to the reader over time. When people constantly skim short fragments, the habit can wear down the capacity for long, sustained reading. The note's own last sentence names my concern: if the snippet is always enough, the argument may stop getting read."
+  },
+  {
+   "work": "A Long Way to Go: Investigating Length Correlations in RLHF",
+   "by": "Prasann Singhal, Tanya Goyal, Jiacheng Xu, Greg Durrett",
+   "year": 2023,
+   "url": "https://arxiv.org/abs/2310.03716",
+   "inner": "reward_model(answer) ≈ g(length) + h(quality)\ntuning maximises reward  ⇒  length rises even when quality is flat",
+   "says": "We can explain why assistants default to walls of text, which neither Grice nor Shneiderman would approve. The reward models used to tune chat assistants partly reward length itself, and much of the measured improvement from tuning came simply from longer answers. So the habit the note dislikes is partly a training artefact, not a judgment of what the reader needs."
+  }
+ ],
+ "ideas": "Conversation theory and interface design both support answers sized to the question, with depth available on demand. Research on chat-model training shows the habit of long answers comes partly from how models are rewarded, not from what users need. The counterweight is evidence that habitual skimming can weaken deep reading, so layered answers work best when the deeper layers stay one step away.",
+ "turn": "Grice, Shneiderman, Carr and Singhal's team turn to Divyansh: how would he keep a zoom-in answer from raising a reader who never zooms in?"
+}

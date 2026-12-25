@@ -1,0 +1,37 @@
+{
+ "previous": [
+  {
+   "work": "A Philosophical Essay on Probabilities (Laplace's demon)",
+   "by": "Pierre-Simon Laplace",
+   "year": 1814,
+   "url": "https://en.wikipedia.org/wiki/Laplace%27s_demon",
+   "inner": "state now (all positions, all forces) + laws  ⇒  state at any time\nprobability = measure of our ignorance, not of nature",
+   "says": "Imagine an intellect that knew every position and every force: for it nothing would be uncertain, past or future. So for me probability measures our ignorance, not chance in nature. The student's coin flip and lava lamp fit me perfectly: physics all the way down, random only to us."
+  },
+  {
+   "work": "Bell's theorem (On the Einstein Podolsky Rosen paradox)",
+   "by": "John Stewart Bell",
+   "year": 1964,
+   "url": "https://en.wikipedia.org/wiki/Bell%27s_theorem",
+   "inner": "local hidden variables  ⇒  |S| ≤ 2   (CHSH form)\nquantum prediction:  |S| up to 2√2 ≈ 2.83;   experiments agree with quantum",
+   "says": "Laplace, your demon cannot work in the way you pictured for quantum events. I showed that no theory in which outcomes are fixed by hidden local details can match the predictions of quantum mechanics, and experiments since have sided with quantum mechanics. So quantum randomness is not simply ignorance of local hidden facts, though interpretations that are deterministic but non-local, such as Bohm's, remain open."
+  },
+  {
+   "work": "Three approaches to the quantitative definition of information",
+   "by": "Andrey Kolmogorov",
+   "year": 1965,
+   "url": "https://en.wikipedia.org/wiki/Kolmogorov_complexity",
+   "inner": "x random  ⇔  K(x) ≥ |x| − c   (no much shorter program prints x)\nprograms shorter than n − c bits: fewer than 2^(n−c)  ⇒  fraction of n-bit strings compressible by c bits < 2^(−c)",
+   "says": "Laplace and Bell argue about where randomness comes from; I define it in the object itself. A sequence is random if no program much shorter than it can produce it, and simple counting shows almost every long sequence is like that. That gives the student's feeling an exact sense: patterned, compressible sequences are a tiny fenced-off minority, and disorder is the default."
+  },
+  {
+   "work": "Dynamical Bias in the Coin Toss",
+   "by": "Persi Diaconis, Susan Holmes and Richard Montgomery",
+   "year": 2007,
+   "inner": "P(lands on the side it started) ≈ 0.51\nmechanical flipper with fixed initial conditions → same side every time",
+   "says": "Kolmogorov speaks of sequences; we went back to the student's coin. Modelling the physics of a real flip, we found a coin lands on its starting side about 51% of the time, and a machine can make it land the same way every time. That confirms Laplace for coins: a flip is physics, and its randomness lives in our imprecise thumbs."
+  }
+ ],
+ "ideas": "Previous work separates three kinds of randomness: ignorance of a deterministic system (Laplace, coin flips, chaotic fluids like the lava lamp), incompressibility of a sequence (Kolmogorov), and quantum outcomes, which Bell's theorem shows cannot come from hidden local details. Whether quantum randomness is truly fundamental still depends on how quantum mechanics is interpreted. Algorithmic randomness supports the note's intuition in one exact sense: orderly, compressible sequences are a vanishing minority.",
+ "turn": "Laplace, Bell, Kolmogorov and Diaconis's team turn to Divyansh: if order is a fence around randomness, who or what builds the fence?"
+}

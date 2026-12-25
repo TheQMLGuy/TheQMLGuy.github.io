@@ -1,0 +1,28 @@
+{
+ "previous": [
+  {
+   "work": "Theaetetus' proof that square roots of non-square integers are irrational (reported in Plato's Theaetetus)",
+   "by": "Theaetetus of Athens",
+   "url": "https://en.wikipedia.org/wiki/Theaetetus_(mathematician)",
+   "inner": "y a whole number, not a perfect square  ⇒  √y is not a fraction\n(x−1)² < y < x²  ⇒  y is not a perfect square  ⇒  √y irrational  ⇒  x + √y irrational",
+   "says": "I proved that the square root of a whole number that is not a perfect square cannot be a fraction. The note's y sits strictly between two consecutive squares, so it is not a perfect square, and √y is irrational. Then x + √y is not just a non-integer, as the bounding argument shows; it is not even a fraction."
+  },
+  {
+   "work": "Elements, Book X (classification of irrational magnitudes)",
+   "by": "Euclid",
+   "url": "https://en.wikipedia.org/wiki/Euclid%27s_Elements",
+   "inner": "rational + irrational = irrational\nif x + √y = q (a fraction), then √y = q − x is a fraction: contradiction",
+   "says": "I agree with Theaetetus and placed his result in my catalogue of irrational lengths in Book X, where a rational plus a root forms what I call a binomial. Such a sum can never be rational, because subtracting the rational part would leave the root rational. That confirms the note's conclusion for whole-number x by a second route."
+  },
+  {
+   "work": "Floor and ceiling functions",
+   "by": "Kenneth Iverson (names and notation)",
+   "year": 1962,
+   "url": "https://en.wikipedia.org/wiki/Floor_and_ceiling_functions",
+   "inner": "(x−1)² < y < x²  ⇔  ⌊√y⌋ = x − 1 and √y is not whole\n⌊x + √y⌋ = 2x − 1,   frac(x + √y) = frac(√y) > 0",
+   "says": "My floor notation turns the note's argument into one line: the inequality says the whole-number part of √y is exactly x − 1, with something left over. Adding x makes the whole-number part 2x − 1 and keeps that leftover, so the sum sits strictly between 2x − 1 and 2x. Where Theaetetus and Euclid say what kind of number √y is, I only say where it sits, which is all the question needed."
+  }
+ ],
+ "ideas": "For whole-number x the note is right, and the classical results make it sharper: √y is irrational, so the sum is not even rational. With inclusive bounds the perfect-square endpoints give the integers 2x − 1 and 2x. For non-integer x the answer flips: put x = n − √y, and the conditions reduce to (n − 1)/2 < √y < n/2, so n = 5, y = 5, x = 5 − √5 ≈ 2.76 satisfies the inequality and the sum is exactly 5.",
+ "turn": "Theaetetus, Euclid and Iverson turn to Divyansh: once x may be any real number, what does he make of √y quietly paying off x's fractional part?"
+}

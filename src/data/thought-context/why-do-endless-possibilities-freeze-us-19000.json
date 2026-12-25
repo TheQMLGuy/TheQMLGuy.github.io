@@ -1,0 +1,37 @@
+{
+ "previous": [
+  {
+   "work": "Rational Choice and the Structure of the Environment (satisficing)",
+   "by": "Herbert Simon",
+   "year": 1956,
+   "url": "https://en.wikipedia.org/wiki/Satisficing",
+   "inner": "maximise: search every option, pick the one with the highest U\nsatisfice: search until U(option) ≥ aspiration level, then stop\nsearch has a cost  ⇒  satisficing can be the rational choice",
+   "says": "I argued that people have limited time and attention, so they satisfice: they take the first option that is good enough instead of searching for the best. Endless options are a problem mainly for someone trying to maximise. Showing three choices makes satisficing easy, which is why the note's idea can get someone moving."
+  },
+  {
+   "work": "Adding Asymmetrically Dominated Alternatives (decoy effect)",
+   "by": "Joel Huber, John Payne, Christopher Puto",
+   "year": 1982,
+   "url": "https://en.wikipedia.org/wiki/Decoy_effect",
+   "inner": "menu {A, B}:  share(A) = s\nadd decoy A′ (worse than A, not clearly worse than B)\nnew share(A) > s",
+   "says": "Simon makes small menus sound neutral; we showed they are not. Adding a clearly worse option shifts choices toward the option it most resembles, so whoever selects the three can steer what gets picked. The note's system therefore needs to be trustworthy in how it chooses its three."
+  },
+  {
+   "work": "When Choice is Demotivating (the jam study)",
+   "by": "Sheena Iyengar and Mark Lepper",
+   "year": 2000,
+   "url": "https://en.wikipedia.org/wiki/Overchoice",
+   "inner": "24 jams:  60% stopped,  3% bought\n6 jams:   40% stopped,  30% bought",
+   "says": "Our jam study gave this question its classic evidence. Shoppers offered 24 jams were more likely to stop and look, but about ten times less likely to buy than those offered 6. Huber's team warns about who picks the menu; we show that a shorter menu can turn browsing into choosing."
+  },
+  {
+   "work": "Can There Ever Be Too Many Options? A Meta-Analytic Review of Choice Overload",
+   "by": "Benjamin Scheibehenne, Rainer Greifeneder, Peter Todd",
+   "year": 2010,
+   "inner": "pooled 50 experiments: mean overload effect ≈ 0\noverload appears when: no clear preference, options hard to compare, complex choices",
+   "says": "We pooled many studies, including attempts to repeat Iyengar and Lepper's, and found the average choice-overload effect close to zero. Overload does appear, but only under certain conditions, such as having no clear preference or options that are hard to compare. So endless possibilities do not always freeze people, and a three-choice system helps most exactly in those conditions."
+  }
+ ],
+ "ideas": "Bounded-rationality research explains why settling for good enough is sensible, and the jam study made choice overload famous. Later meta-analysis shows the effect is real but conditional, strongest when preferences are unclear and options are hard to compare. A three-choice system helps in those conditions, but research on decoys warns that the selection of the three shapes the outcome.",
+ "turn": "Simon, Huber's team, Iyengar and Lepper, and Scheibehenne's team turn to Divyansh: who or what would he trust to pick his three?"
+}

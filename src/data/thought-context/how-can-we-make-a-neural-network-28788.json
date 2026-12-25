@@ -1,0 +1,37 @@
+{
+ "previous": [
+  {
+   "work": "Towards Making Systems Forget with Machine Unlearning",
+   "by": "Yinzhi Cao and Junfeng Yang",
+   "year": 2015,
+   "inner": "model = g( Σᵢ h(xᵢ) )\nforget x_j:  model′ = g( Σᵢ h(xᵢ) − h(x_j) )",
+   "says": "I named the problem: remove the effect of specific training data without retraining from scratch. My trick was to rewrite learning as a sum of simple statistics, so forgetting a point is plain subtraction, an honest inverse. It works for some models, but not for deep networks, where knowledge is smeared across weights, exactly as the note says."
+  },
+  {
+   "work": "Machine Unlearning (SISA training)",
+   "by": "Lucas Bourtoule et al.",
+   "year": 2019,
+   "url": "https://arxiv.org/abs/1912.03817",
+   "inner": "data → shards S₁ … S_k,  train M₁ … M_k,  answer = combine(Mᵢ)\nforget x ∈ S_j  ⇒  retrain M_j only",
+   "says": "Cao and Yang needed a model built from sums; I avoid the inverse problem a different way. I split the data into shards, train a separate piece on each, and when something must be forgotten I retrain only the shard that saw it. Unlearning becomes exact, but only because I kept knowledge separable from the start."
+  },
+  {
+   "work": "Locating and Editing Factual Associations in GPT (ROME)",
+   "by": "Kevin Meng, David Bau, Alex Andonian and Yonatan Belinkov",
+   "year": 2022,
+   "url": "https://arxiv.org/abs/2202.05262",
+   "inner": "W′ = W + u·vᵀ   (rank-one update in a middle-layer MLP)\nchosen so that W′·k_subject ≈ v_new",
+   "says": "Bourtoule plans ahead; I work on models already trained. I found that some facts sit fairly locally in middle-layer feed-forward weights and can be rewritten with a small rank-one update. That is the nearest thing to the note's multiply by an inverse: not inverting the whole network, but a targeted edit to one matrix."
+  },
+  {
+   "work": "Who's Harry Potter? Approximate Unlearning in LLMs",
+   "by": "Ronen Eldan and Mark Russinovich",
+   "year": 2023,
+   "url": "https://arxiv.org/abs/2310.02238",
+   "inner": "fine-tune on (prompt, generic answer) pairs\nnormal prompts: knowledge looks gone;  adversarial prompts: some returns",
+   "says": "I tried to make a Llama model forget the Harry Potter books by fine-tuning it toward generic replacement answers. On ordinary prompts it looked like forgetting. But other researchers later recovered some of the knowledge with cleverer probing, which proves the note's fear: suppression can hide knowledge without removing it."
+  }
+ ],
+ "ideas": "Previous work splits into exact unlearning, which keeps data separable so it can be retrained away (SISA, or summation forms like Cao and Yang's), and approximate unlearning, which edits or fine-tunes a trained model (ROME, the Harry Potter work). The note's diagnosis matches the field: knowledge is spread across many weights, so a true inverse rarely exists, and suppression often hides rather than removes. How to prove that something is really gone is still an open question.",
+ "turn": "Cao, Yang, Bourtoule, Meng and Eldan turn to Divyansh: what would count, for him, as proof that a model has truly forgotten?"
+}

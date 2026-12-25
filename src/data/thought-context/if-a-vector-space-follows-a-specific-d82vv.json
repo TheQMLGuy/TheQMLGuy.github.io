@@ -1,0 +1,38 @@
+{
+  "previous": [
+    {
+      "work": "Die lineale Ausdehnungslehre",
+      "by": "Hermann Grassmann",
+      "year": 1844,
+      "url": "https://en.wikipedia.org/wiki/Hermann_Grassmann",
+      "inner": "v = a₁e₁ + a₂e₂ + … + aₙeₙ\n(n any number, not only 3)",
+      "says": "I built an algebra of adding and scaling extended quantities in any number of dimensions, decades before anyone listed axioms. The rules came from what we want adding and scaling to do, not from arrows drawn in space. So my answer to what defines the rules is: the behaviour of the two operations, nothing else."
+    },
+    {
+      "work": "Calcolo geometrico (first axioms for a vector space)",
+      "by": "Giuseppe Peano",
+      "year": 1888,
+      "url": "https://en.wikipedia.org/wiki/Vector_space",
+      "inner": "u+v = v+u,  (u+v)+w = u+(v+w),  0+v = v,  v+(−v) = 0\na(u+v) = au+av,  (a+b)v = av+bv,  (ab)v = a(bv),  1v = v",
+      "says": "Grassmann showed the behaviour; I wrote it down as a list. Mine was the first axiomatic definition of a vector space: rules for addition and for scaling, and anything that obeys them counts, however odd its vectors look. Polynomials and functions became vectors the moment they passed the list."
+    },
+    {
+      "work": "Module (ring theory)",
+      "by": "Richard Dedekind, Emmy Noether and others",
+      "year": null,
+      "url": "https://en.wikipedia.org/wiki/Module_(mathematics)",
+      "inner": "scalars from a ring R, where division may fail\nℤ/6 over ℤ: 6·v = 0 for every v ⇒ no basis",
+      "says": "Peano's scalars come from a field, where you can always divide. Take them from a ring such as the integers and you get a module. As the note predicts, changing the scalars leads elsewhere: a module may have no basis at all, as with remainders mod 6 over the integers, where multiplying anything by 6 gives zero."
+    },
+    {
+      "work": "Minimax Algebra (max-plus algebra)",
+      "by": "Raymond Cuninghame-Green",
+      "year": 1979,
+      "url": "https://en.wikipedia.org/wiki/Tropical_semiring",
+      "inner": "a ⊕ b = max(a, b),   zero = −∞,   λ ⊗ v = λ + v\nmax(3, x) = −∞ has no solution ⇒ no additive inverses\n−1·max(1, 2) = −2 ≠ −1 = max(−1, −2)",
+      "says": "Your componentwise maximum lands in my algebra. Maximum works as addition with −∞ as its zero, but nothing undoes a maximum, so there are no inverses and you get a semimodule, not a vector space. One more check for your list: ordinary scaling by negative numbers breaks distributivity, so I scale by adding a constant instead, and with that change much of linear algebra survives, enough to plan schedules and timetables."
+    }
+  ],
+  "ideas": "The vector-space axioms were abstracted from geometry by Grassmann and listed by Peano, and they define vectors purely by how adding and scaling behave. Varying the ingredients is exactly how related structures were found: ring scalars give modules, and dropping additive inverses gives semimodules. The componentwise-maximum example is the known max-plus or tropical algebra, where scaling must also change to adding a constant. A self-made list would mostly rediscover named structures; its value is in seeing which axioms each one keeps or loses.",
+  "turn": "Grassmann, Peano, Dedekind and Noether, and Cuninghame-Green turn to Divyansh: which ingredient will he change first, and which axiom does he expect to break?"
+}

@@ -1,0 +1,36 @@
+{
+ "previous": [
+  {
+   "work": "Moving walkway",
+   "by": "First shown at the World's Columbian Exposition, Chicago",
+   "year": 1893,
+   "url": "https://en.wikipedia.org/wiki/Moving_walkway",
+   "inner": "inclined moving walk: slope up to about 12°\nrun = 5 m / tan 12° ≈ 24 m   (vs 60 m for a 1:12 ramp)",
+   "says": "I was first shown to the public in Chicago in 1893, and my inclined versions now carry people and luggage trolleys in airports and some stations. I climb a slope much steeper than a wheelchair ramp, so I need well under half its length. The student's idea of a lane going down and a lane coming up, with no stairs, already exists in my form."
+  },
+  {
+   "work": "Pedestrian Planning and Design",
+   "by": "John Fruin",
+   "year": 1971,
+   "inner": "rise to clear under tracks ≈ 5 m\nstairs (17 cm riser, 28 cm tread): run ≈ 5 × 28/17 ≈ 8 m\nramp at 1:12: run = 5 × 12 = 60 m",
+   "says": "The moving walkway saves length, but it is a machine that must be bought, powered and maintained; I asked how plain walkways, stairs and ramps should be sized for crowds, by measuring flow and space per person. Simple geometry shows the trouble with fixed ramps: for the same height, a ramp takes several times the length of a staircase. In crowded stations that floor space is precious, which is one reason designers choose stairs, escalators and lifts."
+  },
+  {
+   "work": "Americans with Disabilities Act and its accessibility standards",
+   "by": "United States Congress",
+   "year": 1990,
+   "url": "https://en.wikipedia.org/wiki/Americans_with_Disabilities_Act_of_1990",
+   "inner": "max ramp slope 1:12,  max rise per run 30 in (≈ 0.76 m), then a level landing\n5 m rise ⇒ ≈ 60 m of ramp + about 6 landings, each way",
+   "says": "Fruin, the length you computed is not optional: the accessibility standards under my law cap wheelchair ramps at 1 in 12, with level landings at intervals. Clearing about 5 metres under the tracks therefore needs roughly 60 metres of ramp each way, plus landings, longer than many platforms can spare. The student's goal is right; the geometry is the obstacle."
+  },
+  {
+   "work": "Principles of Universal Design",
+   "by": "Ronald Mace and colleagues, North Carolina State University",
+   "year": 1997,
+   "url": "https://en.wikipedia.org/wiki/Universal_design",
+   "says": "The ADA sets minimums for wheelchair users; we asked for spaces that work for everyone without special adaptation, including people with luggage, prams or a sprained ankle. Step-free crossings, exactly what the student wants, are a core goal of ours. Where space is tight, stations usually meet it with lifts or inclined walkways like the one that opened this conversation, and with gentle ramps only where the length exists."
+  }
+ ],
+ "ideas": "Many stations do have subways or step-free crossings; previous work explains why ramps are rarer. Accessible ramps must be gentle, so a 5 metre drop needs about 60 metres of ramp each way, and crowd design favours stairs, escalators and lifts for capacity; underground passages also bring drainage and water-table problems. Universal design backs the note's goal, and lifts or inclined moving walkways are the usual ways to deliver it on tight sites.",
+ "turn": "The moving walkway, Fruin, the ADA's drafters and Mace's group turn to Divyansh: where would he find 60 metres, or would he change the slope instead?"
+}

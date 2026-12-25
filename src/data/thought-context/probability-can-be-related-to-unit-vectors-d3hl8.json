@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "Born rule",
+   "by": "Max Born",
+   "year": 1926,
+   "url": "https://en.wikipedia.org/wiki/Born_rule",
+   "inner": "|ψ⟩ = Σ cᵢ|i⟩,   Σ |cᵢ|² = 1\nP(i) = |cᵢ|²",
+   "says": "In quantum mechanics I said the chance of each outcome is the squared size of the state vector's component. The note runs my rule backwards: start from probabilities and take square roots to get a unit vector. The parallel is real; I simply allow components to be negative or complex, which is where quantum interference comes from."
+  },
+  {
+   "work": "On a measure of divergence between two statistical populations",
+   "by": "Anil Kumar Bhattacharyya",
+   "year": 1943,
+   "url": "https://en.wikipedia.org/wiki/Bhattacharyya_distance",
+   "inner": "BC(p, q) = Σ √(pᵢ·qᵢ) = √p · √q = cos θ\nθ = arccos BC",
+   "says": "Born gives the square-root map; I give the inner product a name. My coefficient adds up the square roots of the products of matching probabilities, which is exactly the dot product of the note's two unit vectors. The angle between them is my measure of how far apart two populations are, so the note's connection is exact."
+  },
+  {
+   "work": "Information and the accuracy attainable in the estimation of statistical parameters",
+   "by": "C. R. Rao",
+   "year": 1945,
+   "url": "https://en.wikipedia.org/wiki/Fisher_information_metric",
+   "inner": "ds² = Σ (dpᵢ)²/pᵢ        (Fisher information metric)\nuᵢ = √pᵢ  ⇒  ds² = 4·Σ (duᵢ)²\n⇒ the space of distributions becomes a piece of a sphere",
+   "says": "Bhattacharyya measures one angle; I found the whole geometry. Fisher information defines distances between nearby distributions, and under the note's square-root map that geometry becomes ordinary distance on a sphere, up to a factor of 2. So the note's picture is not just a neat trick; it is the standard doorway into information geometry."
+  },
+  {
+   "work": "Statistical distance and Hilbert space",
+   "by": "William Wootters",
+   "year": 1981,
+   "url": "https://doi.org/10.1103/PhysRevD.23.357",
+   "inner": "distance(p, q) ~ how many samples it takes to tell p from q\n= angle between √p and √q\n= the same angle that separates quantum states",
+   "says": "Rao gives the geometry; I gave it a meaning. I defined the distance between two distributions by how many samples it takes to tell them apart, and it comes out as the angle between their square-root vectors, the same angle that separates quantum states. That links the note's statistics directly to Born's quantum picture."
+  }
+ ],
+ "ideas": "The square-root map from distributions to the unit sphere is well established: the angle between points is a statistical distance, the inner product is the Bhattacharyya coefficient, and the geometry matches the Fisher information metric and quantum state space. On the open questions, a rotation that keeps all components non-negative moves one distribution to another while preserving its angles to every other point. Bayesian updating, however, multiplies each component by a likelihood and then renormalises, which in general changes those angles, so it is not a rotation (an orthogonal transformation) except in special cases.",
+ "turn": "Born, Bhattacharyya, Rao and Wootters turn to Divyansh: if Bayesian updating bends the sphere rather than rotating it, what does he think a rotation of beliefs would mean?"
+}

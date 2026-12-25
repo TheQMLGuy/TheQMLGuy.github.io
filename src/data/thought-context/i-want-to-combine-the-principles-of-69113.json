@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "The Architecture of Complexity",
+   "by": "Herbert A. Simon",
+   "year": 1962,
+   "url": null,
+   "inner": "Tempus: 1000 parts in one piece; interrupted → start over\nHora: subassemblies of 10; interrupted → lose at most 10 steps\n⇒ nearly decomposable hierarchies survive",
+   "says": "My parable of two watchmakers answers part of the note. Complex systems that last, natural or designed, are built from nearly independent modules nested in a hierarchy, because such systems are stable and can grow. That principle belongs to buildings and AI systems alike, so modularity really does carry over."
+  },
+  {
+   "work": "A Pattern Language",
+   "by": "Christopher Alexander et al.",
+   "year": 1977,
+   "url": "https://en.wikipedia.org/wiki/A_Pattern_Language",
+   "inner": "pattern = (context, problem, solution)\n#159  Light on Two Sides of Every Room",
+   "says": "Simon talks about modules; I wrote down the recurring solutions themselves. A pattern names a problem that keeps coming up in a context, and a solution that can be reused a million times without being done the same way twice. Software engineers already borrowed my idea as design patterns, so carrying architectural thinking into computing has precedent."
+  },
+  {
+   "work": "How Buildings Learn",
+   "by": "Stewart Brand",
+   "year": 1994,
+   "url": "https://en.wikipedia.org/wiki/How_Buildings_Learn",
+   "inner": "site > structure > skin > services > space plan > stuff\n(slowest → fastest to change)",
+   "says": "The note worries that buildings stay fixed while weights keep shifting. I say buildings learn too: after construction they change in layers at different speeds, from site and structure, which barely move, to space plan and stuff, which change all the time. Adaptive reuse keeps the slow layers and reworks the fast ones, much like fine-tuning."
+  },
+  {
+   "work": "How transferable are features in deep neural networks?",
+   "by": "Jason Yosinski et al.",
+   "year": 2014,
+   "url": "https://arxiv.org/abs/1411.1792",
+   "inner": "early layers: general features → transfer well\nlater layers: task-specific → retrain\nfine-tune = keep(early) + retrain(late)",
+   "says": "Brand's slow and fast layers have a twin inside networks. We found early layers learn general features that transfer between tasks, while later layers become specific to the task they were trained on. So the factory-into-lofts analogy holds: keep the general foundation and refit the upper floors."
+  }
+ ],
+ "ideas": "Architecture has already lent ideas to computing, most famously design patterns, and theories of complex systems treat modular, layered structure as what makes any designed system stable and adaptable. Brand's layers show buildings are less fixed than they seem, and transfer-learning research shows networks also have slow, general layers and fast, specific ones. The analogy fits best at the level of modules and rates of change, and weakest where buildings carry physical loads that networks do not.",
+ "turn": "Simon, Alexander, Brand and Yosinski's team turn to Divyansh: which of a building's layers would he map onto which parts of an AI system, and where does he think gravity has no twin?"
+}

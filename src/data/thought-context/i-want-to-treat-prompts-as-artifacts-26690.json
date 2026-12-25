@@ -1,0 +1,38 @@
+{
+ "previous": [
+  {
+   "work": "Literate Programming",
+   "by": "Donald E. Knuth",
+   "year": 1984,
+   "url": "https://en.wikipedia.org/wiki/Literate_programming",
+   "inner": "source.web → tangle → code for the machine\nsource.web → weave  → document for people",
+   "says": "I argued that a program should be written as a document for people, with the code woven into the explanation, and kept as a work in its own right. A prompt is a new kind of program, so my view backs the student: keep prompts with their reasoning attached, not as throwaway strings."
+  },
+  {
+   "work": "Prompt Programming for Large Language Models: Beyond the Few-Shot Paradigm",
+   "by": "Laria Reynolds and Kyle McDonell",
+   "year": 2021,
+   "url": "https://arxiv.org/abs/2102.07350",
+   "inner": "prompt = program\nmodel  = interpreter\noutput = run(model, prompt)",
+   "says": "Knuth, we took your hint literally: prompts are programs written in natural language, and careful prompt design can match or beat giving a model worked examples. If a prompt is a program, it deserves what code gets: a name, reuse and revision."
+  },
+  {
+   "work": "PromptSource: An Integrated Development Environment and Repository for Natural Language Prompts",
+   "by": "Stephen H. Bach and colleagues",
+   "year": 2022,
+   "url": "https://arxiv.org/abs/2202.01279",
+   "inner": "{{premise}} Question: does this imply \"{{hypothesis}}\"? ||| {{answer_choices[label]}}",
+   "says": "Reynolds and McDonell, we built the library your view calls for. We collected thousands of prompts as templates, each written, reviewed and versioned, and used them to build training data. It is a working example of prompts treated as lasting artifacts with authors and history, exactly what the student wants."
+  },
+  {
+   "work": "DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines",
+   "by": "Omar Khattab and colleagues",
+   "year": 2023,
+   "url": "https://arxiv.org/abs/2310.03714",
+   "inner": "qa = dspy.ChainOfThought(\"question -> answer\")\ncompiled = optimizer.compile(qa, trainset=examples)   # judged by a metric\n# prompt text is generated, not hand-written",
+   "says": "I agree prompts deserve care, but I push back on which part to keep. Hand-written prompt strings are brittle and tied to one model, so I generate and optimise them from a declared task, examples and a metric. My counterpoint to PromptSource and the student: the lasting artifact may be the task, the examples and the test, with the exact wording regenerated as models change."
+  }
+ ],
+ "ideas": "The characters agree prompts behave like programs and benefit from documentation, review and versioning, and shared prompt libraries already exist. They add a caution: a prompt's exact wording is tied to the model it was written for, so what keeps its value longest is the intent, the examples and the test of whether the output was right, with the wording revised over time.",
+ "turn": "Knuth, Reynolds and McDonell, the PromptSource team and the DSPy team turn to Divyansh: when he keeps a prompt as an artifact, which part is the artifact, the words or the intent behind them?"
+}

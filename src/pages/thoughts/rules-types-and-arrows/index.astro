@@ -18,6 +18,8 @@ import { Content as Three } from '../../../data/triangle/three.md';
 
   <section class="section"><div class="tri essay"><Intro /></div></section>
 
+  <section class="section"><h2 class="part">What the previous work says</h2><p class="tri">Parts 1 to 4 set out what earlier work says, one pair at a time.</p></section>
+
   <section class="section proof" id="evidence">
     <div class="section-head">
       <h2 class="heading-1">1. Type theory: why every claim needs an example</h2>
@@ -81,9 +83,15 @@ import { Content as Three } from '../../../data/triangle/three.md';
   </section>
 
   <section class="section" id="triangle">
+    <h2 class="part">Ideas from the previous work</h2>
     <div class="section-head"><h2 class="heading-1">5. All three together</h2></div>
     <div class="tri essay"><Three /></div>
     <p class="ui-s sources tri">More sources for parts 3 to 5: Samuel Eilenberg and Saunders Mac Lane, "General Theory of Natural Equivalences" (1945); Joachim Lambek and Philip Scott, <i>Introduction to Higher Order Categorical Logic</i> (1986); R. A. G. Seely, "Locally cartesian closed categories and type theory" (1984); Martin Hofmann, "On the interpretation of type theory in locally cartesian closed categories" (1994); the Univalent Foundations Program, <i>Homotopy Type Theory</i> (2013); Wittgenstein, <i>Philosophical Investigations</i>, §§43, 66–67, 258, 293; <a href="https://plato.stanford.edu/entries/category-theory/">Category Theory, Stanford Encyclopedia of Philosophy</a>.</p>
+  </section>
+
+  <section class="section" id="my-thoughts">
+    <h2 class="part">My thoughts</h2>
+    <p class="tri mine-note">To come. The open questions in part 2 and part 5 each have a space for my view too.</p>
   </section>
 </Base>
 
@@ -102,6 +110,8 @@ import { Content as Three } from '../../../data/triangle/three.md';
   .rule .rname { grid-area: name; font-family: var(--font-sans); font-size: 12px; color: var(--ink-muted); }
   .sources { color: var(--ink-muted); }
   .proof-body h3 { margin: var(--space-6) 0 var(--space-3); }
+  .part { font: 760 13px/18px var(--font-sans); letter-spacing: 0.09em; text-transform: uppercase; color: var(--gilt-ink); margin: 0 0 var(--space-4); }
+  .mine-note { color: var(--gilt-ink); font-style: italic; }
   .tri { max-width: var(--measure-essay); color: var(--ink); }
   .tri :global(h3) { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.25; margin: var(--space-6) 0 var(--space-3); }
   .tri :global(p) { margin: 0 0 1.1em; }

@@ -3,6 +3,7 @@
   "versions": [
     {
       "version": "0.6",
+      "analogy": "A half-done jigsaw pulls my eye only to its gaps, and each gap wants the one piece that fits. That is how I picture curiosity for now: the edge of the map wanting to stretch itself.",
       "date": "2026-12-25",
       "title": "Curiosity at the edge",
       "parts": ["map", "rings", "directive", "shrink", "reality", "curiosity"],
@@ -10,6 +11,7 @@
     },
     {
       "version": "0.5",
+      "analogy": "However big my city map grows, it is always a map of a land much larger than it. I treat that land as endless so I never stop drawing, and binoculars let me see past where I can walk.",
       "date": "2026-12-25",
       "title": "Inside reality",
       "parts": ["map", "rings", "directive", "shrink", "reality"],
@@ -17,6 +19,7 @@
     },
     {
       "version": "0.4",
+      "analogy": "If I check a street at night, see nothing and cross it off, I never go back, even if what I wanted was there. New clues can change which streets I favour, but they cannot add a street I never drew; only something new can.",
       "date": "2026-12-25",
       "title": "Bad evidence shrinks the map",
       "parts": ["map", "rings", "directive", "shrink"],
@@ -24,6 +27,7 @@
     },
     {
       "version": "0.3",
+      "analogy": "Someone can send me down a street I already know, or ask me to find one I do not think exists. The second kind of request points past the edge of my map, and borrowing their map can grow mine.",
       "date": "2026-12-25",
       "title": "A directive on either side of the edge",
       "parts": ["map", "rings", "directive"],
@@ -31,6 +35,7 @@
     },
     {
       "version": "0.2",
+      "analogy": "In that city there are streets I can walk myself, and streets I know exist only because I have watched someone else walk them. Learning is walking those second streets until they become mine.",
       "date": "2026-12-25",
       "title": "Two rings",
       "parts": ["map", "rings"],
@@ -38,6 +43,7 @@
     },
     {
       "version": "0.1",
+      "analogy": "Picture a city map in my head: every street on it is one I have heard of or seen. Walking a known street is familiar, and being sent down one is a directive. Finding a street that was never on my map stretches the map.",
       "date": "2026-12-25",
       "title": "The map of possibility",
       "parts": ["map"],

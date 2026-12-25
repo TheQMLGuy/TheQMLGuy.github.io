@@ -1,27 +1,271 @@
 {
-  "about": "My current model of reality, version by version. The home page draws the newest version; /model/ lists them all. To grow the model, add a new version at the top of this list.",
+  "about": "My current model of reality, version by version. Every part must come with a concrete example (the rock runs through all of them), so nothing enters the model without evidence. The home page draws the newest version; /model/ lists them all. To grow the model, add a new version at the top of this list.",
   "versions": [
+    {
+      "version": "0.2",
+      "date": "2026-12-25",
+      "title": "Attention first: entities, systems and events",
+      "summary": "Attention comes first. Look at the rock and it is one entity; look closer and it is a system of grains held together. Entity and system are the same rock at two scales. The rock has a property, its temperature, and that property has a state, 45 °C right now. It has no action of its own; it rolls only when pushed. When it warms from 40 to 45 °C, that change is an event, and an event has an observer. Whether the warming counts as an event before anyone notices it is still an open question for me.",
+      "nodes": [
+        {
+          "id": "attention",
+          "kind": "attention",
+          "label": "Attention",
+          "example": [
+            "looking at the rock: one thing,",
+            "or a heap of grains?"
+          ],
+          "x": 28,
+          "y": 28,
+          "w": 400,
+          "h": 96
+        },
+        {
+          "id": "entity",
+          "kind": "entity",
+          "label": "Entity",
+          "example": [
+            "the rock,",
+            "seen as one thing"
+          ],
+          "x": 28,
+          "y": 180
+        },
+        {
+          "id": "system",
+          "kind": "system",
+          "label": "System",
+          "example": [
+            "the rock as grains",
+            "held together"
+          ],
+          "x": 268,
+          "y": 180
+        },
+        {
+          "id": "property",
+          "kind": "property",
+          "label": "Property",
+          "example": "its temperature",
+          "x": 28,
+          "y": 324
+        },
+        {
+          "id": "action",
+          "kind": "action",
+          "label": "Action",
+          "example": [
+            "none of its own:",
+            "pushed, it rolls"
+          ],
+          "x": 268,
+          "y": 324,
+          "faint": true
+        },
+        {
+          "id": "state",
+          "kind": "state",
+          "label": "State",
+          "example": "45 °C right now",
+          "x": 28,
+          "y": 468
+        },
+        {
+          "id": "event",
+          "kind": "event",
+          "label": "Event",
+          "example": [
+            "it warms from",
+            "40 to 45 °C"
+          ],
+          "x": 268,
+          "y": 468
+        }
+      ],
+      "edges": [
+        {
+          "from": "attention",
+          "to": "entity",
+          "label": "zoom out"
+        },
+        {
+          "from": "attention",
+          "to": "system",
+          "label": "zoom in"
+        },
+        {
+          "from": "entity",
+          "to": "system",
+          "label": "same rock",
+          "kind": "relationship"
+        },
+        {
+          "from": "entity",
+          "to": "property",
+          "label": "has"
+        },
+        {
+          "from": "entity",
+          "to": "action",
+          "label": "does",
+          "faint": true
+        },
+        {
+          "from": "property",
+          "to": "state",
+          "label": "reads"
+        },
+        {
+          "from": "state",
+          "to": "event",
+          "label": "changes"
+        }
+      ],
+      "notes": [
+        {
+          "x": 28,
+          "y": 588,
+          "lines": [
+            "we assign the 45 °C,",
+            "then measure it"
+          ]
+        },
+        {
+          "x": 268,
+          "y": 588,
+          "lines": [
+            "an event before anyone",
+            "notices? still open"
+          ]
+        }
+      ],
+      "evidence": {
+        "rule": "You can claim something only by producing an example of it.",
+        "intro": "In type theory's own language, a claim is a judgment term : Type, and the term is its evidence.",
+        "judgments": [
+          {
+            "part": "attention",
+            "judgment": "look : Attention",
+            "reading": "looking at the rock is an example of attention"
+          },
+          {
+            "part": "entity",
+            "judgment": "rock : Entity",
+            "reading": "the rock is an example of an entity"
+          },
+          {
+            "part": "system",
+            "judgment": "grains : System",
+            "reading": "the rock's grains, held together, are an example of a system"
+          },
+          {
+            "part": "property",
+            "judgment": "temperature : Property(rock)",
+            "reading": "its temperature is a property of the rock"
+          },
+          {
+            "part": "state",
+            "judgment": "45 °C : State(temperature)",
+            "reading": "45 °C is a state of that temperature"
+          },
+          {
+            "part": "action",
+            "judgment": "Action(rock): no term yet",
+            "reading": "no example yet, so no claim: the rock has no action of its own"
+          },
+          {
+            "part": "event",
+            "judgment": "warming : Event(rock)",
+            "reading": "the warming from 40 to 45 °C is an event of the rock"
+          }
+        ]
+      }
+    },
     {
       "version": "0.1",
       "date": "2026-12-25",
       "title": "Entities, their properties and their actions",
       "summary": "Still very young. For now it is entities, their properties and their actions. Put entities together and you get a system, and in a system there are relationships. Every property has a state, and a state is something we assign and measure, not something the entity owns.",
-      "frame": { "label": "System", "note": "entities put together" },
+      "frame": {
+        "label": "System",
+        "note": "entities put together"
+      },
       "nodes": [
-        { "id": "rock", "kind": "entity", "label": "Entity", "example": "a rock", "x": 36, "y": 92 },
-        { "id": "other", "kind": "entity", "label": "Entity", "example": "another entity", "x": 204, "y": 92 },
-        { "id": "temperature", "kind": "property", "label": "Property", "example": "temperature", "x": 36, "y": 236 },
-        { "id": "reading", "kind": "state", "label": "State", "example": "45 °C", "x": 36, "y": 380 },
-        { "id": "action", "kind": "action", "label": "Action", "example": "may have none", "x": 204, "y": 236, "faint": true }
+        {
+          "id": "rock",
+          "kind": "entity",
+          "label": "Entity",
+          "example": "a rock",
+          "x": 28,
+          "y": 92
+        },
+        {
+          "id": "other",
+          "kind": "entity",
+          "label": "Entity",
+          "example": "another entity",
+          "x": 268,
+          "y": 92
+        },
+        {
+          "id": "temperature",
+          "kind": "property",
+          "label": "Property",
+          "example": "temperature",
+          "x": 28,
+          "y": 236
+        },
+        {
+          "id": "reading",
+          "kind": "state",
+          "label": "State",
+          "example": "45 °C",
+          "x": 28,
+          "y": 380
+        },
+        {
+          "id": "action",
+          "kind": "action",
+          "label": "Action",
+          "example": "may have none",
+          "x": 268,
+          "y": 236,
+          "faint": true
+        }
       ],
       "edges": [
-        { "from": "rock", "to": "other", "label": "relationship", "kind": "relationship" },
-        { "from": "rock", "to": "temperature", "label": "has" },
-        { "from": "temperature", "to": "reading", "label": "reads" },
-        { "from": "rock", "to": "action", "label": "does", "faint": true }
+        {
+          "from": "rock",
+          "to": "other",
+          "label": "relationship",
+          "kind": "relationship"
+        },
+        {
+          "from": "rock",
+          "to": "temperature",
+          "label": "has"
+        },
+        {
+          "from": "temperature",
+          "to": "reading",
+          "label": "reads"
+        },
+        {
+          "from": "rock",
+          "to": "action",
+          "label": "does",
+          "faint": true
+        }
       ],
       "notes": [
-        { "x": 180, "y": 410, "lines": ["assigned by us,", "then measured"] }
+        {
+          "x": 210,
+          "y": 410,
+          "lines": [
+            "assigned by us,",
+            "then measured"
+          ]
+        }
       ]
     }
   ]

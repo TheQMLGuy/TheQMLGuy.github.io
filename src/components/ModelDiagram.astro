@@ -1,33 +1,60 @@
 ---
-// One version of the model of reality as an SVG: nodes carry the design system's glyphs, edges are labelled arrows,
-// and the whole set sits inside a "System" frame. Positions come from src/data/model.json, so the model grows by data alone.
+// One version of the model of reality as an SVG: nodes carry glyphs, edges are labelled arrows, and an optional frame
+// holds them. Positions come from src/data/model.json, so the model grows by data alone.
 import { GLYPHS } from './ds-icons';
 import { url } from '../lib/url';
 import type { ModelVersion, ModelNode } from '../lib/model';
-interface Props { model: ModelVersion; caption?: boolean }
-const { model, caption = true } = Astro.props;
+interface Props { model: ModelVersion; caption?: boolean; judgments?: boolean }
+const { model, caption = true, judgments = false } = Astro.props;
 
-const W = 120, H = 88;           // node box
+// Glyphs for pieces the design system's set doesn't have yet, drawn in the same single-ink style.
+const EXTRA: Record<string, string> = {
+  attention: '<path d="M24 128 C64 60 192 60 232 128 C192 196 64 196 24 128 Z" fill="none" stroke="currentColor" stroke-width="22" stroke-linejoin="round"/><circle cx="128" cy="128" r="30" fill="none" stroke="currentColor" stroke-width="22"/>',
+  event: '<path d="M150 24 L66 146 H124 L106 232 L192 108 H134 Z" fill="none" stroke="currentColor" stroke-width="22" stroke-linejoin="round"/>',
+  system: '<rect x="36" y="36" width="72" height="72" rx="12" fill="none" stroke="currentColor" stroke-width="22"/><rect x="148" y="36" width="72" height="72" rx="12" fill="none" stroke="currentColor" stroke-width="22"/><rect x="92" y="148" width="72" height="72" rx="12" fill="none" stroke="currentColor" stroke-width="22"/>',
+};
+const glyph = (k: string) => EXTRA[k] ?? GLYPHS[k] ?? GLYPHS.entity;
+
+const W = 160, H = 88;           // default node box: wide enough for the longest label (Property) at 17px
+const box = (n: ModelNode) => ({ x: n.x, y: n.y, w: n.w ?? W, h: n.h ?? H });
 const nodes = new Map(model.nodes.map((n) => [n.id, n]));
-const maxX = Math.max(...model.nodes.map((n) => n.x + W), ...(model.notes ?? []).map((n) => n.x + 130));
-const maxY = Math.max(...model.nodes.map((n) => n.y + H), ...(model.notes ?? []).map((n) => n.y + 18 * n.lines.length));
-const VW = maxX + 36, VH = maxY + 40;
+const maxX = Math.max(...model.nodes.map((n) => n.x + (n.w ?? W)), ...(model.notes ?? []).map((n) => n.x + 140));
+const maxY = Math.max(...model.nodes.map((n) => n.y + (n.h ?? H)), ...(model.notes ?? []).map((n) => n.y + 18 * n.lines.length));
+const VW = maxX + 28, VH = maxY + 28;
+const GAP = 6;
 
-// Where the straight line between two box centres leaves each box.
-const exit = (n: ModelNode, tx: number, ty: number) => {
-  const cx = n.x + W / 2, cy = n.y + H / 2, dx = tx - cx, dy = ty - cy;
-  const s = Math.min(Math.abs((W / 2 + 6) / (dx || 1e-9)), Math.abs((H / 2 + 6) / (dy || 1e-9)));
-  return [cx + dx * s, cy + dy * s];
+// Boxes that overlap side to side get a straight vertical arrow; boxes that overlap top to bottom get a straight
+// horizontal one; anything else runs centre to centre, clipped at both box edges.
+const route = (A: ModelNode, B: ModelNode) => {
+  const a = box(A), b = box(B);
+  const ox = [Math.max(a.x, b.x), Math.min(a.x + a.w, b.x + b.w)];
+  const oy = [Math.max(a.y, b.y), Math.min(a.y + a.h, b.y + b.h)];
+  if (ox[1] - ox[0] > 24) {
+    const x = (ox[0] + ox[1]) / 2, down = b.y > a.y;
+    return { x1: x, y1: down ? a.y + a.h + GAP : a.y - GAP, x2: x, y2: down ? b.y - GAP : b.y + b.h + GAP };
+  }
+  if (oy[1] - oy[0] > 24) {
+    const y = (oy[0] + oy[1]) / 2, right = b.x > a.x;
+    return { x1: right ? a.x + a.w + GAP : a.x - GAP, y1: y, x2: right ? b.x - GAP : b.x + b.w + GAP, y2: y };
+  }
+  const clip = (p: typeof a, tx: number, ty: number) => {
+    const cx = p.x + p.w / 2, cy = p.y + p.h / 2, dx = tx - cx, dy = ty - cy;
+    const s = Math.min(Math.abs((p.w / 2 + GAP) / (dx || 1e-9)), Math.abs((p.h / 2 + GAP) / (dy || 1e-9)));
+    return [cx + dx * s, cy + dy * s];
+  };
+  const [x1, y1] = clip(a, b.x + b.w / 2, b.y + b.h / 2);
+  const [x2, y2] = clip(b, a.x + a.w / 2, a.y + a.h / 2);
+  return { x1, y1, x2, y2 };
 };
 const edges = model.edges.flatMap((e) => {
   const a = nodes.get(e.from), b = nodes.get(e.to);
   if (!a || !b) return [];
-  const [x1, y1] = exit(a, b.x + W / 2, b.y + H / 2);
-  const [x2, y2] = exit(b, a.x + W / 2, a.y + H / 2);
-  return [{ ...e, x1, y1, x2, y2, mx: (x1 + x2) / 2, my: (y1 + y2) / 2, vertical: Math.abs(x2 - x1) < Math.abs(y2 - y1) }];
+  const r = route(a, b);
+  return [{ ...e, ...r, mx: (r.x1 + r.x2) / 2, my: (r.y1 + r.y2) / 2, vertical: Math.abs(r.x2 - r.x1) < Math.abs(r.y2 - r.y1) }];
 });
+const lines = (ex?: string | string[]) => (ex == null ? [] : Array.isArray(ex) ? ex : [ex]);
 const label = `My model of reality, version ${model.version}: ` +
-  model.nodes.map((n) => `${n.label}${n.example ? ` (${n.example})` : ''}`).join(', ');
+  model.nodes.map((n) => `${n.label}${n.example ? ` (${lines(n.example).join(' ')})` : ''}`).join(', ');
 ---
 <figure class="model-fig">
   <svg class="model" viewBox={`0 0 ${VW} ${VH}`} role="img" aria-label={label}>
@@ -46,16 +73,21 @@ const label = `My model of reality, version ${model.version}: ` +
     {edges.map((e) => (
       <g class:list={['m-edge', { 'is-faint': e.faint, 'is-rel': e.kind === 'relationship' }]}>
         <line x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} marker-end={`url(#arr-${model.version})`} marker-start={e.kind === 'relationship' ? `url(#arr-${model.version})` : undefined} />
-        {e.label && <text x={e.vertical ? e.mx + 8 : e.mx} y={e.vertical ? e.my + 4 : e.my - 8} text-anchor={e.vertical ? 'start' : 'middle'} class="m-edge-label">{e.label}</text>}
       </g>
     ))}
-    {model.nodes.map((n) => (
-      <g class:list={['m-node', `m-${n.kind}`, { 'is-faint': n.faint }]}>
-        <rect x={n.x} y={n.y} width={W} height={H} rx="10" />
-        <svg x={n.x + 12} y={n.y + 12} width="22" height="22" viewBox="0 0 256 256" class="m-glyph" set:html={GLYPHS[n.kind] ?? GLYPHS.entity} />
-        <text x={n.x + 42} y={n.y + 29} class="m-node-label">{n.label}</text>
-        {n.example && <text x={n.x + 12} y={n.y + 66} class="m-node-example">{n.example}</text>}
-      </g>
+    {model.nodes.map((n) => {
+      const b = box(n);
+      return (
+        <g class:list={['m-node', `m-${n.kind}`, { 'is-faint': n.faint }]}>
+          <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="10" />
+          <svg x={b.x + 12} y={b.y + 12} width="22" height="22" viewBox="0 0 256 256" class="m-glyph" set:html={glyph(n.kind)} />
+          <text x={b.x + 42} y={b.y + 29} class="m-node-label">{n.label}</text>
+          {lines(n.example).map((l, i) => <text x={b.x + 12} y={b.y + 56 + i * 17} class="m-node-example">{l}</text>)}
+        </g>
+      );
+    })}
+    {edges.filter((e) => e.label).map((e) => (
+      <text x={e.vertical ? e.mx + 8 : e.mx} y={e.vertical ? e.my + 4 : e.my - 10} text-anchor={e.vertical ? 'start' : 'middle'} class="m-edge-label">{e.label}</text>
     ))}
     {(model.notes ?? []).map((note) => (
       <text x={note.x} y={note.y} class="m-note">
@@ -63,6 +95,23 @@ const label = `My model of reality, version ${model.version}: ` +
       </text>
     ))}
   </svg>
+  {model.evidence && (
+    <div class="m-evidence">
+      <p class="m-rule">{model.evidence.rule}</p>
+      {judgments ? (
+        <>
+          {model.evidence.intro && <p class="ui-s m-intro">{model.evidence.intro}</p>}
+          <dl class="m-judgments">
+            {model.evidence.judgments.map((j) => (
+              <div class="m-judgment"><dt><code>{j.judgment}</code></dt><dd class="ui-s">{j.reading}</dd></div>
+            ))}
+          </dl>
+        </>
+      ) : (
+        <p class="ui-s m-intro"><a href={url('model/#evidence')}>Why, in type theory</a></p>
+      )}
+    </div>
+  )}
   {caption && <figcaption class="ui-s">My current model of reality, version {model.version}. It grows as I study more. <a href={url('model/')}>Trace it</a>.</figcaption>}
 </figure>
 
@@ -73,6 +122,7 @@ const label = `My model of reality, version ${model.version}: ` +
   .m-frame-label { fill: var(--ink); font-family: var(--font-display); font-weight: 760; font-size: 18px; }
   .m-frame-note { fill: var(--ink-muted); font-family: var(--font-sans); font-size: 12px; }
   .m-node rect { fill: var(--ground-raised); stroke: var(--edge); stroke-width: 2; }
+  .m-attention rect { fill: var(--gilt-wash, var(--ground-raised)); }
   .m-glyph { color: var(--gilt-ink); }
   .m-node-label { fill: var(--ink); font-family: var(--font-display); font-weight: 720; font-size: 17px; }
   .m-node-example { fill: var(--ink-muted); font-family: var(--font-sans); font-size: 13px; }
@@ -82,7 +132,14 @@ const label = `My model of reality, version ${model.version}: ` +
   .m-edge.is-faint line { stroke-dasharray: 4 4; opacity: 0.55; }
   .m-edge.is-rel line { stroke: var(--gilt-ink); opacity: 1; }
   .m-arrow { fill: var(--ink); }
-  .m-edge-label { fill: var(--ink-muted); font-family: var(--font-sans); font-size: 12px; }
+  .m-edge-label { fill: var(--ink-muted); font-family: var(--font-sans); font-size: 12px; paint-order: stroke; stroke: var(--ground); stroke-width: 4px; stroke-linejoin: round; }
   .m-note { fill: var(--ink-muted); font-family: var(--font-note); font-size: 13px; font-style: italic; }
   figcaption { color: var(--ink-muted); margin-top: var(--space-3); }
+  .m-evidence { margin-top: var(--space-5); border-top: 1px solid var(--edge); padding-top: var(--space-4); }
+  .m-rule { margin: 0 0 var(--space-2); color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 18px; line-height: 1.25; }
+  .m-intro { margin: 0 0 var(--space-3); color: var(--ink-muted); }
+  .m-judgments { margin: 0; display: grid; gap: var(--space-2); }
+  .m-judgment dt { margin: 0; }
+  .m-judgment code { font-family: var(--font-mono); font-size: 14px; color: var(--gilt-ink); }
+  .m-judgment dd { margin: 0; color: var(--ink-muted); }
 </style>

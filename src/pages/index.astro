@@ -59,12 +59,12 @@ import { latest, versionSlug, summaryHtml } from '../lib/model';
   }
   /* The essay keeps its reading width; the model of reality fills the space beside it, and stacks under it on narrow screens. */
   .home-hero { max-width: none; }
-  .home-body { display: grid; grid-template-columns: minmax(0, var(--measure-essay)) minmax(280px, 400px); justify-content: space-between; gap: var(--space-8); margin-top: var(--space-6); align-items: start; }
+  .home-body { display: grid; grid-template-columns: minmax(380px, var(--measure-essay)) minmax(560px, 760px); justify-content: space-between; gap: var(--space-7); margin-top: var(--space-6); align-items: start; }
   .home-essay { max-width: var(--measure-essay); color: var(--ink); }
   .home-model { position: sticky; top: var(--space-7); }
-  @media (max-width: 980px) {
+  @media (max-width: 1100px) {
     .home-body { grid-template-columns: minmax(0, 1fr); gap: var(--space-7); }
-    .home-model { position: static; max-width: 420px; }
+    .home-model { position: static; max-width: 900px; }
   }
   .home-essay p { margin: 0 0 1.1em; }
   .home-essay p:last-child { margin-bottom: 0; }

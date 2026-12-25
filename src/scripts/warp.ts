@@ -11,23 +11,35 @@ import '../styles/warp.css';
  *   argue   (AI Debates)                 two streams meeting head on, throwing sparks
  *   ask     (Catalogue)                  a spiral of points, the way seeds pack a sunflower
  *   tinker  (Tools)                      rings of hexagons turning like gears
- * The gate opens and grows until the screen is inside it, the journey runs, and the far end
- * burns open: the new page shows through a hole with a glowing, scorched edge that grows until
- * the scene is gone. Where the browser can, the journey is real 3D (see warp3d.ts).
+ * Going in is one continuous move, in four beats:
+ *   1. The doors open. The arch you pressed splits down the middle and its two leaves swing inward
+ *      on their hinges, and the journey is already running in the doorway behind them.
+ *   2. You go through. The whole page is carried toward you, like a camera moving on rails, until
+ *      the doorway is the screen. Nothing is laid over the page: the page itself moves.
+ *   3. The journey gathers pace, each frame dragging the last one outward into streaks of light.
+ *   4. You come out. On the far side the journey draws back into the small door in that page's
+ *      title (the door you came in through) and shuts behind you, while the page rises into place
+ *      around it. Where a page has no such door (or on a phone, where it is hidden) the page
+ *      burns open through the scene instead, with a glowing, scorched edge.
+ * Where the browser can, the journey is real 3D (see warp3d.ts).
  *
  * Coming back: when you return to the page with the gate (Back, or the site's own links),
- * the same journey runs backwards and the screen shrinks back into the gate you used.
+ * the same journey runs backwards, the page settles back from close up, the screen shrinks into
+ * the gate you used, and its two leaves swing shut.
  *
- * About 1.5 seconds in, under a second back. Any click or key skips the way in; the way back
+ * Under two seconds in, about a second back. Any click or key skips the way in; the way back
  * never blocks a click. Reduced motion skips all of it. Each trip plays once.
  */
 
 const ARRIVE = 'warp-arrive';
 const RETURN = 'warp-return';
-const TOTAL = 1500;   // ms from click until the page starts to open through the scene
-const OPEN = 420;     // the arch growing to fill the screen
-const BANG = 1300;    // the journey reaches its heart
-const BACK = 900;     // the way back
+const TOTAL = 1750;   // ms from click until the far side starts to show
+const OPEN = 420;     // the scene's far point drifting to the middle of the screen
+const DOORS = 560;    // the two leaves swinging open
+const DOLLY_FROM = 260, DOLLY_TO = 1180;   // the page carried toward you until the doorway is the screen
+const BANG = 1500;    // the journey reaches its heart
+const SETTLE = 820;   // the journey drawing back into the door on the far side
+const BACK = 1000;    // the way back
 
 type Colors = { gilt: string; ink: string; ground: string };
 type Frame = { ctx: CanvasRenderingContext2D; t: number; dt: number; v: number; k: number; ox: number; oy: number; W: number; vw: number; vh: number; c: Colors };
@@ -295,37 +307,122 @@ function clip(root: HTMLElement, r: DOMRect, vw: number, vh: number) {
   set('--t', r.top); set('--r', vw - r.right); set('--b', vh - r.bottom); set('--l', r.left); set('--rad', r.width / 2);
 }
 
+/** Set the doorway: the part of the scene that shows, as an arch with a square foot. */
+function clipTo(root: HTMLElement, l: number, t: number, r: number, b: number, rad: number, vw: number, vh: number) {
+  root.style.clipPath = `inset(${t.toFixed(1)}px ${(vw - r).toFixed(1)}px ${(vh - b).toFixed(1)}px ${l.toFixed(1)}px round ${rad.toFixed(1)}px ${rad.toFixed(1)}px 0 0)`;
+}
+
+/**
+ * The two leaves of a door. The arch is copied twice, each copy shown through one half and hung on its
+ * outer edge, so the door's own picture, rings and name swing with it. The copies sit inside
+ * shallow copies of the gate and of its row, so every style that reaches the real arch reaches
+ * them too, whichever row or page the gate is on.
+ */
+function leaves(el: HTMLElement, r: DOMRect, open: boolean) {
+  const arch = el.querySelector<HTMLElement>('.q-portal-arch');
+  if (!arch || !el.parentElement) return null;
+  const host = el.parentElement.cloneNode(false) as HTMLElement;
+  const shell = el.cloneNode(false) as HTMLElement;
+  for (const n of [host, shell]) { n.removeAttribute('id'); n.removeAttribute('aria-label'); n.setAttribute('aria-hidden', 'true'); }
+  for (const k of ['href', 'data-portal', 'data-astro-prefetch']) shell.removeAttribute(k);   // a picture of a door, not a second door
+  shell.setAttribute('tabindex', '-1');
+  shell.className = shell.className.replace(/\bwarp-\S+/g, '');
+  host.classList.add('warp-doors'); shell.classList.add('warp-doors-shell');
+  host.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;`;
+  // How far each leaf stands open: 0 is shut, 1 is swung right back (87 degrees, just short of edge-on).
+  const pose = (leaf: HTMLElement, side: 'l' | 'r', a: number) => { leaf.style.transform = a <= 0 ? 'none' : `rotateY(${((side === 'l' ? 87 : -87) * a).toFixed(2)}deg)`; };
+  const pair = (['l', 'r'] as const).map((side) => {
+    // Each leaf is a window half the door wide, with a whole copy of the arch behind it, so the two never overlap.
+    const leaf = document.createElement('span');
+    leaf.className = `warp-leaf warp-leaf-${side}`;
+    leaf.append(arch.cloneNode(true));
+    pose(leaf, side, open ? 1 : 0);
+    shell.append(leaf);
+    return { leaf, side };
+  });
+  host.append(shell);
+  document.body.append(host);
+  let gone = false;
+  return {
+    host,
+    /** Swing open or shut over `ms`, drawn frame by frame; the right leaf starts a moment after the left. */
+    swing(on: boolean, ms: number) {
+      const start = performance.now(), lag = 45;
+      const ease = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+      const step = (now: number) => {
+        if (gone) return;
+        let more = false;
+        for (const { leaf, side } of pair) {
+          const u = Math.min(Math.max((now - start - (side === 'r' ? lag : 0)) / ms, 0), 1);
+          pose(leaf, side, on ? ease(u) : 1 - ease(u));
+          if (u < 1) more = true;
+        }
+        if (more) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    },
+    remove() { gone = true; host.remove(); },
+  };
+}
+
+/** The parts of the page that are carried toward you: everything but the bar on top. */
+const carried = () => [...document.querySelectorAll<HTMLElement>('.sheet, .site-foot')];
+
 export function warp(el: HTMLElement, go: () => void) {
   if (active) return;
   const vw = window.innerWidth, vh = window.innerHeight;
-  const r = (el.querySelector<HTMLElement>('.q-portal-arch') ?? el).getBoundingClientRect();
+  el.classList.add('warp-flat');   // a wing of the triptych stands square before its doors open
+  let r = (el.querySelector<HTMLElement>('.q-portal-arch') ?? el).getBoundingClientRect();
+  if (!el.querySelector('.q-portal-arch')) {
+    // A door with no arch of its own (the TheQMLGuy button, a gate's word in the home page's question):
+    // the doorway is an arch drawn about it, a little taller than wide.
+    const w = Math.max(r.width, 96), h = w * 1.3;
+    r = new DOMRect(r.left + r.width / 2 - w / 2, r.top + r.height / 2 - h * 0.55, w, h);
+  }
   const tone = el.dataset.tone ?? 'gilt';
   const verb = el.dataset.verb;
   const c = colors();
 
+  const doors = leaves(el, r, false);
   const root = document.createElement('div');
   root.className = 'warp';
   root.dataset.tone = tone;
   root.setAttribute('aria-hidden', 'true');
-  clip(root, r, vw, vh);
-  root.style.setProperty('--open', `${OPEN}ms`);
   root.style.background = c.ground;
+  clipTo(root, r.left, r.top, r.right, r.bottom, r.width / 2, vw, vh);
   const srf = surface(root, verb, vw, vh, c);
   document.body.append(root);
   el.classList.add('warp-from', `warp-from-${verb ?? 'door'}`);
+  document.documentElement.dataset.warpIn = '';   // the bar on top lifts out of the way
 
+  // The point you travel toward: a little below the middle of the arch, where its rings meet the floor.
   const cx = r.left + r.width / 2, cy = r.top + r.height * 0.55;
   const W = Math.max(vw, vh) * 0.5;
+  // How far the page must come before the doorway is wider and taller than the screen.
+  const S = 2.6 * Math.max(vw / r.width, vh / r.height);
+  const page = carried().map((n) => { const b = n.getBoundingClientRect(); n.style.transformOrigin = `${cx - b.left}px ${cy - b.top}px`; n.style.willChange = 'transform'; return n; });
+  if (doors) doors.host.style.transformOrigin = `${cx - r.left}px ${cy - r.top}px`;
   const start = performance.now();
-  let last = start, raf = 0, done = false, ox = cx, oy = cy;
+  let last = start, raf = 0, done = false, ox = cx, oy = cy, through = false, brake = 1;
 
-  // The scene keeps moving until the page has fully opened through it.
+  // The scene keeps moving until the far side has fully taken its place.
   const frame = (now: number) => {
     const t = now - start, dt = Math.min(now - last, 50); last = now;
     const k = Math.min(t / BANG, 1);
-    const v = 0.004 + 0.03 * k * k;   // the journey gathers pace
-    const o = Math.min(t / OPEN, 1);
-    ox = cx + (vw / 2 - cx) * o; oy = cy + (vh / 2 - cy) * o;
+    const v = (0.004 + 0.03 * k * k) * brake;   // the journey gathers pace
+    if (!through) {
+      const u = Math.min(Math.max((t - DOLLY_FROM) / (DOLLY_TO - DOLLY_FROM), 0), 1);
+      const e = u * u * (3 - 2 * u) * u;                 // slow to start, then it takes you
+      const s = Math.exp(Math.log(S) * e);               // each moment brings it closer by the same share
+      const o = Math.min(t / DOLLY_TO, 1), oe = o * o * (3 - 2 * o);
+      const tx = (vw / 2 - cx) * oe, ty = (vh / 2 - cy) * oe;   // the doorway drifts to the middle as it comes
+      ox = cx + tx; oy = cy + ty;
+      const move = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${s.toFixed(4)})`;
+      for (const n of page) n.style.transform = move;
+      if (doors) { doors.host.style.transform = move; doors.host.style.opacity = String(1 - Math.max(0, (u - 0.55) / 0.3)); }
+      if (u >= 1) { through = true; root.style.clipPath = 'none'; doors?.remove(); }
+      else clipTo(root, ox + (r.left - cx) * s, oy + (r.top - cy) * s, ox + (r.right - cx) * s, oy + (r.bottom - cy) * s, (r.width / 2) * s, vw, vh);
+    }
     if (srf.three) srf.three.render(t, dt, v, k, ox, oy);
     else { const ctx = srf.ctx!; paint(ctx, () => srf.draw!({ ctx, t, dt, v, k, ox, oy, W, vw, vh, c }), ox, oy, vw, vh, k, c); }
     if (t >= TOTAL) finish();
@@ -337,23 +434,40 @@ export function warp(el: HTMLElement, go: () => void) {
     if (done) return; done = true;
     window.removeEventListener('pointerdown', skip, true);
     window.removeEventListener('keydown', skip, true);
+    through = true; root.style.clipPath = 'none'; doors?.remove();   // skipped early: the doorway is the screen at once
     try {
       if (verb !== 'home') sessionStorage.setItem(RETURN, JSON.stringify({ from: location.pathname, href: el.dataset.portal, verb, tone }));
     } catch {}
     const external = el.hasAttribute('data-external');
     if (external) { go(); return; }   // a plain page loads fresh: the scene simply holds until it does
-    // Keep the scene over the page while the router swaps it in, then open the page through it.
+    // Keep the scene over the page while the router swaps it in, then let the far side take its place.
     root.classList.add('warp-exit');
     document.documentElement.dataset.warping = '';   // no cross-fade: the scene itself reveals the page
     let opened = false;
+    const end = () => { cancelAnimationFrame(raf); root.remove(); srf.three?.dispose(); active = null; delete document.documentElement.dataset.warping; };
     const open = () => {
       if (opened) return; opened = true;
       document.removeEventListener('astro:after-swap', keep);
+      delete document.documentElement.dataset.warpIn;
+      // The door you came in through, beside the new page's title: the journey draws back into it.
+      const door = document.querySelector<HTMLElement>('.hero-door');
+      const arch = door?.querySelector<HTMLElement>('.q-portal-arch');
+      const d = arch?.getBoundingClientRect();
+      if (door && d && d.width > 8 && d.top >= 0 && d.bottom <= vh) {
+        door.closest('.hero-side')?.classList.add('warp-arrived');
+        settle(root, d, vw, vh, (e) => { brake = 1 - 0.85 * e; }, () => {
+          end();
+          door.classList.add('warp-home');
+          setTimeout(() => door.classList.remove('warp-home'), 1000);
+        });
+        return;
+      }
       const f = srf.three ? srf.three.focus() : { x: ox, y: oy };
-      const end = () => { cancelAnimationFrame(raf); root.remove(); srf.three?.dispose(); active = null; delete document.documentElement.dataset.warping; };
+      // no door beside the title (a phone, or a page without one): the page opens out of the scene itself
       if (f.w) reflect(root, f.x, f.y, f.w, f.h, f.shape ?? 'arch', vw, vh, c, end); else burn(root, f.x, f.y, vw, vh, c, false, end);
     };
-    const keep = () => { document.body.append(root); requestAnimationFrame(open); };
+    // The router swaps the page's attributes too, so the mark that says "a journey is showing this page" is set again.
+    const keep = () => { document.documentElement.dataset.warping = ''; document.body.append(root); requestAnimationFrame(open); };
     document.addEventListener('astro:after-swap', keep);
     setTimeout(open, 4000);   // if the page is slow to arrive, open anyway
     go();
@@ -363,11 +477,43 @@ export function warp(el: HTMLElement, go: () => void) {
 
   if (srf.ctx) { srf.ctx.fillStyle = c.ground; srf.ctx.fillRect(0, 0, vw, vh); }
   requestAnimationFrame(() => {
-    root.classList.add('opening');
+    doors?.swing(true, DOORS);
     raf = requestAnimationFrame(frame);
     window.addEventListener('pointerdown', skip, true);
     window.addEventListener('keydown', skip, true);
   });
+}
+
+/**
+ * Coming out: the journey, which fills the screen, draws back into the small door beside the new
+ * page's title and is gone, with a gold rim on its edge all the way. The page was there all along;
+ * it only comes into view as the doorway shrinks.
+ */
+function settle(root: HTMLElement, d: DOMRect, vw: number, vh: number, onStep: (e: number) => void, done: () => void) {
+  const rim = document.createElement('div');
+  rim.className = 'warp-rim'; rim.setAttribute('aria-hidden', 'true');
+  document.body.append(rim);
+  // From an arch far bigger than the screen (so its curve is off the top) to the door's own arch.
+  const from = { l: -vw * 0.35, t: -vh * 0.6, r: vw * 1.35, b: vh + 4, rad: vw * 0.85 };
+  const to = { l: d.left, t: d.top, r: d.right, b: d.bottom, rad: d.width / 2 };
+  // The journey goes with its doorway: its bright middle is carried to the door, and it draws away as it goes.
+  const scene = root.querySelector<HTMLElement>('canvas');
+  const dx = (d.left + d.right) / 2 - vw / 2, dy = d.top + d.height * 0.55 - vh / 2;
+  const start = performance.now();
+  const step = (now: number) => {
+    const u = Math.min((now - start) / SETTLE, 1);
+    const e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+    const mix = (a: number, b: number) => a + (b - a) * e;
+    const l = mix(from.l, to.l), t = mix(from.t, to.t), r = mix(from.r, to.r), b = mix(from.b, to.b), rad = mix(from.rad, to.rad);
+    clipTo(root, l, t, r, b, rad, vw, vh);
+    rim.style.cssText = `left:${l}px;top:${t}px;width:${r - l}px;height:${b - t}px;border-radius:${rad}px ${rad}px 0 0;opacity:${Math.min(1, u * 4)};`;
+    root.style.opacity = String(1 - Math.max(0, (u - 0.82) / 0.18));
+    if (scene) scene.style.transform = `translate(${(dx * e).toFixed(1)}px, ${(dy * e).toFixed(1)}px) scale(${(1 - 0.62 * Math.max(0, (e - 0.4) / 0.6)).toFixed(4)})`;
+    onStep(e);
+    if (u < 1) requestAnimationFrame(step);
+    else { rim.remove(); done(); }
+  };
+  requestAnimationFrame(step);
 }
 
 /** A torn, uneven circle: a coastline more than a circle, slowly shifting like a flame's edge. */
@@ -452,7 +598,11 @@ let bloomCanvas: HTMLCanvasElement | null = null;
  *  blurs it cheaply), haze toward the far end and a darker rim, like a lens. */
 function paint(ctx: CanvasRenderingContext2D, draw: () => void, ox: number, oy: number, vw: number, vh: number, k: number, c: Colors) {
   ctx.globalCompositeOperation = 'source-over';
-  ctx.globalAlpha = 0.42; ctx.fillStyle = c.ground; ctx.fillRect(0, 0, vw, vh);   // motion trails
+  // Streaks: the last frame is drawn again a little larger, about the point you are heading for, so every light
+  // leaves a line behind it pointing away from that point. The faster the journey, the longer the lines.
+  const z = 1.01 + 0.032 * k * k;
+  ctx.globalAlpha = 1; ctx.drawImage(ctx.canvas, ox - ox * z, oy - oy * z, vw * z, vh * z);
+  ctx.globalAlpha = 0.38; ctx.fillStyle = c.ground; ctx.fillRect(0, 0, vw, vh);   // and each frame fades a little
   ctx.globalCompositeOperation = 'lighter';
   ctx.globalAlpha = 1;
   draw();
@@ -490,9 +640,10 @@ function glow(ctx: CanvasRenderingContext2D, x: number, y: number, k: number, c:
 
 /** Clear whatever a gate left on screen: a new page, or this one shown again from the browser's back cache. */
 export function clearWarp() {
-  document.querySelectorAll('.warp:not(.warp-exit)').forEach((n) => n.remove());
-  if (!document.querySelector('.warp-exit')) active = null;
-  document.querySelectorAll('.warp-from').forEach((n) => n.className = n.className.replace(/\bwarp-from\S*/g, '').trim());
+  document.querySelectorAll('.warp:not(.warp-exit), .warp-doors, .warp-rim').forEach((n) => n.remove());
+  if (!document.querySelector('.warp-exit')) { active = null; delete document.documentElement.dataset.warpIn; }
+  for (const n of carried()) { n.style.transform = ''; n.style.transformOrigin = ''; n.style.willChange = ''; }
+  document.querySelectorAll('.warp-from, .warp-flat, .warp-ajar').forEach((n) => n.className = n.className.replace(/\bwarp-(from|flat|ajar)\S*/g, '').trim());
 }
 
 /** Older trips left a note for a landing flash; the page now opens through the scene itself. */
@@ -518,6 +669,7 @@ export function comeBack() {
   // wait a frame so the browser has put the scroll back where it was
   requestAnimationFrame(() => requestAnimationFrame(() => {
     const vw = window.innerWidth, vh = window.innerHeight;
+    gate.classList.add('warp-flat');   // a wing of the triptych stands square while the journey returns to it
     const r = (gate.querySelector<HTMLElement>('.q-portal-arch') ?? gate).getBoundingClientRect();
     const inView = r.bottom > 0 && r.top < vh;
     const c = colors();
@@ -531,6 +683,12 @@ export function comeBack() {
     document.body.append(root);
     gate.classList.add('warp-home');
     burn(root, vw / 2, vh / 2, vw, vh, c, true, () => {});
+    // The page comes back from close up, about the gate, as the journey runs out.
+    if (inView) for (const n of carried()) {
+      const b = n.getBoundingClientRect();
+      n.style.transformOrigin = `${r.left + r.width / 2 - b.left}px ${r.top + r.height * 0.55 - b.top}px`;
+      n.animate([{ transform: 'scale(1.6)' }, { transform: 'none' }], { duration: BACK, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' }).finished.then(() => { n.style.transformOrigin = ''; }, () => {});
+    }
 
     const W = Math.max(vw, vh) * 0.5;
     const cx = inView ? r.left + r.width / 2 : vw / 2, cy = inView ? r.top + r.height * 0.55 : vh / 2;
@@ -551,7 +709,15 @@ export function comeBack() {
       }
       if (t >= BACK) {
         root.remove(); srf.three?.dispose();
-        setTimeout(() => gate.classList.remove('warp-home'), 700);
+        // The two leaves swing shut over the gate, and it is a door again.
+        const now2 = (gate.querySelector<HTMLElement>('.q-portal-arch') ?? gate).getBoundingClientRect();
+        const doors = inView ? leaves(gate, now2, true) : null;
+        if (doors) {
+          gate.classList.add('warp-ajar');
+          doors.swing(false, 520);
+          setTimeout(() => { doors.remove(); gate.classList.remove('warp-ajar'); }, 600);
+        }
+        setTimeout(() => gate.classList.remove('warp-home', 'warp-flat'), 700);
         return;
       }
       requestAnimationFrame(frame);

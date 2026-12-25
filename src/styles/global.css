@@ -54,22 +54,27 @@
 .prose .katex { font-size: 1.06em; }
 .prose .katex-display { margin: var(--space-5) 0; padding: var(--space-3) 0; overflow-x: auto; overflow-y: hidden; }
 
-::view-transition-new(root) { animation: portal-arrive 520ms var(--ease-settle); }
-::view-transition-old(root) { animation: none; }
-@keyframes portal-arrive { from { opacity: 0; transform: scale(1.03); } }
+/* Turning to another page without a gate: the new page rises through an arch that opens from the foot of the screen
+   until it is wider than the screen, while the old page steps back behind it. The bar on top stays where it is. */
+.site-nav { view-transition-name: site-nav; }
+::view-transition-group(site-nav) { z-index: 2; }
+::view-transition-new(root) { animation: arch-rise 720ms var(--ease-portal) both; }
+::view-transition-old(root) { animation: arch-recede 720ms var(--ease-portal) both; }
+@keyframes arch-rise { from { clip-path: inset(100% 22% 0 22% round 28vw 28vw 0 0); } to { clip-path: inset(-32vw -20% 0 -20% round 70vw 70vw 0 0); } }
+@keyframes arch-recede { to { transform: scale(0.95); opacity: 0.3; } }
 
 @media (max-width: 900px) {
   .prose { font-size: 18px; }
   .prose .table-wrap { margin-left: 0; margin-right: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-new(root) { animation: none; }
+  ::view-transition-new(root), ::view-transition-old(root) { animation: none; }
 }
 
 /* Analogy first, everywhere: text is written in everyday analogies by default, and each analogy opens, in the same
    place, into its formal treatment (src/components/Fold.astro, src/scripts/fold.ts). No boxes or breaks at the joins. */
 span.seg::after { content: ' '; }
-.s-short { cursor: pointer; text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, var(--ink) 30%, transparent); text-underline-offset: 0.25em; transition: color 160ms var(--ease-press), text-decoration-color 160ms var(--ease-press); }
+.s-short { cursor: pointer; text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, var(--ink) 20%, transparent); text-decoration-thickness: 1px; text-underline-offset: 0.3em; transition: color 160ms var(--ease-press), text-decoration-color 160ms var(--ease-press); }
 .s-short:hover, .s-short:focus-visible { color: var(--gilt-ink); text-decoration-color: var(--gilt-ink); outline: none; }
 div.s-short { text-decoration: none; border-left: 2px dotted color-mix(in srgb, var(--ink) 30%, transparent); padding-left: 0.8em; }
 div.s-short:hover, div.s-short:focus-visible { border-left-color: var(--gilt-ink); }

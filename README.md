@@ -160,6 +160,16 @@ The whole site uses the **TheQMLGuy design system**, a "royal codex".
   - Every page's hero carries the door you came in through (`src/components/HeroDoor.astro`) with a handwritten note under it.
   - The long read sits on a solid sheet with the dot grid only at the page edge; asides are Callouts, tables use the WorkedTable frame.
   - The footer: the night seal, the signature, the verbs.
+- **The plate layer** (the last part of `public/codex/site.css`, still three inks):
+  - The home page opens on a stage: the Flammarion engraving edge to edge, with the question standing on it. The three words *real*, *possible* and *projected* are the three gates, so each one is a door.
+  - The three main gates are a triptych: each has its old picture printed inside the arch, and the two outer ones are hinged toward the middle like the wings of an altarpiece.
+  - Paper grain over the ground, a lamp-lift under the top of the page, the nav's lower edge filling in gold as the page is read, picture bands that slide as the page scrolls, and things rising into place as they scroll into view (only where the browser can tie motion to scroll; elsewhere they simply stand there).
+- **Illusions** (`src/components/Illusion.astro`): four visual illusions are set into the pages as ornaments, each a small case of the site's question, what is on the page against what the eye reports. Press one and the trick is taken away, with a note on what is really drawn and a link to the earlier work.
+  - Over "Three lenses": a Kanizsa triangle, three discs and a triangle that is not drawn.
+  - Beside the home passage: a Necker cube, the box of "to think outside the box, I first build the box".
+  - Over "The other doors": a scintillating grid.
+  - At the foot of every page: a café wall.
+- **Going through a gate** (`src/scripts/warp.ts`, `src/scripts/warp3d.ts`, `src/styles/warp.css`): the arch splits into two leaves that swing inward, the page itself is carried toward you until the doorway is the screen, the gate's own journey runs, and on the far side it draws back into the small door beside that page's title and shuts behind you. Coming back, it runs the other way and the leaves swing shut. Any other link turns the page through a rising arch (`src/styles/global.css`). Reduced motion skips all of it.
 - **Where things live**:
   - The design system's files: `public/codex/` (`codex.css`, `codex.js`, fonts, favicon).
   - The site layer shared by every page (VerbNav, hero, Tiles grid, footer): `public/codex/site.css`.
@@ -181,7 +191,8 @@ The design-system source (tokens, components, logos, usage rules) lives in the T
 | Long thoughts | `src/data/long/*.json`, `src/pages/thoughts/<slug>/` |
 | README's live pictures | `src/pages/readme/[name].svg.ts`, drawn with `src/lib/model-layout.ts` |
 | VerbNav and footer | `src/components/SiteNav.astro`, `src/components/SiteFoot.astro` |
-| Portal effect | `src/scripts/portal.ts` + `.portal` in `src/styles/global.css` |
+| Going through a gate | `src/scripts/portal.ts` (which doors), `src/scripts/warp.ts` + `src/styles/warp.css` (the doors, the journey, the way back), `src/scripts/warp3d.ts` (the journeys in real 3D) |
+| Illusions | `src/components/Illusion.astro` |
 | Design tokens | `public/codex/codex.css` (system), `src/styles/tokens.css` (site bindings) |
 | AI debates (sources) | `artificial-intelligence-exploration/debates/*.md` |
 | AI debates (pages) | `public/debates/*.html` (built by `tools/publish_debates.py`) |

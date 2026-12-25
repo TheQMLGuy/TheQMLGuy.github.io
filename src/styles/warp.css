@@ -23,9 +23,29 @@ html[data-warping]::view-transition-old(root), html[data-warping]::view-transiti
 .warp-flash.on { transition: opacity var(--bang, 320ms) ease-in, transform var(--bang, 320ms) cubic-bezier(0.3, 0, 0.2, 1); opacity: 0.92; transform: scale(3); }
 .warp-flash.full { opacity: 0.92; transform: scale(3); }
 
-/* The gate itself leans toward you as it opens. */
-.q-portal.warp-from .q-portal-arch { transform: scale(1.06); transition: transform 420ms cubic-bezier(0.7, 0, 0.15, 1); }
-.q-portal.warp-from .q-portal-ring { transform: scale(1.5); opacity: 0; }
+/* ---------- The doors: two leaves, each a copy of the arch cut to one half and hung on its outer edge ---------- */
+.warp-doors { position: fixed !important; z-index: 123; display: block !important; padding: 0 !important; margin: 0 !important; pointer-events: none; perspective: 1100px; perspective-origin: 50% 55%; will-change: transform, opacity; }
+.warp-doors-shell { position: absolute !important; inset: 0; display: block !important; width: auto !important; height: auto !important; margin: 0 !important; transform: none !important; translate: none !important; opacity: 1 !important; animation: none !important; transform-style: preserve-3d; }
+.warp-leaf { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; }
+.warp-leaf-l { left: 0; transform-origin: 0 50%; }
+.warp-leaf-r { left: 50%; transform-origin: 100% 50%; }
+.warp-leaf > .q-portal-arch { position: absolute !important; top: 0; left: 0; width: 200% !important; height: 100% !important; box-shadow: none !important; transform: none !important; transition: none !important; }
+.warp-leaf-r > .q-portal-arch { left: -100%; }
+/* A wing of the home page's triptych stands square while a journey leaves from it or returns to it. */
+.q-portal.warp-flat { transform: none !important; transition: none !important; }
+/* While its leaves are off their hinges the gate itself is only a dark doorway. */
+.q-portal.warp-ajar .q-portal-arch { background: var(--ground-sunk); }
+.q-portal.warp-ajar .q-portal-arch > * { visibility: hidden; }
+
+/* The bar on top lifts away while you go through, and comes back down on the far side. */
+.site-nav { transition: transform 460ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+html[data-warp-in] .site-nav { transform: translateY(-110%); transition: transform 520ms cubic-bezier(0.7, 0, 0.15, 1) 160ms; }
+
+/* Coming out: the gold rim on the doorway as the journey draws back into the door beside the page's title. */
+.warp-rim { position: fixed; z-index: 122; pointer-events: none; box-sizing: border-box; border: 3px solid var(--gilt);
+  box-shadow: 0 0 0 1px var(--edge-side), 0 0 32px color-mix(in srgb, var(--gilt) 60%, transparent), inset 0 0 40px color-mix(in srgb, var(--gilt) 35%, transparent); }
+/* That door must be standing still, in its place, for the journey to find it. */
+html[data-warping] .hero > .hero-side, .hero > .hero-side.warp-arrived { animation: none; }
 
 /* Landing: the page comes out of the flash, and a ring rolls outward from the middle. */
 .warp-land { position: fixed; inset: 0; z-index: 120; pointer-events: none; display: grid; place-items: center; overflow: hidden; }
@@ -56,5 +76,5 @@ html[data-warping]::view-transition-old(root), html[data-warping]::view-transiti
 .q-nav-brand.warp-from { transform: scale(1.12); transition: transform 300ms ease; }
 
 @media (prefers-reduced-motion: reduce) {
-  .warp, .warp-land { display: none; }
+  .warp, .warp-land, .warp-doors, .warp-rim { display: none !important; }
 }

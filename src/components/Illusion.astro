@@ -1,0 +1,139 @@
+---
+// A visual illusion, set into the page as an ornament. Each one is a small case of the site's own question:
+// what is on the page (the land) and what the eye reports (the map) come apart.
+// Every illusion can be checked: press it, the trick is taken away, and a note says what is really drawn,
+// with a link to the earlier work. Nothing here is a fourth ink: gold is what you press, pearl is what you read.
+//   kanizsa: three discs with a slice cut out; the eye draws a triangle between them that is not on the page.
+//   necker:  twelve lines; the eye sees a box, and the box flips between two boxes.
+//   grid:    pearl dots where grey bars cross; dark dots flicker in the dots you are not looking at.
+//   cafe:    rows of tiles between level lines; the lines look as if they slope.
+interface Props { kind: 'kanizsa' | 'necker' | 'grid' | 'cafe' }
+const { kind } = Astro.props;
+
+const meta = {
+  kanizsa: {
+    label: 'Three discs. Press to check whether a triangle is drawn between them.',
+    truth: 'No triangle is drawn here, only three discs with a slice cut out. The eye joins the slices.',
+    name: 'Kanizsa triangle (Gaetano Kanizsa, 1955)', href: 'https://en.wikipedia.org/wiki/Illusory_contours',
+  },
+  necker: {
+    label: 'A box drawn with twelve lines. Press to see the two boxes it can be.',
+    truth: 'One drawing, two boxes: the lines never say which face is in front, so the eye keeps choosing.',
+    name: 'Necker cube (Louis Albert Necker, 1832)', href: 'https://en.wikipedia.org/wiki/Necker_cube',
+  },
+  grid: {
+    label: 'A grid of pearl dots. Press to check whether any dot is dark.',
+    truth: 'Every dot is the same pearl. The dark ones appear only where you are not looking, and only while the grey bars are there.',
+    name: 'Scintillating grid (Schrauf, Lingelbach and Wist, 1997)', href: 'https://en.wikipedia.org/wiki/Grid_illusion',
+  },
+  cafe: {
+    label: 'Rows of tiles between lines. Press to check whether the lines are level.',
+    truth: 'Every line here is level. Slide the rows into step and the slope goes.',
+    name: 'Café wall illusion (Richard Gregory and Priscilla Heard, 1979)', href: 'https://en.wikipedia.org/wiki/Caf%C3%A9_wall_illusion',
+  },
+}[kind];
+
+// Kanizsa: a disc with a 60 degree slice cut out, the slice pointing at angle `at` (degrees, clockwise from the right).
+const R = 21;
+const disc = (cx: number, cy: number, at: number) => {
+  const rad = (d: number) => (d * Math.PI) / 180;
+  const p = (d: number) => `${(cx + R * Math.cos(rad(d))).toFixed(2)} ${(cy + R * Math.sin(rad(d))).toFixed(2)}`;
+  return `M${cx} ${cy} L${p(at + 30)} A${R} ${R} 0 1 1 ${p(at - 30)} Z`;
+};
+const discs = [
+  { cx: 66, cy: 25, at: 90 },
+  { cx: 18, cy: 108, at: -30 },
+  { cx: 114, cy: 108, at: 210 },
+];
+---
+<span class:list={['illusion', `illusion-${kind}`]}>
+  <button type="button" class="illusion-fig" aria-expanded="false" aria-label={meta.label}>
+    {kind === 'kanizsa' && (
+      <svg viewBox="0 0 132 132" aria-hidden="true">
+        {discs.map((d) => <path class="kz-disc" d={disc(d.cx, d.cy, d.at)} style={`transform-origin: ${d.cx}px ${d.cy}px`} />)}
+      </svg>
+    )}
+    {kind === 'necker' && (
+      <svg viewBox="0 0 96 96" aria-hidden="true">
+        <path class="nk-face nk-face-a" d="M12 32H64V84H12Z" />
+        <path class="nk-face nk-face-b" d="M32 12H84V64H32Z" />
+        <path class="nk-line" d="M12 32H64V84H12ZM32 12H84V64H32ZM12 32L32 12M64 32L84 12M64 84L84 64M12 84L32 64" />
+      </svg>
+    )}
+    {kind === 'grid' && <span class="sg" aria-hidden="true"></span>}
+    {kind === 'cafe' && (
+      <span class="cw" aria-hidden="true">
+        {[0, 1, 2, 1, 0, 1, 2].map((n) => <span class="cw-row" style={`--shift: ${n}`}></span>)}
+      </span>
+    )}
+  </button>
+  <span class="illusion-note note" hidden>{meta.truth} <a href={meta.href}>{meta.name}</a>.</span>
+</span>
+
+<style>
+  .illusion { display: inline-flex; flex-direction: column; align-items: center; gap: var(--space-2); max-width: 100%; }
+  .illusion-fig { display: block; padding: 0; margin: 0; border: 0; background: none; color: inherit; cursor: pointer; line-height: 0; border-radius: var(--radius-1); -webkit-tap-highlight-color: transparent; }
+  .illusion-fig:focus-visible { outline: var(--stroke-edge) solid var(--focus); outline-offset: 6px; }
+  .illusion-note { max-width: 30em; color: var(--ink-muted); text-align: center; text-wrap: balance; animation: illusion-note var(--dur-reveal) var(--ease-settle) both; }
+  .illusion-note[hidden] { display: none; }
+  .illusion-note a { color: var(--gilt-ink); }
+  @keyframes illusion-note { from { opacity: 0; transform: translateY(-6px); } }
+
+  /* Kanizsa: the three discs are gold, because they are what you press. Checked, each turns its slice away. */
+  .illusion-kanizsa svg { width: 128px; height: 128px; overflow: visible; }
+  .kz-disc { fill: var(--gilt-ink); transition: transform 700ms var(--ease-portal); }
+  .illusion-kanizsa.is-true .kz-disc { transform: rotate(180deg); }
+  .illusion-kanizsa .kz-disc:nth-child(2) { transition-delay: 70ms; }
+  .illusion-kanizsa .kz-disc:nth-child(3) { transition-delay: 140ms; }
+
+  /* Necker: twelve pearl lines. Checked, the two boxes it can be take turns: first one face comes forward, then the other. */
+  .illusion-necker svg { width: 60px; height: 60px; overflow: visible; }
+  .nk-line { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+  .nk-face { fill: var(--gilt); opacity: 0; }
+  .illusion-necker.is-true .nk-face-a { animation: nk-turn 3.2s steps(1) infinite; }
+  .illusion-necker.is-true .nk-face-b { animation: nk-turn 3.2s steps(1) -1.6s infinite; }
+  @keyframes nk-turn { 0% { opacity: 0.85; } 50%, 100% { opacity: 0; } }
+
+  /* The scintillating grid: a dark plate, grey bars, pearl dots where they cross. Checked, the bars go and the dots stay. */
+  .sg { --p: 32px; position: relative; display: block; width: calc(var(--p) * 9); max-width: 100%; height: calc(var(--p) * 3); background: var(--sg-plate); border: var(--stroke-edge) solid var(--edge); border-radius: var(--radius-1); box-shadow: var(--extrude-1); overflow: hidden; }
+  .sg::before, .sg::after { content: ''; position: absolute; inset: 0; }
+  .sg::before { background:
+    repeating-linear-gradient(90deg, transparent 0 12.5px, var(--sg-bar) 12.5px 19.5px, transparent 19.5px var(--p)),
+    repeating-linear-gradient(0deg, transparent 0 12.5px, var(--sg-bar) 12.5px 19.5px, transparent 19.5px var(--p));
+    transition: opacity 600ms var(--ease-portal); }
+  .sg::after { background: radial-gradient(circle at 16px 16px, var(--sg-dot) 0 5.1px, transparent 5.7px) 0 0 / var(--p) var(--p); }
+  .illusion-grid { --sg-plate: var(--ground-sunk); --sg-bar: var(--ink-faint); --sg-dot: var(--ink); }
+  :global([data-theme="vellum"]) .illusion-grid, :global([data-theme="light"]) .illusion-grid { --sg-plate: var(--ink); --sg-bar: var(--ink-faint); --sg-dot: var(--ground); }
+  .illusion-grid.is-true .sg::before { opacity: 0; }
+
+  /* The café wall: pearl and dark tiles, a grey line of mortar under each row, every other row stepped sideways.
+     Checked, the rows slide into step, the tiles stack into columns, and the lines stop sloping. */
+  .illusion-cafe { display: flex; width: 100%; }
+  .illusion-cafe .illusion-fig { width: 100%; }
+  .cw { --tile: 38px; display: block; border-top: var(--stroke-edge) solid var(--cw-mortar); }
+  .cw-row { display: block; height: 26px; border-bottom: var(--stroke-edge) solid var(--cw-mortar);
+    background: repeating-linear-gradient(90deg, var(--cw-a) 0 var(--tile), var(--cw-b) var(--tile) calc(var(--tile) * 2));
+    background-position-x: calc(var(--shift) * var(--tile) / 2); transition: background-position-x 900ms var(--ease-portal); }
+  .illusion-cafe { --cw-a: var(--ink); --cw-b: var(--ground-sunk); --cw-mortar: var(--ink-faint); }
+  .illusion-cafe.is-true .cw-row { background-position-x: 0; }
+  @media (max-width: 760px) { .cw { --tile: 28px; } .cw-row { height: 20px; } }
+</style>
+
+<script>
+  // One listener for every illusion on every page: press one and it shows what is really drawn; press again and the
+  // trick comes back. The note is in the page all along (hidden), so a screen reader finds it when the button opens.
+  declare global { interface Window { __illusions?: boolean } }
+  if (!window.__illusions) {
+    window.__illusions = true;
+    document.addEventListener('click', (e) => {
+      const fig = (e.target as HTMLElement).closest<HTMLElement>('.illusion-fig');
+      const box = fig?.closest<HTMLElement>('.illusion');
+      if (!fig || !box) return;
+      const on = !box.classList.contains('is-true');
+      box.classList.toggle('is-true', on);
+      fig.setAttribute('aria-expanded', String(on));
+      const note = box.querySelector<HTMLElement>('.illusion-note');
+      if (note) note.hidden = !on;
+    });
+  }
+</script>

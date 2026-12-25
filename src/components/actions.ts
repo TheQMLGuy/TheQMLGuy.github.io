@@ -12,13 +12,16 @@ export interface AvatarAction {
   line: string;
   /** Portal ink: gilt = the main world, pearl = reasons and personal worlds, night = maps and catalogues. */
   tone: 'gilt' | 'pearl' | 'night';
+  /** One of the two main gates, drawn above the others: the model of reality and the model of possibility. */
+  main?: boolean;
 }
 
 // The avatar's actions, in the order it offers them. Every world here is about AI.
 export const actions: AvatarAction[] = [
+  { verb: 'trace', world: 'Model of Reality', href: '/model/', line: 'My model of reality, version by version. Watch it grow as I study more.', tone: 'gilt', main: true },
+  { verb: 'stretch', world: 'Model of Possibility', href: '/possibility/', line: 'My map of what is possible, and what stretches it. Always a subset of reality.', tone: 'gilt', main: true },
   { verb: 'read', world: 'Thoughts', href: '/thoughts/', line: 'A model at its youngest. My raw ideas, each branched out by Claude into papers and links.', tone: 'gilt' },
   { verb: 'argue', world: 'AI Debates', href: '/debates/', reload: true, line: 'One question, several answers, each with its evidence. Watch where every one of them breaks.', tone: 'pearl' },
   { verb: 'ask', world: 'Catalogue', href: '/catalogue/', line: 'The map of what I know, only just begun. It will never be finished, and that is the point.', tone: 'night' },
   { verb: 'tinker', world: 'Tools', href: '/Tools/', reload: true, line: "Don't take anyone's word for how it behaves. Change one thing and watch.", tone: 'pearl' },
-  { verb: 'trace', world: 'Model of Reality', href: '/model/', line: 'My model of reality, version by version. Watch it grow as I study more.', tone: 'gilt' },
 ];

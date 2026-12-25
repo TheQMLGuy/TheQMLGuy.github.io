@@ -22,77 +22,19 @@ import { latest, versionSlug, summaryHtml } from '../lib/model';
     </div>
     <div class="home-body">
     <article class="home-essay essay">
-      <p class="fold-hint ui-s">The short version, one line each. Open any line into its essay, and close it when you are done.</p>
-      <details class="fold">
-        <summary class="fold-btn"><span class="fold-title">Two lenses: reality and possibility</span><span class="fold-line">Every subject studies part of reality, and of everything I ask: is this reality, or a model of it?</span></summary>
-        <div class="fold-body">
-          <p>Two lenses shape how I think: reality and possibility. The first is one question I ask of everything: is this reality, or a model of reality? Reality is the thing, and every subject studies a part of it. Physics takes the laws of nature, chemistry the chemicals, geology the rocks, the philosophy of language our words. Philosophy asks what reality is and how its parts hang together, mathematics studies pattern itself, and computer science studies information and how it is processed, in machines and in nature.</p>
-          <button type="button" class="fold-close q-btn q-btn-ghost q-btn-s">close this essay</button>
-        </div>
-      </details>
-      <details class="fold">
-        <summary class="fold-btn"><span class="fold-title">My model of reality, version {latest.version}</span><span class="fold-line">What I think lies under every subject, drawn and dated each time it grows.</span></summary>
-        <div class="fold-body">
-          <p>Under all of them sits my model of reality, young and growing as I study. It is at version {latest.version} now, "{latest.title}". <Fragment set:html={summaryHtml(latest)} /> <a href={url(`model/#${versionSlug(latest)}`)}>Read the full essay on it</a>. Almost everything I know about the rock is my model of it. The rock itself goes on, and after every property I assign it, something is left to know.</p>
-          <button type="button" class="fold-close q-btn q-btn-ghost q-btn-s">close this essay</button>
-        </div>
-      </details>
-      <details class="fold">
-        <summary class="fold-btn"><span class="fold-title">Reality has no end</span><span class="fold-line">There is no end to reach, so I explore and look for how the layers connect.</span></summary>
-        <div class="fold-body">
-          <p>So I do not aim for the end of reality. There is none, and I find that poetic: the work passes from generation to generation, as physics, still unresolved, shows. In one lifetime I want to enjoy exploring, understand what has been explored, and see how its layers connect.</p>
-          <button type="button" class="fold-close q-btn q-btn-ghost q-btn-s">close this essay</button>
-        </div>
-      </details>
-      <details class="fold">
-        <summary class="fold-btn"><span class="fold-title">Fallibilism: how I hold what I think</span><span class="fold-line">Nothing I know is absolute, and nothing should block the way to learning.</span></summary>
-        <div class="fold-body">
-          <p><a href="https://en.wikipedia.org/wiki/Charles_Sanders_Peirce">Charles Sanders Peirce</a> named the way I hold what I think. <a href="https://en.wikipedia.org/wiki/Fallibilism">Fallibilism</a> is the view that our knowledge "is never absolute but always swims, as it were, in a continuum of uncertainty and of indeterminacy". It does not mean believing nothing. It means never blocking the way of inquiry, since even our surest beliefs could prove wrong. Whatever my mind takes as true now, I hold openly, happily and gracefully, and let new evidence grow it.</p>
-          <button type="button" class="fold-close q-btn q-btn-ghost q-btn-s">close this essay</button>
-        </div>
-      </details>
-      <details class="fold">
-        <summary class="fold-btn"><span class="fold-title">To think outside the box, first build the box</span><span class="fold-line">An anomaly shows only against a box, so I build mine one version at a time.</span></summary>
-        <div class="fold-body">
-          <p>And to think outside the box, you first have to build the box. <a href="https://en.wikipedia.org/wiki/Thomas_Kuhn">Thomas Kuhn</a> saw it in science, in <a href="https://en.wikipedia.org/wiki/The_Structure_of_Scientific_Revolutions"><i>The Structure of Scientific Revolutions</i></a> (1962): an anomaly shows up only against what a working paradigm expects, so a field needs its box before anything can break it. <a href="https://en.wikipedia.org/wiki/Igor_Stravinsky">Igor Stravinsky</a> said the same of music in his <i>Poetics of Music</i>: the limits he set himself were what freed him to compose. So I build my model one dated version at a time, let a thought arrive and fill it in later, and watch for where the box cracks.</p>
-          <button type="button" class="fold-close q-btn q-btn-ghost q-btn-s">close this essay</button>
-        </div>
-      </details>
-      <details class="fold">
-        <summary class="fold-btn"><span class="fold-title">Calculus is the study of ticks</span><span class="fold-line">Steps of change, counted by what happens, and a step can have many dimensions.</span></summary>
-        <div class="fold-body">
-          <p>Calculus is the study of ticks: steps of change, counted by what happens. A tick can have many dimensions, as many as the things that can change on their own, so leaving a rock in the sun is one tick that raises its volume and its temperature together. For now the <a href="https://en.wikipedia.org/wiki/Finite_difference">calculus of finite differences</a>, real steps rather than infinitely small ones, is closest to what I mean.</p>
-          <button type="button" class="fold-close q-btn q-btn-ghost q-btn-s">close this essay</button>
-        </div>
-      </details>
-      <details class="fold">
-        <summary class="fold-btn"><span class="fold-title">Possibility is a subset of reality</span><span class="fold-line">Models are not reality, instruments are my interface to it, and who is it that understands?</span></summary>
-        <div class="fold-body">
-          <p>My map of possibility is always a subset of the map of reality. I treat reality as infinite; it may not be, but treating it so keeps me stretching my map. The common mistake is to confuse the two and value the model over what it models, the warning of <a href="https://en.wikipedia.org/wiki/Map%E2%80%93territory_relation">Alfred Korzybski</a> (the map is not the territory), <a href="https://en.wikipedia.org/wiki/Reification_(fallacy)">Alfred North Whitehead</a> and <a href="https://en.wikipedia.org/wiki/All_models_are_wrong">George Box</a>. It shows most starkly in AI: we call the model a black box as if we had solved the data, but the model is a black box because reality is. A possibility counts only if reality allows it. Even "impossible" is a model: a law holds inside its conditions, as a triangle's angles make 180 degrees on a flat sheet and more on a ball, and studying set theory's axioms does not make type theory stop existing. My body is limited, so my mind is too; I see light only from about 380 to 750 nanometres. Instruments are my interface to reality, and <a href="https://en.wikipedia.org/wiki/Sidereus_Nuncius">Galileo's telescope</a> and the <a href="https://en.wikipedia.org/wiki/Event_Horizon_Telescope">black hole seen in 2019</a> are what that looks like. But if the body and the mind are both interfaces to reality, who is it that is trying to understand it? <a href="https://en.wikipedia.org/wiki/Cogito,_ergo_sum">Descartes</a> found a doubter he could not doubt, <a href="https://en.wikipedia.org/wiki/Cartesian_theater">Dennett</a> warned that a watcher inside needs its own watcher, <a href="https://en.wikipedia.org/wiki/Bundle_theory">Hume</a> and <a href="https://en.wikipedia.org/wiki/Anatta">the Buddha</a> found no fixed self, <a href="https://en.wikipedia.org/wiki/Sakshi_(Witness)">Advaita</a> names a witness that is never seen, and <a href="https://en.wikipedia.org/wiki/I_Am_a_Strange_Loop">Hofstadter</a> calls the I a strange loop. My answer is still to come. And the next step is curiosity: under a directive or not, little happens unless I am curious or can map the thing by analogy. My first, strange definition, still in progress: the edge of the map has a motivation to stretch itself, as if experience were a jigsaw whose holes pull in the piece that fits, and meeting a behaviour gives the urge to explain it. Its earlier voices, from <a href="https://doi.org/10.1037/0033-2909.116.1.75">Loewenstein's knowledge gap</a> to Piaget's disequilibrium, are in <a href={url('possibility/')}>the model of possibility</a>. More in <a href={url('thoughts/map-of-possibility/')}>the map of possibility</a>.</p>
-          <button type="button" class="fold-close q-btn q-btn-ghost q-btn-s">close this essay</button>
-        </div>
-      </details>
-      <details class="fold">
-        <summary class="fold-btn"><span class="fold-title">Analogy is how I understand anything</span><span class="fold-line">We understand when we can map a thing onto something we have lived.</span></summary>
-        <div class="fold-body">
-          <p>Analogy is how I understand anything. We understand something when we can map it onto a behaviour we have already lived, so I explain things through analogies built on what we use every day. Without one, attention in AI reads: each value is weighed by how well its key matches the query. With one: you walk into a library with a question and read most from the books whose labels best match it. If we do not understand how something behaves, or have no motive to, we cannot learn it swiftly. <a href="https://en.wikipedia.org/wiki/Dedre_Gentner">Dedre Gentner</a>'s <a href="https://en.wikipedia.org/wiki/Structure-mapping_theory">structure-mapping theory</a> (1983) gives the mechanism: an analogy carries the relations of something familiar over to something new. <a href="https://en.wikipedia.org/wiki/Douglas_Hofstadter">Douglas Hofstadter</a> is one of my great inspirations. His lecture <a href="https://shc.stanford.edu/stanford-humanities-center/events/douglas-hofstadter-analogy-core-cognition">Analogy as the Core of Cognition</a> (Stanford, 2006) thinks the way I think, and it resembled me so closely that I cannot say how good it was to hear. <a href={url('thoughts/analogical-layer/')}>My analogical layer</a> starts there.</p>
-          <button type="button" class="fold-close q-btn q-btn-ghost q-btn-s">close this essay</button>
-        </div>
-      </details>
-      <details class="fold">
-        <summary class="fold-btn"><span class="fold-title">The map of possibility has two rings</span><span class="fold-line">What I can do, and what I know is possible only because I have seen it done.</span></summary>
-        <div class="fold-body">
-          <p>My second lens is possibility. Each of us carries a map of possibility: the things we count as possible, which for me is everything I have given my attention to, as <a href="https://psychclassics.yorku.ca/James/Principles/prin11.htm">William James</a> tied experience to attention. <strong>The map has two rings: what I can do, and what I know is possible only because I have seen someone else do it,</strong> which <a href="https://en.wikipedia.org/wiki/Self-efficacy">Albert Bandura</a> called vicarious experience; learning is the inner ring catching up with the outer. Novelty is what stretches that map, when I think, oh, this is also possible; what stays inside it is familiar. A directive can sit on either side: asked for something I think impossible, I can grow my inner ring with someone else's outer one. Inside the map, Bayesian updating moves the weights; it can shrink the map, when bad evidence taken too early rules a place out and I stop looking there, but only novelty stretches it. Reinforcement learning names the choice on a map I already have: <a href="https://en.wikipedia.org/wiki/Exploration%E2%80%93exploitation_dilemma">exploitation</a> walks back into the lit rooms, exploration turns the torch to the dark corners; novelty adds a room. <a href={url('thoughts/map-of-possibility/')}>The map of possibility</a> sets it against <a href="https://en.wikipedia.org/wiki/Stuart_Kauffman">Stuart Kauffman</a>'s adjacent possible, Margaret Boden's exploratory and transformational creativity, and the exploration methods of reinforcement learning.</p>
-          <button type="button" class="fold-close q-btn q-btn-ghost q-btn-s">close this essay</button>
-        </div>
-      </details>
-      <details class="fold">
-        <summary class="fold-btn"><span class="fold-title">The lenses speak together</span><span class="fold-line">Each lens says something alone; the beautiful things appear when they speak together.</span></summary>
-        <div class="fold-body">
-          <p>Reality is not a mathematics exercise. Politics needs economics, mathematics and social science at once. Each lens says something alone, but the beautiful things appear when they speak together.</p>
-          <button type="button" class="fold-close q-btn q-btn-ghost q-btn-s">close this essay</button>
-        </div>
-      </details>
+      <p class="fold-hint ui-s">A short passage. Tap a sentence and it opens into the full essay in place; tap the opened text to fold it back.</p>
+      <p class="passage">
+        <span class="seg"><span class="s-short" role="button" tabindex="0" aria-expanded="false">Every subject studies part of reality, and of everything I ask: is this reality, or a model of it?</span><span class="s-long" hidden>Two lenses shape how I think: reality and possibility. The first is one question I ask of everything: is this reality, or a model of reality? Reality is the thing, and every subject studies a part of it. Physics takes the laws of nature, chemistry the chemicals, geology the rocks, the philosophy of language our words. Philosophy asks what reality is and how its parts hang together, mathematics studies pattern itself, and computer science studies information and how it is processed, in machines and in nature.</span></span>
+        <span class="seg"><span class="s-short" role="button" tabindex="0" aria-expanded="false">Under every subject sits my model of reality, at version {latest.version} now, drawn and dated each time it grows.</span><span class="s-long" hidden>Under all of them sits my model of reality, young and growing as I study. It is at version {latest.version} now, "{latest.title}". <Fragment set:html={summaryHtml(latest)} /> <a href={url(`model/#${versionSlug(latest)}`)}>Read the full essay on it</a>. Almost everything I know about the rock is my model of it. The rock itself goes on, and after every property I assign it, something is left to know.</span></span>
+        <span class="seg"><span class="s-short" role="button" tabindex="0" aria-expanded="false">Reality has no end, so I explore and look for how the layers connect.</span><span class="s-long" hidden>So I do not aim for the end of reality. There is none, and I find that poetic: the work passes from generation to generation, as physics, still unresolved, shows. In one lifetime I want to enjoy exploring, understand what has been explored, and see how its layers connect.</span></span>
+        <span class="seg"><span class="s-short" role="button" tabindex="0" aria-expanded="false">Nothing I know is absolute, and nothing should block the way to learning.</span><span class="s-long" hidden><a href="https://en.wikipedia.org/wiki/Charles_Sanders_Peirce">Charles Sanders Peirce</a> named the way I hold what I think. <a href="https://en.wikipedia.org/wiki/Fallibilism">Fallibilism</a> is the view that our knowledge "is never absolute but always swims, as it were, in a continuum of uncertainty and of indeterminacy". It does not mean believing nothing. It means never blocking the way of inquiry, since even our surest beliefs could prove wrong. Whatever my mind takes as true now, I hold openly, happily and gracefully, and let new evidence grow it.</span></span>
+        <span class="seg"><span class="s-short" role="button" tabindex="0" aria-expanded="false">To think outside the box, I first build the box.</span><span class="s-long" hidden>And to think outside the box, you first have to build the box. <a href="https://en.wikipedia.org/wiki/Thomas_Kuhn">Thomas Kuhn</a> saw it in science, in <a href="https://en.wikipedia.org/wiki/The_Structure_of_Scientific_Revolutions"><i>The Structure of Scientific Revolutions</i></a> (1962): an anomaly shows up only against what a working paradigm expects, so a field needs its box before anything can break it. <a href="https://en.wikipedia.org/wiki/Igor_Stravinsky">Igor Stravinsky</a> said the same of music in his <i>Poetics of Music</i>: the limits he set himself were what freed him to compose. So I build my model one dated version at a time, let a thought arrive and fill it in later, and watch for where the box cracks.</span></span>
+        <span class="seg"><span class="s-short" role="button" tabindex="0" aria-expanded="false">Calculus is the study of ticks, steps of change that can have many dimensions.</span><span class="s-long" hidden>Calculus is the study of ticks: steps of change, counted by what happens. A tick can have many dimensions, as many as the things that can change on their own, so leaving a rock in the sun is one tick that raises its volume and its temperature together. For now the <a href="https://en.wikipedia.org/wiki/Finite_difference">calculus of finite differences</a>, real steps rather than infinitely small ones, is closest to what I mean.</span></span>
+        <span class="seg"><span class="s-short" role="button" tabindex="0" aria-expanded="false">My map of possibility is always a subset of reality, instruments are my interface to it, and I still ask who it is that understands.</span><span class="s-long" hidden>My map of possibility is always a subset of the map of reality. I treat reality as infinite; it may not be, but treating it so keeps me stretching my map. The common mistake is to confuse the two and value the model over what it models, the warning of <a href="https://en.wikipedia.org/wiki/Map%E2%80%93territory_relation">Alfred Korzybski</a> (the map is not the territory), <a href="https://en.wikipedia.org/wiki/Reification_(fallacy)">Alfred North Whitehead</a> and <a href="https://en.wikipedia.org/wiki/All_models_are_wrong">George Box</a>. It shows most starkly in AI: we call the model a black box as if we had solved the data, but the model is a black box because reality is. A possibility counts only if reality allows it. Even "impossible" is a model: a law holds inside its conditions, as a triangle's angles make 180 degrees on a flat sheet and more on a ball, and studying set theory's axioms does not make type theory stop existing. My body is limited, so my mind is too; I see light only from about 380 to 750 nanometres. Instruments are my interface to reality, and <a href="https://en.wikipedia.org/wiki/Sidereus_Nuncius">Galileo's telescope</a> and the <a href="https://en.wikipedia.org/wiki/Event_Horizon_Telescope">black hole seen in 2019</a> are what that looks like. But if the body and the mind are both interfaces to reality, who is it that is trying to understand it? <a href="https://en.wikipedia.org/wiki/Cogito,_ergo_sum">Descartes</a> found a doubter he could not doubt, <a href="https://en.wikipedia.org/wiki/Cartesian_theater">Dennett</a> warned that a watcher inside needs its own watcher, <a href="https://en.wikipedia.org/wiki/Bundle_theory">Hume</a> and <a href="https://en.wikipedia.org/wiki/Anatta">the Buddha</a> found no fixed self, <a href="https://en.wikipedia.org/wiki/Sakshi_(Witness)">Advaita</a> names a witness that is never seen, and <a href="https://en.wikipedia.org/wiki/I_Am_a_Strange_Loop">Hofstadter</a> calls the I a strange loop. My answer is still to come. And the next step is curiosity: under a directive or not, little happens unless I am curious or can map the thing by analogy. My first, strange definition, still in progress: the edge of the map has a motivation to stretch itself, as if experience were a jigsaw whose holes pull in the piece that fits, and meeting a behaviour gives the urge to explain it. Its earlier voices, from <a href="https://doi.org/10.1037/0033-2909.116.1.75">Loewenstein's knowledge gap</a> to Piaget's disequilibrium, are in <a href={url('possibility/')}>the model of possibility</a>. More in <a href={url('thoughts/map-of-possibility/')}>the map of possibility</a>.</span></span>
+        <span class="seg"><span class="s-short" role="button" tabindex="0" aria-expanded="false">Analogy is how I understand anything.</span><span class="s-long" hidden>Analogy is how I understand anything. We understand something when we can map it onto a behaviour we have already lived, so I explain things through analogies built on what we use every day. Without one, attention in AI reads: each value is weighed by how well its key matches the query. With one: you walk into a library with a question and read most from the books whose labels best match it. If we do not understand how something behaves, or have no motive to, we cannot learn it swiftly. <a href="https://en.wikipedia.org/wiki/Dedre_Gentner">Dedre Gentner</a>'s <a href="https://en.wikipedia.org/wiki/Structure-mapping_theory">structure-mapping theory</a> (1983) gives the mechanism: an analogy carries the relations of something familiar over to something new. <a href="https://en.wikipedia.org/wiki/Douglas_Hofstadter">Douglas Hofstadter</a> is one of my great inspirations. His lecture <a href="https://shc.stanford.edu/stanford-humanities-center/events/douglas-hofstadter-analogy-core-cognition">Analogy as the Core of Cognition</a> (Stanford, 2006) thinks the way I think, and it resembled me so closely that I cannot say how good it was to hear. <a href={url('thoughts/analogical-layer/')}>My analogical layer</a> starts there.</span></span>
+        <span class="seg"><span class="s-short" role="button" tabindex="0" aria-expanded="false">My map of possibility has two rings: what I can do, and what I know is possible only because I have seen it done.</span><span class="s-long" hidden>My second lens is possibility. Each of us carries a map of possibility: the things we count as possible, which for me is everything I have given my attention to, as <a href="https://psychclassics.yorku.ca/James/Principles/prin11.htm">William James</a> tied experience to attention. <strong>The map has two rings: what I can do, and what I know is possible only because I have seen someone else do it,</strong> which <a href="https://en.wikipedia.org/wiki/Self-efficacy">Albert Bandura</a> called vicarious experience; learning is the inner ring catching up with the outer. Novelty is what stretches that map, when I think, oh, this is also possible; what stays inside it is familiar. A directive can sit on either side: asked for something I think impossible, I can grow my inner ring with someone else's outer one. Inside the map, Bayesian updating moves the weights; it can shrink the map, when bad evidence taken too early rules a place out and I stop looking there, but only novelty stretches it. Reinforcement learning names the choice on a map I already have: <a href="https://en.wikipedia.org/wiki/Exploration%E2%80%93exploitation_dilemma">exploitation</a> walks back into the lit rooms, exploration turns the torch to the dark corners; novelty adds a room. <a href={url('thoughts/map-of-possibility/')}>The map of possibility</a> sets it against <a href="https://en.wikipedia.org/wiki/Stuart_Kauffman">Stuart Kauffman</a>'s adjacent possible, Margaret Boden's exploratory and transformational creativity, and the exploration methods of reinforcement learning.</span></span>
+        <span class="seg"><span class="s-short" role="button" tabindex="0" aria-expanded="false">Each lens says something alone; the beautiful things appear when they speak together.</span><span class="s-long" hidden>Reality is not a mathematics exercise. Politics needs economics, mathematics and social science at once. Each lens says something alone, but the beautiful things appear when they speak together.</span></span>
+      </p>
     </article>
     <aside class="home-model" aria-label="My current model of reality">
       <ModelDiagram model={latest} />
@@ -126,32 +68,42 @@ import { latest, versionSlug, summaryHtml } from '../lib/model';
   }
   .home-essay p { margin: 0 0 1.1em; }
   .home-essay p:last-child { margin-bottom: 0; }
-  /* Each essay is a button that opens in place and closes back into a button. */
+  /* One short passage that opens, sentence by sentence, into the long essay, in the same flow: no boxes or breaks at the joins. */
   .fold-hint { color: var(--ink-muted); margin: 0 0 var(--space-4); }
-  .fold { margin: 0 0 var(--space-3); }
-  .fold-btn { list-style: none; cursor: pointer; display: block; padding: var(--space-3) var(--space-4); border: 1px solid var(--edge); border-radius: var(--radius-2); background: var(--ground-raised); color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; line-height: 1.3; transition: background 160ms var(--ease-press), border-color 160ms var(--ease-press); }
-  .fold-btn::-webkit-details-marker { display: none; }
-  .fold-btn { position: relative; padding-right: var(--space-7); }
-  .fold-title { display: block; }
-  .fold-line { display: block; margin-top: var(--space-1); color: var(--ink-muted); font-family: var(--font-serif, inherit); font-weight: 400; font-size: 0.95rem; line-height: 1.45; }
-  .fold-btn::after { content: '+'; position: absolute; right: var(--space-4); top: var(--space-3); color: var(--gilt-ink); font-family: var(--font-sans); }
-  .fold[open] > .fold-btn::after { content: '\2212'; }
-  .fold-btn:hover, .fold-btn:focus-visible { border-color: var(--gilt-ink); }
-  .fold[open] > .fold-btn { background: var(--ground); border-color: var(--gilt-ink); }
-  .fold-body { padding: var(--space-4) var(--space-1) var(--space-2); }
-  .fold-body p { margin: 0 0 var(--space-3); }
-  .fold-close { margin-bottom: var(--space-2); }
+  .passage { margin: 0; }
+  .seg::after { content: ' '; }
+  .s-short { cursor: pointer; text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, var(--ink) 30%, transparent); text-underline-offset: 0.25em; transition: color 160ms var(--ease-press), text-decoration-color 160ms var(--ease-press); }
+  .s-short:hover, .s-short:focus-visible { color: var(--gilt-ink); text-decoration-color: var(--gilt-ink); outline: none; }
+  .s-long { cursor: pointer; }
+  .s-long[hidden] { display: none; }
+  .s-long:focus { outline: none; }
 </style>
 
 <script>
-  // A close button at the end of each essay folds it back into its button and brings the button into view.
+  // Each sentence of the short passage opens into its part of the essay in the same line of text; tapping the opened
+  // text (anywhere but a link) folds it back to the sentence.
+  const toggle = (seg: Element, open: boolean) => {
+    const short = seg.querySelector<HTMLElement>('.s-short');
+    const long = seg.querySelector<HTMLElement>('.s-long');
+    if (!short || !long) return;
+    short.hidden = open;
+    long.hidden = !open;
+    short.setAttribute('aria-expanded', String(open));
+    (open ? long : short).setAttribute('tabindex', '0');
+    (open ? long : short).focus({ preventScroll: true });
+  };
   document.addEventListener('click', (e) => {
-    const btn = (e.target as HTMLElement).closest('.fold-close');
-    if (!btn) return;
-    const d = btn.closest('details');
-    if (!d) return;
-    d.open = false;
-    const top = d.getBoundingClientRect().top;
-    if (top < 80) d.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const t = e.target as HTMLElement;
+    if (t.closest('a')) return;
+    const short = t.closest('.s-short');
+    const long = t.closest('.s-long');
+    if (short) toggle(short.parentElement!, true);
+    else if (long) toggle(long.parentElement!, false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const t = e.target as HTMLElement;
+    if (t.classList.contains('s-short')) { e.preventDefault(); toggle(t.parentElement!, true); }
+    else if (t.classList.contains('s-long')) { e.preventDefault(); toggle(t.parentElement!, false); }
   });
 </script>

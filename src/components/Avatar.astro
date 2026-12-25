@@ -19,36 +19,6 @@ const MARK_SCALE = 0.634;
 const markTransform = `translate(81.88 213.14) scale(${MARK_SCALE})`;
 ---
 <section class="stage">
-  <div class="stage-avatar">
-    <div class="avatar-tilt" data-avatar>
-      <svg class="avatar" viewBox="0 0 320 400" role="img" aria-label="TheQMLGuy's avatar: a gilded arch with the |Q> mark, its Q watching you">
-        <path class="av-side" d={arch(20, 20, 280, 370)} />
-        <path class="av-arch" d={arch(10, 10, 280, 370)} />
-        <g class="av-rings" aria-hidden="true">
-          <path class="av-ring av-ring-1" d={ring(38, 38, 224, 318)} />
-          <path class="av-ring av-ring-2" d={ring(66, 70, 168, 318)} />
-          <path class="av-ring av-ring-3" d={ring(96, 104, 108, 318)} />
-          <path class="av-ring" d="M24 318 H276" />
-        </g>
-        <g class="av-float">
-          <g class="av-mark" transform={markTransform} set:html={markInner} />
-          <g class="av-eye">
-            <circle class="av-pupil" cx="130.4" cy="168.8" r="8.5" />
-          </g>
-        </g>
-        <text class="av-name" x="150" y="360" text-anchor="middle">TheQMLGuy</text>
-      </svg>
-    </div>
-  </div>
-
-  <div class="stage-words">
-    <aside class="q-note q-note-gilt q-note-left speech-note">
-      <svg class="q-note-arrow" viewBox="0 0 50 20" aria-hidden="true"><path d="M46 7 C33 1, 16 3, 6 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M5.5 14.5 L8.5 4.5 M5.5 14.5 L15.5 15.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-      <span class="q-note-text speech" aria-live="polite">Hello. Which way into reality today?</span>
-    </aside>
-    <p class="lede stage-lede">Every door asks one question: is this reality, or our model of it? Two main gates: my model of reality and my model of possibility. Below them, read young models, watch rival ones argue, see the map, take one apart.</p>
-  </div>
-
   <nav class="portals portals-main" aria-label="The two main gates">
     {actions.filter((a) => a.main).map((a) => (
       <Portal world={a.world} verb={a.verb} tone={a.tone} line={a.line} external={a.reload} href={url(a.href)} />
@@ -62,7 +32,7 @@ const markTransform = `translate(81.88 213.14) scale(${MARK_SCALE})`;
 </section>
 
 <style>
-  .stage { margin: 0; padding: var(--space-6) 0 var(--space-4); display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: var(--space-7) var(--space-8); align-items: center; }
+  .stage { margin: 0; padding: 0 0 var(--space-4); display: grid; grid-template-columns: 1fr; gap: var(--space-7) var(--space-8); align-items: center; }
   .stage-avatar { perspective: 900px; justify-self: center; }
   .avatar-tilt { transition: transform 600ms var(--ease-settle); transform-style: preserve-3d; will-change: transform; }
   .avatar { width: min(320px, 70vw); height: auto; display: block; overflow: visible; cursor: pointer; }

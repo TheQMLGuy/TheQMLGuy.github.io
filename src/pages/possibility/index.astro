@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import Glyph from '../../components/Glyph.astro';
+import HeroDoor from '../../components/HeroDoor.astro';
+import { url } from '../../lib/url';
+import map from '../../data/long/map-of-possibility.json';
+import { Content as Curiosity } from '../../data/possibility/curiosity.md';
+---
+<Base title="Model of Possibility · TheQMLGuy" description="Divyansh Tripathi's model of possibility: the map of what is possible, what stretches it, what shrinks it, and curiosity, the next step." active="stretch">
+  <section class="hero">
+    <p class="label"><Glyph name="state" size={16} /> Model of Possibility</p>
+    <h1 class="display-l">A map that keeps stretching.</h1>
+    <p class="lede">My second core lens, beside the model of reality. Everyone has a map of possibility: these things are possible. Novelty stretches it, bad evidence shrinks it, and it is always a subset of reality.</p>
+    <HeroDoor verb="stretch" tone="gilt" note="Always a subset of reality." />
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2 class="heading-1">The short version</h2></div>
+    <p class="essay pv-text">{map.highlight}</p>
+    <p class="essay pv-text">The map is everything I have given my attention to. Inside it, things are familiar, or handed to me as a directive; what stretches it is novelty. Bayesian updating moves the weights inside the map and can cross places off, but it cannot stretch it. The whole story, with every earlier voice from William James to Hofstadter, is in <a href={url('thoughts/map-of-possibility/')}>the map of possibility</a>.</p>
+  </section>
+
+  <section class="section">
+    <div class="ve-divider" role="separator"><span class="ui-s">The next step</span></div>
+    <article class="essay ve"><h2>Curiosity: the next step</h2><Curiosity /></article>
+  </section>
+</Base>
+
+<style>
+  .pv-text { max-width: var(--measure-essay); color: var(--ink); }
+  .ve-divider { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-6) 0; color: var(--ink-muted); max-width: var(--measure-essay); }
+  .ve-divider::before, .ve-divider::after { content: ''; flex: 1; border-top: 1px solid var(--edge); }
+  .ve { color: var(--ink); max-width: var(--measure-essay); }
+  .ve :global(h2) { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.25; margin: var(--space-6) 0 var(--space-3); }
+  .ve :global(p) { margin: 0 0 1.1em; }
+  .ve :global(ul) { padding-left: 1.2em; color: var(--ink-muted); }
+  .ve :global(li) { margin-bottom: var(--space-2); }
+</style>

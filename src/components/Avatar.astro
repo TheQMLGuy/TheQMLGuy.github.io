@@ -46,11 +46,16 @@ const markTransform = `translate(81.88 213.14) scale(${MARK_SCALE})`;
       <svg class="q-note-arrow" viewBox="0 0 50 20" aria-hidden="true"><path d="M46 7 C33 1, 16 3, 6 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M5.5 14.5 L8.5 4.5 M5.5 14.5 L15.5 15.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
       <span class="q-note-text speech" aria-live="polite">Hello. Which way into reality today?</span>
     </aside>
-    <p class="lede stage-lede">Every door asks one question: is this reality, or our model of it? Read young models, watch rival ones argue, see the map, take one apart, trace how mine grows.</p>
+    <p class="lede stage-lede">Every door asks one question: is this reality, or our model of it? Two main gates: my model of reality and my model of possibility. Below them, read young models, watch rival ones argue, see the map, take one apart.</p>
   </div>
 
-  <nav class="portals" aria-label="What the avatar can do">
-    {actions.map((a) => (
+  <nav class="portals portals-main" aria-label="The two main gates">
+    {actions.filter((a) => a.main).map((a) => (
+      <Portal world={a.world} verb={a.verb} tone={a.tone} line={a.line} external={a.reload} href={url(a.href)} />
+    ))}
+  </nav>
+  <nav class="portals portals-more" aria-label="What else the avatar can do">
+    {actions.filter((a) => !a.main).map((a) => (
       <Portal world={a.world} verb={a.verb} tone={a.tone} line={a.line} external={a.reload} href={url(a.href)} />
     ))}
   </nav>
@@ -84,7 +89,10 @@ const markTransform = `translate(81.88 213.14) scale(${MARK_SCALE})`;
 
   .portals { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, 200px); justify-content: space-between; gap: var(--space-7) var(--space-6); padding-top: var(--space-7); }
   .portals :global(.q-portal) { width: 200px; margin: 0; }
-  @media (max-width: 1140px) { .portals { grid-template-columns: repeat(3, 200px); justify-content: space-evenly; } }
+  .portals-main { grid-template-columns: repeat(2, 260px); justify-content: space-evenly; }
+  .portals-main :global(.q-portal) { width: 260px; }
+  .portals-more { grid-template-columns: repeat(4, 200px); padding-top: var(--space-6); }
+  @media (max-width: 1140px) { .portals-more { grid-template-columns: repeat(2, 200px); justify-content: space-evenly; } }
   @media (max-width: 760px) { .portals { grid-template-columns: repeat(2, 200px); } }
 
   @keyframes hum { 0%, 55%, 100% { transform: scale(1); } 70% { transform: scale(1.06); } }

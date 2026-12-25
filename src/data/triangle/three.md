@@ -23,6 +23,6 @@ On where the checking stops. Type theory hands the final check to a program, who
 
 ### For my model
 
-My model takes its evidence rule from type theory, its worry about private checking from Wittgenstein, and, since version 0.5, a tree of kinds that category theory reads as arrows. Version 0.2 says attention picks out the rock, and version 0.4 says a query directs attention. Whether the arrows that make up a thing in category theory are there before any attention, or only once a query cuts them out, is the question this triangle leaves me with.
+My model takes its evidence rule from type theory, and its worry about private checking from Wittgenstein. A tree of kinds, which category theory reads as arrows, may come next. Version 0.2 says attention picks out the rock, and version 0.4 says a query directs attention. Whether the arrows that make up a thing in category theory are there before any attention, or only once a query cuts them out, is the question this triangle leaves me with.
 
 <p class="mine">My view: to come.</p>

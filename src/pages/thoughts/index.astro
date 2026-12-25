@@ -21,7 +21,7 @@ const order = [...sections].sort((a, b) => b[1].length - a[1].length);
   <section class="section">
     <div class="section-head">
       <h2 class="heading-1">Long thoughts</h2>
-      <span class="ui-s">1 thought</span>
+      <span class="ui-s">2 thoughts</span>
     </div>
     <ul class="tiles">
       <li>
@@ -29,6 +29,14 @@ const order = [...sections].sort((a, b) => b[1].length - a[1].length);
           <div class="q-tile-kicker"><Glyph name="motivation" size={16} /><span>Long thoughts</span></div>
           <h3 class="q-tile-title">Rules, types and arrows</h3>
           <div class="q-tile-body">Wittgenstein's private language argument, type theory and category theory: where each pair meets and parts, and what all three say together.</div>
+          <div class="q-tile-meta"><span class="numeral">25 Dec 2026</span><span class="go">read <svg viewBox="0 0 24 24" aria-hidden="true" set:html={ARROW} /></span></div>
+        </a>
+      </li>
+      <li>
+        <a class="q-tile q-tile-raised is-link" href={url('thoughts/entropy-and-gravity/')}>
+          <div class="q-tile-kicker"><Glyph name="motivation" size={16} /><span>Long thoughts</span></div>
+          <h3 class="q-tile-title">Entropy and gravity</h3>
+          <div class="q-tile-body">Does the rock fall for the same reason the tea cools? Penrose, black hole entropy, Jacobson, and Verlinde's disputed entropic gravity.</div>
           <div class="q-tile-meta"><span class="numeral">25 Dec 2026</span><span class="go">read <svg viewBox="0 0 24 24" aria-hidden="true" set:html={ARROW} /></span></div>
         </a>
       </li>

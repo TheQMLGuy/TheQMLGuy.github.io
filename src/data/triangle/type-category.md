@@ -8,7 +8,7 @@ So a category is not a kind of thing. It is a whole world of things and the ways
 
 ### The tree of kinds, both ways
 
-My model's version 0.5 has a tree of kinds: a granite is a rock, a rock is a non-living thing. Each theory reads that tree differently.
+Take a tree of kinds: a granite is a rock, a rock is a non-living thing. Each theory reads that tree differently.
 
 Type theory does not assume that if the granite is a rock, it is automatically also a non-living thing. There is no built-in "is a" between types. You build the tree with sum types: `Thing = Living + NonLiving`, `NonLiving = Rock + Water + ...`. The granite climbs into Thing by a written path, `inr(rock(granite)) : Thing`: put into NonLiving as a rock, then into Thing through the non-living branch. Every step up the tree is a construction you can point to.
 

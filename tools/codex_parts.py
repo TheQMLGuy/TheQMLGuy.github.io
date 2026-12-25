@@ -27,7 +27,7 @@ def nav(active='argue'):
 
 FOOT = ('<footer class="site-foot"><div class="page">'
         '<img class="seal" src="/codex/favicon.svg" alt="TheQMLGuy seal" width="64" height="64">'
-        '<div><span class="sig">Divyansh</span><p class="ui-s">The debates are written by AI and directed by me. '
+        '<div><span class="sig">Divyansh Tripathi</span><p class="ui-s">The debates are written by AI and directed by me. <a href="https://www.linkedin.com/in/divyansh-tripathi-a86375274">LinkedIn</a> · <a href="https://github.com/TheQMLGuy">GitHub</a> · '
         '<a href="https://github.com/TheQMLGuy/theqmlguy.github.io/tree/main/artificial-intelligence-exploration">Source on GitHub</a>.</p></div>'
         '<div class="verbs">' + ''.join(f'<a class="q-btn q-btn-ghost q-btn-s" href="{h}">{v}</a>' for v, w, h in VERBS) + '</div>'
         '</div></footer>')

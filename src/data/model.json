@@ -2,10 +2,281 @@
   "about": "My current model of reality, version by version. Every part must come with a concrete example (the rock runs through all of them), so nothing enters the model without evidence. The home page draws the newest version; /model/ lists them all. Every version also has its own long essay explaining it, in src/data/essays/<version>.md; the build fails without one. To grow the model, add a new version at the top of this list and write its essay.",
   "versions": [
     {
+      "version": "0.5",
+      "date": "2026-12-25",
+      "title": "Kinds: the tree of things",
+      "summary": "Every entity is an entity of some kind. The rock is non-living, a rock, and a granite in particular; a tree is living, a plant, a tree. Kinds branch like a tree, from the most general to the most particular, and whatever is true of a kind is true of everything below it. Granite is even decided by its grains: the proportions of quartz and feldspar inside it. Motivation is now said more exactly: it is the drift toward the most probable state of the thing together with its surroundings. The fall itself is gravity; entropy grows when the rock lands and its energy spreads as heat, and as it cools to the air's temperature. Query, attention and the rest stay as in 0.4.",
+      "nodes": [
+        {
+          "id": "query",
+          "kind": "query",
+          "label": "Query",
+          "example": [
+            "asked, self-asked, or grabbed:",
+            "how warm is the rock?"
+          ],
+          "x": 28,
+          "y": 28,
+          "w": 400,
+          "h": 96
+        },
+        {
+          "id": "attention",
+          "kind": "attention",
+          "label": "Attention",
+          "example": [
+            "one thing, or a",
+            "heap of grains?"
+          ],
+          "x": 268,
+          "y": 180,
+          "w": 160,
+          "h": 88
+        },
+        {
+          "id": "kind",
+          "kind": "kind",
+          "label": "Kind",
+          "example": [
+            "non-living, rock,",
+            "granite: a tree of kinds"
+          ],
+          "x": 28,
+          "y": 180
+        },
+        {
+          "id": "entity",
+          "kind": "entity",
+          "label": "Entity",
+          "example": [
+            "the rock,",
+            "seen as one thing"
+          ],
+          "x": 28,
+          "y": 332
+        },
+        {
+          "id": "system",
+          "kind": "system",
+          "label": "System",
+          "example": [
+            "the rock as grains",
+            "held together"
+          ],
+          "x": 268,
+          "y": 332
+        },
+        {
+          "id": "property",
+          "kind": "property",
+          "label": "Property",
+          "example": "its temperature",
+          "x": 28,
+          "y": 476
+        },
+        {
+          "id": "action",
+          "kind": "action",
+          "label": "Action",
+          "example": [
+            "let go, it falls,",
+            "lands and stops"
+          ],
+          "x": 268,
+          "y": 476
+        },
+        {
+          "id": "state",
+          "kind": "state",
+          "label": "State",
+          "example": [
+            "45 °C, in air",
+            "at 30 °C"
+          ],
+          "x": 28,
+          "y": 620
+        },
+        {
+          "id": "motivation",
+          "kind": "motivation",
+          "label": "Motivation",
+          "example": [
+            "drift to the most",
+            "probable state"
+          ],
+          "x": 268,
+          "y": 620
+        },
+        {
+          "id": "event",
+          "kind": "event",
+          "label": "Event",
+          "example": [
+            "it cools from",
+            "45 to 30 °C"
+          ],
+          "x": 268,
+          "y": 764
+        }
+      ],
+      "edges": [
+        {
+          "from": "query",
+          "to": "attention",
+          "label": "directs"
+        },
+        {
+          "from": "attention",
+          "to": "entity",
+          "label": "zoom out"
+        },
+        {
+          "from": "attention",
+          "to": "system",
+          "label": "zoom in"
+        },
+        {
+          "from": "entity",
+          "to": "kind",
+          "label": "is a"
+        },
+        {
+          "from": "entity",
+          "to": "system",
+          "label": "same rock",
+          "kind": "relationship"
+        },
+        {
+          "from": "entity",
+          "to": "property",
+          "label": "has"
+        },
+        {
+          "from": "entity",
+          "to": "action",
+          "label": "does"
+        },
+        {
+          "from": "property",
+          "to": "state",
+          "label": "reads"
+        },
+        {
+          "from": "action",
+          "to": "motivation",
+          "label": "has a"
+        },
+        {
+          "from": "motivation",
+          "to": "event",
+          "label": "drives"
+        },
+        {
+          "from": "state",
+          "to": "event",
+          "label": "changes"
+        }
+      ],
+      "notes": [
+        {
+          "x": 28,
+          "y": 776,
+          "lines": [
+            "we assign the 45 °C,",
+            "then measure it"
+          ]
+        },
+        {
+          "x": 268,
+          "y": 884,
+          "lines": [
+            "an event before anyone",
+            "notices? still open"
+          ]
+        },
+        {
+          "x": 28,
+          "y": 884,
+          "lines": [
+            "the fall is gravity;",
+            "entropy grows as heat",
+            "spreads on landing",
+            "and as it cools"
+          ]
+        }
+      ],
+      "evidence": {
+        "rule": "You can claim something only by producing an example of it.",
+        "intro": "In type theory's own language, a claim is a judgment term : Type, and the term is its evidence.",
+        "judgments": [
+          {
+            "part": "query",
+            "judgment": "asked : Query",
+            "reading": "a geologist asks you how warm the rock is: an example of a query from someone else"
+          },
+          {
+            "part": "query",
+            "judgment": "wonder : Query",
+            "reading": "you ask yourself whether the rock is one thing or many grains: an example of a query from yourself"
+          },
+          {
+            "part": "query",
+            "judgment": "crack : Query",
+            "reading": "the rock splits with a sharp crack and your eyes go to it: an example of a query from the thing itself"
+          },
+          {
+            "part": "attention",
+            "judgment": "look : Attention",
+            "reading": "looking at the rock is an example of attention"
+          },
+          {
+            "part": "entity",
+            "judgment": "rock : Entity",
+            "reading": "the rock is an example of an entity"
+          },
+          {
+            "part": "kind",
+            "judgment": "inr(rock(granite)) : Thing",
+            "reading": "Thing is built as Living + NonLiving and NonLiving as Rock + Water + …; the granite enters Thing as a rock, through the non-living branch: an example of a kind"
+          },
+          {
+            "part": "system",
+            "judgment": "grains : System",
+            "reading": "the rock's grains, held together, are an example of a system"
+          },
+          {
+            "part": "property",
+            "judgment": "temperature : Property(rock)",
+            "reading": "its temperature is an example of a property of the rock"
+          },
+          {
+            "part": "state",
+            "judgment": "45 °C : State(temperature)",
+            "reading": "45 °C, in air at 30 °C, is an example of a state of that property"
+          },
+          {
+            "part": "action",
+            "judgment": "falling : Action(rock)",
+            "reading": "falling when let go is an example of an action of the rock"
+          },
+          {
+            "part": "motivation",
+            "judgment": "mostProbable : Motivation(rock)",
+            "reading": "the rock and its surroundings drift toward their most probable state: the rock at rest on the ground, its heat shared with the air. An example of motivation"
+          },
+          {
+            "part": "event",
+            "judgment": "cooling : Event(rock)",
+            "reading": "cooling from 45 to 30 °C is an example of an event"
+          }
+        ]
+      }
+    },
+    {
       "version": "0.4",
       "date": "2026-12-25",
       "title": "Query: what attention is asked to find",
-      "summary": "On top of attention sits a query: what attention is asked to find. Told to watch the waves on a beach, you miss the starfish. A query can come from three places. Someone asks you, you ask yourself, or the thing asks for you, as a sudden crack makes you turn. Attention still chooses whether the rock is one thing or many, but now something above it tells attention what to look for. Motivation stays as it was in 0.3; whether query and motivation are one thing, I want more time to think about.",
+      "summary": "On top of attention sits a query: what attention is asked to find. Told to watch the waves on a beach, you miss the starfish. A query can come from three places. Someone asks you, you ask yourself, or the thing asks for you, as a sudden crack makes you turn. In Michael Posner's terms the first two are both internal (endogenous) attention, since a question someone asks you becomes your own goal once you accept it; only the third is external (exogenous). Attention still chooses whether the rock is one thing or many, but now something above it tells attention what to look for. Motivation stays as it was in 0.3; whether query and motivation are one thing, I want more time to think about.",
       "nodes": [
         {
           "id": "query",

@@ -1,0 +1,40 @@
+/* Going through a gate (src/scripts/warp.ts). */
+.warp {
+  position: fixed; inset: 0; z-index: 120; pointer-events: auto; cursor: pointer;
+  clip-path: inset(var(--t, 50%) var(--r, 50%) var(--b, 50%) var(--l, 50%) round var(--rad, 0px) var(--rad, 0px) 0 0);
+}
+.warp.opening { transition: clip-path var(--open, 420ms) cubic-bezier(0.7, 0, 0.15, 1); clip-path: inset(-20vh -20vw -2px -20vw round 140vw 140vw 0 0); }
+.warp canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* The far end opens: one soft flash, no strobing. */
+.warp-flash {
+  position: absolute; inset: 0; opacity: 0;
+  background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #fffbe8 0%, var(--gilt) 30%, color-mix(in srgb, var(--gilt) 60%, var(--ground)) 65%, transparent 100%);
+  background-size: 100% 100%; transform: scale(0.15); transform-origin: var(--x, 50%) var(--y, 50%);
+}
+.warp-flash.on { transition: opacity var(--bang, 320ms) ease-in, transform var(--bang, 320ms) cubic-bezier(0.3, 0, 0.2, 1); opacity: 0.92; transform: scale(3); }
+.warp-flash.full { opacity: 0.92; transform: scale(3); }
+
+/* The gate itself leans toward you as it opens. */
+.q-portal.warp-from .q-portal-arch { transform: scale(1.06); transition: transform 420ms cubic-bezier(0.7, 0, 0.15, 1); }
+.q-portal.warp-from .q-portal-ring { transform: scale(1.5); opacity: 0; }
+
+/* Landing: the page comes out of the flash, and a ring rolls outward from the middle. */
+.warp-land { position: fixed; inset: 0; z-index: 120; pointer-events: none; display: grid; place-items: center; overflow: hidden; }
+.warp-land-flash {
+  position: absolute; inset: -10%;
+  background: radial-gradient(circle at 50% 50%, #fffbe8 0%, var(--gilt) 35%, color-mix(in srgb, var(--gilt) 50%, var(--ground)) 75%);
+  animation: warp-land-fade 700ms ease-out forwards;
+}
+.warp-land-ring {
+  position: absolute; width: 40px; height: 40px; border-radius: 50%;
+  border: 3px solid var(--gilt); box-shadow: 0 0 24px color-mix(in srgb, var(--gilt) 60%, transparent);
+  animation: warp-land-ring 1100ms cubic-bezier(0.15, 0.6, 0.3, 1) forwards;
+}
+.warp-land-ring-2 { border-width: 1.5px; border-color: var(--ink); box-shadow: none; animation-delay: 120ms; opacity: 0; }
+@keyframes warp-land-fade { from { opacity: 0.92; } to { opacity: 0; } }
+@keyframes warp-land-ring { 0% { transform: scale(0.2); opacity: 0.9; } 100% { transform: scale(60); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .warp, .warp-land { display: none; }
+}

@@ -1,4 +1,5 @@
 import { navigate } from 'astro:transitions/client';
+import { warp } from './warp';
 
 /**
  * Any element with data-portal="/some/path" is a door.
@@ -19,6 +20,7 @@ export function wirePortals() {
       const href = el.dataset.portal!;
       const go = () => (el.hasAttribute('data-external') ? (window.location.href = href) : navigate(href));
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) { go(); return; }
+      if (el.classList.contains('q-portal')) { warp(el, go); return; } // the gates: through the wormhole
 
       const archEl = el.querySelector<HTMLElement>('.q-portal-arch');
       const vw = window.innerWidth, vh = window.innerHeight;

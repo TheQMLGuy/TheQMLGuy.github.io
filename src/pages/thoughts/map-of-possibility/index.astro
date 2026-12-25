@@ -13,6 +13,7 @@ import data from '../../../data/long/map-of-possibility.json';
     <p class="lede">Each of us carries a map of what is possible. Is novelty a surprise inside that map, or the map itself getting bigger?</p>
   </section>
   <article class="section story">
+    {data.highlight && <p class="highlight">{data.highlight}</p>}
     <h2 class="part">What the previous work says</h2>
     <p class="retold">A retelling. Each earlier work speaks here as a character, first in its own language, then in plain words. None of it is quoted.</p>
     <ul class="prev">
@@ -47,4 +48,5 @@ import data from '../../../data/long/map-of-possibility.json';
   .says :global(p), .ideas :global(p) { margin: 0 0 1.1em; }
   .turn { color: var(--gilt-ink); font-style: italic; }
   .mine { font-size: 21px; line-height: 1.55; }
+  .highlight { margin: 0 0 var(--space-7); padding: var(--space-4) var(--space-5); border-left: 4px solid var(--gilt-ink); background: var(--ground-raised); font-family: var(--font-display); font-size: 21px; line-height: 1.5; color: var(--ink); }
 </style>

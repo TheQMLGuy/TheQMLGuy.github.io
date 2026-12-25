@@ -3,6 +3,7 @@ import { actions } from './actions';
 import { url } from '../lib/url';
 import Portal from './Portal.astro';
 import Band from './Band.astro';
+import Illusion from './Illusion.astro';
 import { markInner } from './mark-data';
 
 // The avatar: a Tyrian-black arch with a gilded edge, holding the gold |Q> mark.
@@ -20,12 +21,22 @@ const MARK_SCALE = 0.634;
 const markTransform = `translate(81.88 213.14) scale(${MARK_SCALE})`;
 ---
 <section class="stage">
+  <header class="gates-head">
+    <!-- Three discs, one for each lens. The triangle between them is not drawn: the eye makes it, as the lenses give depth only together. -->
+    <div class="gates-orn"><Illusion kind="kanizsa" /></div>
+    <h2 class="display-m gates-title">Three lenses</h2>
+    <p class="ui-s gates-sub">reality, possibility, projection: each one a gate</p>
+  </header>
   <nav class="portals portals-main" aria-label="The three main gates">
     {actions.filter((a) => a.main).map((a) => (
-      <Portal world={a.world} verb={a.verb} tone={a.tone} line={a.line} external={a.reload} href={url(a.href)} />
+      <Portal world={a.world} verb={a.verb} tone={a.tone} line={a.line} external={a.reload} href={url(a.href)} art={a.art && url(a.art)} focus={a.focus} />
     ))}
   </nav>
   <div class="between-gates"><Band src="images/durer-draughtsman-lute.jpg" size="s" focus="50% 55%" alt="Albrecht Dürer's woodcut of two men drawing a lute: a string runs from a point on the wall to the lute, through a frame, so each point of the lute lands on the drawing.">Projection: Albrecht Dürer, <i>The Draughtsman of the Lute</i> (woodcut, 1525). Public domain, <a href="https://www.metmuseum.org/art/collection/search/387741">The Metropolitan Museum of Art</a>.</Band></div>
+  <header class="gates-head gates-head-s">
+    <div class="gates-orn"><Illusion kind="grid" /></div>
+    <h2 class="heading-1 gates-title">The other doors</h2>
+  </header>
   <nav class="portals portals-more" aria-label="What else the avatar can do">
     {actions.filter((a) => !a.main).map((a) => (
       <Portal world={a.world} verb={a.verb} tone={a.tone} line={a.line} external={a.reload} href={url(a.href)} />
@@ -34,7 +45,7 @@ const markTransform = `translate(81.88 213.14) scale(${MARK_SCALE})`;
 </section>
 
 <style>
-  .stage { margin: 0; padding: 0 0 var(--space-4); display: grid; grid-template-columns: 1fr; gap: var(--space-7) var(--space-8); align-items: center; }
+  .stage { margin: 0; padding: 0 0 var(--space-4); display: grid; grid-template-columns: 1fr; gap: 0 var(--space-8); align-items: center; }
   .stage-avatar { perspective: 900px; justify-self: center; }
   .avatar-tilt { transition: transform 600ms var(--ease-settle); transform-style: preserve-3d; will-change: transform; }
   .avatar { width: min(320px, 70vw); height: auto; display: block; overflow: visible; cursor: pointer; }
@@ -59,13 +70,36 @@ const markTransform = `translate(81.88 213.14) scale(${MARK_SCALE})`;
   .speech-note .q-note-arrow { width: 56px; height: 24px; margin-top: 8px; }
   .stage-lede { color: var(--ink-muted); max-width: 30em; margin: 0; }
 
-  .between-gates { grid-column: 1 / -1; padding-top: var(--space-6); }
+  .between-gates { grid-column: 1 / -1; padding-top: var(--space-4); }
   .portals { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, 200px); justify-content: space-between; gap: var(--space-7) var(--space-6); padding-top: var(--space-7); }
   .portals :global(.q-portal) { width: 200px; margin: 0; }
-  .portals-main { grid-template-columns: repeat(3, 260px); justify-content: space-evenly; }
-  .portals-main :global(.q-portal) { width: 260px; }
-  @media (max-width: 960px) { .portals-main { grid-template-columns: repeat(3, 200px); } .portals-main :global(.q-portal) { width: 200px; } }
-  @media (max-width: 680px) { .portals-main { grid-template-columns: repeat(2, 200px); } }
+  /* The three main gates stand taller than the other doors, each with its old picture printed inside the arch. */
+  .portals-main { grid-template-columns: repeat(3, 300px); justify-content: space-between; padding-top: var(--space-6); }
+  .portals-main :global(.q-portal) { width: 300px; }
+  .portals-main :global(.q-portal-arch) { height: 420px; --portal-foot: 104px; }
+  .portals-main :global(.q-portal-ring) { bottom: 104px; }
+  .portals-main :global(.q-portal-world) { font-size: 32px; }
+  @media (max-width: 1080px) { .portals-main { grid-template-columns: repeat(3, 220px); } .portals-main :global(.q-portal) { width: 220px; } .portals-main :global(.q-portal-arch) { height: 320px; } .portals-main :global(.q-portal-world) { font-size: 26px; } }
+  @media (max-width: 780px) { .portals-main { grid-template-columns: minmax(0, 300px); justify-content: center; } .portals-main :global(.q-portal) { width: 100%; } .portals-main :global(.q-portal-arch) { height: 360px; } .portals-main :global(.q-portal-world) { font-size: 30px; } }
+  /* A heading over each row of doors: a hairline, the three rings of every arch, then the words. */
+  .gates-head { grid-column: 1 / -1; display: grid; justify-items: center; gap: var(--space-2); text-align: center; padding-top: var(--space-5); }
+  .gates-title { margin: 0; color: var(--ink); }
+  .gates-sub { margin: 0; color: var(--ink-muted); }
+  /* The ornament over a row of doors is an illusion (src/components/Illusion.astro), with a hairline running out either side. */
+  .gates-orn { width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-5); margin-bottom: var(--space-3); }
+  .gates-orn::before, .gates-orn::after { content: ''; height: 1px; background: linear-gradient(90deg, transparent, var(--line)); }
+  .gates-orn::after { transform: scaleX(-1); }
+  .gates-orn :global(.illusion) { grid-column: 2; grid-row: 1; }
+  .gates-orn::before { grid-column: 1; grid-row: 1; } .gates-orn::after { grid-column: 3; grid-row: 1; }
+  /* A triptych: the two outer gates are hinged toward the middle one, like the wings of an altarpiece, and swing flat as you reach for them. */
+  @media (hover: hover) and (min-width: 781px) {
+    .portals-main { perspective: 1500px; perspective-origin: 50% 40%; }
+    .portals-main :global(.q-portal) { transition: transform 800ms var(--ease-portal); }
+    .portals-main :global(.q-portal:first-child) { transform: rotateY(22deg); transform-origin: 100% 50%; }
+    .portals-main :global(.q-portal:last-child) { transform: rotateY(-22deg); transform-origin: 0% 50%; }
+    .portals-main :global(.q-portal:hover), .portals-main :global(.q-portal:focus-visible), .portals-main :global(.q-portal.warp-from) { transform: none; }
+  }
+  .gates-head-s { padding-top: var(--space-7); }
   .portals-more { grid-template-columns: repeat(4, 200px); padding-top: var(--space-6); }
   @media (max-width: 1140px) { .portals-more { grid-template-columns: repeat(2, 200px); justify-content: space-evenly; } }
   @media (max-width: 760px) { .portals { grid-template-columns: repeat(2, 200px); } }
@@ -81,6 +115,16 @@ const markTransform = `translate(81.88 213.14) scale(${MARK_SCALE})`;
   }
   @media (max-width: 480px) {
     .portals { grid-template-columns: 1fr; justify-items: center; }
+  }
+  /* Narrow screens, last so they win: the three gates one under another at full size, the other doors two by two. */
+  @media (max-width: 780px) {
+    .portals-main { grid-template-columns: minmax(0, 320px); justify-content: center; gap: var(--space-6); }
+    .portals-main :global(.q-portal) { width: 100%; }
+    .portals-more { grid-template-columns: repeat(2, minmax(0, 190px)); justify-content: center; justify-items: stretch; gap: var(--space-5) var(--space-4); }
+    .portals-more :global(.q-portal) { width: auto; margin: 0 8px 8px 0; }
+    .portals-more :global(.q-portal-arch) { height: 210px; }
+    .portals-more :global(.q-portal-world) { font-size: 22px; left: var(--space-3); right: var(--space-3); bottom: var(--space-3); }
+    .portals-more :global(.q-portal-ring) { bottom: 62px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .av-ring-1, .av-ring-2, .av-ring-3, .av-eye, .av-float { animation: none; }

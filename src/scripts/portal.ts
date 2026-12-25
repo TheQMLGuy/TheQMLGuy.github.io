@@ -20,7 +20,7 @@ export function wirePortals() {
       const href = el.dataset.portal!;
       const go = () => (el.hasAttribute('data-external') ? (window.location.href = href) : navigate(href));
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) { go(); return; }
-      if (el.classList.contains('q-portal')) { warp(el, go); return; } // the gates: each its own journey
+      if (el.classList.contains('q-portal') || el.dataset.verb) { warp(el, go); return; } // the gates, and the words that name them: each its own journey
       if (el.classList.contains('q-nav-brand')) { el.dataset.verb = 'home'; warp(el, go); return; } // TheQMLGuy: a qubit, measured
 
       const archEl = el.querySelector<HTMLElement>('.q-portal-arch');

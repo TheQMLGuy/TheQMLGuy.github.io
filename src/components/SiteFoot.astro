@@ -5,6 +5,7 @@ import { url } from '../lib/url';
 import { latest } from '../lib/model';
 import { platest, pslug } from '../lib/possibility';
 import { jlatest, jslug } from '../lib/projection';
+import Illusion from './Illusion.astro';
 
 const lenses = [
   { name: 'The Model of Reality', v: latest.version, href: url('/model/') + '#v' + latest.version.replace(/\./g, '-') },
@@ -53,9 +54,12 @@ const doors = actions.filter((a) => !a.main);
 
     <p class="foot-small">The debates are written by AI and directed by me.</p>
   </div>
+  <!-- The page closes on a café wall: level lines that look as if they slope. Press it to check. -->
+  <div class="page foot-wall"><Illusion kind="cafe" /></div>
 </footer>
 
 <style>
+  .site-foot .page.foot-wall { display: block; padding-top: 0; padding-bottom: var(--space-7); }
   .site-foot .page.foot-grid { display: grid; grid-template-columns: minmax(260px, 1.6fr) repeat(3, minmax(150px, 1fr)); gap: var(--space-6) var(--space-7); align-items: start; padding-top: var(--space-7); padding-bottom: var(--space-7); }
   .foot-sign { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
   .foot-seal { width: 48px; height: 48px; display: block; }

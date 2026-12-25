@@ -2,6 +2,221 @@
   "about": "My current model of reality, version by version. Every part must come with a concrete example (the rock runs through all of them), so nothing enters the model without evidence. The home page draws the newest version; /model/ lists them all. Every version also has its own long essay explaining it, in src/data/essays/<version>.md; the build fails without one. To grow the model, add a new version at the top of this list and write its essay.",
   "versions": [
     {
+      "version": "0.3",
+      "date": "2026-12-25",
+      "title": "Motivation: reaching for equilibrium",
+      "summary": "Every action has a motivation. Let go of the rock and it falls; leave it warm in cooler air and it cools. For now I take the motivation to be the same in both: the rock reaches for its natural state, where it is in equilibrium, and entropy grows on the way. The rest of version 0.2 stays: attention chooses whether the rock is one thing or many, and an event still needs someone to notice it, or perhaps not.",
+      "nodes": [
+        {
+          "id": "attention",
+          "kind": "attention",
+          "label": "Attention",
+          "example": [
+            "looking at the rock: one thing,",
+            "or a heap of grains?"
+          ],
+          "x": 28,
+          "y": 28,
+          "w": 400,
+          "h": 96
+        },
+        {
+          "id": "entity",
+          "kind": "entity",
+          "label": "Entity",
+          "example": [
+            "the rock,",
+            "seen as one thing"
+          ],
+          "x": 28,
+          "y": 180
+        },
+        {
+          "id": "system",
+          "kind": "system",
+          "label": "System",
+          "example": [
+            "the rock as grains",
+            "held together"
+          ],
+          "x": 268,
+          "y": 180
+        },
+        {
+          "id": "property",
+          "kind": "property",
+          "label": "Property",
+          "example": "its temperature",
+          "x": 28,
+          "y": 324
+        },
+        {
+          "id": "action",
+          "kind": "action",
+          "label": "Action",
+          "example": [
+            "let go, it falls",
+            "to the ground"
+          ],
+          "x": 268,
+          "y": 324
+        },
+        {
+          "id": "state",
+          "kind": "state",
+          "label": "State",
+          "example": [
+            "45 °C, in air",
+            "at 30 °C"
+          ],
+          "x": 28,
+          "y": 468
+        },
+        {
+          "id": "motivation",
+          "kind": "motivation",
+          "label": "Motivation",
+          "example": [
+            "reach its natural",
+            "state: equilibrium"
+          ],
+          "x": 268,
+          "y": 468
+        },
+        {
+          "id": "event",
+          "kind": "event",
+          "label": "Event",
+          "example": [
+            "it cools from",
+            "45 to 30 °C"
+          ],
+          "x": 268,
+          "y": 612
+        }
+      ],
+      "edges": [
+        {
+          "from": "attention",
+          "to": "entity",
+          "label": "zoom out"
+        },
+        {
+          "from": "attention",
+          "to": "system",
+          "label": "zoom in"
+        },
+        {
+          "from": "entity",
+          "to": "system",
+          "label": "same rock",
+          "kind": "relationship"
+        },
+        {
+          "from": "entity",
+          "to": "property",
+          "label": "has"
+        },
+        {
+          "from": "entity",
+          "to": "action",
+          "label": "does"
+        },
+        {
+          "from": "property",
+          "to": "state",
+          "label": "reads"
+        },
+        {
+          "from": "action",
+          "to": "motivation",
+          "label": "has a"
+        },
+        {
+          "from": "motivation",
+          "to": "event",
+          "label": "drives"
+        },
+        {
+          "from": "state",
+          "to": "event",
+          "label": "changes"
+        }
+      ],
+      "notes": [
+        {
+          "x": 28,
+          "y": 624,
+          "lines": [
+            "we assign the 45 °C,",
+            "then measure it"
+          ]
+        },
+        {
+          "x": 28,
+          "y": 732,
+          "lines": [
+            "entropy grows as",
+            "its heat spreads out"
+          ]
+        },
+        {
+          "x": 268,
+          "y": 732,
+          "lines": [
+            "an event before anyone",
+            "notices? still open"
+          ]
+        }
+      ],
+      "evidence": {
+        "rule": "You can claim something only by producing an example of it.",
+        "intro": "In type theory's own language, a claim is a judgment term : Type, and the term is its evidence.",
+        "judgments": [
+          {
+            "part": "attention",
+            "judgment": "look : Attention",
+            "reading": "looking at the rock is an example of attention"
+          },
+          {
+            "part": "entity",
+            "judgment": "rock : Entity",
+            "reading": "the rock is an example of an entity"
+          },
+          {
+            "part": "system",
+            "judgment": "grains : System",
+            "reading": "the rock's grains, held together, are an example of a system"
+          },
+          {
+            "part": "property",
+            "judgment": "temperature : Property(rock)",
+            "reading": "its temperature is an example of a property of the rock"
+          },
+          {
+            "part": "state",
+            "judgment": "45 °C : State(temperature)",
+            "reading": "45 °C, in air at 30 °C, is an example of a state of that property"
+          },
+          {
+            "part": "action",
+            "judgment": "falling : Action(rock)",
+            "reading": "falling when let go is an example of an action of the rock"
+          },
+          {
+            "part": "motivation",
+            "judgment": "equilibrium : Motivation(falling)",
+            "reading": "reaching its natural state, the ground and the air's temperature, is an example of the action's motivation"
+          },
+          {
+            "part": "event",
+            "judgment": "cooling : Event(rock)",
+            "reading": "cooling from 45 to 30 °C is an example of an event"
+          }
+        ]
+      }
+    },
+    {
       "version": "0.2",
       "date": "2026-12-25",
       "title": "Attention first: entities, systems and events",

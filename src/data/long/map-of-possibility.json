@@ -17,67 +17,12 @@
    "says": "Sechenov described it first, in 1863; Pavlov named it the what-is-it reflex; Sokolov, in the 1950s, explained it with a model the brain keeps of its surroundings. We say novelty is a mismatch with that model. Repeat the same thing and the turning fades. It is like the ceiling fan you stop hearing after a minute, and hear at once when it stops."
   },
   {
-   "work": "An Essay towards solving a Problem in the Doctrine of Chances",
-   "by": "Thomas Bayes",
-   "year": 1763,
-   "url": "https://en.wikipedia.org/wiki/Bayes%27_theorem",
-   "inner": "P(H | E) = P(E | H) · P(H) / P(E)\nthe list of hypotheses H stays the same; only their weights move",
-   "says": "Sokolov, your model can be written as beliefs with weights. When evidence comes, I multiply each belief by how well it predicted the evidence, and share the total out again. But I only ever reweigh the hypotheses already on the list. It is like deciding which of your three usual routes to college is fastest today after hearing the traffic news: the news moves your trust between the three, it never adds a fourth road."
-  },
-  {
-   "work": "Cromwell's rule",
-   "by": "Dennis Lindley",
-   "url": "https://en.wikipedia.org/wiki/Cromwell%27s_rule",
-   "inner": "P(H) = 0  ⇒  P(H | E) = 0 for every E\nso: give 0 or 1 only to logical truths and falsehoods",
-   "says": "Bayes, there is a trap in your rule. Anything you once gave a weight of exactly zero stays at zero, whatever evidence arrives. So I named a rule after Oliver Cromwell's plea to consider that you may be mistaken: never give zero to something that could happen. It is like rubbing a road off your map; even when a friend tells you it is open, your map has no place to put it."
-  },
-  {
-   "work": "A Mathematical Theory of Communication",
-   "by": "Claude Shannon",
-   "year": 1948,
-   "url": "https://en.wikipedia.org/wiki/Information_content",
-   "inner": "I(x) = −log₂ p(x)\np → 0  ⇒  I(x) → ∞",
-   "says": "Lindley, I can measure how surprising something is: the less likely, the more information it carries. Something with a chance of one in two carries one bit; one in eight, three bits. But something you thought impossible carries infinite surprise, and my measure breaks there. It is like a bill at a restaurant: a slightly higher bill is a small shock, a bill in a currency you have never heard of is a shock you cannot even put a number on."
-  },
-  {
-   "work": "Bayesian Surprise Attracts Human Attention",
-   "by": "Laurent Itti and Pierre Baldi",
-   "year": 2005,
-   "url": "https://papers.nips.cc/paper/2822-bayesian-surprise-attracts-human-attention",
-   "inner": "surprise(E) = distance(posterior beliefs, prior beliefs)\nrare but belief-preserving data  →  low surprise",
-   "says": "Shannon, rare is not the same as surprising. We measured surprise as how much an input changes the observer's beliefs, the gap between before and after, and showed that it predicts where people look. Television static is unlikely in every detail, yet it changes nothing you believe, so you ignore it. It is like a message from a friend: a thousand random letters mean nothing, but one line saying the exam has moved to tomorrow changes your whole evening."
-  },
-  {
-   "work": "The problem of new theory, in Bayesian epistemology",
-   "by": "John Earman; Sylvia Wenmackers and Jan-Willem Romeijn",
-   "year": "1992 and 2016",
-   "url": "https://plato.stanford.edu/entries/epistemology-bayesian/",
-   "inner": "credence(· | S), S = possibilities considered so far\nnew theory T conceived:  S → S ∪ {T}\nold credences shrink because S grew, not because of new evidence",
-   "says": "Itti and Baldi, your surprise still lives inside one set of beliefs. Earman asked what happens when a student first hears of a theory nobody on her list had imagined: her trust in the old theory drops, yet no evidence was conditioned on. Plain updating cannot explain it. One answer, later called open-minded Bayesianism, says our beliefs are always conditional on the possibilities we have considered so far, and that set can grow. It is like a shop owner who suddenly hears of a new supplier: the old suppliers' share of the orders falls, not because they got worse, but because the list got longer."
-  },
-  {
-   "work": "Reverse Bayesianism: A Choice-Based Theory of Growing Awareness",
-   "by": "Edi Karni and Marie-Louise Vierø",
-   "year": 2013,
-   "url": "https://www.aeaweb.org/articles?id=10.1257/aer.103.7.2790",
-   "inner": "awareness grows: states S → S ∪ S_new\nkeep the ratios between old states;\nshrink them together to make room for the new",
-   "says": "Earman, we gave growing awareness its own updating rule, in economics. When a person becomes aware of new possibilities, the old ones keep their weights relative to each other and shrink together to make room. We called it reverse Bayesianism, because instead of narrowing the list with evidence, it widens the list with awareness. It is like adding a new dish to a family's weekly menu: the old dishes each get cooked a little less often, but in the same order of favourites."
-  },
-  {
-   "work": "The Chinese restaurant process",
-   "by": "Lester Dubins, Jim Pitman and David Aldous",
-   "year": 1985,
-   "url": "https://en.wikipedia.org/wiki/Chinese_restaurant_process",
-   "inner": "customer n+1 joins table k with chance nₖ / (n + α)\nopens a new table with chance α / (n + α)",
-   "says": "Earman, statisticians built a model that keeps room for the unknown from the start. Each newcomer sits at a busy table with a chance that grows with its crowd, or opens a new table with a small chance that never reaches zero. So the model always keeps one seat open for a kind of thing it has never seen. It is like a wedding host who keeps a spare table set, because some guest nobody expected always turns up."
-  },
-  {
    "work": "Investigations: the adjacent possible",
    "by": "Stuart Kauffman",
    "year": 2000,
    "url": "https://en.wikipedia.org/wiki/Stuart_Kauffman",
    "inner": "actual  ⊂  adjacent possible  ⊂  all that could ever be\neach new thing that becomes actual enlarges the adjacent possible",
-   "says": "All of you talk about one mind's beliefs. I talk about the world itself. At any moment there is the actual, and next to it the adjacent possible: everything one step away. Each time something new becomes real, it opens doors that did not exist before. It is like a house where every time you open a new door, you find a room with more doors in it."
+   "says": "Sokolov, you talk about one mind's model. I talk about the world itself. At any moment there is the actual, and next to it the adjacent possible: everything one step away. Each time something new becomes real, it opens doors that did not exist before. It is like a house where every time you open a new door, you find a room with more doors in it."
   },
   {
    "work": "The dynamics of correlated novelties",
@@ -109,14 +54,150 @@
    "url": "https://en.wikipedia.org/wiki/The_Structure_of_Scientific_Revolutions",
    "inner": "normal science: puzzles solved inside paradigm P\nanomalies pile up  →  crisis  →  P replaced by P′",
    "says": "Piaget, whole sciences grow the same way. Normal science solves puzzles inside a paradigm, and an anomaly shows up only against what the paradigm expects. When enough of them pile up, the paradigm itself is replaced, and things that were unthinkable become ordinary. It is like a city map that keeps getting new street names, until one day a river changes course and the map has to be drawn again."
+  },
+  {
+   "work": "Some aspects of the sequential design of experiments",
+   "by": "Herbert Robbins",
+   "year": 1952,
+   "url": "https://en.wikipedia.org/wiki/Multi-armed_bandit",
+   "inner": "k slot machines, unknown payouts\neach pull: play the best so far (exploit)\nor try another to learn (explore)",
+   "says": "Kauffman, before the world grows, a player still has to choose among what is already there. I set the problem as a row of slot machines with unknown payouts: every pull is either cashing in on the best machine so far or learning about another. It is like choosing a tea stall on the way to college: go back to the good one, or try the new one that might be better."
+  },
+  {
+   "work": "On the likelihood that one unknown probability exceeds another",
+   "by": "William R. Thompson",
+   "year": 1933,
+   "url": "https://en.wikipedia.org/wiki/Thompson_sampling",
+   "inner": "for each option: imagine one plausible payout\npick the option whose imagined payout is highest",
+   "says": "Robbins, I answered your question nineteen years before you asked it, for medical trials. Imagine, for each option, one payout it could plausibly have, and play the one that looks best in that imagining. Options you know little about get wild imaginings, so they get tried now and then. It is like a friend who sometimes picks the new restaurant because, who knows, it might be the best in town."
+  },
+  {
+   "work": "Bandit processes and dynamic allocation indices",
+   "by": "John Gittins",
+   "year": 1979,
+   "url": "https://en.wikipedia.org/wiki/Gittins_index",
+   "inner": "give each arm one index number\nalways pull the arm with the highest index → optimal (discounted)",
+   "says": "Thompson, for one exact version of the problem, where the future counts a little less each day, I found the perfect rule: give each option a single number that already includes the value of learning about it, and always pick the highest. It is like a shop that rates each supplier with one score that counts both how good they are and how much there is still to find out."
+  },
+  {
+   "work": "Asymptotically efficient adaptive allocation rules",
+   "by": "Tze Leung Lai and Herbert Robbins",
+   "year": 1985,
+   "url": "https://doi.org/10.1016/0196-8858(85)90002-8",
+   "inner": "regret(T) ≥ c · log T for any good rule\nexploring costs something, but it can grow slowly",
+   "says": "Gittins, we measured the price of learning. Regret is what you lose by not always picking the best option you would have known in hindsight, and we proved that every good rule must lose at least a slowly growing amount, like the logarithm of the number of tries. Exploration is never free, but it can be cheap. It is like the few bad meals you must risk to find a favourite restaurant: you cannot avoid them, but you can keep them few."
+  },
+  {
+   "work": "Finite-time analysis of the multiarmed bandit problem (UCB1)",
+   "by": "Peter Auer, Nicolò Cesa-Bianchi and Paul Fischer",
+   "year": 2002,
+   "url": "https://en.wikipedia.org/wiki/Multi-armed_bandit",
+   "inner": "score(arm) = average payout + √(2 · ln t / n_arm)\npick the arm with the highest score",
+   "says": "Lai and Robbins, we built a simple rule that pays only that slow price. Give each option its average so far plus a bonus that is big when you have tried it only a few times. Be optimistic about what you do not know yet. It is like giving a new classmate the benefit of the doubt until you have spent enough time with them."
+  },
+  {
+   "work": "Reinforcement Learning: An Introduction",
+   "by": "Richard Sutton and Andrew Barto",
+   "year": 2018,
+   "url": "http://incompleteideas.net/book/the-book.html",
+   "inner": "ε-greedy: with chance ε act at random, else greedy\nsoftmax: choose a with chance ∝ e^{Q(a)/τ}\noptimistic start: Q₀ set high, so every action gets tried",
+   "says": "All of you, our book collects the everyday tricks. Epsilon-greedy: almost always do the best, and once in a while do something at random. Softmax: pick better options more often, but never never pick the others. Optimistic starting values: begin by believing everything is wonderful, and let experience disappoint you into trying it all. It is like a cook who keeps making the family's favourite but, one evening in ten, tries a new recipe."
+  },
+  {
+   "work": "Near-Optimal Reinforcement Learning in Polynomial Time (E3) and R-max",
+   "by": "Michael Kearns and Satinder Singh; Ronen Brafman and Moshe Tennenholtz",
+   "year": 2002,
+   "url": "https://www.jmlr.org/papers/v3/brafman02a.html",
+   "inner": "unvisited (state, action) → assume maximal reward\nvisit until known, then exploit what is known",
+   "says": "Sutton and Barto, we made optimism a guarantee. Treat every place you have never been as if it held the biggest possible reward, and you will be drawn there until you know better; we proved this learns well in reasonable time. It is like a child sure that the one locked cupboard holds the best toys, until it is opened."
+  },
+  {
+   "work": "Efficient Bayes-Adaptive Reinforcement Learning using Sample-Based Search",
+   "by": "Arthur Guez, David Silver and Peter Dayan",
+   "year": 2012,
+   "url": "https://arxiv.org/abs/1205.3109",
+   "inner": "plan over states × what I know\nthe value of an action includes what it teaches me",
+   "says": "Optimists, there is a principled version: plan not only over where you are but over what you know, so that an action is worth more when it teaches you something. In principle this balances exploring and exploiting perfectly; in practice it is very expensive to compute. It is like planning a trip where you count not just the sights but how much each stop will help you plan the rest."
+  },
+  {
+   "work": "Soft Actor-Critic",
+   "by": "Tuomas Haarnoja, Aurick Zhou, Pieter Abbeel and Sergey Levine",
+   "year": 2018,
+   "url": "https://arxiv.org/abs/1801.01290",
+   "inner": "maximise  reward + α · entropy(policy)",
+   "says": "Guez, we took a cheaper road: reward the agent both for doing well and for keeping its choices varied, so it never settles into one habit too early. It is like a coach who praises a player for scoring and for trying different shots."
+  },
+  {
+   "work": "Noisy Networks for Exploration",
+   "by": "Meire Fortunato and colleagues",
+   "year": 2017,
+   "url": "https://arxiv.org/abs/1706.10295",
+   "inner": "weights w = μ + σ · noise, σ learned\nthe network learns how much to wobble",
+   "says": "Haarnoja, we put the variety inside the agent: a little learnable noise in its own wiring, which it turns down where it is sure and keeps where it is not. It is like a musician who improvises more in the parts of a song they do not yet know by heart."
+  },
+  {
+   "work": "A possibility for implementing curiosity and boredom in model-building neural controllers",
+   "by": "Jürgen Schmidhuber",
+   "year": 1991,
+   "url": "https://people.idsia.ch/~juergen/interest.html",
+   "inner": "intrinsic reward = improvement of my world model\nnot error itself: pure noise teaches nothing",
+   "says": "All of you still chase rewards the world hands out. From 1990 I gave agents a reward of their own: curiosity, paid for data that improves their model of the world. My second 1991 paper paid for the expected improvement, not the error itself, so the agent gets bored both of the fully predictable and of pure noise. It is like a student who loves the chapter they are just starting to understand, not the one they know by heart or the one in a language they cannot read."
+  },
+  {
+   "work": "Unifying Count-Based Exploration and Intrinsic Motivation",
+   "by": "Marc Bellemare and colleagues",
+   "year": 2016,
+   "url": "https://arxiv.org/abs/1606.01868",
+   "inner": "bonus(s) ∝ 1 / √(N̂(s)), N̂ = pseudo-count from a density model",
+   "says": "Schmidhuber, a plainer curiosity: reward a place for being rarely visited. When places are too many to count, we estimate a count from how unfamiliar each one looks. It is like a tourist who heads for the streets where they have been least."
+  },
+  {
+   "work": "VIME: Variational Information Maximizing Exploration",
+   "by": "Rein Houthooft and colleagues",
+   "year": 2016,
+   "url": "https://arxiv.org/abs/1605.09674",
+   "inner": "intrinsic reward = information gained about how the world works",
+   "says": "Bellemare, we reward an action for how much it teaches the agent about how the environment behaves. It is like pressing every button on a new phone, not because it pays, but because each press shows you how the phone works."
+  },
+  {
+   "work": "Curiosity-driven Exploration by Self-supervised Prediction",
+   "by": "Deepak Pathak, Pulkit Agrawal, Alexei Efros and Trevor Darrell",
+   "year": 2017,
+   "url": "https://arxiv.org/abs/1705.05363",
+   "inner": "intrinsic reward = error predicting the result of my own action,\nin features that only keep what my actions can affect",
+   "says": "Houthooft, our agent is curious about what it cannot yet predict about the results of its own actions, and it learns to ignore what it cannot influence. It is like a child at a tap: fascinated by what turning it does, not by the leaves blowing outside."
+  },
+  {
+   "work": "Large-Scale Study of Curiosity-Driven Learning and Exploration by Random Network Distillation",
+   "by": "Yuri Burda and colleagues",
+   "year": 2018,
+   "url": "https://arxiv.org/abs/1810.12894",
+   "inner": "noisy TV: random input → prediction error never falls → agent stares\nRND: bonus = error predicting a fixed random network's output",
+   "says": "Pathak, we showed the trap in prediction-error curiosity: a source of pure randomness, a television showing static, keeps the error high forever, and the curious agent stares at it. Our random network distillation gives a bonus that falls as a place becomes familiar, which helped on famously hard games. It is like a child who would watch a screen of static for hours if surprise alone were the reward."
+  },
+  {
+   "work": "Go-Explore: a New Approach for Hard-Exploration Problems",
+   "by": "Adrien Ecoffet, Joost Huizinga, Joel Lehman, Kenneth Stanley and Jeff Clune",
+   "year": 2019,
+   "url": "https://arxiv.org/abs/1901.10995",
+   "inner": "archive of reached states\nreturn to a promising one, then explore from there",
+   "says": "Burda, agents forget where the frontier was. Ours keeps a notebook of the places it has reached, goes straight back to the promising ones without wandering, and only then explores further. It is like a trekker who walks the known trail to the last camp before stepping into new ground."
+  },
+  {
+   "work": "Exploration and Exploitation in Organizational Learning",
+   "by": "James G. March",
+   "year": 1991,
+   "url": "https://doi.org/10.1287/orsc.2.1.71",
+   "inner": "exploitation: refine what we have → sure, near returns\nexploration: search for the new → uncertain, distant returns",
+   "says": "All of you speak of agents; I spoke of firms and people. Exploitation, refining what we already do, pays back soon and surely; exploration, searching for new things, pays late and maybe never. An organisation that only exploits gets stuck; one that only explores never cashes in. It is like a family business that must both serve today's customers and try tomorrow's product."
   }
  ],
- "ideas": "The characters agree on a shape. A mind holds a set of things it counts as possible, with weights on them. Bayes moves the weights; Shannon and Itti and Baldi measure how much an input shakes them; Sokolov says the mismatch is what turns the head.\n\nThey also agree on a limit. Plain Bayesian updating cannot add something to the set. Lindley shows that a zero stays a zero, and Shannon's measure becomes infinite at that edge. Earman's new theory, open-minded Bayesianism and the Chinese restaurant process are three attempts to let the set grow. Kauffman and Tria and colleagues say the world itself grows this way, each new thing opening more. Boden, Piaget and Kuhn give the same split in creativity, in a child's mind and in a whole science: working inside the space, or changing the space.\n\nA small worked example, with three routes to college:\n\n- **Before:** I trust route A 0.5, route B 0.3, route C 0.2.\n- **The news:** road works on A. That news is three times as likely if A is not the fastest: 0.2 for A, 0.6 for B, 0.6 for C.\n- **Multiply:** 0.5 × 0.2 = 0.10, 0.3 × 0.6 = 0.18, 0.2 × 0.6 = 0.12. Total 0.40.\n- **Share out again:** 0.10 / 0.40 = 0.25, 0.18 / 0.40 = 0.45, 0.12 / 0.40 = 0.30. The weights moved, the map did not.\n- **A route I never counted:** a new flyover, D, had weight 0. Any news times 0 is still 0. Updating can never find it.\n- **Stretching the map:** a friend tells me the flyover is open. I add D and give it 0.2, and scale the rest by 0.8: A 0.20, B 0.36, C 0.24, D 0.20. The list itself got longer.\n\nThe first five steps are Bayesian updating inside the map. The last step is the one plain Bayes does not do. Notice that A, B and C keep their ratios to each other (0.20 to 0.36 to 0.24 is still 25 to 45 to 30): that is exactly Karni and Vierø's reverse Bayesianism, and it is what open-minded Bayesianism and the Chinese restaurant process also try to build in.\n\nJames adds the edge of the whole map: what has never been attended to is not on it at all. Before the friend's news, the flyover was not a possibility I rated low; it was a place my attention had never been.",
- "turn": "James, Sechenov, Pavlov, Sokolov, Bayes, Lindley, Shannon, Itti, Baldi, Earman, Wenmackers, Romeijn, Karni, Vierø, Dubins, Pitman, Aldous, Kauffman, Tria and colleagues, Boden, Piaget and Kuhn turn to me: is novelty a surprise inside the map, or the map itself getting bigger?",
+ "ideas": "The characters split into two groups that meet in the middle.\n\nJames, Sokolov, Kauffman, Tria and colleagues, Boden, Piaget and Kuhn talk about the map itself: what a mind or a world counts as possible, and how it grows. James ties it to attention: what was never attended to is not on the map. Sokolov's mismatch turns the head; Kauffman's adjacent possible says each new thing opens more doors; Boden, Piaget and Kuhn split working inside a space from changing the space.\n\nThe reinforcement learning characters talk about how to move on a map you already have. Exploitation is walking back into the lit rooms. Exploration is turning the torch toward the dark corners. Their tools for why an agent would bother are optimism about the unknown (UCB, R-max, optimistic starting values), a little randomness (epsilon-greedy, softmax, noisy networks, soft actor-critic), and curiosity paid for by the agent itself (Schmidhuber, counts, information gain, prediction error). March says the same of people and firms.\n\nA small worked example, with two tea stalls on the way to college:\n\n- **So far:** stall A, tried 3 times, scored 0.7 on average; stall B, tried once, scored 0.5. Total tries: 4.\n- **Pure exploitation:** pick A, the higher average. B is never tried again.\n- **Epsilon-greedy with 0.1:** on about 1 morning in 10, pick at random.\n- **UCB1, the bonus:** 2 × ln 4 is about 2.77. For A: 2.77 ÷ 3 is about 0.92, its square root about 0.96. For B: 2.77 ÷ 1, square root about 1.66.\n- **UCB1, the score:** A gets 0.7 + 0.96 = 1.66. B gets 0.5 + 1.66 = 2.16. Optimism picks B, the stall you know least about.\n- **A stall nobody has heard of:** a new stall opens around the corner. None of these rules can pick it, because it is not on their list of options. Something has to put it there first.\n\nThat last step is where the two groups meet. Standard exploration chooses among options already on the map; it lights dark corners of the house it has. Stretching the map, in my sense, adds a room. Curiosity methods that reward unvisited states come closest, but even they search a world whose rooms were fixed in advance. And the noisy television warns that randomness alone is not novelty: static is unpredictable forever and stretches nothing.\n\nOne question stays open for me: settling toward equilibrium, my idea of motivation, pulls toward the lit rooms. In these methods, what pulls the torch toward the dark is optimism, randomness or a curiosity reward.",
+ "turn": "James, Sokolov, Kauffman, Tria and colleagues, Boden, Piaget, Kuhn, the bandit theorists, Sutton and Barto, the curiosity researchers and March turn to me: is novelty exploring the dark corners of the map, or adding a new room to it?",
  "mine": [
   "Every one of us has a map of possibility: these things are possible. I define novelty as something that stretches the map of possibility. It unlocks something, and I think: oh, this is also possible.",
   "Put in the terms of Sechenov, Pavlov and Sokolov, who keep a model of what is around them: if the input stretches the map of possibility, it is a novel thing, and if it stays inside the map, it is a familiar thing or a directive.",
   "It is all about attention: the map of possibility is everything I have given my attention to.",
-  "My theory of reality and my theory of possibility are the two core theories that define my thinking, the two lenses I live my thinking life by. How the map relates to Bayesian updating, which I came to later, is part of my view still to come."
+  "My theory of reality and my theory of possibility are the two core theories that define my thinking, the two lenses I live my thinking life by."
  ]
 }

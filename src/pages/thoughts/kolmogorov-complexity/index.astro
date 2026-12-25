@@ -1,0 +1,52 @@
+---
+// A long thought in the story format: earlier works as characters, then the ideas, then mine.
+import Base from '../../../layouts/Base.astro';
+import Glyph from '../../../components/Glyph.astro';
+import { url } from '../../../lib/url';
+import { md } from '../../../lib/thoughts';
+import data from '../../../data/long/kolmogorov-complexity.json';
+---
+<Base title="Kolmogorov Complexity · Thoughts · TheQMLGuy" description="Degrees of freedom and Kolmogorov complexity: the least you must say to rebuild a scenario, from Ockham and Shannon to Solomonoff, Kolmogorov, Chaitin and Gibbs, told as characters." active="read">
+  <section class="hero">
+    <p class="label"><Glyph name="motivation" size={16} /> <a href={url('thoughts/')}>Thoughts</a></p>
+    <h1 class="display-l">Kolmogorov complexity</h1>
+    <p class="lede">How little can you say and still let someone rebuild what you saw? Degrees of freedom count what is left once the rules are shared; Kolmogorov complexity counts the rules too.</p>
+  </section>
+  <article class="section story">
+    {data.highlight && <p class="highlight">{data.highlight}</p>}
+    <h2 class="part">What the previous work says</h2>
+    <p class="retold">A retelling. Each earlier work speaks here as a character, first in its own language, then in plain words. None of it is quoted.</p>
+    <ul class="prev">
+      {data.previous.map((w) => (
+        <li>
+          <p class="prev-head"><b>{w.by}</b><span class="year"> · {w.url ? <a href={w.url} rel="noopener">{w.work}</a> : w.work}, {w.year}</span></p>
+          <div class="inner"><p class="inner-label">Internal thoughts</p><pre>{w.inner}</pre></div>
+          <div class="says" set:html={md(w.says)} />
+        </li>
+      ))}
+    </ul>
+    <p class="turn">{data.turn}</p>
+    <h2 class="part">Ideas from the previous work</h2>
+    <div class="ideas" set:html={md(data.ideas)} />
+    <h2 class="part">My thoughts</h2>
+    {data.mine.map((p) => <p class="mine">{p}</p>)}
+  </article>
+</Base>
+
+<style>
+  .story { max-width: var(--measure-essay); color: var(--ink); }
+  .part { font: 760 13px/18px var(--font-sans); letter-spacing: 0.09em; text-transform: uppercase; color: var(--gilt-ink); margin: var(--space-7) 0 var(--space-4); }
+  .part:first-child { margin-top: 0; }
+  .retold { color: var(--ink-muted); font-family: var(--font-sans); font-size: 14px; margin: 0 0 var(--space-4); }
+  .prev { list-style: none; padding: 0; margin: 0; }
+  .prev li { margin: 0 0 var(--space-5); }
+  .prev-head { margin: 0 0 var(--space-2); font-family: var(--font-display); font-size: 19px; }
+  .year { color: var(--ink-muted); font-family: var(--font-sans); font-size: 14px; }
+  .inner { margin: 0 0 var(--space-3); padding: var(--space-3) var(--space-4); background: var(--ground-raised); border: 1px solid var(--edge); border-radius: var(--radius-2); }
+  .inner-label { font: 720 10px/14px var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); margin: 0 0 var(--space-2); }
+  .inner pre { margin: 0; font-family: var(--font-mono); font-size: 14px; line-height: 1.5; color: var(--gilt-ink); white-space: pre-wrap; }
+  .says :global(p), .ideas :global(p) { margin: 0 0 1.1em; }
+  .turn { color: var(--gilt-ink); font-style: italic; }
+  .mine { font-size: 21px; line-height: 1.55; }
+  .highlight { margin: 0 0 var(--space-7); padding: var(--space-4) var(--space-5); border-left: 4px solid var(--gilt-ink); background: var(--ground-raised); font-family: var(--font-display); font-size: 21px; line-height: 1.5; color: var(--ink); }
+</style>

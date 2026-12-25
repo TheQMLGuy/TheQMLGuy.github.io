@@ -1,0 +1,91 @@
+{
+ "highlight": "My reading of degrees of freedom: the minimum number of instructions required to rebuild a scenario without seeing the scenario itself. Kolmogorov complexity asks the same question when even the rules have to be sent.",
+ "previous": [
+  {
+   "work": "The principle of parsimony",
+   "by": "William of Ockham",
+   "year": "c. 1287 to 1347",
+   "url": "https://en.wikipedia.org/wiki/Occam%27s_razor",
+   "inner": "two explanations fit equally well\n⇒ prefer the one that posits fewer things",
+   "says": "I start, because everyone after me is making my rule exact. Plurality should never be posited without necessity: when two explanations fit, prefer the one that needs fewer things. It is like fixing a dead torch: try a new battery before you suspect the wiring, the switch and the bulb all at once."
+  },
+  {
+   "work": "A Mathematical Theory of Communication",
+   "by": "Claude Shannon",
+   "year": 1948,
+   "url": "https://en.wikipedia.org/wiki/Information_content",
+   "inner": "I(x) = −log₂ p(x)\naverage over a source = entropy, in bits per symbol",
+   "says": "Ockham, I can put numbers on how much there is to say. A message from a source carries as many bits as it is surprising: a fair coin toss is one bit, one of eight equally likely cards is three. But I measure sources, the whole pile of possible messages, not one particular message. It is like knowing how much a dice roll can tell you on average, without saying anything about the roll you just saw."
+  },
+  {
+   "work": "A formal theory of inductive inference",
+   "by": "Ray Solomonoff",
+   "year": "1960 and 1964",
+   "url": "https://en.wikipedia.org/wiki/Kolmogorov_complexity",
+   "inner": "weight each program that prints what we have seen by 2^(−its length)\npredict the next symbol from the weighted programs",
+   "says": "Shannon, I wanted to predict what comes next in one particular sequence. So I imagined every program that prints what we have seen so far, and gave shorter programs more weight. Simpler explanations count for more, and that is Ockham's razor turned into arithmetic. It is like guessing the next number in 2, 4, 6, 8: \"add two\" is a far shorter rule than any strange rule that also fits."
+  },
+  {
+   "work": "Three approaches to the quantitative definition of information",
+   "by": "Andrey Kolmogorov",
+   "year": 1965,
+   "url": "https://en.wikipedia.org/wiki/Kolmogorov_complexity",
+   "inner": "K(s) = length of the shortest program that prints s\nchange the language: K changes only by a constant",
+   "says": "Solomonoff, I asked for the information in one single object. It is the length of the shortest program that prints it. \"ab\" written 16 times has a short program, print ab 16 times. A random string of 32 letters has no program much shorter than writing it out. And the choice of programming language matters only up to a fixed amount, the size of a translator. It is like giving directions to a friend's house: \"go straight for ten blocks\" is short, but a winding route has to be told turn by turn."
+  },
+  {
+   "work": "On the length of programs for computing finite binary sequences",
+   "by": "Gregory Chaitin",
+   "year": "1966 to 1969",
+   "url": "https://en.wikipedia.org/wiki/Kolmogorov_complexity",
+   "inner": "no program computes K(s) for every s\nany formal system F has a limit L: F cannot prove \"K(s) > L\" for any particular s",
+   "says": "Kolmogorov, here is the sting. No program can work out the shortest program for every string; a search would get stuck on programs that never stop. And any formal system can only prove that strings are complex up to some limit, never beyond it, though almost all strings are. The argument runs like the Berry paradox: a phrase that names the smallest number no short phrase can name, while being a short phrase itself. It is like a judge who can declare a puzzle easy by solving it, but can never prove a puzzle is truly hard, because a cleverer trick might still exist."
+  },
+  {
+   "work": "Minimum message length and minimum description length",
+   "by": "Chris Wallace and David Boulton; Jorma Rissanen",
+   "year": "1968 and 1978",
+   "url": "https://en.wikipedia.org/wiki/Minimum_description_length",
+   "inner": "total = length(model) + length(data given the model)\nchoose the model with the smallest total",
+   "says": "Chaitin, if the shortest program cannot be found, we can still compare the ones we have. Write down a model, then write down the data using the model, and add the two lengths. The best model is the one with the smallest total: a model too simple leaves the data long to describe, a model too fancy is itself long. It is like packing a suitcase: a bigger case holds the clothes neatly but weighs more itself, and the best choice makes case plus clothes lightest."
+  },
+  {
+   "work": "Logical depth",
+   "by": "Charles Bennett",
+   "year": 1988,
+   "url": "https://en.wikipedia.org/wiki/Logical_depth",
+   "inner": "depth(s) = running time of a program for s that is only a few bits longer than the shortest",
+   "says": "Wallace, Boulton and Rissanen, length is not everything. Some short programs take a very long time to run. I measure how long a nearly shortest program has to work to produce the object. It is like a short recipe for bread that still needs a day to rise: the instructions are brief, but what they make holds a lot of work."
+  },
+  {
+   "work": "Information measures, effective complexity, and total information",
+   "by": "Murray Gell-Mann and Seth Lloyd",
+   "year": 1996,
+   "url": "https://en.wikipedia.org/wiki/Effective_complexity",
+   "inner": "effective complexity = the amount of non-random information\nthe random part is discounted",
+   "says": "Bennett, a random string has the highest Kolmogorov complexity, yet nobody calls static complex in an interesting way. We tried to count only the non-random information, the regularities, and discount the rest. Critics say the line between regular and random is a choice the observer makes. It is like describing a forest: the pattern of the species matters, the exact position of every leaf does not."
+  },
+  {
+   "work": "Degrees of freedom in mechanics",
+   "by": "Physicists on degrees of freedom",
+   "url": "https://en.wikipedia.org/wiki/Degrees_of_freedom_(physics_and_chemistry)",
+   "inner": "degrees of freedom = the smallest number of parameters that fix the state\nfree particle in space: 3; bead on a wire: 1",
+   "says": "Gell-Mann and Lloyd, we count something smaller still. Once the rules are agreed, how many numbers must be sent to fix the state? A particle in space needs three, a bead on a wire one. A pendulum on a string of known length needs only its angle. The laws are shared, so they are not counted. It is like a chess game sent by post: both players know the rules, so each letter carries only the move."
+  },
+  {
+   "work": "On the Equilibrium of Heterogeneous Substances: the phase rule",
+   "by": "Josiah Willard Gibbs",
+   "year": "1875 to 1878",
+   "url": "https://en.wikipedia.org/wiki/Phase_rule",
+   "inner": "F = C − P + 2\nwater, liquid only: F = 1 − 1 + 2 = 2\nat the triple point: F = 1 − 3 + 2 = 0",
+   "says": "Physicists, chemists count freedom too. For a substance in equilibrium, the number of things I can still set freely is the number of components, minus the number of phases, plus two. Liquid water alone lets you choose both temperature and pressure. Where ice, water and vapour all meet, you choose nothing: there is only one temperature and pressure where that happens. It is like a meeting time for friends: each extra person who must attend takes away some of your freedom to choose."
+  }
+ ],
+ "turn": "Ockham, Shannon, Solomonoff, Kolmogorov, Chaitin, Wallace and Boulton, Rissanen, Bennett, Gell-Mann and Lloyd, the physicists and Gibbs turn to me: how much must be said to rebuild a scenario, and who has to know what beforehand?",
+ "ideas": "The characters split into two counts. Degrees of freedom, in mechanics and in Gibbs's rule, count the numbers left to send once the rules are shared. Kolmogorov complexity counts everything, the rules included, as the shortest program. Shannon measures a whole source on average; Kolmogorov measures one object. Solomonoff, Wallace, Boulton and Rissanen use short descriptions to choose between explanations, which is Ockham's razor made exact. Chaitin shows the shortest description can never be computed in general. Bennett and Gell-Mann and Lloyd say length alone misses something: how much work the description does, and how much of it is pattern rather than noise.\n\nA small worked example, sending scenarios to a friend who cannot see them:\n\n- **A pattern:** \"abababababababababababababababab\", 32 letters. Program: print \"ab\" 16 times. Short.\n- **Noise:** \"q7xk2mpz9wr4tlv8bn3hc6jd5fg1sya0\", 32 letters. No program much shorter than the letters themselves.\n- **A pendulum, rules shared:** my friend knows it is a pendulum on a 1 metre string. I send one number, the angle, say 30 degrees. One degree of freedom.\n- **A pendulum, nothing shared:** now I must also send what a pendulum is, the string's length and the law of gravity. That longer message is closer to Kolmogorov complexity.\n- **Water in a glass:** liquid only, so Gibbs gives 1 − 1 + 2 = 2. I send the temperature and the pressure, and my friend can rebuild its state.\n",
+ "mine": [
+  "My reading of degrees of freedom is that it is the minimum number of instructions required to rebuild a scenario without seeing the scenario itself.",
+  "We need to think of degrees of freedom philosophically, physically and chemically: what does it mean that a system has a degree of freedom? Is it a system property or an entity property? Since a system and an entity are the same thing at different scales, it depends on the scale we are talking about.",
+  "My views on Kolmogorov complexity are still to come."
+ ]
+}

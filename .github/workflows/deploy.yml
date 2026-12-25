@@ -26,6 +26,11 @@ jobs:
         run: python3 tools/publish_debates.py .
         env:
           PYTHONUTF8: '1'
+      # The on-device assistant answers only from the site, so its search index is rebuilt from every page on each deploy.
+      - name: Build the assistant's index and pages
+        run: python3 tools/build_assistant.py .
+        env:
+          PYTHONUTF8: '1'
       - uses: withastro/action@15aa0a5a1e067940253e3b259413ab2ae882a740 # v5.2.0
         with:
           node-version: 22

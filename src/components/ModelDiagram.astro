@@ -13,7 +13,7 @@ const label = `My model of reality, version ${model.version}: ` +
   model.nodes.map((n) => `${n.label}${n.example ? ` (${lines(n.example).join(' ')})` : ''}`).join(', ');
 ---
 <figure class="model-fig">
-  <svg class="model" viewBox={`0 0 ${VW} ${VH}`} role="img" aria-label={label}>
+  <div class="model-scroll"><svg class="model" viewBox={`0 0 ${VW} ${VH}`} role="img" aria-label={label}>
     <defs>
       <marker id={`arr-${model.version}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
         <path d="M0 0 L10 5 L0 10 Z" class="m-arrow" />
@@ -45,7 +45,7 @@ const label = `My model of reality, version ${model.version}: ` +
     {edges.filter((e) => e.label).map((e) => (
       <text x={e.vertical ? e.mx + 8 : e.mx} y={e.vertical ? e.my + 4 : e.my - 10} text-anchor={e.vertical ? 'start' : 'middle'} class="m-edge-label">{e.label}</text>
     ))}
-  </svg>
+  </svg></div>
   {model.evidence && (
     <div class="m-evidence">
       <p class="m-rule">{model.evidence.rule}</p>
@@ -68,15 +68,17 @@ const label = `My model of reality, version ${model.version}: ` +
 
 <style>
   .model-fig { margin: 0; }
-  .model { display: block; width: 100%; height: auto; overflow: visible; }
+  /* The diagram keeps a readable size: on a narrow screen it scrolls sideways instead of shrinking past reading. */
+  .model-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .model { display: block; width: 100%; min-width: 600px; height: auto; overflow: visible; }
   .m-frame rect { fill: none; stroke: var(--ink-muted); stroke-width: 1.5; stroke-dasharray: 6 6; opacity: 0.7; }
   .m-frame-label { fill: var(--ink); font-family: var(--font-display); font-weight: 760; font-size: 18px; }
   .m-frame-note { fill: var(--ink-muted); font-family: var(--font-sans); font-size: 12px; }
   .m-node rect { fill: var(--ground-raised); stroke: var(--edge); stroke-width: 2; }
   .m-attention rect, .m-query rect { fill: var(--gilt-wash, var(--ground-raised)); }
   .m-glyph { color: var(--gilt-ink); }
-  .m-node-label { fill: var(--ink); font-family: var(--font-display); font-weight: 720; font-size: 17px; }
-  .m-node-example { fill: var(--ink-muted); font-family: var(--font-sans); font-size: 13px; }
+  .m-node-label { fill: var(--ink); font-family: var(--font-display); font-weight: 720; font-size: 18px; }
+  .m-node-example { fill: var(--ink-muted); font-family: var(--font-sans); font-size: 14px; }
   .m-node.is-faint rect { stroke-dasharray: 5 4; opacity: 0.75; }
   .m-node.is-faint .m-node-label, .m-node.is-faint .m-glyph { opacity: 0.75; }
   .m-edge line { stroke: var(--ink); stroke-width: 1.6; opacity: 0.8; }

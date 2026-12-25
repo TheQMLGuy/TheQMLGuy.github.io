@@ -16,7 +16,7 @@ export const EXTRA: Record<string, string> = {
 };
 export const glyph = (k: string) => EXTRA[k] ?? GLYPHS[k] ?? GLYPHS.entity;
 
-export const W = 160, H = 88;           // default node box: wide enough for the longest label (Property) at 17px
+export const W = 180, H = 88;           // default node box: wide enough for the longest example line at 14px
 export function layout(model: ModelVersion) {
   const box = (n: ModelNode) => ({ x: n.x, y: n.y, w: n.w ?? W, h: n.h ?? H });
   const nodes = new Map(model.nodes.map((n) => [n.id, n]));

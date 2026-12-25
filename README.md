@@ -2,12 +2,12 @@
 <a href="https://theqmlguy.github.io/">
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="https://theqmlguy.github.io/readme/banner-light.svg">
-  <img src="https://theqmlguy.github.io/readme/banner-dark.svg" alt="Reality Has No End. Divyansh Tripathi." width="100%">
+  <img src="https://theqmlguy.github.io/readme/banner-dark.svg" alt="What is real, what is possible, and what is being projected? Divyansh Tripathi." width="100%">
 </picture>
 </a>
 </p>
 
-My personal website, live at **https://theqmlguy.github.io/**, and the only repo behind it. It is meant to show how I think. Two lenses run through it, reality and possibility, and every page asks one question: is this reality, or a model of reality?
+My personal website, live at **https://theqmlguy.github.io/**, and the only repo behind it. It is meant to show how I think. Three lenses run through it: reality, possibility and projection. Every page asks what is real, what is possible, and what is being projected.
 
 <p align="center">
 <picture>
@@ -25,6 +25,7 @@ flowchart TD
   H["Home: one short passage<br/>tap a sentence, it opens into the essay"]
   H --> R["trace: Model of Reality<br/>one version at a time"]
   H --> P["stretch: Model of Possibility<br/>novelty stretches, bad evidence shrinks"]
+  H --> J["project: Projection Hypothesis<br/>for a rule, the intention is the reality"]
   H --> T["read: Thoughts<br/>previous work, then my view"]
   H --> D["argue: AI Debates"]
   H --> C["ask: Catalogue"]
@@ -34,7 +35,7 @@ flowchart TD
   classDef gate fill:#d8c546,stroke:#19050f,color:#19050f
   classDef dark fill:#270f1b,stroke:#c7b43f,color:#fce4cf
   classDef pearl fill:#fce4cf,stroke:#19050f,color:#19050f
-  class R,P gate
+  class R,P,J gate
   class T,X dark
   class D,C pearl
 ```
@@ -53,10 +54,11 @@ flowchart TD
 Every version stays on the site, each with its own essay. [Trace them all](https://theqmlguy.github.io/model/).
 
 <details>
-<summary><b>The six ways in</b></summary>
+<summary><b>The seven ways in</b></summary>
 
 - **trace**: **Model of Reality**, my model of what lies under every subject, one dated version at a time, each with its own essay. The versions turn like pages, and every older version stays.
 - **stretch**: **Model of Possibility**, my map of what is possible: what stretches it (novelty), what shrinks it (bad evidence), and curiosity, the next step.
+- **project**: **Projection Hypothesis**, everything is a projection of reality. For a rule, the intention is the reality, so I ask whether the intention is right and whether the rule projects it.
 - **read**: **Thoughts**, short notes from my phone, each branched out by Claude into Wikipedia, papers and my other notes, plus long thoughts where the earlier work speaks as characters before I give my view.
 - **argue**: the **AI debates**, written debates on simple questions in AI.
 - **ask**: the **Catalogue**, lists of what I know, each item in my own words.
@@ -147,13 +149,13 @@ The whole site uses the **TheQMLGuy design system**, a "royal codex".
   - electrum gold for everything you can press #D8C546
 - **Fonts**: Fraunces Codex for display and reading, Recursive for interface, numbers and code, Recursive Casual for margin notes.
 - **Depth**: blocks are 3-D, with gilded extrusions you can press.
-- **Doors**: the doors between worlds are arch portals. The two main gates (Model of Reality, Model of Possibility) are gilt. The four below pair up: Thoughts and Tools in the dark tone, AI Debates and Catalogue in pearl.
+- **Doors**: the doors between worlds are arch portals. The three main gates (Model of Reality, Model of Possibility, Projection Hypothesis) are gilt. The four below pair up: Thoughts and Tools in the dark tone, AI Debates and Catalogue in pearl.
 - **Two themes**: Codex (dark, the default) and Vellum (light), switched with the |0⟩/|1⟩ switch.
   - One setting covers the whole domain: `localStorage.theme` is `dark` or `light`.
   - The Astro pages, the Logic Lab and Tools all read the same key.
 - **Layout**: the design system's own "Website" recipe, on every page.
-  - A VerbNav on top: the |Q⟩ brand, one lowercase verb per world (trace, stretch, read, argue, ask, tinker), then the QubitSwitch.
-  - One display line per page with a label above and a lede under it ("Reality Has No End" on the home page).
+  - A VerbNav on top: the |Q⟩ brand, one lowercase verb per world (trace, stretch, project, read, argue, ask, tinker), then the QubitSwitch.
+  - One display line per page with a label above and a lede under it ("What is real, what is possible, and what is being projected?" on the home page).
   - Everything has the home page's shape: every Tile is a door, with the portal's arch, three rings in its crown and the gilded extrusion; the one in gilt is what is in progress now.
   - Every page's hero carries the door you came in through (`src/components/HeroDoor.astro`) with a handwritten note under it.
   - The long read sits on a solid sheet with the dot grid only at the page edge; asides are Callouts, tables use the WorkedTable frame.

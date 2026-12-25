@@ -1,6 +1,14 @@
 {
  "previous": [
   {
+   "work": "The Principles of Psychology, chapter 11: Attention",
+   "by": "William James",
+   "year": 1890,
+   "url": "https://psychclassics.yorku.ca/James/Principles/prin11.htm",
+   "inner": "experience = what I agree to attend to\nunattended  →  never enters experience",
+   "says": "Before any of you speak, notice what you are all talking about: a mind's world. I wrote that a person's experience is made of what they agree to attend to; what is never attended to never becomes part of it. It is like a torch in a dark room: the room is full, but your room is only what the beam has touched."
+  },
+  {
    "work": "The orienting response",
    "by": "Ivan Sechenov, Ivan Pavlov and Evgeny Sokolov",
    "year": 1863,
@@ -46,6 +54,14 @@
    "url": "https://plato.stanford.edu/entries/epistemology-bayesian/",
    "inner": "credence(· | S), S = possibilities considered so far\nnew theory T conceived:  S → S ∪ {T}\nold credences shrink because S grew, not because of new evidence",
    "says": "Itti and Baldi, your surprise still lives inside one set of beliefs. Earman asked what happens when a student first hears of a theory nobody on her list had imagined: her trust in the old theory drops, yet no evidence was conditioned on. Plain updating cannot explain it. One answer, later called open-minded Bayesianism, says our beliefs are always conditional on the possibilities we have considered so far, and that set can grow. It is like a shop owner who suddenly hears of a new supplier: the old suppliers' share of the orders falls, not because they got worse, but because the list got longer."
+  },
+  {
+   "work": "Reverse Bayesianism: A Choice-Based Theory of Growing Awareness",
+   "by": "Edi Karni and Marie-Louise Vierø",
+   "year": 2013,
+   "url": "https://www.aeaweb.org/articles?id=10.1257/aer.103.7.2790",
+   "inner": "awareness grows: states S → S ∪ S_new\nkeep the ratios between old states;\nshrink them together to make room for the new",
+   "says": "Earman, we gave growing awareness its own updating rule, in economics. When a person becomes aware of new possibilities, the old ones keep their weights relative to each other and shrink together to make room. We called it reverse Bayesianism, because instead of narrowing the list with evidence, it widens the list with awareness. It is like adding a new dish to a family's weekly menu: the old dishes each get cooked a little less often, but in the same order of favourites."
   },
   {
    "work": "The Chinese restaurant process",
@@ -95,11 +111,12 @@
    "says": "Piaget, whole sciences grow the same way. Normal science solves puzzles inside a paradigm, and an anomaly shows up only against what the paradigm expects. When enough of them pile up, the paradigm itself is replaced, and things that were unthinkable become ordinary. It is like a city map that keeps getting new street names, until one day a river changes course and the map has to be drawn again."
   }
  ],
- "ideas": "The characters agree on a shape. A mind holds a set of things it counts as possible, with weights on them. Bayes moves the weights; Shannon and Itti and Baldi measure how much an input shakes them; Sokolov says the mismatch is what turns the head.\n\nThey also agree on a limit. Plain Bayesian updating cannot add something to the set. Lindley shows that a zero stays a zero, and Shannon's measure becomes infinite at that edge. Earman's new theory, open-minded Bayesianism and the Chinese restaurant process are three attempts to let the set grow. Kauffman and Tria and colleagues say the world itself grows this way, each new thing opening more. Boden, Piaget and Kuhn give the same split in creativity, in a child's mind and in a whole science: working inside the space, or changing the space.\n\nA small worked example, with three routes to college:\n\n- **Before:** I trust route A 0.5, route B 0.3, route C 0.2.\n- **The news:** road works on A. That news is three times as likely if A is not the fastest: 0.2 for A, 0.6 for B, 0.6 for C.\n- **Multiply:** 0.5 × 0.2 = 0.10, 0.3 × 0.6 = 0.18, 0.2 × 0.6 = 0.12. Total 0.40.\n- **Share out again:** 0.10 / 0.40 = 0.25, 0.18 / 0.40 = 0.45, 0.12 / 0.40 = 0.30. The weights moved, the map did not.\n- **A route I never counted:** a new flyover, D, had weight 0. Any news times 0 is still 0. Updating can never find it.\n- **Stretching the map:** a friend tells me the flyover is open. I add D and give it 0.2, and scale the rest by 0.8: A 0.20, B 0.36, C 0.24, D 0.20. The list itself got longer.\n\nThe first five steps are Bayesian updating inside the map. The last step is the one plain Bayes does not do, and it is what open-minded Bayesianism and the Chinese restaurant process try to build in.",
- "turn": "Sechenov, Pavlov, Sokolov, Bayes, Lindley, Shannon, Itti, Baldi, Earman, Wenmackers, Romeijn, Dubins, Pitman, Aldous, Kauffman, Tria and colleagues, Boden, Piaget and Kuhn turn to me: is novelty a surprise inside the map, or the map itself getting bigger?",
+ "ideas": "The characters agree on a shape. A mind holds a set of things it counts as possible, with weights on them. Bayes moves the weights; Shannon and Itti and Baldi measure how much an input shakes them; Sokolov says the mismatch is what turns the head.\n\nThey also agree on a limit. Plain Bayesian updating cannot add something to the set. Lindley shows that a zero stays a zero, and Shannon's measure becomes infinite at that edge. Earman's new theory, open-minded Bayesianism and the Chinese restaurant process are three attempts to let the set grow. Kauffman and Tria and colleagues say the world itself grows this way, each new thing opening more. Boden, Piaget and Kuhn give the same split in creativity, in a child's mind and in a whole science: working inside the space, or changing the space.\n\nA small worked example, with three routes to college:\n\n- **Before:** I trust route A 0.5, route B 0.3, route C 0.2.\n- **The news:** road works on A. That news is three times as likely if A is not the fastest: 0.2 for A, 0.6 for B, 0.6 for C.\n- **Multiply:** 0.5 × 0.2 = 0.10, 0.3 × 0.6 = 0.18, 0.2 × 0.6 = 0.12. Total 0.40.\n- **Share out again:** 0.10 / 0.40 = 0.25, 0.18 / 0.40 = 0.45, 0.12 / 0.40 = 0.30. The weights moved, the map did not.\n- **A route I never counted:** a new flyover, D, had weight 0. Any news times 0 is still 0. Updating can never find it.\n- **Stretching the map:** a friend tells me the flyover is open. I add D and give it 0.2, and scale the rest by 0.8: A 0.20, B 0.36, C 0.24, D 0.20. The list itself got longer.\n\nThe first five steps are Bayesian updating inside the map. The last step is the one plain Bayes does not do. Notice that A, B and C keep their ratios to each other (0.20 to 0.36 to 0.24 is still 25 to 45 to 30): that is exactly Karni and Vierø's reverse Bayesianism, and it is what open-minded Bayesianism and the Chinese restaurant process also try to build in.\n\nJames adds the edge of the whole map: what has never been attended to is not on it at all. Before the friend's news, the flyover was not a possibility I rated low; it was a place my attention had never been.",
+ "turn": "James, Sechenov, Pavlov, Sokolov, Bayes, Lindley, Shannon, Itti, Baldi, Earman, Wenmackers, Romeijn, Karni, Vierø, Dubins, Pitman, Aldous, Kauffman, Tria and colleagues, Boden, Piaget and Kuhn turn to me: is novelty a surprise inside the map, or the map itself getting bigger?",
  "mine": [
   "Every one of us has a map of possibility: these things are possible. I define novelty as something that stretches the map of possibility. It unlocks something, and I think: oh, this is also possible.",
   "Put in the terms of Sechenov, Pavlov and Sokolov, who keep a model of what is around them: if the input stretches the map of possibility, it is a novel thing, and if it stays inside the map, it is a familiar thing or a directive.",
-  "This is one of my core theories, along with the one about reality. How it relates to Bayesian updating, which I came to later, is part of my view still to come."
+  "It is all about attention: the map of possibility is everything I have given my attention to.",
+  "My theory of reality and my theory of possibility are the two core theories that define my thinking, the two lenses I live my thinking life by. How the map relates to Bayesian updating, which I came to later, is part of my view still to come."
  ]
 }

@@ -3,30 +3,37 @@ import Base from '../../layouts/Base.astro';
 import Glyph from '../../components/Glyph.astro';
 import HeroDoor from '../../components/HeroDoor.astro';
 import ModelDiagram from '../../components/ModelDiagram.astro';
-import { versions, fmtDate, versionSlug } from '../../lib/model';
+import { versions, latest, fmtDate, versionSlug, essayFor } from '../../lib/model';
+import PrivateLanguage from '../../components/PrivateLanguage.astro';
 import { url } from '../../lib/url';
 ---
 <Base title="Model of Reality · TheQMLGuy" description="Divyansh's model of reality, version by version, as it grows." active="trace">
   <section class="hero">
     <p class="label"><Glyph name="state" size={16} /> Model of Reality</p>
     <h1 class="display-l">A model that keeps growing.</h1>
-    <p class="lede">What I think lies under every subject, drawn as it stands and dated each time it changes. {versions.length} {versions.length === 1 ? 'version' : 'versions'} so far, newest first.</p>
+    <p class="lede">What I think lies under every subject, drawn as it stands and dated each time it changes. {versions.length} {versions.length === 1 ? 'version' : 'versions'} so far, newest first, each with the essay that explains it, then the type theory behind the model and what Wittgenstein and Gödel have to say about it. One reading, top to bottom.</p>
     <HeroDoor verb="trace" tone="gilt" note="Every version stays." />
   </section>
 
   {versions.map((v) => (
-    <section class="section model-version">
+    <section class="section model-version" id={versionSlug(v)}>
       <div class="section-head">
         <h2 class="heading-1">Version {v.version}: {v.title}</h2>
         <span class="ui-s numeral">{fmtDate(v.date)}</span>
       </div>
       <div class="model-row">
-        <div class="model-summary"><p class="essay">{v.summary}</p><p class="ui-s"><a href={url(`model/${versionSlug(v)}/`)}>Read the full essay on version {v.version}</a></p></div>
-        <ModelDiagram model={v} caption={false} judgments={true} />
+        <div class="model-text">
+          <p class="essay model-summary">{v.summary}</p>
+          <div class="ve-divider" role="separator"><span class="ui-s">The full essay</span></div>
+          <article class="essay ve">{(() => { const { Content } = essayFor(v); return <Content />; })()}</article>
+        </div>
+        <div class="model-side"><ModelDiagram model={v} caption={false} judgments={true} /></div>
       </div>
     </section>
   ))}
 
+  <div class="reading">
+  <div class="reading-main">
   <section class="section proof" id="evidence">
     <div class="section-head">
       <h2 class="heading-1">Why every part needs an example</h2>
@@ -72,10 +79,17 @@ import { url } from '../../lib/url';
         <li><b>Constructive, not classical:</b> classical logic can prove "something exists" by showing that "nothing exists" leads to a contradiction, without ever naming the thing. Martin-Löf type theory does not take the law of excluded middle as a rule, so every proof of a Σ claim carries its witness. Adding excluded middle as an axiom would give up that guarantee.</li>
         <li><b>A model, not reality:</b> this shows what the theory demands of a claim inside my model. It is not a proof that reality works this way. Is this reality, or a model of reality? This page is the model.</li>
       </ul>
-      <p>Does this rule echo Wittgenstein's private language argument, and does his argument have something to teach type theory? <a href={url('model/private-language/')}>Rules no one can check</a> questions both directions.</p>
+      <p>Does this rule echo Wittgenstein's private language argument, and does his argument have something to teach type theory? The next part questions both directions.</p>
       <p class="ui-s sources">Sources: <a href="https://plato.stanford.edu/entries/type-theory-intuitionistic/">Intuitionistic Type Theory, Stanford Encyclopedia of Philosophy</a> (propositions as types, judgments, canonical pairs of Σ, excluded middle); the Univalent Foundations Program, <i>Homotopy Type Theory</i>, sections 1.6, 1.7 and 1.11 (pairing, projections, the empty type, propositions as types).</p>
     </div>
   </section>
+
+  <PrivateLanguage />
+  </div>
+  <aside class="reading-model" aria-label="My current model of reality">
+    <ModelDiagram model={latest} />
+  </aside>
+  </div>
 </Base>
 
 <style>
@@ -92,7 +106,26 @@ import { url } from '../../lib/url';
   .rule .concl { grid-area: concl; text-align: center; padding: 6px var(--space-2) 0; }
   .rule .rname { grid-area: name; font-family: var(--font-sans); font-size: 12px; color: var(--ink-muted); }
   .sources { color: var(--ink-muted); }
+  .reading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 400px); gap: var(--space-8); align-items: start; }
+  .reading-main { min-width: 0; }
+  .reading-model { position: sticky; top: var(--space-7); padding-top: var(--space-7); }
+  @media (max-width: 1100px) {
+    .reading { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .reading-model { position: static; max-width: 420px; order: -1; padding-top: var(--space-5); }
+  }
   .model-row { display: grid; grid-template-columns: minmax(0, var(--measure-essay)) minmax(280px, 400px); justify-content: space-between; gap: var(--space-8); align-items: start; }
-  .model-summary { margin: 0; color: var(--ink); }
-  @media (max-width: 980px) { .model-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); } .model-row :global(.model-fig) { max-width: 420px; } }
+  .model-summary { margin: 0; color: var(--ink); font-weight: 500; }
+  .ve-divider { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-6) 0; color: var(--ink-muted); max-width: var(--measure-essay); }
+  .ve-divider::before, .ve-divider::after { content: ''; flex: 1; border-top: 1px solid var(--edge); }
+  .model-side { position: sticky; top: var(--space-7); max-height: calc(100vh - 2 * var(--space-7)); overflow-y: auto; }
+  .ve { color: var(--ink); max-width: var(--measure-essay); }
+  .ve :global(h2) { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.25; margin: var(--space-6) 0 var(--space-3); }
+  .ve :global(p) { margin: 0 0 1.1em; }
+  .ve :global(blockquote) { margin: 0 0 1.1em; padding-left: var(--space-4); border-left: 3px solid var(--edge); color: var(--ink-muted); }
+  .ve :global(blockquote p) { margin: 0; }
+  .ve :global(code) { font-family: var(--font-mono); color: var(--gilt-ink); }
+  .ve :global(ul) { padding-left: 1.2em; color: var(--ink-muted); }
+  .ve :global(li) { margin-bottom: var(--space-2); }
+  .ve :global(.mine) { color: var(--gilt-ink); font-style: italic; border-left: 3px solid var(--edge); padding-left: var(--space-3); }
+  @media (max-width: 980px) { .model-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); } .model-side { position: static; order: -1; max-height: none; overflow: visible; } .model-row :global(.model-fig) { max-width: 420px; } }
 </style>

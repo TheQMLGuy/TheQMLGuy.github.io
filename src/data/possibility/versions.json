@@ -1,0 +1,47 @@
+{
+  "about": "My model of possibility, version by version. Each version adds one part to the map, and every older version stays.",
+  "versions": [
+    {
+      "version": "0.6",
+      "date": "2026-12-25",
+      "title": "Curiosity at the edge",
+      "parts": ["map", "rings", "directive", "shrink", "reality", "curiosity"],
+      "summary": "The next step is [curiosity](https://en.wikipedia.org/wiki/Curiosity), which I want to define in my own terms. For now, I say the edge has a motivation to stretch itself. A half-done jigsaw pulls only at its gaps, and each gap pulls in the piece that fits."
+    },
+    {
+      "version": "0.5",
+      "date": "2026-12-25",
+      "title": "Inside reality",
+      "parts": ["map", "rings", "directive", "shrink", "reality"],
+      "summary": "My map of possibility is always a subset of reality. I treat reality as endless; it may not be, but treating it so keeps me stretching the map. The map is not the territory ([map and territory](https://en.wikipedia.org/wiki/Map%E2%80%93territory_relation)), and instruments are how I reach past what my body can sense."
+    },
+    {
+      "version": "0.4",
+      "date": "2026-12-25",
+      "title": "Bad evidence shrinks the map",
+      "parts": ["map", "rings", "directive", "shrink"],
+      "summary": "Inside the map, [Bayesian updating](https://en.wikipedia.org/wiki/Bayes%27_theorem) moves the weights and can cross places off, but it cannot stretch the map. Bad evidence, taken too early or read wrongly, rules a place out, and I stop looking there. What reopens it often comes from outside."
+    },
+    {
+      "version": "0.3",
+      "date": "2026-12-25",
+      "title": "A directive on either side of the edge",
+      "parts": ["map", "rings", "directive"],
+      "summary": "A directive can sit inside my map or outside it. Someone can ask me for something I think is possible, or for something I think is not. Outside the map, a directive points past the edge on purpose, and I can borrow someone else's outer ring to grow my inner one."
+    },
+    {
+      "version": "0.2",
+      "date": "2026-12-25",
+      "title": "Two rings",
+      "parts": ["map", "rings"],
+      "summary": "The map has two rings. The inner ring is what I can do. The outer ring is what I know is possible because I have seen someone else do it ([vicarious experience](https://en.wikipedia.org/wiki/Self-efficacy)). Learning is the inner ring catching up with the outer."
+    },
+    {
+      "version": "0.1",
+      "date": "2026-12-25",
+      "title": "The map of possibility",
+      "parts": ["map"],
+      "summary": "Everyone has a map of possibility: these things are possible. My map is everything I have given my [attention](https://psychclassics.yorku.ca/James/Principles/prin11.htm) to. Inside it, an input is familiar, or handed to me as a directive. Novelty is whatever stretches the map."
+    }
+  ]
+}

@@ -2,37 +2,154 @@
 import Base from '../../layouts/Base.astro';
 import Glyph from '../../components/Glyph.astro';
 import HeroDoor from '../../components/HeroDoor.astro';
+import PossibilityMap from '../../components/PossibilityMap.astro';
+import { pversions, pslug, pessayFor } from '../../lib/possibility';
+import { fmtDate, summaryHtml } from '../../lib/model';
 import { url } from '../../lib/url';
-import map from '../../data/long/map-of-possibility.json';
 import { Content as Curiosity } from '../../data/possibility/curiosity.md';
 ---
-<Base title="Model of Possibility · TheQMLGuy" description="Divyansh Tripathi's model of possibility: the map of what is possible, what stretches it, what shrinks it, and curiosity, the next step." active="stretch">
+<Base title="Model of Possibility · TheQMLGuy" description="Divyansh Tripathi's model of possibility, version by version: the map of what is possible, what stretches it, what shrinks it, and curiosity." active="stretch">
   <section class="hero">
     <p class="label"><Glyph name="state" size={16} /> Model of Possibility</p>
     <h1 class="display-l">A map that keeps stretching.</h1>
-    <p class="lede">My second core lens, beside the model of reality. Everyone has a map of possibility: these things are possible. Novelty stretches it, bad evidence shrinks it, and it is always a subset of reality.</p>
+    <p class="lede">My second core lens, beside the model of reality: the map of what I think is possible. {pversions.length} versions so far, newest first. Each version is one page: its short version and its map, then the full essay. Turn the pages with the arrows or the tabs.</p>
     <HeroDoor verb="stretch" tone="gilt" note="Always a subset of reality." />
   </section>
 
-  <section class="section">
-    <div class="section-head"><h2 class="heading-1">The short version</h2></div>
-    <p class="essay pv-text">{map.highlight}</p>
-    <p class="essay pv-text">The map is everything I have given my attention to. Inside it, things are familiar, or handed to me as a directive; what stretches it is novelty. Bayesian updating moves the weights inside the map and can cross places off, but it cannot stretch it. The whole story, with every earlier voice from William James to Hofstadter, is in <a href={url('thoughts/map-of-possibility/')}>the map of possibility</a>.</p>
-  </section>
+  <nav class="book-bar" aria-label="Versions">
+    <button type="button" class="flip prev" data-dir="-1" aria-label="Previous page">&larr;</button>
+    <div class="tabs" role="tablist">
+      {pversions.map((v) => <button type="button" role="tab" class="tab" data-page={pslug(v)}>v{v.version}</button>)}
+      <button type="button" role="tab" class="tab" data-page="first-notes">First notes on curiosity</button>
+    </div>
+    <button type="button" class="flip next" data-dir="1" aria-label="Next page">&rarr;</button>
+  </nav>
 
-  <section class="section">
-    <div class="ve-divider" role="separator"><span class="ui-s">The next step</span></div>
-    <article class="essay ve"><h2>Curiosity: the next step</h2><Curiosity /></article>
+  <div class="book" id="book">
+  {pversions.map((v) => (
+    <section class="section model-version page" id={pslug(v)} data-page={pslug(v)}>
+      <div class="section-head">
+        <h2 class="heading-1">Version {v.version}: {v.title}</h2>
+        <span class="ui-s numeral">{fmtDate(v.date)}</span>
+      </div>
+      <div class="model-row">
+        <div class="model-text">
+          <p class="essay model-summary" set:html={summaryHtml(v as any)} />
+          <div class="ve-divider" role="separator"><span class="ui-s">The full essay</span></div>
+          <article class="essay ve">{(() => { const { Content } = pessayFor(v); return <Content />; })()}</article>
+        </div>
+        <div class="model-side"><PossibilityMap v={v} /></div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section page" id="first-notes" data-page="first-notes">
+    <div class="section-head">
+      <h2 class="heading-1">First notes on curiosity</h2>
+    </div>
+    <article class="essay ve"><Curiosity /></article>
+    <p class="essay model-note">The whole story of the map, with every earlier voice in one place, is the long thought <a href={url('thoughts/map-of-possibility/')}>the map of possibility</a>.</p>
   </section>
+  </div>
 </Base>
 
+<script>
+  const book = document.getElementById('book');
+  const pages = [...document.querySelectorAll<HTMLElement>('.book .page')];
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.book-bar .tab')];
+  if (book && pages.length) {
+    document.documentElement.classList.add('flip-on');
+    const nav = document.querySelector<HTMLElement>('.site-nav');
+    const bar = document.querySelector<HTMLElement>('.book-bar');
+    const setNav = () => document.documentElement.style.setProperty('--nav-h', (nav ? nav.offsetHeight : 0) + 'px');
+    setNav(); window.addEventListener('resize', setNav);
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur = Math.max(0, pages.findIndex((p) => p.dataset.page === location.hash.slice(1)));
+    let busy = false;
+    const mark = (i: number) => {
+      tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === i)));
+      history.replaceState(null, '', '#' + pages[i].dataset.page);
+    };
+    const showOnly = (i: number) => pages.forEach((p, k) => { p.hidden = k !== i; });
+    // A sheet: a copy of one page, cut to the screen, hinged at its left edge.
+    const sheet = (from: HTMLElement) => {
+      const s = document.createElement('div');
+      s.className = 'turn-sheet';
+      s.style.height = window.innerHeight + 'px';
+      const copy = from.cloneNode(true) as HTMLElement;
+      copy.hidden = false; copy.removeAttribute('id');
+      s.appendChild(copy);
+      const shade = document.createElement('div');
+      shade.className = 'turn-shade';
+      s.appendChild(shade);
+      book.appendChild(s);
+      return { s, shade };
+    };
+    const show = (i: number, dir = 0) => {
+      i = (i + pages.length) % pages.length;
+      if (i === cur || busy) { if (!dir) { showOnly(i); mark(i); cur = i; } return; }
+      const top = book.getBoundingClientRect().top + window.scrollY - (nav ? nav.offsetHeight : 0) - (bar ? bar.offsetHeight : 0) - 8;
+      if (window.scrollY > top) window.scrollTo({ top, behavior: 'auto' });
+      const out = pages[cur], inn = pages[i];
+      cur = i; mark(i);
+      if (still || !dir || !book.animate) { showOnly(i); return; }
+      busy = true;
+      const ease = 'cubic-bezier(0.645, 0.045, 0.355, 1)';
+      const ms = 760;
+      if (dir > 0) {
+        // Forward: the current page lifts at its right edge and turns over to the left.
+        const { s, shade } = sheet(out);
+        showOnly(i);
+        s.animate([{ transform: 'perspective(2400px) rotateY(0deg)' }, { transform: 'perspective(2400px) rotateY(-180deg)' }], { duration: ms, easing: ease, fill: 'forwards' });
+        shade.animate([{ opacity: 0 }, { opacity: 0.5, offset: 0.5 }, { opacity: 0 }], { duration: ms, easing: ease });
+        setTimeout(() => { s.remove(); busy = false; }, ms + 20);
+
+      } else {
+        // Back: the previous page comes back over from the left and lays down on top.
+        const { s, shade } = sheet(inn);
+        s.animate([{ transform: 'perspective(2400px) rotateY(-180deg)' }, { transform: 'perspective(2400px) rotateY(0deg)' }], { duration: ms, easing: ease, fill: 'forwards' });
+        shade.animate([{ opacity: 0 }, { opacity: 0.5, offset: 0.5 }, { opacity: 0 }], { duration: ms, easing: ease });
+        setTimeout(() => { showOnly(i); s.remove(); busy = false; }, ms + 20);
+      }
+    };
+    showOnly(cur); mark(cur);
+    document.querySelectorAll<HTMLButtonElement>('.book-bar .flip').forEach((b) => b.addEventListener('click', () => show(cur + Number(b.dataset.dir), Number(b.dataset.dir))));
+    tabs.forEach((t, k) => t.addEventListener('click', () => show(k, k > cur ? 1 : -1)));
+    document.addEventListener('keydown', (e) => {
+      if ((e.target as HTMLElement).closest('input, textarea, select')) return;
+      if (e.key === 'ArrowRight') show(cur + 1, 1);
+      if (e.key === 'ArrowLeft') show(cur - 1, -1);
+    });
+  }
+</script>
+
 <style>
-  .pv-text { max-width: var(--measure-essay); color: var(--ink); }
+  .sources { color: var(--ink-muted); }
+  @media (max-width: 1100px) {
+  }
+  .model-row { display: grid; grid-template-columns: minmax(380px, var(--measure-essay)) minmax(560px, 700px); justify-content: space-between; gap: var(--space-7); align-items: start; }
+  .model-summary { margin: 0; color: var(--ink); font-weight: 500; }
   .ve-divider { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-6) 0; color: var(--ink-muted); max-width: var(--measure-essay); }
   .ve-divider::before, .ve-divider::after { content: ''; flex: 1; border-top: 1px solid var(--edge); }
+  .model-side { position: sticky; top: 80px; max-height: calc(100vh - 2 * var(--space-7)); overflow-y: auto; }
   .ve { color: var(--ink); max-width: var(--measure-essay); }
   .ve :global(h2) { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.25; margin: var(--space-6) 0 var(--space-3); }
   .ve :global(p) { margin: 0 0 1.1em; }
+  .ve :global(blockquote) { margin: 0 0 1.1em; padding-left: var(--space-4); border-left: 3px solid var(--edge); color: var(--ink-muted); }
+  .ve :global(blockquote p) { margin: 0; }
+  .ve :global(code) { font-family: var(--font-mono); color: var(--gilt-ink); }
   .ve :global(ul) { padding-left: 1.2em; color: var(--ink-muted); }
   .ve :global(li) { margin-bottom: var(--space-2); }
+  .ve :global(.mine) { color: var(--gilt-ink); font-style: italic; border-left: 3px solid var(--edge); padding-left: var(--space-3); }
+  @media (max-width: 1100px) { .model-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); } .model-side { position: static; order: -1; max-height: none; overflow: visible; } .model-row :global(.pmap-fig) { max-width: 760px; } }
+  .book-bar { display: none; }
+  :global(.flip-on) .book-bar { position: sticky; top: var(--nav-h, 61px); z-index: 50; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; background: var(--ground); border-bottom: 1px solid var(--edge); }
+  .book-bar .tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); flex: 1; }
+  .book-bar button { font: inherit; font-family: var(--font-sans); font-size: 15px; padding: 6px 12px; border: 1px solid var(--edge); border-radius: var(--radius-2); background: var(--ground-raised); color: var(--ink); cursor: pointer; }
+  .book-bar .tab[aria-selected="true"] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+  .book { position: relative; }
+  .book .page[hidden] { display: none !important; }
+  .book :global(.turn-sheet) { position: absolute; top: 0; left: 0; right: 0; overflow: hidden; background: var(--ground); transform-origin: left center; backface-visibility: hidden; transform-style: preserve-3d; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18); z-index: 4; will-change: transform; }
+  .book :global(.turn-shade) { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to left, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.05) 60%, transparent); opacity: 0; }
+  .model-note { max-width: var(--measure-essay); color: var(--ink); }
 </style>

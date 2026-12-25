@@ -65,3 +65,14 @@
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-new(root) { animation: none; }
 }
+
+/* Analogy first, everywhere: text is written in everyday analogies by default, and each analogy opens, in the same
+   place, into its formal treatment (src/components/Fold.astro, src/scripts/fold.ts). No boxes or breaks at the joins. */
+span.seg::after { content: ' '; }
+.s-short { cursor: pointer; text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, var(--ink) 30%, transparent); text-underline-offset: 0.25em; transition: color 160ms var(--ease-press), text-decoration-color 160ms var(--ease-press); }
+.s-short:hover, .s-short:focus-visible { color: var(--gilt-ink); text-decoration-color: var(--gilt-ink); outline: none; }
+div.s-short { text-decoration: none; border-left: 2px dotted color-mix(in srgb, var(--ink) 30%, transparent); padding-left: 0.8em; }
+div.s-short:hover, div.s-short:focus-visible { border-left-color: var(--gilt-ink); }
+.s-long { cursor: pointer; }
+.s-long[hidden] { display: none; }
+.s-long:focus { outline: none; }

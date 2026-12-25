@@ -49,6 +49,7 @@ const { title, description = 'TheQMLGuy: a world, not a portfolio.', active, rea
     <script>
       import { wirePortals } from '../scripts/portal';
       import { wireTheme, apply } from '../scripts/theme';
+      import '../scripts/fold';
       document.addEventListener('astro:after-swap', () => apply());
       document.addEventListener('astro:page-load', () => { wirePortals(); wireTheme(); });
     </script>

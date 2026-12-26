@@ -38,11 +38,11 @@ const label = `My model of reality, version ${model.version}: ` +
     {model.nodes.map((n) => {
       const b = box(n);
       return (
-        <a class="m-link" href={url(`model/#${versionSlug(born(n.id))}`)} aria-label={`${n.label}: born in version ${born(n.id).version}`}><g class:list={['m-node', `m-${n.kind}`, { 'is-faint': n.faint, 'is-group': n.group }]} data-top={n.y}>
+        <a class="m-link" href={url(`model/#${versionSlug(born(n.id))}`)} aria-label={`${n.label}: born in version ${born(n.id).version}`}><g class:list={['m-node', `m-${n.kind}`, { 'is-faint': n.faint, 'is-group': n.group }, n.tone ? `tone-${n.tone}` : '']} data-top={n.y}>
           <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="10" />
           <svg x={b.x + 12} y={(n.group ? b.y + b.h - 128 : b.y) + 12} width="22" height="22" viewBox="0 0 256 256" class="m-glyph" set:html={glyph(n.kind)} />
           <text x={b.x + 42} y={(n.group ? b.y + b.h - 128 : b.y) + 29} class="m-node-label">{n.label}</text>
-          {lines(n.example).map((l, i) => <text x={b.x + 12} y={(n.group ? b.y + b.h - 128 : b.y) + 56 + i * 17} class="m-node-example">{l}</text>)}
+          {lines(n.example).map((l, i) => <text x={b.x + 12} y={(n.group ? b.y + b.h - 128 : b.y) + 56 + i * 17} class:list={['m-node-example', n.lineTones?.[i] ? `tone-text-${n.lineTones[i]}` : '']}>{l}</text>)}
         </g></a>
       );
     })}
@@ -85,6 +85,18 @@ const label = `My model of reality, version ${model.version}: ` +
   .m-frame-label { fill: var(--ink); font-family: var(--font-display); font-weight: 760; font-size: 18px; }
   .m-frame-note { fill: var(--ink-muted); font-family: var(--font-sans); font-size: 12px; }
   .m-node rect { fill: var(--ground-raised); stroke: var(--edge); stroke-width: 2; }
+  /* Colour by type (from version 0.12): hue marks the kind of thing; icons and labels stay, so colour is never the only cue. */
+  .m-node.tone-agent > rect { stroke: #6ea8fe; }
+  .m-node.tone-nonagent > rect { stroke: #a9c8ff; stroke-dasharray: 2 0; }
+  .m-node.tone-state > rect { stroke: #ff8c42; }
+  .m-node.tone-action > rect { stroke: #ef6f6c; }
+  .m-node.tone-procedure > rect { stroke: #5ec98b; }
+  .m-node.tone-qint > rect { stroke: #b99cff; }
+  .m-node.tone-qext > rect { stroke: #45c4c9; }
+  .m-node[class*='tone-'] .m-glyph { color: currentColor; }
+  .tone-text-qint { fill: #b99cff !important; }
+  .tone-text-qext { fill: #45c4c9 !important; }
+
   .m-node.is-group rect { fill: none; stroke-dasharray: 8 6; stroke-width: 2; }
   .m-attention rect, .m-query rect, .m-sensation rect, .m-perception rect { fill: var(--gilt-wash, var(--ground-raised)); }
   .m-glyph { color: var(--gilt-ink); }

@@ -12,6 +12,7 @@ export const EXTRA: Record<string, string> = {
   query: '<circle cx="110" cy="110" r="66" fill="none" stroke="currentColor" stroke-width="22"/><path d="M158 158 L224 224" fill="none" stroke="currentColor" stroke-width="26" stroke-linecap="round"/>',
   attention: '<path d="M24 128 C64 60 192 60 232 128 C192 196 64 196 24 128 Z" fill="none" stroke="currentColor" stroke-width="22" stroke-linejoin="round"/><circle cx="128" cy="128" r="30" fill="none" stroke="currentColor" stroke-width="22"/>',
   event: '<path d="M150 24 L66 146 H124 L106 232 L192 108 H134 Z" fill="none" stroke="currentColor" stroke-width="22" stroke-linejoin="round"/>',
+  structure: '<path d="M64 64 H192 M64 64 V192 M192 64 V192 M64 192 H192 M64 128 H192" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"/><circle cx="64" cy="64" r="22" fill="currentColor"/><circle cx="192" cy="64" r="22" fill="currentColor"/><circle cx="64" cy="192" r="22" fill="currentColor"/><circle cx="192" cy="192" r="22" fill="currentColor"/><circle cx="128" cy="128" r="22" fill="currentColor"/>',
   system: '<rect x="36" y="36" width="72" height="72" rx="12" fill="none" stroke="currentColor" stroke-width="22"/><rect x="148" y="36" width="72" height="72" rx="12" fill="none" stroke="currentColor" stroke-width="22"/><rect x="92" y="148" width="72" height="72" rx="12" fill="none" stroke="currentColor" stroke-width="22"/>',
 };
 export const glyph = (k: string) => EXTRA[k] ?? GLYPHS[k] ?? GLYPHS.entity;

@@ -170,6 +170,8 @@ The whole site uses the **TheQMLGuy design system**, a "royal codex".
   - Over "The other doors": a scintillating grid.
   - At the foot of every page: a café wall.
 - **Going through a gate** (`src/scripts/warp.ts`, `src/scripts/warp3d.ts`, `src/styles/warp.css`): the arch splits into two leaves that swing inward, the page itself is carried toward you until the doorway is the screen, the gate's own journey runs, and on the far side it draws back into the small door beside that page's title and shuts behind you. Coming back, it runs the other way and the leaves swing shut. Any other link turns the page through a rising arch (`src/styles/global.css`). Reduced motion skips all of it.
+  - Kept light on phones: the doors and the camera's move are run by the browser's compositor, the scene is built only after the doors have started to open, one 3D renderer is shared by every journey, and the device is measured (`warp-tier`: 2 everything, 1 the 3D journeys at fewer pixels with no bloom, 0 the flat journeys). A phone or tablet starts at 1; a journey that runs slowly steps the device down for the rest of the visit. The timings are left as User Timing marks (`journey-prime`, `journey-build`, `journey-pace`) for the browser's Performance panel.
+  - Motion that never stops or is tied to the scroll (the stage breathing, bands sliding, things rising into view, the arch page-turn) is for computers only (`hover: hover` and `pointer: fine`); phones and tablets get the still version.
 - **Where things live**:
   - The design system's files: `public/codex/` (`codex.css`, `codex.js`, fonts, favicon).
   - The site layer shared by every page (VerbNav, hero, Tiles grid, footer): `public/codex/site.css`.

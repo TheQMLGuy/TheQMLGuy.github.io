@@ -27,6 +27,10 @@ import '../styles/warp.css';
  * the same journey runs backwards, the page settles back from close up, the screen shrinks into
  * the gate you used, and its two leaves swing shut.
  *
+ * Kept light: the doors swing and the page is carried by the browser's compositor, so they stay smooth while
+ * the scene is being built; the scene is built only after the doors have started to open; one 3D renderer is
+ * shared by every journey; and the device is measured, not guessed at (see "How much this device can carry").
+ *
  * Under two seconds in, about a second back. Any click or key skips the way in; the way back
  * never blocks a click. Reduced motion skips all of it. Each trip plays once.
  */
@@ -261,27 +265,55 @@ type Three = typeof import('./warp3d');
 let three: Three | null = null;
 let loading = false;
 
-/** Fetch the 3D journeys in the background once the page is idle. Skipped for reduced motion
- *  and for devices with little memory; if it never arrives, the flat journeys play instead. */
+// ---------- How much this device can carry ----------
+// 2: everything. 1: the 3D journeys drawn at fewer pixels, with no bloom. 0: the flat journeys, one pixel per point.
+// A phone or tablet starts at 1 and a computer at 2. A journey that runs slowly steps the device down for the rest
+// of the visit, so the next one is lighter. Nothing here reads the device's name; it is all measured.
+
+const TIER = 'warp-tier';
+/** Leave a timing where the browser's own tools show it (Performance panel, User Timing), so a slow device can be read, not guessed. */
+function note(name: string, start: number, duration: number, detail: unknown) {
+  try { performance.measure(name, { start, duration, detail }); } catch {}
+}
+const touchy = () => matchMedia('(pointer: coarse)').matches || window.innerWidth < 700;
+function tier(): number {
+  try { const v = sessionStorage.getItem(TIER); if (v !== null) return +v; } catch {}
+  return touchy() ? 1 : 2;
+}
+function setTier(n: number) { try { sessionStorage.setItem(TIER, String(Math.max(0, Math.min(2, n)))); } catch {} }
+
+/** Fetch the 3D journeys in the background once the page is idle, and make their shared renderer then too,
+ *  so that pressing a gate only has to build that gate's scene. Skipped for reduced motion, for devices with
+ *  little memory, and for a device already found too slow; if it never arrives, the flat journeys play instead. */
 export function preload3d() {
   if (three || loading || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const mem = (navigator as any).deviceMemory;
-  if (mem && mem < 2) return;
+  if ((mem && mem < 2) || (navigator as any).connection?.saveData || tier() < 1) return;
   loading = true;
-  const go = () => import('./warp3d').then((m) => { if (m.webglOK()) { three = m; m.warm(); } }).catch(() => {}).finally(() => (loading = false));
-  ('requestIdleCallback' in window ? (window as any).requestIdleCallback : (f: () => void) => setTimeout(f, 1200))(go);
+  const idle = (f: () => void) => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(f, { timeout: 4000 }) : setTimeout(f, 1200));
+  const go = () => import('./warp3d').then((m) => {
+    if (!m.webglOK()) return;
+    m.warm();
+    idle(() => {
+      const t0 = performance.now(), ms = m.prime();
+      note('journey-prime', t0, ms, { tier: tier() });
+      if (ms > 450) { setTier(0); return; }   // the renderer alone took this long: the flat journeys will serve this device better
+      three = m;
+    });
+  }).catch(() => {}).finally(() => (loading = false));
+  idle(go);
 }
 
-/** A drawing surface for one trip: the 3D stage if it is ready, else the flat canvas. */
-function surface(root: HTMLElement, verb: string | undefined, vw: number, vh: number, c: Colors) {
-  if (three && three.has3d(verb)) {
+/** A drawing surface for one trip: the 3D stage if it is ready and the device can carry it, else the flat canvas. */
+function surface(parent: HTMLElement, verb: string | undefined, vw: number, vh: number, c: Colors, q = tier()) {
+  if (three && q >= 1 && three.has3d(verb)) {
     try {
-      const st = three.stage(verb, vw, vh, c);
-      root.append(st.canvas);
+      const st = three.stage(verb, vw, vh, c, q);
+      parent.append(st.canvas);
       return { three: st, ctx: null as CanvasRenderingContext2D | null, draw: null as ((f: Frame) => void) | null };
     } catch { /* fall through to the flat journey */ }
   }
-  return { three: null, ctx: canvasFor(root, vw, vh), draw: sceneFor(verb)(vw, vh) };
+  return { three: null, ctx: canvasFor(parent, vw, vh, q), draw: sceneFor(verb)(vw, vh) };
 }
 
 // ---------- The way in ----------
@@ -292,9 +324,10 @@ function colors(): Colors {
   return { gilt: css('--gilt', '#d8c546'), ink: css('--ink', '#fce4cf'), ground: css('--ground', '#19050f') };
 }
 
-function canvasFor(root: HTMLElement, vw: number, vh: number) {
+function canvasFor(root: HTMLElement, vw: number, vh: number, q = 2) {
   const canvas = document.createElement('canvas');
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  // The flat journeys are soft light in motion, so they are drawn at one pixel per point unless the device has room to spare.
+  const dpr = Math.min(window.devicePixelRatio || 1, q >= 2 ? 1.5 : 1);
   canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
   root.append(canvas);
   const ctx = canvas.getContext('2d')!;
@@ -342,31 +375,26 @@ function leaves(el: HTMLElement, r: DOMRect, open: boolean) {
   });
   host.append(shell);
   document.body.append(host);
-  let gone = false;
   return {
     host,
-    /** Swing open or shut over `ms`, drawn frame by frame; the right leaf starts a moment after the left. */
+    /** Swing open or shut over `ms`; the right leaf starts a moment after the left. The browser's compositor runs
+     *  the swing, so it stays smooth while the scene behind the doors is still being built. */
     swing(on: boolean, ms: number) {
-      const start = performance.now(), lag = 45;
-      const ease = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
-      const step = (now: number) => {
-        if (gone) return;
-        let more = false;
-        for (const { leaf, side } of pair) {
-          const u = Math.min(Math.max((now - start - (side === 'r' ? lag : 0)) / ms, 0), 1);
-          pose(leaf, side, on ? ease(u) : 1 - ease(u));
-          if (u < 1) more = true;
-        }
-        if (more) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
+      for (const { leaf, side } of pair) {
+        const wide = `rotateY(${side === 'l' ? 87 : -87}deg)`, shut = 'rotateY(0deg)';
+        leaf.style.transform = on ? wide : 'none';
+        leaf.animate([{ transform: on ? shut : wide }, { transform: on ? wide : shut }], { duration: ms, delay: side === 'r' ? 45 : 0, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'backwards' });
+      }
     },
-    remove() { gone = true; host.remove(); },
+    remove() { host.remove(); },
   };
 }
 
 /** The parts of the page that are carried toward you: everything but the bar on top. */
 const carried = () => [...document.querySelectorAll<HTMLElement>('.sheet, .site-foot')];
+
+/** The camera's move, kept so it can be undone if the page is shown again. */
+let moves: Animation[] = [];
 
 export function warp(el: HTMLElement, go: () => void) {
   if (active) return;
@@ -382,49 +410,96 @@ export function warp(el: HTMLElement, go: () => void) {
   const tone = el.dataset.tone ?? 'gilt';
   const verb = el.dataset.verb;
   const c = colors();
-
-  const doors = leaves(el, r, false);
-  const root = document.createElement('div');
-  root.className = 'warp';
-  root.dataset.tone = tone;
-  root.setAttribute('aria-hidden', 'true');
-  root.style.background = c.ground;
-  clipTo(root, r.left, r.top, r.right, r.bottom, r.width / 2, vw, vh);
-  const srf = surface(root, verb, vw, vh, c);
-  document.body.append(root);
-  el.classList.add('warp-from', `warp-from-${verb ?? 'door'}`);
-  document.documentElement.dataset.warpIn = '';   // the bar on top lifts out of the way
+  let q = tier();
 
   // The point you travel toward: a little below the middle of the arch, where its rings meet the floor.
   const cx = r.left + r.width / 2, cy = r.top + r.height * 0.55;
   const W = Math.max(vw, vh) * 0.5;
   // How far the page must come before the doorway is wider and taller than the screen.
   const S = 2.6 * Math.max(vw / r.width, vh / r.height);
-  const page = carried().map((n) => { const b = n.getBoundingClientRect(); n.style.transformOrigin = `${cx - b.left}px ${cy - b.top}px`; n.style.willChange = 'transform'; return n; });
+
+  // The doorway: a box the shape of the arch, standing exactly on it. Inside, a full-screen holder for the journey.
+  // When the camera moves, the doorway grows with the page and the holder shrinks by the same share, so the journey
+  // stays where it is and only more of it comes into view.
+  const doors = leaves(el, r, false);
+  const root = document.createElement('div');
+  root.className = 'warp warp-in';
+  root.dataset.tone = tone;
+  root.setAttribute('aria-hidden', 'true');
+  const doorway = document.createElement('div');
+  doorway.className = 'warp-doorway';
+  doorway.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:${r.width / 2}px ${r.width / 2}px 0 0;transform-origin:${cx - r.left}px ${cy - r.top}px;`;
+  const hold = document.createElement('div');
+  hold.className = 'warp-hold';
+  // Until the journey is ready there is light in the doorway, so the doors never open onto nothing.
+  hold.style.cssText = `left:${-r.left}px;top:${-r.top}px;width:${vw}px;height:${vh}px;transform-origin:${cx}px ${cy}px;background:radial-gradient(${Math.round(r.height * 0.9)}px circle at ${cx}px ${cy}px, color-mix(in srgb, ${c.gilt} 55%, ${c.ground}), ${c.ground} 72%);`;
+  doorway.append(hold); root.append(doorway);
+  document.body.append(root);
+  el.classList.add('warp-from', `warp-from-${verb ?? 'door'}`);
+  document.documentElement.dataset.warpIn = '';   // the bar on top lifts out of the way
   if (doors) doors.host.style.transformOrigin = `${cx - r.left}px ${cy - r.top}px`;
-  const start = performance.now();
-  let last = start, raf = 0, done = false, ox = cx, oy = cy, through = false, brake = 1;
+
+  type Surface = ReturnType<typeof surface>;
+  let srf: Surface | null = null;
+  let start = 0, last = 0, raf = 0, done = false, ox = cx, oy = cy, through = false, brake = 1, frames = 0, slow = 0, judged = false;
+
+  /** The doorway is the screen now: drop the moving parts and let the journey fill it. */
+  const fill = () => {
+    if (through) return; through = true;
+    doors?.remove();
+    for (const n of [doorway, hold]) { n.getAnimations().forEach((a) => a.cancel()); n.style.cssText = 'left:0;top:0;width:100%;height:100%;'; }
+    root.style.background = c.ground;
+  };
+
+  /** The camera's move, as one list of poses the browser's compositor plays by itself: the page and the doorway come
+   *  toward you, and the journey inside the doorway is held still by the opposite move. */
+  const dolly = () => {
+    const N = 48, along: Keyframe[] = [], against: Keyframe[] = [], leavesAlong: Keyframe[] = [];
+    for (let i = 0; i <= N; i++) {
+      const t = (i / N) * DOLLY_TO;
+      const u = Math.min(Math.max((t - DOLLY_FROM) / (DOLLY_TO - DOLLY_FROM), 0), 1);
+      const e = u * u * (3 - 2 * u) * u;                 // slow to start, then it takes you
+      const sc = Math.exp(Math.log(S) * e);              // each moment brings it closer by the same share
+      const o = i / N, oe = o * o * (3 - 2 * o);
+      const tx = (vw / 2 - cx) * oe, ty = (vh / 2 - cy) * oe;   // the doorway drifts to the middle as it comes
+      const move = `translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px) scale(${sc.toFixed(5)})`;
+      along.push({ transform: move, offset: o });
+      against.push({ transform: `scale(${(1 / sc).toFixed(7)}) translate(${(-tx).toFixed(2)}px, ${(-ty).toFixed(2)}px)`, offset: o });
+      leavesAlong.push({ transform: move, opacity: 1 - Math.max(0, (u - 0.55) / 0.3), offset: o });
+    }
+    const opts: KeyframeAnimationOptions = { duration: DOLLY_TO, easing: 'linear', fill: 'forwards' };
+    for (const n of carried()) {
+      const b = n.getBoundingClientRect();
+      n.style.transformOrigin = `${cx - b.left}px ${cy - b.top}px`; n.style.willChange = 'transform';
+      moves.push(n.animate(along, opts));
+    }
+    doorway.animate(along, opts);
+    hold.animate(against, opts);
+    doors?.host.animate(leavesAlong, opts);
+  };
 
   // The scene keeps moving until the far side has fully taken its place.
   const frame = (now: number) => {
-    const t = now - start, dt = Math.min(now - last, 50); last = now;
+    const t = now - start, dt = Math.min(now - last, 50), gap = now - last; last = now;
     const k = Math.min(t / BANG, 1);
     const v = (0.004 + 0.03 * k * k) * brake;   // the journey gathers pace
     if (!through) {
-      const u = Math.min(Math.max((t - DOLLY_FROM) / (DOLLY_TO - DOLLY_FROM), 0), 1);
-      const e = u * u * (3 - 2 * u) * u;                 // slow to start, then it takes you
-      const s = Math.exp(Math.log(S) * e);               // each moment brings it closer by the same share
       const o = Math.min(t / DOLLY_TO, 1), oe = o * o * (3 - 2 * o);
-      const tx = (vw / 2 - cx) * oe, ty = (vh / 2 - cy) * oe;   // the doorway drifts to the middle as it comes
-      ox = cx + tx; oy = cy + ty;
-      const move = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${s.toFixed(4)})`;
-      for (const n of page) n.style.transform = move;
-      if (doors) { doors.host.style.transform = move; doors.host.style.opacity = String(1 - Math.max(0, (u - 0.55) / 0.3)); }
-      if (u >= 1) { through = true; root.style.clipPath = 'none'; doors?.remove(); }
-      else clipTo(root, ox + (r.left - cx) * s, oy + (r.top - cy) * s, ox + (r.right - cx) * s, oy + (r.bottom - cy) * s, (r.width / 2) * s, vw, vh);
+      ox = cx + (vw / 2 - cx) * oe; oy = cy + (vh / 2 - cy) * oe;
+      if (o >= 1) fill();
     }
-    if (srf.three) srf.three.render(t, dt, v, k, ox, oy);
-    else { const ctx = srf.ctx!; paint(ctx, () => srf.draw!({ ctx, t, dt, v, k, ox, oy, W, vw, vh, c }), ox, oy, vw, vh, k, c); }
+    if (srf?.three) srf.three.render(t, dt, v, k, ox, oy);
+    else if (srf?.ctx) { const ctx = srf.ctx; paint(ctx, () => srf!.draw!({ ctx, t, dt, v, k, ox, oy, W, vw, vh, c }), ox, oy, vw, vh, k, c); }
+    // Is the device keeping up? Judge once, over a dozen frames after the first few, and if it is not,
+    // draw fewer pixels for the rest of this journey and start the next one lighter.
+    if (!judged && ++frames > 3) {
+      slow += gap;
+      if (frames === 15) {
+        judged = true;
+        note('journey-pace', now - slow, slow, { msPerFrame: Math.round(slow / 12), tier: q });
+        if (slow / 12 > 30 && q > 0) { q -= 1; setTier(q); srf?.three?.setQuality(q - 0.5); }
+      }
+    }
     if (t >= TOTAL) finish();
     raf = requestAnimationFrame(frame);
   };
@@ -434,7 +509,7 @@ export function warp(el: HTMLElement, go: () => void) {
     if (done) return; done = true;
     window.removeEventListener('pointerdown', skip, true);
     window.removeEventListener('keydown', skip, true);
-    through = true; root.style.clipPath = 'none'; doors?.remove();   // skipped early: the doorway is the screen at once
+    fill();   // skipped early: the doorway is the screen at once
     try {
       if (verb !== 'home') sessionStorage.setItem(RETURN, JSON.stringify({ from: location.pathname, href: el.dataset.portal, verb, tone }));
     } catch {}
@@ -444,7 +519,7 @@ export function warp(el: HTMLElement, go: () => void) {
     root.classList.add('warp-exit');
     document.documentElement.dataset.warping = '';   // no cross-fade: the scene itself reveals the page
     let opened = false;
-    const end = () => { cancelAnimationFrame(raf); root.remove(); srf.three?.dispose(); active = null; delete document.documentElement.dataset.warping; };
+    const end = () => { cancelAnimationFrame(raf); root.remove(); srf?.three?.dispose(); active = null; delete document.documentElement.dataset.warping; };
     const open = () => {
       if (opened) return; opened = true;
       document.removeEventListener('astro:after-swap', keep);
@@ -462,7 +537,7 @@ export function warp(el: HTMLElement, go: () => void) {
         });
         return;
       }
-      const f = srf.three ? srf.three.focus() : { x: ox, y: oy };
+      const f = srf?.three ? srf.three.focus() : { x: ox, y: oy } as { x: number; y: number; w?: number; h?: number; shape?: 'arch' | 'rect' };
       // no door beside the title (a phone, or a page without one): the page opens out of the scene itself
       if (f.w) reflect(root, f.x, f.y, f.w, f.h, f.shape ?? 'arch', vw, vh, c, end); else burn(root, f.x, f.y, vw, vh, c, false, end);
     };
@@ -473,14 +548,30 @@ export function warp(el: HTMLElement, go: () => void) {
     go();
   };
   active = finish;
-  setTimeout(finish, TOTAL + 500);
 
-  if (srf.ctx) { srf.ctx.fillStyle = c.ground; srf.ctx.fillRect(0, 0, vw, vh); }
+  // First the doors: they start to swing at once, on the compositor. Only then is the journey built behind them,
+  // so however long that takes on this device, it is spent watching doors open, not a frozen screen.
   requestAnimationFrame(() => {
     doors?.swing(true, DOORS);
-    raf = requestAnimationFrame(frame);
     window.addEventListener('pointerdown', skip, true);
     window.addEventListener('keydown', skip, true);
+    setTimeout(() => {
+      if (done) return;
+      const t0 = performance.now();
+      srf = surface(hold, verb, vw, vh, c, q);
+      const canvas = hold.querySelector<HTMLElement>('canvas');
+      if (srf.ctx) { srf.ctx.fillStyle = c.ground; srf.ctx.fillRect(0, 0, vw, vh); }
+      // One frame is drawn before anything moves: the first is always the dearest.
+      if (srf.three) srf.three.render(0, 16, 0.004, 0, cx, cy);
+      const took = performance.now() - t0;
+      note('journey-build', t0, took, { tier: q, three: !!srf.three, verb });
+      if (took > 500 && q > 0) setTier(q - 1);   // the next journey starts lighter
+      canvas?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+      start = last = performance.now();
+      dolly();
+      raf = requestAnimationFrame(frame);
+      setTimeout(finish, TOTAL + 500);
+    }, 0);
   });
 }
 
@@ -642,6 +733,8 @@ function glow(ctx: CanvasRenderingContext2D, x: number, y: number, k: number, c:
 export function clearWarp() {
   document.querySelectorAll('.warp:not(.warp-exit), .warp-doors, .warp-rim').forEach((n) => n.remove());
   if (!document.querySelector('.warp-exit')) { active = null; delete document.documentElement.dataset.warpIn; }
+  for (const a of moves) a.cancel();
+  moves = [];
   for (const n of carried()) { n.style.transform = ''; n.style.transformOrigin = ''; n.style.willChange = ''; }
   document.querySelectorAll('.warp-from, .warp-flat, .warp-ajar').forEach((n) => n.className = n.className.replace(/\bwarp-(from|flat|ajar)\S*/g, '').trim());
 }
@@ -678,7 +771,9 @@ export function comeBack() {
     root.setAttribute('aria-hidden', 'true');
     root.style.background = c.ground;
     root.style.setProperty('--open', `${Math.round(BACK * 0.45)}ms`);
-    const srf = surface(root, trip!.verb, vw, vh, c);
+    // On a phone or tablet the way back is always a flat journey: it lasts a second and must start at once,
+    // and building a 3D scene first would hold the page still before anything moved.
+    const srf = surface(root, trip!.verb, vw, vh, c, touchy() ? 0 : tier());
     root.style.clipPath = `path(evenodd, 'M0 0H${vw}V${vh}H0Z')`;
     document.body.append(root);
     gate.classList.add('warp-home');

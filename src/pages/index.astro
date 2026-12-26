@@ -91,7 +91,7 @@ import { latest, versionSlug, summaryHtml } from '../lib/model';
   .home-stage { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(520px, 82vh, 860px); padding: var(--space-10) 0 0; }
   .stage-art { position: absolute; z-index: 0; top: 0; bottom: var(--space-6); left: 50%; width: 100vw; transform: translateX(-50%); overflow: hidden; pointer-events: none; background: var(--ground-sunk); }
   .stage-art img { position: absolute; left: 0; top: -6%; width: 100%; max-width: none; height: 112%; object-fit: cover; object-position: 50% 42%;
-    filter: grayscale(1) invert(1) sepia(0.45) brightness(0.92) contrast(1.08); opacity: 0.62; transform-origin: 30% 70%; animation: stage-breathe 48s ease-in-out infinite alternate; }
+    filter: grayscale(1) invert(1) sepia(0.45) brightness(0.92) contrast(1.08); opacity: 0.62; transform-origin: 30% 70%; }
   :global([data-theme="vellum"]) .stage-art img, :global([data-theme="light"]) .stage-art img { filter: grayscale(1) sepia(0.5) contrast(1.05); opacity: 0.5; mix-blend-mode: multiply; }
   :global([data-theme="vellum"]) .stage-art, :global([data-theme="light"]) .stage-art { background: var(--ground-raised); }
   /* The ground rises over the picture: fully at the foot, where the question stands, and a little from the left. */
@@ -99,17 +99,23 @@ import { latest, versionSlug, summaryHtml } from '../lib/model';
     linear-gradient(180deg, var(--ground) 0%, transparent 16%, transparent 34%, color-mix(in srgb, var(--ground) 72%, transparent) 62%, var(--ground) 92%),
     linear-gradient(90deg, color-mix(in srgb, var(--ground) 70%, transparent) 0%, transparent 46%); }
   /* A few stars of the engraving's sky, in pearl, that come and go. Codex only: on vellum the sky is paper. */
-  .stage-stars { position: absolute; inset: 0 0 45% 0; opacity: 0; background-repeat: no-repeat; animation: stage-twinkle 7s ease-in-out infinite; }
+  .stage-stars { position: absolute; inset: 0 0 45% 0; opacity: 0; background-repeat: no-repeat; }
   .stage-stars-a { background-image: radial-gradient(circle, var(--ink) 0 1.2px, transparent 1.8px), radial-gradient(circle, var(--ink) 0 1.6px, transparent 2.2px), radial-gradient(circle, var(--ink) 0 1px, transparent 1.6px), radial-gradient(circle, var(--ink) 0 1.4px, transparent 2px), radial-gradient(circle, var(--ink) 0 1px, transparent 1.6px), radial-gradient(circle, var(--ink) 0 1.8px, transparent 2.4px), radial-gradient(circle, var(--ink) 0 1.2px, transparent 1.8px);
     background-size: 12px 12px; background-position: 8% 22%, 23% 61%, 37% 14%, 52% 47%, 66% 26%, 81% 58%, 93% 17%; }
-  .stage-stars-b { animation-delay: -3.5s; animation-duration: 9s; background-image: radial-gradient(circle, var(--ink) 0 1.4px, transparent 2px), radial-gradient(circle, var(--ink) 0 1px, transparent 1.6px), radial-gradient(circle, var(--ink) 0 1.8px, transparent 2.4px), radial-gradient(circle, var(--ink) 0 1.2px, transparent 1.8px), radial-gradient(circle, var(--ink) 0 1px, transparent 1.6px), radial-gradient(circle, var(--ink) 0 1.5px, transparent 2.1px);
+  .stage-stars-b { background-image: radial-gradient(circle, var(--ink) 0 1.4px, transparent 2px), radial-gradient(circle, var(--ink) 0 1px, transparent 1.6px), radial-gradient(circle, var(--ink) 0 1.8px, transparent 2.4px), radial-gradient(circle, var(--ink) 0 1.2px, transparent 1.8px), radial-gradient(circle, var(--ink) 0 1px, transparent 1.6px), radial-gradient(circle, var(--ink) 0 1.5px, transparent 2.1px);
     background-size: 12px 12px; background-position: 15% 44%, 30% 30%, 45% 70%, 60% 12%, 74% 42%, 88% 34%; }
   :global([data-theme="vellum"]) .stage-stars, :global([data-theme="light"]) .stage-stars { display: none; }
   @keyframes stage-breathe { from { transform: scale(1); } to { transform: scale(1.07); } }
   @keyframes stage-twinkle { 0%, 100% { opacity: 0; } 50% { opacity: 0.85; } }
   /* The picture slides more slowly than the page as it scrolls away. */
-  @supports (animation-timeline: scroll()) {
-    @media (prefers-reduced-motion: no-preference) {
+  /* Movement that never stops (the picture breathing, the stars) and movement tied to the scroll make the browser
+     redraw a filtered picture on every frame. A computer carries that easily; a phone does not, so there the
+     stage stands still. */
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .stage-art img { animation: stage-breathe 48s ease-in-out infinite alternate; }
+    .stage-stars { animation: stage-twinkle 7s ease-in-out infinite; }
+    .stage-stars-b { animation-delay: -3.5s; animation-duration: 9s; }
+    @supports (animation-timeline: scroll()) {
       .stage-art { animation: stage-sink linear both; animation-timeline: scroll(root); animation-range: 0 900px; }
     }
   }

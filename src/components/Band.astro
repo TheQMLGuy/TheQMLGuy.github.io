@@ -20,8 +20,9 @@ const { src, alt, size = 'm', focus = '50% 40%' } = Astro.props;
   /* A second, finer rule inside each heavy one, as on an engraved plate's border. */
   .band-img::before { content: ''; position: absolute; inset: 5px 0; z-index: 1; pointer-events: none; border-top: var(--stroke-hair) solid var(--edge); border-bottom: var(--stroke-hair) solid var(--edge); opacity: 0.55; }
   /* The picture is a little taller than its window and slides as the page scrolls, so the window looks onto something deeper. */
+  /* Only on a computer: on a phone, moving a filtered picture on every frame of a scroll is too dear. */
   @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
       .band-img img { animation: band-drift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
     }
   }

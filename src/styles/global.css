@@ -54,12 +54,19 @@
 .prose .katex { font-size: 1.06em; }
 .prose .katex-display { margin: var(--space-5) 0; padding: var(--space-3) 0; overflow-x: auto; overflow-y: hidden; }
 
-/* Turning to another page without a gate: the new page rises through an arch that opens from the foot of the screen
-   until it is wider than the screen, while the old page steps back behind it. The bar on top stays where it is. */
+/* Turning to another page without a gate. Everywhere: the new page fades in, very slightly large, and settles
+   (opacity and scale, which the compositor carries). On a computer: the new page rises through an arch that opens from
+   the foot of the screen until it is wider than the screen, while the old page steps back behind it; a phone would
+   have to redraw that arch on every frame while it is also busy building the new page. The bar on top stays where it is. */
 .site-nav { view-transition-name: site-nav; }
 ::view-transition-group(site-nav) { z-index: 2; }
-::view-transition-new(root) { animation: arch-rise 720ms var(--ease-portal) both; }
-::view-transition-old(root) { animation: arch-recede 720ms var(--ease-portal) both; }
+::view-transition-new(root) { animation: portal-arrive 520ms var(--ease-portal) both; }
+::view-transition-old(root) { animation: none; }
+@keyframes portal-arrive { from { opacity: 0; transform: scale(1.03); } }
+@media (hover: hover) and (pointer: fine) {
+  ::view-transition-new(root) { animation: arch-rise 720ms var(--ease-portal) both; }
+  ::view-transition-old(root) { animation: arch-recede 720ms var(--ease-portal) both; }
+}
 @keyframes arch-rise { from { clip-path: inset(100% 22% 0 22% round 28vw 28vw 0 0); } to { clip-path: inset(-32vw -20% 0 -20% round 70vw 70vw 0 0); } }
 @keyframes arch-recede { to { transform: scale(0.95); opacity: 0.3; } }
 

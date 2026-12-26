@@ -5,8 +5,8 @@
       "version": "0.11",
       "analogy": "A guard at a door. They do not want anything. They check one thing: is your name on the list? If it is not, you stay out. If two people on the list arrive at the same moment, the guard asks the manager who goes first, and lets that one in. The list is the condition, the manager is the policy, and the guard is the one who asks.",
       "date": "2026-12-26",
-      "title": "Guard in place of drive",
-      "summary": "Version 0.11 retires drive and puts a guard in its place. Drive, as what a thing wants, turned out to be hard to pin down. A guard is simpler: it checks a condition, if this, then that, and asks the policy, which is the authority, whether to let the action in. The state is checked by the guard, the policy lets the action in, and the action changes the state. The word comes from Edsger Dijkstra's [guarded commands](https://en.wikipedia.org/wiki/Guarded_Command_Language), where each statement can run only when its guard is true. Others wrote conditions the same way: [STRIPS](https://en.wikipedia.org/wiki/Stanford_Research_Institute_Problem_Solver), the 1971 planner of [Shakey the robot](https://en.wikipedia.org/wiki/Shakey_the_robot), gave each action conditions that must hold before it runs; [Hoare logic](https://en.wikipedia.org/wiki/Hoare_logic) writes a precondition before every command; networks split the [gatekeeper from the decider](https://datatracker.ietf.org/doc/html/rfc2753): a policy enforcement point asks a policy decision point whether to admit each request; and a [production rule](https://en.wikipedia.org/wiki/Production_system_(computer_science)) is an if paired with a then. A guard's condition is only true or false, so the policy reads the state itself: when two guards would let their actions in, the higher reading goes first. Hunger 6 and boredom 5; the eating guard checks hunger 4 or more, the playing guard checks boredom 4 or more. Tick 1: both pass and ask the policy; hunger is higher, eat (hunger 6 to 2, boredom stays 5). Tick 2: only the playing guard passes, play (boredom 5 to 1, hunger 2 to 4). Everything from version 0.10 stays, with the guard where drive was.",
+      "title": "Guard in place of drive, and procedure",
+      "summary": "Version 0.11 retires drive and puts a guard in its place. Drive, as what a thing wants, turned out to be hard to pin down. A guard is simpler: it checks a condition, if this, then that, and asks the policy, which is the authority, whether to let the action in. The state is checked by the guard, the policy lets the action in, and the action changes the state. The word comes from Edsger Dijkstra's [guarded commands](https://en.wikipedia.org/wiki/Guarded_Command_Language), where each statement can run only when its guard is true. Others wrote conditions the same way: [STRIPS](https://en.wikipedia.org/wiki/Stanford_Research_Institute_Problem_Solver), the 1971 planner of [Shakey the robot](https://en.wikipedia.org/wiki/Shakey_the_robot), gave each action conditions that must hold before it runs; [Hoare logic](https://en.wikipedia.org/wiki/Hoare_logic) writes a precondition before every command; networks split the [gatekeeper from the decider](https://datatracker.ietf.org/doc/html/rfc2753): a policy enforcement point asks a policy decision point whether to admit each request; and a [production rule](https://en.wikipedia.org/wiki/Production_system_(computer_science)) is an if paired with a then. A guard's condition is only true or false, so the policy reads the state itself: when two guards would let their actions in, the higher reading goes first. Hunger 6 and boredom 5; the eating guard checks hunger 4 or more, the playing guard checks boredom 4 or more. Tick 1: both pass and ask the policy; hunger is higher, eat (hunger 6 to 2, boredom stays 5). Tick 2: only the playing guard passes, play (boredom 5 to 1, hunger 2 to 4). It also adds the procedure: just as a system is a set of entities, a procedure is a sequence of actions, ordered like a list, because eating then playing is not the same as playing then eating. Everything from version 0.10 stays, with the guard where drive was.",
       "nodes": [
         {
           "id": "query",
@@ -244,6 +244,19 @@
           ],
           "x": 288,
           "y": 620
+        },
+        {
+          "id": "procedure",
+          "kind": "procedure",
+          "label": "Procedure",
+          "example": [
+            "Eat, then play, in that order: that whole run",
+            "is a procedure, a sequence of actions."
+          ],
+          "x": 548,
+          "y": 1052,
+          "w": 460,
+          "h": 88
         }
       ],
       "edges": [
@@ -357,6 +370,11 @@
           "from": "guard",
           "to": "policy",
           "label": "asks"
+        },
+        {
+          "from": "procedure",
+          "to": "t1b",
+          "label": "puts the ticks in order"
         }
       ],
       "notes": [

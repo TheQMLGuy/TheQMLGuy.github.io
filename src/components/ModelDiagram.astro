@@ -38,11 +38,11 @@ const label = `My model of reality, version ${model.version}: ` +
     {model.nodes.map((n) => {
       const b = box(n);
       return (
-        <a class="m-link" href={url(`model/#${versionSlug(born(n.id))}`)} aria-label={`${n.label}: born in version ${born(n.id).version}`}><g class:list={['m-node', `m-${n.kind}`, { 'is-faint': n.faint }]} data-top={n.y}>
+        <a class="m-link" href={url(`model/#${versionSlug(born(n.id))}`)} aria-label={`${n.label}: born in version ${born(n.id).version}`}><g class:list={['m-node', `m-${n.kind}`, { 'is-faint': n.faint, 'is-group': n.group }]} data-top={n.y}>
           <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="10" />
           <svg x={b.x + 12} y={b.y + 12} width="22" height="22" viewBox="0 0 256 256" class="m-glyph" set:html={glyph(n.kind)} />
           <text x={b.x + 42} y={b.y + 29} class="m-node-label">{n.label}</text>
-          {lines(n.example).map((l, i) => <text x={b.x + 12} y={b.y + 56 + i * 17} class="m-node-example">{l}</text>)}
+          {lines(n.example).map((l, i) => <text x={n.group ? b.x + 190 : b.x + 12} y={n.group ? b.y + 24 + i * 17 : b.y + 56 + i * 17} class="m-node-example">{l}</text>)}
         </g></a>
       );
     })}
@@ -80,6 +80,7 @@ const label = `My model of reality, version ${model.version}: ` +
   .m-frame-label { fill: var(--ink); font-family: var(--font-display); font-weight: 760; font-size: 18px; }
   .m-frame-note { fill: var(--ink-muted); font-family: var(--font-sans); font-size: 12px; }
   .m-node rect { fill: var(--ground-raised); stroke: var(--edge); stroke-width: 2; }
+  .m-node.is-group rect { fill: none; stroke-dasharray: 8 6; stroke-width: 2; }
   .m-attention rect, .m-query rect { fill: var(--gilt-wash, var(--ground-raised)); }
   .m-glyph { color: var(--gilt-ink); }
   .m-node-label { fill: var(--ink); font-family: var(--font-display); font-weight: 720; font-size: 18px; }

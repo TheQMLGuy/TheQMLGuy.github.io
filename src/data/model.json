@@ -6,7 +6,7 @@
       "analogy": "A family photo. Each person is in it on their own, but the picture you remember is who stands next to whom, and who has an arm round whom. Those links are not inside any one person; they are between them. Draw them as lines, and you can ask how well the whole family holds together, and which single line, if cut, would split it in two.",
       "date": "2026-12-26",
       "title": "Relationship, on its own",
-      "summary": "Version 0.12 brings relationship back as a part of its own. Version 0.1 had relationships between entities; version 0.2 folded them into the system, and since then nothing in the drawing could show one. Now a relationship is drawn the way a procedure is: two entities, an arrow between them, and a name for the link, here Mum, the boy, and parent of. This is how [Charles Sanders Peirce](https://en.wikipedia.org/wiki/Logic_of_relatives) wrote relations in 1870, and how [Peter Chen](https://en.wikipedia.org/wiki/Entity%E2%80%93relationship_model) drew them in 1976, as a named link between two entity sets. Once relationships are drawn, they make a graph, and a graph can be read by its spectrum, as in [spectral graph theory](https://en.wikipedia.org/wiki/Spectral_graph_theory). Mum, the boy and the food in a line give the Laplacian eigenvalues 0, 1 and 3. The second smallest, 1, is the [algebraic connectivity](https://en.wikipedia.org/wiki/Algebraic_connectivity) that Miroslav Fiedler named in 1973: it is above 0 only while the graph holds together, and cutting one link drops it to 0. Spectral analysis is a lens: a way of looking at relationships that shows what the plain drawing hides. The drawing now gives each kind of thing a colour, as Jacques Bertin used hue for categories in [Semiology of Graphics](https://en.wikipedia.org/wiki/Visual_variable) (1967): agents blue and entities that are not agents grey, states orange, actions red, procedures green, the internal query purple and the external query pink, so the directive's two steps show which is which. From this version on, each version also has an Application section that tries the model on several scenarios, including where it struggles. Everything from version 0.11 stays.",
+      "summary": "Version 0.12 brings relationship back as a part of its own. Version 0.1 had relationships between entities; version 0.2 folded them into the system, and since then nothing in the drawing could show one. Now a relationship is drawn the way a procedure is: two entities, an arrow between them, and a name for the link, here Mum, the boy, and parent of. This is how [Charles Sanders Peirce](https://en.wikipedia.org/wiki/Logic_of_relatives) wrote relations in 1870, and how [Peter Chen](https://en.wikipedia.org/wiki/Entity%E2%80%93relationship_model) drew them in 1976, as a named link between two entity sets. Once relationships are drawn, they make a graph, and a graph can be read by its spectrum, as in [spectral graph theory](https://en.wikipedia.org/wiki/Spectral_graph_theory). Mum, the boy and the food in a line give the Laplacian eigenvalues 0, 1 and 3. The second smallest, 1, is the [algebraic connectivity](https://en.wikipedia.org/wiki/Algebraic_connectivity) that Miroslav Fiedler named in 1973: it is above 0 only while the graph holds together, and cutting one link drops it to 0. Spectral analysis is a lens: a way of looking at relationships that shows what the plain drawing hides. The drawing now gives each kind of thing a colour, as Jacques Bertin used hue for categories in [Semiology of Graphics](https://en.wikipedia.org/wiki/Visual_variable) (1967): entities blue, states orange, actions red, procedures green, the internal query purple and the external query pink, so the directive's two steps show which is which. From this version on, each version also has an Application section that tries the model on several scenarios, including where it struggles. Everything from version 0.11 stays.",
       "nodes": [
         {
           "id": "event",
@@ -126,7 +126,7 @@
           ],
           "x": 318,
           "y": 594,
-          "tone": "agent"
+          "tone": "entity"
         },
         {
           "id": "system",
@@ -138,7 +138,7 @@
           ],
           "x": 578,
           "y": 594,
-          "tone": "agent"
+          "tone": "entity"
         },
         {
           "id": "property",
@@ -277,7 +277,7 @@
           "x": 888,
           "y": 322,
           "w": 260,
-          "tone": "nonagent"
+          "tone": "entity"
         },
         {
           "id": "policy",
@@ -394,7 +394,7 @@
           "y": 1636,
           "w": 160,
           "h": 72,
-          "tone": "agent"
+          "tone": "entity"
         },
         {
           "id": "rboy",
@@ -407,7 +407,7 @@
           "y": 1636,
           "w": 160,
           "h": 72,
-          "tone": "agent"
+          "tone": "entity"
         },
         {
           "id": "spectrum",
@@ -669,12 +669,8 @@
         "w": 260,
         "items": [
           {
-            "tone": "agent",
-            "label": "entity, an agent"
-          },
-          {
-            "tone": "nonagent",
-            "label": "entity, not an agent"
+            "tone": "entity",
+            "label": "entity"
           },
           {
             "tone": "state",

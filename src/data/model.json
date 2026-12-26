@@ -6,65 +6,53 @@
       "analogy": "A guard at a door. They do not want anything. They check one thing: is your name on the list? If it is not, you stay out. If two people on the list arrive at the same moment, the guard asks the manager who goes first, and lets that one in. The list is the condition, the manager is the policy, and the guard is the one who asks.",
       "date": "2026-12-26",
       "title": "Guard in place of drive, and procedure",
-      "summary": "Version 0.11 retires drive and puts a guard in its place. Drive, as what a thing wants, turned out to be hard to pin down. A guard is simpler: it checks a condition, if this, then that, and asks the policy, which is the authority, whether to let the action in. The state is checked by the guard, the policy lets the action in, and the action changes the state. The word comes from Edsger Dijkstra's [guarded commands](https://en.wikipedia.org/wiki/Guarded_Command_Language), where each statement can run only when its guard is true. Others wrote conditions the same way: [STRIPS](https://en.wikipedia.org/wiki/Stanford_Research_Institute_Problem_Solver), the 1971 planner of [Shakey the robot](https://en.wikipedia.org/wiki/Shakey_the_robot), gave each action conditions that must hold before it runs; [Hoare logic](https://en.wikipedia.org/wiki/Hoare_logic) writes a precondition before every command; networks split the [gatekeeper from the decider](https://datatracker.ietf.org/doc/html/rfc2753): a policy enforcement point asks a policy decision point whether to admit each request; and a [production rule](https://en.wikipedia.org/wiki/Production_system_(computer_science)) is an if paired with a then. A guard's condition is only true or false, so the policy reads the state itself: when two guards would let their actions in, the higher reading goes first. Hunger 6 and boredom 5; the eating guard checks hunger 4 or more, the playing guard checks boredom 4 or more. Tick 1: both pass and ask the policy; hunger is higher, eat (hunger 6 to 2, boredom stays 5). Tick 2: only the playing guard passes, play (boredom 5 to 1, hunger 2 to 4). It also adds the procedure: just as a system is a set of entities, a procedure is a sequence of actions, ordered like a list, because eating then playing is not the same as playing then eating. Action and effect now sit in one box, the operation, so it reads cleanly, an entity does an operation (STRIPS called this an operator): a map from the set of actions to the set of effects, written in (hunger, boredom): eat ↦ (−4, 0), play ↦ (+2, −4). The state no longer changes the event: an event is just something happening. The coupled loop, an idea from system dynamics, is drawn as an outline around state, guard, policy and operation. The query is retired: in its place come sensation, the raw input arriving, then perception, what is made of it, and then attention. Familiarity, novelty and directive sit inside perception, as a proposal still being checked. Everything from version 0.10 stays, with the guard where drive was.",
+      "summary": "Version 0.11 retires drive and puts a guard in its place. Drive, as what a thing wants, turned out to be hard to pin down. A guard is simpler: it checks a condition, if this, then that, and asks the policy, which is the authority, whether to let the action in. The state is checked by the guard, the policy lets the action in, and the action changes the state. The word comes from Edsger Dijkstra's [guarded commands](https://en.wikipedia.org/wiki/Guarded_Command_Language), where each statement can run only when its guard is true. Others wrote conditions the same way: [STRIPS](https://en.wikipedia.org/wiki/Stanford_Research_Institute_Problem_Solver), the 1971 planner of [Shakey the robot](https://en.wikipedia.org/wiki/Shakey_the_robot), gave each action conditions that must hold before it runs; [Hoare logic](https://en.wikipedia.org/wiki/Hoare_logic) writes a precondition before every command; networks split the [gatekeeper from the decider](https://datatracker.ietf.org/doc/html/rfc2753): a policy enforcement point asks a policy decision point whether to admit each request; and a [production rule](https://en.wikipedia.org/wiki/Production_system_(computer_science)) is an if paired with a then. A guard's condition is only true or false, so the policy reads the state itself: when two guards would let their actions in, the higher reading goes first. Hunger 6 and boredom 5; the eating guard checks hunger 4 or more, the playing guard checks boredom 4 or more. Tick 1: both pass and ask the policy; hunger is higher, eat (hunger 6 to 2, boredom stays 5). Tick 2: only the playing guard passes, play (boredom 5 to 1, hunger 2 to 4). It also adds the procedure: just as a system is a set of entities, a procedure is a sequence of actions, ordered like a list, because eating then playing is not the same as playing then eating. Action and effect now sit in one box, the operation, so it reads cleanly, an entity does an operation (STRIPS called this an operator): a map from the set of actions to the set of effects, written in (hunger, boredom): eat ↦ (−4, 0), play ↦ (+2, −4). The state no longer changes the event: an event is just something happening. The coupled loop, an idea from system dynamics, is drawn as an outline around state, guard, policy and operation. The drawing now starts with the event: something happens, not necessarily to us; the query in the mind, of three kinds, then picks what attention goes to, the thing that answers the query. Everything from version 0.10 stays, with the guard where drive was.",
       "nodes": [
         {
-          "id": "sensation",
-          "kind": "sensation",
-          "label": "Sensation",
+          "id": "query",
+          "kind": "query",
+          "label": "Query",
           "example": [
-            "Raw input: a kitchen smell, Mum's voice, a stomach pang."
+            "4 pm. The question in his mind, of three kinds:"
           ],
-          "x": 28,
+          "x": 248,
           "y": 28,
           "w": 500,
-          "h": 88
-        },
-        {
-          "id": "perception",
-          "kind": "perception",
-          "label": "Perception",
-          "example": [
-            "What he makes of it: familiar, new, or a request."
-          ],
-          "x": 28,
-          "y": 164,
-          "w": 500,
-          "h": 170
+          "h": 184
         },
         {
           "id": "familiarity",
-          "kind": "perception",
+          "kind": "query",
           "label": "Familiarity",
           "example": [
             "pang: what to eat?"
           ],
-          "x": 40,
-          "y": 236,
-          "w": 152,
+          "x": 258,
+          "y": 128,
+          "w": 156,
           "h": 72
         },
         {
           "id": "novelty",
-          "kind": "perception",
+          "kind": "query",
           "label": "Novelty",
           "example": [
             "a new smell"
           ],
-          "x": 200,
-          "y": 236,
-          "w": 152,
+          "x": 420,
+          "y": 128,
+          "w": 156,
           "h": 72
         },
         {
           "id": "directive",
-          "kind": "perception",
+          "kind": "query",
           "label": "Directive",
           "example": [
             "Mum: come and eat"
           ],
-          "x": 360,
-          "y": 236,
+          "x": 582,
+          "y": 128,
           "w": 156,
           "h": 72
         },
@@ -76,8 +64,8 @@
             "The boy turns his attention to his own hunger.",
             "Is he one boy, or a body of many parts?"
           ],
-          "x": 28,
-          "y": 410,
+          "x": 248,
+          "y": 276,
           "w": 440,
           "h": 96
         },
@@ -89,8 +77,8 @@
             "The boy,",
             "seen as one."
           ],
-          "x": 28,
-          "y": 562
+          "x": 248,
+          "y": 428
         },
         {
           "id": "system",
@@ -100,8 +88,8 @@
             "The boy as a body,",
             "parts held together."
           ],
-          "x": 288,
-          "y": 562
+          "x": 508,
+          "y": 428
         },
         {
           "id": "property",
@@ -111,8 +99,8 @@
             "The boy has a hunger",
             "and a boredom."
           ],
-          "x": 28,
-          "y": 970
+          "x": 248,
+          "y": 836
         },
         {
           "id": "coupled",
@@ -124,8 +112,8 @@
             "Loops that share them are",
             "coupled: system dynamics."
           ],
-          "x": 278,
-          "y": 770,
+          "x": 498,
+          "y": 636,
           "w": 540,
           "h": 438,
           "group": true
@@ -137,8 +125,8 @@
           "example": [
             "A map from action to effect: eat ↦ (−4, 0), play ↦ (+2, −4)."
           ],
-          "x": 298,
-          "y": 790,
+          "x": 518,
+          "y": 656,
           "w": 500,
           "h": 154
         },
@@ -149,8 +137,8 @@
           "example": [
             "the set: eat, play"
           ],
-          "x": 310,
-          "y": 860,
+          "x": 530,
+          "y": 726,
           "w": 230,
           "h": 72
         },
@@ -161,8 +149,8 @@
           "example": [
             "(−4, 0), (+2, −4)"
           ],
-          "x": 556,
-          "y": 860,
+          "x": 776,
+          "y": 726,
           "w": 230,
           "h": 72
         },
@@ -174,8 +162,8 @@
             "Right now: hunger 6,",
             "boredom 5."
           ],
-          "x": 298,
-          "y": 970,
+          "x": 518,
+          "y": 836,
           "w": 180
         },
         {
@@ -184,10 +172,11 @@
           "label": "Event",
           "example": [
             "Something happens:",
-            "the boy takes a bite."
+            "dinner is cooking."
           ],
           "x": 28,
-          "y": 1114
+          "y": 28,
+          "w": 160
         },
         {
           "id": "tick",
@@ -198,7 +187,7 @@
             "hunger −4: (−4, 0)."
           ],
           "x": 28,
-          "y": 1244
+          "y": 1110
         },
         {
           "id": "space",
@@ -209,7 +198,7 @@
             "one axis per freedom."
           ],
           "x": 28,
-          "y": 1388
+          "y": 1254
         },
         {
           "id": "dof",
@@ -219,8 +208,8 @@
             "As one boy: hunger, boredom.",
             "As a body: far more numbers."
           ],
-          "x": 548,
-          "y": 410,
+          "x": 768,
+          "y": 276,
           "w": 260,
           "h": 96
         },
@@ -232,8 +221,8 @@
             "Stomach, legs and brain,",
             "each wired to the others."
           ],
-          "x": 548,
-          "y": 562,
+          "x": 768,
+          "y": 428,
           "w": 260,
           "h": 96
         },
@@ -245,8 +234,8 @@
             "The rest of the house fades:",
             "it is what the boy leaves out."
           ],
-          "x": 548,
-          "y": 270,
+          "x": 768,
+          "y": 124,
           "w": 260
         },
         {
@@ -257,8 +246,8 @@
             "Both guards ask. Hunger 6 is",
             "higher, so eating goes first."
           ],
-          "x": 558,
-          "y": 970,
+          "x": 778,
+          "y": 836,
           "w": 240,
           "h": 106
         },
@@ -270,8 +259,8 @@
             "Tick 1, the boy eats:",
             "hunger 6 → 2"
           ],
-          "x": 298,
-          "y": 1244,
+          "x": 518,
+          "y": 1110,
           "w": 200
         },
         {
@@ -282,8 +271,8 @@
             "boredom waits",
             "at 5"
           ],
-          "x": 298,
-          "y": 1388,
+          "x": 518,
+          "y": 1254,
           "faint": true,
           "w": 200
         },
@@ -295,8 +284,8 @@
             "Tick 2, the boy plays:",
             "hunger 2 → 4"
           ],
-          "x": 558,
-          "y": 1244,
+          "x": 778,
+          "y": 1110,
           "w": 200
         },
         {
@@ -307,8 +296,8 @@
             "boredom 5 → 1;",
             "and round it goes"
           ],
-          "x": 558,
-          "y": 1388,
+          "x": 778,
+          "y": 1254,
           "w": 200
         },
         {
@@ -319,8 +308,8 @@
             "Eat: hunger 4 or more? Yes.",
             "Play: boredom 4 or more? Yes."
           ],
-          "x": 558,
-          "y": 1100,
+          "x": 778,
+          "y": 966,
           "w": 240
         },
         {
@@ -331,20 +320,20 @@
             "Eat, then play, in that order: that whole run",
             "is a procedure, a sequence of actions."
           ],
-          "x": 298,
-          "y": 1532,
+          "x": 518,
+          "y": 1398,
           "w": 460,
           "h": 88
         }
       ],
       "edges": [
         {
-          "from": "sensation",
-          "to": "perception",
-          "label": "made sense of"
+          "from": "event",
+          "to": "query",
+          "label": "meets"
         },
         {
-          "from": "perception",
+          "from": "query",
           "to": "attention",
           "label": "directs"
         },

@@ -26,8 +26,8 @@
           "kind": "attention",
           "label": "Attention",
           "example": [
-            "His attention turns inward: one boy,",
-            "or a body of many parts?"
+            "The boy turns his attention to his own hunger.",
+            "Is he one boy, or a body of many parts?"
           ],
           "x": 28,
           "y": 276,
@@ -61,7 +61,7 @@
           "kind": "property",
           "label": "Property",
           "example": [
-            "He has a hunger",
+            "The boy has a hunger",
             "and a boredom."
           ],
           "x": 28,
@@ -170,7 +170,7 @@
           "label": "Environment",
           "example": [
             "The rest of the house fades:",
-            "it is what he leaves out."
+            "it is what the boy leaves out."
           ],
           "x": 548,
           "y": 124,
@@ -193,7 +193,7 @@
           "kind": "state",
           "label": "Tick 1: hunger",
           "example": [
-            "Tick 1, he eats:",
+            "Tick 1, the boy eats:",
             "hunger 6 → 2"
           ],
           "x": 298,
@@ -218,7 +218,7 @@
           "kind": "state",
           "label": "Tick 2: hunger",
           "example": [
-            "Tick 2, he plays:",
+            "Tick 2, the boy plays:",
             "hunger 2 → 4"
           ],
           "x": 558,

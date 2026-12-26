@@ -4370,7 +4370,7 @@
           "x": 268,
           "y": 28,
           "w": 590,
-          "h": 372,
+          "h": 544,
           "tone": "query"
         },
         {
@@ -4378,12 +4378,12 @@
           "kind": "query",
           "label": "Internal query",
           "example": [
-            "He knows it:"
+            "He knows it, or asks himself:"
           ],
           "x": 280,
           "y": 100,
-          "w": 190,
-          "h": 144,
+          "w": 566,
+          "h": 160,
           "tone": "query"
         },
         {
@@ -4395,8 +4395,36 @@
           ],
           "x": 292,
           "y": 160,
-          "w": 166,
-          "h": 72,
+          "w": 176,
+          "h": 88,
+          "tone": "query"
+        },
+        {
+          "id": "system1",
+          "kind": "query",
+          "label": "System 1",
+          "example": [
+            "fast: the fridge,",
+            "before he thinks"
+          ],
+          "x": 480,
+          "y": 160,
+          "w": 176,
+          "h": 88,
+          "tone": "query"
+        },
+        {
+          "id": "system2",
+          "kind": "query",
+          "label": "System 2",
+          "example": [
+            "slow: food first,",
+            "or homework?"
+          ],
+          "x": 668,
+          "y": 160,
+          "w": 176,
+          "h": 88,
           "tone": "query"
         },
         {
@@ -4406,9 +4434,9 @@
           "example": [
             "It reaches him from outside:"
           ],
-          "x": 480,
-          "y": 100,
-          "w": 366,
+          "x": 280,
+          "y": 272,
+          "w": 566,
           "h": 144,
           "tone": "query"
         },
@@ -4419,9 +4447,9 @@
           "example": [
             "Mum's call, for him"
           ],
-          "x": 492,
-          "y": 160,
-          "w": 166,
+          "x": 292,
+          "y": 332,
+          "w": 270,
           "h": 72,
           "tone": "query"
         },
@@ -4432,9 +4460,9 @@
           "example": [
             "the new smell"
           ],
-          "x": 668,
-          "y": 160,
-          "w": 166,
+          "x": 574,
+          "y": 332,
+          "w": 260,
           "h": 72,
           "tone": "query"
         },
@@ -4446,7 +4474,7 @@
             "Two steps, one per tick:"
           ],
           "x": 280,
-          "y": 256,
+          "y": 428,
           "w": 566,
           "h": 132,
           "tone": "procedure"
@@ -4459,7 +4487,7 @@
             "Mum calls: come and eat."
           ],
           "x": 292,
-          "y": 300,
+          "y": 472,
           "w": 236,
           "h": 76,
           "tone": "query"
@@ -4472,7 +4500,7 @@
             "He asks: where's the food?"
           ],
           "x": 598,
-          "y": 300,
+          "y": 472,
           "w": 236,
           "h": 76,
           "tone": "query"
@@ -4487,7 +4515,7 @@
             "Zoom out: the boy is hungry. Zoom in: his stomach is empty."
           ],
           "x": 318,
-          "y": 442,
+          "y": 614,
           "w": 440,
           "h": 112
         },
@@ -4500,7 +4528,7 @@
             "seen as one."
           ],
           "x": 318,
-          "y": 594,
+          "y": 766,
           "tone": "entity"
         },
         {
@@ -4512,7 +4540,7 @@
             "parts held together."
           ],
           "x": 578,
-          "y": 594,
+          "y": 766,
           "tone": "entity"
         },
         {
@@ -4524,7 +4552,7 @@
             "and a boredom."
           ],
           "x": 318,
-          "y": 1006,
+          "y": 1178,
           "tone": "property"
         },
         {
@@ -4538,7 +4566,7 @@
             "the fridge stops pulling. A ball cannot."
           ],
           "x": 568,
-          "y": 802,
+          "y": 974,
           "w": 790,
           "h": 470,
           "group": true
@@ -4552,7 +4580,7 @@
             "each wired to the others."
           ],
           "x": 588,
-          "y": 822,
+          "y": 994,
           "w": 230,
           "h": 96,
           "tone": "structure"
@@ -4565,7 +4593,7 @@
             "A map from action to effect: eat ↦ (−4, 0), play ↦ (+2, −4)."
           ],
           "x": 848,
-          "y": 822,
+          "y": 994,
           "w": 490,
           "h": 154
         },
@@ -4577,7 +4605,7 @@
             "the set: eat, play"
           ],
           "x": 860,
-          "y": 892,
+          "y": 1064,
           "w": 225,
           "h": 72,
           "tone": "action"
@@ -4590,7 +4618,7 @@
             "(−4, 0), (+2, −4)"
           ],
           "x": 1101,
-          "y": 892,
+          "y": 1064,
           "w": 225,
           "h": 72,
           "tone": "state"
@@ -4604,7 +4632,7 @@
             "boredom 5."
           ],
           "x": 848,
-          "y": 1006,
+          "y": 1178,
           "w": 200,
           "tone": "state"
         },
@@ -4617,7 +4645,7 @@
             "by attention: hunger −4: (−4, 0)."
           ],
           "x": 28,
-          "y": 1356,
+          "y": 1528,
           "w": 250
         },
         {
@@ -4629,7 +4657,7 @@
             "one axis per freedom."
           ],
           "x": 28,
-          "y": 1500
+          "y": 1672
         },
         {
           "id": "dof",
@@ -4640,7 +4668,7 @@
             "As a body: far more numbers."
           ],
           "x": 838,
-          "y": 442,
+          "y": 614,
           "w": 260,
           "h": 96
         },
@@ -4653,7 +4681,7 @@
             "it is what the boy leaves out."
           ],
           "x": 1128,
-          "y": 270,
+          "y": 430,
           "w": 260,
           "tone": "entity"
         },
@@ -4666,7 +4694,7 @@
             "higher, so eating goes first."
           ],
           "x": 1108,
-          "y": 1006,
+          "y": 1178,
           "w": 230,
           "h": 106
         },
@@ -4679,7 +4707,7 @@
             "hunger 6 → 2"
           ],
           "x": 588,
-          "y": 1356,
+          "y": 1528,
           "w": 200,
           "tone": "state"
         },
@@ -4692,7 +4720,7 @@
             "at 5"
           ],
           "x": 588,
-          "y": 1500,
+          "y": 1672,
           "faint": true,
           "w": 200,
           "tone": "state"
@@ -4706,7 +4734,7 @@
             "hunger 2 → 4"
           ],
           "x": 848,
-          "y": 1356,
+          "y": 1528,
           "w": 200,
           "tone": "state"
         },
@@ -4719,7 +4747,7 @@
             "and round it goes"
           ],
           "x": 848,
-          "y": 1500,
+          "y": 1672,
           "w": 200,
           "tone": "state"
         },
@@ -4732,7 +4760,7 @@
             "Play: boredom 4 or more? Yes."
           ],
           "x": 1108,
-          "y": 1136,
+          "y": 1308,
           "w": 230
         },
         {
@@ -4744,7 +4772,7 @@
             "is a procedure, a sequence of actions."
           ],
           "x": 588,
-          "y": 1644,
+          "y": 1816,
           "w": 460,
           "h": 88,
           "tone": "procedure"
@@ -4757,7 +4785,7 @@
             "Two entities, an arrow, and a name for the link:"
           ],
           "x": 28,
-          "y": 1644,
+          "y": 1816,
           "w": 520,
           "h": 240,
           "tone": "relationship"
@@ -4770,7 +4798,7 @@
             "calls him to eat"
           ],
           "x": 40,
-          "y": 1716,
+          "y": 1888,
           "w": 160,
           "h": 72,
           "tone": "entity"
@@ -4783,7 +4811,7 @@
             "hungry at 4 pm"
           ],
           "x": 376,
-          "y": 1716,
+          "y": 1888,
           "w": 160,
           "h": 72,
           "tone": "entity"
@@ -4796,7 +4824,7 @@
             "Mum, boy, food in a line: 0, 1, 3. Cut a link: the 1 falls to 0."
           ],
           "x": 40,
-          "y": 1800,
+          "y": 1972,
           "w": 496,
           "h": 72,
           "tone": "relationship"
@@ -4810,7 +4838,7 @@
             "much should matter: one bite."
           ],
           "x": 838,
-          "y": 590,
+          "y": 762,
           "w": 300,
           "h": 88
         }

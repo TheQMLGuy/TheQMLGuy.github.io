@@ -99,16 +99,16 @@ const label = `My model of reality, version ${model.version}: ` +
   .m-node rect { fill: var(--ground-raised); stroke: var(--edge); stroke-width: 2; }
   .m-legend > rect { fill: none; stroke: var(--edge); stroke-width: 1.5; stroke-dasharray: 4 4; }
   /* Colour by type (from version 0.12): hue marks the kind of thing; icons and labels stay, so colour is never the only cue. */
-  .m-node.tone-agent > rect { stroke: #6ea8fe; }
-  .m-node.tone-nonagent > rect { stroke: #a9c8ff; stroke-dasharray: 2 0; }
+  .m-node.tone-agent > rect { stroke: #4c8dff; }
+  .m-node.tone-nonagent > rect { stroke: #9aa0a6; }
   .m-node.tone-state > rect { stroke: #ff8c42; }
-  .m-node.tone-action > rect { stroke: #ef6f6c; }
-  .m-node.tone-procedure > rect { stroke: #5ec98b; }
-  .m-node.tone-qint > rect { stroke: #b99cff; }
-  .m-node.tone-qext > rect { stroke: #45c4c9; }
+  .m-node.tone-action > rect { stroke: #e5484d; }
+  .m-node.tone-procedure > rect { stroke: #46c37b; }
+  .m-node.tone-qint > rect { stroke: #a875ff; }
+  .m-node.tone-qext > rect { stroke: #ff6ec7; }
   .m-node[class*='tone-'] .m-glyph { color: currentColor; }
-  .tone-text-qint { fill: #b99cff !important; }
-  .tone-text-qext { fill: #45c4c9 !important; }
+  .tone-text-qint { fill: #a875ff !important; }
+  .tone-text-qext { fill: #ff6ec7 !important; }
 
   .m-node.is-group rect { fill: none; stroke-dasharray: 8 6; stroke-width: 2; }
   .m-attention rect, .m-query rect, .m-sensation rect, .m-perception rect { fill: var(--gilt-wash, var(--ground-raised)); }

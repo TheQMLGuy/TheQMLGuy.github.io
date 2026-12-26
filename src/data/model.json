@@ -86,12 +86,14 @@
           "kind": "action",
           "label": "Action",
           "example": [
-            "The boy eats;",
-            "later, he plays."
+            "Eat: hunger −4",
+            "Play: boredom −4,",
+            "and hunger +2"
           ],
           "x": 298,
           "y": 656,
-          "w": 180
+          "w": 180,
+          "h": 106
         },
         {
           "id": "state",
@@ -186,7 +188,8 @@
           ],
           "x": 558,
           "y": 656,
-          "w": 240
+          "w": 240,
+          "h": 106
         },
         {
           "id": "t1h",

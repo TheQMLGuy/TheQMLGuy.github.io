@@ -2,6 +2,760 @@
   "about": "My current model of reality, version by version. Every part must come with a concrete example (the rock runs through all of them), so nothing enters the model without evidence. The home page draws the newest version; /model/ lists them all. Every version also has its own long essay explaining it, in src/data/essays/<version>.md; the build fails without one. To grow the model, add a new version at the top of this list and write its essay.",
   "versions": [
     {
+      "version": "0.12",
+      "analogy": "A family photo. Each person is in it on their own, but the picture you remember is who stands next to whom, and who has an arm round whom. Those links are not inside any one person; they are between them. Draw them as lines, and you can ask how well the whole family holds together, and which single line, if cut, would split it in two.",
+      "date": "2026-12-26",
+      "title": "Relationship, on its own",
+      "summary": "Version 0.12 brings relationship back as a part of its own. Version 0.1 had relationships between entities; version 0.2 folded them into the system, and since then nothing in the drawing could show one. Now a relationship is drawn the way a procedure is: two entities, an arrow between them, and a name for the link, here Mum, the boy, and parent of. This is how [Charles Sanders Peirce](https://en.wikipedia.org/wiki/Logic_of_relatives) wrote relations in 1870, and how [Peter Chen](https://en.wikipedia.org/wiki/Entity%E2%80%93relationship_model) drew them in 1976, as a named link between two entity sets. Once relationships are drawn, they make a graph, and a graph can be read by its spectrum, as in [spectral graph theory](https://en.wikipedia.org/wiki/Spectral_graph_theory). Mum, the boy and the food in a line give the Laplacian eigenvalues 0, 1 and 3. The second smallest, 1, is the [algebraic connectivity](https://en.wikipedia.org/wiki/Algebraic_connectivity) that Miroslav Fiedler named in 1973: it is above 0 only while the graph holds together, and cutting one link drops it to 0. Spectral analysis is a lens: a way of looking at relationships that shows what the plain drawing hides. The drawing now gives each kind of thing a colour, as Jacques Bertin used hue for categories in [Semiology of Graphics](https://en.wikipedia.org/wiki/Visual_variable) (1967): the event teal, entities blue, properties yellow, data structures brown, states orange, actions red, procedures green, and every query purple, so the directive's two steps show which is which. From this version on, each version also has an Application section that tries the model on several scenarios, including where it struggles. Everything from version 0.11 stays.",
+      "nodes": [
+        {
+          "id": "event",
+          "kind": "event",
+          "label": "Event",
+          "example": [
+            "Something happens:",
+            "dinner is cooking."
+          ],
+          "x": 28,
+          "y": 28,
+          "w": 180,
+          "h": 88,
+          "tone": "event"
+        },
+        {
+          "id": "query",
+          "kind": "query",
+          "label": "Query",
+          "example": [
+            "4 pm. The question in his mind, from inside or from outside:"
+          ],
+          "x": 268,
+          "y": 28,
+          "w": 590,
+          "h": 372,
+          "tone": "query"
+        },
+        {
+          "id": "internal",
+          "kind": "query",
+          "label": "Internal query",
+          "example": [
+            "He knows it:"
+          ],
+          "x": 280,
+          "y": 100,
+          "w": 190,
+          "h": 144,
+          "tone": "query"
+        },
+        {
+          "id": "familiarity",
+          "kind": "query",
+          "label": "Familiarity",
+          "example": [
+            "pang: what to eat?"
+          ],
+          "x": 292,
+          "y": 160,
+          "w": 166,
+          "h": 72,
+          "tone": "query"
+        },
+        {
+          "id": "external",
+          "kind": "query",
+          "label": "External query",
+          "example": [
+            "It reaches him from outside:"
+          ],
+          "x": 480,
+          "y": 100,
+          "w": 366,
+          "h": 144,
+          "tone": "query"
+        },
+        {
+          "id": "addressed",
+          "kind": "query",
+          "label": "Addressed",
+          "example": [
+            "Mum's call, for him"
+          ],
+          "x": 492,
+          "y": 160,
+          "w": 166,
+          "h": 72,
+          "tone": "query"
+        },
+        {
+          "id": "novelty",
+          "kind": "query",
+          "label": "Novelty",
+          "example": [
+            "the new smell"
+          ],
+          "x": 668,
+          "y": 160,
+          "w": 166,
+          "h": 72,
+          "tone": "query"
+        },
+        {
+          "id": "directive",
+          "kind": "procedure",
+          "label": "Directive, a procedure",
+          "example": [
+            "Two steps, one per tick:"
+          ],
+          "x": 280,
+          "y": 256,
+          "w": 566,
+          "h": 132,
+          "tone": "procedure"
+        },
+        {
+          "id": "dtick1",
+          "kind": "query",
+          "label": "Tick 1: addressed",
+          "example": [
+            "Mum calls: come and eat."
+          ],
+          "x": 292,
+          "y": 300,
+          "w": 236,
+          "h": 76,
+          "tone": "query"
+        },
+        {
+          "id": "dtick2",
+          "kind": "query",
+          "label": "Tick 2: familiarity",
+          "example": [
+            "He asks: where's the food?"
+          ],
+          "x": 598,
+          "y": 300,
+          "w": 236,
+          "h": 76,
+          "tone": "query"
+        },
+        {
+          "id": "attention",
+          "kind": "attention",
+          "label": "Attention",
+          "example": [
+            "So the boy turns to his hunger.",
+            "Zoom out: the boy is hungry. Zoom in: his stomach is empty."
+          ],
+          "x": 318,
+          "y": 442,
+          "w": 440,
+          "h": 96
+        },
+        {
+          "id": "entity",
+          "kind": "entity",
+          "label": "Entity",
+          "example": [
+            "The boy,",
+            "seen as one."
+          ],
+          "x": 318,
+          "y": 594,
+          "tone": "entity"
+        },
+        {
+          "id": "system",
+          "kind": "system",
+          "label": "System",
+          "example": [
+            "The boy as a body,",
+            "parts held together."
+          ],
+          "x": 578,
+          "y": 594,
+          "tone": "entity"
+        },
+        {
+          "id": "property",
+          "kind": "property",
+          "label": "Property",
+          "example": [
+            "The boy has a hunger",
+            "and a boredom."
+          ],
+          "x": 318,
+          "y": 1006,
+          "tone": "property"
+        },
+        {
+          "id": "coupled",
+          "kind": "field",
+          "label": "Field",
+          "example": [
+            "The coupled loop is a field: where the boy sits",
+            "in it is his state, and its shape pulls him.",
+            "An agent shapes the field back: once he eats,",
+            "the fridge stops pulling. A ball cannot."
+          ],
+          "x": 568,
+          "y": 802,
+          "w": 790,
+          "h": 470,
+          "group": true
+        },
+        {
+          "id": "structure",
+          "kind": "structure",
+          "label": "Data structure",
+          "example": [
+            "Stomach, legs and brain,",
+            "each wired to the others."
+          ],
+          "x": 588,
+          "y": 822,
+          "w": 230,
+          "h": 96,
+          "tone": "structure"
+        },
+        {
+          "id": "operation",
+          "kind": "operation",
+          "label": "Operation",
+          "example": [
+            "A map from action to effect: eat ↦ (−4, 0), play ↦ (+2, −4)."
+          ],
+          "x": 848,
+          "y": 822,
+          "w": 490,
+          "h": 154
+        },
+        {
+          "id": "action",
+          "kind": "action",
+          "label": "Action",
+          "example": [
+            "the set: eat, play"
+          ],
+          "x": 860,
+          "y": 892,
+          "w": 225,
+          "h": 72,
+          "tone": "action"
+        },
+        {
+          "id": "effect",
+          "kind": "effect",
+          "label": "Effect",
+          "example": [
+            "(−4, 0), (+2, −4)"
+          ],
+          "x": 1101,
+          "y": 892,
+          "w": 225,
+          "h": 72,
+          "tone": "state"
+        },
+        {
+          "id": "state",
+          "kind": "state",
+          "label": "State",
+          "example": [
+            "Right now: hunger 6,",
+            "boredom 5."
+          ],
+          "x": 848,
+          "y": 1006,
+          "w": 200,
+          "tone": "state"
+        },
+        {
+          "id": "tick",
+          "kind": "tick",
+          "label": "Tick",
+          "example": [
+            "That meal is one tick:",
+            "hunger −4: (−4, 0)."
+          ],
+          "x": 28,
+          "y": 1356
+        },
+        {
+          "id": "space",
+          "kind": "space",
+          "label": "Tick space",
+          "example": [
+            "Every tick is a point:",
+            "one axis per freedom."
+          ],
+          "x": 28,
+          "y": 1500
+        },
+        {
+          "id": "dof",
+          "kind": "dof",
+          "label": "Degrees of freedom",
+          "example": [
+            "As one boy: hunger, boredom.",
+            "As a body: far more numbers."
+          ],
+          "x": 838,
+          "y": 442,
+          "w": 260,
+          "h": 96
+        },
+        {
+          "id": "environment",
+          "kind": "environment",
+          "label": "Environment",
+          "example": [
+            "The rest of the house fades:",
+            "it is what the boy leaves out."
+          ],
+          "x": 1128,
+          "y": 270,
+          "w": 260,
+          "tone": "entity"
+        },
+        {
+          "id": "policy",
+          "kind": "policy",
+          "label": "Policy",
+          "example": [
+            "Both guards ask. Hunger 6 is",
+            "higher, so eating goes first."
+          ],
+          "x": 1108,
+          "y": 1006,
+          "w": 230,
+          "h": 106
+        },
+        {
+          "id": "t1h",
+          "kind": "state",
+          "label": "Tick 1: hunger",
+          "example": [
+            "Tick 1, the boy eats:",
+            "hunger 6 → 2"
+          ],
+          "x": 588,
+          "y": 1356,
+          "w": 200,
+          "tone": "state"
+        },
+        {
+          "id": "t1b",
+          "kind": "state",
+          "label": "Tick 1: boredom",
+          "example": [
+            "boredom waits",
+            "at 5"
+          ],
+          "x": 588,
+          "y": 1500,
+          "faint": true,
+          "w": 200,
+          "tone": "state"
+        },
+        {
+          "id": "t2h",
+          "kind": "state",
+          "label": "Tick 2: hunger",
+          "example": [
+            "Tick 2, the boy plays:",
+            "hunger 2 → 4"
+          ],
+          "x": 848,
+          "y": 1356,
+          "w": 200,
+          "tone": "state"
+        },
+        {
+          "id": "t2b",
+          "kind": "state",
+          "label": "Tick 2: boredom",
+          "example": [
+            "boredom 5 → 1;",
+            "and round it goes"
+          ],
+          "x": 848,
+          "y": 1500,
+          "w": 200,
+          "tone": "state"
+        },
+        {
+          "id": "guard",
+          "kind": "guard",
+          "label": "Guard",
+          "example": [
+            "Eat: hunger 4 or more? Yes.",
+            "Play: boredom 4 or more? Yes."
+          ],
+          "x": 1108,
+          "y": 1136,
+          "w": 230
+        },
+        {
+          "id": "procedure",
+          "kind": "procedure",
+          "label": "Procedure",
+          "example": [
+            "Eat, then play, in that order: that whole run",
+            "is a procedure, a sequence of actions."
+          ],
+          "x": 588,
+          "y": 1644,
+          "w": 460,
+          "h": 88,
+          "tone": "procedure"
+        },
+        {
+          "id": "relationship",
+          "kind": "relationship",
+          "label": "Relationship",
+          "example": [
+            "Two entities, an arrow, and a name for the link:"
+          ],
+          "x": 28,
+          "y": 1644,
+          "w": 520,
+          "h": 240,
+          "tone": "relationship"
+        },
+        {
+          "id": "rmum",
+          "kind": "entity",
+          "label": "Mum",
+          "example": [
+            "calls him to eat"
+          ],
+          "x": 40,
+          "y": 1716,
+          "w": 160,
+          "h": 72,
+          "tone": "entity"
+        },
+        {
+          "id": "rboy",
+          "kind": "entity",
+          "label": "The boy",
+          "example": [
+            "hungry at 4 pm"
+          ],
+          "x": 376,
+          "y": 1716,
+          "w": 160,
+          "h": 72,
+          "tone": "entity"
+        },
+        {
+          "id": "spectrum",
+          "kind": "relationship",
+          "label": "Spectrum, a lens on the graph",
+          "example": [
+            "Mum, boy, food in a line: 0, 1, 3. Cut a link: the 1 falls to 0."
+          ],
+          "x": 40,
+          "y": 1800,
+          "w": 496,
+          "h": 72,
+          "tone": "relationship"
+        }
+      ],
+      "edges": [
+        {
+          "from": "event",
+          "to": "query",
+          "label": "meets"
+        },
+        {
+          "from": "query",
+          "to": "attention",
+          "label": "directs"
+        },
+        {
+          "from": "attention",
+          "to": "entity",
+          "label": "zoom out"
+        },
+        {
+          "from": "attention",
+          "to": "system",
+          "label": "zoom in"
+        },
+        {
+          "from": "entity",
+          "to": "system",
+          "label": "same boy",
+          "kind": "relationship"
+        },
+        {
+          "from": "entity",
+          "to": "property",
+          "label": "has"
+        },
+        {
+          "from": "entity",
+          "to": "operation",
+          "label": "does",
+          "labelAt": 0.8
+        },
+        {
+          "from": "property",
+          "to": "state",
+          "label": "reads"
+        },
+        {
+          "from": "event",
+          "to": "tick",
+          "label": "counted in"
+        },
+        {
+          "from": "tick",
+          "to": "space",
+          "label": "a point in"
+        },
+        {
+          "from": "attention",
+          "to": "dof",
+          "label": "counts"
+        },
+        {
+          "from": "structure",
+          "to": "system",
+          "label": "arranges"
+        },
+        {
+          "from": "state",
+          "to": "guard",
+          "label": "checked by"
+        },
+        {
+          "from": "operation",
+          "to": "state",
+          "label": "changes"
+        },
+        {
+          "from": "attention",
+          "to": "environment",
+          "label": "leaves out",
+          "labelAt": 0.5
+        },
+        {
+          "from": "policy",
+          "to": "operation",
+          "label": "lets in"
+        },
+        {
+          "from": "tick",
+          "to": "t1h",
+          "label": "tick by tick"
+        },
+        {
+          "from": "t1h",
+          "to": "t2h",
+          "label": "next tick"
+        },
+        {
+          "from": "t1b",
+          "to": "t2b",
+          "label": "next tick"
+        },
+        {
+          "from": "guard",
+          "to": "policy",
+          "label": "asks"
+        },
+        {
+          "from": "procedure",
+          "to": "t1b",
+          "label": "puts the ticks in order"
+        },
+        {
+          "from": "rmum",
+          "to": "rboy",
+          "label": "parent of",
+          "over": true
+        },
+        {
+          "from": "dtick1",
+          "to": "dtick2",
+          "label": "next tick",
+          "over": true
+        }
+      ],
+      "notes": [
+        {
+          "x": 28,
+          "y": 776,
+          "lines": [
+            "we assign the 45 °C,",
+            "then measure it"
+          ]
+        },
+        {
+          "x": 28,
+          "y": 990,
+          "lines": [
+            "an event before anyone",
+            "notices? still open"
+          ]
+        },
+        {
+          "x": 28,
+          "y": 884,
+          "lines": [
+            "the fall is gravity;",
+            "entropy grows as heat",
+            "spreads on landing",
+            "and as it cools"
+          ]
+        },
+        {
+          "x": 28,
+          "y": 1136,
+          "lines": [
+            "an AI, too, can be",
+            "seen as a tick"
+          ]
+        },
+        {
+          "x": 548,
+          "y": 300,
+          "lines": [
+            "genus: attention;",
+            "differentia: entity",
+            "or system"
+          ]
+        }
+      ],
+      "evidence": {
+        "rule": "You can claim something only by producing an example of it.",
+        "intro": "In type theory's own language, a claim is a judgment term : Type, and the term is its evidence.",
+        "judgments": [
+          {
+            "part": "query",
+            "judgment": "directive : Query",
+            "reading": "a geologist asks you how warm the rock is: a directive, the query you are handed"
+          },
+          {
+            "part": "query",
+            "judgment": "familiarity : Query",
+            "reading": "you know what granite looks like, so you ask yourself whether this rock is granite: familiarity driving the internal query"
+          },
+          {
+            "part": "query",
+            "judgment": "novelty : Query",
+            "reading": "the rock splits with a sharp crack and your eyes go to it: novelty, the external query"
+          },
+          {
+            "part": "attention",
+            "judgment": "look : Attention",
+            "reading": "looking at the rock is an example of attention"
+          },
+          {
+            "part": "entity",
+            "judgment": "rock : Entity",
+            "reading": "the rock is an example of an entity"
+          },
+          {
+            "part": "system",
+            "judgment": "grains : System",
+            "reading": "the rock's grains, held together, are an example of a system"
+          },
+          {
+            "part": "property",
+            "judgment": "temperature : Property(rock)",
+            "reading": "its temperature is an example of a property of the rock"
+          },
+          {
+            "part": "state",
+            "judgment": "45 °C : State(temperature)",
+            "reading": "45 °C, in air at 30 °C, is an example of a state of that property"
+          },
+          {
+            "part": "action",
+            "judgment": "falling : Action(rock)",
+            "reading": "falling when let go is an example of an action of the rock"
+          },
+          {
+            "part": "motivation",
+            "judgment": "mostProbable : Motivation(rock)",
+            "reading": "the rock and its surroundings drift toward their most probable state: the rock at rest on the ground, its heat shared with the air. An example of motivation"
+          },
+          {
+            "part": "event",
+            "judgment": "cooling : Event(rock)",
+            "reading": "cooling from 45 to 30 °C is an example of an event"
+          },
+          {
+            "part": "tick",
+            "judgment": "(1, 1) : Tick(volume, temperature)",
+            "reading": "left in the sun, the rock grows by one unit of volume and warms by one degree in the same step: one tick, pointing to (1, 1)"
+          },
+          {
+            "part": "tick",
+            "judgment": "−5 °C : Tick(temperature)",
+            "reading": "each reading of the cooling rock, 45, 40, 35, 30 °C, is one tick of −5, whether the readings are a second or an hour apart"
+          },
+          {
+            "part": "space",
+            "judgment": "volume × temperature : TickSpace(rock)",
+            "reading": "every pair of changes the rock's volume and temperature could make together: two degrees of freedom, so a space of two dimensions"
+          },
+          {
+            "part": "dof",
+            "judgment": "(temperature, volume) : DegreesOfFreedom(attention on the rock as one thing)",
+            "reading": "seen as one thing, the rock has two numbers left free, its temperature and its volume; seen as a heap of grains, it has one temperature for every grain: the count belongs to where attention lands"
+          }
+        ]
+      },
+      "legend": {
+        "x": 900,
+        "y": 28,
+        "w": 400,
+        "cols": 2,
+        "items": [
+          {
+            "tone": "event",
+            "label": "event"
+          },
+          {
+            "tone": "entity",
+            "label": "entity"
+          },
+          {
+            "tone": "property",
+            "label": "property"
+          },
+          {
+            "tone": "structure",
+            "label": "data structure"
+          },
+          {
+            "tone": "state",
+            "label": "state"
+          },
+          {
+            "tone": "action",
+            "label": "action"
+          },
+          {
+            "tone": "procedure",
+            "label": "procedure"
+          },
+          {
+            "tone": "query",
+            "label": "query"
+          },
+          {
+            "tone": "relationship",
+            "label": "relationship, its lens"
+          }
+        ]
+      }
+    },
+    {
       "version": "0.11",
       "analogy": "A guard at a door. They do not want anything. They check one thing: is your name on the list? If it is not, you stay out. If two people on the list arrive at the same moment, the guard asks the manager who goes first, and lets that one in. The list is the condition, the manager is the policy, and the guard is the one who asks.",
       "date": "2026-12-26",

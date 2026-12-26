@@ -1,10 +1,11 @@
 // The model of reality: one data file, drawn on the home page (newest version) and traced on /model/ (every version).
 import data from '../data/model.json';
 
-export interface ModelNode { id: string; kind: string; label: string; example: string | string[]; x: number; y: number; w?: number; h?: number; faint?: boolean; group?: boolean }
+export interface ModelNode { id: string; kind: string; label: string; example: string | string[]; x: number; y: number; w?: number; h?: number; faint?: boolean; group?: boolean; tone?: string; lineTones?: string[] }
 export interface ModelEdge { from: string; to: string; label?: string; kind?: string; faint?: boolean; group?: boolean }
 export interface ModelNote { x: number; y: number; lines: string[] }
 export interface ModelVersion {
+  legend?: { x: number; y: number; w: number; cols?: number; items: { tone: string; label: string }[] };
   /** The everyday analogy readers see first; the summary is its formal version. */
   analogy?: string;
   version: string; date: string; title: string; summary: string;

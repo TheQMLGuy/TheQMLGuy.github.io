@@ -32,7 +32,14 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 export type Colors = { gilt: string; ink: string; ground: string };
-export interface Stage { canvas: HTMLCanvasElement; render: (t: number, dt: number, v: number, k: number, ox: number, oy: number) => void; focus: () => { x: number; y: number; w?: number; h?: number; shape?: 'arch' | 'rect' }; dispose: () => void }
+export interface Stage {
+  canvas: HTMLCanvasElement;
+  render: (t: number, dt: number, v: number, k: number, ox: number, oy: number) => void;
+  focus: () => { x: number; y: number; w?: number; h?: number; shape?: 'arch' | 'rect' };
+  /** Draw at this quality from now on: 2 is everything, 1 is fewer pixels and no bloom, below 1 fewer pixels still. */
+  setQuality: (q: number) => void;
+  dispose: () => void;
+}
 
 export function webglOK() {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; }
@@ -638,41 +645,79 @@ const BUILDS: Record<string, Build> = { trace: firmament, project: mirrors, stre
 /** Which doors have a 3D journey yet. */
 export const has3d = (verb?: string) => !!verb && verb in BUILDS;
 
-export function stage(verb: string | undefined, vw: number, vh: number, c: Colors): Stage {
+// ---------- One renderer for every journey ----------
+// Making a renderer, the room's reflections and the bloom is the heaviest thing a journey does, and none of it
+// depends on which door was pressed. So it is made once (when the page is idle, see prime) and kept; a journey
+// then only builds its own scene. If the browser takes the graphics context away, the kit is made again when needed.
+
+type Kit = { renderer: THREE.WebGLRenderer; env: THREE.Texture; composer: EffectComposer; pass: RenderPass; bloom: UnrealBloomPass };
+let kit: Kit | null = null;
+
+function getKit(): Kit {
+  if (kit) return kit;
+  // Antialiasing on the canvas itself: used when a journey is drawn straight to it (no bloom), where it is nearly free on a phone's graphics chip.
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block';
+  renderer.domElement.addEventListener('webglcontextlost', () => { kit = null; });
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  pmrem.dispose();
+  const composer = new EffectComposer(renderer);
+  const pass = new RenderPass(new THREE.Scene(), new THREE.PerspectiveCamera());
+  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.45, 0.5, 0.9);
+  composer.addPass(pass); composer.addPass(bloom); composer.addPass(new OutputPass());
+  kit = { renderer, env, composer, pass, bloom };
+  return kit;
+}
+
+/** Make the shared renderer now, while nothing is happening, and say how long it took (a measure of the device). */
+export function prime() {
+  const t0 = performance.now();
+  try { getKit(); } catch { return Infinity; }
+  return performance.now() - t0;
+}
+
+export function stage(verb: string | undefined, vw: number, vh: number, c: Colors, quality = 2): Stage {
   const build = BUILDS[verb ?? ''];
   if (!build) throw new Error('no 3D journey for this door yet');
   const phone = vw < 700;
-  const renderer = new THREE.WebGLRenderer({ antialias: !phone, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, phone ? 1.25 : 1.5));
-  renderer.setSize(vw, vh, false);
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const { renderer, env, composer, pass, bloom } = getKit();
   const canvas = renderer.domElement;
-  canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block';
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(c.ground);
   scene.fog = new THREE.FogExp2(c.ground, 0.03);
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environment = env;
   const camera = new THREE.PerspectiveCamera(55, vw / vh, 0.05, 120);
   camera.position.set(0, 0, 2);
   const j = build({ scene, camera, c, phone, aspect: vw / vh });
+  pass.scene = scene; pass.camera = camera;
 
-  const composer = new EffectComposer(renderer);
-  composer.addPass(new RenderPass(scene, camera));
-  composer.addPass(new UnrealBloomPass(new THREE.Vector2(vw / 2, vh / 2), phone ? 0.35 : 0.45, 0.5, 0.9));
-  composer.addPass(new OutputPass());
-  composer.setSize(vw, vh);
+  // Quality: how many pixels are drawn for each point of the screen, and whether the light blooms.
+  // A journey is fast and soft, so fewer pixels cost little to the eye and a great deal less to the device.
+  let withBloom = true;
+  const setQuality = (q: number) => {
+    const dpr = window.devicePixelRatio || 1;
+    const ratio = q >= 2 ? Math.min(dpr, 1.5) : q >= 1 ? Math.min(dpr, 1) : Math.min(dpr, 0.66);
+    withBloom = q >= 2;
+    renderer.setPixelRatio(ratio);
+    renderer.setSize(vw, vh, false);
+    if (withBloom) { composer.setPixelRatio(ratio); composer.setSize(vw, vh); bloom.strength = phone ? 0.35 : 0.45; }
+  };
+  setQuality(quality);
+  // Build every shader now, before anything moves, so the first frames of the journey are not the ones that pay for it.
+  try { renderer.compile(scene, camera); } catch {}
   const p = new THREE.Vector3();
 
   return {
     canvas,
+    setQuality,
     render(t, _dt, _v, k, ox, oy) {
       camera.setViewOffset(vw, vh, vw / 2 - ox, vh / 2 - oy, vw, vh);
       j.step(t, k);
-      composer.render();
+      if (withBloom) composer.render(); else renderer.render(scene, camera);
     },
     /** Where on screen the journey's heart is (the sun, for trace): the page opens from there. */
     focus() {
@@ -691,6 +736,7 @@ export function stage(verb: string | undefined, vw: number, vh: number, c: Color
       }
       return { x, y, w, h, shape: j.focusShape ?? 'arch' };
     },
+    /** The scene goes; the renderer, the room and the bloom stay for the next journey. */
     dispose() {
       scene.traverse((o) => {
         const m = o as THREE.Mesh;
@@ -698,7 +744,8 @@ export function stage(verb: string | undefined, vw: number, vh: number, c: Color
         const mat = m.material as THREE.Material | THREE.Material[] | undefined;
         (Array.isArray(mat) ? mat : mat ? [mat] : []).forEach((x) => x.dispose());
       });
-      env.dispose(); pmrem.dispose(); composer.dispose(); renderer.dispose(); renderer.forceContextLoss();
+      canvas.remove();
+      renderer.renderLists.dispose();
     },
   };
 }

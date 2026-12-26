@@ -17,6 +17,12 @@ export const EXTRA: Record<string, string> = {
   environment: '<circle cx="128" cy="128" r="92" fill="none" stroke="currentColor" stroke-width="14" stroke-dasharray="20 18"/><rect x="92" y="92" width="72" height="72" rx="12" fill="none" stroke="currentColor" stroke-width="22"/>',
   loop: '<circle cx="92" cy="128" r="58" fill="none" stroke="currentColor" stroke-width="20"/><circle cx="164" cy="128" r="58" fill="none" stroke="currentColor" stroke-width="20"/><path d="M92 70 l18 -10 M164 186 l-18 10" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round"/>',
   policy: '<path d="M40 64 H216 M40 128 H160 M40 192 H112" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round"/><path d="M176 104 L208 128 L176 152" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>',
+  operation: '<circle cx="52" cy="128" r="26" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="204" cy="128" r="26" fill="none" stroke="currentColor" stroke-width="16"/><path d="M84 104 V152 M84 128 H164 M144 108 L168 128 L144 148" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>',
+  effect: '<path d="M28 128 H168 M136 92 L172 128 L136 164" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M212 48 V208" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round"/>',
+  sensation: '<path d="M24 128 C56 72 88 72 104 128 S152 184 168 128 S216 72 232 128" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round"/>',
+  perception: '<path d="M24 128 C64 64 192 64 232 128 C192 192 64 192 24 128 Z" fill="none" stroke="currentColor" stroke-width="18" stroke-linejoin="round"/><circle cx="128" cy="128" r="28" fill="currentColor"/><path d="M128 20 V44 M128 212 V236" stroke="currentColor" stroke-width="16" stroke-linecap="round"/>',
+  guard: '<path d="M32 128 L96 64 L160 128 L96 192 Z" fill="none" stroke="currentColor" stroke-width="18" stroke-linejoin="round"/><path d="M160 128 H224 M196 100 L224 128 L196 156" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>',
+  procedure: '<path d="M48 64 H208 M48 128 H208 M48 192 H208" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round"/><circle cx="32" cy="64" r="10" fill="currentColor"/><circle cx="32" cy="128" r="10" fill="currentColor"/><circle cx="32" cy="192" r="10" fill="currentColor"/>',
   system: '<rect x="36" y="36" width="72" height="72" rx="12" fill="none" stroke="currentColor" stroke-width="22"/><rect x="148" y="36" width="72" height="72" rx="12" fill="none" stroke="currentColor" stroke-width="22"/><rect x="92" y="148" width="72" height="72" rx="12" fill="none" stroke="currentColor" stroke-width="22"/>',
 };
 export const glyph = (k: string) => EXTRA[k] ?? GLYPHS[k] ?? GLYPHS.entity;
@@ -57,7 +63,7 @@ export function layout(model: ModelVersion) {
     const a = nodes.get(e.from), b = nodes.get(e.to);
     if (!a || !b) return [];
     const r = route(a, b);
-    return [{ ...e, ...r, mx: (r.x1 + r.x2) / 2, my: (r.y1 + r.y2) / 2, vertical: Math.abs(r.x2 - r.x1) < Math.abs(r.y2 - r.y1) }];
+    return [{ ...e, ...r, mx: r.x1 + (r.x2 - r.x1) * (e.labelAt ?? 0.5), my: r.y1 + (r.y2 - r.y1) * (e.labelAt ?? 0.5), vertical: Math.abs(r.x2 - r.x1) < Math.abs(r.y2 - r.y1) }];
   });
   return { box, edges, VW, VH };
 }

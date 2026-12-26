@@ -1,0 +1,73 @@
+{
+  "note": "The running list of evidence: each example the model has had to explain, with the version that first explained it. A version explains every example from earlier versions, plus its own.",
+  "items": [
+    {
+      "since": "0.1",
+      "text": "A rock with a temperature, reading 45 °C, beside another entity; the rock may have no action of its own."
+    },
+    {
+      "since": "0.2",
+      "text": "The same rock seen as one thing, or as grains held together."
+    },
+    {
+      "since": "0.2",
+      "text": "The rock warming from 40 to 45 °C: an event, with someone to notice it."
+    },
+    {
+      "since": "0.3",
+      "text": "Let go of the rock and it falls."
+    },
+    {
+      "since": "0.3",
+      "text": "A warm rock cools in cooler air."
+    },
+    {
+      "since": "0.4",
+      "text": "Told to watch the waves, you miss the starfish."
+    },
+    {
+      "since": "0.4",
+      "text": "Knowing granite, I ask whether this rock is granite; a sharp crack makes me turn; a question handed to me becomes mine."
+    },
+    {
+      "since": "0.5",
+      "text": "In the sun, the rock's volume and temperature both rise in one step: the tick (1, 1)."
+    },
+    {
+      "since": "0.6",
+      "text": "The rock as one thing has two degrees of freedom, temperature and volume; as grains, one temperature for every grain."
+    },
+    {
+      "since": "0.7",
+      "text": "Which grain of the rock touches which; a benzene ring of carbons."
+    },
+    {
+      "since": "0.8",
+      "text": "The rock 15 °C above the air is pulled to cool, and cooling weakens the pull: a loop."
+    },
+    {
+      "since": "0.8",
+      "text": "The air around the rock, which attention leaves out: the environment."
+    },
+    {
+      "since": "0.9",
+      "text": "Hunger leads to eating, then to play, and playing makes hunger grow again: coupled loops."
+    },
+    {
+      "since": "0.10",
+      "text": "Hunger 6 and boredom 5 at once: eat at tick 1, play at tick 2."
+    },
+    {
+      "since": "0.11",
+      "text": "Dinner is cooking: the pang asks from inside (familiarity), while the new smell grabs him and Mum's call is aimed at him, from outside: internal and external query."
+    },
+    {
+      "since": "0.11",
+      "text": "Eat and play mapped to their effects, (−4, 0) and (+2, −4): an operation."
+    },
+    {
+      "since": "0.11",
+      "text": "Eat, then play, in that order: a procedure."
+    }
+  ]
+}

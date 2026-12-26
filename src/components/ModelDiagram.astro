@@ -30,7 +30,7 @@ const label = `My model of reality, version ${model.version}: ` +
         {model.frame.note && <text x="28" y="68" class="m-frame-note">{model.frame.note}</text>}
       </g>
     )}
-    {edges.map((e) => (
+    {edges.filter((e) => !e.over).map((e) => (
       <g class:list={['m-edge', { 'is-faint': e.faint, 'is-rel': e.kind === 'relationship' }]}>
         <line x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} data-y1={e.y1} data-y2={e.y2} data-a={topOf(e.from)} data-b={topOf(e.to)} marker-end={`url(#arr-${model.version})`} marker-start={e.kind === 'relationship' ? `url(#arr-${model.version})` : undefined} />
       </g>
@@ -38,14 +38,19 @@ const label = `My model of reality, version ${model.version}: ` +
     {model.nodes.map((n) => {
       const b = box(n);
       return (
-        <a class="m-link" href={url(`model/#${versionSlug(born(n.id))}`)} aria-label={`${n.label}: born in version ${born(n.id).version}`}><g class:list={['m-node', `m-${n.kind}`, { 'is-faint': n.faint }]} data-top={n.y}>
+        <a class="m-link" href={url(`model/#${versionSlug(born(n.id))}`)} aria-label={`${n.label}: born in version ${born(n.id).version}`}><g class:list={['m-node', `m-${n.kind}`, { 'is-faint': n.faint, 'is-group': n.group }]} data-top={n.y}>
           <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="10" />
-          <svg x={b.x + 12} y={b.y + 12} width="22" height="22" viewBox="0 0 256 256" class="m-glyph" set:html={glyph(n.kind)} />
-          <text x={b.x + 42} y={b.y + 29} class="m-node-label">{n.label}</text>
-          {lines(n.example).map((l, i) => <text x={b.x + 12} y={b.y + 56 + i * 17} class="m-node-example">{l}</text>)}
+          <svg x={b.x + 12} y={(n.group ? b.y + b.h - 128 : b.y) + 12} width="22" height="22" viewBox="0 0 256 256" class="m-glyph" set:html={glyph(n.kind)} />
+          <text x={b.x + 42} y={(n.group ? b.y + b.h - 128 : b.y) + 29} class="m-node-label">{n.label}</text>
+          {lines(n.example).map((l, i) => <text x={b.x + 12} y={(n.group ? b.y + b.h - 128 : b.y) + 56 + i * 17} class="m-node-example">{l}</text>)}
         </g></a>
       );
     })}
+    {edges.filter((e) => e.over).map((e) => (
+      <g class:list={['m-edge', { 'is-faint': e.faint, 'is-rel': e.kind === 'relationship' }]}>
+        <line x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} data-y1={e.y1} data-y2={e.y2} data-a={topOf(e.from)} data-b={topOf(e.to)} marker-end={`url(#arr-${model.version})`} marker-start={e.kind === 'relationship' ? `url(#arr-${model.version})` : undefined} />
+      </g>
+    ))}
     {edges.filter((e) => e.label).map((e) => (
       <text x={e.vertical ? e.mx + 8 : e.mx} y={e.vertical ? e.my + 4 : e.my - 10} data-top={(topOf(e.from) + topOf(e.to)) / 2} text-anchor={e.vertical ? 'start' : 'middle'} class="m-edge-label">{e.label}</text>
     ))}
@@ -80,7 +85,8 @@ const label = `My model of reality, version ${model.version}: ` +
   .m-frame-label { fill: var(--ink); font-family: var(--font-display); font-weight: 760; font-size: 18px; }
   .m-frame-note { fill: var(--ink-muted); font-family: var(--font-sans); font-size: 12px; }
   .m-node rect { fill: var(--ground-raised); stroke: var(--edge); stroke-width: 2; }
-  .m-attention rect, .m-query rect { fill: var(--gilt-wash, var(--ground-raised)); }
+  .m-node.is-group rect { fill: none; stroke-dasharray: 8 6; stroke-width: 2; }
+  .m-attention rect, .m-query rect, .m-sensation rect, .m-perception rect { fill: var(--gilt-wash, var(--ground-raised)); }
   .m-glyph { color: var(--gilt-ink); }
   .m-node-label { fill: var(--ink); font-family: var(--font-display); font-weight: 720; font-size: 18px; }
   .m-node-example { fill: var(--ink-muted); font-family: var(--font-sans); font-size: 14px; }

@@ -5,8 +5,8 @@
       "version": "0.7",
       "analogy": "Take the same ten bricks. Stack them and you get a tower; lay them in a ring and you get a wall round a garden. Not one brick changed, only how they sit against each other, and that alone decides what the bricks can now do: the tower can reach a shelf, the ring can keep a goat in.",
       "date": "2026-12-26",
-      "title": "Structure: how the parts are arranged",
-      "summary": "Version 0.7 adds structure: how the entities of a system are arranged. The arrangement comes before the entities in it, the way a family tree's levels are there before you know who sits on them. Structure is kept apart from relationship: a relationship takes two entities and ignores how the rest are arranged, like [cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity) between two vectors, while two siblings sitting on one level of the tree is structure. Programming knows structure as the [data structure](https://en.wikipedia.org/wiki/Data_structure); a human body and a ring system have one too, so ideas can travel both ways. Every structure has its own possibility space. With time and space set aside, two stacks can do what any data structure does, because a machine with [two stacks is as powerful as a Turing machine](https://en.wikipedia.org/wiki/Pushdown_automaton); once time and space count again, each structure reaches different things at different cost. For the rock: which grain touches which. Everything from version 0.6 stays.",
+      "title": "Data structure: entities arranged",
+      "summary": "Version 0.7 adds the data structure: the entities of a system, arranged, with the moves that arrangement allows. In code the entities are numbers, in a body they are cells, in a [benzene](https://en.wikipedia.org/wiki/Benzene) ring they are carbons. I call it a data structure on purpose, not an entity structure, so the picture from programming comes to mind and does the heavy lifting: a ring of carbons reads like a [ring buffer](https://en.wikipedia.org/wiki/Circular_buffer). The arrangement comes before the entities in it, the way a family tree's levels are there before you know who sits on them. It is kept apart from relationship: a relationship takes two entities and ignores how the rest are arranged, like [cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity) between two vectors, while two siblings sitting on one level of the tree is structure. Every data structure has its own possibility space. With time and space set aside, two stacks can do what any data structure does, because a machine with [two stacks is as powerful as a Turing machine](https://en.wikipedia.org/wiki/Pushdown_automaton); once time and space count again, each one reaches different things at different cost. For the rock: which grain touches which. Everything from version 0.6 stays.",
       "nodes": [
         {
           "id": "query",
@@ -146,7 +146,7 @@
         {
           "id": "structure",
           "kind": "structure",
-          "label": "Structure",
+          "label": "Data structure",
           "example": [
             "which grain touches which;",
             "two stacks, if time is free"

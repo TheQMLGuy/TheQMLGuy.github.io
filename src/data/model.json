@@ -150,8 +150,7 @@
           "x": 318,
           "y": 442,
           "w": 440,
-          "h": 96,
-          "tone": "attention"
+          "h": 96
         },
         {
           "id": "entity",
@@ -186,24 +185,38 @@
             "and a boredom."
           ],
           "x": 318,
-          "y": 1002,
+          "y": 1006,
           "tone": "property"
         },
         {
           "id": "coupled",
-          "kind": "loop",
-          "label": "Coupled loop",
+          "kind": "field",
+          "label": "Field",
           "example": [
-            "State, guard, policy and",
-            "operation form one loop.",
-            "Loops that share them are",
-            "coupled: system dynamics."
+            "The coupled loop is a field: where the boy sits",
+            "in it is his state, and its shape pulls him.",
+            "An agent shapes the field back: once he eats,",
+            "the fridge stops pulling. A ball cannot."
           ],
           "x": 568,
           "y": 802,
-          "w": 540,
-          "h": 438,
+          "w": 790,
+          "h": 470,
           "group": true
+        },
+        {
+          "id": "structure",
+          "kind": "structure",
+          "label": "Data structure",
+          "example": [
+            "Stomach, legs and brain,",
+            "each wired to the others."
+          ],
+          "x": 588,
+          "y": 822,
+          "w": 230,
+          "h": 96,
+          "tone": "structure"
         },
         {
           "id": "operation",
@@ -212,11 +225,10 @@
           "example": [
             "A map from action to effect: eat ↦ (−4, 0), play ↦ (+2, −4)."
           ],
-          "x": 588,
+          "x": 848,
           "y": 822,
-          "w": 500,
-          "h": 154,
-          "tone": "operation"
+          "w": 490,
+          "h": 154
         },
         {
           "id": "action",
@@ -225,9 +237,9 @@
           "example": [
             "the set: eat, play"
           ],
-          "x": 600,
+          "x": 860,
           "y": 892,
-          "w": 230,
+          "w": 225,
           "h": 72,
           "tone": "action"
         },
@@ -238,9 +250,9 @@
           "example": [
             "(−4, 0), (+2, −4)"
           ],
-          "x": 846,
+          "x": 1101,
           "y": 892,
-          "w": 230,
+          "w": 225,
           "h": 72,
           "tone": "state"
         },
@@ -252,9 +264,9 @@
             "Right now: hunger 6,",
             "boredom 5."
           ],
-          "x": 588,
-          "y": 1002,
-          "w": 180,
+          "x": 848,
+          "y": 1006,
+          "w": 200,
           "tone": "state"
         },
         {
@@ -266,8 +278,7 @@
             "hunger −4: (−4, 0)."
           ],
           "x": 28,
-          "y": 1276,
-          "tone": "tick"
+          "y": 1356
         },
         {
           "id": "space",
@@ -278,8 +289,7 @@
             "one axis per freedom."
           ],
           "x": 28,
-          "y": 1420,
-          "tone": "tick"
+          "y": 1500
         },
         {
           "id": "dof",
@@ -292,22 +302,7 @@
           "x": 838,
           "y": 442,
           "w": 260,
-          "h": 96,
-          "tone": "attention"
-        },
-        {
-          "id": "structure",
-          "kind": "structure",
-          "label": "Data structure",
-          "example": [
-            "Stomach, legs and brain,",
-            "each wired to the others."
-          ],
-          "x": 838,
-          "y": 594,
-          "w": 260,
-          "h": 96,
-          "tone": "structure"
+          "h": 96
         },
         {
           "id": "environment",
@@ -317,8 +312,8 @@
             "The rest of the house fades:",
             "it is what the boy leaves out."
           ],
-          "x": 888,
-          "y": 350,
+          "x": 1128,
+          "y": 270,
           "w": 260,
           "tone": "entity"
         },
@@ -330,11 +325,10 @@
             "Both guards ask. Hunger 6 is",
             "higher, so eating goes first."
           ],
-          "x": 848,
-          "y": 1002,
-          "w": 240,
-          "h": 106,
-          "tone": "policy"
+          "x": 1108,
+          "y": 1006,
+          "w": 230,
+          "h": 106
         },
         {
           "id": "t1h",
@@ -345,7 +339,7 @@
             "hunger 6 → 2"
           ],
           "x": 588,
-          "y": 1276,
+          "y": 1356,
           "w": 200,
           "tone": "state"
         },
@@ -358,7 +352,7 @@
             "at 5"
           ],
           "x": 588,
-          "y": 1420,
+          "y": 1500,
           "faint": true,
           "w": 200,
           "tone": "state"
@@ -372,7 +366,7 @@
             "hunger 2 → 4"
           ],
           "x": 848,
-          "y": 1276,
+          "y": 1356,
           "w": 200,
           "tone": "state"
         },
@@ -385,7 +379,7 @@
             "and round it goes"
           ],
           "x": 848,
-          "y": 1420,
+          "y": 1500,
           "w": 200,
           "tone": "state"
         },
@@ -397,10 +391,9 @@
             "Eat: hunger 4 or more? Yes.",
             "Play: boredom 4 or more? Yes."
           ],
-          "x": 848,
-          "y": 1132,
-          "w": 240,
-          "tone": "guard"
+          "x": 1108,
+          "y": 1136,
+          "w": 230
         },
         {
           "id": "procedure",
@@ -411,7 +404,7 @@
             "is a procedure, a sequence of actions."
           ],
           "x": 588,
-          "y": 1564,
+          "y": 1644,
           "w": 460,
           "h": 88,
           "tone": "procedure"
@@ -424,7 +417,7 @@
             "Two entities, an arrow, and a name for the link:"
           ],
           "x": 28,
-          "y": 1564,
+          "y": 1644,
           "w": 520,
           "h": 240,
           "tone": "relationship"
@@ -437,7 +430,7 @@
             "calls him to eat"
           ],
           "x": 40,
-          "y": 1636,
+          "y": 1716,
           "w": 160,
           "h": 72,
           "tone": "entity"
@@ -450,7 +443,7 @@
             "hungry at 4 pm"
           ],
           "x": 376,
-          "y": 1636,
+          "y": 1716,
           "w": 160,
           "h": 72,
           "tone": "entity"
@@ -463,7 +456,7 @@
             "Mum, boy, food in a line: 0, 1, 3. Cut a link: the 1 falls to 0."
           ],
           "x": 40,
-          "y": 1720,
+          "y": 1800,
           "w": 496,
           "h": 72,
           "tone": "relationship"
@@ -505,7 +498,7 @@
           "from": "entity",
           "to": "operation",
           "label": "does",
-          "labelAt": 0.3
+          "labelAt": 0.8
         },
         {
           "from": "property",
@@ -546,7 +539,7 @@
           "from": "attention",
           "to": "environment",
           "label": "leaves out",
-          "labelAt": 0.6
+          "labelAt": 0.5
         },
         {
           "from": "policy",
@@ -718,9 +711,9 @@
         ]
       },
       "legend": {
-        "x": 880,
+        "x": 900,
         "y": 28,
-        "w": 530,
+        "w": 400,
         "cols": 2,
         "items": [
           {
@@ -748,32 +741,12 @@
             "label": "action"
           },
           {
-            "tone": "operation",
-            "label": "operation"
-          },
-          {
             "tone": "procedure",
             "label": "procedure"
           },
           {
             "tone": "query",
             "label": "query"
-          },
-          {
-            "tone": "attention",
-            "label": "attention, degrees of freedom"
-          },
-          {
-            "tone": "tick",
-            "label": "tick, tick space"
-          },
-          {
-            "tone": "policy",
-            "label": "policy"
-          },
-          {
-            "tone": "guard",
-            "label": "guard"
           },
           {
             "tone": "relationship",

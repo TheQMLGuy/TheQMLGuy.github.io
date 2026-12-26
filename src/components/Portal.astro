@@ -1,11 +1,12 @@
 ---
 // A portal arch: the design system's Portal component as static markup.
+import { srcsetFor } from '../lib/pictures';
 interface Props { world: string; verb: string; href: string; blurb?: string; tone?: 'gilt' | 'pearl' | 'night'; line?: string; external?: boolean; size?: 'm' | 's'; art?: string; focus?: string }
 const { world, verb, href, blurb, tone = 'gilt', line, external = false, size = 'm', art, focus = '50% 50%' } = Astro.props;
 ---
 <a class:list={['q-portal', `q-portal-${tone}`, { 'q-portal-s': size === 's', 'has-art': !!art }]} href={href} data-portal={href} data-tone={tone} data-verb={verb} data-line={line} data-external={external ? '' : undefined} data-astro-reload={external ? '' : undefined} data-astro-prefetch={external ? 'false' : undefined}>
   <span class="q-portal-arch">
-    {art && <img class="q-portal-art" src={art} alt="" loading="lazy" decoding="async" style={`object-position: ${focus}`} />}
+    {art && <img class="q-portal-art" src={art} srcset={srcsetFor(art)} sizes="(max-width: 700px) 45vw, 260px" alt="" loading="lazy" decoding="async" style={`object-position: ${focus}`} />}
     <span class="q-portal-ring q-portal-ring-1" aria-hidden="true"></span>
     <span class="q-portal-ring q-portal-ring-2" aria-hidden="true"></span>
     <span class="q-portal-ring q-portal-ring-3" aria-hidden="true"></span>

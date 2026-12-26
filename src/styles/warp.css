@@ -15,8 +15,6 @@ html[data-warping]::view-transition-old(root), html[data-warping]::view-transiti
 
 /* The burning edge as the page opens through the scene. */
 .warp-edge { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 121; pointer-events: none; overflow: visible; }
-.warp-edge-scorch { filter: blur(6px); opacity: 0.85; }
-.warp-edge-fire { filter: drop-shadow(0 0 6px var(--gilt)) drop-shadow(0 0 14px var(--gilt)); }
 .warp.warp-exit { pointer-events: none; }
 
 /* (no longer used) The far end opens: one soft flash, no strobing. */

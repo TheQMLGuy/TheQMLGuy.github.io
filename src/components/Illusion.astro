@@ -3,7 +3,7 @@
 // what is on the page (the land) and what the eye reports (the map) come apart.
 // Every illusion can be checked: press it, the trick is taken away, and a note says what is really drawn,
 // with a link to the earlier work. Nothing here is a fourth ink: gold is what you press, pearl is what you read.
-//   kanizsa: three discs with a slice cut out; the eye draws a triangle between them that is not on the page.
+//   kanizsa: four discs with a slice cut out; the eye draws a square between them that is not on the page.
 //   necker:  twelve lines; the eye sees a box, and the box flips between two boxes.
 //   grid:    pearl dots where grey bars cross; dark dots flicker in the dots you are not looking at.
 //   cafe:    rows of tiles between level lines; the lines look as if they slope.
@@ -12,8 +12,8 @@ const { kind } = Astro.props;
 
 const meta = {
   kanizsa: {
-    label: 'Three discs. Press to check whether a triangle is drawn between them.',
-    truth: 'No triangle is drawn here, only three discs with a slice cut out. The eye joins the slices.',
+    label: 'Four discs. Press to check whether a square is drawn between them.',
+    truth: 'No square is drawn here, only four discs with a slice cut out. The eye joins the slices.',
     name: 'Kanizsa triangle (Gaetano Kanizsa, 1955)', href: 'https://en.wikipedia.org/wiki/Illusory_contours',
   },
   necker: {
@@ -33,17 +33,18 @@ const meta = {
   },
 }[kind];
 
-// Kanizsa: a disc with a 60 degree slice cut out, the slice pointing at angle `at` (degrees, clockwise from the right).
+// Kanizsa: a disc with a 90 degree slice cut out, the slice pointing at angle `at` (degrees, clockwise from the right).
 const R = 21;
 const disc = (cx: number, cy: number, at: number) => {
   const rad = (d: number) => (d * Math.PI) / 180;
   const p = (d: number) => `${(cx + R * Math.cos(rad(d))).toFixed(2)} ${(cy + R * Math.sin(rad(d))).toFixed(2)}`;
-  return `M${cx} ${cy} L${p(at + 30)} A${R} ${R} 0 1 1 ${p(at - 30)} Z`;
+  return `M${cx} ${cy} L${p(at + 45)} A${R} ${R} 0 1 1 ${p(at - 45)} Z`;
 };
 const discs = [
-  { cx: 66, cy: 25, at: 90 },
-  { cx: 18, cy: 108, at: -30 },
-  { cx: 114, cy: 108, at: 210 },
+  { cx: 24, cy: 24, at: 45 },
+  { cx: 108, cy: 24, at: 135 },
+  { cx: 108, cy: 108, at: 225 },
+  { cx: 24, cy: 108, at: 315 },
 ];
 ---
 <span class:list={['illusion', `illusion-${kind}`]}>
@@ -79,12 +80,13 @@ const discs = [
   .illusion-note a { color: var(--gilt-ink); }
   @keyframes illusion-note { from { opacity: 0; transform: translateY(-6px); } }
 
-  /* Kanizsa: the three discs are gold, because they are what you press. Checked, each turns its slice away. */
+  /* Kanizsa: the four discs are gold, because they are what you press. Checked, each turns its slice away. */
   .illusion-kanizsa svg { width: 128px; height: 128px; overflow: visible; }
   .kz-disc { fill: var(--gilt-ink); transition: transform 700ms var(--ease-portal); }
   .illusion-kanizsa.is-true .kz-disc { transform: rotate(180deg); }
   .illusion-kanizsa .kz-disc:nth-child(2) { transition-delay: 70ms; }
   .illusion-kanizsa .kz-disc:nth-child(3) { transition-delay: 140ms; }
+  .illusion-kanizsa .kz-disc:nth-child(4) { transition-delay: 210ms; }
 
   /* Necker: twelve pearl lines. Checked, the two boxes it can be take turns: first one face comes forward, then the other. */
   .illusion-necker svg { width: 60px; height: 60px; overflow: visible; }

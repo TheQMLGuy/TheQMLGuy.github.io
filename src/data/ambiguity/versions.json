@@ -1,0 +1,13 @@
+{
+  "about": "The ambiguity gate, version by version. Each version adds to the model of ambiguity, and every older version stays.",
+  "versions": [
+    {
+      "version": "0.1",
+      "analogy": "Tell a taxi driver, \"Take me to the station.\" How to drive is in the driver's own hands. The way to a station they have never been to is in the map book. Which station you mean, only you can say. I think every request is open in these places, and the work is knowing who can close each one.",
+      "date": "2026-12-26",
+      "title": "Two kinds of ambiguity, three layers",
+      "parts": ["split"],
+      "summary": "Ambiguity comes in two kinds: procedural (how is it done?) and contextual (what is meant?). It is settled at one of three layers: by the system's own [primitives](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-10.html), with nothing from outside; by a book, when the primitives are not there, as with sorting; or by the user, when it is their decision. [Dijkstra](https://www.cs.utexas.edu/~EWD/transcriptions/EWD06xx/EWD667.html) saw ambiguity as the whole problem with programming in a natural language; I take that as the problem to work on."
+    }
+  ]
+}

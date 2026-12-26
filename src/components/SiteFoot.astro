@@ -5,12 +5,14 @@ import { url } from '../lib/url';
 import { latest } from '../lib/model';
 import { platest, pslug } from '../lib/possibility';
 import { jlatest, jslug } from '../lib/projection';
+import { alatest, aslug } from '../lib/ambiguity';
 import Illusion from './Illusion.astro';
 
 const lenses = [
   { name: 'The Model of Reality', v: latest.version, href: url('/model/') + '#v' + latest.version.replace(/\./g, '-') },
   { name: 'The Possibility Space', v: platest.version, href: url('/possibility/') + '#' + pslug(platest) },
   { name: 'The Projection Hypothesis', v: jlatest.version, href: url('/projection/') + '#' + jslug(jlatest) },
+  { name: 'The Ambiguity Gate', v: alatest.version, href: url('/ambiguity/') + '#' + aslug(alatest) },
 ];
 const doors = actions.filter((a) => !a.main);
 ---
@@ -21,7 +23,7 @@ const doors = actions.filter((a) => !a.main);
         <img class="foot-seal" src={url('codex/favicon.svg')} alt="" width="48" height="48" />
         <span class="foot-sig">Divyansh Tripathi</span>
       </div>
-      <p class="foot-line">I study computer science and AI. I look at everything through three lenses: what is real, what is possible, and what is being projected.</p>
+      <p class="foot-line">I study computer science and AI. I look at everything through four lenses: what is real, what is possible, what is being projected, and what is ambiguous.</p>
       <p class="foot-line">This site is my notebook in pencil. Each idea is dated, and it gets rubbed out and rewritten when the evidence changes.</p>
     </section>
 

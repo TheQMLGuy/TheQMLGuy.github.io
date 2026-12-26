@@ -198,7 +198,7 @@ const upTo = (v: string) => explains.items.filter((e) => e.since.localeCompare(v
   .ve :global(pre) { margin: var(--space-3) 0 var(--space-5); padding: var(--space-3) var(--space-4); overflow-x: auto; background: var(--ground-sunk); border-radius: var(--radius-2); font: 14px/21px var(--font-mono); }
   .ve :global(pre code) { color: var(--ink); }
   .ve :global(.eig-fig) { margin: var(--space-3) 0 var(--space-4); color: var(--ink); }
-  .ve :global(.eig-fig svg) { width: 100%; max-width: 380px; height: auto; display: block; }
+  .ve :global(.eig-fig svg) { width: 100%; max-width: 380px; height: auto; display: block; overflow: visible; margin-top: 10px; }
   .ve :global(.eig-fig figcaption) { font: 13px/18px var(--font-sans); color: var(--ink-muted); margin-top: var(--space-1); }
   .ve :global(.mine) { color: var(--gilt-ink); font-style: italic; border-left: 3px solid var(--edge); padding-left: var(--space-3); }
   @media (max-width: 1100px) { .model-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); } .model-side { position: static; order: -1; max-height: none; overflow: visible; } .model-row :global(.model-fig) { max-width: 900px; } }

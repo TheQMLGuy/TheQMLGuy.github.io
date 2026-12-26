@@ -44,9 +44,6 @@ Three things sit at different levels of certainty. Clumping under gravity raisin
 
 Version 0.4 says the rock's motivation is the drift toward the most probable state of the rock and its surroundings, that the fall itself is gravity, and that entropy grows when it lands and cools. That is the standard view, and it is what the model draws. Whether the fall is also, underneath, the same drift, as Verlinde claims, is the open question this thought leaves.
 
-## My thoughts
-
-<p class="mine">To come.</p>
 
 ## Sources
 

@@ -662,6 +662,41 @@
             "reading": "seen as one thing, the rock has two numbers left free, its temperature and its volume; seen as a heap of grains, it has one temperature for every grain: the count belongs to where attention lands"
           }
         ]
+      },
+      "legend": {
+        "x": 888,
+        "y": 28,
+        "w": 260,
+        "items": [
+          {
+            "tone": "agent",
+            "label": "entity, an agent"
+          },
+          {
+            "tone": "nonagent",
+            "label": "entity, not an agent"
+          },
+          {
+            "tone": "state",
+            "label": "state"
+          },
+          {
+            "tone": "action",
+            "label": "action"
+          },
+          {
+            "tone": "procedure",
+            "label": "procedure"
+          },
+          {
+            "tone": "qint",
+            "label": "internal query"
+          },
+          {
+            "tone": "qext",
+            "label": "external query"
+          }
+        ]
       }
     },
     {

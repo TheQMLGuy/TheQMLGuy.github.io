@@ -46,6 +46,18 @@ const label = `My model of reality, version ${model.version}: ` +
         </g></a>
       );
     })}
+    {model.legend && (
+      <g class="m-legend">
+        <rect x={model.legend.x} y={model.legend.y} width={model.legend.w} height={56 + model.legend.items.length * 24} rx="10" />
+        <text x={model.legend.x + 14} y={model.legend.y + 29} class="m-node-label">Colour key</text>
+        {model.legend.items.map((it, i) => (
+          <g class={`m-node tone-${it.tone}`}>
+            <rect x={model.legend.x + 14} y={model.legend.y + 44 + i * 24} width="26" height="14" rx="4" />
+            <text x={model.legend.x + 50} y={model.legend.y + 56 + i * 24} class="m-node-example">{it.label}</text>
+          </g>
+        ))}
+      </g>
+    )}
     {edges.filter((e) => e.over).map((e) => (
       <g class:list={['m-edge', { 'is-faint': e.faint, 'is-rel': e.kind === 'relationship' }]}>
         <line x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} data-y1={e.y1} data-y2={e.y2} data-a={topOf(e.from)} data-b={topOf(e.to)} marker-end={`url(#arr-${model.version})`} marker-start={e.kind === 'relationship' ? `url(#arr-${model.version})` : undefined} />
@@ -85,6 +97,7 @@ const label = `My model of reality, version ${model.version}: ` +
   .m-frame-label { fill: var(--ink); font-family: var(--font-display); font-weight: 760; font-size: 18px; }
   .m-frame-note { fill: var(--ink-muted); font-family: var(--font-sans); font-size: 12px; }
   .m-node rect { fill: var(--ground-raised); stroke: var(--edge); stroke-width: 2; }
+  .m-legend > rect { fill: none; stroke: var(--edge); stroke-width: 1.5; stroke-dasharray: 4 4; }
   /* Colour by type (from version 0.12): hue marks the kind of thing; icons and labels stay, so colour is never the only cue. */
   .m-node.tone-agent > rect { stroke: #6ea8fe; }
   .m-node.tone-nonagent > rect { stroke: #a9c8ff; stroke-dasharray: 2 0; }

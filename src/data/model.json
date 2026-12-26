@@ -13,8 +13,8 @@
           "kind": "query",
           "label": "Query",
           "example": [
-            "familiarity, novelty or directive:",
-            "how warm is the rock?"
+            "It is 4 pm. Why is the child",
+            "standing at the kitchen door?"
           ],
           "x": 28,
           "y": 28,
@@ -26,8 +26,8 @@
           "kind": "attention",
           "label": "Attention",
           "example": [
-            "looking at the rock: one thing,",
-            "or a heap of grains?"
+            "I look at the child: one child,",
+            "or a body of many parts?"
           ],
           "x": 28,
           "y": 180,
@@ -39,8 +39,8 @@
           "kind": "entity",
           "label": "Entity",
           "example": [
-            "the rock,",
-            "seen as one thing"
+            "The child,",
+            "seen as one."
           ],
           "x": 28,
           "y": 332
@@ -50,8 +50,8 @@
           "kind": "system",
           "label": "System",
           "example": [
-            "the rock as grains",
-            "held together"
+            "The child as a body,",
+            "parts held together."
           ],
           "x": 288,
           "y": 332
@@ -60,7 +60,10 @@
           "id": "property",
           "kind": "property",
           "label": "Property",
-          "example": "its temperature",
+          "example": [
+            "They have a hunger",
+            "and a boredom."
+          ],
           "x": 28,
           "y": 476
         },
@@ -69,8 +72,8 @@
           "kind": "action",
           "label": "Action",
           "example": [
-            "gives off its heat;",
-            "falls if let go"
+            "The child eats;",
+            "later, they play."
           ],
           "x": 288,
           "y": 476
@@ -80,8 +83,8 @@
           "kind": "state",
           "label": "State",
           "example": [
-            "45 °C, in air",
-            "at 30 °C"
+            "Right now: hunger 6,",
+            "boredom 5."
           ],
           "x": 28,
           "y": 620
@@ -91,8 +94,8 @@
           "kind": "event",
           "label": "Event",
           "example": [
-            "it cools from",
-            "45 to 30 °C"
+            "Hunger falls",
+            "from 6 to 2."
           ],
           "x": 288,
           "y": 764
@@ -102,8 +105,8 @@
           "kind": "tick",
           "label": "Tick",
           "example": [
-            "in the sun: volume +1,",
-            "temperature +1: (1, 1)"
+            "That meal is one tick:",
+            "hunger −4: (−4, 0)."
           ],
           "x": 288,
           "y": 908
@@ -113,8 +116,8 @@
           "kind": "space",
           "label": "Tick space",
           "example": [
-            "every possible tick;",
-            "one axis per freedom"
+            "Every tick is a point:",
+            "one axis per freedom."
           ],
           "x": 288,
           "y": 1052
@@ -124,8 +127,8 @@
           "kind": "dof",
           "label": "Degrees of freedom",
           "example": [
-            "one thing: temperature, volume",
-            "grains: one per grain"
+            "As one child: hunger, boredom.",
+            "As a body: far more numbers."
           ],
           "x": 548,
           "y": 180,
@@ -137,8 +140,8 @@
           "kind": "structure",
           "label": "Data structure",
           "example": [
-            "which grain touches which;",
-            "two stacks, if time is free"
+            "Stomach, legs and brain,",
+            "each wired to the others."
           ],
           "x": 548,
           "y": 332,
@@ -150,8 +153,8 @@
           "kind": "environment",
           "label": "Environment",
           "example": [
-            "what attention does not",
-            "attend to: the air, for now"
+            "The rest of the house fades:",
+            "it is what I leave out."
           ],
           "x": 548,
           "y": 28,
@@ -162,8 +165,8 @@
           "kind": "loop",
           "label": "Coupled loops",
           "example": [
-            "eat guard: hunger ≥ 4;",
-            "play guard: boredom ≥ 4"
+            "The play guard asks too:",
+            "boredom 5 is 4 or more."
           ],
           "x": 548,
           "y": 620,
@@ -175,8 +178,8 @@
           "kind": "policy",
           "label": "Policy",
           "example": [
-            "the authority: if two pass,",
-            "the higher reading goes first"
+            "Both passed. Hunger 6 is",
+            "higher, so eating goes first."
           ],
           "x": 548,
           "y": 476,
@@ -186,42 +189,58 @@
           "id": "t1h",
           "kind": "state",
           "label": "Tick 1: hunger",
-          "example": "eat: 6 → 2",
+          "example": [
+            "Tick 1, they eat:",
+            "hunger 6 → 2"
+          ],
           "x": 548,
-          "y": 764
+          "y": 764,
+          "w": 200
         },
         {
           "id": "t1b",
           "kind": "state",
           "label": "Tick 1: boredom",
-          "example": "stays 5",
+          "example": [
+            "boredom waits",
+            "at 5"
+          ],
           "x": 548,
           "y": 908,
-          "faint": true
+          "faint": true,
+          "w": 200
         },
         {
           "id": "t2h",
           "kind": "state",
           "label": "Tick 2: hunger",
-          "example": "play: 2 → 4",
+          "example": [
+            "Tick 2, they play:",
+            "hunger 2 → 4"
+          ],
           "x": 808,
-          "y": 764
+          "y": 764,
+          "w": 200
         },
         {
           "id": "t2b",
           "kind": "state",
           "label": "Tick 2: boredom",
-          "example": "play: 5 → 1",
+          "example": [
+            "boredom 5 → 1;",
+            "and round it goes"
+          ],
           "x": 808,
-          "y": 908
+          "y": 908,
+          "w": 200
         },
         {
           "id": "guard",
           "kind": "guard",
           "label": "Guard",
           "example": [
-            "hotter than the air?",
-            "if so, asks the policy"
+            "Hunger 4 or more? Yes.",
+            "So it asks the policy."
           ],
           "x": 288,
           "y": 620
@@ -246,7 +265,7 @@
         {
           "from": "entity",
           "to": "system",
-          "label": "same rock",
+          "label": "same child",
           "kind": "relationship"
         },
         {

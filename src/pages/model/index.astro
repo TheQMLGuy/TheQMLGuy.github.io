@@ -8,6 +8,8 @@ import ModelDiagram from '../../components/ModelDiagram.astro';
 import { versions, fmtDate, versionSlug, essayFor, summaryHtml } from '../../lib/model';
 import { url } from '../../lib/url';
 import { Content as Origin } from '../../data/origin.md';
+import explains from '../../data/explains.json';
+const upTo = (v: string) => explains.items.filter((e) => e.since.localeCompare(v, undefined, { numeric: true }) <= 0);
 ---
 <Base title="The Model of Reality · TheQMLGuy" description="Divyansh Tripathi's model of reality, version by version, as it grows." active="trace">
   <section class="hero">
@@ -37,6 +39,12 @@ import { Content as Origin } from '../../data/origin.md';
       <div class="model-row">
         <div class="model-text">
           {v.analogy ? (<div class="essay model-summary"><Fold block><Fragment set:html={escHtml(v.analogy)} /><Fragment slot="formal" set:html={summaryHtml(v)} /></Fold></div>) : <p class="essay model-summary" set:html={summaryHtml(v)} />}
+          <div class="explains">
+            <p class="ui-s explains-head">What version {v.version} can explain: {upTo(v.version).length} examples</p>
+            <ol class="explains-list ui-s">
+              {upTo(v.version).map((e) => <li class:list={{ 'is-new': e.since === v.version }}><span class="numeral">{e.since === v.version ? 'new' : `since ${e.since}`}</span> {e.text}</li>)}
+            </ol>
+          </div>
           <div class="ve-divider" role="separator"><span class="ui-s">The full essay</span></div>
           <article class="essay ve">{(() => { const { Content } = essayFor(v); return <Content />; })()}</article>
         </div>
@@ -57,6 +65,7 @@ import { Content as Origin } from '../../data/origin.md';
       <h2 class="heading-1">Why every part needs an example</h2>
     </div>
     <div class="essay model-note">
+      <p>Each version also keeps a running list of the examples it can explain, so the progression shows. A newer version does not make an older one wrong. Newton's mechanics still explains what happens on Earth very well; it covers a smaller part of reality. Einstein's general relativity explains all of that and more. Physics has a name for this demand: the <a href="https://en.wikipedia.org/wiki/Correspondence_principle">correspondence principle</a>, named by Niels Bohr in 1920, says a new theory must explain the things where the older theory was valid. So each version of my model has to explain every example from the versions before it, plus its own new ones, and the list on each page shows both.</p>
       <p>Every part of every version comes with an example, the rock, because of one rule: you can claim something only by producing an example of it. The rule comes from type theory. How type theory says it in its own language, with the rock written out as a full proof, and how it meets Wittgenstein's private language argument and category theory, is in a thought of its own: <a href={url('thoughts/rules-types-and-arrows/')}>Rules, types and arrows</a>.</p>
     </div>
   </section>
@@ -164,6 +173,12 @@ import { Content as Origin } from '../../data/origin.md';
   .ve-divider::before, .ve-divider::after { content: ''; flex: 1; border-top: 1px solid var(--edge); }
   /* The drawing stays in view beside the essay and is sized to fit the screen's height, so it never scrolls inside. */
   .model-side { position: sticky; top: 80px; }
+  .explains { margin: var(--space-5) 0; padding: var(--space-4); border: 1px solid var(--edge); border-radius: 10px; }
+  .explains-head { margin: 0 0 var(--space-3); color: var(--ink); font-weight: 600; }
+  .explains-list { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; color: var(--ink-muted); }
+  .explains-list .numeral { font-size: 0.8em; margin-right: 0.35em; opacity: 0.75; letter-spacing: 0; }
+  .explains-list li.is-new { color: var(--ink); }
+  .explains-list li.is-new .numeral { color: var(--gilt, currentColor); opacity: 1; }
   .model-side :global(svg.model) { width: auto; max-width: 100%; max-height: calc(100vh - 120px); margin: 0 auto; }
   .ve { color: var(--ink); max-width: var(--measure-essay); }
   .ve :global(h2) { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.25; margin: var(--space-6) 0 var(--space-3); }

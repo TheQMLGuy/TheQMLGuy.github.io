@@ -12,7 +12,7 @@ export interface AvatarAction {
   line: string;
   /** Portal ink: gilt = the main world, pearl = reasons and personal worlds, night = maps and catalogues. */
   tone: 'gilt' | 'pearl' | 'night';
-  /** One of the three main gates, drawn above the others: the model of reality, the map of possibility and the projection hypothesis. */
+  /** One of the three main gates, drawn above the others: the model of reality, the map of possibility, the projection hypothesis and the ambiguity gate. */
   main?: boolean;
   /** The old picture printed inside a main gate's arch (the same public-domain pictures as the home page's bands). */
   art?: string;
@@ -25,6 +25,7 @@ export const actions: AvatarAction[] = [
   { verb: 'trace', world: 'The Model of Reality', href: '/model/', line: 'My model of reality, version by version. Watch it grow as I study more.', tone: 'gilt', main: true, art: 'images/flammarion-engraving.jpg', focus: '22% 62%' },
   { verb: 'stretch', world: 'The Possibility Space', href: '/possibility/', line: 'My map of what is possible, and what stretches it. Always a subset of reality.', tone: 'gilt', main: true, art: 'images/cantino-planisphere.jpg', focus: '58% 45%' },
   { verb: 'project', world: 'The Projection Hypothesis', href: '/projection/', line: 'Everything is a projection of reality. For a rule, the intention is the reality: is the intention right, and does the rule project it?', tone: 'gilt', main: true, art: 'images/durer-draughtsman-lute.jpg', focus: '50% 50%' },
+  { verb: 'resolve', world: 'The Ambiguity Gate', href: '/ambiguity/', line: 'Where I model ambiguity: how is it done, and what is meant? Settled by the system, a book, or the person asking.', tone: 'gilt', main: true, art: 'images/ambiguity-necker.svg', focus: '50% 50%' },
   { verb: 'read', world: 'Thoughts', href: '/thoughts/', line: 'A model at its youngest. My raw ideas, each branched out by Claude into papers and links.', tone: 'night' },
   { verb: 'argue', world: 'AI Debates', href: '/debates/', reload: true, line: 'One question, several answers, each with its evidence. Watch where every one of them breaks.', tone: 'pearl' },
   { verb: 'ask', world: 'Catalogue', href: '/catalogue/', line: 'The map of what I know, only just begun. It will never be finished, and that is the point.', tone: 'pearl' },

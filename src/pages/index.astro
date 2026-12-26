@@ -7,7 +7,8 @@ import PossibilityMap from '../components/PossibilityMap.astro';
 import { platest } from '../lib/possibility';
 import { url } from '../lib/url';
 import ModelDiagram from '../components/ModelDiagram.astro';
-import { latest, versionSlug, summaryHtml } from '../lib/model';
+import { latest, versions, versionSlug, summaryHtml } from '../lib/model';
+const chrono = [...versions].reverse();
 import { srcsetFor } from '../lib/pictures';
 ---
 <Base title="TheQMLGuy" description="Divyansh Tripathi (TheQMLGuy): what is real, what is possible, what is being projected, and what is ambiguous?">
@@ -44,8 +45,17 @@ import { srcsetFor } from '../lib/pictures';
     </article>
       <div class="home-pmap"><PossibilityMap v={platest} compact /><p class="ui-s home-pmap-cap">My possibility space, version {platest.version}, drawn as a map: click a part, or <a href={url('possibility/')}>turn through every version</a>.</p></div>
     </div>
-    <aside class="home-model" aria-label="My current model of reality">
-      <ModelDiagram model={latest} />
+    <aside class="home-model" aria-label="My model of reality, every version in turn">
+      <div class="mp" data-count={chrono.length}>
+        <div class="mp-stage">
+          {chrono.map((v, i) => (
+            <div class:list={['mp-frame', { 'is-on': i === chrono.length - 1 }]} data-i={i} data-version={v.version} data-title={v.title} data-slug={versionSlug(v)}>
+              <ModelDiagram model={v} bare />
+            </div>
+          ))}
+        </div>
+        <p class="ui-s mp-cap"><span class="mp-v">My model of reality, version {latest.version}: {latest.title}.</span> It grows as I study more, here from the first version to the newest. <a href={url('model/')}>Trace every version</a>.</p>
+      </div>
     </aside>
     </div>
     <!-- A plain HTML page outside the router (it hosts a model worker), so it loads normally. -->
@@ -57,32 +67,80 @@ import { srcsetFor } from '../lib/pictures';
 </Base>
 
 <script>
-  // Keep the two columns the same length: when the left grows (a sentence opens), the model of reality on the right is
-  // drawn taller by spreading its rows apart. Boxes and text keep their size; only the gaps between rows grow.
+  // The model of reality plays through every version, oldest to newest, then starts again. Between two versions a box
+  // that both share glides from its old place to its new one while the old drawing fades; boxes only in the new one fade
+  // in, and boxes only in the old one fade out: the drawing is edited into the next, the way a sentence is edited letter
+  // by letter. The stage is as tall as the left column, so both columns always end together.
+  const player = document.querySelector<HTMLElement>('.mp');
+  const left = document.querySelector<HTMLElement>('.home-left');
+  const stage = player?.querySelector<HTMLElement>('.mp-stage');
+  const frames = [...(player?.querySelectorAll<HTMLElement>('.mp-frame') ?? [])];
+  const cap = player?.querySelector<HTMLElement>('.mp-v');
+  const svgOf = (f: HTMLElement) => f.querySelector<SVGSVGElement>('svg.model')!;
   const fit = () => {
-    const left = document.querySelector<HTMLElement>('.home-left');
-    const aside = document.querySelector<HTMLElement>('.home-model');
-    const svg = aside?.querySelector<SVGSVGElement>('svg.model');
-    if (!left || !aside || !svg) return;
-    const VW = Number(svg.dataset.vw), VH = Number(svg.dataset.vh), maxTop = Number(svg.dataset.maxtop) || 1;
-    let d = 0;
-    if (!window.matchMedia('(max-width: 1100px)').matches) {
-      const scale = svg.clientWidth / VW;
-      const other = aside.getBoundingClientRect().height - svg.getBoundingClientRect().height;
-      const want = left.getBoundingClientRect().height - other;
-      d = Math.max(0, (want / scale - VH) / maxTop);
-    }
-    svg.setAttribute('viewBox', `0 0 ${VW} ${VH + maxTop * d}`);
-    svg.querySelectorAll<SVGGElement>('[data-top]').forEach((g) => g.setAttribute('transform', `translate(0 ${Number(g.dataset.top) * d})`));
-    svg.querySelectorAll<SVGLineElement>('line[data-a]').forEach((l) => {
-      l.setAttribute('y1', String(Number(l.dataset.y1) + Number(l.dataset.a) * d));
-      l.setAttribute('y2', String(Number(l.dataset.y2) + Number(l.dataset.b) * d));
-    });
+    if (!player || !stage || !left) return;
+    if (window.matchMedia('(max-width: 1100px)').matches) { stage.style.height = ''; return; }
+    const other = player.getBoundingClientRect().height - stage.getBoundingClientRect().height;
+    stage.style.height = `${Math.max(320, left.getBoundingClientRect().height - other)}px`;
   };
-  const left = document.querySelector('.home-left');
   if (left) new ResizeObserver(() => requestAnimationFrame(fit)).observe(left);
   window.addEventListener('resize', fit);
   fit();
+
+  const HOLD = 3200, MORPH = 1700;
+  const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+  const nodes = (s: SVGSVGElement) => new Map([...s.querySelectorAll<SVGGElement>('g[data-id]')].map((g) => [g.dataset.id!, g]));
+  const rest = (s: SVGSVGElement) => [...s.querySelectorAll<SVGElement>('.m-edge, .m-edge-label, .m-legend, .m-frame')];
+  const setCap = (f: HTMLElement) => { if (cap) cap.textContent = `My model of reality, version ${f.dataset.version}: ${f.dataset.title}.`; };
+  const show = (i: number) => frames.forEach((f, k) => f.classList.toggle('is-on', k === i));
+  const morph = (a: number, b: number, done: () => void) => {
+    const A = svgOf(frames[a]), B = svgOf(frames[b]);
+    const na = nodes(A), nb = nodes(B);
+    const va = A.viewBox.baseVal, vb = B.viewBox.baseVal;
+    const [aw, ah, bw, bh] = [va.width, va.height, vb.width, vb.height];
+    const pos = (g: SVGGElement) => [Number(g.dataset.x), Number(g.dataset.y)];
+    frames[b].classList.add('is-on', 'is-in');
+    frames[a].classList.add('is-out');
+    setCap(frames[b]);
+    const t0 = performance.now();
+    const step = (now: number) => {
+      const t = Math.min(1, (now - t0) / MORPH), e = ease(t);
+      const w = aw + (bw - aw) * e, h = ah + (bh - ah) * e;
+      A.setAttribute('viewBox', `0 0 ${w} ${h}`); B.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      na.forEach((g, id) => {
+        const m = nb.get(id);
+        if (m) { const [x0, y0] = pos(g), [x1, y1] = pos(m); g.setAttribute('transform', `translate(${(x1 - x0) * e} ${(y1 - y0) * e})`); g.style.opacity = String(1 - e); }
+        else g.style.opacity = String(Math.max(0, 1 - e * 2));
+      });
+      nb.forEach((g, id) => {
+        const m = na.get(id);
+        if (m) { const [x0, y0] = pos(m), [x1, y1] = pos(g); g.setAttribute('transform', `translate(${(x0 - x1) * (1 - e)} ${(y0 - y1) * (1 - e)})`); g.style.opacity = String(e); }
+        else g.style.opacity = String(Math.max(0, (e - 0.35) / 0.65));
+      });
+      rest(A).forEach((el) => (el.style.opacity = String(Math.max(0, 1 - e * 2))));
+      rest(B).forEach((el) => (el.style.opacity = String(Math.max(0, (e - 0.55) / 0.45))));
+      if (t < 1) return requestAnimationFrame(step);
+      [A, B].forEach((s) => {
+        s.querySelectorAll<SVGElement>('g[data-id], .m-edge, .m-edge-label, .m-legend, .m-frame').forEach((el) => { el.removeAttribute('transform'); el.style.opacity = ''; });
+      });
+      A.setAttribute('viewBox', `0 0 ${aw} ${ah}`); B.setAttribute('viewBox', `0 0 ${bw} ${bh}`);
+      frames[a].classList.remove('is-on', 'is-out'); frames[b].classList.remove('is-in');
+      done();
+    };
+    requestAnimationFrame(step);
+  };
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (frames.length > 1 && !still) {
+    let i = 0, timer = 0;
+    show(0); setCap(frames[0]);
+    const next = () => {
+      if (document.hidden) { timer = window.setTimeout(next, HOLD); return; }
+      const j = (i + 1) % frames.length;
+      morph(i, j, () => { i = j; timer = window.setTimeout(next, j === frames.length - 1 ? HOLD * 2 : HOLD); });
+    };
+    timer = window.setTimeout(next, HOLD);
+    document.addEventListener('astro:before-swap', () => clearTimeout(timer), { once: true });
+  }
 </script>
 
 <style>
@@ -166,6 +224,14 @@ import { srcsetFor } from '../lib/pictures';
   .home-body { display: grid; grid-template-columns: minmax(380px, var(--measure-essay)) minmax(560px, 760px); justify-content: space-between; gap: var(--space-7); margin-top: 0; align-items: start; }
   .home-essay { max-width: var(--measure-essay); color: var(--ink); }
   .home-model { min-width: 0; }
+  .mp-stage { position: relative; }
+  .mp-frame { display: none; }
+  .mp-frame.is-on { display: block; }
+  .mp-frame.is-in, .mp-frame.is-out { position: absolute; inset: 0; }
+  .mp-frame.is-out { pointer-events: none; }
+  .mp-stage :global(.model-fig), .mp-stage :global(.model-scroll) { height: 100%; }
+  .mp-stage :global(svg.model) { width: 100%; height: 100%; display: block; }
+  .mp-cap { color: var(--ink-muted); margin: var(--space-2) 0 0; }
   @media (max-width: 1100px) {
     .home-body { grid-template-columns: minmax(0, 1fr); gap: var(--space-7); }
     .home-pmap :global(.pmap) { width: 100%; height: auto; }

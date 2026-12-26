@@ -5,8 +5,8 @@ import { glyph, layout, lines } from '../lib/model-layout';
 import { versionSlug, versions } from '../lib/model';
 import { url } from '../lib/url';
 import type { ModelVersion, ModelNode } from '../lib/model';
-interface Props { model: ModelVersion; caption?: boolean; judgments?: boolean }
-const { model, caption = true, judgments = false } = Astro.props;
+interface Props { model: ModelVersion; caption?: boolean; judgments?: boolean; bare?: boolean }
+const { model, caption = true, judgments = false, bare = false } = Astro.props;
 
 const { box, edges, VW: baseVW, VH } = layout(model);
 const VW = model.legend ? Math.max(baseVW, model.legend.x + model.legend.w + 28) : baseVW;
@@ -39,7 +39,7 @@ const label = `My model of reality, version ${model.version}: ` +
     {model.nodes.map((n) => {
       const b = box(n);
       return (
-        <a class="m-link" href={url(`model/#${versionSlug(born(n.id))}`)} aria-label={`${n.label}: born in version ${born(n.id).version}`}><g class:list={['m-node', `m-${n.kind}`, { 'is-faint': n.faint, 'is-group': n.group }, n.tone ? `tone-${n.tone}` : '']} data-top={n.y}>
+        <a class="m-link" href={url(`model/#${versionSlug(born(n.id))}`)} aria-label={`${n.label}: born in version ${born(n.id).version}`}><g class:list={['m-node', `m-${n.kind}`, { 'is-faint': n.faint, 'is-group': n.group }, n.tone ? `tone-${n.tone}` : '']} data-top={n.y} data-id={n.id} data-x={b.x} data-y={b.y}>
           <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="10" />
           <svg x={b.x + 12} y={(n.group ? b.y + b.h - 128 : b.y) + 12} width="22" height="22" viewBox="0 0 256 256" class="m-glyph" set:html={glyph(n.kind)} />
           <text x={b.x + 42} y={(n.group ? b.y + b.h - 128 : b.y) + 29} class="m-node-label">{n.label}</text>
@@ -68,7 +68,7 @@ const label = `My model of reality, version ${model.version}: ` +
       <text x={e.vertical ? e.mx + 8 : e.mx} y={e.vertical ? e.my + 4 : e.my - 10} data-top={(topOf(e.from) + topOf(e.to)) / 2} text-anchor={e.vertical ? 'start' : 'middle'} class="m-edge-label">{e.label}</text>
     ))}
   </svg></div>
-  {model.evidence && (
+  {!bare && model.evidence && (
     <div class="m-evidence">
       <p class="m-rule">{model.evidence.rule}</p>
       {judgments ? (
@@ -85,7 +85,7 @@ const label = `My model of reality, version ${model.version}: ` +
       )}
     </div>
   )}
-  {caption && <figcaption class="ui-s">My current model of reality, version {model.version}. It grows as I study more. <a href={url(`model/#${versionSlug(model)}`)}>Read the essay on it</a>, or <a href={url('model/')}>trace every version</a>.</figcaption>}
+  {!bare && caption && <figcaption class="ui-s">My current model of reality, version {model.version}. It grows as I study more. <a href={url(`model/#${versionSlug(model)}`)}>Read the essay on it</a>, or <a href={url('model/')}>trace every version</a>.</figcaption>}
 </figure>
 
 <style>

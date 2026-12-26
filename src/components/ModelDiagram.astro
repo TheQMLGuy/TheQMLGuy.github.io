@@ -8,7 +8,8 @@ import type { ModelVersion, ModelNode } from '../lib/model';
 interface Props { model: ModelVersion; caption?: boolean; judgments?: boolean }
 const { model, caption = true, judgments = false } = Astro.props;
 
-const { box, edges, VW, VH } = layout(model);
+const { box, edges, VW: baseVW, VH } = layout(model);
+const VW = model.legend ? Math.max(baseVW, model.legend.x + model.legend.w + 28) : baseVW;
 // Each part links to the version where it was born: the oldest version that has it.
 const topOf = (id: string) => model.nodes.find((n) => n.id === id)?.y ?? 0;
 const maxTop = Math.max(...model.nodes.map((n) => n.y));
@@ -38,7 +39,7 @@ const label = `My model of reality, version ${model.version}: ` +
     {model.nodes.map((n) => {
       const b = box(n);
       return (
-        <a class="m-link" href={url(`model/#${versionSlug(born(n.id))}`)} aria-label={`${n.label}: born in version ${born(n.id).version}`}><g class:list={['m-node', `m-${n.kind}`, { 'is-faint': n.faint, 'is-group': n.group }, n.tone ? `tone-${n.tone}` : '']} data-top={n.y}>
+        <a class="m-link" href={url(`model/#${versionSlug(born(n.id))}`)} aria-label={`${n.label}: born in version ${born(n.id).version}`}><g class:list={['m-node', `m-${n.kind}`, { 'is-faint': n.faint, 'is-group': n.group }, n.tone ? `tone-${n.tone}` : (model.legend ? 'tone-none' : '')]} data-top={n.y}>
           <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="10" />
           <svg x={b.x + 12} y={(n.group ? b.y + b.h - 128 : b.y) + 12} width="22" height="22" viewBox="0 0 256 256" class="m-glyph" set:html={glyph(n.kind)} />
           <text x={b.x + 42} y={(n.group ? b.y + b.h - 128 : b.y) + 29} class="m-node-label">{n.label}</text>
@@ -48,12 +49,12 @@ const label = `My model of reality, version ${model.version}: ` +
     })}
     {model.legend && (
       <g class="m-legend">
-        <rect x={model.legend.x} y={model.legend.y} width={model.legend.w} height={56 + model.legend.items.length * 24} rx="10" />
+        <rect x={model.legend.x} y={model.legend.y} width={model.legend.w} height={56 + Math.ceil(model.legend.items.length / (model.legend.cols ?? 1)) * 24} rx="10" />
         <text x={model.legend.x + 14} y={model.legend.y + 29} class="m-node-label">Colour key</text>
         {model.legend.items.map((it, i) => (
           <g class={`m-node tone-${it.tone}`}>
-            <rect x={model.legend.x + 14} y={model.legend.y + 44 + i * 24} width="26" height="14" rx="4" />
-            <text x={model.legend.x + 50} y={model.legend.y + 56 + i * 24} class="m-node-example">{it.label}</text>
+            <rect x={model.legend.x + 14 + Math.floor(i / Math.ceil(model.legend.items.length / (model.legend.cols ?? 1))) * (model.legend.w / (model.legend.cols ?? 1))} y={model.legend.y + 44 + (i % Math.ceil(model.legend.items.length / (model.legend.cols ?? 1))) * 24} width="26" height="14" rx="4" />
+            <text x={model.legend.x + 50 + Math.floor(i / Math.ceil(model.legend.items.length / (model.legend.cols ?? 1))) * (model.legend.w / (model.legend.cols ?? 1))} y={model.legend.y + 56 + (i % Math.ceil(model.legend.items.length / (model.legend.cols ?? 1))) * 24} class="m-node-example">{it.label}</text>
           </g>
         ))}
       </g>
@@ -104,6 +105,16 @@ const label = `My model of reality, version ${model.version}: ` +
   .m-node.tone-action > rect { stroke: #e5484d; }
   .m-node.tone-procedure > rect { stroke: #46c37b; }
   .m-node.tone-query > rect { stroke: #a875ff; }
+  .m-node.tone-event > rect { stroke: #2ad4d4; }
+  .m-node.tone-property > rect { stroke: #ffe14d; }
+  .m-node.tone-structure > rect { stroke: #b07a45; }
+  .m-node.tone-none > rect { stroke: #8a8f98; }
+  .m-node.tone-attention > rect { stroke: #ff6ec7; }
+  .m-node.tone-operation > rect { stroke: #f2f2f2; }
+  .m-node.tone-tick > rect { stroke: #b5e655; }
+  .m-node.tone-policy > rect { stroke: #9aa3ad; }
+  .m-node.tone-guard > rect { stroke: #e040fb; }
+  .m-node.tone-relationship > rect { stroke: #8ef0c8; }
   .m-node[class*='tone-'] .m-glyph { color: currentColor; }
   .tone-text-qint { fill: #a875ff !important; }
   .tone-text-qext { fill: #ff6ec7 !important; }

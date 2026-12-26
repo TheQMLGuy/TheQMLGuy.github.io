@@ -6,7 +6,7 @@
       "analogy": "A family photo. Each person is in it on their own, but the picture you remember is who stands next to whom, and who has an arm round whom. Those links are not inside any one person; they are between them. Draw them as lines, and you can ask how well the whole family holds together, and which single line, if cut, would split it in two.",
       "date": "2026-12-26",
       "title": "Relationship, on its own",
-      "summary": "Version 0.12 brings relationship back as a part of its own. Version 0.1 had relationships between entities; version 0.2 folded them into the system, and since then nothing in the drawing could show one. Now a relationship is drawn the way a procedure is: two entities, an arrow between them, and a name for the link, here Mum, the boy, and parent of. This is how [Charles Sanders Peirce](https://en.wikipedia.org/wiki/Logic_of_relatives) wrote relations in 1870, and how [Peter Chen](https://en.wikipedia.org/wiki/Entity%E2%80%93relationship_model) drew them in 1976, as a named link between two entity sets. Once relationships are drawn, they make a graph, and a graph can be read by its spectrum, as in [spectral graph theory](https://en.wikipedia.org/wiki/Spectral_graph_theory). Mum, the boy and the food in a line give the Laplacian eigenvalues 0, 1 and 3. The second smallest, 1, is the [algebraic connectivity](https://en.wikipedia.org/wiki/Algebraic_connectivity) that Miroslav Fiedler named in 1973: it is above 0 only while the graph holds together, and cutting one link drops it to 0. Spectral analysis is a lens: a way of looking at relationships that shows what the plain drawing hides. The drawing now gives each kind of thing a colour, as Jacques Bertin used hue for categories in [Semiology of Graphics](https://en.wikipedia.org/wiki/Visual_variable) (1967): entities blue, states orange, actions red, procedures green, and every query purple, so the directive's two steps show which is which. From this version on, each version also has an Application section that tries the model on several scenarios, including where it struggles. Everything from version 0.11 stays.",
+      "summary": "Version 0.12 brings relationship back as a part of its own. Version 0.1 had relationships between entities; version 0.2 folded them into the system, and since then nothing in the drawing could show one. Now a relationship is drawn the way a procedure is: two entities, an arrow between them, and a name for the link, here Mum, the boy, and parent of. This is how [Charles Sanders Peirce](https://en.wikipedia.org/wiki/Logic_of_relatives) wrote relations in 1870, and how [Peter Chen](https://en.wikipedia.org/wiki/Entity%E2%80%93relationship_model) drew them in 1976, as a named link between two entity sets. Once relationships are drawn, they make a graph, and a graph can be read by its spectrum, as in [spectral graph theory](https://en.wikipedia.org/wiki/Spectral_graph_theory). Mum, the boy and the food in a line give the Laplacian eigenvalues 0, 1 and 3. The second smallest, 1, is the [algebraic connectivity](https://en.wikipedia.org/wiki/Algebraic_connectivity) that Miroslav Fiedler named in 1973: it is above 0 only while the graph holds together, and cutting one link drops it to 0. Spectral analysis is a lens: a way of looking at relationships that shows what the plain drawing hides. The drawing now gives each kind of thing a colour, as Jacques Bertin used hue for categories in [Semiology of Graphics](https://en.wikipedia.org/wiki/Visual_variable) (1967): the event teal, entities blue, properties yellow, data structures brown, states orange, actions red, procedures green, and every query purple, so the directive's two steps show which is which. From this version on, each version also has an Application section that tries the model on several scenarios, including where it struggles. Everything from version 0.11 stays.",
       "nodes": [
         {
           "id": "event",
@@ -19,7 +19,8 @@
           "x": 28,
           "y": 28,
           "w": 180,
-          "h": 88
+          "h": 88,
+          "tone": "event"
         },
         {
           "id": "query",
@@ -31,7 +32,7 @@
           "x": 268,
           "y": 28,
           "w": 590,
-          "h": 374,
+          "h": 372,
           "tone": "query"
         },
         {
@@ -43,8 +44,8 @@
           ],
           "x": 280,
           "y": 100,
-          "w": 280,
-          "h": 154,
+          "w": 190,
+          "h": 144,
           "tone": "query"
         },
         {
@@ -55,8 +56,8 @@
             "pang: what to eat?"
           ],
           "x": 292,
-          "y": 172,
-          "w": 256,
+          "y": 160,
+          "w": 166,
           "h": 72,
           "tone": "query"
         },
@@ -67,10 +68,23 @@
           "example": [
             "It reaches him from outside:"
           ],
-          "x": 570,
+          "x": 480,
           "y": 100,
-          "w": 276,
-          "h": 154,
+          "w": 366,
+          "h": 144,
+          "tone": "query"
+        },
+        {
+          "id": "addressed",
+          "kind": "query",
+          "label": "Addressed",
+          "example": [
+            "Mum's call, for him"
+          ],
+          "x": 492,
+          "y": 160,
+          "w": 166,
+          "h": 72,
           "tone": "query"
         },
         {
@@ -80,9 +94,9 @@
           "example": [
             "the new smell"
           ],
-          "x": 582,
-          "y": 172,
-          "w": 252,
+          "x": 668,
+          "y": 160,
+          "w": 166,
           "h": 72,
           "tone": "query"
         },
@@ -94,15 +108,15 @@
             "Two steps, one per tick:"
           ],
           "x": 280,
-          "y": 266,
+          "y": 256,
           "w": 566,
-          "h": 124,
+          "h": 132,
           "tone": "procedure"
         },
         {
           "id": "dtick1",
           "kind": "query",
-          "label": "Tick 1: external",
+          "label": "Tick 1: addressed",
           "example": [
             "Mum calls: come and eat."
           ],
@@ -115,7 +129,7 @@
         {
           "id": "dtick2",
           "kind": "query",
-          "label": "Tick 2: internal",
+          "label": "Tick 2: familiarity",
           "example": [
             "He asks: where's the food?"
           ],
@@ -136,7 +150,8 @@
           "x": 318,
           "y": 442,
           "w": 440,
-          "h": 96
+          "h": 96,
+          "tone": "attention"
         },
         {
           "id": "entity",
@@ -171,7 +186,8 @@
             "and a boredom."
           ],
           "x": 318,
-          "y": 1002
+          "y": 1002,
+          "tone": "property"
         },
         {
           "id": "coupled",
@@ -199,7 +215,8 @@
           "x": 588,
           "y": 822,
           "w": 500,
-          "h": 154
+          "h": 154,
+          "tone": "operation"
         },
         {
           "id": "action",
@@ -249,7 +266,8 @@
             "hunger −4: (−4, 0)."
           ],
           "x": 28,
-          "y": 1276
+          "y": 1276,
+          "tone": "tick"
         },
         {
           "id": "space",
@@ -260,7 +278,8 @@
             "one axis per freedom."
           ],
           "x": 28,
-          "y": 1420
+          "y": 1420,
+          "tone": "tick"
         },
         {
           "id": "dof",
@@ -273,7 +292,8 @@
           "x": 838,
           "y": 442,
           "w": 260,
-          "h": 96
+          "h": 96,
+          "tone": "attention"
         },
         {
           "id": "structure",
@@ -286,7 +306,8 @@
           "x": 838,
           "y": 594,
           "w": 260,
-          "h": 96
+          "h": 96,
+          "tone": "structure"
         },
         {
           "id": "environment",
@@ -297,7 +318,7 @@
             "it is what the boy leaves out."
           ],
           "x": 888,
-          "y": 322,
+          "y": 350,
           "w": 260,
           "tone": "entity"
         },
@@ -312,7 +333,8 @@
           "x": 848,
           "y": 1002,
           "w": 240,
-          "h": 106
+          "h": 106,
+          "tone": "policy"
         },
         {
           "id": "t1h",
@@ -377,7 +399,8 @@
           ],
           "x": 848,
           "y": 1132,
-          "w": 240
+          "w": 240,
+          "tone": "guard"
         },
         {
           "id": "procedure",
@@ -403,7 +426,8 @@
           "x": 28,
           "y": 1564,
           "w": 520,
-          "h": 240
+          "h": 240,
+          "tone": "relationship"
         },
         {
           "id": "rmum",
@@ -441,7 +465,8 @@
           "x": 40,
           "y": 1720,
           "w": 496,
-          "h": 72
+          "h": 72,
+          "tone": "relationship"
         }
       ],
       "edges": [
@@ -520,7 +545,8 @@
         {
           "from": "attention",
           "to": "environment",
-          "label": "leaves out"
+          "label": "leaves out",
+          "labelAt": 0.6
         },
         {
           "from": "policy",
@@ -692,13 +718,26 @@
         ]
       },
       "legend": {
-        "x": 888,
+        "x": 880,
         "y": 28,
-        "w": 260,
+        "w": 530,
+        "cols": 2,
         "items": [
+          {
+            "tone": "event",
+            "label": "event"
+          },
           {
             "tone": "entity",
             "label": "entity"
+          },
+          {
+            "tone": "property",
+            "label": "property"
+          },
+          {
+            "tone": "structure",
+            "label": "data structure"
           },
           {
             "tone": "state",
@@ -709,12 +748,36 @@
             "label": "action"
           },
           {
+            "tone": "operation",
+            "label": "operation"
+          },
+          {
             "tone": "procedure",
             "label": "procedure"
           },
           {
             "tone": "query",
             "label": "query"
+          },
+          {
+            "tone": "attention",
+            "label": "attention, degrees of freedom"
+          },
+          {
+            "tone": "tick",
+            "label": "tick, tick space"
+          },
+          {
+            "tone": "policy",
+            "label": "policy"
+          },
+          {
+            "tone": "guard",
+            "label": "guard"
+          },
+          {
+            "tone": "relationship",
+            "label": "relationship, its lens"
           }
         ]
       }

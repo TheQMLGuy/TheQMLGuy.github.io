@@ -5,7 +5,7 @@ export interface ModelNode { id: string; kind: string; label: string; example: s
 export interface ModelEdge { from: string; to: string; label?: string; kind?: string; faint?: boolean; group?: boolean }
 export interface ModelNote { x: number; y: number; lines: string[] }
 export interface ModelVersion {
-  legend?: { x: number; y: number; w: number; items: { tone: string; label: string }[] };
+  legend?: { x: number; y: number; w: number; cols?: number; items: { tone: string; label: string }[] };
   /** The everyday analogy readers see first; the summary is its formal version. */
   analogy?: string;
   version: string; date: string; title: string; summary: string;

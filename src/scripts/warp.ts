@@ -463,7 +463,8 @@ export function warp(el: HTMLElement, go: () => void) {
         return;
       }
       const f = srf.three ? srf.three.focus() : { x: ox, y: oy };
-      burn(root, f.x, f.y, vw, vh, c, false, end);
+      // no door beside the title (a phone, or a page without one): the page opens out of the scene itself
+      if (f.w) reflect(root, f.x, f.y, f.w, f.h, f.shape ?? 'arch', vw, vh, c, end); else burn(root, f.x, f.y, vw, vh, c, false, end);
     };
     // The router swaps the page's attributes too, so the mark that says "a journey is showing this page" is set again.
     const keep = () => { document.documentElement.dataset.warping = ''; document.body.append(root); requestAnimationFrame(open); };
@@ -550,6 +551,42 @@ function burn(root: HTMLElement, x: number, y: number, vw: number, vh: number, c
     svg.style.opacity = String(closing ? Math.min(1, (1 - u) * 3) : Math.min(1, (1 - u) * 2.5));
     if (u < 1) requestAnimationFrame(step);
     else { svg.remove(); if (closing) root.style.clipPath = ''; done(); }
+  };
+  requestAnimationFrame(step);
+}
+
+/** An arch: straight legs below a round top whose circle is centred on (x, y). */
+function archD(x: number, y: number, w: number) {
+  const legs = w * 1.46;
+  return `M${(x - w).toFixed(1)} ${(y + legs).toFixed(1)}L${(x - w).toFixed(1)} ${y.toFixed(1)}A${w.toFixed(1)} ${w.toFixed(1)} 0 0 1 ${(x + w).toFixed(1)} ${y.toFixed(1)}L${(x + w).toFixed(1)} ${(y + legs).toFixed(1)}Z`;
+}
+
+/** A card or a screen: a rectangle centred on (x, y), w and h being half its width and height. */
+function rectD(x: number, y: number, w: number, h: number) {
+  return `M${(x - w).toFixed(1)} ${(y - h).toFixed(1)}H${(x + w).toFixed(1)}V${(y + h).toFixed(1)}H${(x - w).toFixed(1)}Z`;
+}
+
+/**
+ * For the mirrors, cards and screens: one surface in the scene becomes the page. The arch of the reflection you are falling
+ * into grows, with its gilt rim catching the light, until the page inside it fills the screen.
+ */
+function reflect(root: HTMLElement, x: number, y: number, w0: number, h0: number | undefined, shape: 'arch' | 'rect', vw: number, vh: number, c: Colors, done: () => void) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', 'warp-edge'); svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
+  svg.innerHTML = `<path class="warp-edge-fire" fill="none" stroke="${c.gilt}" stroke-width="5" stroke-linejoin="round"/>`;
+  const rim = svg.querySelector('path')!;
+  document.body.append(svg);
+  const far = Math.max(vw, vh) * 2.2, start = performance.now(), D = 760;
+  const step = (now: number) => {
+    const u = Math.min((now - start) / D, 1), e = u * u * u;   // slow at first, then all at once, like a fall
+    const w = Math.max(2, w0 + (far - w0) * e), cy = y + (vh * 0.4) * e;
+    const px = x + (vw / 2 - x) * e;
+    const d = shape === 'rect' ? rectD(px, y + (vh / 2 - y) * e, w, (h0 ?? w * 0.62) * (w / Math.max(w0, 1))) : archD(px, cy, w);
+    root.style.clipPath = `path(evenodd, 'M0 0H${vw}V${vh}H0Z${d}')`;
+    rim.setAttribute('d', d); rim.setAttribute('stroke-width', String(5 + 18 * e));
+    svg.style.opacity = String(Math.min(1, (1 - u) * 2));
+    if (u < 1) requestAnimationFrame(step); else { svg.remove(); done(); }
   };
   requestAnimationFrame(step);
 }

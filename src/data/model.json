@@ -4341,10 +4341,10 @@
     },
     {
       "version": "0.13",
-      "analogy": "A ruler and a reader. The question you ask decides the finest mark you care about, millimetres or metres; then your attention decides which marks you actually count.",
+      "analogy": "A ruler and a reader. Handed a job, you decide the finest mark that matters, millimetres or metres; then you count the marks you need.",
       "date": "2026-12-26",
-      "title": "Query sets the smallest tick, attention picks the tick",
-      "summary": "Version 0.12 brings relationship back as a part of its own. Version 0.1 had relationships between entities; version 0.2 folded them into the system, and since then nothing in the drawing could show one. Now a relationship is drawn the way a procedure is: two entities, an arrow between them, and a name for the link, here Mum, the boy, and parent of. This is how [Charles Sanders Peirce](https://en.wikipedia.org/wiki/Logic_of_relatives) wrote relations in 1870, and how [Peter Chen](https://en.wikipedia.org/wiki/Entity%E2%80%93relationship_model) drew them in 1976, as a named link between two entity sets. Once relationships are drawn, they make a graph, and a graph can be read by its spectrum, as in [spectral graph theory](https://en.wikipedia.org/wiki/Spectral_graph_theory). Mum, the boy and the food in a line give the Laplacian eigenvalues 0, 1 and 3. The second smallest, 1, is the [algebraic connectivity](https://en.wikipedia.org/wiki/Algebraic_connectivity) that Miroslav Fiedler named in 1973: it is above 0 only while the graph holds together, and cutting one link drops it to 0. Spectral analysis is a lens: a way of looking at relationships that shows what the plain drawing hides. The drawing now gives each kind of thing a colour, as Jacques Bertin used hue for categories in [Semiology of Graphics](https://en.wikipedia.org/wiki/Visual_variable) (1967): the event teal, entities blue, properties yellow, data structures brown, states orange, actions red, procedures green, and every query purple, so the directive's two steps show which is which. From this version on, each version also has an Application section that tries the model on several scenarios, including where it struggles. Everything from version 0.11 stays. In this version the query sets the smallest tick that matters, and attention picks the tick from there: query, then attention, then tick.",
+      "title": "Attention picks the tick, down to the smallest that matters",
+      "summary": "Version 0.12 brings relationship back as a part of its own. Version 0.1 had relationships between entities; version 0.2 folded them into the system, and since then nothing in the drawing could show one. Now a relationship is drawn the way a procedure is: two entities, an arrow between them, and a name for the link, here Mum, the boy, and parent of. This is how [Charles Sanders Peirce](https://en.wikipedia.org/wiki/Logic_of_relatives) wrote relations in 1870, and how [Peter Chen](https://en.wikipedia.org/wiki/Entity%E2%80%93relationship_model) drew them in 1976, as a named link between two entity sets. Once relationships are drawn, they make a graph, and a graph can be read by its spectrum, as in [spectral graph theory](https://en.wikipedia.org/wiki/Spectral_graph_theory). Mum, the boy and the food in a line give the Laplacian eigenvalues 0, 1 and 3. The second smallest, 1, is the [algebraic connectivity](https://en.wikipedia.org/wiki/Algebraic_connectivity) that Miroslav Fiedler named in 1973: it is above 0 only while the graph holds together, and cutting one link drops it to 0. Spectral analysis is a lens: a way of looking at relationships that shows what the plain drawing hides. The drawing now gives each kind of thing a colour, as Jacques Bertin used hue for categories in [Semiology of Graphics](https://en.wikipedia.org/wiki/Visual_variable) (1967): the event teal, entities blue, properties yellow, data structures brown, states orange, actions red, procedures green, and every query purple, so the directive's two steps show which is which. From this version on, each version also has an Application section that tries the model on several scenarios, including where it struggles. Everything from version 0.11 stays. In this version the tick hangs on attention: given a query, attention decides how much should matter, down to the smallest tick, and picks the tick it counts.",
       "nodes": [
         {
           "id": "event",
@@ -4370,7 +4370,7 @@
           "x": 268,
           "y": 28,
           "w": 590,
-          "h": 456,
+          "h": 372,
           "tone": "query"
         },
         {
@@ -4478,18 +4478,6 @@
           "tone": "query"
         },
         {
-          "id": "smallest",
-          "kind": "tick",
-          "label": "Smallest tick",
-          "example": [
-            "The question sets the finest step that matters: one bite."
-          ],
-          "x": 280,
-          "y": 400,
-          "w": 566,
-          "h": 72
-        },
-        {
           "id": "attention",
           "kind": "attention",
           "label": "Attention",
@@ -4499,7 +4487,7 @@
             "Zoom out: the boy is hungry. Zoom in: his stomach is empty."
           ],
           "x": 318,
-          "y": 526,
+          "y": 442,
           "w": 440,
           "h": 112
         },
@@ -4512,7 +4500,7 @@
             "seen as one."
           ],
           "x": 318,
-          "y": 678,
+          "y": 594,
           "tone": "entity"
         },
         {
@@ -4524,7 +4512,7 @@
             "parts held together."
           ],
           "x": 578,
-          "y": 678,
+          "y": 594,
           "tone": "entity"
         },
         {
@@ -4536,7 +4524,7 @@
             "and a boredom."
           ],
           "x": 318,
-          "y": 1090,
+          "y": 1006,
           "tone": "property"
         },
         {
@@ -4550,7 +4538,7 @@
             "the fridge stops pulling. A ball cannot."
           ],
           "x": 568,
-          "y": 886,
+          "y": 802,
           "w": 790,
           "h": 470,
           "group": true
@@ -4564,7 +4552,7 @@
             "each wired to the others."
           ],
           "x": 588,
-          "y": 906,
+          "y": 822,
           "w": 230,
           "h": 96,
           "tone": "structure"
@@ -4577,7 +4565,7 @@
             "A map from action to effect: eat ↦ (−4, 0), play ↦ (+2, −4)."
           ],
           "x": 848,
-          "y": 906,
+          "y": 822,
           "w": 490,
           "h": 154
         },
@@ -4589,7 +4577,7 @@
             "the set: eat, play"
           ],
           "x": 860,
-          "y": 976,
+          "y": 892,
           "w": 225,
           "h": 72,
           "tone": "action"
@@ -4602,7 +4590,7 @@
             "(−4, 0), (+2, −4)"
           ],
           "x": 1101,
-          "y": 976,
+          "y": 892,
           "w": 225,
           "h": 72,
           "tone": "state"
@@ -4616,7 +4604,7 @@
             "boredom 5."
           ],
           "x": 848,
-          "y": 1090,
+          "y": 1006,
           "w": 200,
           "tone": "state"
         },
@@ -4629,7 +4617,7 @@
             "by attention: hunger −4: (−4, 0)."
           ],
           "x": 28,
-          "y": 1440,
+          "y": 1356,
           "w": 250
         },
         {
@@ -4641,7 +4629,7 @@
             "one axis per freedom."
           ],
           "x": 28,
-          "y": 1584
+          "y": 1500
         },
         {
           "id": "dof",
@@ -4652,7 +4640,7 @@
             "As a body: far more numbers."
           ],
           "x": 838,
-          "y": 526,
+          "y": 442,
           "w": 260,
           "h": 96
         },
@@ -4665,7 +4653,7 @@
             "it is what the boy leaves out."
           ],
           "x": 1128,
-          "y": 340,
+          "y": 270,
           "w": 260,
           "tone": "entity"
         },
@@ -4678,7 +4666,7 @@
             "higher, so eating goes first."
           ],
           "x": 1108,
-          "y": 1090,
+          "y": 1006,
           "w": 230,
           "h": 106
         },
@@ -4691,7 +4679,7 @@
             "hunger 6 → 2"
           ],
           "x": 588,
-          "y": 1440,
+          "y": 1356,
           "w": 200,
           "tone": "state"
         },
@@ -4704,7 +4692,7 @@
             "at 5"
           ],
           "x": 588,
-          "y": 1584,
+          "y": 1500,
           "faint": true,
           "w": 200,
           "tone": "state"
@@ -4718,7 +4706,7 @@
             "hunger 2 → 4"
           ],
           "x": 848,
-          "y": 1440,
+          "y": 1356,
           "w": 200,
           "tone": "state"
         },
@@ -4731,7 +4719,7 @@
             "and round it goes"
           ],
           "x": 848,
-          "y": 1584,
+          "y": 1500,
           "w": 200,
           "tone": "state"
         },
@@ -4744,7 +4732,7 @@
             "Play: boredom 4 or more? Yes."
           ],
           "x": 1108,
-          "y": 1220,
+          "y": 1136,
           "w": 230
         },
         {
@@ -4756,7 +4744,7 @@
             "is a procedure, a sequence of actions."
           ],
           "x": 588,
-          "y": 1728,
+          "y": 1644,
           "w": 460,
           "h": 88,
           "tone": "procedure"
@@ -4769,7 +4757,7 @@
             "Two entities, an arrow, and a name for the link:"
           ],
           "x": 28,
-          "y": 1728,
+          "y": 1644,
           "w": 520,
           "h": 240,
           "tone": "relationship"
@@ -4782,7 +4770,7 @@
             "calls him to eat"
           ],
           "x": 40,
-          "y": 1800,
+          "y": 1716,
           "w": 160,
           "h": 72,
           "tone": "entity"
@@ -4795,7 +4783,7 @@
             "hungry at 4 pm"
           ],
           "x": 376,
-          "y": 1800,
+          "y": 1716,
           "w": 160,
           "h": 72,
           "tone": "entity"
@@ -4808,10 +4796,23 @@
             "Mum, boy, food in a line: 0, 1, 3. Cut a link: the 1 falls to 0."
           ],
           "x": 40,
-          "y": 1884,
+          "y": 1800,
           "w": 496,
           "h": 72,
           "tone": "relationship"
+        },
+        {
+          "id": "smallest",
+          "kind": "tick",
+          "label": "Smallest tick",
+          "example": [
+            "Given the query, he decides how",
+            "much should matter: one bite."
+          ],
+          "x": 838,
+          "y": 590,
+          "w": 300,
+          "h": 88
         }
       ],
       "edges": [
@@ -4934,6 +4935,12 @@
           "to": "dtick2",
           "label": "next tick",
           "over": true
+        },
+        {
+          "from": "attention",
+          "to": "smallest",
+          "label": "decides",
+          "labelAt": 0.6
         }
       ],
       "notes": [

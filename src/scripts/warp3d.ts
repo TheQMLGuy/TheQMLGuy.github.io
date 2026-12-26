@@ -53,12 +53,14 @@ const FLAMMARION = 'images/flammarion-engraving.jpg';
 const CANTINO = 'images/cantino-planisphere.jpg';
 
 /** Start loading the pictures now, so they are ready by the time a gate is clicked. */
+// A phone gets the 960-pixel copies (tools/shrink-images.mjs): sharp enough for a journey that is moving, and a fraction to decode.
+const sized = (path: string) => (window.innerWidth < 700 ? path.replace(/\.jpg$/, '-960.jpg') : path);
 export function warm() { picture(FLAMMARION); picture(CANTINO); }
 
 function picture(path: string): THREE.Texture | null {
   if (path in pictures) return pictures[path];
   pictures[path] = null;
-  new THREE.TextureLoader().load(base + path, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; pictures[path] = t; }, undefined, () => {});
+  new THREE.TextureLoader().load(base + sized(path), (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; pictures[path] = t; }, undefined, () => {});
   return null;
 }
 
@@ -109,7 +111,7 @@ const firmament: Build = (s) => {
   const ia = iw / ih;
   if (ia > aspect) { img.repeat.set(aspect / ia, 1); img.offset.set((1 - aspect / ia) / 2, 0); }
   else { img.repeat.set(1, ia / aspect); img.offset.set(0, (1 - ia / aspect) / 2); }
-  const geo = new THREE.PlaneGeometry(W, H, 180, 180);
+  const geo = new THREE.PlaneGeometry(W, H, 140, 140);
   const uniforms = { uHole: { value: 0 }, uEdge: { value: new THREE.Color(s.c.gilt) } };
   const paper = new THREE.MeshStandardMaterial({ map: img, bumpMap: img, bumpScale: 2.2, roughness: 0.9, metalness: 0, side: THREE.DoubleSide, envMapIntensity: 0.15, color: '#d9cdb6' });
   paper.onBeforeCompile = (sh) => {
@@ -127,15 +129,15 @@ const firmament: Build = (s) => {
       .replace('#include <common>', '#include <common>\nvarying vec2 vTearUv;\n' + shared)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
         vTearUv = uv;
-        float e = tear(uv);
+        float e = uHole > 0.001 ? tear(uv) : 1.0;
         float lift = smoothstep(0.35, 0.0, e) * step(0.0, e) * min(uHole * 3.0, 1.0);
         transformed.z += lift * lift * 2.2;
         transformed.xy += normalize(transformed.xy + 0.0001) * lift * lift * 0.45;`);
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', '#include <common>\nvarying vec2 vTearUv;\n' + shared)
       .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
-        float edge = tear(vTearUv);
-        if (uHole > 0.001 && edge < 0.0) discard;`)
+        float edge = uHole > 0.001 ? tear(vTearUv) : 1.0;   // no noise to work out until the sky starts to tear
+        if (edge < 0.0) discard;`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         float burn = smoothstep(0.018, 0.0, edge) * step(0.001, uHole);
         float scorch = smoothstep(0.09, 0.012, edge) * step(0.001, uHole);
@@ -199,13 +201,15 @@ const mirrors: Build = (s) => {
   s.scene.fog = new THREE.FogExp2(s.c.ground, 0.06);
   (s.scene as THREE.Scene & { environmentIntensity: number }).environmentIntensity = 0.3;
   const D = 2.6;            // the gap between the mirrors: each reflection sits one gap further on
-  const N = s.phone ? 14 : 22;
+  const N = s.phone ? 14 : 18;
+  // Past about 45 units the fog has swallowed every reflection, so nothing beyond is drawn at all.
+  s.camera.far = 45; s.camera.updateProjectionMatrix();
   const BEND = 0.045;       // the mirrors are a hair off parallel, so the corridor curves
   const frameShape = archShape(1.25, 1.55);
   const inner = new THREE.Path();
   inner.moveTo(-1.06, -1.55); inner.lineTo(1.06, -1.55); inner.lineTo(1.06, 0); inner.absarc(0, 0, 1.06, 0, Math.PI, false); inner.lineTo(-1.06, -1.55);
   frameShape.holes.push(inner);
-  const frameGeo = new THREE.ExtrudeGeometry(frameShape, { depth: 0.16, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 4, curveSegments: 48 });
+  const frameGeo = new THREE.ExtrudeGeometry(frameShape, { depth: 0.16, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 3, curveSegments: 32 });
   frameGeo.translate(0, 0.35, -0.08);
   const beadGeo = new THREE.TorusGeometry(1.15, 0.025, 10, 120, Math.PI); beadGeo.translate(0, 0.35, 0.12);
   const glassGeo = new THREE.ShapeGeometry(archShape(1.06, 1.55), 48); glassGeo.translate(0, 0.35, 0);
@@ -220,7 +224,7 @@ const mirrors: Build = (s) => {
   for (let i = 0; i < N; i++) {
     const keep = Math.pow(0.84, i), tint = Math.min(1, i * 0.07);
     const frameMat = new THREE.MeshStandardMaterial({ color: gold.clone().lerp(green, tint).multiplyScalar(keep), metalness: 1, roughness: 0.25 + 0.02 * i, envMapIntensity: 0.55 * keep });
-    const glassMat = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#9fb8aa').lerp(green, tint), metalness: 0.6, roughness: 0.12, transparent: true, opacity: 0.05 + 0.012 * Math.min(i, 6), depthWrite: false, envMapIntensity: 0.18 * keep });
+    const glassMat = new THREE.MeshStandardMaterial({ color: new THREE.Color('#9fb8aa').lerp(green, tint), metalness: 0.6, roughness: 0.12, transparent: true, opacity: 0.05 + 0.012 * Math.min(i, 6), depthWrite: false, envMapIntensity: 0.18 * keep });
     const cell = new THREE.Group();
     if (i > 0) { cell.position.z = -D; cell.rotation.y = BEND; }
     if (i % 2 === 1) cell.scale.x = -1;   // a reflection swaps left and right
@@ -234,7 +238,7 @@ const mirrors: Build = (s) => {
     candle.add(stick, flame); candle.position.set(0.62, 0, D * 0.5);
     if (i < 2) { const l = new THREE.PointLight('#ffcf80', 3.2, 7, 2); l.position.y = -0.55; candle.add(l); }
     cell.add(candle);
-    cell.userData.flame = flame;
+    cell.userData.flame = flame; cell.userData.glass = glass; cell.userData.parts = [frame, bead, candle];
     parent.add(cell); cells.push(cell); parent = cell;
   }
   s.scene.add(new THREE.AmbientLight('#ffffff', 0.08));
@@ -251,6 +255,11 @@ const mirrors: Build = (s) => {
       // where the camera is along the corridor: a slow lean at first, then reflection after reflection
       const p = 0.55 * ease(k / 0.35) + 7.2 * Math.pow(ease((k - 0.25) / 0.75), 1.6);
       const i = Math.min(Math.floor(p), N - 3), f = p - i;
+      // Only what can be seen is drawn: the faint glass of the next few reflections, and the frames until the fog takes them.
+      cells.forEach((c, j) => {
+        (c.userData.glass as THREE.Object3D).visible = j >= i && j < i + 6;
+        for (const o of c.userData.parts as THREE.Object3D[]) o.visible = j >= i - 1 && j < i + 12;
+      });
       cells[i].updateWorldMatrix(true, false); cells[i + 1].updateWorldMatrix(true, false);
       cells[i].matrixWorld.decompose(a, q1, sc); cells[i + 1].matrixWorld.decompose(b, q2, sc);
       s.camera.position.copy(a).lerp(b, f).add(new THREE.Vector3(0, 0.15, 0));
@@ -605,7 +614,12 @@ const qubit: Build = (s) => {
   for (let i = 0; i <= 512; i += 32) { bx.beginPath(); bx.moveTo(i, 0); bx.lineTo(i, 512); bx.stroke(); bx.beginPath(); bx.moveTo(0, i); bx.lineTo(512, i); bx.stroke(); }
   const bt = new THREE.CanvasTexture(bcv); bt.colorSpace = THREE.SRGBColorSpace;
   const back = new THREE.Mesh(new THREE.PlaneGeometry(36, 36), new THREE.MeshBasicMaterial({ map: bt, fog: false })); back.position.z = -22; s.scene.add(back);
-  const glass = new THREE.Mesh(new THREE.SphereGeometry(R, 96, 64), new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.03, transmission: 1, thickness: 1.2, ior: 1.5, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.4, attenuationColor: new THREE.Color(s.c.gilt), attenuationDistance: 6 }));
+  // Real glass bends what is behind it, which costs a second picture of the whole scene on every frame. A phone gets
+  // clear glass with the same shine and rim instead: what is behind shows through straight, and the journey stays smooth.
+  const glassMat = s.phone
+    ? new THREE.MeshPhysicalMaterial({ color: '#fff6e0', roughness: 0.04, transparent: true, opacity: 0.07, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 0.7, depthWrite: false })
+    : new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.03, transmission: 1, thickness: 1.2, ior: 1.5, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.4, attenuationColor: new THREE.Color(s.c.gilt), attenuationDistance: 6 });
+  const glass = new THREE.Mesh(new THREE.SphereGeometry(R, 64, 48), glassMat);
   const brass = new THREE.MeshStandardMaterial({ color: s.c.gilt, metalness: 1, roughness: 0.18 });
   const steel = new THREE.MeshStandardMaterial({ color: '#d9d2cc', metalness: 1, roughness: 0.3 });
   const eq = new THREE.Mesh(new THREE.TorusGeometry(R * 0.97, 0.016, 12, 200), brass); eq.rotation.x = Math.PI / 2;
@@ -667,6 +681,9 @@ function getKit(): Kit {
   const composer = new EffectComposer(renderer);
   const pass = new RenderPass(new THREE.Scene(), new THREE.PerspectiveCamera());
   const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.45, 0.5, 0.9);
+  // The glow is a blur, so it is worked out at half size and laid over the full picture: a quarter of the pixels, the same look.
+  const fullSize = bloom.setSize.bind(bloom);
+  bloom.setSize = (w: number, h: number) => fullSize(Math.max(1, Math.round(w / 2)), Math.max(1, Math.round(h / 2)));
   composer.addPass(pass); composer.addPass(bloom); composer.addPass(new OutputPass());
   kit = { renderer, env, composer, pass, bloom };
   return kit;
@@ -697,24 +714,48 @@ export function stage(verb: string | undefined, vw: number, vh: number, c: Color
 
   // Quality: how many pixels are drawn for each point of the screen, and whether the light blooms.
   // A journey is fast and soft, so fewer pixels cost little to the eye and a great deal less to the device.
-  let withBloom = true;
-  const setQuality = (q: number) => {
-    const dpr = window.devicePixelRatio || 1;
-    const ratio = q >= 2 ? Math.min(dpr, 1.5) : q >= 1 ? Math.min(dpr, 1) : Math.min(dpr, 0.66);
-    withBloom = q >= 2;
+  // Whatever the screen, no more than about two million pixels are drawn: a large monitor gets the same work as a laptop.
+  const dpr = window.devicePixelRatio || 1;
+  const budget = Math.sqrt(2.1e6 / (vw * vh));
+  let withBloom = true, ratio = 1, top = 1;
+  const resize = (r: number) => {
+    ratio = r;
     renderer.setPixelRatio(ratio);
     renderer.setSize(vw, vh, false);
-    if (withBloom) { composer.setPixelRatio(ratio); composer.setSize(vw, vh); bloom.strength = phone ? 0.35 : 0.45; }
+    if (withBloom) { composer.setPixelRatio(ratio); composer.setSize(vw, vh); }
+  };
+  const setQuality = (q: number) => {
+    top = Math.min(q >= 2 ? Math.min(dpr, 1.25) : q >= 1 ? Math.min(dpr, 1) : Math.min(dpr, 0.66), budget);
+    withBloom = q >= 2;
+    if (withBloom) bloom.strength = phone ? 0.35 : 0.45;
+    resize(top);
   };
   setQuality(quality);
   // Build every shader now, before anything moves, so the first frames of the journey are not the ones that pay for it.
   try { renderer.compile(scene, camera); } catch {}
+
+  // Keeping pace: the time between frames is watched all through the journey. If frames come slower than about
+  // 45 a second, the glow goes first, then the picture is drawn at fewer pixels, step by step, down to half;
+  // if there is room again, the pixels come back. The look stays; only its sharpness gives way.
+  let pace = 16, seen = 0, lastChange = 0, lastDrop = -1e9;
+  const keepPace = (t: number, dt: number) => {
+    if (++seen < 4) return;                       // the first frames are always the dearest
+    pace = pace * 0.8 + dt * 0.2;
+    if (t - lastChange < 220) return;
+    if (pace > 22) {
+      if (withBloom) { withBloom = false; lastChange = lastDrop = t; return; }
+      if (ratio > 0.5) { resize(Math.max(0.5, ratio * 0.8)); lastChange = lastDrop = t; }
+    } else if (pace < 12 && ratio < top && t - lastDrop > 1200) {
+      resize(Math.min(top, ratio * 1.12)); lastChange = t;
+    }
+  };
   const p = new THREE.Vector3();
 
   return {
     canvas,
     setQuality,
-    render(t, _dt, _v, k, ox, oy) {
+    render(t, dt, _v, k, ox, oy) {
+      keepPace(t, dt);
       camera.setViewOffset(vw, vh, vw / 2 - ox, vh / 2 - oy, vw, vh);
       j.step(t, k);
       if (withBloom) composer.render(); else renderer.render(scene, camera);

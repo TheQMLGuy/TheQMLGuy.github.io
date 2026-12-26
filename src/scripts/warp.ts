@@ -497,7 +497,7 @@ export function warp(el: HTMLElement, go: () => void) {
       if (frames === 15) {
         judged = true;
         note('journey-pace', now - slow, slow, { msPerFrame: Math.round(slow / 12), tier: q });
-        if (slow / 12 > 30 && q > 0) { q -= 1; setTier(q); srf?.three?.setQuality(q - 0.5); }
+        if (slow / 12 > 24 && q > 0) { q -= 1; setTier(q); srf?.three?.setQuality(q - 0.5); }
       }
     }
     if (t >= TOTAL) finish();
@@ -627,8 +627,10 @@ function burn(root: HTMLElement, x: number, y: number, vw: number, vh: number, c
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('class', 'warp-edge'); svg.setAttribute('aria-hidden', 'true');
   svg.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
-  svg.innerHTML = `<path class="warp-edge-scorch" fill="none" stroke="#2a1006" stroke-width="22" stroke-linejoin="round"/><path class="warp-edge-fire" fill="none" stroke="${c.gilt}" stroke-width="3.2" stroke-linejoin="round"/>`;
-  const [scorch, fire] = Array.from(svg.querySelectorAll('path'));
+  // The glow is drawn as strokes laid one over another, widest and faintest first, not as a blur filter: a filter on a
+  // path that changes every frame has to be worked out again on every frame, and that is what made the reveal stutter.
+  svg.innerHTML = `<g fill="none" stroke-linejoin="round"><path stroke="#2a1006" stroke-width="30" stroke-opacity="0.35"/><path stroke="#2a1006" stroke-width="16" stroke-opacity="0.6"/><path stroke="${c.gilt}" stroke-width="16" stroke-opacity="0.12"/><path stroke="${c.gilt}" stroke-width="8" stroke-opacity="0.28"/><path stroke="${c.gilt}" stroke-width="3.2"/></g>`;
+  const edges = Array.from(svg.querySelectorAll('path'));
   document.body.append(svg);
   const far = Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y)) * 1.35;
   const seed = Math.random() * 10, start = performance.now(), D = closing ? 420 : 820;
@@ -638,7 +640,7 @@ function burn(root: HTMLElement, x: number, y: number, vw: number, vh: number, c
     const r = Math.max(0.5, (closing ? 1 - e : e) * far);
     const d = ragged(x, y, r, t, seed);
     root.style.clipPath = `path(evenodd, 'M0 0H${vw}V${vh}H0Z${d}')`;
-    scorch.setAttribute('d', d); fire.setAttribute('d', d);
+    for (const e of edges) e.setAttribute('d', d);
     svg.style.opacity = String(closing ? Math.min(1, (1 - u) * 3) : Math.min(1, (1 - u) * 2.5));
     if (u < 1) requestAnimationFrame(step);
     else { svg.remove(); if (closing) root.style.clipPath = ''; done(); }
@@ -665,8 +667,8 @@ function reflect(root: HTMLElement, x: number, y: number, w0: number, h0: number
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('class', 'warp-edge'); svg.setAttribute('aria-hidden', 'true');
   svg.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
-  svg.innerHTML = `<path class="warp-edge-fire" fill="none" stroke="${c.gilt}" stroke-width="5" stroke-linejoin="round"/>`;
-  const rim = svg.querySelector('path')!;
+  svg.innerHTML = `<g fill="none" stroke-linejoin="round" stroke="${c.gilt}"><path stroke-opacity="0.14"/><path stroke-opacity="0.3"/><path/></g>`;
+  const [glowWide, glow, rim] = Array.from(svg.querySelectorAll('path'));
   document.body.append(svg);
   const far = Math.max(vw, vh) * 2.2, start = performance.now(), D = 760;
   const step = (now: number) => {
@@ -675,7 +677,10 @@ function reflect(root: HTMLElement, x: number, y: number, w0: number, h0: number
     const px = x + (vw / 2 - x) * e;
     const d = shape === 'rect' ? rectD(px, y + (vh / 2 - y) * e, w, (h0 ?? w * 0.62) * (w / Math.max(w0, 1))) : archD(px, cy, w);
     root.style.clipPath = `path(evenodd, 'M0 0H${vw}V${vh}H0Z${d}')`;
-    rim.setAttribute('d', d); rim.setAttribute('stroke-width', String(5 + 18 * e));
+    const sw = 5 + 18 * e;
+    rim.setAttribute('d', d); rim.setAttribute('stroke-width', String(sw));
+    glow.setAttribute('d', d); glow.setAttribute('stroke-width', String(sw * 2.4));
+    glowWide.setAttribute('d', d); glowWide.setAttribute('stroke-width', String(sw * 4.5));
     svg.style.opacity = String(Math.min(1, (1 - u) * 2));
     if (u < 1) requestAnimationFrame(step); else { svg.remove(); done(); }
   };

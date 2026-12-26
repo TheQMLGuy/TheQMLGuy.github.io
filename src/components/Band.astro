@@ -3,11 +3,12 @@
 // bands is drawn from one of the three main gates: reality, possibility and projection. The pictures are fetched at
 // build time (see .github/workflows/deploy.yml), so the caption always names and links the source.
 import { url } from '../lib/url';
+import { srcsetFor } from '../lib/pictures';
 interface Props { src: string; alt: string; size?: 'l' | 'm' | 's'; focus?: string }
 const { src, alt, size = 'm', focus = '50% 40%' } = Astro.props;
 ---
 <figure class:list={['band', `band-${size}`]}>
-  <div class="band-img"><img src={url(src)} alt={alt} loading="lazy" decoding="async" style={`object-position: ${focus}`} /></div>
+  <div class="band-img"><img src={url(src)} srcset={srcsetFor(url(src))} sizes="100vw" alt={alt} loading="lazy" decoding="async" style={`object-position: ${focus}`} /></div>
   <figcaption class="ui-s"><slot /></figcaption>
 </figure>
 

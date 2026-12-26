@@ -8,13 +8,14 @@ import { platest } from '../lib/possibility';
 import { url } from '../lib/url';
 import ModelDiagram from '../components/ModelDiagram.astro';
 import { latest, versionSlug, summaryHtml } from '../lib/model';
+import { srcsetFor } from '../lib/pictures';
 ---
 <Base title="TheQMLGuy" description="Divyansh Tripathi (TheQMLGuy): what is real, what is possible, and what is being projected?">
   <!-- The opening: the Flammarion engraving fills the stage, the traveller putting his head through the sky, and the
        question stands on it. The three words of the question are the three gates, so each one is a door. -->
   <section class="home-stage">
     <div class="stage-art">
-      <img src={url('images/flammarion-engraving.jpg')} alt="The Flammarion engraving: a traveller at the edge of the world puts his head through the sky and looks at the workings beyond it." fetchpriority="high" decoding="async" />
+      <img src={url('images/flammarion-engraving.jpg')} srcset={srcsetFor(url('images/flammarion-engraving.jpg'))} sizes="100vw" alt="The Flammarion engraving: a traveller at the edge of the world puts his head through the sky and looks at the workings beyond it." fetchpriority="high" decoding="async" />
       <span class="stage-stars stage-stars-a" aria-hidden="true"></span>
       <span class="stage-stars stage-stars-b" aria-hidden="true"></span>
     </div>

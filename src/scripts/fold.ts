@@ -55,10 +55,17 @@ const show = (seg: Element, v: View) => {
   const edits = ops.filter((o) => o !== 0).length;
   const FRAMES = Math.min(48, Math.max(12, edits)); // about 0.8 s at 60 frames a second, whatever the length
   const per = Math.max(1, Math.ceil(edits / FRAMES));
+  // Hold the surrounding block at the taller of its two heights while the letters change, so nothing below it moves
+  // on every frame. Moving the rest of the page each frame made the browser redraw the whole page sixty times a second.
+  const box = (seg.closest('.passage') as HTMLElement | null) ?? (seg as HTMLElement);
+  const hFrom = box.offsetHeight;
+  from.hidden = true; target.hidden = false;
+  const hTo = box.offsetHeight;
+  target.hidden = true;
+  box.style.minHeight = `${Math.max(hFrom, hTo)}px`;
   const anim = document.createElement(from.tagName === 'DIV' ? 'div' : 'span');
   anim.className = 's-anim';
   anim.setAttribute('aria-hidden', 'true');
-  from.hidden = true;
   from.after(anim);
   busy.add(seg);
   let k = 0, done = 0;
@@ -79,7 +86,7 @@ const show = (seg: Element, v: View) => {
     const tail = a.slice(ia);
     anim.textContent = head + tail;
     if (k < ops.length) requestAnimationFrame(step);
-    else { anim.remove(); busy.delete(seg); finish(seg, v); }
+    else { anim.remove(); busy.delete(seg); finish(seg, v); box.style.minHeight = ''; }
   };
   requestAnimationFrame(step);
 };

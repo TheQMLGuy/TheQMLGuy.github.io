@@ -2,6 +2,384 @@
   "about": "My current model of reality, version by version. Every part must come with a concrete example (the rock runs through all of them), so nothing enters the model without evidence. The home page draws the newest version; /model/ lists them all. Every version also has its own long essay explaining it, in src/data/essays/<version>.md; the build fails without one. To grow the model, add a new version at the top of this list and write its essay.",
   "versions": [
     {
+      "version": "0.8",
+      "analogy": "A room thermostat. The room is at 15 °C and you want 21, so the push to heat is strong. The heater runs, the room warms, the push weakens, and at 21 it stops. The state set the push, the push picked the action, the action changed the state, and round it goes.",
+      "date": "2026-12-26",
+      "title": "Drive, the loop, and the environment",
+      "summary": "Version 0.8 does three things. Motivation is retired and called drive: in everyday English to drive is to push something along, and in the [Oxford Learner's Dictionary](https://www.oxfordlearnersdictionaries.com/definition/english/drive_2) a drive is a strong desire or need. The model now has a loop: the state sets the drive, the drive picks the action, and the action changes the state, which sets the drive again. This is [feedback](https://en.wikipedia.org/wiki/Feedback), the centre of [cybernetics](https://en.wikipedia.org/wiki/Cybernetics) and [system dynamics](https://en.wikipedia.org/wiki/System_dynamics). A drive also has a size, the way [perceptual control theory](https://en.wikipedia.org/wiki/Perceptual_control_theory) measures the gap between what is sensed and what is wanted. And the model now names the environment: [thermodynamics](https://en.wikipedia.org/wiki/Thermodynamic_system) calls everything outside a system its surroundings, and for me the environment is everything attention does not attend to. For the rock: it is 15 °C hotter than the air, so the drive to cool is strong; it gives its heat to the air, and the drive weakens as the gap closes. Everything from version 0.7 stays.",
+      "nodes": [
+        {
+          "id": "query",
+          "kind": "query",
+          "label": "Query",
+          "example": [
+            "familiarity, novelty or directive:",
+            "how warm is the rock?"
+          ],
+          "x": 28,
+          "y": 28,
+          "w": 440,
+          "h": 96
+        },
+        {
+          "id": "attention",
+          "kind": "attention",
+          "label": "Attention",
+          "example": [
+            "looking at the rock: one thing,",
+            "or a heap of grains?"
+          ],
+          "x": 28,
+          "y": 180,
+          "w": 440,
+          "h": 96
+        },
+        {
+          "id": "entity",
+          "kind": "entity",
+          "label": "Entity",
+          "example": [
+            "the rock,",
+            "seen as one thing"
+          ],
+          "x": 28,
+          "y": 332
+        },
+        {
+          "id": "system",
+          "kind": "system",
+          "label": "System",
+          "example": [
+            "the rock as grains",
+            "held together"
+          ],
+          "x": 288,
+          "y": 332
+        },
+        {
+          "id": "property",
+          "kind": "property",
+          "label": "Property",
+          "example": "its temperature",
+          "x": 28,
+          "y": 476
+        },
+        {
+          "id": "action",
+          "kind": "action",
+          "label": "Action",
+          "example": [
+            "gives off its heat;",
+            "falls if let go"
+          ],
+          "x": 288,
+          "y": 476
+        },
+        {
+          "id": "state",
+          "kind": "state",
+          "label": "State",
+          "example": [
+            "45 °C, in air",
+            "at 30 °C"
+          ],
+          "x": 28,
+          "y": 620
+        },
+        {
+          "id": "event",
+          "kind": "event",
+          "label": "Event",
+          "example": [
+            "it cools from",
+            "45 to 30 °C"
+          ],
+          "x": 288,
+          "y": 764
+        },
+        {
+          "id": "tick",
+          "kind": "tick",
+          "label": "Tick",
+          "example": [
+            "in the sun: volume +1,",
+            "temperature +1: (1, 1)"
+          ],
+          "x": 288,
+          "y": 908
+        },
+        {
+          "id": "space",
+          "kind": "space",
+          "label": "Tick space",
+          "example": [
+            "every possible tick;",
+            "one axis per freedom"
+          ],
+          "x": 288,
+          "y": 1052
+        },
+        {
+          "id": "dof",
+          "kind": "dof",
+          "label": "Degrees of freedom",
+          "example": [
+            "one thing: temperature, volume",
+            "grains: one per grain"
+          ],
+          "x": 548,
+          "y": 180,
+          "w": 260,
+          "h": 96
+        },
+        {
+          "id": "structure",
+          "kind": "structure",
+          "label": "Data structure",
+          "example": [
+            "which grain touches which;",
+            "two stacks, if time is free"
+          ],
+          "x": 548,
+          "y": 332,
+          "w": 260,
+          "h": 96
+        },
+        {
+          "id": "drive",
+          "kind": "drive",
+          "label": "Drive",
+          "example": [
+            "15 °C hotter than the air:",
+            "a strong pull to cool"
+          ],
+          "x": 288,
+          "y": 620
+        },
+        {
+          "id": "environment",
+          "kind": "environment",
+          "label": "Environment",
+          "example": [
+            "what attention does not",
+            "attend to: the air, for now"
+          ],
+          "x": 548,
+          "y": 28,
+          "w": 260
+        }
+      ],
+      "edges": [
+        {
+          "from": "query",
+          "to": "attention",
+          "label": "directs"
+        },
+        {
+          "from": "attention",
+          "to": "entity",
+          "label": "zoom out"
+        },
+        {
+          "from": "attention",
+          "to": "system",
+          "label": "zoom in"
+        },
+        {
+          "from": "entity",
+          "to": "system",
+          "label": "same rock",
+          "kind": "relationship"
+        },
+        {
+          "from": "entity",
+          "to": "property",
+          "label": "has"
+        },
+        {
+          "from": "entity",
+          "to": "action",
+          "label": "does"
+        },
+        {
+          "from": "property",
+          "to": "state",
+          "label": "reads"
+        },
+        {
+          "from": "state",
+          "to": "event",
+          "label": "changes"
+        },
+        {
+          "from": "event",
+          "to": "tick",
+          "label": "counted in"
+        },
+        {
+          "from": "tick",
+          "to": "space",
+          "label": "a point in"
+        },
+        {
+          "from": "attention",
+          "to": "dof",
+          "label": "counts"
+        },
+        {
+          "from": "structure",
+          "to": "system",
+          "label": "arranges"
+        },
+        {
+          "from": "state",
+          "to": "drive",
+          "label": "sets"
+        },
+        {
+          "from": "drive",
+          "to": "action",
+          "label": "picks"
+        },
+        {
+          "from": "action",
+          "to": "state",
+          "label": "changes"
+        },
+        {
+          "from": "attention",
+          "to": "environment",
+          "label": "leaves out"
+        }
+      ],
+      "notes": [
+        {
+          "x": 28,
+          "y": 776,
+          "lines": [
+            "we assign the 45 °C,",
+            "then measure it"
+          ]
+        },
+        {
+          "x": 28,
+          "y": 990,
+          "lines": [
+            "an event before anyone",
+            "notices? still open"
+          ]
+        },
+        {
+          "x": 28,
+          "y": 884,
+          "lines": [
+            "the fall is gravity;",
+            "entropy grows as heat",
+            "spreads on landing",
+            "and as it cools"
+          ]
+        },
+        {
+          "x": 28,
+          "y": 1136,
+          "lines": [
+            "an AI, too, can be",
+            "seen as a tick"
+          ]
+        },
+        {
+          "x": 548,
+          "y": 300,
+          "lines": [
+            "genus: attention;",
+            "differentia: entity",
+            "or system"
+          ]
+        }
+      ],
+      "evidence": {
+        "rule": "You can claim something only by producing an example of it.",
+        "intro": "In type theory's own language, a claim is a judgment term : Type, and the term is its evidence.",
+        "judgments": [
+          {
+            "part": "query",
+            "judgment": "directive : Query",
+            "reading": "a geologist asks you how warm the rock is: a directive, the query you are handed"
+          },
+          {
+            "part": "query",
+            "judgment": "familiarity : Query",
+            "reading": "you know what granite looks like, so you ask yourself whether this rock is granite: familiarity driving the internal query"
+          },
+          {
+            "part": "query",
+            "judgment": "novelty : Query",
+            "reading": "the rock splits with a sharp crack and your eyes go to it: novelty, the external query"
+          },
+          {
+            "part": "attention",
+            "judgment": "look : Attention",
+            "reading": "looking at the rock is an example of attention"
+          },
+          {
+            "part": "entity",
+            "judgment": "rock : Entity",
+            "reading": "the rock is an example of an entity"
+          },
+          {
+            "part": "system",
+            "judgment": "grains : System",
+            "reading": "the rock's grains, held together, are an example of a system"
+          },
+          {
+            "part": "property",
+            "judgment": "temperature : Property(rock)",
+            "reading": "its temperature is an example of a property of the rock"
+          },
+          {
+            "part": "state",
+            "judgment": "45 °C : State(temperature)",
+            "reading": "45 °C, in air at 30 °C, is an example of a state of that property"
+          },
+          {
+            "part": "action",
+            "judgment": "falling : Action(rock)",
+            "reading": "falling when let go is an example of an action of the rock"
+          },
+          {
+            "part": "motivation",
+            "judgment": "mostProbable : Motivation(rock)",
+            "reading": "the rock and its surroundings drift toward their most probable state: the rock at rest on the ground, its heat shared with the air. An example of motivation"
+          },
+          {
+            "part": "event",
+            "judgment": "cooling : Event(rock)",
+            "reading": "cooling from 45 to 30 °C is an example of an event"
+          },
+          {
+            "part": "tick",
+            "judgment": "(1, 1) : Tick(volume, temperature)",
+            "reading": "left in the sun, the rock grows by one unit of volume and warms by one degree in the same step: one tick, pointing to (1, 1)"
+          },
+          {
+            "part": "tick",
+            "judgment": "−5 °C : Tick(temperature)",
+            "reading": "each reading of the cooling rock, 45, 40, 35, 30 °C, is one tick of −5, whether the readings are a second or an hour apart"
+          },
+          {
+            "part": "space",
+            "judgment": "volume × temperature : TickSpace(rock)",
+            "reading": "every pair of changes the rock's volume and temperature could make together: two degrees of freedom, so a space of two dimensions"
+          },
+          {
+            "part": "dof",
+            "judgment": "(temperature, volume) : DegreesOfFreedom(attention on the rock as one thing)",
+            "reading": "seen as one thing, the rock has two numbers left free, its temperature and its volume; seen as a heap of grains, it has one temperature for every grain: the count belongs to where attention lands"
+          }
+        ]
+      }
+    },
+    {
       "version": "0.7",
       "analogy": "Take the same ten bricks. Stack them and you get a tower; lay them in a ring and you get a wall round a garden. Not one brick changed, only how they sit against each other, and that alone decides what the bricks can now do: the tower can reach a shelf, the ring can keep a goat in.",
       "date": "2026-12-26",

@@ -6,6 +6,7 @@ import Fold from '../../components/Fold.astro';
 const escHtml = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 import PossibilityMap from '../../components/PossibilityMap.astro';
 import { pversions, pslug, pessayFor } from '../../lib/possibility';
+import PossibilityBump from '../../components/PossibilityBump.astro';
 import { fmtDate, summaryHtml } from '../../lib/model';
 import { url } from '../../lib/url';
 import { Content as Curiosity } from '../../data/possibility/curiosity.md';
@@ -40,7 +41,7 @@ import { Content as Curiosity } from '../../data/possibility/curiosity.md';
           <div class="ve-divider" role="separator"><span class="ui-s">The full essay</span></div>
           <article class="essay ve">{(() => { const { Content } = pessayFor(v); return <Content />; })()}</article>
         </div>
-        <div class="model-side"><PossibilityMap v={v} /></div>
+        <div class="model-side"><PossibilityMap v={v} />{v.parts.includes('bump') && <PossibilityBump />}</div>
       </div>
     </section>
   ))}

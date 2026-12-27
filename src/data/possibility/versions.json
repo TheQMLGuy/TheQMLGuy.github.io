@@ -2,6 +2,14 @@
   "about": "My map of possibility, version by version. Each version adds one part to the map, and every older version stays.",
   "versions": [
     {
+      "version": "0.7",
+      "analogy": "A crowd waiting for the players gathers toward the tunnel they expect. The sure crowd packs tight into one corner; the unsure one drifts over a whole side. The number of people never changes.",
+      "date": "2026-12-27",
+      "title": "A query raises a bump",
+      "parts": ["map", "rings", "directive", "shrink", "reality", "curiosity", "bump"],
+      "summary": "The map of possibility lies in 3D, not 2D. Whatever query is given, a bump rises on it, and the sharper the bump, the more confident the answer. The flat map is the sample space, the states that could happen; the bump is a [probability density](https://en.wikipedia.org/wiki/Probability_density_function) over them. Flat means not knowing, as [Shannon's entropy](https://en.wikipedia.org/wiki/Entropy_(information_theory)) says, and [Bayes and Laplace](https://en.wikipedia.org/wiki/Bayes%27_theorem) say how evidence reshapes the bump. Everything from version 0.6 stays."
+    },
+    {
       "version": "0.6",
       "analogy": "A half-done jigsaw pulls my eye only to its gaps, and each gap wants the one piece that fits. That is how I picture curiosity for now: the edge of the map wanting to stretch itself.",
       "date": "2026-12-25",

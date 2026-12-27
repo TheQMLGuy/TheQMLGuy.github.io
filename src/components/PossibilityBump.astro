@@ -30,7 +30,7 @@
 <script>
   // A custom element, so it starts again on every arrival, also when the site's router swaps pages in.
   type Bump = { x: number; y: number; w: number };
-  const R = 1, NR = 26, NS = 96;
+  const R = 1, NR = 32, NS = 120;
   // The three states of the boy's sample space, placed on the disc.
   const STATES = [
     { name: '7 pm', x: Math.cos((210 * Math.PI) / 180) * 0.55, y: Math.sin((210 * Math.PI) / 180) * 0.55 },
@@ -77,31 +77,141 @@
           : `One bump over 8 pm, ${Math.round(peak / flat)} times the flat height. Same volume, so sharper is taller.`;
         if (still) z.set(target);
       };
-      const colors = () => { const cs = getComputedStyle(document.documentElement); return { ink: cs.getPropertyValue('--ink').trim() || '#ddd', gilt: cs.getPropertyValue('--gilt-ink').trim() || '#d8a640', muted: cs.getPropertyValue('--ink-muted').trim() || '#999' }; };
+      // Colours come from the site's own palette, so the surface follows light and dark mode.
+      const rgb = (c: string, f: number[]) => {
+        const h = c.match(/^#([0-9a-f]{6})$/i); if (h) return [0, 2, 4].map((i) => parseInt(h[1].slice(i, i + 2), 16));
+        const m = c.match(/rgba?\(([^)]+)\)/); if (m) return m[1].split(',').slice(0, 3).map((x) => parseFloat(x));
+        return f;
+      };
+      const colors = () => { const cs = getComputedStyle(document.documentElement); const g = (n: string) => cs.getPropertyValue(n).trim();
+        return { ink: g('--ink') || '#fce4cf', base: rgb(g('--ink-muted'), [202, 167, 170]), gilt: rgb(g('--gilt-ink'), [226, 209, 96]), ground: rgb(g('--ground-sunk'), [16, 1, 6]) }; };
       let col = colors();
       const size = () => { const dpr = Math.min(window.devicePixelRatio || 1, 2); const w = cv.clientWidth; cv.width = w * dpr; cv.height = (w * 3) / 4 * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
-      const proj = (x: number, y: number, h: number) => {
-        const W = cv.clientWidth, H = (W * 3) / 4, s = W * 0.40, tilt = 1.0;
+      // A camera looking down at the disc from 64 degrees off straight above, with a longer lens: perspective, but gentle.
+      const TILT = 1.12, CAM = 5.5, SLAB = 0.07;
+      const view = (x: number, y: number, h: number) => {
         const xr = x * Math.cos(yaw) - y * Math.sin(yaw), yr = x * Math.sin(yaw) + y * Math.cos(yaw);
-        return [W / 2 + xr * s, H * 0.66 + yr * s * Math.cos(tilt) - h * s * Math.sin(tilt), yr];
+        return [xr, yr * Math.cos(TILT) - h * Math.sin(TILT), yr * Math.sin(TILT) + h * Math.cos(TILT)];
       };
+      const proj = (x: number, y: number, h: number) => {
+        const W = cv.clientWidth, H = (W * 3) / 4, s = W * 0.42, [sx, sy, d] = view(x, y, h), f = CAM / (CAM - d);
+        return [W / 2 + sx * s * f, H * 0.6 + sy * s * f, d];
+      };
+      // One key light from the upper left (fixed to the disc, so the shadows turn with it), a soft fill from the sky,
+      // and a rim of light where the surface turns away from the camera.
+      const L = (() => { const v = [-0.7, 0.55, 0.45], n = Math.hypot(...v); return v.map((x) => x / n); })();
+      const LXY = Math.hypot(L[0], L[1]), RISE = L[2] / LXY;
+      // Height anywhere on the disc, read from the nearest grid point.
+      const zAt = (x: number, y: number) => {
+        const r = Math.hypot(x, y); if (r > R) return -1;
+        const i = Math.round((r / R) * NR), j = ((Math.round((Math.atan2(y, x) / (Math.PI * 2)) * NS) % NS) + NS) % NS;
+        return z[i * NS + j];
+      };
+      const lit = new Float32Array(grid.length), occl = new Float32Array(grid.length), nrm = new Float32Array(grid.length * 3);
+      // Cast shadows: from each point, walk toward the light; if the surface rises above the ray, the point is in shadow.
+      // Occlusion: a point lower than its neighbours sits in a hollow and gets less of the sky.
+      const lighting = () => {
+        for (let k = 0; k < grid.length; k++) {
+          const p = grid[k]; let s = 1;
+          for (let st = 1; st <= 22; st++) {
+            const d = st * 0.035, h = zAt(p.x + (L[0] / LXY) * d, p.y + (L[1] / LXY) * d);
+            const over = h - (z[k] + d * RISE); if (over > 0) { s = Math.min(s, Math.max(0, 1 - over * 14)); if (s === 0) break; }
+          }
+          lit[k] = s;
+          const i = Math.floor(k / NS), j = k % NS;
+          // Smooth shading: a normal for every grid point from the slope around it, so the patches blend into one surface.
+          const dr = R / NR, a = (j / NS) * Math.PI * 2, r = (i / NR) * R;
+          const zr = i === 0 ? 0 : ((i < NR ? z[(i + 1) * NS + j] : z[k]) - z[(i - 1) * NS + j]) / ((i < NR ? 2 : 1) * dr);
+          const zt = i === 0 ? 0 : (z[i * NS + ((j + 1) % NS)] - z[i * NS + ((j + NS - 1) % NS)]) / (2 * r * ((Math.PI * 2) / NS));
+          const gx = Math.cos(a) * zr - Math.sin(a) * zt, gy = Math.sin(a) * zr + Math.cos(a) * zt, gl = Math.hypot(gx, gy, 1);
+          nrm[k * 3] = -gx / gl; nrm[k * 3 + 1] = -gy / gl; nrm[k * 3 + 2] = 1 / gl;
+          if (i === 0 || i === NR) { occl[k] = 1; continue; }
+          const nb = (z[(i - 1) * NS + j] + z[(i + 1) * NS + j] + z[i * NS + ((j + 1) % NS)] + z[i * NS + ((j + NS - 1) % NS)]) / 4;
+          occl[k] = Math.max(0.55, 1 - Math.max(0, nb - z[k]) * 9);
+        }
+      };
+      // A fixed fine variation per patch, so the surface reads as a material and not as flat paint.
+      const grain = new Float32Array(NR * NS).map(() => Math.random() * 2 - 1);
+      // Film grain and a soft vignette, drawn once and laid over every frame.
+      let veil: HTMLCanvasElement | null = null;
+      const makeVeil = (W: number, H: number) => {
+        const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d')!;
+        const v = g.createRadialGradient(W / 2, H * 0.55, W * 0.25, W / 2, H * 0.55, W * 0.75);
+        v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.45)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
+        const img = g.getImageData(0, 0, W, H);
+        for (let q = 0; q < img.data.length; q += 4) { const n = (Math.random() - 0.5) * 18; img.data[q] += n; img.data[q + 1] += n; img.data[q + 2] += n; img.data[q + 3] = Math.max(img.data[q + 3], 10); }
+        g.putImageData(img, 0, 0); return c;
+      };
+      let lightDone = false, onScreen = true;
+      const tone = (x: number) => 255 * (1 - Math.exp(-x / 190));
       const draw = () => {
         const W = cv.clientWidth, H = (W * 3) / 4;
+        // Hidden (another page of the book is open): nothing to draw until it is shown again.
+        if (W < 2) { this.raf = 0; return; }
         ctx.clearRect(0, 0, W, H);
         let moving = false;
         if (!still) for (let k = 0; k < z.length; k++) { const d = target[k] - z[k]; if (Math.abs(d) > 1e-4) { z[k] += d * 0.12; moving = true; } }
-        const line = (pts: number[][], hs: number[]) => {
-          for (let i = 1; i < pts.length; i++) {
-            const t = Math.min(1, (hs[i] + hs[i - 1]) / 1.2);
-            ctx.strokeStyle = t > 0.06 ? col.gilt : col.muted;
-            ctx.globalAlpha = 0.35 + 0.65 * Math.min(1, t * 3);
-            ctx.beginPath(); ctx.moveTo(pts[i - 1][0], pts[i - 1][1]); ctx.lineTo(pts[i][0], pts[i][1]); ctx.stroke();
-          }
+        // The light turns with the disc, so shadows only need working out again when the surface changes shape.
+        if (moving || still || !lightDone) { lighting(); lightDone = true; }
+        // The disc stands on a floor: a soft shadow spreads away from the light, darkest where the disc touches it.
+        const [cx, cy] = proj(-L[0] * 0.25, -L[1] * 0.25, -SLAB);
+        ctx.save(); ctx.translate(cx, cy); ctx.scale(1, Math.cos(TILT) * 1.15);
+        const sh = ctx.createRadialGradient(0, 0, W * 0.3, 0, 0, W * 0.52);
+        sh.addColorStop(0, 'rgba(0,0,0,0.55)'); sh.addColorStop(0.5, 'rgba(0,0,0,0.25)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = sh; ctx.beginPath(); ctx.arc(0, 0, W * 0.52, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        const quads: { d: number; pts: number[][]; c: string }[] = [];
+        // The direction toward the camera, in the disc's own frame, which turns as the disc turns.
+        const V = [Math.sin(TILT) * Math.sin(yaw), Math.sin(TILT) * Math.cos(yaw), Math.cos(TILT)];
+        const paint = (base: number[], n: number[], shadow: number, ao: number, dep: number, g: number) => {
+          const key = Math.max(0, n[0] * L[0] + n[1] * L[1] + n[2] * L[2]) * shadow;
+          const fill = 0.14 * (0.6 + 0.4 * n[2]) * ao;
+          const rim = 0.18 * Math.pow(1 - Math.abs(n[0] * V[0] + n[1] * V[1] + n[2] * V[2]), 3);
+          const hv = [L[0] + V[0], L[1] + V[1], L[2] + V[2]], hl = Math.hypot(...hv);
+          const spec = Math.pow(Math.max(0, (n[0] * hv[0] + n[1] * hv[1] + n[2] * hv[2]) / hl), 48) * shadow;
+          const far = Math.min(0.3, Math.max(0, -dep) * 0.35);
+          return `rgb(${base.map((x, m) => {
+            const c = x * 1.3 * (1 + g * 0.015) * (key + fill) * ao + 255 * (0.16 * spec + rim * 0.5);
+            return Math.round(tone(c * (1 - far) + col.ground[m] * 1.6 * far));
+          }).join(',')})`;
         };
-        ctx.lineWidth = 1;
-        for (let i = 1; i <= NR; i++) { const pts: number[][] = [], hs: number[] = []; for (let j = 0; j <= NS; j++) { const k = i * NS + (j % NS); pts.push(proj(grid[k].x, grid[k].y, z[k])); hs.push(z[k]); } line(pts, hs); }
-        for (let j = 0; j < NS; j += 4) { const pts: number[][] = [], hs: number[] = []; for (let i = 0; i <= NR; i++) { const k = i * NS + j; pts.push(proj(grid[k].x, grid[k].y, z[k])); hs.push(z[k]); } line(pts, hs); }
+        const normal = (p: number[][]) => {
+          const u = [p[1][0] - p[0][0], p[1][1] - p[0][1], p[1][2] - p[0][2]], v = [p[2][0] - p[0][0], p[2][1] - p[0][1], p[2][2] - p[0][2]];
+          let n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+          const len = Math.hypot(...n) || 1; return n.map((x) => x / len);
+        };
+        for (let i = 1; i <= NR; i++) for (let j = 0; j < NS; j++) {
+          const a = (i - 1) * NS + j, b = (i - 1) * NS + ((j + 1) % NS), c = i * NS + ((j + 1) % NS), e = i * NS + j;
+          const pts = [a, b, c, e].map((k) => proj(grid[k].x, grid[k].y, z[k]));
+          let n = [0, 1, 2].map((m) => nrm[a * 3 + m] + nrm[b * 3 + m] + nrm[c * 3 + m] + nrm[e * 3 + m]); const nl = Math.hypot(...n); n = n.map((x) => x / nl);
+          const hgt = Math.min(1, ((z[a] + z[b] + z[c] + z[e]) / 4) / 0.45);
+          const floor = col.base.map((x, m) => x * 0.5 + col.ground[m] * 0.5);
+          const base = floor.map((x, m) => x * (1 - hgt) + col.gilt[m] * hgt);
+          const shadow = (lit[a] + lit[b] + lit[c] + lit[e]) / 4, ao = (occl[a] + occl[b] + occl[c] + occl[e]) / 4;
+          const dep = (pts[0][2] + pts[1][2] + pts[2][2] + pts[3][2]) / 4;
+          quads.push({ d: dep, pts, c: paint(base, n, shadow, ao, dep, grain[(i - 1) * NS + j]) });
+        }
+        // The disc has a thickness: the band of its rim that faces the camera.
+        for (let j = 0; j < NS; j++) {
+          const k1 = NR * NS + j, k2 = NR * NS + ((j + 1) % NS), g1 = grid[k1], g2 = grid[k2];
+          const pts = [proj(g1.x, g1.y, z[k1]), proj(g2.x, g2.y, z[k2]), proj(g2.x, g2.y, -SLAB), proj(g1.x, g1.y, -SLAB)];
+          const mx = (g1.x + g2.x) / 2, my = (g1.y + g2.y) / 2, nl = Math.hypot(mx, my), n = [mx / nl, my / nl, 0];
+          if (view(mx, my, 0)[2] < 0) continue;
+          const side = col.base.map((x, m) => x * 0.35 + col.ground[m] * 0.65);
+          quads.push({ d: (pts[0][2] + pts[1][2]) / 2 + 0.001, pts, c: paint(side, n, 1, 0.85, 0, 0) });
+        }
+        quads.sort((p, q) => p.d - q.d);
+        ctx.lineWidth = 0.6;
+        for (const q of quads) {
+          ctx.fillStyle = q.c; ctx.strokeStyle = q.c; ctx.beginPath();
+          ctx.moveTo(q.pts[0][0], q.pts[0][1]); for (let m = 1; m < 4; m++) ctx.lineTo(q.pts[m][0], q.pts[m][1]); ctx.closePath(); ctx.fill(); ctx.stroke();
+        }
+        // A faint grid on top, so the shape still reads as a map.
+        ctx.strokeStyle = col.ink; ctx.globalAlpha = 0.07; ctx.lineWidth = 0.7;
+        for (let i = 2; i <= NR; i += 2) { ctx.beginPath(); for (let j = 0; j <= NS; j++) { const k = i * NS + (j % NS); const [px, py] = proj(grid[k].x, grid[k].y, z[k]); j ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.stroke(); }
+        for (let j = 0; j < NS; j += 8) { ctx.beginPath(); for (let i = 0; i <= NR; i++) { const k = i * NS + j; const [px, py] = proj(grid[k].x, grid[k].y, z[k]); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.stroke(); }
         ctx.globalAlpha = 1;
+        if (!veil || veil.width !== Math.round(W) || veil.height !== Math.round(H)) veil = makeVeil(Math.round(W), Math.round(H));
+        ctx.drawImage(veil, 0, 0, W, H);
         ctx.font = '600 12px system-ui, sans-serif'; ctx.textAlign = 'center';
         for (const st of STATES) {
           // Each dot sits on the surface, at the height the current query gives its state.
@@ -109,15 +219,15 @@
           const k = Math.round((r / R) * NR) * NS + ((Math.round((a / (Math.PI * 2)) * NS) % NS) + NS) % NS;
           const [px, py] = proj(st.x, st.y, z[k]);
           ctx.fillStyle = col.ink; ctx.beginPath(); ctx.arc(px, py, 3, 0, Math.PI * 2); ctx.fill();
-          ctx.fillText(st.name, px, py + 16);
+          ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,0.55)'; ctx.strokeText(st.name, px, py - 9); ctx.fillText(st.name, px, py - 9);
         }
-        if (!dragging && !still) { idle++; if (idle > 90) { yaw += 0.003; moving = true; } }
+        if (!dragging && !still && onScreen) { idle++; if (idle > 90) { yaw += 0.003; moving = true; } }
         if (moving || dragging) this.raf = requestAnimationFrame(draw); else this.raf = 0;
       };
       const kick = () => { if (!this.raf) this.raf = requestAnimationFrame(draw); };
       this.querySelectorAll<HTMLButtonElement>('.pb-q').forEach((b) => b.addEventListener('click', () => {
         q = b.dataset.q!; this.querySelectorAll('.pb-q').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-        range.disabled = q === 'none'; retarget(); kick();
+        range.disabled = q === 'none'; lightDone = false; retarget(); kick();
       }));
       range.addEventListener('input', () => { retarget(); kick(); });
       cv.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; idle = 0; cv.setPointerCapture(e.pointerId); kick(); });
@@ -126,6 +236,8 @@
       cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
       new ResizeObserver(() => { size(); kick(); }).observe(cv);
       new MutationObserver(() => { col = colors(); kick(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+      // Off screen, the disc stops turning, so it costs nothing while you read elsewhere on the page.
+      new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (onScreen) kick(); }).observe(cv);
       size(); retarget(); kick();
     }
     disconnectedCallback() { cancelAnimationFrame(this.raf); }

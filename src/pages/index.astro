@@ -83,8 +83,13 @@ import { srcsetFor } from '../lib/pictures';
     const other = player.getBoundingClientRect().height - stage.getBoundingClientRect().height;
     stage.style.height = `${Math.max(320, left.getBoundingClientRect().height - other)}px`;
   };
-  if (left) new ResizeObserver(() => requestAnimationFrame(fit)).observe(left);
-  window.addEventListener('resize', fit);
+  // While a sentence is being edited letter by letter, the left column changes height on every frame. Resizing the
+  // drawing on every one of those frames redraws it each time and makes the editing stutter, so the drawing follows
+  // only once the column has held still for a moment.
+  let settle = 0;
+  const fitSoon = () => { clearTimeout(settle); settle = window.setTimeout(() => requestAnimationFrame(fit), 140); };
+  if (left) new ResizeObserver(fitSoon).observe(left);
+  window.addEventListener('resize', fitSoon);
   fit();
 
   const HOLD = 3200, MORPH = 1700;
@@ -93,37 +98,44 @@ import { srcsetFor } from '../lib/pictures';
   const rest = (s: SVGSVGElement) => [...s.querySelectorAll<SVGElement>('.m-edge, .m-edge-label, .m-legend, .m-frame')];
   const setCap = (f: HTMLElement) => { if (cap) cap.textContent = `My model of reality, version ${f.dataset.version}: ${f.dataset.title}.`; };
   const show = (i: number) => frames.forEach((f, k) => f.classList.toggle('is-on', k === i));
+  // Smooth on a phone as on a desktop: the old drawing fades out as one layer (the browser's compositor does that
+  // without redrawing anything), and only the new drawing is redrawn while its boxes slide. Each shared box starts
+  // where it sat on screen in the old drawing, so nothing jumps, and no viewBox changes mid-way.
   const morph = (a: number, b: number, done: () => void) => {
     const A = svgOf(frames[a]), B = svgOf(frames[b]);
     const na = nodes(A), nb = nodes(B);
-    const va = A.viewBox.baseVal, vb = B.viewBox.baseVal;
-    const [aw, ah, bw, bh] = [va.width, va.height, vb.width, vb.height];
-    const pos = (g: SVGGElement) => [Number(g.dataset.x), Number(g.dataset.y)];
     frames[b].classList.add('is-on', 'is-in');
     frames[a].classList.add('is-out');
     setCap(frames[b]);
+    // Where each shared box of the old drawing sits, in the new drawing's own coordinates.
+    const toB = B.getScreenCTM()?.inverse();
+    const moves: [SVGGElement, number, number][] = [];
+    const fresh: SVGGElement[] = [];
+    nb.forEach((g, id) => {
+      const m = na.get(id);
+      if (!m || !toB) { fresh.push(g); return; }
+      const ra = m.getBoundingClientRect(), rb = g.getBoundingClientRect();
+      const pa = new DOMPoint(ra.left, ra.top).matrixTransform(toB), pb = new DOMPoint(rb.left, rb.top).matrixTransform(toB);
+      const dx = pa.x - pb.x, dy = pa.y - pb.y;
+      if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) moves.push([g, dx, dy]);
+    });
+    const later = rest(B);
+    fresh.forEach((g) => (g.style.opacity = '0'));
+    later.forEach((el) => (el.style.opacity = '0'));
+    const out = frames[a].animate([{ opacity: 1 }, { opacity: 0 }], { duration: MORPH * 0.6, easing: 'ease-in', fill: 'forwards' });
     const t0 = performance.now();
+    let lastFresh = -1, lastLater = -1;
     const step = (now: number) => {
       const t = Math.min(1, (now - t0) / MORPH), e = ease(t);
-      const w = aw + (bw - aw) * e, h = ah + (bh - ah) * e;
-      A.setAttribute('viewBox', `0 0 ${w} ${h}`); B.setAttribute('viewBox', `0 0 ${w} ${h}`);
-      na.forEach((g, id) => {
-        const m = nb.get(id);
-        if (m) { const [x0, y0] = pos(g), [x1, y1] = pos(m); g.setAttribute('transform', `translate(${(x1 - x0) * e} ${(y1 - y0) * e})`); g.style.opacity = String(1 - e); }
-        else g.style.opacity = String(Math.max(0, 1 - e * 2));
-      });
-      nb.forEach((g, id) => {
-        const m = na.get(id);
-        if (m) { const [x0, y0] = pos(m), [x1, y1] = pos(g); g.setAttribute('transform', `translate(${(x0 - x1) * (1 - e)} ${(y0 - y1) * (1 - e)})`); g.style.opacity = String(e); }
-        else g.style.opacity = String(Math.max(0, (e - 0.35) / 0.65));
-      });
-      rest(A).forEach((el) => (el.style.opacity = String(Math.max(0, 1 - e * 2))));
-      rest(B).forEach((el) => (el.style.opacity = String(Math.max(0, (e - 0.55) / 0.45))));
+      for (const [g, dx, dy] of moves) g.setAttribute('transform', `translate(${(dx * (1 - e)).toFixed(1)} ${(dy * (1 - e)).toFixed(1)})`);
+      const f = Math.round(Math.max(0, (e - 0.35) / 0.65) * 20) / 20, l = Math.round(Math.max(0, (e - 0.55) / 0.45) * 20) / 20;
+      if (f !== lastFresh) { fresh.forEach((g) => (g.style.opacity = String(f))); lastFresh = f; }
+      if (l !== lastLater) { later.forEach((el) => (el.style.opacity = String(l))); lastLater = l; }
       if (t < 1) return requestAnimationFrame(step);
-      [A, B].forEach((s) => {
-        s.querySelectorAll<SVGElement>('g[data-id], .m-edge, .m-edge-label, .m-legend, .m-frame').forEach((el) => { el.removeAttribute('transform'); el.style.opacity = ''; });
-      });
-      A.setAttribute('viewBox', `0 0 ${aw} ${ah}`); B.setAttribute('viewBox', `0 0 ${bw} ${bh}`);
+      for (const [g] of moves) g.removeAttribute('transform');
+      fresh.forEach((g) => (g.style.opacity = ''));
+      later.forEach((el) => (el.style.opacity = ''));
+      out.cancel();
       frames[a].classList.remove('is-on', 'is-out'); frames[b].classList.remove('is-in');
       done();
     };
@@ -228,6 +240,7 @@ import { srcsetFor } from '../lib/pictures';
   .mp-frame { display: none; }
   .mp-frame.is-on { display: block; }
   .mp-frame.is-in, .mp-frame.is-out { position: absolute; inset: 0; }
+  .mp-frame.is-out { will-change: opacity; }
   .mp-frame.is-out { pointer-events: none; }
   .mp-stage :global(.model-fig), .mp-stage :global(.model-scroll) { height: 100%; }
   .mp-stage :global(svg.model) { width: 100%; height: 100%; display: block; }

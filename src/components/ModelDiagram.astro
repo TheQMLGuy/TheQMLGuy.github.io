@@ -32,7 +32,7 @@ const label = `My model of reality, version ${model.version}: ` +
       </g>
     )}
     {edges.filter((e) => !e.over).map((e) => (
-      <g class:list={['m-edge', { 'is-faint': e.faint, 'is-rel': e.kind === 'relationship' }]}>
+      <g class:list={['m-edge', { 'is-faint': e.faint, 'is-rel': e.kind === 'relationship' }]} data-from={e.from} data-to={e.to}>
         <line x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} data-y1={e.y1} data-y2={e.y2} data-a={topOf(e.from)} data-b={topOf(e.to)} marker-end={`url(#arr-${model.version})`} marker-start={e.kind === 'relationship' ? `url(#arr-${model.version})` : undefined} />
       </g>
     ))}
@@ -60,12 +60,12 @@ const label = `My model of reality, version ${model.version}: ` +
       </g>
     )}
     {edges.filter((e) => e.over).map((e) => (
-      <g class:list={['m-edge', { 'is-faint': e.faint, 'is-rel': e.kind === 'relationship' }]}>
+      <g class:list={['m-edge', { 'is-faint': e.faint, 'is-rel': e.kind === 'relationship' }]} data-from={e.from} data-to={e.to}>
         <line x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} data-y1={e.y1} data-y2={e.y2} data-a={topOf(e.from)} data-b={topOf(e.to)} marker-end={`url(#arr-${model.version})`} marker-start={e.kind === 'relationship' ? `url(#arr-${model.version})` : undefined} />
       </g>
     ))}
     {edges.filter((e) => e.label).map((e) => (
-      <text x={e.vertical ? e.mx + 8 : e.mx} y={e.vertical ? e.my + 4 : e.my - 10} data-top={(topOf(e.from) + topOf(e.to)) / 2} text-anchor={e.vertical ? 'start' : 'middle'} class="m-edge-label">{e.label}</text>
+      <text x={e.vertical ? e.mx + 8 : e.mx} y={e.vertical ? e.my + 4 : e.my - 10} data-top={(topOf(e.from) + topOf(e.to)) / 2} text-anchor={e.vertical ? 'start' : 'middle'} class="m-edge-label" data-from={e.from} data-to={e.to}>{e.label}</text>
     ))}
   </svg></div>
   {!bare && model.evidence && (

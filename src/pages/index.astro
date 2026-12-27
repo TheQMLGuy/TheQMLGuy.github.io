@@ -105,8 +105,9 @@ import { srcsetFor } from '../lib/pictures';
     s.querySelectorAll('.m-legend, .m-frame').forEach((e) => out.push([e, `g|${e.textContent?.replace(/\s+/g, ' ')}`]));
     return out;
   };
-  // Slow enough to see what each version added, took out and moved: about six seconds on each version.
-  const FADE = 1400, HOLD = 6000;
+  // Each change eases in and out: what was taken out or moved fades away over 1.4 seconds, and what is new rises
+  // over the next 1.4 seconds, starting a little later, so nothing drops off at once. Then the version holds.
+  const OUT = 1400, IN = 1400, LAG = 600, HOLD = 4000;
   const setCap = (f: HTMLElement) => { if (cap) cap.textContent = `My model of reality, version ${f.dataset.version}: ${f.dataset.title}.`; };
   const show = (i: number) => frames.forEach((f, k) => f.classList.toggle('is-on', k === i));
   const step = (a: number, b: number, done: () => void) => {
@@ -114,19 +115,19 @@ import { srcsetFor } from '../lib/pictures';
     const fresh = partsOf(svgOf(frames[b])).filter(([, k]) => !before.has(k)).map(([el]) => el as SVGElement);
     // The new drawing goes underneath with its new parts hidden; the old one lies on top and fades away as one layer.
     // Where the two are the same, the eye sees no change at all.
-    fresh.forEach((el) => { el.style.transition = 'none'; el.style.opacity = '0'; });
     frames[b].classList.add('is-on');
     frames[a].classList.add('is-out');
     setCap(frames[b]);
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      fresh.forEach((el) => { el.style.transition = `opacity ${FADE}ms ease`; el.style.opacity = '1'; });
-      frames[a].style.transition = `opacity ${FADE}ms ease`; frames[a].style.opacity = '0';
-    }));
-    window.setTimeout(() => {
-      fresh.forEach((el) => { el.style.transition = ''; el.style.opacity = ''; });
-      frames[a].classList.remove('is-on', 'is-out'); frames[a].style.transition = ''; frames[a].style.opacity = '';
+    const anims = [
+      frames[a].animate([{ opacity: 1 }, { opacity: 0 }], { duration: OUT, easing: 'ease-in-out', fill: 'forwards' }),
+      ...fresh.map((el) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: IN, delay: LAG, easing: 'ease-in-out', fill: 'both' })),
+    ];
+    // Clean up only once every fade has really finished, however the browser times it.
+    Promise.all(anims.map((x) => x.finished)).catch(() => {}).then(() => {
+      anims.forEach((x) => x.cancel());
+      frames[a].classList.remove('is-on', 'is-out');
       done();
-    }, FADE + 80);
+    });
   };
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (frames.length > 1 && !still) {

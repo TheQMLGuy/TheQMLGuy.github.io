@@ -1,0 +1,134 @@
+---
+// The possibility space lifted into 3D (possibility version 0.7). The flat disc is the map of what could happen; a query
+// raises a bump over the states it expects, and the sharper the bump, the more confident the answer. Every bump holds
+// the same volume, so a sharper bump is also a taller one. Drag to turn the disc. Drawn on a canvas with no library.
+---
+<p-bump class="pb">
+  <div class="pb-stage"><canvas class="pb-canvas" role="img" aria-label="The possibility space as a disc in 3D. A query raises a bump over the states it expects; the sharper the bump, the more confident the answer. Drag to turn it."></canvas></div>
+  <div class="pb-controls" role="group" aria-label="Pick a query">
+    <button type="button" class="pb-q" data-q="none" aria-pressed="false">No question yet</button>
+    <button type="button" class="pb-q" data-q="one" aria-pressed="true">When is dinner?</button>
+    <button type="button" class="pb-q" data-q="two" aria-pressed="false">Dinner after the match?</button>
+  </div>
+  <label class="pb-sure ui-s">How sure <input type="range" class="pb-range" min="0" max="100" value="70" aria-label="How sure: from unsure to sure" /></label>
+  <p class="pb-read ui-s" aria-live="polite"></p>
+</p-bump>
+
+<style>
+  .pb { display: block; margin-top: var(--space-6); }
+  .pb-stage { border: var(--stroke-edge) solid var(--edge); border-radius: var(--radius-2); background: var(--ground-sunk); box-shadow: var(--well); }
+  .pb-canvas { display: block; width: 100%; aspect-ratio: 4 / 3; cursor: grab; touch-action: none; }
+  .pb-canvas:active { cursor: grabbing; }
+  .pb-controls { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+  .pb-q { font: 620 13px/18px var(--font-sans); padding: 6px 10px; border: var(--stroke-edge) solid var(--edge); border-radius: var(--radius-1); background: var(--ground-raised); color: var(--ink); cursor: pointer; }
+  .pb-q[aria-pressed='true'] { background: var(--gilt-wash); color: var(--gilt-ink); }
+  .pb-sure { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-3); color: var(--ink-muted); }
+  .pb-range { flex: 1; accent-color: var(--gilt-ink); }
+  .pb-read { margin: var(--space-2) 0 0; color: var(--ink-muted); }
+</style>
+
+<script>
+  // A custom element, so it starts again on every arrival, also when the site's router swaps pages in.
+  type Bump = { x: number; y: number; w: number };
+  const R = 1, NR = 26, NS = 96;
+  // The three states of the boy's sample space, placed on the disc.
+  const STATES = [
+    { name: '7 pm', x: Math.cos((210 * Math.PI) / 180) * 0.55, y: Math.sin((210 * Math.PI) / 180) * 0.55 },
+    { name: '8 pm', x: 0, y: 0.55 },
+    { name: '9 pm', x: Math.cos((330 * Math.PI) / 180) * 0.55, y: Math.sin((330 * Math.PI) / 180) * 0.55 },
+  ];
+  const QUERIES: Record<string, Bump[] | null> = {
+    none: null,
+    one: [{ x: STATES[1].x, y: STATES[1].y, w: 1 }],
+    two: [{ x: STATES[1].x, y: STATES[1].y, w: 0.5 }, { x: STATES[2].x, y: STATES[2].y, w: 0.5 }],
+  };
+  const SIG_MAX = 0.42, SIG_MIN = 0.07;
+  // Density on the disc: one unit of volume in all, spread flat when there is no query, or in Gaussian bumps.
+  const density = (x: number, y: number, bumps: Bump[] | null, s: number) => {
+    if (!bumps) return 1 / Math.PI;
+    let d = 0;
+    for (const b of bumps) d += (b.w * Math.exp(-((x - b.x) ** 2 + (y - b.y) ** 2) / (2 * s * s))) / (2 * Math.PI * s * s);
+    return d;
+  };
+  const PEAK = 1 / (2 * Math.PI * SIG_MIN * SIG_MIN);
+  const lift = (d: number) => 0.95 * Math.sqrt(d / PEAK);
+
+  class PBump extends HTMLElement {
+    private raf = 0;
+    connectedCallback() {
+      const cv = this.querySelector('canvas') as HTMLCanvasElement;
+      const ctx = cv.getContext('2d')!;
+      const range = this.querySelector('.pb-range') as HTMLInputElement;
+      const read = this.querySelector('.pb-read') as HTMLElement;
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let q = 'one', yaw = -0.5, dragging = false, lastX = 0, idle = 0;
+      // Heights on the grid ease toward their target, so a new query grows out of the old surface.
+      const grid: { x: number; y: number }[] = [];
+      for (let i = 0; i <= NR; i++) for (let j = 0; j < NS; j++) { const r = (i / NR) * R, a = (j / NS) * Math.PI * 2; grid.push({ x: r * Math.cos(a), y: r * Math.sin(a) }); }
+      const z = new Float32Array(grid.length), target = new Float32Array(grid.length);
+      const sigma = () => SIG_MAX - (Number(range.value) / 100) * (SIG_MAX - SIG_MIN);
+      const retarget = () => {
+        const s = sigma(), b = QUERIES[q];
+        grid.forEach((p, k) => (target[k] = lift(density(p.x, p.y, b, s))));
+        const peak = b ? Math.max(...b.map((x) => density(x.x, x.y, b, s))) : 1 / Math.PI;
+        const flat = 1 / Math.PI;
+        read.textContent = !b ? 'No question yet: the surface stays flat. Every state is as likely as any other.'
+          : q === 'two' ? `Two bumps: the question could mean 8 pm or 9 pm. Each peak stands ${Math.round(peak / flat)} times the flat height.`
+          : `One bump over 8 pm, ${Math.round(peak / flat)} times the flat height. Same volume, so sharper is taller.`;
+        if (still) z.set(target);
+      };
+      const colors = () => { const cs = getComputedStyle(document.documentElement); return { ink: cs.getPropertyValue('--ink').trim() || '#ddd', gilt: cs.getPropertyValue('--gilt-ink').trim() || '#d8a640', muted: cs.getPropertyValue('--ink-muted').trim() || '#999' }; };
+      let col = colors();
+      const size = () => { const dpr = Math.min(window.devicePixelRatio || 1, 2); const w = cv.clientWidth; cv.width = w * dpr; cv.height = (w * 3) / 4 * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+      const proj = (x: number, y: number, h: number) => {
+        const W = cv.clientWidth, H = (W * 3) / 4, s = W * 0.40, tilt = 1.0;
+        const xr = x * Math.cos(yaw) - y * Math.sin(yaw), yr = x * Math.sin(yaw) + y * Math.cos(yaw);
+        return [W / 2 + xr * s, H * 0.66 + yr * s * Math.cos(tilt) - h * s * Math.sin(tilt), yr];
+      };
+      const draw = () => {
+        const W = cv.clientWidth, H = (W * 3) / 4;
+        ctx.clearRect(0, 0, W, H);
+        let moving = false;
+        if (!still) for (let k = 0; k < z.length; k++) { const d = target[k] - z[k]; if (Math.abs(d) > 1e-4) { z[k] += d * 0.12; moving = true; } }
+        const line = (pts: number[][], hs: number[]) => {
+          for (let i = 1; i < pts.length; i++) {
+            const t = Math.min(1, (hs[i] + hs[i - 1]) / 1.2);
+            ctx.strokeStyle = t > 0.06 ? col.gilt : col.muted;
+            ctx.globalAlpha = 0.35 + 0.65 * Math.min(1, t * 3);
+            ctx.beginPath(); ctx.moveTo(pts[i - 1][0], pts[i - 1][1]); ctx.lineTo(pts[i][0], pts[i][1]); ctx.stroke();
+          }
+        };
+        ctx.lineWidth = 1;
+        for (let i = 1; i <= NR; i++) { const pts: number[][] = [], hs: number[] = []; for (let j = 0; j <= NS; j++) { const k = i * NS + (j % NS); pts.push(proj(grid[k].x, grid[k].y, z[k])); hs.push(z[k]); } line(pts, hs); }
+        for (let j = 0; j < NS; j += 4) { const pts: number[][] = [], hs: number[] = []; for (let i = 0; i <= NR; i++) { const k = i * NS + j; pts.push(proj(grid[k].x, grid[k].y, z[k])); hs.push(z[k]); } line(pts, hs); }
+        ctx.globalAlpha = 1;
+        ctx.font = '600 12px system-ui, sans-serif'; ctx.textAlign = 'center';
+        for (const st of STATES) {
+          // Each dot sits on the surface, at the height the current query gives its state.
+          const r = Math.hypot(st.x, st.y), a = Math.atan2(st.y, st.x);
+          const k = Math.round((r / R) * NR) * NS + ((Math.round((a / (Math.PI * 2)) * NS) % NS) + NS) % NS;
+          const [px, py] = proj(st.x, st.y, z[k]);
+          ctx.fillStyle = col.ink; ctx.beginPath(); ctx.arc(px, py, 3, 0, Math.PI * 2); ctx.fill();
+          ctx.fillText(st.name, px, py + 16);
+        }
+        if (!dragging && !still) { idle++; if (idle > 90) { yaw += 0.003; moving = true; } }
+        if (moving || dragging) this.raf = requestAnimationFrame(draw); else this.raf = 0;
+      };
+      const kick = () => { if (!this.raf) this.raf = requestAnimationFrame(draw); };
+      this.querySelectorAll<HTMLButtonElement>('.pb-q').forEach((b) => b.addEventListener('click', () => {
+        q = b.dataset.q!; this.querySelectorAll('.pb-q').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        range.disabled = q === 'none'; retarget(); kick();
+      }));
+      range.addEventListener('input', () => { retarget(); kick(); });
+      cv.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; idle = 0; cv.setPointerCapture(e.pointerId); kick(); });
+      cv.addEventListener('pointermove', (e) => { if (!dragging) return; yaw += (e.clientX - lastX) * 0.01; lastX = e.clientX; });
+      const up = () => { dragging = false; idle = 0; kick(); };
+      cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+      new ResizeObserver(() => { size(); kick(); }).observe(cv);
+      new MutationObserver(() => { col = colors(); kick(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+      size(); retarget(); kick();
+    }
+    disconnectedCallback() { cancelAnimationFrame(this.raf); }
+  }
+  if (!customElements.get('p-bump')) customElements.define('p-bump', PBump);
+</script>

@@ -3,7 +3,7 @@
 import data from '../data/possibility/versions.json';
 import { ESSAY_MIN_WORDS } from './model';
 
-export type Part = 'map' | 'rings' | 'directive' | 'shrink' | 'reality' | 'curiosity';
+export type Part = 'map' | 'rings' | 'directive' | 'shrink' | 'reality' | 'curiosity' | 'bump';
 export interface PVersion { version: string; analogy?: string; date: string; title: string; parts: Part[]; summary: string }
 export const about: string = data.about;
 export const pversions: PVersion[] = [...(data.versions as PVersion[])].sort((a, b) => b.version.localeCompare(a.version, undefined, { numeric: true }));

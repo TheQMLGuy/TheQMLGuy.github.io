@@ -9,10 +9,6 @@ import { url } from '../lib/url';
 import ModelDiagram from '../components/ModelDiagram.astro';
 import { latest, versions, versionSlug, summaryHtml } from '../lib/model';
 const chrono = [...versions].reverse();
-// For the build-up on the home page: each part of the newest drawing, with the step (version) where it first appeared.
-const bornAt = Object.fromEntries(latest.nodes.map((n) => [n.id, Math.max(0, chrono.findIndex((v) => v.nodes.some((m) => m.id === n.id)))]));
-const legendAt = Math.max(0, chrono.findIndex((v) => !!v.legend));
-const steps = chrono.map((v) => ({ version: v.version, title: v.title }));
 import { srcsetFor } from '../lib/pictures';
 ---
 <Base title="TheQMLGuy" description="Divyansh Tripathi (TheQMLGuy): what is real, what is possible, what is being projected, and what is ambiguous?">
@@ -51,8 +47,12 @@ import { srcsetFor } from '../lib/pictures';
     </div>
     <aside class="home-model" aria-label="My model of reality, every version in turn">
       <div class="mp" data-count={chrono.length}>
-        <div class="mp-stage" data-born={JSON.stringify(bornAt)} data-legend={legendAt} data-steps={JSON.stringify(steps)}>
-          <ModelDiagram model={latest} bare />
+        <div class="mp-stage">
+          {chrono.map((v, i) => (
+            <div class:list={['mp-frame', { 'is-on': i === chrono.length - 1 }]} data-i={i} data-version={v.version} data-title={v.title}>
+              <ModelDiagram model={v} bare />
+            </div>
+          ))}
         </div>
         <p class="ui-s mp-cap"><span class="mp-v">My model of reality, version {latest.version}: {latest.title}.</span> It grows as I study more, here from the first version to the newest. <a href={url('model/')}>Trace every version</a>.</p>
       </div>
@@ -66,14 +66,17 @@ import { srcsetFor } from '../lib/pictures';
 </Base>
 
 <script>
-  // The model of reality grows on the home page the way it grew: it starts with the parts of version 0.1 and, one
-  // version at a time, the parts each version added simply appear where they sit. Nothing moves; the drawing is the
-  // newest one throughout, so every part stays in its own place. The stage is as tall as the left column, so both
-  // columns always end together.
+  // The model of reality plays through every version as it really was, oldest to newest, then starts again. All the
+  // drawings share one frame, so a part that stays the same between two versions stays exactly where it is. Going to the
+  // next version, only what changed changes: a new part appears in its place, a part that was taken out fades away, and
+  // a part that moved fades out where it was and appears where it now is. Nothing slides. The stage is as tall as the
+  // left column, so both columns always end together.
   const player = document.querySelector<HTMLElement>('.mp');
   const left = document.querySelector<HTMLElement>('.home-left');
   const stage = player?.querySelector<HTMLElement>('.mp-stage');
+  const frames = [...(player?.querySelectorAll<HTMLElement>('.mp-frame') ?? [])];
   const cap = player?.querySelector<HTMLElement>('.mp-v');
+  const svgOf = (f: HTMLElement) => f.querySelector<SVGSVGElement>('svg.model')!;
   const fit = () => {
     if (!player || !stage || !left) return;
     if (window.matchMedia('(max-width: 1100px)').matches) { stage.style.height = ''; return; }
@@ -89,31 +92,49 @@ import { srcsetFor } from '../lib/pictures';
   window.addEventListener('resize', fitSoon);
   fit();
 
-  const HOLD = 2600;
+  // One frame for every version: the largest drawing's size, so the same coordinates land on the same spot.
+  const VW = Math.max(...frames.map((f) => Number(svgOf(f).dataset.vw) || 0));
+  const VH = Math.max(...frames.map((f) => Number(svgOf(f).dataset.vh) || 0));
+  if (VW && VH) frames.forEach((f) => svgOf(f).setAttribute('viewBox', `0 0 ${VW} ${VH}`));
+  // The parts of one drawing, each with a fingerprint of what it is and where it sits.
+  const partsOf = (s: SVGSVGElement) => {
+    const out: [Element, string][] = [];
+    s.querySelectorAll<SVGGElement>('g[data-id]').forEach((g) => out.push([g.closest('a') ?? g, `n|${g.dataset.id}|${g.dataset.x}|${g.dataset.y}|${g.textContent?.replace(/\s+/g, ' ')}`]));
+    s.querySelectorAll<SVGGElement>('g.m-edge').forEach((g) => { const l = g.querySelector('line'); out.push([g, `e|${g.dataset.from}|${g.dataset.to}|${l?.getAttribute('x1')}|${l?.getAttribute('y1')}|${l?.getAttribute('x2')}|${l?.getAttribute('y2')}`]); });
+    s.querySelectorAll<SVGTextElement>('.m-edge-label').forEach((e) => out.push([e, `l|${e.textContent}|${e.getAttribute('x')}|${e.getAttribute('y')}`]));
+    s.querySelectorAll('.m-legend, .m-frame').forEach((e) => out.push([e, `g|${e.textContent?.replace(/\s+/g, ' ')}`]));
+    return out;
+  };
+  const FADE = 700, HOLD = 2600;
+  const setCap = (f: HTMLElement) => { if (cap) cap.textContent = `My model of reality, version ${f.dataset.version}: ${f.dataset.title}.`; };
+  const show = (i: number) => frames.forEach((f, k) => f.classList.toggle('is-on', k === i));
+  const step = (a: number, b: number, done: () => void) => {
+    const before = new Set(partsOf(svgOf(frames[a])).map(([, k]) => k));
+    const fresh = partsOf(svgOf(frames[b])).filter(([, k]) => !before.has(k)).map(([el]) => el as SVGElement);
+    // The new drawing goes underneath with its new parts hidden; the old one lies on top and fades away as one layer.
+    // Where the two are the same, the eye sees no change at all.
+    fresh.forEach((el) => { el.style.transition = 'none'; el.style.opacity = '0'; });
+    frames[b].classList.add('is-on');
+    frames[a].classList.add('is-out');
+    setCap(frames[b]);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      fresh.forEach((el) => { el.style.transition = `opacity ${FADE}ms ease`; el.style.opacity = '1'; });
+      frames[a].style.transition = `opacity ${FADE}ms ease`; frames[a].style.opacity = '0';
+    }));
+    window.setTimeout(() => {
+      fresh.forEach((el) => { el.style.transition = ''; el.style.opacity = ''; });
+      frames[a].classList.remove('is-on', 'is-out'); frames[a].style.transition = ''; frames[a].style.opacity = '';
+      done();
+    }, FADE + 80);
+  };
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (stage && !still) {
-    const born: Record<string, number> = JSON.parse(stage.dataset.born || '{}');
-    const steps: { version: string; title: string }[] = JSON.parse(stage.dataset.steps || '[]');
-    const legendAt = Number(stage.dataset.legend || 0);
-    const svg = stage.querySelector<SVGSVGElement>('svg.model');
-    // Each part of the drawing, with the step at which it appears: a box at its own version, an arrow and its label
-    // once both of its ends are there, the colour key at the version that brought colours.
-    const parts: [Element, number][] = [];
-    svg?.querySelectorAll<SVGGElement>('g[data-id]').forEach((g) => parts.push([g.closest('a') ?? g, born[g.dataset.id!] ?? 0]));
-    svg?.querySelectorAll<SVGElement>('[data-from]').forEach((e) => parts.push([e, Math.max(born[e.dataset.from!] ?? 0, born[e.dataset.to!] ?? 0)]));
-    svg?.querySelectorAll('.m-legend').forEach((e) => parts.push([e, legendAt]));
-    const setStep = (s: number) => {
-      for (const [el, at] of parts) el.classList.toggle('mp-hide', at > s);
-      if (cap && steps[s]) cap.textContent = `My model of reality, version ${steps[s].version}: ${steps[s].title}.`;
-    };
-    let s = 0, timer = 0;
-    stage.classList.add('mp-grow');
-    setStep(0);
+  if (frames.length > 1 && !still) {
+    let i = 0, timer = 0;
+    show(0); setCap(frames[0]);
     const next = () => {
       if (document.hidden) { timer = window.setTimeout(next, HOLD); return; }
-      s = (s + 1) % steps.length;
-      setStep(s);
-      timer = window.setTimeout(next, s === steps.length - 1 ? HOLD * 3 : HOLD);
+      const j = (i + 1) % frames.length;
+      step(i, j, () => { i = j; timer = window.setTimeout(next, j === frames.length - 1 ? HOLD * 3 : HOLD); });
     };
     timer = window.setTimeout(next, HOLD);
     document.addEventListener('astro:before-swap', () => clearTimeout(timer), { once: true });
@@ -202,10 +223,10 @@ import { srcsetFor } from '../lib/pictures';
   .home-essay { max-width: var(--measure-essay); color: var(--ink); }
   .home-model { min-width: 0; }
   .mp-stage { position: relative; }
-  /* A part not yet added is hidden; when its version comes, it fades in where it sits. When the drawing starts over,
-     the later parts leave together. */
-  .mp-stage :global(.mp-hide) { opacity: 0; pointer-events: none; }
-  .mp-grow :global(svg.model a), .mp-grow :global(svg.model [data-from]), .mp-grow :global(svg.model .m-legend) { transition: opacity 0.7s ease; }
+  .mp-frame { display: none; }
+  .mp-frame.is-on { display: block; }
+  /* The old drawing lies on top while it fades away. */
+  .mp-frame.is-out { position: absolute; inset: 0; z-index: 1; pointer-events: none; will-change: opacity; }
   .mp-stage :global(.model-fig), .mp-stage :global(.model-scroll) { height: 100%; }
   .mp-stage :global(svg.model) { width: 100%; height: 100%; display: block; }
   .mp-cap { color: var(--ink-muted); margin: var(--space-2) 0 0; }

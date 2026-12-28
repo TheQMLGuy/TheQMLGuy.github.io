@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Glyph from '../../components/Glyph.astro';
 import HeroDoor from '../../components/HeroDoor.astro';
+import GateCover from '../../components/GateCover.astro';
 import Fold from '../../components/Fold.astro';
 const escHtml = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 import ProjectionDrawing from '../../components/ProjectionDrawing.astro';
@@ -11,11 +12,13 @@ import { url } from '../../lib/url';
 import { Content as FirstEssay } from '../../data/projection/essay.md';
 ---
 <Base title="The Projection Hypothesis · TheQMLGuy" description="Divyansh Tripathi's third core lens, version by version: everything is a projection of reality, and for a rule, the intention is the reality." active="project">
+  <GateCover src="images/durer-draughtsman-lute.jpg" focus="50% 50%" />
   <section class="hero">
     <p class="label"><Glyph name="state" size={16} /> The Projection Hypothesis</p>
     <h1 class="display-l">Everything is a projection.</h1>
     <p class="lede">My third core lens, a sister to reality and possibility. {pversions.length} versions so far, newest first. Each version is one page: its drawing, its short version, then the full essay. Turn the pages with the arrows or the tabs.</p>
     <HeroDoor verb="project" tone="gilt" note="Intention first, then the rule." />
+    <p class="ui-s gate-credit">Projection: Albrecht Dürer, <i>The Draughtsman of the Lute</i> (woodcut, 1525), each point of the lute carried along a string onto the drawing. Public domain, <a href="https://www.metmuseum.org/art/collection/search/387741">The Metropolitan Museum of Art</a>.</p>
   </section>
 
   <nav class="book-bar" aria-label="Versions">

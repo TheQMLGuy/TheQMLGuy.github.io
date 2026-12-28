@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import Glyph from '../../components/Glyph.astro';
+import HeroDoor from '../../components/HeroDoor.astro';
+import { Content } from '../../data/interpretability/discussion.md';
+---
+<Base title="The Interpretability Gate · TheQMLGuy" description="Divyansh Tripathi's gate on interpreting AI models: why a model is read without the data it was born on, and what the data can explain." reading>
+  <section class="hero">
+    <p class="label"><Glyph name="query" size={16} /> The Interpretability Gate</p>
+    <h1 class="display-l">Where did the model <em class="interp-accent">come from</em>?</h1>
+    <p class="lede">My gate on interpreting AI models. People open a model up and ask what its parts mean, long after the data it was trained on has been put away. Here I ask what that data can explain. A running discussion for now, not a model with versions.</p>
+    <HeroDoor verb="interpret" tone="gilt" note="Read the birth, then the body." />
+  </section>
+
+  <section class="section">
+    <article class="essay ve interp"><Content /></article>
+  </section>
+</Base>
+
+<style>
+  .interp-accent { color: var(--gilt-ink); font-style: italic; }
+  .interp :global(table) { width: 100%; border-collapse: collapse; margin: var(--space-5) 0; font-size: 16px; }
+  .interp :global(th), .interp :global(td) { padding: 8px 12px; border-bottom: var(--stroke-hair) solid var(--line); text-align: left; }
+  .interp :global(th) { color: var(--ink-muted); font-weight: 720; }
+  .interp :global(td:first-child) { color: var(--ink); font-weight: 700; }
+</style>

@@ -24,10 +24,10 @@ const markTransform = `translate(81.88 213.14) scale(${MARK_SCALE})`;
   <header class="gates-head">
     <!-- Four discs, one for each lens. The square between them is not drawn: the eye makes it, as the lenses give depth only together. -->
     <div class="gates-orn"><Illusion kind="kanizsa" /></div>
-    <h2 class="display-m gates-title">Four lenses</h2>
-    <p class="ui-s gates-sub">reality, possibility, projection, ambiguity: each one a gate</p>
+    <h2 class="display-m gates-title">Five gates</h2>
+    <p class="ui-s gates-sub">reality, possibility, projection, ambiguity, interpretability</p>
   </header>
-  <nav class="portals portals-main" aria-label="The four main gates">
+  <nav class="portals portals-main" aria-label="The five main gates">
     {actions.filter((a) => a.main).map((a) => (
       <Portal world={a.world} verb={a.verb} tone={a.tone} line={a.line} external={a.reload} href={url(a.href)} art={a.art && url(a.art)} focus={a.focus} />
     ))}
@@ -74,13 +74,14 @@ const markTransform = `translate(81.88 213.14) scale(${MARK_SCALE})`;
   .portals { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, 200px); justify-content: space-between; gap: var(--space-7) var(--space-6); padding-top: var(--space-7); }
   .portals :global(.q-portal) { width: 200px; margin: 0; }
   /* The four main gates stand taller than the other doors, each with its old picture printed inside the arch. */
-  .portals-main { grid-template-columns: repeat(4, 250px); justify-content: space-between; padding-top: var(--space-6); }
-  .portals-main :global(.q-portal) { width: 250px; }
-  .portals-main :global(.q-portal-arch) { height: 380px; --portal-foot: 104px; }
+  .portals-main { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-4); padding-top: var(--space-6); }
+  .portals-main :global(.q-portal) { width: 100%; }
+  .portals-main :global(.q-portal-arch) { height: 340px; --portal-foot: 104px; }
   .portals-main :global(.q-portal-ring) { bottom: 104px; }
-  .portals-main :global(.q-portal-world) { font-size: 28px; }
-  @media (max-width: 1080px) { .portals-main { grid-template-columns: repeat(2, 220px); justify-content: space-around; row-gap: var(--space-6); } .portals-main :global(.q-portal) { width: 220px; } .portals-main :global(.q-portal-arch) { height: 320px; } .portals-main :global(.q-portal-world) { font-size: 26px; } }
+  .portals-main :global(.q-portal-world) { font-size: 24px; overflow-wrap: normal; word-break: keep-all; }
+  @media (max-width: 1080px) { .portals-main { grid-template-columns: repeat(6, 1fr); row-gap: var(--space-6); } .portals-main :global(.q-portal) { grid-column: span 2; } .portals-main :global(.q-portal:nth-child(4)) { grid-column: 2 / span 2; } .portals-main :global(.q-portal) { width: 220px; } .portals-main :global(.q-portal-arch) { height: 320px; } .portals-main :global(.q-portal-world) { font-size: 22px; } }
   @media (max-width: 780px) { .portals-main { grid-template-columns: minmax(0, 300px); justify-content: center; } .portals-main :global(.q-portal) { width: 100%; } .portals-main :global(.q-portal-arch) { height: 360px; } .portals-main :global(.q-portal-world) { font-size: 30px; } }
+  @media (max-width: 780px) { .portals-main :global(.q-portal), .portals-main :global(.q-portal:nth-child(4)) { grid-column: auto; } }
   /* A heading over each row of doors: a hairline, the three rings of every arch, then the words. */
   .gates-head { grid-column: 1 / -1; display: grid; justify-items: center; gap: var(--space-2); text-align: center; padding-top: var(--space-5); }
   .gates-title { margin: 0; color: var(--ink); }

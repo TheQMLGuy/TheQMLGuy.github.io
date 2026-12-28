@@ -1,0 +1,12 @@
+---
+// A gate's cover: its old public-domain picture edge to edge behind the page title, sinking into the ground at its
+// foot, as the engraving does on the home page. The picture is fetched at build time (see .github/workflows/deploy.yml);
+// the page names and links it in a .gate-credit line inside its hero.
+import { url } from '../lib/url';
+import { srcsetFor } from '../lib/pictures';
+interface Props { src: string; focus?: string }
+const { src, focus = '50% 50%' } = Astro.props;
+---
+<div class="gate-cover" aria-hidden="true">
+  <div class="gate-cover-art"><img src={url(src)} srcset={srcsetFor(url(src))} sizes="100vw" alt="" decoding="async" style={`object-position: ${focus}`} /></div>
+</div>

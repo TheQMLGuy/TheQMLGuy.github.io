@@ -49,7 +49,7 @@ import { srcsetFor } from '../lib/pictures';
       <div class="mp" data-count={chrono.length}>
         <div class="mp-stage">
           {chrono.map((v, i) => (
-            <div class:list={['mp-frame', { 'is-on': i === chrono.length - 1 }]} data-i={i} data-version={v.version} data-title={v.title} data-slug={versionSlug(v)}>
+            <div class:list={['mp-frame', { 'is-on': i === chrono.length - 1 }]} data-i={i} data-version={v.version} data-title={v.title}>
               <ModelDiagram model={v} bare />
             </div>
           ))}
@@ -63,14 +63,14 @@ import { srcsetFor } from '../lib/pictures';
   </section>
   <Band src="images/cantino-planisphere.jpg" size="l" focus="50% 45%" alt="The Cantino planisphere of 1502: the coasts of the known world, drawn as far as the mapmakers had seen, with blank sea beyond.">Possibility: the Cantino planisphere (1502), the known world drawn as far as its makers had seen. Public domain, Biblioteca Estense Universitaria, Modena, via <a href="https://commons.wikimedia.org/wiki/File:Cantino_planisphere_(1502).jpg">Wikimedia Commons</a>; more at <a href="https://en.wikipedia.org/wiki/Cantino_planisphere">Wikipedia</a>.</Band>
   <Avatar />
-  <Band src="images/hokusai-great-wave.jpg" size="s" focus="50% 30%" alt="Hokusai's Great Wave: a huge wave curls over three boats, with Mount Fuji small in the distance.">Katsushika Hokusai, <i>Under the Wave off Kanagawa</i> (about 1830 to 1832). Public domain, <a href="https://www.metmuseum.org/art/collection/search/45434">The Metropolitan Museum of Art</a>.</Band>
 </Base>
 
 <script>
-  // The model of reality plays through every version, oldest to newest, then starts again. Between two versions a box
-  // that both share glides from its old place to its new one while the old drawing fades; boxes only in the new one fade
-  // in, and boxes only in the old one fade out: the drawing is edited into the next, the way a sentence is edited letter
-  // by letter. The stage is as tall as the left column, so both columns always end together.
+  // The model of reality plays through every version as it really was, oldest to newest, then starts again. All the
+  // drawings share one frame, so a part that stays the same between two versions stays exactly where it is. Going to the
+  // next version, only what changed changes: a new part appears in its place, a part that was taken out fades away, and
+  // a part that moved fades out where it was and appears where it now is. Nothing slides. The stage is as tall as the
+  // left column, so both columns always end together.
   const player = document.querySelector<HTMLElement>('.mp');
   const left = document.querySelector<HTMLElement>('.home-left');
   const stage = player?.querySelector<HTMLElement>('.mp-stage');
@@ -92,54 +92,108 @@ import { srcsetFor } from '../lib/pictures';
   window.addEventListener('resize', fitSoon);
   fit();
 
-  const HOLD = 3200, MORPH = 1700;
-  const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
-  const nodes = (s: SVGSVGElement) => new Map([...s.querySelectorAll<SVGGElement>('g[data-id]')].map((g) => [g.dataset.id!, g]));
-  const rest = (s: SVGSVGElement) => [...s.querySelectorAll<SVGElement>('.m-edge, .m-edge-label, .m-legend, .m-frame')];
+  // One frame for every version: the largest drawing's size, so the same coordinates land on the same spot.
+  const VW = Math.max(...frames.map((f) => Number(svgOf(f).dataset.vw) || 0));
+  const VH = Math.max(...frames.map((f) => Number(svgOf(f).dataset.vh) || 0));
+  if (VW && VH) frames.forEach((f) => svgOf(f).setAttribute('viewBox', `0 0 ${VW} ${VH}`));
+  // Going from one version to the next happens in four calm steps, so the eye can follow each one:
+  // 1. what the new version takes out fades away;
+  // 2. what stays travels to where it now sits, and its arrows travel with it;
+  // 3. what is new appears in its place;
+  // 4. arrows that now point somewhere else swing to their new end, and new arrows draw themselves out.
+  const P1 = 500, P2 = 1300, P3 = 600, P4 = 800, HOLD = 4000;
+  const ease = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2);
+  const txt = (e: Element | null) => (e?.textContent ?? '').replace(/\s+/g, ' ');
+  type Node = { wrap: SVGElement; x: number; y: number; sig: string };
+  type Edge = { g: SVGGElement; line: SVGLineElement; from: string; to: string; c: number[] };
+  const nodesOf = (s: SVGSVGElement) => new Map<string, Node>([...s.querySelectorAll<SVGGElement>('g[data-id]')].map((g) => [g.dataset.id!, { wrap: (g.closest('a') ?? g) as SVGElement, x: +g.dataset.x!, y: +g.dataset.y!, sig: txt(g) + '|' + g.querySelector('rect')?.getAttribute('width') + '|' + g.querySelector('rect')?.getAttribute('height') }]));
+  const edgesOf = (s: SVGSVGElement): Edge[] => [...s.querySelectorAll<SVGGElement>('g.m-edge')].map((g) => { const l = g.querySelector('line')!; return { g, line: l, from: g.dataset.from!, to: g.dataset.to!, c: ['x1', 'y1', 'x2', 'y2'].map((k) => +l.getAttribute(k)!) }; });
+  const labelsOf = (s: SVGSVGElement) => [...s.querySelectorAll<SVGTextElement>('.m-edge-label')];
+  const setLine = (l: SVGLineElement, c: number[]) => { l.setAttribute('x1', String(c[0])); l.setAttribute('y1', String(c[1])); l.setAttribute('x2', String(c[2])); l.setAttribute('y2', String(c[3])); };
+  const mix = (p: number[], q: number[], k: number) => p.map((v, i) => v + (q[i] - v) * k);
+  const op = (el: Element, v: number) => ((el as SVGElement).style.opacity = String(v));
+  const move = (el: Element, dx: number, dy: number) => ((el as SVGElement).style.transform = dx || dy ? `translate(${dx}px, ${dy}px)` : '');
   const setCap = (f: HTMLElement) => { if (cap) cap.textContent = `My model of reality, version ${f.dataset.version}: ${f.dataset.title}.`; };
   const show = (i: number) => frames.forEach((f, k) => f.classList.toggle('is-on', k === i));
-  // Smooth on a phone as on a desktop: the old drawing fades out as one layer (the browser's compositor does that
-  // without redrawing anything), and only the new drawing is redrawn while its boxes slide. Each shared box starts
-  // where it sat on screen in the old drawing, so nothing jumps, and no viewBox changes mid-way.
-  const morph = (a: number, b: number, done: () => void) => {
+  const step = (a: number, b: number, done: () => void) => {
     const A = svgOf(frames[a]), B = svgOf(frames[b]);
-    const na = nodes(A), nb = nodes(B);
-    frames[b].classList.add('is-on', 'is-in');
-    frames[a].classList.add('is-out');
-    setCap(frames[b]);
-    // Where each shared box of the old drawing sits, in the new drawing's own coordinates.
-    const toB = B.getScreenCTM()?.inverse();
-    const moves: [SVGGElement, number, number][] = [];
-    const fresh: SVGGElement[] = [];
-    nb.forEach((g, id) => {
-      const m = na.get(id);
-      if (!m || !toB) { fresh.push(g); return; }
-      const ra = m.getBoundingClientRect(), rb = g.getBoundingClientRect();
-      const pa = new DOMPoint(ra.left, ra.top).matrixTransform(toB), pb = new DOMPoint(rb.left, rb.top).matrixTransform(toB);
-      const dx = pa.x - pb.x, dy = pa.y - pb.y;
-      if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) moves.push([g, dx, dy]);
+    const nA = nodesOf(A), nB = nodesOf(B), eA = edgesOf(A), eB = edgesOf(B), lA = labelsOf(A), lB = labelsOf(B);
+    // Which box of the old drawing each box of the new one continues: the same id, or else the same kind of box
+    // under the same name (version 0.1 called the rock's entity "rock"; later versions call it "entity").
+    const labelOf = (n: Node) => txt(n.wrap.querySelector('.m-node-label'));
+    const match = new Map<string, string>(), used = new Set<string>();
+    nB.forEach((_, id) => { if (nA.has(id)) { match.set(id, id); used.add(id); } });
+    nB.forEach((n, id) => { if (match.has(id)) return; for (const [ida, m] of nA) if (!used.has(ida) && labelOf(m) === labelOf(n)) { match.set(id, ida); used.add(ida); break; } });
+    const keyA = (e: { from: string; to: string }) => e.from + '>' + e.to;
+    const keyB = (e: { from: string; to: string }) => (match.get(e.from) ?? '?' + e.from) + '>' + (match.get(e.to) ?? '?' + e.to);
+    const aByKey = new Map(eA.map((e) => [keyA(e), e]));
+    const bKeys = new Set(eB.map(keyB));
+    // Old drawing on top, showing only what leaves; new drawing underneath, posed as the old one was.
+    frames[b].classList.add('is-on'); frames[a].classList.add('is-out'); setCap(frames[b]);
+    // The old drawing lies exactly over the new one: same box, so the same point lands on the same spot.
+    frames[a].style.height = `${frames[b].getBoundingClientRect().height}px`;
+    const touched: Element[] = [];
+    const t = (el: Element) => (touched.push(el), el);
+    const pairs = [...match].map(([ib, ia]) => ({ ib, ia, p: nA.get(ia)!, q: nB.get(ib)! }));
+    nA.forEach((n, id) => op(t(n.wrap), used.has(id) && pairs.find((x) => x.ia === id)!.q.sig === n.sig ? 0 : 1));
+    const leaving = eA.filter((e) => !bKeys.has(keyA(e)));
+    eA.forEach((e) => op(t(e.g), leaving.includes(e) ? 1 : 0));
+    lA.forEach((l) => op(t(l), leaving.some((e) => e.from === l.dataset.from && e.to === l.dataset.to) ? 1 : 0));
+    const sameDeco = (sel: string) => txt(A.querySelector(sel)) === txt(B.querySelector(sel));
+    // Each continued box starts where it sat before.
+    const delta = new Map<string, number[]>();
+    pairs.forEach(({ ib, p, q }) => { delta.set(ib, [p.x - q.x, p.y - q.y]); move(t(q.wrap), p.x - q.x, p.y - q.y); move(t(p.wrap), 0, 0); });
+    const kept = new Set(match.keys());
+    nB.forEach((n, id) => { if (!kept.has(id)) op(t(n.wrap), 0); });
+    // Arrows of the new drawing: one that existed before starts on its old line; one whose start existed and used to
+    // point elsewhere swings from that old end; a wholly new one draws out from its start.
+    const deltaA = new Map(pairs.map((x) => [x.ia, delta.get(x.ib)!]));
+    const plan = eB.map((e) => {
+      const old = aByKey.get(keyB(e));
+      if (old) { setLine(e.line, old.c); return { e, kind: 'stay', from: old.c }; }
+      const fa = match.get(e.from);
+      const prev = fa ? eA.find((x) => x.from === fa && !bKeys.has(keyA(x))) : undefined;
+      const d = prev && deltaA.has(prev.to) ? deltaA.get(prev.to)! : [0, 0];
+      const start = prev ? [e.c[0], e.c[1], prev.c[2] - d[0], prev.c[3] - d[1]] : [e.c[0], e.c[1], e.c[0], e.c[1]];
+      op(t(e.g), 0);
+      return { e, kind: prev ? 'swing' : 'new', from: start };
     });
-    const later = rest(B);
-    fresh.forEach((g) => (g.style.opacity = '0'));
-    later.forEach((el) => (el.style.opacity = '0'));
-    const out = frames[a].animate([{ opacity: 1 }, { opacity: 0 }], { duration: MORPH * 0.6, easing: 'ease-in', fill: 'forwards' });
-    const t0 = performance.now();
-    let lastFresh = -1, lastLater = -1;
-    const step = (now: number) => {
-      const t = Math.min(1, (now - t0) / MORPH), e = ease(t);
-      for (const [g, dx, dy] of moves) g.setAttribute('transform', `translate(${(dx * (1 - e)).toFixed(1)} ${(dy * (1 - e)).toFixed(1)})`);
-      const f = Math.round(Math.max(0, (e - 0.35) / 0.65) * 20) / 20, l = Math.round(Math.max(0, (e - 0.55) / 0.45) * 20) / 20;
-      if (f !== lastFresh) { fresh.forEach((g) => (g.style.opacity = String(f))); lastFresh = f; }
-      if (l !== lastLater) { later.forEach((el) => (el.style.opacity = String(l))); lastLater = l; }
-      if (t < 1) return requestAnimationFrame(step);
-      for (const [g] of moves) g.removeAttribute('transform');
-      fresh.forEach((g) => (g.style.opacity = ''));
-      later.forEach((el) => (el.style.opacity = ''));
-      out.cancel();
-      frames[a].classList.remove('is-on', 'is-out'); frames[b].classList.remove('is-in');
+    const lstart = lB.map((l) => { const o = lA.find((x) => x.textContent === l.textContent && keyA({ from: x.dataset.from!, to: x.dataset.to! }) === keyB({ from: l.dataset.from!, to: l.dataset.to! })); t(l); if (!o) { op(l, 0); return null; } return [+o.getAttribute('x')!, +o.getAttribute('y')!, +l.getAttribute('x')!, +l.getAttribute('y')!]; });
+    lB.forEach((l, i) => { const s = lstart[i]; if (s) move(l, s[0] - s[2], s[1] - s[3]); });
+    const decoB = [...B.querySelectorAll('.m-legend, .m-frame')];
+    decoB.forEach((g) => { t(g); op(g, sameDeco(g.classList.contains('m-legend') ? '.m-legend' : '.m-frame') ? 1 : 0); });
+    A.querySelectorAll('.m-legend, .m-frame').forEach((g) => { t(g); op(g, sameDeco(g.classList.contains('m-legend') ? '.m-legend' : '.m-frame') ? 0 : 1); });
+    const t0 = performance.now(), T = P1 + P2 + P3 + P4;
+    const frame = (now: number) => {
+      const s = now - t0;
+      const k1 = ease(s / P1), k2 = ease((s - P1) / P2), k3 = ease((s - P1 - P2) / P3), k4 = ease((s - P1 - P2 - P3) / P4);
+      // 1. leaving
+      nA.forEach((n, id) => { if (!used.has(id)) op(n.wrap, 1 - k1); });
+      leaving.forEach((e) => op(e.g, 1 - k1));
+      lA.forEach((l) => { if (l.style.opacity !== '0') op(l, 1 - k1); });
+      A.querySelectorAll('.m-legend, .m-frame').forEach((g) => { if ((g as SVGElement).style.opacity !== '0') op(g, 1 - k1); });
+      // 2. kept boxes and their arrows travel together; an old copy whose words changed fades as it travels
+      pairs.forEach(({ ib, p, q }) => {
+        const d = delta.get(ib)!;
+        move(q.wrap, d[0] * (1 - k2), d[1] * (1 - k2));
+        if (p.sig !== q.sig) { move(p.wrap, -d[0] * k2, -d[1] * k2); op(p.wrap, 1 - ease(((s - P1) / P2) * 2)); }
+      });
+      plan.forEach((x) => { if (x.kind === 'stay') setLine(x.e.line, mix(x.from, x.e.c, k2)); });
+      lB.forEach((l, i) => { const st = lstart[i]; if (st) move(l, (st[0] - st[2]) * (1 - k2), (st[1] - st[3]) * (1 - k2)); });
+      // 3. new boxes appear in place
+      nB.forEach((n, id) => { if (!kept.has(id)) op(n.wrap, k3); });
+      decoB.forEach((g) => { if (+(g as SVGElement).style.opacity < 1) op(g, k3); });
+      // 4. arrows swing or draw out, then their labels arrive
+      plan.forEach((x) => { if (x.kind !== 'stay') { op(x.e.g, Math.min(1, k4 * 3)); setLine(x.e.line, mix(x.from, x.e.c, k4)); } });
+      lB.forEach((l, i) => { if (!lstart[i]) op(l, ease((s - P1 - P2 - P3 - P4 * 0.6) / (P4 * 0.4))); });
+      if (s < T) return void requestAnimationFrame(frame);
+      // Done: the new drawing stands exactly as drawn.
+      plan.forEach((x) => setLine(x.e.line, x.e.c));
+      touched.forEach((el) => { (el as SVGElement).style.opacity = ''; (el as SVGElement).style.transform = ''; });
+      frames[a].classList.remove('is-on', 'is-out'); frames[a].style.height = '';
       done();
     };
-    requestAnimationFrame(step);
+    requestAnimationFrame(frame);
   };
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (frames.length > 1 && !still) {
@@ -148,7 +202,7 @@ import { srcsetFor } from '../lib/pictures';
     const next = () => {
       if (document.hidden) { timer = window.setTimeout(next, HOLD); return; }
       const j = (i + 1) % frames.length;
-      morph(i, j, () => { i = j; timer = window.setTimeout(next, j === frames.length - 1 ? HOLD * 2 : HOLD); });
+      step(i, j, () => { i = j; timer = window.setTimeout(next, j === frames.length - 1 ? HOLD * 2 : HOLD); });
     };
     timer = window.setTimeout(next, HOLD);
     document.addEventListener('astro:before-swap', () => clearTimeout(timer), { once: true });
@@ -239,9 +293,8 @@ import { srcsetFor } from '../lib/pictures';
   .mp-stage { position: relative; }
   .mp-frame { display: none; }
   .mp-frame.is-on { display: block; }
-  .mp-frame.is-in, .mp-frame.is-out { position: absolute; inset: 0; }
-  .mp-frame.is-out { will-change: opacity; }
-  .mp-frame.is-out { pointer-events: none; }
+  /* The old drawing lies on top while it fades away. */
+  .mp-frame.is-out { position: absolute; top: 0; left: 0; width: 100%; z-index: 1; pointer-events: none; will-change: opacity; }
   .mp-stage :global(.model-fig), .mp-stage :global(.model-scroll) { height: 100%; }
   .mp-stage :global(svg.model) { width: 100%; height: 100%; display: block; }
   .mp-cap { color: var(--ink-muted); margin: var(--space-2) 0 0; }

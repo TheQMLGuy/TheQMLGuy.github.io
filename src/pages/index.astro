@@ -95,7 +95,12 @@ import { srcsetFor } from '../lib/pictures';
   // One frame for every version: the largest drawing's size, so the same coordinates land on the same spot.
   const VW = Math.max(...frames.map((f) => Number(svgOf(f).dataset.vw) || 0));
   const VH = Math.max(...frames.map((f) => Number(svgOf(f).dataset.vh) || 0));
-  if (VW && VH) frames.forEach((f) => svgOf(f).setAttribute('viewBox', `0 0 ${VW} ${VH}`));
+  // Each version is shown at its own size, so the drawing always fills the space beside the passage, small versions
+  // large and big versions smaller. Between two versions the view widens or narrows smoothly while the parts travel,
+  // so a part that stays still lands on the same spot on screen throughout.
+  const boxOf = (f: HTMLElement) => { const s = svgOf(f); return [Number(s.dataset.vw) || VW, Number(s.dataset.vh) || VH]; };
+  const setView = (f: HTMLElement, w: number, h: number) => svgOf(f).setAttribute('viewBox', `0 0 ${w} ${h}`);
+  frames.forEach((f) => { const [w, h] = boxOf(f); setView(f, w, h); });
   // Going from one version to the next happens in four calm steps, so the eye can follow each one:
   // 1. what the new version takes out fades away;
   // 2. what stays travels to where it now sits, and its arrows travel with it;
@@ -164,9 +169,13 @@ import { srcsetFor } from '../lib/pictures';
     decoB.forEach((g) => { t(g); op(g, sameDeco(g.classList.contains('m-legend') ? '.m-legend' : '.m-frame') ? 1 : 0); });
     A.querySelectorAll('.m-legend, .m-frame').forEach((g) => { t(g); op(g, sameDeco(g.classList.contains('m-legend') ? '.m-legend' : '.m-frame') ? 0 : 1); });
     const t0 = performance.now(), T = P1 + P2 + P3 + P4;
+    const [wa, ha] = boxOf(frames[a]), [wb, hb] = boxOf(frames[b]);
     const frame = (now: number) => {
       const s = now - t0;
       const k1 = ease(s / P1), k2 = ease((s - P1) / P2), k3 = ease((s - P1 - P2) / P3), k4 = ease((s - P1 - P2 - P3) / P4);
+      // The view moves from the old drawing's size to the new one's while the parts travel.
+      const kv = ease(s / (P1 + P2)), vw = wa + (wb - wa) * kv, vh = ha + (hb - ha) * kv;
+      setView(frames[a], vw, vh); setView(frames[b], vw, vh);
       // 1. leaving
       nA.forEach((n, id) => { if (!used.has(id)) op(n.wrap, 1 - k1); });
       leaving.forEach((e) => op(e.g, 1 - k1));
@@ -191,6 +200,7 @@ import { srcsetFor } from '../lib/pictures';
       plan.forEach((x) => setLine(x.e.line, x.e.c));
       touched.forEach((el) => { (el as SVGElement).style.opacity = ''; (el as SVGElement).style.transform = ''; });
       frames[a].classList.remove('is-on', 'is-out'); frames[a].style.height = '';
+      setView(frames[a], wa, ha); setView(frames[b], wb, hb);
       done();
     };
     requestAnimationFrame(frame);

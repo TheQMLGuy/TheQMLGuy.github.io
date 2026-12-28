@@ -247,3 +247,6 @@ a.q-portal:hover .q-portal-arch::after { opacity: 1; background-position: -30% 0
 .essay th, .essay td { padding: 8px 12px; border-bottom: var(--stroke-hair) solid var(--line); text-align: left; }
 .essay th { color: var(--ink-muted); font-weight: 720; }
 .essay td:first-child { color: var(--ink); font-weight: 700; }
+
+.essay-fig { margin: var(--space-5) 0; max-width: var(--measure-essay); }
+.essay-fig svg { display: block; }

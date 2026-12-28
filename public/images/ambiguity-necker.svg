@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice">
+  <!-- The ambiguity gate's picture: a Necker cube (Louis Albert Necker, 1832), drawn for this site. One drawing, two
+       boxes: the lines never say which face is in front. -->
+  <rect width="400" height="560" fill="#1b1410"/>
+  <g fill="none" stroke="#d9b45a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M90 230H250V390H90Z"/>
+    <path d="M150 170H310V330H150Z"/>
+    <path d="M90 230L150 170M250 230L310 170M250 390L310 330M90 390L150 330"/>
+  </g>
+  <g fill="none" stroke="#d9b45a" stroke-width="1.4" opacity="0.35">
+    <path d="M40 470H360M40 490H360M40 510H360"/>
+    <path d="M40 90H360M40 70H360M40 50H360"/>
+  </g>
+</svg>

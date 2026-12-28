@@ -1,0 +1,24 @@
+---
+// The version essays now live on the Model of Reality page, one complete reading. Keep the old addresses working.
+import { versions, versionSlug } from '../../lib/model';
+import { url } from '../../lib/url';
+
+export function getStaticPaths() {
+  return versions.map((v) => ({ params: { version: versionSlug(v) }, props: { slug: versionSlug(v), version: v.version } }));
+}
+const { slug, version } = Astro.props as { slug: string; version: string };
+const target = url(`model/#${slug}`);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Version {version} · Model of Reality · TheQMLGuy</title>
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <p>The essay on version {version} is now part of the <a href={target}>Model of Reality page</a>.</p>
+  </body>
+</html>

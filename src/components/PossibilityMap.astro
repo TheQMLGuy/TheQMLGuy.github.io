@@ -1,0 +1,127 @@
+---
+// One version of the map of possibility as an SVG. Each version adds parts to the same picture: the map, its two
+// rings, directives on both sides of the edge, the place bad evidence crossed off, reality around it, and the gaps
+// curiosity pulls at. Only the diagram: shapes, arrows and short labels.
+import { pversions, pslug } from '../lib/possibility';
+import type { PVersion } from '../lib/possibility';
+import { url } from '../lib/url';
+interface Props { v: PVersion; compact?: boolean }
+const { v, compact = false } = Astro.props;
+const has = (p: string) => v.parts.includes(p as any);
+// Each part links to the version where it was born: the oldest version that has it.
+const NAMES: Record<string, string> = { map: 'The map', rings: 'Two rings', directive: 'A directive on either side', shrink: 'Bad evidence shrinks the map', reality: 'Inside reality', curiosity: 'Curiosity at the edge' };
+const bornIn = (p: string) => [...pversions].reverse().find((x) => x.parts.includes(p as any)) ?? v;
+const link = (p: string) => ({ class: 'pm-link', href: url(`possibility/#${pslug(bornIn(p))}`), 'aria-label': `${NAMES[p]}: born in version ${bornIn(p).version}` });
+const id = `pm-${v.version.replace('.', '-')}`;
+const CX = 400, CY = 390, R = 230, RI = 108;
+// A point on the map's edge at an angle (degrees, 0 = right, counter-clockwise).
+const at = (deg: number, r = R) => [CX + r * Math.cos((deg * Math.PI) / 180), CY - r * Math.sin((deg * Math.PI) / 180)];
+const [nx1, ny1] = at(0, R + 8), [nx2, ny2] = at(0, R + 130);
+const wedge = (a: number, b: number) => { const [x1, y1] = at(a, RI + 10), [x2, y2] = at(b, RI + 10), [x3, y3] = at(b, R - 6), [x4, y4] = at(a, R - 6); return `M${x1} ${y1} L${x4} ${y4} A${R - 6} ${R - 6} 0 0 0 ${x3} ${y3} L${x2} ${y2} A${RI + 10} ${RI + 10} 0 0 1 ${x1} ${y1} Z`; };
+const gaps = [100, 140, 300];
+const label = `My possibility space, version ${v.version}: ` + [
+  'a map of what I have attended to; novelty stretches it',
+  has('rings') && 'an inner ring of what I can do inside an outer ring of what I have seen done',
+  has('directive') && 'directives can land inside the map or past its edge',
+  has('shrink') && 'a part crossed off by bad evidence',
+  has('reality') && 'the map sits inside reality, which I treat as endless',
+  has('curiosity') && 'curiosity pulls at gaps in the edge',
+].filter(Boolean).join('; ');
+---
+<figure class="pmap-fig">
+  <div class="pmap-scroll"><svg class:list={['pmap', { compact }]} viewBox="0 0 900 780" role="img" aria-label={label}>
+    <defs>
+      <marker id={`${id}-a`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="pm-arrowhead" /></marker>
+      <marker id={`${id}-g`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="pm-arrowhead-gilt" /></marker>
+    </defs>
+    {has('reality') && (
+      <a {...link('reality')}><g class="pm-reality">
+        <rect x="8" y="8" width="884" height="764" rx="28" />
+        <text x="34" y="46" class="pm-title">Reality</text>
+        <text x="34" y="70" class="pm-small">I treat it as endless</text>
+        <text x="866" y="748" text-anchor="end" class="pm-small">instruments let me see past my body</text>
+      </g></a>
+    )}
+    <a {...link('map')}><circle cx={CX} cy={CY} r={R} class="pm-map" />
+    <text x={CX} y={CY + R + 44} text-anchor="middle" class="pm-title">My map: everything I have attended to</text></a>
+    {has('rings') && (
+      <a {...link('rings')}><g>
+        <text x={CX} y={CY - R + 52} text-anchor="middle" class="pm-label-l">I have seen it done</text>
+        <text x={CX} y={CY - R + 76} text-anchor="middle" class="pm-small">outer ring: possible, not yet mine</text>
+      </g></a>
+    )}
+    {has('shrink') && (
+      <a {...link('shrink')}><g class="pm-shrink">
+        <path d={wedge(212, 256)} />
+        <text x={at(226, R + 30)[0]} y={at(226, R + 30)[1] + 8} text-anchor="end" class="pm-small">crossed off by</text>
+        <text x={at(226, R + 30)[0]} y={at(226, R + 30)[1] + 28} text-anchor="end" class="pm-small">bad evidence</text>
+      </g></a>
+    )}
+    {has('rings') ? (
+      <a {...link('rings')}><g>
+        <circle cx={CX} cy={CY} r={RI} class="pm-inner" />
+        <text x={CX} y={CY - 4} text-anchor="middle" class="pm-title">I can do</text>
+        <text x={CX} y={CY + 20} text-anchor="middle" class="pm-small">inner ring: familiar</text>
+        <line x1={at(155, RI + 6)[0]} y1={at(155, RI + 6)[1]} x2={at(155, R - 34)[0]} y2={at(155, R - 34)[1]} class="pm-line" marker-end={`url(#${id}-a)`} />
+        <text x={at(155, (R + RI) / 2)[0] - 4} y={at(155, (R + RI) / 2)[1] - 16} text-anchor="middle" class="pm-label">learning</text>
+      </g></a>
+    ) : (
+      <g>
+        <text x={CX} y={CY - 8} text-anchor="middle" class="pm-title">familiar</text>
+        <text x={CX} y={CY + 18} text-anchor="middle" class="pm-small">or handed to me as a directive</text>
+      </g>
+    )}
+    {has('directive') && (
+      <a {...link('directive')}><g class="pm-directive">
+        <circle cx={at(40, RI + 58)[0]} cy={at(40, RI + 58)[1]} r="9" class="pm-dot" />
+        <text x={at(40, RI + 58)[0] + 16} y={at(40, RI + 58)[1] + 6} class="pm-label">directive</text>
+        <circle cx={at(40, R + 70)[0]} cy={at(40, R + 70)[1]} r="9" class="pm-dot pm-dot-out" />
+        <text x={at(40, R + 70)[0] + 16} y={at(40, R + 70)[1] + 6} class="pm-label">directive past my edge</text>
+      </g></a>
+    )}
+    <g class="pm-novelty">
+      <path d={`M${at(-12, R)[0]} ${at(-12, R)[1]} Q ${at(0, R + 70)[0]} ${at(0, R + 70)[1]} ${at(12, R)[0]} ${at(12, R)[1]}`} class="pm-bulge" />
+      <line x1={nx1} y1={ny1} x2={nx2} y2={ny2} class="pm-gilt" marker-end={`url(#${id}-g)`} />
+      <text x={nx1 + 26} y={ny1 + 38} text-anchor="start" class="pm-label">novelty stretches it</text>
+    </g>
+    {has('curiosity') && (
+      <a {...link('curiosity')}><g class="pm-curiosity">
+        {gaps.map((g) => { const [x, y] = at(g, R); return <circle cx={x} cy={y} r="14" class="pm-gap" />; })}
+        <text x={at(100, R + 34)[0]} y={at(100, R + 34)[1] - 4} text-anchor="middle" class="pm-label">curiosity: gaps in the edge</text>
+      </g></a>
+    )}
+  </svg></div>
+</figure>
+
+<style>
+  .pmap-fig { margin: 0; }
+  /* Compact: a small copy, as on the home page, keeps only the big names and the shapes, in larger type. */
+  .pmap.compact .pm-small, .pmap.compact .pm-label, .pmap.compact .pm-cross { display: none; }
+  .pmap.compact .pm-title { font-size: 38px; }
+  .pmap.compact .pm-label.pm-keep { display: inline; font-size: 26px; }
+  .pmap.compact .pm-label-l { font-size: 40px; }
+  .pmap-scroll { overflow: visible; }
+  .pmap { display: block; width: 100%; height: auto; }
+  .pm-link { cursor: pointer; }
+  .pm-link:focus-visible { outline: none; }
+  .pm-link:hover .pm-map, .pm-link:focus-visible .pm-map, .pm-link:hover .pm-inner, .pm-link:focus-visible .pm-inner, .pm-link:hover .pm-directive rect, .pm-link:focus-visible .pm-directive rect { stroke: var(--gilt-ink); stroke-width: 3.4; }
+  .pm-link:hover .pm-title, .pm-link:hover .pm-label, .pm-link:hover .pm-small, .pm-link:focus-visible .pm-small { fill: var(--gilt-ink); }
+  .pm-reality rect { fill: none; stroke: var(--ink-muted); stroke-width: 1.6; stroke-dasharray: 8 7; }
+  .pm-map { fill: var(--ground-raised); stroke: var(--edge); stroke-width: 2.4; }
+  .pm-inner { fill: var(--gilt-wash, var(--ground-raised)); stroke: var(--edge); stroke-width: 2; }
+  .pm-title { fill: var(--ink); font-family: var(--font-display); font-weight: 740; font-size: 24px; }
+  .pm-label-l { fill: var(--ink); font-family: var(--font-display); font-weight: 720; font-size: 22px; }
+  .pm-label { fill: var(--ink); font-family: var(--font-sans); font-weight: 650; font-size: 18px; }
+  .pm-small { fill: var(--ink-muted); font-family: var(--font-sans); font-size: 17px; }
+  .pm-line { stroke: var(--ink); stroke-width: 1.6; fill: none; opacity: 0.85; }
+  .pm-gilt { stroke: var(--gilt-ink); stroke-width: 2.2; fill: none; }
+  .pm-arrowhead { fill: var(--ink); }
+  .pm-arrowhead-gilt { fill: var(--gilt-ink); }
+  .pm-bulge { fill: none; stroke: var(--gilt-ink); stroke-width: 2; stroke-dasharray: 6 5; }
+  .pm-directive rect { fill: var(--ground-raised); stroke: var(--edge); stroke-width: 2; }
+  .pm-shrink path { fill: var(--ground); stroke: var(--ink-muted); stroke-width: 1.4; stroke-dasharray: 5 4; }
+  .pm-cross { fill: var(--ink-muted); font-size: 22px; font-family: var(--font-sans); }
+  .pm-dot { fill: var(--gilt-ink); }
+  .pm-dot-out { fill: none; stroke: var(--gilt-ink); stroke-width: 3; }
+  .pm-gap { fill: var(--ground); stroke: var(--gilt-ink); stroke-width: 2; stroke-dasharray: 3 3; }
+</style>

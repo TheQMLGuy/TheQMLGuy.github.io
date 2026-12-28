@@ -1,0 +1,54 @@
+{{HEAD}}
+<title>Ask this site · TheQMLGuy</title>
+<meta name="description" content="Ask anything about TheQMLGuy's site. GPT-2 runs in your own browser, answers from the site's pages and shows where each answer came from.">
+<link rel="stylesheet" href="/assistant/assistant.css">
+</head>
+<body class="is-reading">
+<a class="skip" href="#main">skip to the page</a>
+{{NAV}}
+<div class="sheet"><div class="page" id="main">
+  <section class="hero">
+    <p class="label">ask the site · runs on your device</p>
+    <h1 class="display-l">Ask this site anything.</h1>
+    <p class="lede">GPT-2 runs inside your browser, reads the passages of this site that match your question, and answers with the page each part came from. Your question never leaves your device.</p>
+    {{DOOR}}
+  </section>
+
+  <div class="ask-wrap">
+    <section class="ask-panel" id="device" aria-live="polite">
+      <h2 class="heading-3">First, can your device run it?</h2>
+      <ul class="checks" id="checks"><li><span class="dot"></span>checking…</li></ul>
+      <p class="verdict" id="verdict"></p>
+      <ul class="verdict-why" id="why"></ul>
+      <div class="row">
+        <button class="q-btn q-btn-act" id="load" type="button" disabled>load GPT-2</button>
+        <button class="q-btn q-btn-ghost" id="search-only" type="button">search the site without a model</button>
+        <button class="q-btn q-btn-plain q-btn-s hidden" id="other-variant" type="button"></button>
+      </div>
+      <div class="hidden" id="progress"><div class="bar"><span id="bar"></span></div><p class="bar-label" id="bar-label"></p></div>
+    </section>
+
+    <section class="ask-panel">
+      <form class="ask-form" id="ask">
+        <label class="q-field" style="max-width:none">
+          <span class="q-field-label">your question</span>
+          <textarea class="q-field-input" id="q" rows="2" maxlength="300" placeholder="When should I fine-tune instead of using RAG?"></textarea>
+        </label>
+        <div class="row">
+          <button class="q-btn q-btn-act" type="submit" id="go">ask</button>
+          <button class="q-btn q-btn-ghost q-btn-s hidden" type="button" id="stop">stop GPT-2</button>
+          <span class="fine" id="mode"></span>
+        </div>
+        <div class="chips" id="chips"></div>
+      </form>
+    </section>
+
+    <div class="answers" id="answers" aria-live="polite"></div>
+
+    <p class="fine">It answers only from this site, and says so when the site doesn't cover a question. GPT-2 (OpenAI, 2019, 124 million parameters) is small and old, so the quoted passage is the answer to trust; GPT-2's own sentence is marked by how much of it the passages support. <a href="/assistant/how-it-works/">How it works, and how well it does</a>.</p>
+  </div>
+</div></div>
+{{FOOT}}
+<script type="module" src="/assistant/app.js"></script>
+</body>
+</html>

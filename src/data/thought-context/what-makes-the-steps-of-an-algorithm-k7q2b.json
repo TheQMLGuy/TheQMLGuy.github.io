@@ -1,0 +1,46 @@
+{
+ "previous": [
+  {
+   "work": "The Art of Computer Programming, Volume 1",
+   "by": "Donald Knuth",
+   "year": 1968,
+   "url": "https://en.wikipedia.org/wiki/Algorithm_characterizations",
+   "inner": "algorithm ⇔ finiteness ∧ definiteness ∧ input ∧ output ∧ effectiveness",
+   "says": "I start with what \"complete\" can mean. I listed five things every algorithm must have. It always stops after a finite number of steps. Each step is exactly specified, with no room for ambiguity. It takes inputs, and it gives outputs that have a defined relation to them. And each operation is basic enough that a person could do it exactly, with pencil and paper, in finite time. Two of these answer the note: it finishes, and nothing in it is vague. It is like a recipe that says \"bake for 20 minutes at 180 °C\", not \"bake until it feels right\"."
+  },
+  {
+   "work": "On Computable Numbers, with an Application to the Entscheidungsproblem",
+   "by": "Alan Turing",
+   "year": 1936,
+   "url": "https://en.wikipedia.org/wiki/Turing_machine",
+   "inner": "state q, symbol s under the head\n(q, s) ↦ (write s′, move L or R, go to state q′)\na finite table of such rules",
+   "says": "Knuth says each step must be basic. I said how basic. My machine has a tape of cells and a head. At each step it reads the symbol under the head, and according to its state and a finite table of rules, it writes a symbol, moves one cell left or right, and changes state. Those are the primitives, nothing more. The Church–Turing thesis says machines like mine capture what we mean by an effective method. It is like a clerk with a long strip of paper, a pencil, an eraser and a rulebook, who may only look at one square at a time."
+  },
+  {
+   "work": "Flow Diagrams, Turing Machines and Languages with Only Two Formation Rules",
+   "by": "Corrado Böhm and Giuseppe Jacopini",
+   "year": 1966,
+   "url": "https://en.wikipedia.org/wiki/Structured_program_theorem",
+   "inner": "P ::= S | P ; P | if c then P else P | while c do P\nany computable flow chart ⇒ an equivalent P",
+   "says": "Turing gave the bottom layer. We looked at how steps are joined. Any flow chart that computes something can be rebuilt from only three ways of combining smaller programs: sequence, do this then that; selection, if this do that; and iteration, repeat while something is true. Nothing else is needed. It is like building any wall from three moves: lay a brick, choose which brick, and keep laying until the row is full."
+  },
+  {
+   "work": "An Axiomatic Basis for Computer Programming",
+   "by": "C. A. R. Hoare",
+   "year": 1969,
+   "url": "https://en.wikipedia.org/wiki/Hoare_logic",
+   "inner": "{P} S {Q},  {Q} T {R}\n────────────────────\n{P} S ; T {R}",
+   "says": "Böhm and Jacopini named sequence; I gave it a picture you can check. If S takes the program from a condition P to a condition Q, and T takes it from Q to R, then S followed by T takes it from P to R. The Q in the middle is called the midcondition: it is what the first step hands to the second. The semicolon is not empty; it is a promise about the state between the steps. It is like a relay race, where the baton is the only thing that passes from one runner to the next."
+  },
+  {
+   "work": "Three approaches to the quantitative definition of information",
+   "by": "Andrey Kolmogorov",
+   "year": 1965,
+   "url": "https://en.wikipedia.org/wiki/Kolmogorov_complexity",
+   "inner": "K(x) = min { |p| : U(p) = x }\nthe length of the shortest program that outputs x\nK_U(x) ≤ K_V(x) + c(U, V)",
+   "says": "The note asks for the shortest code for binary search. I gave that question a name: the complexity of a thing is the length of the shortest program that produces it, on a fixed machine. What counts as short depends on what the machine already knows how to do, which is the note's other question, the primitives. The invariance theorem puts a price on that: switching from one description language to another changes the length by at most a fixed amount, and that amount depends only on the two languages, not on the thing being described. Roughly, it is the size of a translator from one to the other. My longer story is in the thought on Kolmogorov complexity on this site. It is like giving directions: \"the house next to the station\" is short only if the listener already knows the station."
+  }
+ ],
+ "turn": "Knuth, Turing, Böhm and Jacopini, Hoare and Kolmogorov turn to me: while and if-else are easy to picture, so what does \"do this, then that\" look like, and to which machine?",
+ "ideas": "The characters build a ladder. Turing gives the primitives: read, write, move, change state. Böhm and Jacopini say three joints are enough to build anything from them. Knuth says what makes the result an algorithm and not a wish: it ends, and every step is exact. Hoare gives the plainest joint, sequence, a picture: a handover in the middle. Kolmogorov asks how short the whole thing can be, and the answer depends on the primitives the machine already has.\n\nWorked examples, offered as ideas to think with, not as my view:\n\n- **Binary search in the three shapes:** hunting 7 in the numbers 1 to 15. Sequence: set low to 1, then high to 15. Iteration: repeat while low is not above high. Inside it, sequence again: take the middle, then test it. Selection: if it is 7, stop; if 7 is smaller, keep the left half; else keep the right. Looks: 8 (too big, keep 1 to 7), 4 (too small, keep 5 to 7), 6 (too small, keep 7 to 7), 7 (found). Four looks.\n- **Sequence as a handover:** start with 2. Add 3, then times 10: 2 + 3 = 5, then 5 × 10 = 50. Swap the order: 2 × 10 = 20, then 20 + 3 = 23. The second step reads what the first one wrote, so the order changes the answer. That handover, 5 in the first case and 20 in the second, is Hoare's midcondition.\n- **When order does not matter:** set x to 1, then y to 2. Swap them and the result is the same, because neither step reads what the other writes. This looks like the two events in version 0.5 of my model, falling and warming in one tick of (1, 1), where the two changes run side by side.\n- **Addition on Turing's machine:** a Turing machine has no \"add\". Write 2 + 3 in unary, one mark per unit: 11+111. One procedure: change the + into a 1, giving 111111, then walk to the end and erase the last 1, giving 11111, which is 5. Written in binary, 10 + 11, the same word \"add\" needs a different procedure, one that carries. So \"add 2 and 3\" does not pick a procedure for this machine; for Python it is one move.\n- **Sorting, then searching:** for a machine whose primitives include sort and search, \"sort, then search\" is two moves joined by a sequence. For Turing's machine, each word has to be built from read, write, move and change state first, so the sentence leaves the procedure open.\n\nAn open question that came up and that I have not taken as my own: is the picture of \"do this, then that\" the thing handed over between the steps, so that a sequence is only as clear as what it hands over?"
+}

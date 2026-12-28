@@ -1,0 +1,35 @@
+---
+// A band of an old public-domain picture between two parts of a page, tinted to the palette. Each of the three home
+// bands is drawn from one of the three main gates: reality, possibility and projection. The pictures are fetched at
+// build time (see .github/workflows/deploy.yml), so the caption always names and links the source.
+import { url } from '../lib/url';
+import { srcsetFor } from '../lib/pictures';
+interface Props { src: string; alt: string; size?: 'l' | 'm' | 's'; focus?: string }
+const { src, alt, size = 'm', focus = '50% 40%' } = Astro.props;
+---
+<figure class:list={['band', `band-${size}`]}>
+  <div class="band-img"><img src={url(src)} srcset={srcsetFor(url(src))} sizes="100vw" alt={alt} loading="lazy" decoding="async" style={`object-position: ${focus}`} /></div>
+  <figcaption class="ui-s"><slot /></figcaption>
+</figure>
+
+<style>
+  .band { margin: var(--space-7) 0 var(--space-4); }
+  .band-img { position: relative; overflow: hidden; border-top: var(--stroke-heavy, 2px) solid var(--edge); border-bottom: var(--stroke-heavy, 2px) solid var(--edge); background: var(--ground-raised); }
+  .band-l .band-img { height: clamp(180px, 26vw, 340px); }
+  .band-m .band-img { height: clamp(130px, 17vw, 230px); }
+  .band-s .band-img { height: clamp(96px, 11vw, 150px); }
+  /* A second, finer rule inside each heavy one, as on an engraved plate's border. */
+  .band-img::before { content: ''; position: absolute; inset: 5px 0; z-index: 1; pointer-events: none; border-top: var(--stroke-hair) solid var(--edge); border-bottom: var(--stroke-hair) solid var(--edge); opacity: 0.55; }
+  /* The picture is a little taller than its window and slides as the page scrolls, so the window looks onto something deeper. */
+  /* Only on a computer: on a phone, moving a filtered picture on every frame of a scroll is too dear. */
+  @supports (animation-timeline: view()) {
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .band-img img { animation: band-drift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    }
+  }
+  @keyframes band-drift { from { transform: translateY(-8%); } to { transform: translateY(8%); } }
+  .band-img img { position: absolute; left: 0; top: -12%; display: block; width: 100%; max-width: none; height: 124%; object-fit: cover; filter: grayscale(1) invert(1) sepia(0.45) brightness(0.92) contrast(1.05); opacity: 0.82; }
+  :global([data-theme="vellum"]) .band-img img, :global([data-theme="light"]) .band-img img { filter: grayscale(1) sepia(0.5) contrast(1.05); opacity: 0.9; mix-blend-mode: multiply; }
+  .band-img::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--ground) 0%, transparent 18%, transparent 82%, var(--ground) 100%); }
+  .band figcaption { color: var(--ink-muted); margin-top: var(--space-2); }
+</style>

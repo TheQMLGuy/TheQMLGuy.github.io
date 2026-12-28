@@ -1,22 +1,314 @@
 ---
 import Base from '../layouts/Base.astro';
 import Avatar from '../components/Avatar.astro';
+import Band from '../components/Band.astro';
+import Illusion from '../components/Illusion.astro';
+import PossibilityMap from '../components/PossibilityMap.astro';
+import { platest } from '../lib/possibility';
 import { url } from '../lib/url';
+import ModelDiagram from '../components/ModelDiagram.astro';
+import { latest, versions, versionSlug, summaryHtml } from '../lib/model';
+const chrono = [...versions].reverse();
+import { srcsetFor } from '../lib/pictures';
 ---
-<Base title="TheQMLGuy" description="TheQMLGuy's World: a world, not a portfolio.">
-  <section class="hero">
-    <p class="label">TheQMLGuy's World</p>
-    <h1 class="display-xl">Think in worlds.</h1>
-    <div class="hero-intro">
-      <!-- The codex Avatar (size l, 104px), served at 2x and 3x for sharp phone screens. -->
-      <span class="q-avatar q-avatar-l hero-photo">
-        <picture>
-          <source type="image/webp" srcset={`${url('images/divyansh-208.webp')} 208w, ${url('images/divyansh-312.webp')} 312w`} sizes="104px" />
-          <img src={url('images/divyansh-208.jpg')} alt="Divyansh Tripathi" width="104" height="104" decoding="async" />
-        </picture>
-      </span>
-      <p class="lede">I'm Divyansh. I build AI systems that do their reasoning in code before the model ever runs. Everything I think is written down here, by hand.</p>
+<Base title="TheQMLGuy" description="Divyansh Tripathi (TheQMLGuy): what is real, what is possible, what is being projected, and what is ambiguous?">
+  <!-- The opening: the Flammarion engraving fills the stage, the traveller putting his head through the sky, and the
+       question stands on it. The four words of the question are the four gates, so each one is a door. -->
+  <section class="home-stage">
+    <div class="stage-art">
+      <img src={url('images/flammarion-engraving.jpg')} srcset={srcsetFor(url('images/flammarion-engraving.jpg'))} sizes="100vw" alt="The Flammarion engraving: a traveller at the edge of the world puts his head through the sky and looks at the workings beyond it." fetchpriority="high" decoding="async" />
+      <span class="stage-stars stage-stars-a" aria-hidden="true"></span>
+      <span class="stage-stars stage-stars-b" aria-hidden="true"></span>
     </div>
+    <div class="stage-words">
+      <p class="stage-by ui-s">
+        <!-- The codex Avatar, served at 2x and 3x for sharp phone screens. -->
+        <span class="q-avatar hero-photo">
+          <picture>
+            <source type="image/webp" srcset={`${url('images/divyansh-208.webp')} 208w, ${url('images/divyansh-312.webp')} 312w`} sizes="64px" />
+            <img src={url('images/divyansh-208.jpg')} alt="Divyansh Tripathi" width="64" height="64" decoding="async" />
+          </picture>
+        </span>
+        <span class="stage-by-words"><b>Divyansh Tripathi</b><span><a href="https://www.linkedin.com/in/divyansh-tripathi-a86375274">LinkedIn</a> · <a href="https://github.com/TheQMLGuy">GitHub</a></span></span>
+      </p>
+      <h1 class="display-xl home-h1">What is <a class="lens" href={url('model/')} data-portal={url('model/')} data-tone="gilt" data-verb="trace">real</a>, what is <a class="lens" href={url('possibility/')} data-portal={url('possibility/')} data-tone="gilt" data-verb="stretch">possible</a>, what is being <a class="lens" href={url('projection/')} data-portal={url('projection/')} data-tone="gilt" data-verb="project">projected</a>, and what is <a class="lens" href={url('ambiguity/')} data-portal={url('ambiguity/')} data-tone="gilt" data-verb="resolve">ambiguous</a>?</h1>
+    </div>
+    <p class="stage-credit ui-s">Reality: the Flammarion engraving, from Camille Flammarion's <i>L'atmosphère</i> (1888). Public domain, via <a href="https://publicdomainreview.org/collection/flammarion-engraving/">The Public Domain Review</a>; more at <a href="https://en.wikipedia.org/wiki/Flammarion_engraving">Wikipedia</a>.</p>
   </section>
+  <section class="hero home-hero">
+    <div class="home-body">
+    <div class="home-left">
+    <article class="home-essay essay">
+      <!-- The box of "to think outside the box, I first build the box", drawn so that the eye cannot settle which box it is. -->
+      <div class="fold-top"><p class="fold-hint ui-s">Click a sentence for the formal version; right-click or long-press it for the same idea in another field.</p><Illusion kind="necker" /></div>
+      <p class="passage"><span class="seg"><span class="s-short" role="button" tabindex="0" aria-expanded="false">Every subject draws a map of some part of the land, and of everything I meet I ask: is this the land, or a map of it?</span><span class="s-long" hidden>Every subject studies a part of reality. Physics takes the laws of nature, chemistry the chemicals, geology the rocks, the philosophy of language our words; philosophy asks what reality is and how its parts hang together, mathematics studies pattern itself, and computer science studies information and how it is processed, in machines and in nature. Each builds a model of its part, so of everything I meet I ask: is this reality, or a model of reality?</span><span class="s-proj" hidden>Every subject draws its map the way a recipe maps a dish: two cooks can follow the same recipe and serve different plates, because the recipe models the dish and is not the dish (<a href="https://en.wikipedia.org/wiki/Map%E2%80%93territory_relation">map and territory</a>). So of everything I meet I ask: is this the land, or a map of it?</span></span><span class="seg"><span class="s-short" role="button" tabindex="0" aria-expanded="false">The land has no edge, so I walk to see how the valleys join, not to reach the end.</span><span class="s-long" hidden>And reality has no end. I find that poetic: the work passes from generation to generation, as physics, still unresolved, shows. So I do not aim for the end; in one lifetime I want to enjoy exploring, understand what has been explored, and see how its layers connect.</span><span class="s-proj" hidden>The land has no edge, the way music has no last tune: with 12 notes there are 12 tunes one note long, 144 two notes long and 1,728 three notes long, and the count multiplies by 12 with every note added. So I walk to see how the valleys join, not to reach the end.</span></span><span class="seg"><span class="s-short" role="button" tabindex="0" aria-expanded="false">I keep a notebook of what I see: my model of reality, now at version {latest.version}, sketched beside this passage.</span><span class="s-long" hidden>What I find goes into my model of reality, young and growing as I study, drawn beside this passage. It is at version {latest.version} now, "{latest.title}". <Fragment set:html={summaryHtml(latest)} /> <a href={url(`model/#${versionSlug(latest)}`)}>Read the full essay on it</a>. Almost everything I know about the rock is my model of it; the rock itself goes on, and after every property I assign it, something is left to know.</span><span class="s-proj" hidden>I keep a notebook of what I see, the way a doctor keeps a chart: each visit adds an entry and the old entries stay. Mine is my model of reality, now at version {latest.version}, sketched beside this passage.</span></span><span class="seg"><span class="s-short" role="button" tabindex="0" aria-expanded="false">Lately the notebook tracks change: one cricket ball moves both the runs and the balls bowled, and I call that step a tick.</span><span class="s-long" hidden>Lately the notebook tracks change. I count change in ticks: steps counted by what happens, not by the clock. A tick can have many dimensions, as many as the things that can change on their own, so leaving a rock in the sun is one tick that raises its volume and its temperature together. For now the <a href="https://en.wikipedia.org/wiki/Finite_difference">calculus of finite differences</a>, real steps rather than infinitely small ones, is closest to what I mean: calculus, for me, is the study of ticks.</span><span class="s-proj" hidden>Lately the notebook tracks change, the way one card payment changes two balances at once: mine goes down and the shop's goes up. A step that moves many things at once, I call a tick.</span></span><span class="seg"><span class="s-short" role="button" tabindex="0" aria-expanded="false">It is written in pencil, so a better look can always redraw a line.</span><span class="s-long" hidden>It is written in pencil. <a href="https://en.wikipedia.org/wiki/Charles_Sanders_Peirce">Charles Sanders Peirce</a> named this way of holding what I think: <a href="https://en.wikipedia.org/wiki/Fallibilism">fallibilism</a>, the view that our knowledge "is never absolute but always swims, as it were, in a continuum of uncertainty and of indeterminacy". It does not mean believing nothing; it means never blocking the way of inquiry, since even our surest beliefs could prove wrong. Whatever my mind takes as true now, I hold openly, happily and gracefully, and let new evidence grow it, so a better look can always redraw a line.</span><span class="s-proj" hidden>It is written in pencil, the way physics wrote Newton: his gravity could not fully explain how Mercury's orbit slowly turns, and in 1915 Einstein's general relativity accounted for the gap (<a href="https://en.wikipedia.org/wiki/Tests_of_general_relativity">tests of general relativity</a>). The line was redrawn, not torn out, and Newton's sketch still serves for most of everyday life. A better look can always redraw a line.</span></span><span class="seg"><span class="s-short" role="button" tabindex="0" aria-expanded="false">Still, pencil needs paper: to think outside the box, I first build the box.</span><span class="s-long" hidden>Still, pencil needs paper. <a href="https://en.wikipedia.org/wiki/Thomas_Kuhn">Thomas Kuhn</a> saw it in science, in <a href="https://en.wikipedia.org/wiki/The_Structure_of_Scientific_Revolutions"><i>The Structure of Scientific Revolutions</i></a> (1962): an anomaly shows up only against what a working paradigm expects, so a field needs its box before anything can break it. <a href="https://en.wikipedia.org/wiki/Igor_Stravinsky">Igor Stravinsky</a> said the same of music in his <i>Poetics of Music</i>: the limits he set himself were what freed him to compose. So I build my model one dated version at a time, let a thought arrive and fill it in later, and watch for where it cracks: to think outside the box, I first build the box.</span><span class="s-proj" hidden>Still, pencil needs paper, the way a chess move surprises only someone who knows the rules: the rules are the box, and every clever move happens inside it. To think outside the box, I first build the box.</span></span><span class="seg"><span class="s-short" role="button" tabindex="0" aria-expanded="false">I fill it with comparisons, because a new idea clicks only when it reminds me of something I have lived.</span><span class="s-long" hidden>I fill it with comparisons, because we understand something when we can map it onto a behaviour we have already lived, so I explain things through analogies built on what we use every day. Without one, attention in AI reads: each value is weighed by how well its key matches the query. With one: you walk into a library with a question and read most from the books whose labels best match it. If we do not understand how something behaves, or have no motive to, we cannot learn it swiftly. <a href="https://en.wikipedia.org/wiki/Dedre_Gentner">Dedre Gentner</a>'s <a href="https://en.wikipedia.org/wiki/Structure-mapping_theory">structure-mapping theory</a> (1983) gives the mechanism: an analogy carries the relations of something familiar over to something new. <a href="https://en.wikipedia.org/wiki/Douglas_Hofstadter">Douglas Hofstadter</a> is one of my great inspirations. His lecture <a href="https://shc.stanford.edu/stanford-humanities-center/events/douglas-hofstadter-analogy-core-cognition">Analogy as the Core of Cognition</a> (Stanford, 2006) thinks the way I think, and it resembled me so closely that I cannot say how good it was to hear; <a href={url('thoughts/analogical-layer/')}>my analogical layer</a> starts there. A new idea clicks only when it reminds me of something I have lived.</span><span class="s-proj" hidden>I fill it with comparisons, the way medicine first explains the heart as a pump, because a pump is something a student has already seen work. A new idea clicks only when it reminds me of something I have lived.</span></span><span class="seg"><span class="s-short" role="button" tabindex="0" aria-expanded="false">I keep a second map too, of what I think is possible: the streets I can walk, and the streets I have only seen others walk.</span><span class="s-long" hidden>I keep a second map too: my map of possibility, the things I count as possible, which for me is everything I have given my attention to, as <a href="https://psychclassics.yorku.ca/James/Principles/prin11.htm">William James</a> tied experience to attention. <strong>The map has two rings: what I can do, and what I know is possible only because I have seen someone else do it,</strong> which <a href="https://en.wikipedia.org/wiki/Self-efficacy">Albert Bandura</a> called vicarious experience; learning is the inner ring catching up with the outer. Novelty is what stretches that map, when I think, oh, this is also possible; what stays inside it is familiar. A directive can sit on either side: asked for something I think impossible, I can grow my inner ring with someone else's outer one. Inside the map, Bayesian updating moves the weights; it can shrink the map, when bad evidence taken too early rules a place out and I stop looking there, but only novelty stretches it. Reinforcement learning names the choice on a map I already have: <a href="https://en.wikipedia.org/wiki/Exploration%E2%80%93exploitation_dilemma">exploitation</a> walks back into the lit rooms, exploration turns the torch to the dark corners; novelty adds a room. <a href={url('possibility/')}>The map of possibility</a> grows one version at a time, drawn below this passage, and <a href={url('thoughts/map-of-possibility/')}>its long thought</a> sets it against <a href="https://en.wikipedia.org/wiki/Stuart_Kauffman">Stuart Kauffman</a>'s adjacent possible and Margaret Boden's creativity. That is my second map, beside the notebook.</span><span class="s-proj" hidden>I keep a second map too, of what I think is possible, with two rings like a language: the words I can say, and the larger set I understand but cannot use yet (<a href="https://en.wikipedia.org/wiki/Vocabulary">receptive and productive vocabulary</a>). In my map they are the streets I can walk, and the streets I have only seen others walk.</span></span><span class="seg"><span class="s-short" role="button" tabindex="0" aria-expanded="false">Both sit inside a land far bigger than either, which instruments help me see, and I still wonder who is looking.</span><span class="s-long" hidden>Both sit inside reality: my map of possibility is always a subset of it. I treat reality as infinite; it may not be, but treating it so keeps me stretching my map. The common mistake is to confuse the two and value the model over what it models, the warning of <a href="https://en.wikipedia.org/wiki/Map%E2%80%93territory_relation">Alfred Korzybski</a> (the map is not the territory), <a href="https://en.wikipedia.org/wiki/Reification_(fallacy)">Alfred North Whitehead</a> and <a href="https://en.wikipedia.org/wiki/All_models_are_wrong">George Box</a>. It shows most starkly in AI: we call the model a black box as if we had solved the data, but the model is a black box because reality is. A possibility counts only if reality allows it. Even "impossible" is a model: a law holds inside its conditions, as a triangle's angles make 180 degrees on a flat sheet and more on a ball. My body is limited, so my mind is too; I see light only from about 380 to 750 nanometres. Instruments are my interface to reality, and <a href="https://en.wikipedia.org/wiki/Sidereus_Nuncius">Galileo's telescope</a> and the <a href="https://en.wikipedia.org/wiki/Event_Horizon_Telescope">black hole seen in 2019</a> are what that looks like. But if the body and the mind are both interfaces, who is it that is trying to understand? <a href="https://en.wikipedia.org/wiki/Cogito,_ergo_sum">Descartes</a> found a doubter he could not doubt, <a href="https://en.wikipedia.org/wiki/Cartesian_theater">Dennett</a> warned that a watcher inside needs its own watcher, <a href="https://en.wikipedia.org/wiki/Bundle_theory">Hume</a> and <a href="https://en.wikipedia.org/wiki/Anatta">the Buddha</a> found no fixed self, <a href="https://en.wikipedia.org/wiki/Sakshi_(Witness)">Advaita</a> names a witness that is never seen, and <a href="https://en.wikipedia.org/wiki/I_Am_a_Strange_Loop">Hofstadter</a> calls the I a strange loop. Curiosity is my next step: for now, the edge of the map has a motivation to stretch itself, as <a href="https://doi.org/10.1037/0033-2909.116.1.75">Loewenstein's knowledge gap</a> and Piaget's disequilibrium hint. So both maps sit inside a land far bigger than either, and I still wonder who is looking.</span><span class="s-proj" hidden>Both sit inside a land far bigger than either, the way hearing has an edge: people hear sound up to about 20,000 vibrations a second, and ultrasound machines use sound above that to see inside the body (<a href="https://en.wikipedia.org/wiki/Medical_ultrasound">medical ultrasound</a>). Instruments help me see past my edge, and I still wonder who is looking.</span></span><span class="seg"><span class="s-short" role="button" tabindex="0" aria-expanded="false">My third lens: a rule is the shadow of an intention, so I ask whether the intention is right and whether the shadow keeps its shape.</span><span class="s-long" hidden>My third lens is projection: everything is a projection of reality. I do not think "is this reality, or a model of it?" is the complete question. If this is reality, how do we project it? And if it is not, what is it a projection of? There is an ultimate reality, and then there are layers of projection, and one thing can be a projection of another without being reality itself. For rules made by people, or by anything whose intention we can assess, the intention is the reality and the rule is its projection. So rather than only arguing about a rule, I ask two things: whether the intention is right, and whether the rule projects it properly, without drifting to an intention we would not want, as in the long debates over a constitution. <a href={url('projection/')}>The projection hypothesis</a> has the earlier work on it, from Plato's cave to Goodhart's law and Wolfram's rules. A rule is the shadow of an intention, and I ask whether the intention is right and whether the shadow keeps its shape.</span><span class="s-proj" hidden>My third lens is about shadows, like football's offside rule: its intention is broadly to stop players waiting by the other team's goal (<a href="https://en.wikipedia.org/wiki/Offside_(association_football)">offside</a>), so arguing over a close call is really asking whether the rule keeps the intention's shape. I ask that of every rule, and whether the intention is right.</span></span><span class="seg"><span class="s-short" role="button" tabindex="0" aria-expanded="false">My fourth lens is ambiguity: before I act on a request, I ask what is still open in it, how it is done or what is meant, and who can settle it.</span><span class="s-long" hidden>My fourth lens is ambiguity. A request can be open in two ways: it can be unclear how the thing is done, which I call procedural ambiguity, or what is meant, which I call contextual ambiguity. Three layers can settle it: the system, when its own <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-10.html">primitives</a> can do the work; a book, when the primitives are not there, as with sorting; and the user, when it is a decision only they can make, such as what they give as input. <a href="https://www.cs.utexas.edu/~EWD/transcriptions/EWD06xx/EWD667.html">Dijkstra</a> warned that natural language makes it easy to write nonsense that does not look like nonsense. Ambiguity is the whole problem, and that is no reason not to work on it: I think the real answer is adding type theory to English itself, as <a href="https://en.wikipedia.org/wiki/Montague_grammar">Montague</a> began to in 1970. <a href={url('ambiguity/')}>The ambiguity gate</a> starts here and improves with every case I meet. Before I act on a request, I ask what is still open in it, and who can settle it.</span><span class="s-proj" hidden>My fourth lens is about what is left open, as when I tell a taxi driver, "Take me to the station": driving is the driver's own skill, the way to a new station is in the map book, and which station I mean, only I can say. Before I act on a request, I ask what is still open in it, and who can settle it.</span></span><span class="seg"><span class="s-short" role="button" tabindex="0" aria-expanded="false">No lens is enough alone; like two eyes, they give depth together.</span><span class="s-long" hidden>No lens is enough alone. Reality is not a mathematics exercise: politics needs economics, mathematics and social science at once. Each lens says something alone, but the beautiful things appear when they speak together.</span><span class="s-proj" hidden>No lens is enough alone, the way a phone needs four or more GPS satellites in view, because one alone cannot fix a position (<a href="https://en.wikipedia.org/wiki/Global_Positioning_System">GPS</a>). Like two eyes, the lenses give depth together.</span></span></p>
+    </article>
+      <div class="home-pmap"><PossibilityMap v={platest} compact /><p class="ui-s home-pmap-cap">My possibility space, version {platest.version}, drawn as a map: click a part, or <a href={url('possibility/')}>turn through every version</a>.</p></div>
+    </div>
+    <aside class="home-model" aria-label="My model of reality, every version in turn">
+      <div class="mp" data-count={chrono.length}>
+        <div class="mp-stage">
+          {chrono.map((v, i) => (
+            <div class:list={['mp-frame', { 'is-on': i === chrono.length - 1 }]} data-i={i} data-version={v.version} data-title={v.title}>
+              <ModelDiagram model={v} bare />
+            </div>
+          ))}
+        </div>
+        <p class="ui-s mp-cap"><span class="mp-v">My model of reality, version {latest.version}: {latest.title}.</span> It grows as I study more, here from the first version to the newest. <a href={url('model/')}>Trace every version</a>.</p>
+      </div>
+    </aside>
+    </div>
+    <!-- A plain HTML page outside the router (it hosts a model worker), so it loads normally. -->
+    <p class="home-ask"><a class="q-btn q-btn-plain" href={url('assistant/')} data-astro-reload>ask this site anything, answered on your device <svg class="q-btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a></p>
+  </section>
+  <Band src="images/cantino-planisphere.jpg" size="l" focus="50% 45%" alt="The Cantino planisphere of 1502: the coasts of the known world, drawn as far as the mapmakers had seen, with blank sea beyond.">Possibility: the Cantino planisphere (1502), the known world drawn as far as its makers had seen. Public domain, Biblioteca Estense Universitaria, Modena, via <a href="https://commons.wikimedia.org/wiki/File:Cantino_planisphere_(1502).jpg">Wikimedia Commons</a>; more at <a href="https://en.wikipedia.org/wiki/Cantino_planisphere">Wikipedia</a>.</Band>
   <Avatar />
 </Base>
+
+<script>
+  // The model of reality plays through every version as it really was, oldest to newest, then starts again. All the
+  // drawings share one frame, so a part that stays the same between two versions stays exactly where it is. Going to the
+  // next version, only what changed changes: a new part appears in its place, a part that was taken out fades away, and
+  // a part that moved fades out where it was and appears where it now is. Nothing slides. The stage is as tall as the
+  // left column, so both columns always end together.
+  const player = document.querySelector<HTMLElement>('.mp');
+  const left = document.querySelector<HTMLElement>('.home-left');
+  const stage = player?.querySelector<HTMLElement>('.mp-stage');
+  const frames = [...(player?.querySelectorAll<HTMLElement>('.mp-frame') ?? [])];
+  const cap = player?.querySelector<HTMLElement>('.mp-v');
+  const svgOf = (f: HTMLElement) => f.querySelector<SVGSVGElement>('svg.model')!;
+  const fit = () => {
+    if (!player || !stage || !left) return;
+    if (window.matchMedia('(max-width: 1100px)').matches) { stage.style.height = ''; return; }
+    const other = player.getBoundingClientRect().height - stage.getBoundingClientRect().height;
+    stage.style.height = `${Math.max(320, left.getBoundingClientRect().height - other)}px`;
+  };
+  // While a sentence is being edited letter by letter, the left column changes height on every frame. Resizing the
+  // drawing on every one of those frames redraws it each time and makes the editing stutter, so the drawing follows
+  // only once the column has held still for a moment.
+  let settle = 0;
+  const fitSoon = () => { clearTimeout(settle); settle = window.setTimeout(() => requestAnimationFrame(fit), 140); };
+  if (left) new ResizeObserver(fitSoon).observe(left);
+  window.addEventListener('resize', fitSoon);
+  fit();
+
+  // One frame for every version: the largest drawing's size, so the same coordinates land on the same spot.
+  const VW = Math.max(...frames.map((f) => Number(svgOf(f).dataset.vw) || 0));
+  const VH = Math.max(...frames.map((f) => Number(svgOf(f).dataset.vh) || 0));
+  if (VW && VH) frames.forEach((f) => svgOf(f).setAttribute('viewBox', `0 0 ${VW} ${VH}`));
+  // Going from one version to the next happens in four calm steps, so the eye can follow each one:
+  // 1. what the new version takes out fades away;
+  // 2. what stays travels to where it now sits, and its arrows travel with it;
+  // 3. what is new appears in its place;
+  // 4. arrows that now point somewhere else swing to their new end, and new arrows draw themselves out.
+  const P1 = 500, P2 = 1300, P3 = 600, P4 = 800, HOLD = 4000;
+  const ease = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2);
+  const txt = (e: Element | null) => (e?.textContent ?? '').replace(/\s+/g, ' ');
+  type Node = { wrap: SVGElement; x: number; y: number; sig: string };
+  type Edge = { g: SVGGElement; line: SVGLineElement; from: string; to: string; c: number[] };
+  const nodesOf = (s: SVGSVGElement) => new Map<string, Node>([...s.querySelectorAll<SVGGElement>('g[data-id]')].map((g) => [g.dataset.id!, { wrap: (g.closest('a') ?? g) as SVGElement, x: +g.dataset.x!, y: +g.dataset.y!, sig: txt(g) + '|' + g.querySelector('rect')?.getAttribute('width') + '|' + g.querySelector('rect')?.getAttribute('height') }]));
+  const edgesOf = (s: SVGSVGElement): Edge[] => [...s.querySelectorAll<SVGGElement>('g.m-edge')].map((g) => { const l = g.querySelector('line')!; return { g, line: l, from: g.dataset.from!, to: g.dataset.to!, c: ['x1', 'y1', 'x2', 'y2'].map((k) => +l.getAttribute(k)!) }; });
+  const labelsOf = (s: SVGSVGElement) => [...s.querySelectorAll<SVGTextElement>('.m-edge-label')];
+  const setLine = (l: SVGLineElement, c: number[]) => { l.setAttribute('x1', String(c[0])); l.setAttribute('y1', String(c[1])); l.setAttribute('x2', String(c[2])); l.setAttribute('y2', String(c[3])); };
+  const mix = (p: number[], q: number[], k: number) => p.map((v, i) => v + (q[i] - v) * k);
+  const op = (el: Element, v: number) => ((el as SVGElement).style.opacity = String(v));
+  const move = (el: Element, dx: number, dy: number) => ((el as SVGElement).style.transform = dx || dy ? `translate(${dx}px, ${dy}px)` : '');
+  const setCap = (f: HTMLElement) => { if (cap) cap.textContent = `My model of reality, version ${f.dataset.version}: ${f.dataset.title}.`; };
+  const show = (i: number) => frames.forEach((f, k) => f.classList.toggle('is-on', k === i));
+  const step = (a: number, b: number, done: () => void) => {
+    const A = svgOf(frames[a]), B = svgOf(frames[b]);
+    const nA = nodesOf(A), nB = nodesOf(B), eA = edgesOf(A), eB = edgesOf(B), lA = labelsOf(A), lB = labelsOf(B);
+    // Which box of the old drawing each box of the new one continues: the same id, or else the same kind of box
+    // under the same name (version 0.1 called the rock's entity "rock"; later versions call it "entity").
+    const labelOf = (n: Node) => txt(n.wrap.querySelector('.m-node-label'));
+    const match = new Map<string, string>(), used = new Set<string>();
+    nB.forEach((_, id) => { if (nA.has(id)) { match.set(id, id); used.add(id); } });
+    nB.forEach((n, id) => { if (match.has(id)) return; for (const [ida, m] of nA) if (!used.has(ida) && labelOf(m) === labelOf(n)) { match.set(id, ida); used.add(ida); break; } });
+    const keyA = (e: { from: string; to: string }) => e.from + '>' + e.to;
+    const keyB = (e: { from: string; to: string }) => (match.get(e.from) ?? '?' + e.from) + '>' + (match.get(e.to) ?? '?' + e.to);
+    const aByKey = new Map(eA.map((e) => [keyA(e), e]));
+    const bKeys = new Set(eB.map(keyB));
+    // Old drawing on top, showing only what leaves; new drawing underneath, posed as the old one was.
+    frames[b].classList.add('is-on'); frames[a].classList.add('is-out'); setCap(frames[b]);
+    // The old drawing lies exactly over the new one: same box, so the same point lands on the same spot.
+    frames[a].style.height = `${frames[b].getBoundingClientRect().height}px`;
+    const touched: Element[] = [];
+    const t = (el: Element) => (touched.push(el), el);
+    const pairs = [...match].map(([ib, ia]) => ({ ib, ia, p: nA.get(ia)!, q: nB.get(ib)! }));
+    nA.forEach((n, id) => op(t(n.wrap), used.has(id) && pairs.find((x) => x.ia === id)!.q.sig === n.sig ? 0 : 1));
+    const leaving = eA.filter((e) => !bKeys.has(keyA(e)));
+    eA.forEach((e) => op(t(e.g), leaving.includes(e) ? 1 : 0));
+    lA.forEach((l) => op(t(l), leaving.some((e) => e.from === l.dataset.from && e.to === l.dataset.to) ? 1 : 0));
+    const sameDeco = (sel: string) => txt(A.querySelector(sel)) === txt(B.querySelector(sel));
+    // Each continued box starts where it sat before.
+    const delta = new Map<string, number[]>();
+    pairs.forEach(({ ib, p, q }) => { delta.set(ib, [p.x - q.x, p.y - q.y]); move(t(q.wrap), p.x - q.x, p.y - q.y); move(t(p.wrap), 0, 0); });
+    const kept = new Set(match.keys());
+    nB.forEach((n, id) => { if (!kept.has(id)) op(t(n.wrap), 0); });
+    // Arrows of the new drawing: one that existed before starts on its old line; one whose start existed and used to
+    // point elsewhere swings from that old end; a wholly new one draws out from its start.
+    const deltaA = new Map(pairs.map((x) => [x.ia, delta.get(x.ib)!]));
+    const plan = eB.map((e) => {
+      const old = aByKey.get(keyB(e));
+      if (old) { setLine(e.line, old.c); return { e, kind: 'stay', from: old.c }; }
+      const fa = match.get(e.from);
+      const prev = fa ? eA.find((x) => x.from === fa && !bKeys.has(keyA(x))) : undefined;
+      const d = prev && deltaA.has(prev.to) ? deltaA.get(prev.to)! : [0, 0];
+      const start = prev ? [e.c[0], e.c[1], prev.c[2] - d[0], prev.c[3] - d[1]] : [e.c[0], e.c[1], e.c[0], e.c[1]];
+      op(t(e.g), 0);
+      return { e, kind: prev ? 'swing' : 'new', from: start };
+    });
+    const lstart = lB.map((l) => { const o = lA.find((x) => x.textContent === l.textContent && keyA({ from: x.dataset.from!, to: x.dataset.to! }) === keyB({ from: l.dataset.from!, to: l.dataset.to! })); t(l); if (!o) { op(l, 0); return null; } return [+o.getAttribute('x')!, +o.getAttribute('y')!, +l.getAttribute('x')!, +l.getAttribute('y')!]; });
+    lB.forEach((l, i) => { const s = lstart[i]; if (s) move(l, s[0] - s[2], s[1] - s[3]); });
+    const decoB = [...B.querySelectorAll('.m-legend, .m-frame')];
+    decoB.forEach((g) => { t(g); op(g, sameDeco(g.classList.contains('m-legend') ? '.m-legend' : '.m-frame') ? 1 : 0); });
+    A.querySelectorAll('.m-legend, .m-frame').forEach((g) => { t(g); op(g, sameDeco(g.classList.contains('m-legend') ? '.m-legend' : '.m-frame') ? 0 : 1); });
+    const t0 = performance.now(), T = P1 + P2 + P3 + P4;
+    const frame = (now: number) => {
+      const s = now - t0;
+      const k1 = ease(s / P1), k2 = ease((s - P1) / P2), k3 = ease((s - P1 - P2) / P3), k4 = ease((s - P1 - P2 - P3) / P4);
+      // 1. leaving
+      nA.forEach((n, id) => { if (!used.has(id)) op(n.wrap, 1 - k1); });
+      leaving.forEach((e) => op(e.g, 1 - k1));
+      lA.forEach((l) => { if (l.style.opacity !== '0') op(l, 1 - k1); });
+      A.querySelectorAll('.m-legend, .m-frame').forEach((g) => { if ((g as SVGElement).style.opacity !== '0') op(g, 1 - k1); });
+      // 2. kept boxes and their arrows travel together; an old copy whose words changed fades as it travels
+      pairs.forEach(({ ib, p, q }) => {
+        const d = delta.get(ib)!;
+        move(q.wrap, d[0] * (1 - k2), d[1] * (1 - k2));
+        if (p.sig !== q.sig) { move(p.wrap, -d[0] * k2, -d[1] * k2); op(p.wrap, 1 - ease(((s - P1) / P2) * 2)); }
+      });
+      plan.forEach((x) => { if (x.kind === 'stay') setLine(x.e.line, mix(x.from, x.e.c, k2)); });
+      lB.forEach((l, i) => { const st = lstart[i]; if (st) move(l, (st[0] - st[2]) * (1 - k2), (st[1] - st[3]) * (1 - k2)); });
+      // 3. new boxes appear in place
+      nB.forEach((n, id) => { if (!kept.has(id)) op(n.wrap, k3); });
+      decoB.forEach((g) => { if (+(g as SVGElement).style.opacity < 1) op(g, k3); });
+      // 4. arrows swing or draw out, then their labels arrive
+      plan.forEach((x) => { if (x.kind !== 'stay') { op(x.e.g, Math.min(1, k4 * 3)); setLine(x.e.line, mix(x.from, x.e.c, k4)); } });
+      lB.forEach((l, i) => { if (!lstart[i]) op(l, ease((s - P1 - P2 - P3 - P4 * 0.6) / (P4 * 0.4))); });
+      if (s < T) return void requestAnimationFrame(frame);
+      // Done: the new drawing stands exactly as drawn.
+      plan.forEach((x) => setLine(x.e.line, x.e.c));
+      touched.forEach((el) => { (el as SVGElement).style.opacity = ''; (el as SVGElement).style.transform = ''; });
+      frames[a].classList.remove('is-on', 'is-out'); frames[a].style.height = '';
+      done();
+    };
+    requestAnimationFrame(frame);
+  };
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (frames.length > 1 && !still) {
+    let i = 0, timer = 0;
+    show(0); setCap(frames[0]);
+    const next = () => {
+      if (document.hidden) { timer = window.setTimeout(next, HOLD); return; }
+      const j = (i + 1) % frames.length;
+      step(i, j, () => { i = j; timer = window.setTimeout(next, j === frames.length - 1 ? HOLD * 2 : HOLD); });
+    };
+    timer = window.setTimeout(next, HOLD);
+    document.addEventListener('astro:before-swap', () => clearTimeout(timer), { once: true });
+  }
+</script>
+
+<style>
+  /* The home essay: read as an essay, in the design system's essay type at its reading measure. */
+  /* The photo sits to the left of the title; on a phone it shrinks but stays beside it. */
+  /* ---------- The stage: the engraving edge to edge, the question standing on it ---------- */
+  .home-stage { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(520px, 82vh, 860px); padding: var(--space-10) 0 0; }
+  .stage-art { position: absolute; z-index: 0; top: 0; bottom: var(--space-6); left: 50%; width: 100vw; transform: translateX(-50%); overflow: hidden; pointer-events: none; background: var(--ground-sunk); }
+  .stage-art img { position: absolute; left: 0; top: -6%; width: 100%; max-width: none; height: 112%; object-fit: cover; object-position: 50% 42%;
+    filter: grayscale(1) invert(1) sepia(0.45) brightness(0.92) contrast(1.08); opacity: 0.62; transform-origin: 30% 70%; }
+  :global([data-theme="vellum"]) .stage-art img, :global([data-theme="light"]) .stage-art img { filter: grayscale(1) sepia(0.5) contrast(1.05); opacity: 0.5; mix-blend-mode: multiply; }
+  :global([data-theme="vellum"]) .stage-art, :global([data-theme="light"]) .stage-art { background: var(--ground-raised); }
+  /* The ground rises over the picture: fully at the foot, where the question stands, and a little from the left. */
+  .stage-art::after { content: ''; position: absolute; inset: 0; background:
+    linear-gradient(180deg, var(--ground) 0%, transparent 16%, transparent 34%, color-mix(in srgb, var(--ground) 72%, transparent) 62%, var(--ground) 92%),
+    linear-gradient(90deg, color-mix(in srgb, var(--ground) 70%, transparent) 0%, transparent 46%); }
+  /* A few stars of the engraving's sky, in pearl, that come and go. Codex only: on vellum the sky is paper. */
+  .stage-stars { position: absolute; inset: 0 0 45% 0; opacity: 0; background-repeat: no-repeat; }
+  .stage-stars-a { background-image: radial-gradient(circle, var(--ink) 0 1.2px, transparent 1.8px), radial-gradient(circle, var(--ink) 0 1.6px, transparent 2.2px), radial-gradient(circle, var(--ink) 0 1px, transparent 1.6px), radial-gradient(circle, var(--ink) 0 1.4px, transparent 2px), radial-gradient(circle, var(--ink) 0 1px, transparent 1.6px), radial-gradient(circle, var(--ink) 0 1.8px, transparent 2.4px), radial-gradient(circle, var(--ink) 0 1.2px, transparent 1.8px);
+    background-size: 12px 12px; background-position: 8% 22%, 23% 61%, 37% 14%, 52% 47%, 66% 26%, 81% 58%, 93% 17%; }
+  .stage-stars-b { background-image: radial-gradient(circle, var(--ink) 0 1.4px, transparent 2px), radial-gradient(circle, var(--ink) 0 1px, transparent 1.6px), radial-gradient(circle, var(--ink) 0 1.8px, transparent 2.4px), radial-gradient(circle, var(--ink) 0 1.2px, transparent 1.8px), radial-gradient(circle, var(--ink) 0 1px, transparent 1.6px), radial-gradient(circle, var(--ink) 0 1.5px, transparent 2.1px);
+    background-size: 12px 12px; background-position: 15% 44%, 30% 30%, 45% 70%, 60% 12%, 74% 42%, 88% 34%; }
+  :global([data-theme="vellum"]) .stage-stars, :global([data-theme="light"]) .stage-stars { display: none; }
+  @keyframes stage-breathe { from { transform: scale(1); } to { transform: scale(1.07); } }
+  @keyframes stage-twinkle { 0%, 100% { opacity: 0; } 50% { opacity: 0.85; } }
+  /* The picture slides more slowly than the page as it scrolls away. */
+  /* Movement that never stops (the picture breathing, the stars) and movement tied to the scroll make the browser
+     redraw a filtered picture on every frame. A computer carries that easily; a phone does not, so there the
+     stage stands still. */
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .stage-art img { animation: stage-breathe 48s ease-in-out infinite alternate; }
+    .stage-stars { animation: stage-twinkle 7s ease-in-out infinite; }
+    .stage-stars-b { animation-delay: -3.5s; animation-duration: 9s; }
+    @supports (animation-timeline: scroll()) {
+      .stage-art { animation: stage-sink linear both; animation-timeline: scroll(root); animation-range: 0 900px; }
+    }
+  }
+  @keyframes stage-sink { to { transform: translateX(-50%) translateY(110px); opacity: 0.35; } }
+
+  .stage-words { position: relative; z-index: 1; display: grid; gap: var(--space-5); }
+  .stage-by { display: flex; align-items: center; gap: var(--space-3); margin: 0; color: var(--ink-muted); }
+  .stage-by .hero-photo { width: 64px; height: 64px; box-shadow: var(--extrude-2); }
+  .stage-by-words { display: grid; gap: 2px; }
+  .stage-by-words b { color: var(--ink); font: 720 13px/18px var(--font-sans); letter-spacing: 0.09em; text-transform: uppercase; }
+  .home-h1 { margin: 0; max-width: 13.5em; color: var(--ink); font-size: clamp(40px, 8.2vw, 112px); line-height: 0.94; letter-spacing: -0.03em; text-wrap: balance; }
+  /* The three lens words are gates, so they take the pressable ink, in the display italic, and underline as you reach for them. */
+  .home-h1 .lens { color: var(--gilt-ink); font-style: italic; font-weight: 760; text-decoration: none; padding-right: 0.04em;
+    background: linear-gradient(currentColor, currentColor) 0 96% / 0 0.045em no-repeat; transition: background-size var(--dur-portal) var(--ease-portal); }
+  .home-h1 .lens:hover, .home-h1 .lens:focus-visible { background-size: 100% 0.045em; }
+  .stage-credit { position: relative; z-index: 1; margin: var(--space-6) 0 0; padding-top: var(--space-3); border-top: var(--stroke-hair) solid var(--line); color: var(--ink-faint); }
+  .stage-credit a { color: var(--ink-muted); }
+  /* The words arrive once, a line after a line. */
+  @media (prefers-reduced-motion: no-preference) {
+    .stage-by, .home-h1, .stage-credit { animation: stage-rise 900ms var(--ease-portal) both; }
+    .home-h1 { animation-delay: 120ms; }
+    .stage-credit { animation-delay: 320ms; }
+  }
+  @keyframes stage-rise { from { opacity: 0; transform: translateY(28px); } }
+  @media (max-width: 760px) {
+    .home-stage { min-height: clamp(460px, 78vh, 640px); padding-top: var(--space-9); }
+    .stage-art img { object-position: 38% 42%; }
+    .stage-by .hero-photo { width: 52px; height: 52px; }
+  }
+  .home-hero { padding-top: var(--space-6); }
+  .home-ask { margin: var(--space-7) 0 0; display: flex; justify-content: center; }
+  /* The first letter of the passage is set as a manuscript's initial. */
+  .passage::first-letter { float: left; font-family: var(--font-display); font-size: 3.5em; line-height: 0.76; font-weight: 820; font-variation-settings: 'opsz' 144; color: var(--gilt-ink); padding: 0.07em 0.08em 0 0; }
+  .home-essay { font-size: clamp(19px, 1.5vw, 21px); }
+  /* The essay keeps its reading width; the model of reality fills the space beside it, and stacks under it on narrow screens. */
+  .home-hero { max-width: none; }
+  /* On the home page the last band takes the place of the footer's plain line. */
+  :global(.site-foot) { border-top: 0; margin-top: var(--space-5); }
+  /* Left: the passage, then the map of possibility filling whatever height is left, so both columns end together. */
+  /* Left: the passage, then a compact map of possibility. Right: the model of reality, stretched taller by the script
+     below whenever the left grows, so both columns always end together. */
+  .home-left { display: flex; flex-direction: column; min-width: 0; }
+  .home-pmap { margin-top: var(--space-4); }
+  .home-pmap :global(.pmap-scroll) { overflow: visible; display: flex; justify-content: center; }
+  .home-pmap :global(.pmap) { width: auto; height: 260px; min-width: 0; max-width: 100%; }
+  .home-pmap-cap { color: var(--ink-muted); margin: var(--space-2) 0 0; text-align: center; }
+  .home-body { display: grid; grid-template-columns: minmax(380px, var(--measure-essay)) minmax(560px, 760px); justify-content: space-between; gap: var(--space-7); margin-top: 0; align-items: start; }
+  .home-essay { max-width: var(--measure-essay); color: var(--ink); }
+  .home-model { min-width: 0; }
+  .mp-stage { position: relative; }
+  .mp-frame { display: none; }
+  .mp-frame.is-on { display: block; }
+  /* The old drawing lies on top while it fades away. */
+  .mp-frame.is-out { position: absolute; top: 0; left: 0; width: 100%; z-index: 1; pointer-events: none; will-change: opacity; }
+  .mp-stage :global(.model-fig), .mp-stage :global(.model-scroll) { height: 100%; }
+  .mp-stage :global(svg.model) { width: 100%; height: 100%; display: block; }
+  .mp-cap { color: var(--ink-muted); margin: var(--space-2) 0 0; }
+  @media (max-width: 1100px) {
+    .home-body { grid-template-columns: minmax(0, 1fr); gap: var(--space-7); }
+    .home-pmap :global(.pmap) { width: 100%; height: auto; }
+    .home-model { position: static; max-width: 900px; }
+  }
+  .home-essay p { margin: 0 0 1.1em; }
+  .home-essay p:last-child { margin-bottom: 0; }
+  .fold-top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-5); margin: 0 0 var(--space-5); }
+  .fold-top :global(.illusion) { flex: none; align-items: flex-end; max-width: 55%; }
+  .fold-top :global(.illusion-note) { text-align: right; }
+  .fold-hint { color: var(--ink-muted); margin: 0; max-width: 30em; }
+  .passage { margin: 0; }
+</style>
+

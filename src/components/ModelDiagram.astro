@@ -1,0 +1,139 @@
+---
+// One version of the model of reality as an SVG: nodes carry glyphs, edges are labelled arrows, and an optional frame
+// holds them. Positions come from src/data/model.json, so the model grows by data alone.
+import { glyph, layout, lines } from '../lib/model-layout';
+import { versionSlug, versions } from '../lib/model';
+import { url } from '../lib/url';
+import type { ModelVersion, ModelNode } from '../lib/model';
+interface Props { model: ModelVersion; caption?: boolean; judgments?: boolean; bare?: boolean }
+const { model, caption = true, judgments = false, bare = false } = Astro.props;
+
+const { box, edges, VW: baseVW, VH } = layout(model);
+const VW = model.legend ? Math.max(baseVW, model.legend.x + model.legend.w + 28) : baseVW;
+// Each part links to the version where it was born: the oldest version that has it.
+const topOf = (id: string) => model.nodes.find((n) => n.id === id)?.y ?? 0;
+const maxTop = Math.max(...model.nodes.map((n) => n.y));
+const born = (id: string) => [...versions].reverse().find((v) => v.nodes.some((n) => n.id === id)) ?? model;
+const label = `My model of reality, version ${model.version}: ` +
+  model.nodes.map((n) => `${n.label}${n.example ? ` (${lines(n.example).join(' ')})` : ''}`).join(', ');
+---
+<figure class="model-fig">
+  <div class="model-scroll"><svg class="model" viewBox={`0 0 ${VW} ${VH}`} data-vw={VW} data-vh={VH} data-maxtop={maxTop} role="img" aria-label={label}>
+    <defs>
+      <marker id={`arr-${model.version}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 Z" class="m-arrow" />
+      </marker>
+    </defs>
+    {model.frame && (
+      <g class="m-frame">
+        <rect x="10" y="22" width={VW - 20} height={VH - 32} rx="18" />
+        <text x="28" y="50" class="m-frame-label">{model.frame.label}</text>
+        {model.frame.note && <text x="28" y="68" class="m-frame-note">{model.frame.note}</text>}
+      </g>
+    )}
+    {edges.filter((e) => !e.over).map((e) => (
+      <g class:list={['m-edge', { 'is-faint': e.faint, 'is-rel': e.kind === 'relationship' }]} data-from={e.from} data-to={e.to}>
+        <line x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} data-y1={e.y1} data-y2={e.y2} data-a={topOf(e.from)} data-b={topOf(e.to)} marker-end={`url(#arr-${model.version})`} marker-start={e.kind === 'relationship' ? `url(#arr-${model.version})` : undefined} />
+      </g>
+    ))}
+    {model.nodes.map((n) => {
+      const b = box(n);
+      return (
+        <a class="m-link" href={url(`model/#${versionSlug(born(n.id))}`)} aria-label={`${n.label}: born in version ${born(n.id).version}`}><g class:list={['m-node', `m-${n.kind}`, { 'is-faint': n.faint, 'is-group': n.group }, n.tone ? `tone-${n.tone}` : '']} data-top={n.y} data-id={n.id} data-x={b.x} data-y={b.y}>
+          <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="10" />
+          <svg x={b.x + 12} y={(n.group ? b.y + b.h - 128 : b.y) + 12} width="22" height="22" viewBox="0 0 256 256" class="m-glyph" set:html={glyph(n.kind)} />
+          <text x={b.x + 42} y={(n.group ? b.y + b.h - 128 : b.y) + 29} class="m-node-label">{n.label}</text>
+          {lines(n.example).map((l, i) => <text x={b.x + 12} y={(n.group ? b.y + b.h - 128 : b.y) + 56 + i * 17} class:list={['m-node-example', n.lineTones?.[i] ? `tone-text-${n.lineTones[i]}` : '']}>{l}</text>)}
+        </g></a>
+      );
+    })}
+    {model.legend && (
+      <g class="m-legend">
+        <rect x={model.legend.x} y={model.legend.y} width={model.legend.w} height={56 + Math.ceil(model.legend.items.length / (model.legend.cols ?? 1)) * 24} rx="10" />
+        <text x={model.legend.x + 14} y={model.legend.y + 29} class="m-node-label">Colour key</text>
+        {model.legend.items.map((it, i) => (
+          <g class={`m-node tone-${it.tone}`}>
+            <rect x={model.legend.x + 14 + Math.floor(i / Math.ceil(model.legend.items.length / (model.legend.cols ?? 1))) * (model.legend.w / (model.legend.cols ?? 1))} y={model.legend.y + 44 + (i % Math.ceil(model.legend.items.length / (model.legend.cols ?? 1))) * 24} width="26" height="14" rx="4" />
+            <text x={model.legend.x + 50 + Math.floor(i / Math.ceil(model.legend.items.length / (model.legend.cols ?? 1))) * (model.legend.w / (model.legend.cols ?? 1))} y={model.legend.y + 56 + (i % Math.ceil(model.legend.items.length / (model.legend.cols ?? 1))) * 24} class="m-node-example">{it.label}</text>
+          </g>
+        ))}
+      </g>
+    )}
+    {edges.filter((e) => e.over).map((e) => (
+      <g class:list={['m-edge', { 'is-faint': e.faint, 'is-rel': e.kind === 'relationship' }]} data-from={e.from} data-to={e.to}>
+        <line x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} data-y1={e.y1} data-y2={e.y2} data-a={topOf(e.from)} data-b={topOf(e.to)} marker-end={`url(#arr-${model.version})`} marker-start={e.kind === 'relationship' ? `url(#arr-${model.version})` : undefined} />
+      </g>
+    ))}
+    {edges.filter((e) => e.label).map((e) => (
+      <text x={e.vertical ? e.mx + 8 : e.mx} y={e.vertical ? e.my + 4 : e.my - 10} data-top={(topOf(e.from) + topOf(e.to)) / 2} text-anchor={e.vertical ? 'start' : 'middle'} class="m-edge-label" data-from={e.from} data-to={e.to}>{e.label}</text>
+    ))}
+  </svg></div>
+  {!bare && model.evidence && (
+    <div class="m-evidence">
+      <p class="m-rule">{model.evidence.rule}</p>
+      {judgments ? (
+        <>
+          {model.evidence.intro && <p class="ui-s m-intro">{model.evidence.intro}</p>}
+          <dl class="m-judgments">
+            {model.evidence.judgments.map((j) => (
+              <div class="m-judgment"><dt><code>{j.judgment}</code></dt><dd class="ui-s">{j.reading}</dd></div>
+            ))}
+          </dl>
+        </>
+      ) : (
+        <p class="ui-s m-intro"><a href={url('thoughts/rules-types-and-arrows/#evidence')}>Why, in type theory</a></p>
+      )}
+    </div>
+  )}
+  {!bare && caption && <figcaption class="ui-s">My current model of reality, version {model.version}. It grows as I study more. <a href={url(`model/#${versionSlug(model)}`)}>Read the essay on it</a>, or <a href={url('model/')}>trace every version</a>.</figcaption>}
+</figure>
+
+<style>
+  .model-fig { margin: 0; }
+  /* The diagram keeps a readable size: on a narrow screen it scrolls sideways instead of shrinking past reading. */
+  /* The whole drawing always fits in view: it scales to the width it has, never scrolls. */
+  .model-scroll { overflow: visible; }
+  .model { display: block; width: 100%; height: auto; overflow: visible; }
+  .m-frame rect { fill: none; stroke: var(--ink-muted); stroke-width: 1.5; stroke-dasharray: 6 6; opacity: 0.7; }
+  .m-frame-label { fill: var(--ink); font-family: var(--font-display); font-weight: 760; font-size: 18px; }
+  .m-frame-note { fill: var(--ink-muted); font-family: var(--font-sans); font-size: 12px; }
+  .m-node rect { fill: var(--ground-raised); stroke: var(--edge); stroke-width: 2; }
+  .m-legend > rect { fill: none; stroke: var(--edge); stroke-width: 1.5; stroke-dasharray: 4 4; }
+  /* Colour by type (from version 0.12): hue marks the kind of thing; icons and labels stay, so colour is never the only cue. */
+  .m-node.tone-entity > rect { stroke: #4c8dff; }
+  .m-node.tone-state > rect { stroke: #ff8c42; }
+  .m-node.tone-action > rect { stroke: #e5484d; }
+  .m-node.tone-procedure > rect { stroke: #46c37b; }
+  .m-node.tone-query > rect { stroke: #a875ff; }
+  .m-node.tone-event > rect { stroke: #2ad4d4; }
+  .m-node.tone-property > rect { stroke: #ff6ec7; }
+  .m-node.tone-structure > rect { stroke: #b07a45; }
+  .m-node.tone-relationship > rect { stroke: #8ef0c8; }
+  .m-node[class*='tone-'] .m-glyph { color: currentColor; }
+  .tone-text-qint { fill: #a875ff !important; }
+  .tone-text-qext { fill: #ff6ec7 !important; }
+
+  .m-node.is-group rect { fill: none; stroke-dasharray: 8 6; stroke-width: 2; }
+  .m-attention rect, .m-query rect, .m-sensation rect, .m-perception rect { fill: var(--gilt-wash, var(--ground-raised)); }
+  .m-glyph { color: var(--gilt-ink); }
+  .m-node-label { fill: var(--ink); font-family: var(--font-display); font-weight: 720; font-size: 18px; }
+  .m-node-example { fill: var(--ink-muted); font-family: var(--font-sans); font-size: 14px; }
+  .m-link { cursor: pointer; }
+  .m-link:hover rect, .m-link:focus-visible rect { stroke: var(--gilt-ink); stroke-width: 3; }
+  .m-link:focus-visible { outline: none; }
+  .m-node.is-faint rect { stroke-dasharray: 5 4; opacity: 0.75; }
+  .m-node.is-faint .m-node-label, .m-node.is-faint .m-glyph { opacity: 0.75; }
+  .m-edge line { stroke: var(--ink); stroke-width: 1.6; opacity: 0.8; }
+  .m-edge.is-faint line { stroke-dasharray: 4 4; opacity: 0.55; }
+  .m-edge.is-rel line { stroke: var(--gilt-ink); opacity: 1; }
+  .m-arrow { fill: var(--ink); }
+  .m-edge-label { fill: var(--ink-muted); font-family: var(--font-sans); font-size: 12px; paint-order: stroke; stroke: var(--ground); stroke-width: 4px; stroke-linejoin: round; }
+  figcaption { color: var(--ink-muted); margin-top: var(--space-3); }
+  .m-evidence { margin-top: var(--space-5); border-top: 1px solid var(--edge); padding-top: var(--space-4); }
+  .m-rule { margin: 0 0 var(--space-2); color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 18px; line-height: 1.25; }
+  .m-intro { margin: 0 0 var(--space-3); color: var(--ink-muted); }
+  .m-judgments { margin: 0; display: grid; gap: var(--space-2); }
+  .m-judgment dt { margin: 0; }
+  .m-judgment code { font-family: var(--font-mono); font-size: 14px; color: var(--gilt-ink); }
+  .m-judgment dd { margin: 0; color: var(--ink-muted); }
+</style>

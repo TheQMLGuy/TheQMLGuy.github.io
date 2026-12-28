@@ -1,0 +1,38 @@
+{
+  "about": "The ambiguity gate, version by version. Each version adds to the model of ambiguity, and every older version stays.",
+  "versions": [
+    {
+      "version": "0.3",
+      "analogy": "A cookbook does two different jobs. It tells you what \"make a béchamel\" means, step by step, and it tells you what \"a pinch\" or \"one cup\" means as an amount. The kitchen is the machine; the book fills in what the kitchen cannot do in one move. I think a machine's dictionary works the same way: it holds the recipes, and it holds what the symbols stand for.",
+      "date": "2026-12-26",
+      "title": "The dictionary has two jobs",
+      "parts": [
+        "split",
+        "machine",
+        "dictionary"
+      ],
+      "summary": "The machine is two stacks. Procedural ambiguity is about the machine: what its primitives cannot do in one move. Contextual ambiguity comes back to the machine too, through a dictionary with two jobs. It holds the recipe for a named procedure, such as sorting, so procedural ambiguity shows up inside contextual ambiguity. And it holds representation, such as 2 being two marks: representational ambiguity is real, and it sits under contextual ambiguity. [David Marr](https://en.wikipedia.org/wiki/David_Marr_(neuroscientist)) put representation and algorithm on one level."
+    },
+    {
+      "version": "0.2",
+      "analogy": "An abacus does not know any numbers. You decide that one bead means one, slide two beads and then three, and read five off the wire. The beads did the work; the meaning of \"two\", \"plus\" and \"five\" lived in your head the whole time. I think every machine is like that abacus, and what is ambiguous depends on which machine we are talking about.",
+      "date": "2026-12-26",
+      "title": "Ambiguity is relative to the machine",
+      "parts": [
+        "split",
+        "machine"
+      ],
+      "summary": "What a machine's primitives cannot do in one move is ambiguous for that machine. My basic machine is [two stacks](https://en.wikipedia.org/wiki/Pushdown_automaton), which can do whatever a Turing machine can. For it, \"2 + 3\" has to be encoded (2 is two marks, plus is pop it, 3 is three marks) and the five marks decoded back as 5. That dictionary is contextual ambiguity, resolved the way a compiler resolves names. Meaning comes from use, as [Wittgenstein](https://en.wikipedia.org/wiki/Philosophical_Investigations) said of words."
+    },
+    {
+      "version": "0.1",
+      "analogy": "Tell a taxi driver, \"Take me to the station.\" How to drive is in the driver's own hands. The way to a station they have never been to is in the map book. Which station you mean, only you can say. I think every request is open in these places, and the work is knowing who can close each one.",
+      "date": "2026-12-26",
+      "title": "Two kinds of ambiguity, three layers",
+      "parts": [
+        "split"
+      ],
+      "summary": "Ambiguity comes in two kinds: procedural (how is it done?) and contextual (what is meant?). It is settled at one of three layers: by the system's own [primitives](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-10.html), with nothing from outside; by a book, when the primitives are not there, as with sorting; or by the user, when it is their decision. [Dijkstra](https://www.cs.utexas.edu/~EWD/transcriptions/EWD06xx/EWD667.html) saw ambiguity as the whole problem with programming in a natural language; I take that as the problem to work on."
+    }
+  ]
+}

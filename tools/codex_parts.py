@@ -10,6 +10,9 @@ PLAY_LAYER = '\n<link rel="stylesheet" href="/codex/debates-play.css">\n<script 
 
 # The worlds, as lowercase verbs (same order and targets as src/components/actions.ts).
 VERBS = [
+    ('trace', 'The Model of Reality', '/model/'),
+    ('stretch', 'The Possibility Space', '/possibility/'),
+    ('project', 'The Projection Hypothesis', '/projection/'),
     ('read', 'Thoughts', '/thoughts/'),
     ('argue', 'AI Debates', '/debates/'),
     ('ask', 'Catalogue', '/catalogue/'),
@@ -26,9 +29,9 @@ def nav(active='argue'):
 
 FOOT = ('<footer class="site-foot"><div class="page">'
         '<img class="seal" src="/codex/favicon.svg" alt="TheQMLGuy seal" width="64" height="64">'
-        '<div><span class="sig">Divyansh</span><p class="ui-s">Written by hand. The debates are written by AI and directed by me. '
+        '<div><span class="sig">Divyansh Tripathi</span><p class="ui-s">The debates are written by AI and directed by me. <a href="https://www.linkedin.com/in/divyansh-tripathi-a86375274">LinkedIn</a> · <a href="https://github.com/TheQMLGuy">GitHub</a> · '
         '<a href="https://github.com/TheQMLGuy/theqmlguy.github.io/tree/main/artificial-intelligence-exploration">Source on GitHub</a>.</p></div>'
-        '<div class="verbs">' + ''.join(f'<a class="q-btn q-btn-ghost q-btn-s" href="{h}">{v}</a>' for v, w, h in VERBS[:4]) + '</div>'
+        '<div class="verbs">' + ''.join(f'<a class="q-btn q-btn-ghost q-btn-s" href="{h}">{v}</a>' for v, w, h in VERBS) + '</div>'
         '</div></footer>')
 
 NOTE_ARROW = ('<svg class="q-note-arrow" viewBox="0 0 50 20" aria-hidden="true"><path d="M46 7 C33 1, 16 3, 6 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'

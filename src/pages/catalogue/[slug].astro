@@ -18,7 +18,7 @@ const items = [...c.items].sort((a, b) => a.text.localeCompare(b.text));
       <span class="numeral"><b>{c.items.length}</b> items · updated <b>{fmt(c.updated)}</b></span>
       <a class="q-btn q-btn-plain q-btn-s" href={url('catalogue/')}>all catalogues</a>
     </div>
-    <HeroDoor verb="ask" tone="night" note="In my own words." />
+    <HeroDoor verb="ask" tone="pearl" note="In my own words." />
   </section>
   <article class="prose">
     <nav class="index" aria-label="Items">{items.map((i) => <a href={`#${itemId(i.text)}`}>{i.text}</a>)}</nav>

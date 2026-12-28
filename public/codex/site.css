@@ -241,3 +241,14 @@ a.q-portal:hover .q-portal-arch::after { opacity: 1; background-position: -30% 0
 @media (prefers-reduced-motion: reduce) {
   *, .portal.opening { animation: none !important; transition: none !important; }
 }
+
+/* A gate's cover picture behind its title (src/components/GateCover.astro), and the credit line under the title. */
+.gate-cover { position: relative; height: 0; }
+.gate-cover-art { position: absolute; z-index: -1; top: calc(-1 * var(--space-6)); left: 50%; width: 100vw; height: clamp(460px, 70vh, 760px); transform: translateX(-50%); overflow: hidden; pointer-events: none; background: var(--ground-sunk); }
+.gate-cover-art img { width: 100%; height: 100%; max-width: none; object-fit: cover; filter: sepia(0.35) saturate(0.75) brightness(0.85) contrast(1.05); opacity: 0.55; -webkit-mask-image: linear-gradient(180deg, #000 48%, transparent 66%); mask-image: linear-gradient(180deg, #000 48%, transparent 66%); }
+.gate-cover-art::after { content: ''; position: absolute; inset: 0; background:
+  linear-gradient(180deg, var(--ground) 0%, transparent 14%, transparent 40%, color-mix(in srgb, var(--ground) 75%, transparent) 70%, var(--ground) 96%),
+  linear-gradient(90deg, color-mix(in srgb, var(--ground) 80%, transparent) 0%, transparent 55%); }
+.gate-cover + .hero { position: relative; }
+.gate-credit { grid-column: 1 / -1; margin: var(--space-5) 0 0; padding-top: var(--space-3); border-top: var(--stroke-hair) solid var(--line); color: var(--ink-faint); }
+.gate-credit a { color: var(--ink-muted); }

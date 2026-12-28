@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Glyph from '../../components/Glyph.astro';
 import HeroDoor from '../../components/HeroDoor.astro';
+import GateCover from '../../components/GateCover.astro';
 import Fold from '../../components/Fold.astro';
 const escHtml = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 import ModelDiagram from '../../components/ModelDiagram.astro';
@@ -12,11 +13,13 @@ import explains from '../../data/explains.json';
 const upTo = (v: string) => explains.items.filter((e) => e.since.localeCompare(v, undefined, { numeric: true }) <= 0);
 ---
 <Base title="The Model of Reality · TheQMLGuy" description="Divyansh Tripathi's model of reality, version by version, as it grows." active="trace">
+  <GateCover src="images/flammarion-engraving.jpg" focus="30% 60%" />
   <section class="hero">
     <p class="label"><Glyph name="state" size={16} /> The Model of Reality</p>
     <h1 class="display-l">A model that keeps growing.</h1>
     <p class="lede">What I think lies under every subject, drawn as it stands and dated each time it changes. {versions.length} {versions.length === 1 ? 'version' : 'versions'} so far, newest first. Each version is one page: its short version, then the full essay that explains it. Turn the pages with the arrows or the tabs.</p>
     <HeroDoor verb="trace" tone="gilt" note="Every version stays." />
+    <p class="ui-s gate-credit">Reality: the Flammarion engraving, from Camille Flammarion's <i>L'atmosphère</i> (1888), a traveller putting his head through the sky to see what is behind it. Public domain, via <a href="https://publicdomainreview.org/collection/flammarion-engraving/">The Public Domain Review</a>; more at <a href="https://en.wikipedia.org/wiki/Flammarion_engraving">Wikipedia</a>.</p>
   </section>
 
   <nav class="book-bar" aria-label="Versions">

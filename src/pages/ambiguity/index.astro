@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Glyph from '../../components/Glyph.astro';
 import HeroDoor from '../../components/HeroDoor.astro';
+import GateCover from '../../components/GateCover.astro';
 import Fold from '../../components/Fold.astro';
 const escHtml = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 import AmbiguityDrawing from '../../components/AmbiguityDrawing.astro';
@@ -10,11 +11,13 @@ import { fmtDate, summaryHtml } from '../../lib/model';
 import { url } from '../../lib/url';
 ---
 <Base title="The Ambiguity Gate · TheQMLGuy" description="Divyansh Tripathi's fourth gate, version by version: modelling ambiguity, what is still open in a request and who can settle it." active="project">
+  <GateCover src="images/holbein-ambassadors.jpg" focus="50% 125%" />
   <section class="hero">
     <p class="label"><Glyph name="query" size={16} /> The Ambiguity Gate</p>
     <h1 class="display-l">What is still open?</h1>
     <p class="lede">My fourth gate, where I model ambiguity: what is still open in a request, and who can settle it. Each case that comes to me improves it. {pversions.length} versions so far, newest first. Each version is one page: its drawing, its short version, then the full essay. Turn the pages with the arrows or the tabs.</p>
     <HeroDoor verb="resolve" tone="gilt" note="How is it done, and what is meant?" />
+    <p class="ui-s gate-credit">Ambiguity: Hans Holbein the Younger, <i>The Ambassadors</i> (1533). The grey shape on the floor is a smear from the front and a skull from the side: one picture, two readings, settled only by where you stand. Public domain, The National Gallery, London, via <a href="https://commons.wikimedia.org/wiki/File:Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg">Wikimedia Commons</a>; more at <a href="https://en.wikipedia.org/wiki/The_Ambassadors_(Holbein)">Wikipedia</a>.</p>
   </section>
 
   <nav class="book-bar" aria-label="Versions">

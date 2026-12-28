@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Number triangles &middot; Tools &middot; TheQMLGuy</title>
+<meta name="description" content="Twenty-two number triangles grown entry by entry from their own rules: Pascal, Stirling, Catalan, Bell, Eulerian and more, with the parents of each entry lit, overlays computed from the numbers, and Pascal's rows as coin-flip chances.">
+<meta name="theme-color" content="#19050f">
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="../../lab/lab.css">
+<script src="/codex/codex.js"></script>
+<style>
+  .ct-about { font-size: 14px; line-height: 20px; color: var(--ink); }
+  .ct-rule { font-family: var(--font-mono); font-size: 13px; line-height: 19px; color: var(--ink); background: var(--ground-sunk); border-radius: var(--radius-1); padding: 6px 10px; overflow-wrap: anywhere; }
+  #side [hidden], .ct-hide { display: none !important; }
+  @media (max-width: 760px) { #bars { height: 240px; } }
+</style>
+</head>
+<body class="lab" data-lab-title="Number triangles" data-lab-section="The math underneath" data-lab-section-id="math" data-lab-home="../../">
+
+<p class="lab-lede">Each triangle is built one entry at a time, almost always from the entries above it. Grow one, watch what each new entry is made from, then colour it by what the numbers do.</p>
+
+<main class="lab-main">
+  <section class="lab-stage">
+    <div class="lab-row is-2-1">
+      <div><div class="lab-plot" id="tri"></div></div>
+      <div><div class="lab-plot" id="bars"></div></div>
+    </div>
+    <p class="lab-hint" id="hint">Point at an entry to see what it was made from; click one to keep it selected.</p>
+    <div id="story"></div>
+  </section>
+  <aside class="lab-side" id="side"></aside>
+</main>
+
+<section class="lab-notes">
+  <div>
+    <h2>Every entry from the ones above</h2>
+    <p>Each triangle here is a rule plus a starting edge. Pascal's rule adds the two entries above; the Stirling rules weight one of them by how many groups or seats there are; Bell and Entringer copy the end of the last row and then add along the new one. The numbers are exact whole numbers however large they get, and each one is checked against a closed formula or a brute-force count in this site's tests.</p>
+  </div>
+  <div>
+    <h2>Pascal's row is a coin-flip distribution</h2>
+    <p>Row n of Pascal's triangle counts the ways to get k heads in n flips, so C(n, k)/2ⁿ is the chance of exactly k heads with a fair coin. That is the <b>binomial distribution</b> with p = &frac12;. A different p weights the entries by p<sup>k</sup>(1&minus;p)<sup>n&minus;k</sup>, and as n grows the shape approaches a bell, the normal curve.</p>
+  </div>
+  <div>
+    <h2>Where they turn up in machine learning</h2>
+    <p>C(n, k) counts the feature subsets of size k, which is why exhaustive feature search explodes, and Shapley-value explanations (SHAP) weight a subset S of the other n&minus;1 features by 1/(n&middot;C(n&minus;1, |S|)). Stirling numbers of the second kind count the ways to cluster n points into exactly k non-empty clusters; Bell numbers count all clusterings, which is why clustering is searched heuristically rather than by trying every split.</p>
+  </div>
+</section>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrix to graph &middot; Tools &middot; TheQMLGuy</title>
+<meta name="description" content="Read any square matrix as a directed graph, and back. Edit an entry and an arrow appears; draw an arrow and the entry changes. See what A squared, powers, the transpose, symmetry, permutations and blocks mean on the graph, and walk it breadth-first, depth-first or at random.">
+<meta name="theme-color" content="#19050f">
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="../../lab/lab.css">
+<link rel="stylesheet" href="style.css">
+<script src="/codex/codex.js"></script>
+</head>
+<body class="lab" data-lab-title="Matrix to graph" data-lab-section="The math underneath" data-lab-section-id="math" data-lab-home="../../">
+
+<p class="lab-lede">A square matrix and a directed graph are the same thing written two ways: entry <b>A[i][j]</b> is the weight of the arrow from node <b>i</b> to node <b>j</b>, and 0 means no arrow. Change either side and the other follows.</p>
+
+<main class="lab-main">
+  <section class="lab-stage">
+    <div class="lab-row is-1-1 mg-row">
+      <div class="mg-left">
+        <div class="lab-plot" id="plot"></div>
+      </div>
+      <div class="mg-col" id="col">
+        <div class="lab-card mg-card">
+          <div class="lab-label"><span id="matTitle">the matrix A</span><span class="mg-note" id="matNote">type a weight</span></div>
+          <div class="mg-wrap"><table class="mg-mat" id="matA"></table></div>
+        </div>
+        <div class="lab-card mg-card" id="viewCard">
+          <div class="lab-label"><span id="viewTitle">A squared</span><span class="mg-note" id="viewNote"></span></div>
+          <div class="mg-wrap"><table class="mg-mat is-out" id="matV"></table></div>
+        </div>
+      </div>
+    </div>
+    <div class="mg-key" id="key"></div>
+    <p class="lab-hint" id="hint">Tap a node, then another, to draw an arrow (tap the same node twice for a loop). Tap a weight to add 1, shift-tap to take 1 off. Drag a node to move it. Hover a matrix cell or a row number to see it on the graph.</p>
+    <div id="story"></div>
+  </section>
+
+  <aside class="lab-side" id="side"></aside>
+</main>
+
+<section class="lab-notes">
+  <div>
+    <h2>Rows go out, columns come in</h2>
+    <p>Row <b>i</b> of the matrix lists every arrow leaving node i, and column <b>j</b> lists every arrow arriving at node j. The row sum is how much weight leaves a node, the column sum how much arrives. A matrix with the same numbers on both sides of the diagonal, <b>symmetric</b>, has every arrow paired with one going back: an undirected graph. The <b>transpose</b> swaps rows and columns, which turns every arrow round.</p>
+  </div>
+  <div>
+    <h2>Multiplying is walking</h2>
+    <p>Entry (i, j) of <b>A&sup2;</b> is the sum over every middle node k of A[i][k]&middot;A[k][j]: each term is one walk i &rarr; k &rarr; j, so with weights of 1 it counts the two-step walks. A<sup>k</sup> counts walks of k steps. Node j can be reached from i exactly when some power has a non-zero (i, j) entry, and powers up to n&minus;1 are enough, because a shortest walk never repeats a node.</p>
+    <p>Renaming the nodes reorders rows and columns together (P A P<sup>T</sup> for a permutation P) and leaves the graph untouched. Ordering the nodes part by part turns a graph in separate pieces into a <b>block diagonal</b> matrix.</p>
+  </div>
+  <div>
+    <h2>Where AI keeps graphs</h2>
+    <p>An <b>attention pattern</b> is a matrix whose row i says how much token i reads from each other token: a weighted directed graph whose rows sum to 1, and with a causal mask no arrow points forward in time. A <b>layer</b> of a neural network, y = Wx, is a graph from inputs to outputs; its weight W[o][i] is the arrow from input i to output o, so as an adjacency matrix in this page's convention it is W<sup>T</sup>.</p>
+    <p>A <b>Markov chain</b> is a matrix with non-negative rows that sum to 1. One step of a random walk multiplies the row vector of probabilities by it. If the chain is connected and not periodic the probabilities settle on one distribution; PageRank is this walk on the web graph.</p>
+  </div>
+</section>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>

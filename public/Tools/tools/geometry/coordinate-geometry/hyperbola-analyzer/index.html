@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hyperbola &middot; Tools &middot; TheQMLGuy</title>
+<meta name="description" content="A hyperbola you can drag and type: foci, asymptotes, vertices and eccentricity, with a point that walks along both branches keeping the difference of its focal distances fixed, tangents, chords and lines.">
+<meta name="theme-color" content="#19050f">
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="../../../../lab/lab.css">
+<link rel="stylesheet" href="../conic-page.css">
+<script src="/codex/codex.js"></script>
+</head>
+<body class="lab cg" data-lab-title="Hyperbola" data-lab-section="The math underneath" data-lab-section-id="math" data-lab-home="../../../../">
+
+<p class="lab-lede">A <b>hyperbola</b> is every point whose distances to two foci differ by the same amount. Watch P cross from one branch to the other while the difference stays fixed.</p>
+
+<main class="lab-main is-wide-side">
+  <section class="lab-stage">
+    <div class="lab-plot" id="plot"></div>
+    <p class="lab-hint">Drag C to move it, a focus to spread the branches, V₂ to change a or turn it, B₂ to change b, P along a branch. Click anywhere to send P there.</p>
+    <div id="story"></div>
+  </section>
+  <aside class="lab-side" id="side"></aside>
+</main>
+
+<section class="lab-notes">
+  <div>
+    <h2>Difference, not sum</h2>
+    <p>Where an ellipse keeps PF₁ + PF₂ fixed, a hyperbola keeps <b>|PF₁ − PF₂| = 2a</b>. Points nearer F₂ make one branch, points nearer F₁ the other. With the foci at (±c, 0) the rule becomes <b>x²/a² − y²/b² = 1</b>, where now b² = c² − a².</p>
+  </div>
+  <div>
+    <h2>Asymptotes</h2>
+    <p>Far from the centre the branches straighten out along two lines, the <b>asymptotes</b> y = ±(b/a)x: the diagonals of the dashed 2a by 2b box. When a = b they cross at right angles, a <b>rectangular hyperbola</b>; xy = 4 is one, turned 45° so the axes are its asymptotes.</p>
+  </div>
+  <div>
+    <h2>Eccentricity</h2>
+    <p>e = c / a is always more than 1. Close to 1 the branches are sharp hooks wrapped round the foci; large e opens them into nearly straight lines. Put the right side to 0, as in x²/16 − y²/9 = 0, and the curve collapses onto its asymptotes.</p>
+  </div>
+</section>
+
+<script src="../conic-core.js"></script>
+<script src="hyperbola-engine.js"></script>
+<script type="module" src="page.js"></script>
+</body>
+</html>

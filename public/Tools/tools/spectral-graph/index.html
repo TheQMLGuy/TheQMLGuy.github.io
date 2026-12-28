@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spectral graph theory &middot; Tools &middot; TheQMLGuy</title>
+<meta name="description" content="Build a graph and read it through its Laplacian: the eigenvalues, each eigenvector drawn as node colours, the Fiedler vector that splits the graph in two against the best cut found by brute force, and power iteration finding an eigenvector one multiplication at a time.">
+<meta name="theme-color" content="#19050f">
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="../../lab/lab.css">
+<link rel="stylesheet" href="style.css">
+<script src="/codex/codex.js"></script>
+</head>
+<body class="lab" data-lab-title="Spectral graph theory" data-lab-section="The math underneath" data-lab-section-id="math" data-lab-home="../../">
+
+<p class="lab-lede">Write a graph as a matrix, the <b>Laplacian</b> L = D &minus; A, and its eigenvalues and eigenvectors describe the graph's shape: how many pieces it has, where it is thinnest, and how to cut it in two.</p>
+
+<main class="lab-main">
+  <section class="lab-stage">
+    <div class="lab-row sg-row">
+      <div class="sg-left">
+        <div class="lab-plot" id="plot"></div>
+      </div>
+      <div class="sg-col">
+        <div class="lab-plot" id="spec"></div>
+        <div class="lab-plot" id="emb"></div>
+      </div>
+    </div>
+    <div class="sg-key" id="key"></div>
+    <p class="lab-hint" id="hint">Click empty ground to add a node. Tap a node, then another, to join or unjoin them. Drag to move. Click an eigenvalue in the spectrum to colour the nodes by its eigenvector.</p>
+    <div id="story"></div>
+  </section>
+
+  <aside class="lab-side" id="side"></aside>
+</main>
+
+<section class="lab-notes">
+  <div>
+    <h2>The Laplacian</h2>
+    <p><b>A</b> has a 1 for every edge, <b>D</b> holds each node's degree on its diagonal, and <b>L = D &minus; A</b>. For any numbers x placed on the nodes, x<sup>T</sup>Lx is the sum over edges of (x<sub>i</sub> &minus; x<sub>j</sub>)&sup2;: how much x changes across the edges. An eigenvector with a small eigenvalue is a way of putting numbers on the nodes that changes little along edges, a smooth pattern.</p>
+  </div>
+  <div>
+    <h2>Zeros count the pieces, the second one cuts</h2>
+    <p>A constant x gives x<sup>T</sup>Lx = 0, so 0 is always an eigenvalue; each separate piece of the graph gives one more, so <b>the number of zero eigenvalues is the number of connected parts</b>. The second smallest, &lambda;<sub>2</sub>, the <b>algebraic connectivity</b>, is 0 exactly when the graph falls apart and small when it nearly does. Its eigenvector, the <b>Fiedler vector</b>, is positive on one side of the narrowest place and negative on the other.</p>
+    <p>For every cut into S and the rest, &lambda;<sub>2</sub> &le; ratio cut = (edges cut) &middot; (1/|S| + 1/|rest|). Splitting by the sign of the Fiedler vector is the relaxed answer to finding the smallest ratio cut, which is hard in general; the page checks it against every cut on small graphs.</p>
+  </div>
+  <div>
+    <h2>Where AI uses it</h2>
+    <p><b>Spectral clustering</b> builds a graph of nearest neighbours between data points and places each point by the first few Laplacian eigenvectors, the spectral embedding on the right, then clusters there. <b>Graph neural networks</b> began as filters on the Laplacian's eigenvectors (graph Fourier modes), and their message passing is a cheap stand-in for it. <b>Laplacian eigenmaps</b> embed data for visualisation the same way.</p>
+  </div>
+</section>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>

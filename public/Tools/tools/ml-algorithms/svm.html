@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support vector machine &middot; Tools &middot; TheQMLGuy</title>
+<meta name="description" content="Find the widest empty street between two classes of points. Watch SMO move weight between points one pair at a time, draw the line yourself, bend it with a kernel, and see what C and gamma trade away.">
+<meta name="theme-color" content="#19050f">
+<link rel="icon" type="image/svg+xml" href="/codex/favicon.svg">
+<link rel="stylesheet" href="/codex/codex.css">
+<link rel="stylesheet" href="../../lab/lab.css">
+<style>
+  /* the stage: the points on the left; both costs and the alphas stacked beside them, the same height as the plot */
+  .sv-row > div:first-child { display: flex; }
+  .sv-row #plot { flex: 1; height: auto; min-height: clamp(300px, calc(100vh - 540px), 640px); }
+  .sv-col { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+  .sv-col .lab-card { padding-bottom: var(--space-3); flex: 1 1 0; display: flex; flex-direction: column; min-height: 0; }
+  .sv-col .lab-card .lab-stack { flex: 1; min-height: 0; }
+  .sv-col .lab-chart, .sv-col .sv-alpha { flex: 1 1 auto; height: auto; min-height: 124px; }
+  @media (max-width: 1020px) { .sv-row #plot { min-height: clamp(300px, 58vh, 560px); } .sv-col .lab-card { flex: none; } .sv-col .lab-chart, .sv-col .sv-alpha { flex: none; height: 200px; min-height: 0; } }
+  @media (max-width: 640px) { .sv-row #plot { min-height: 330px; } }
+  .sv-key { display: flex; flex-wrap: wrap; gap: 4px var(--space-4); font-size: 12.5px; line-height: 17px; color: var(--ink-muted); }
+  .sv-key span { display: inline-flex; align-items: center; gap: 7px; }
+  .sv-key i { width: 14px; height: 14px; flex: none; border-radius: 50%; border: 2px solid var(--gilt); box-sizing: border-box; }
+  .sv-key i.is-bound { box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--gilt); border-color: var(--ink); width: 11px; height: 11px; margin: 0 3px; }
+  .sv-key i.is-line { width: 22px; height: 0; border-radius: 0; border: 0; border-top: 2.5px solid var(--ink); }
+  .sv-key i.is-dash { width: 22px; height: 0; border-radius: 0; border: 0; border-top: 2px dashed var(--ink-muted); }
+  .sv-key i.is-slack { width: 22px; height: 0; border-radius: 0; border: 0; border-top: 2px solid var(--ink-faint); }
+</style>
+<script src="/codex/codex.js"></script>
+</head>
+<body class="lab" data-lab-title="Support vector machine" data-lab-section="Machine learning" data-lab-section-id="ml" data-lab-home="../../">
+
+<p class="lab-lede">Between two kinds of points there are many lines that separate them. A <b>support vector machine</b> picks the one with the <b>widest empty street</b> down the middle, so that the points nearest the street, and only those, decide where it runs.</p>
+
+<main class="lab-main">
+  <section class="lab-stage">
+    <div class="lab-row is-2-1 sv-row">
+      <div>
+        <div class="lab-plot" id="plot"></div>
+      </div>
+      <div class="sv-col" id="col"></div>
+    </div>
+    <div class="sv-key">
+      <span><i class="is-line"></i>boundary, score 0</span>
+      <span><i class="is-dash"></i>margins, score ±1</span>
+      <span><i></i>support vector on a margin</span>
+      <span><i class="is-bound"></i>support vector inside or past it, alpha = C</span>
+      <span><i class="is-slack"></i>slack, back to the margin</span>
+    </div>
+    <p class="lab-hint">Click to add a point, drag to move it, shift-click to remove it. Hover to read the score at any spot.</p>
+    <div id="story"></div>
+  </section>
+
+  <aside class="lab-side" id="side"></aside>
+</main>
+
+<section class="lab-notes">
+  <div>
+    <h2>The street and its support vectors</h2>
+    <p>Score every spot with a number <b>f</b>: positive means "square", negative means "circle". The boundary is where f = 0. The <b>margins</b> are where f = +1 and f = −1, and the points are asked to stay behind their own margin. The wider the street, the more room a new point has to be wrong by a little and still land on the right side.</p>
+    <p>Only the points on a margin, or past it, matter. They are the <b>support vectors</b>. Delete any other point and the street does not move.</p>
+  </div>
+  <div>
+    <h2>What C trades</h2>
+    <p>Real points overlap, so some must break the rules. Each one pays its <b>slack</b>: how far it sits inside its margin. The machine minimises half the squared slope of f (a small slope is a wide street) plus <b>C</b> times all the slack.</p>
+    <p>A small C makes breaking rules cheap, so the street is wide and sloppy. A huge C makes every broken rule expensive, so the machine bends the line round single stray points and the street shrinks.</p>
+  </div>
+  <div>
+    <h2>SMO, and why the dual</h2>
+    <p>The same problem can be written as weights <b>alpha</b>, one per point, between 0 and C, with the total of alpha times label held at zero. The cost and this <b>dual score</b> approach each other from both sides and meet exactly at the answer, which is how the chart shows that it is finished.</p>
+    <p><b>SMO</b> changes two weights at a time, because moving one alone would break the total. It always takes the pair that disagrees most, moves weight between them in closed form, and stops when no pair disagrees by more than 0.0001.</p>
+    <p>With the <b>RBF</b> kernel the score is a sum of round bumps, one for each support vector, with a width set by <b>gamma</b>. A large gamma makes the bumps so narrow that every point is its own island.</p>
+  </div>
+</section>
+
+<script type="module" src="js/svm.js"></script>
+</body>
+</html>

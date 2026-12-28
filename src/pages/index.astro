@@ -252,9 +252,13 @@ import { srcsetFor } from '../lib/pictures';
     .stage-stars-b { animation-delay: -3.5s; animation-duration: 9s; }
     @supports (animation-timeline: scroll()) {
       .stage-art { animation: stage-sink linear both; animation-timeline: scroll(root); animation-range: 0 900px; }
+      .stage-art img { animation: stage-breathe 48s ease-in-out infinite alternate, stage-dim linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 900px; }
     }
   }
-  @keyframes stage-sink { to { transform: translateX(-50%) translateY(110px); opacity: 0.35; } }
+  /* Only the picture fades as it sinks. Fading the whole stage also thinned the ground that covers the picture's foot,
+     so the engraving's bottom border showed through as a broken line behind the caption. */
+  @keyframes stage-sink { to { transform: translateX(-50%) translateY(110px); } }
+  @keyframes stage-dim { to { opacity: 0.22; } }
 
   .stage-words { position: relative; z-index: 1; display: grid; gap: var(--space-5); }
   .stage-by { display: flex; align-items: center; gap: var(--space-3); margin: 0; color: var(--ink-muted); }

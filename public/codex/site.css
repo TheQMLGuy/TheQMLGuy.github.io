@@ -241,3 +241,9 @@ a.q-portal:hover .q-portal-arch::after { opacity: 1; background-position: -30% 0
 @media (prefers-reduced-motion: reduce) {
   *, .portal.opening { animation: none !important; transition: none !important; }
 }
+
+/* Tables inside an essay (the gates' essays and discussions). */
+.essay table { width: 100%; border-collapse: collapse; margin: var(--space-5) 0; font-size: 16px; }
+.essay th, .essay td { padding: 8px 12px; border-bottom: var(--stroke-hair) solid var(--line); text-align: left; }
+.essay th { color: var(--ink-muted); font-weight: 720; }
+.essay td:first-child { color: var(--ink); font-weight: 700; }

@@ -2,6 +2,19 @@
   "about": "The ambiguity gate, version by version. Each version adds to the model of ambiguity, and every older version stays.",
   "versions": [
     {
+      "version": "0.4",
+      "analogy": "Two identical twins stand in an empty room in the same grey shirt, each looking at the other. Describe one without pointing and without a name, and whatever you say of one, you can say of the other. The moment one picks up a cup, \"the one holding the cup\" splits them. Asking by name works too, but a name is a word you bring into the room, not something the twin already has.",
+      "date": "2026-12-28",
+      "title": "Genus, differentia, and the swap test",
+      "parts": [
+        "split",
+        "machine",
+        "dictionary",
+        "swap"
+      ],
+      "summary": "\"The one who is liked\" is a genus; picking one thing out needs a differentia, as [Aristotle](https://en.wikipedia.org/wiki/Genus%E2%80%93differentia_definition) defined things. In a world where Asha likes Ben, Ben likes Asha and Chen likes nobody, swapping Asha and Ben leaves every relation true, an [automorphism](https://en.wikipedia.org/wiki/Automorphism), so no question built from \"likes\" can split them; swapping Asha and Chen breaks the world, so \"the one who likes nobody\" picks Chen. The swap test sorts contextual ambiguity of the kind \"which one is meant?\": a broken swap means the machine can settle it from inside, an unbroken one sends it to the user for a name. It cannot settle a decision, a representation, a sentence's structure or vagueness. At the third layer, the user, the request is a signal in a [Lewis signalling game](https://en.wikipedia.org/wiki/Lewis_signaling_game): ambiguity is a pair that has not converged yet, and the machine asks when a wrong guess costs more than a question."
+    },
+    {
       "version": "0.3",
       "analogy": "A cookbook does two different jobs. It tells you what \"make a béchamel\" means, step by step, and it tells you what \"a pinch\" or \"one cup\" means as an amount. The kitchen is the machine; the book fills in what the kitchen cannot do in one move. I think a machine's dictionary works the same way: it holds the recipes, and it holds what the symbols stand for.",
       "date": "2026-12-26",

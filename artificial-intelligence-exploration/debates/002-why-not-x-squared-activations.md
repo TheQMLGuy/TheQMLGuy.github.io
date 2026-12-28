@@ -4,7 +4,7 @@
 **Opened:** 2026-10-22
 **Editor:** Divyansh Tripathi
 **Written by:** AI assistant
-**Deck:** Five camps, one motion: which bend should a neuron use? Every candidate is nonlinear, and three of them break in three different ways. Then the "banned" one turns out to be hiding inside today's best large language models.
+**Deck:** Which bend should a neuron use? x², eˣ and log x each break a network in a different way. Yet squared ReLU, a polynomial on its positive side, runs inside NVIDIA's Nemotron-4.
 **Category:** Neural network basics
 **Framing as asked:** "Why don't we use y = x² as an activation function? Is nonlinearity everything we need? And why only tanh, why not other trigonometric ones?" Follow-ups: "why not eˣ?" and "what about log x?", argued, not summarised
 
@@ -19,7 +19,7 @@ The Exponentialists | eˣ, sigmoid, tanh, softmax, ELU || "Every activation that
 The Logarithmists | log(1+x), softplus, symlog || "Don't explode. Compress."
 The Rectifiers | ReLU, leaky ReLU || "max(0, x). The cheapest bend that works."
 The Smoothers | GELU, SiLU (Swish), tanh, Mish || "Kinks were a 2012 shortcut. Curves train better."
-caption: All five are nonlinear. That is the entry ticket, not the qualification.
+caption: All five are nonlinear. Every activation has to be, so that alone settles nothing.
 :::
 
 - **What the question assumed**
@@ -28,7 +28,7 @@ caption: All five are nonlinear. That is the entry ticket, not the qualification
   - That trigonometric activations are unexplored: sine is a published, working tool, with a narrow home
 - **The rules of this debate**
   - Each camp argues to win; every claim is sourced
-  - The judge is a property, not a vote: can a network built from this bend learn anything, and can it be trained?
+  - Each candidate faces two tests: can a network built from this bend learn anything, and can it be trained?
 
 ---
 
@@ -292,10 +292,10 @@ claim: Nobody uses bare log. Everybody uses wrapped log.
 ::: argue
 side: right
 camp: The Rectifiers
-claim: The fix for dying units is a slope, not a curve.
+claim: To fix dying units, give negatives a small slope. No curve is needed.
 + Leaky ReLU gives negatives a small slope, so no unit is ever fully dead
 + He initialisation (2015) was derived for rectifiers and keeps signals steady through deep stacks
-+ Squared ReLU and ReGLU, two of the strongest variants above, are still built on max(0, x)
++ Squared ReLU (Primer) and ReGLU (1.953 in Shazeer's table) are still built on max(0, x)
 :::
 
 ---
@@ -353,7 +353,7 @@ Fixed Fourier basis :: infinitely many set frequencies -> Complete, but needs ma
 title: Where the lines blurred
 Polynomial ↔ smooth | SwiGLU, bilinear layers || The winning activation multiplies, like x².
 Polynomial ↔ rectifier | ReLU, splines, squared ReLU || Piecewise polynomials pass the theorem that bans polynomials.
-Activation ↔ encoding | SIREN, Fourier features || Sine works best as a choice of prior, not a default.
+Activation ↔ encoding | SIREN, Fourier features || Sine shines when a network has to fit a detailed signal, such as an image or a sound.
 :::
 
 > Tangent: the Leshno theorem needs a bias term for sine to work. Without one, every sin(wx) is an odd function, so a sum of them can never produce cos x.
@@ -385,9 +385,9 @@ Nonlinear :: entry ticket -> Not a polynomial :: or piecewise -> Defined everywh
 
 ---
 
-## 7. Still confused? Good.
+## 7. What is still open
 
-This is not a verdict. The editor decides what stands. These are the knots the debate leaves tied.
+None of these has a settled answer yet.
 
 - **If a pure product beat ReLU inside a Transformer, did the theorem against polynomials matter?**
   - The theorem is about one hidden layer; Transformers stack dozens with normalisation between them
@@ -398,7 +398,7 @@ This is not a verdict. The editor decides what stands. These are the knots the d
 - **If sine passes every structural test, why isn't it the default?**
   - Periodicity is a prior; it helps only when the data repeats
 - **If monotonicity was the old rule, why are GELU, SiLU and Mish all non-monotonic?**
-  - The rule turned out to be a habit, not a requirement
+  - The rule turned out to be a habit that nothing required
 
 ---
 
@@ -415,8 +415,6 @@ This is not a verdict. The editor decides what stands. These are the knots the d
 **F5. Is sine a camp or a footnote?** Section 5 treats it as an outsider; Debate 006 might argue it deserves more.
 
 **F6. Should the property checklist become a printable one-pager?** It is the most reusable part of this debate.
-
-**F7. Deliverable shape.** Keep this argued format for the foundations debates too, or give them a calmer textbook layout?
 
 ---
 
@@ -482,7 +480,7 @@ Kunc, Kléma. *Three decades of activations: a comprehensive survey of 400 activ
 
 ## Further down the rabbit hole
 
-Everything below is real, and grouped so you can go as deep as you want.
+Grouped by camp.
 
 **The Polynomialists' reading list**
 - Garimella et al. *Sisyphus.* arXiv:2107.12342.
@@ -514,7 +512,7 @@ Everything below is real, and grouped so you can go as deep as you want.
 - Misra. *Mish.* arXiv:1908.08681.
 
 **The arguments that confuse everyone**
-- Leshno et al. *Nonpolynomial activations are universal.* Neural Networks, 1993.
+- Leshno et al. *Multilayer feedforward networks with a nonpolynomial activation function can approximate any function.* Neural Networks, 1993.
 - Liu et al. *KAN.* arXiv:2404.19756.
 - Sitzmann et al. *SIREN.* arXiv:2006.09661.
 - Tancik et al. *Fourier features.* arXiv:2006.10739.

@@ -2,7 +2,7 @@ In plain words: type theory is a language for building things step by step, by r
 
 ### Two meanings of "category"
 
-Category theory sounds like it should be the mathematics of categories in Aristotle's sense, the kinds of thing. It is not, and the shared word is a historical accident. Samuel Eilenberg and Saunders Mac Lane introduced the theory in 1945, borrowing the word from Aristotle and Kant for something different. A category, in their sense, is a collection of objects together with arrows between them. Every object has an arrow to itself, the identity, and arrows join end to end: an arrow from A to B and an arrow from B to C give an arrow from A to C. That is all. Category theory never looks inside an object. It knows a thing only by its arrows.
+Category theory sounds like it should be the mathematics of categories in Aristotle's sense, the kinds of thing. It is not. Samuel Eilenberg and Saunders Mac Lane introduced the theory in 1945 and borrowed the word from Aristotle and Kant for something different. A category, in their sense, is a collection of objects together with arrows between them. Every object has an arrow to itself, the identity, and arrows join end to end: an arrow from A to B and an arrow from B to C give an arrow from A to C. That is all. Category theory never looks inside an object. It knows a thing only by its arrows.
 
 So a category is not a kind of thing. It is a whole world of things and the ways they relate.
 

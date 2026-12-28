@@ -11,7 +11,7 @@
     "num": "002",
     "file": "debate-002-activations.html",
     "title": "Why not x², eˣ or log x as activations?",
-    "deck": "Five camps, one motion: which bend should a neuron use? Every candidate is nonlinear, and three of them break in three different ways. Then the \"banned\" one turns out to be hiding inside today's best large language models.",
+    "deck": "Which bend should a neuron use? x², eˣ and log x each break a network in a different way. Yet squared ReLU, a polynomial on its positive side, runs inside NVIDIA's Nemotron-4.",
     "draft": "0.6",
     "category": "Neural network basics"
   },
@@ -27,7 +27,7 @@
     "num": "004",
     "file": "debate-004-llm-inference.html",
     "title": "Where does LLM inference speed come from?",
-    "deck": "vLLM, the KV cache and attention are one story, and four camps fight over its ending. One says the GPU is full, one says it moves too many bytes, one says the model is the wrong shape, one says the GPU is idle. All four have the receipts.",
+    "deck": "vLLM, the KV cache and attention are one story, and four camps fight over its ending. One says the GPU is full, one says it moves too many bytes, one says the model is the wrong shape, one says the GPU is idle. Each backs its claim with a measured speedup.",
     "draft": "0.3",
     "category": "AI systems"
   },
@@ -59,7 +59,7 @@
     "num": "008",
     "file": "debate-008-what-is-deep-learning.html",
     "title": "What is deep learning?",
-    "deck": "The definition fits in one line. The fight is over what makes it work: the depth in the name, the sheer scale behind it, or how long you let it train. Three camps, three sets of proofs, and none of them explains everything.",
+    "deck": "The definition fits in one line. The fight is over what makes it work: the depth in the name, the sheer scale behind it, or how long you let it train. Depth proofs, scaling laws and grokking each back one answer, and none of them covers the other two.",
     "draft": "0.2",
     "category": "Foundations of AI"
   },
@@ -67,7 +67,7 @@
     "num": "009",
     "file": "debate-009-fine-tuning-vs-rag-vs-mcp.html",
     "title": "Fine-tuning vs RAG vs MCP",
-    "deck": "Four camps, one motion: where should a model's knowledge live? Each side argues to win. Every argument holds up. They can't all be right.",
+    "deck": "Four camps disagree on where a model's knowledge should live: in its weights, an index, a live tool, or one long prompt. Each has data the others can't wave away.",
     "draft": "0.3",
     "category": "AI engineering"
   },
@@ -75,7 +75,7 @@
     "num": "010",
     "file": "debate-010-open-vs-closed-weights.html",
     "title": "Open vs closed weights",
-    "deck": "Should the numbers that make a frontier model be handed to everyone, or kept behind an API? Three camps argue it as a question of safety, power and the meaning of \"open\". Each one has evidence the others can't wave away.",
+    "deck": "Should the numbers that make a frontier model be handed to everyone, or kept behind an API? Three camps argue over safety, power and what \"open\" should mean, while Epoch puts the gap between open and closed at about four months.",
     "draft": "0.1",
     "category": "AI ecosystem"
   },
@@ -83,7 +83,7 @@
     "num": "011",
     "file": "debate-011-bigger-model-vs-longer-thinking.html",
     "title": "Bigger model or longer thinking?",
-    "deck": "You have one more unit of compute. Spend it making the model bigger before anyone asks a question, or spend it letting the model think after they do? Three camps, three good answers, one budget.",
+    "deck": "You have one more unit of compute. Spend it making the model bigger before anyone asks a question, or spend it letting the model think after they do? Since 2024 the big labs have been moving money from the first to the second.",
     "draft": "0.1",
     "category": "Scaling"
   },
@@ -123,7 +123,7 @@
     "num": "016",
     "file": "debate-016-sft-vs-rl.html",
     "title": "Fine-tuning on examples vs reinforcement learning",
-    "deck": "Show a model a thousand perfect answers, or let it try again and again and reward the right ones? Reinforcement learning made the reasoning models. Then copying their answers beat reinforcement learning on small models. Three camps, one motion.",
+    "deck": "Show a model a thousand perfect answers, or let it try again and again and reward the right ones? Reinforcement learning made the reasoning models. Then copying their answers beat reinforcement learning on small models.",
     "draft": "0.1",
     "category": "Post-training"
   },
@@ -139,7 +139,7 @@
     "num": "018",
     "file": "debate-018-quantised-big-vs-small.html",
     "title": "A big model at 4 bits or a small model at full size?",
-    "deck": "You have 16 GB of memory. You can fit an 8-billion-parameter model at full precision, or a 32-billion-parameter model squeezed to 4 bits. Same memory, very different brains. Pick one.",
+    "deck": "You have 16 GB of memory. You can fit an 8-billion-parameter model at full precision, or a 32-billion-parameter model squeezed to 4 bits. Same memory either way. The squeezed big model usually knows more; the full-size small one behaves more like the model that was tested.",
     "draft": "0.1",
     "category": "Efficiency"
   },
@@ -158,13 +158,5 @@
     "deck": "Sigmoid and tanh squash every layer's output into a fixed range, so why normalise as well? One side says the two are fighting over the same numbers. The other says a squashed output tells you nothing about the input that was squashed, and three inputs of 8, 10 and 12 all come out as 1.",
     "draft": "0.1",
     "category": "Neural network basics"
-  },
-  {
-    "num": "021",
-    "file": "debate-021-natural-language-programming.html",
-    "title": "Can everyday language be a programming language?",
-    "deck": "Language models now turn plain English into working code. One side says this is where programming was always heading. The other says the strictness of a formal notation is the whole point, and everyday language gives it away.",
-    "draft": "0.1",
-    "category": "Programming and language"
   }
 ]

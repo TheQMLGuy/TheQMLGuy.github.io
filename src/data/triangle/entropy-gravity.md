@@ -30,7 +30,7 @@ If Verlinde were right, my rock would fall for the same kind of reason the tea c
 
 ### Why most physicists are not convinced
 
-Verlinde's idea is disputed, and it is fair to say it is not the mainstream view.
+Verlinde's idea is disputed and is not the mainstream view.
 
 - **Quantum experiments.** Archil Kobakhidze argued in 2011 that if gravity were entropic, neutrons in Earth's gravity would lose their quantum interference, but experiments by Colella, Overhauser and Werner in 1975 and later neutron experiments show that interference clearly. Verlinde and others have replied, and the argument is not settled.
 - **Assumptions doing the work.** Critics point out that Newton's law comes out partly because the assumptions were chosen to produce it, such as the holographic screens and the temperature assigned to them.
@@ -38,7 +38,7 @@ Verlinde's idea is disputed, and it is fair to say it is not the mainstream view
 
 ## Ideas from the previous work
 
-Three things sit at different levels of certainty. Clumping under gravity raising entropy: well established. Black hole entropy and Jacobson's derivation: well established, deeply meaningful, still being understood. Gravity as an entropic force: an interesting proposal, actively criticised.
+Three things sit at different levels of certainty. Clumping under gravity raising entropy: well established. Black hole entropy and Jacobson's derivation: well established; what it means is still debated. Gravity as an entropic force: an interesting proposal, actively criticised.
 
 ### What it means for my model
 

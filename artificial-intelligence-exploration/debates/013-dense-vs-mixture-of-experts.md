@@ -26,7 +26,6 @@ caption: In a mixture of experts (MoE), a small router sends each token to a few
   - A dense model has one number for both. An MoE pulls them apart.
 - **The rules of this debate**
   - Each camp argues to win, with real results and named sources
-  - Nothing below is invented to make a side look good
   - There is no referee at the end
 
 ---
@@ -197,7 +196,7 @@ The Monoliths attack the Swarm
 side: left
 camp: The Monoliths
 target: The Swarm
-claim: Hundreds of experts across hundreds of GPUs is a networking project wearing a model's clothes.
+claim: Spread hundreds of experts across hundreds of GPUs and most of your problem becomes networking.
 + DeepSeek-V3 had to build its own pipeline schedule (DualPipe) and its own cross-node all-to-all communication kernels to make the experts talk fast enough
 + It also had to invent a new load-balancing scheme, because the usual extra loss hurt quality
 + Memory still follows the total: 671B parameters is about 1.3 TB at 2 bytes each, or about 671 GB at 1 byte
@@ -269,7 +268,7 @@ claim: Two serious studies, opposite conclusions about the future.
 side: mid
 camp: The blur in the word "expert"
 claim: The experts aren't experts in anything a human would name.
-+ Mixtral's router followed syntax and position, not subject
++ Mixtral's router sorted tokens by syntax and position; topic barely showed
 + DeepSeekMoE added shared experts precisely because some knowledge belongs to every token
 + If the specialisation is invisible, is an MoE a team of experts, or one dense model cut into pieces and scheduled?
 :::
@@ -278,7 +277,7 @@ claim: The experts aren't experts in anything a human would name.
 title: Where the lines blurred
 Dense ↔ sparse | lazy neurons || Dense models switch off most of their feed-forward units anyway.
 MoE wins ↔ dense catches up | conflicting scaling laws || The answer depends on assumptions both sides can defend.
-Expert ↔ shard | routing by syntax || "Expert" may be a scheduling word, not a knowledge word.
+Expert ↔ shard | routing by syntax || "Expert" may describe how work is scheduled, with no knowledge behind the name.
 :::
 
 ---
@@ -312,9 +311,9 @@ Is memory your tightest limit?
 
 ---
 
-## 7. Still confused? Good.
+## 7. What is still open
 
-This is not a verdict. The editor decides what stands. These are the knots the debate leaves tied.
+None of these has a settled answer yet.
 
 - **If dense models already switch off about 97% of their feed-forward units, what exactly does MoE add?**
   - The saving, or just the permission to skip computing the zeros?
@@ -342,8 +341,6 @@ This is not a verdict. The editor decides what stands. These are the knots the d
 **F5. Do we add serving numbers?** Throughput of a dense and an MoE model on the same GPU at batch sizes 1 and 64.
 
 **F6. Does Debate 018 change the memory argument?** A 671B MoE at 4 bits is about 335 GB, which shifts the whole scoreboard.
-
-**F7. Deliverable shape.** Keep this argued format, or add a worked parameter count for one MoE layer?
 
 ---
 
@@ -395,7 +392,7 @@ Qwen Team. *Qwen3-Next-80B-A3B model card.* Hugging Face, 2025.
 
 ## Further down the rabbit hole
 
-Everything below is real, and grouped so you can go as deep as you want.
+Grouped by camp.
 
 **The Monoliths' reading list**
 - Llama Team. *The Llama 3 herd of models.* arXiv:2407.21783.

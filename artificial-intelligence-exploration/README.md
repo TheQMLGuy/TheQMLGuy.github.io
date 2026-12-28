@@ -1,34 +1,14 @@
 # artificial intelligence exploration
 
-A living archive of written debates on artificial intelligence. The writing is done by an
-AI assistant; the direction, scope, and verdicts are set by the human editor.
+A living archive of written debates on artificial intelligence. An AI assistant does the writing. I pick the questions, set the scope and decide what stands.
 
-## How this works
+## How a debate works
 
-This repo is a *written-artifact* project, not a code project. Each debate is a
-document that:
+Each debate is one Markdown file in `debates/`. It opens by stating the question exactly, and fixes the question first when the way it was asked hides a category error. The camps then argue over four rounds: opening statements, attacks, rebuttals, and the arguments that blur the camps together. Each camp makes its strongest case in its own terms, and every claim is tied to a named source.
 
-1. **Frames the question precisely** — including fixing the question when the way
-   it is posed hides a category error.
-2. **Gives the strongest case for each side**, in that side's own terms.
-3. **Reports what the evidence actually shows**, including the skeptical reading
-   that argues the debate is measured on a flawed benchmark.
-4. **Ends with Open Forks** — the concrete decisions the editor makes next.
+A scoreboard shows where each camp's argument holds. The debate ends with the questions that are still open and a set of open forks: decisions with real trade-offs that have not been made yet. Sources and a reading list grouped by camp close every file.
 
-The AI drafts. The editor decides. Nothing in here is treated as *settled* until
-the editor says so; every artifact carries a status line and a draft number.
-
-## The protocol
-
-- **One debate per file** under `debates/`, numbered in order.
-- **Draft, not decree.** Every artifact is a draft until the editor marks it
-  otherwise. Claims are attributed to their sources, not asserted as fact.
-- **Forks over guesses.** Where a decision has real trade-offs, the artifact
-  surfaces it as an Open Fork rather than silently picking a direction.
-- **The editor can overrule anything** — scope, framing, evidence standard,
-  whether we run experiments, and the final verdict.
-- **Decisions are logged** in `STEERING.md` so the direction of the project is
-  auditable.
+Every debate carries a status line and a draft number, and stays a draft until I mark it settled. Decisions about the project as a whole are logged in `STEERING.md`.
 
 ## Index
 
@@ -54,10 +34,7 @@ the editor says so; every artifact carries a status line and a draft number.
 | 018 | A big model at 4 bits or a small model at full size? | open — draft 0.1 |
 | 019 | Agents vs fixed workflows | open — draft 0.1 |
 | 020 | Doesn't tanh already do batch norm's job? | open — draft 0.1 |
-| 021 | Can everyday language be a programming language? | open — draft 0.1 |
 
 ## Files
 
-- `debates/` — the artifacts themselves (the source text).
-- `public/artificial-intelligence-exploration/` (at the site root) — the published pages: an index page and one page per debate, served at theqmlguy.github.io/artificial-intelligence-exploration/.
-- `STEERING.md` — the decision log; what the editor has decided and what is still open.
+`debates/` holds the source text of every debate. `tools/publish_debates.py` at the site root builds them into `public/debates/`, an index page plus one page per debate, served at theqmlguy.github.io/debates/. `STEERING.md` is the decision log: what has been decided and what is still open.

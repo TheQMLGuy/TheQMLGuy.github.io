@@ -4,7 +4,7 @@
 **Opened:** 2026-12-19
 **Editor:** Divyansh Tripathi
 **Written by:** AI assistant
-**Deck:** Four camps, one motion: where should a model's knowledge live? Each side argues to win. Every argument holds up. They can't all be right.
+**Deck:** Four camps disagree on where a model's knowledge should live: in its weights, an index, a live tool, or one long prompt. Each has data the others can't wave away.
 **Category:** AI engineering
 **Framing as asked:** "fine tuning vs rag vs mcp (include everything that is relevant to this debate)", argued, not summarised
 
@@ -23,7 +23,7 @@ caption: The question named three. The fourth camp is the one most teams forget,
 
 - **The rules of this debate**
   - Each camp argues to win, with real evidence
-  - Every claim below is sourced; none is invented to make a side look good
+  - Every number has a source in the list at the end
   - There is no referee at the end. You'll have to decide.
 
 ---
@@ -62,7 +62,7 @@ Whole knowledge base -> *One long prompt* :: cached after the first call -> Answ
 ::: argue
 side: left
 camp: The Trainers
-claim: Knowledge you have to send on every call isn't knowledge. It's a reminder.
+claim: If you have to send the knowledge on every call, the model never learned it.
 + A behaviour trained in costs **zero** prompt tokens on every future call
 + Instruction tuning made chat models possible. That was fine-tuning.
 + A small fine-tuned model can match a giant on one narrow job, at a fraction of the cost
@@ -86,7 +86,7 @@ claim: Every stored fact starts going stale the moment you store it. Store nothi
 + Today's calendar, a stock level, a repo's state: only the live copy is correct
 + Tools act: send, file, run, book. Weights and prompts only talk.
 + 10 apps and 20 data sources need 200 custom connectors, or 30 MCP implementations
-+ More than 10,000 MCP servers were in production by mid-2026
++ Anthropic counted more than 10,000 active public MCP servers in December 2025
 :::
 
 ::: argue
@@ -192,7 +192,7 @@ Everyone attacks the Toolsmiths
 side: mid
 camp: All three other camps
 target: The Toolsmiths
-claim: MCP isn't a way of knowing anything. It's a cable, and it's a security hole.
+claim: MCP is a cable between the model and other systems. It knows nothing itself, and every connection is a way in for an attacker.
 + It doesn't decide what's retrieved or how it's ranked. A RAG index can sit behind it. So can a fine-tuned model.
 + Tool definitions fill the window before the model reads the question: about 77,000 tokens in one Anthropic test
 + The **lethal trifecta** (Willison, June 2025): private data + untrusted content + a way to send data out, all in one agent. MCP makes that easy to assemble.
@@ -247,7 +247,7 @@ Definitions loaded up front | 77 | 77K tokens
 :::
 
 ::: stats
-title: And accuracy went up, not down
+title: And accuracy went up
 49% → 74% | Claude Opus 4 on MCP evaluations, once tools were searched instead of preloaded
 150K → 2K | tokens for one workflow, when the model wrote code that called the tools (−98.7%)
 :::
@@ -295,7 +295,7 @@ claim: An agent with a search tool is doing RAG. Or MCP. Pick one.
 title: Where the lines blurred
 Weights ↔ context | in-context learning as hidden gradient descent || Contested: holds in simple settings, unclear in real models.
 Weights ↔ users | thousands of LoRA adapters per GPU || Per-user fine-tunes are now practical.
-Context ↔ tools | agentic search || Retrieval became something the model does, not something done for it.
+Context ↔ tools | agentic search || The model now decides when and what to retrieve.
 :::
 
 ---
@@ -325,9 +325,9 @@ title: What most real systems quietly do: all four at once
 
 ---
 
-## 7. Still confused? Good.
+## 7. What is still open
 
-This is not a verdict. The editor decides what stands. These are the knots the debate leaves tied.
+None of these has a settled answer yet.
 
 - **If in-context learning is a kind of training, is RAG fine-tuning?**
   - Then "weights vs context" is a false choice, and only "how long should it last" remains
@@ -344,7 +344,7 @@ This is not a verdict. The editor decides what stands. These are the knots the d
 
 ## 8. Open forks — your call
 
-**F1. Which camp would you join today, for your own projects?** Contexta's context-reasoning layer is arguably a fifth camp: work out the context in code before the model runs.
+**F1. Which camp would you join today, for your own projects?** A fifth camp may be missing: systems that work out the context in code before the model runs.
 
 **F2. Should the in-context-learning-as-training argument get its own debate?** It is the most confusing claim here and it is still open.
 
@@ -356,8 +356,6 @@ This is not a verdict. The editor decides what stands. These are the knots the d
 
 **F6. Does agentic search count as RAG or as tools?** Round 4 left it hanging on purpose.
 
-**F7. Deliverable shape.** Is this argued format the one to use for every debate?
-
 ---
 
 ## Cross-debate notes
@@ -366,7 +364,7 @@ Debate 004 is the cost side of the Long-Context camp. Prompt caching is the KV c
 
 Debate 007 supplies the Retrievers' engine: nearest-neighbour search over contextual embeddings, and the geometry problems that chapter describes are part of why keyword search beside vectors helps.
 
-Debate 008 ended on capability moving outside the weights through retrieval and tools. This debate is that claim, argued by the people who build it.
+Debate 016 splits the Trainers in two: learning from examples and learning from rewards.
 
 ---
 
@@ -414,7 +412,7 @@ Willison. *The lethal trifecta for AI agents.* June 2025.
 
 ## Further down the rabbit hole
 
-Everything below is real, and grouped so you can go as deep as you want.
+Grouped by camp.
 
 **The Trainers' reading list**
 - Hu et al. *LoRA.* arXiv:2106.09685.

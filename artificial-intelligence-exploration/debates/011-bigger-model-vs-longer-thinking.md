@@ -4,7 +4,7 @@
 **Opened:** 2026-12-19
 **Editor:** Divyansh Tripathi
 **Written by:** AI assistant
-**Deck:** You have one more unit of compute. Spend it making the model bigger before anyone asks a question, or spend it letting the model think after they do? Three camps, three good answers, one budget.
+**Deck:** You have one more unit of compute. Spend it making the model bigger before anyone asks a question, or spend it letting the model think after they do? Since 2024 the big labs have been moving money from the first to the second.
 **Category:** Scaling
 **Framing as asked:** "add as many ai debates that you deem worthy", simple yet definitive, argued, not summarised
 
@@ -26,7 +26,6 @@ caption: The Builders spend compute before the question arrives. The other two s
   - Since 2024, the frontier labs have been moving budget from the first to the second
 - **The rules of this debate**
   - Each camp argues to win, with real results and named sources
-  - Nothing below is invented to make a side look good
   - There is no referee at the end
 
 ---
@@ -241,7 +240,7 @@ camp: The Builders
 claim: Out of data? Then let the thinking model write the data, and train a bigger model on it.
 + DeepSeek used R1's own outputs to train its smaller models; the distilled 7B model scored 55.5% on AIME, above QwQ-32B-Preview's 50.0%
 + Every verified chain of thought is a training example the internet never had
-+ That isn't the end of training. It's training's new fuel.
++ So thinking produces training data; it doesn't replace training.
 :::
 
 ::: argue
@@ -329,9 +328,9 @@ Can the answer be checked automatically?
 
 ---
 
-## 7. Still confused? Good.
+## 7. What is still open
 
-This is not a verdict. The editor decides what stands. These are the knots the debate leaves tied.
+None of these has a settled answer yet.
 
 - **If reasoning training only finds answers the base model could already reach, is thinking a capability or a search trick?**
   - And if distillation adds new patterns where RL didn't, which camp owns distillation?
@@ -359,8 +358,6 @@ This is not a verdict. The editor decides what stands. These are the knots the d
 **F5. Should "overthinking" be its own section?** Cutting wasted reasoning is now a research area by itself.
 
 **F6. Is the data wall a Builders' problem or everyone's?** Thinking models are also trained on data.
-
-**F7. Deliverable shape.** Keep this argued format, or add a worked cost calculation per camp?
 
 ---
 
@@ -416,7 +413,7 @@ Meta. *Introducing Meta Llama 3.* April 2024.
 
 ## Further down the rabbit hole
 
-Everything below is real, and grouped so you can go as deep as you want.
+Grouped by camp.
 
 **The Builders' reading list**
 - Kaplan et al. *Scaling laws for neural language models.* arXiv:2001.08361.

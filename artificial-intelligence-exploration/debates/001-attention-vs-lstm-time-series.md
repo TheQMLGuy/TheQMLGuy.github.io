@@ -17,7 +17,7 @@ title: The four camps
 The Loyalists | LSTM, GRU, DeepAR || "Order is the signal. Read it in order."
 The Hybrids | LSTM + attention, Temporal Fusion Transformer || "Keep the memory. Add a spotlight."
 The Transformers | PatchTST, iTransformer, TimesFM, Chronos || "Drop the loop. Look at every step at once."
-The New Recurrents | xLSTM, Mamba, minLSTM, TiRex || "Recurrence was never wrong. It was badly built."
+The New Recurrents | xLSTM, Mamba, minLSTM, TiRex || "Recurrence works. The old versions were badly built."
 caption: The question named two. An LSTM is already an RNN, so the real fight has four sides.
 :::
 
@@ -206,7 +206,7 @@ camp: The Transformers
 target: The New Recurrents
 claim: Your wins come from small, controlled fights. At scale you're mid-table.
 + By its own authors' report, xLSTM 7B lands mid-range on the Open LLM Leaderboard v2, behind Llama 3.1 8B and Qwen 2.5 7B
-+ Its edge is speed and memory, not accuracy
++ Its edge is speed and memory; on accuracy it trails
 + The 7B run was unstable and needed fixes: RMSNorm, soft-capped gates, a negative start for the input gate
 + The time-series gains are often small and depend on the dataset; part comes from the mixer scaffolding around the cell
 :::
@@ -222,7 +222,7 @@ target: The Loyalists and the Transformers
 claim: You're both fighting over a choice the best-known production forecaster refused to make.
 + The Temporal Fusion Transformer uses recurrent layers for local processing and attention for long-term dependencies, by design
 + A 2025 study found attention-augmented LSTMs competitive with or better than Transformers on short windows
-+ The choice of attention scoring function changed accuracy materially, so the spotlight matters, not only the memory
++ The choice of attention scoring function changed accuracy materially, so how the spotlight scores the past matters too
 :::
 
 ---
@@ -254,7 +254,7 @@ side: left
 camp: The Loyalists
 claim: "Can't parallelise" was a fixable detail. Strip the gates down and the LSTM trains like attention.
 + Feng, Bengio and colleagues (2024): take the hidden state out of the gates and the LSTM becomes a parallel scan
-+ minLSTM and minGRU train 175 times faster than their classic versions at sequence length 512
++ minGRU and minLSTM train 175 and 235 times faster than GRU and LSTM at sequence length 512
 + minGRU keeps about a third of a GRU's parameters, or less
 :::
 
@@ -270,7 +270,7 @@ claim: You said pretrained forecasters had to be Transformers. Then a small recu
 
 ::: stats
 title: The recurrent comeback in three numbers
-175× | faster training for minLSTM over a classic LSTM, at length 512
+175 to 235× | faster training for minGRU and minLSTM over GRU and LSTM, at length 512
 35M | parameters in TiRex, against about 200M for TimesFM
 568 of 571 | text domains where xLSTM beat Mamba on perplexity
 :::
@@ -284,7 +284,7 @@ side: mid
 camp: The heckler from the floor
 claim: One linear layer beat every Transformer on the standard long-horizon benchmarks.
 + Zeng and colleagues (AAAI 2023): DLinear won "in all cases, and often by a large margin (20% ∼ 50%)" on nine real datasets
-+ Their diagnosis: the Transformers' edge came from forecasting all horizons at once, not from attention
++ Their diagnosis: the Transformers' edge came from forecasting all horizons at once; attention added little
 + PatchTST then beat DLinear back. The Hugging Face rebuttal beat it again. Each side picked the rules.
 :::
 
@@ -301,7 +301,7 @@ camp: The blur between attention and recurrence
 claim: Take the softmax out of attention and it becomes an RNN.
 + Katharopoulos and colleagues (ICML 2020), "Transformers are RNNs": linear attention can run step by step with a fixed-size state
 + xLSTM's matrix memory is the same key-value store attention builds, written recurrently
-+ So the New Recurrents may be Transformers in disguise, or the Transformers were RNNs all along
++ So either the New Recurrents are close cousins of Transformers, or the Transformers were RNNs all along
 :::
 
 ::: argue
@@ -354,14 +354,14 @@ Have you beaten a linear model and a naive forecast yet?
 
 ---
 
-## 7. Still confused? Good.
+## 7. What is still open
 
-This is not a verdict. The editor decides what stands. These are the knots the debate leaves tied.
+None of these has a settled answer yet.
 
 - **If linear attention is an RNN, is the recurrence vs attention fight even real?**
   - Or is the only real difference whether the memory grows with the sequence?
 - **If a one-layer linear model can beat Transformers, what were the benchmarks measuring?**
-  - Maybe the data, not the models: many standard sets are dominated by trend and season
+  - Maybe the data is the problem: many standard sets are dominated by trend and season
 - **If the best-known "Transformer" forecaster runs recurrent layers inside, who won?**
   - The Hybrids, quietly, or nobody
 - **If an LSTM inventor builds the strongest recurrent models, is the comeback science or loyalty?**
@@ -384,8 +384,6 @@ This is not a verdict. The editor decides what stands. These are the knots the d
 **F5. How much weight on pretrained forecasters?** TimesFM, Chronos and TiRex might deserve their own debate: train your own vs zero-shot.
 
 **F6. Is xLSTM a fourth camp or a special case?** Its wins are real and narrow, and its strongest promoter co-invented the LSTM.
-
-**F7. Deliverable shape.** Keep this argued format, or add a living evidence table that updates as papers land?
 
 ---
 
@@ -451,7 +449,7 @@ Tan et al. *Are language models actually useful for time series forecasting?* Ne
 
 ## Further down the rabbit hole
 
-Everything below is real, and grouped so you can go as deep as you want.
+Grouped by camp.
 
 **The Loyalists' reading list**
 - Hochreiter, Schmidhuber. *Long short-term memory.* 1997.

@@ -6,7 +6,7 @@
 **Written by:** AI assistant
 **Deck:** Sigmoid and tanh squash every layer's output into a fixed range, so why normalise as well? One side says the two are fighting over the same numbers. The other says a squashed output tells you nothing about the input that was squashed, and three inputs of 8, 10 and 12 all come out as 1.
 **Category:** Neural network basics
-**Framing as asked:** "Aren't activation functions doing the work of batch normalization? In ReLU it's understandable that we need batch normalization because it can shoot. But in sigmoid and tanh, it's already normalized in every layer. So aren't they pushing against each other?" Asked on a voice call, argued to confuse
+**Framing as asked:** "Aren't activation functions doing the work of batch normalisation? In ReLU it's understandable that we need batch normalisation because it can shoot up. But in sigmoid and tanh, it's already normalised in every layer. So aren't they pushing against each other?" Asked on a voice call, argued to confuse
 
 ---
 
@@ -14,9 +14,9 @@
 
 ::: lanes
 title: The three camps
-The Batch Normalizers | batch norm, layer norm, group norm, RMSNorm || "Bounding the output is not normalising the input. Measure the numbers and fix them every step."
-The Self-Normalizers | SELU, LeCun's scaled tanh, zero-centred activations || "Pick the right activation and the numbers stay in line by themselves. No extra layer needed."
-The Initializers | Xavier and He initialisation, Fixup, SkipInit, NFNets || "Get the scale right once, at the start, and keep it right by design. Normalisation was a crutch."
+The Batch Normalisers | batch norm, layer norm, group norm, RMSNorm || "Bounding the output is not normalising the input. Measure the numbers and fix them every step."
+The Self-Normalisers | SELU, LeCun's scaled tanh, zero-centred activations || "Pick the right activation and the numbers stay in line by themselves. No extra layer needed."
+The Initialisers | Xavier and He initialisation, Fixup, SkipInit, NFNets || "Get the scale right once, at the start, and keep it right by design. Normalisation was a crutch."
 caption: The first camp says the activation and the normaliser do different jobs. The other two say one of them can do both.
 :::
 
@@ -28,7 +28,7 @@ caption: The first camp says the activation and the normaliser do different jobs
   - Sigmoid squeezes any number into the range 0 to 1, tanh into −1 to 1
   - The output is bounded; the input can be anything at all
 - **What is at stake**
-  - If the editor's intuition is right, every classic sigmoid network with batch norm was paying for two layers that cancel out
+  - If the question's intuition is right, every classic sigmoid network with batch norm was paying for two layers that cancel out
   - If it is wrong, the reason it is wrong is the reason deep networks became trainable
 
 ---
@@ -36,17 +36,17 @@ caption: The first camp says the activation and the normaliser do different jobs
 ## 1. The weapons each camp brings
 
 ::: flow
-title: The Batch Normalizers' weapon: measure, then correct, before the bend
+title: The Batch Normalisers' weapon: measure, then correct, before the bend
 Weighted sum :: any size -> *Batch norm* :: centre 0, spread 1 -> Learned scale and shift -> Sigmoid or tanh :: now in its sensitive middle
 :::
 
 ::: flow
-title: The Self-Normalizers' weapon: an activation that pulls the numbers home
+title: The Self-Normalisers' weapon: an activation that pulls the numbers home
 Weighted sum -> *SELU* :: shrinks big values, lifts negative ones -> Next layer's inputs drift toward centre 0, spread 1 -> Repeat for every layer
 :::
 
 ::: flow
-title: The Initializers' weapon: start in the right place and stay there
+title: The Initialisers' weapon: start in the right place and stay there
 Choose starting weights by the layer's width -> *Each layer keeps the spread it received* -> Residual branches start near zero -> No normalising layer at all
 :::
 
@@ -61,7 +61,7 @@ Choose starting weights by the layer's width -> *Each layer keeps the spread it 
 
 ::: argue
 side: left
-camp: The Batch Normalizers
+camp: The Batch Normalisers
 claim: The activation bounds what comes out. Nothing bounds what goes in, and a sigmoid fed big numbers is a flat line.
 + Ioffe and Szegedy put batch norm "immediately before the nonlinearity", on the weighted sum, exactly where a sigmoid is vulnerable
 + They tried to train the original Inception network with sigmoid: it "remained at the accuracy equivalent to chance"
@@ -71,8 +71,8 @@ claim: The activation bounds what comes out. Nothing bounds what goes in, and a 
 
 ::: argue
 side: right
-camp: The Self-Normalizers
-claim: The editor is half right. The activation can do the normalising, if you build the right activation.
+camp: The Self-Normalisers
+claim: Half of that intuition is right: an activation can do the normalising, if it is designed to.
 + Klambauer and colleagues (2017) designed SELU so that layer after layer, activations converge toward a mean of 0 and a spread of 1, with no normalising layer
 + They proved it with the Banach fixed-point theorem, and proved bounds on the variance that rule out vanishing and exploding gradients
 + Self-normalising networks beat every competing fully connected method across 121 UCI datasets and on the Tox21 drug benchmark
@@ -81,7 +81,7 @@ claim: The editor is half right. The activation can do the normalising, if you b
 
 ::: argue
 side: left
-camp: The Initializers
+camp: The Initialisers
 claim: Saturation is a starting-point problem. Start the weights at the right scale and the inputs never get big.
 + Glorot and Bengio (2010) watched sigmoid networks push their top hidden layer into saturation early in training, and fixed it with a starting-weight rule tied to each layer's width
 + He and colleagues (2015) did the same for ReLU and trained a 30-layer plain network from scratch where the older rule stalled
@@ -108,13 +108,13 @@ Input 3 | 0.045 | 0.045 | output 0.95
 ## 3. Round 2: the attacks
 
 ::: round
-The Batch Normalizers attack the Self-Normalizers
+The Batch Normalisers attack the Self-Normalisers
 :::
 
 ::: argue
 side: left
-camp: The Batch Normalizers
-target: The Self-Normalizers
+camp: The Batch Normalisers
+target: The Self-Normalisers
 claim: "Already normalised" confuses a bounded output with a well-placed input. Here are three numbers that prove it.
 + Feed a sigmoid the weighted sums 8, 10 and 12 and it answers 0.9997, 0.99995 and 0.999994: three different inputs, one answer
 + Normalise the same three first and they become about −1.22, 0 and 1.22; the sigmoid now answers 0.23, 0.5 and 0.77
@@ -139,18 +139,18 @@ The smallest batch that shows the whole calculation has two examples, with weigh
 > Tangent: with a batch of exactly two examples, batch norm always outputs −1 and +1, whatever the two inputs were, because the spread is always half the gap between them. It is the extreme case of a real weakness: Wu and He (2018) measured batch norm's error on ResNet-50 at a batch of 2 and found group norm 10.6% lower.
 
 ::: round
-The Self-Normalizers hit back at the Batch Normalizers
+The Self-Normalisers hit back at the Batch Normalisers
 :::
 
 ::: argue
 side: right
-camp: The Self-Normalizers
-target: The Batch Normalizers
+camp: The Self-Normalisers
+target: The Batch Normalisers
 claim: You admitted the fight yourselves. Batch norm drags a sigmoid's inputs into its straight part, then needs extra parameters to drag them back out.
 + Ioffe and Szegedy wrote it: "normalizing the inputs of a sigmoid would constrain them to the linear regime of the nonlinearity"
 + Between about −2 and 2 the sigmoid is close to a straight line, and a stack of straight lines is one straight line
 + That is why they added the learned scale and shift, which can turn the normalisation back into the identity
-+ If the network learns to undo batch norm, the editor's "pushing against each other" is literally what happens
++ If the network learns to undo batch norm, the two layers really are "pushing against each other", as the question suspected
 :::
 
 ::: versus
@@ -170,24 +170,24 @@ title: What each side of the activation gets, and gives up
 :::
 
 ::: round
-The Initializers attack both
+The Initialisers attack both
 :::
 
 ::: argue
 side: mid
-camp: The Initializers
-target: The Batch Normalizers and the Self-Normalizers
+camp: The Initialisers
+target: The Batch Normalisers and the Self-Normalisers
 claim: You are both treating a symptom every step that could have been prevented once.
 + Brock and colleagues (2021): normaliser-free ResNets (NFNets) matched the batch-normed EfficientNet-B7 on ImageNet while training up to 8.7 times faster
 + Their largest model reached 86.5% top-1 on ImageNet with no batch norm anywhere
 + They list batch norm's costs: it depends on the batch size and creates interactions between examples
-+ SELU needs its own special starting weights and its own version of dropout to work, so it is an initialisation scheme in disguise
++ SELU needs its own special starting weights and its own version of dropout to work, so much of its work is really done by the initialisation
 :::
 
 ::: argue
 side: left
-camp: The Batch Normalizers
-target: The Initializers
+camp: The Batch Normalisers
+target: The Initialisers
 claim: Look inside your normaliser-free networks and you find normalisation.
 + NFNets standardise every weight matrix (scaled weight standardisation), which is normalising the weights instead of the activations
 + They also needed adaptive gradient clipping, because without it they were unstable at large learning rates and strong augmentation
@@ -201,7 +201,7 @@ claim: Look inside your normaliser-free networks and you find normalisation.
 
 ::: argue
 side: left
-camp: The Batch Normalizers
+camp: The Batch Normalisers
 claim: The scale and shift do not undo batch norm. They let each channel choose where on the curve to sit, while the statistics stay steady.
 + The normalised values are always centred and spread the same way; only the final scale and shift are learned
 + So a channel can choose the linear middle, the bend, or a deliberate push toward saturation, and the next batch cannot knock it off
@@ -216,11 +216,11 @@ The same two normalised values, −1 and +1, under three choices of learned scal
 | 2 | 1 | −1 and +3 | 0.27 | 0.95 | lean toward the upper bend |
 | 2 | 10 | 8 and 12 | 0.9997 | 0.999994 | rebuild the original, saturation and all |
 
-> Tangent: the third row is the Self-Normalizers' whole attack in one line. With a scale of 2 and a shift of 10, batch norm hands back the original 8 and 12 exactly. Batch norm can always choose to undo itself; the question is whether trained networks ever choose to.
+> Tangent: the third row is the Self-Normalisers' whole attack in one line. With a scale of 2 and a shift of 10, batch norm hands back the original 8 and 12 exactly. Batch norm can always choose to undo itself; the question is whether trained networks ever choose to.
 
 ::: argue
 side: right
-camp: The Self-Normalizers
+camp: The Self-Normalisers
 claim: Zero-centring was the real fix, and an activation can provide it.
 + LeCun and colleagues (1998) recommended inputs centred on 0 and preferred tanh to sigmoid for this reason: sigmoid's all-positive outputs bias every layer after it
 + Glorot and Bengio (2010) blamed sigmoid's non-zero mean for the early saturation they saw, and found the zero-centred tanh and softsign less prone to it
@@ -229,7 +229,7 @@ claim: Zero-centring was the real fix, and an activation can provide it.
 
 ::: argue
 side: mid
-camp: The Initializers
+camp: The Initialisers
 claim: Batch norm's benefit in residual networks is something simpler, and one scalar reproduces it.
 + De and Smith (2020) argued batch norm helps deep residual networks by shrinking each residual branch relative to the skip path, biasing every block toward the identity at the start
 + Their SkipInit puts one learnable scalar, starting at zero, on each branch and trains deep residual networks without normalisation
@@ -285,7 +285,7 @@ side: mid
 camp: The gate blur
 claim: Sometimes saturation is the point, and batch norm helped anyway.
 + An LSTM's gates use sigmoid because a gate stuck near 0 or 1 is a clean "closed" or "open"
-+ Normalising a gate's input should fight that, by the editor's logic
++ If the two really fought, normalising a gate's input should hurt
 + Yet Cooijmans and colleagues (2016) added batch norm inside the LSTM's recurrent transitions and reported faster convergence and better generalisation
 + So batch norm and a deliberately saturating sigmoid can share a neuron and still help
 :::
@@ -296,7 +296,7 @@ camp: The axis blur
 claim: The field moved the normalising from across the batch to across each example, and changed the activation too.
 + Layer norm (Ba, Kiros and Hinton, 2016) normalises over one example's features, so it works with a batch of one
 + RMSNorm (Zhang and Sennrich, 2019) drops the mean-subtraction and keeps only the rescaling; Llama uses it before every attention and feed-forward block
-+ Those same models use smooth ReLU-like activations (GELU, SwiGLU), not sigmoid or tanh, so the editor's exact pairing barely exists in modern large language models
++ Those same models use smooth ReLU-like activations (GELU, SwiGLU), not sigmoid or tanh, so the pairing in the question, a squashing activation after a normaliser, barely exists in modern large language models
 :::
 
 ::: spectrum
@@ -322,7 +322,7 @@ Saturation bad ↔ saturation wanted | LSTM gates || Batch norm helped a network
 Batch ↔ layer | layer norm, RMSNorm || Modern models normalise each example alone, next to activations that don't saturate.
 :::
 
-> Tangent: a trained batch norm layer is just a fixed multiply and add at test time, using the averages it stored during training, so it can be folded into the weights of the layer before it. At inference, the "extra layer" the editor worried about often costs nothing.
+> Tangent: a trained batch norm layer is just a fixed multiply and add at test time, using the averages it stored during training, so it can be folded into the weights of the layer before it. At inference, the "extra layer" the question worried about often costs nothing.
 
 ---
 
@@ -330,7 +330,7 @@ Batch ↔ layer | layer norm, RMSNorm || Modern models normalise each example al
 
 ::: matrix
 title: Where each camp's argument lands
-Need | The Batch Normalizers | The Self-Normalizers | The Initializers
+Need | The Batch Normalisers | The Self-Normalisers | The Initialisers
 Rescue a deep sigmoid or tanh network | 3! | 1 ~ replaces the activation instead | 2
 Train with a batch of 1 or 2 | 0 ~ group norm 10.6% better at 2 | 3! | 3
 Same behaviour in training and testing | 1 ~ batch versus stored statistics | 3! | 3
@@ -341,7 +341,7 @@ caption: Filled dots: how well the camp's approach fits the need. Gold: the camp
 :::
 
 ::: decide
-title: The default, as the Batch Normalizers would draw it
+title: The default, as the Batch Normalisers would draw it
 Do the hidden layers use sigmoid or tanh?
 - Yes -> Normalise the weighted sum before the activation, or swap the activation
 - No -> Is the batch tiny, or one sequence at a time?
@@ -351,9 +351,9 @@ Do the hidden layers use sigmoid or tanh?
 
 ---
 
-## 7. Still confused? Good.
+## 7. What is still open
 
-This is not a verdict. The editor decides what stands.
+None of these has a settled answer yet.
 
 - **If batch norm can learn to undo itself, does a trained network ever choose to?**
   - Checking the learned scale and shift in a real sigmoid network would answer it
@@ -378,11 +378,9 @@ This is not a verdict. The editor decides what stands.
 
 **F4. How much on the "why it works" question?** Internal covariate shift, landscape smoothing and the identity bias are three different theories, and this debate gives each one card.
 
-**F5. Should SELU be tested on something beyond fully connected networks?** The Self-Normalizers' best evidence is from 2017 and from one kind of network.
+**F5. Should SELU be tested on something beyond fully connected networks?** The Self-Normalisers' best evidence is from 2017 and from one kind of network.
 
 **F6. Merge with Debate 002?** Debate 002 asks which activation to use; this one asks whether the activation needs help. They might be one chapter.
-
-**F7. Deliverable shape.** Keep the worked tables, or replace them with an interactive slider where the reader moves the weighted sums and watches both sigmoids?
 
 ---
 
@@ -390,7 +388,7 @@ This is not a verdict. The editor decides what stands.
 
 Debate 002 is where the sigmoid's slope of 0.25 first appears, as the Exponentialists' weakness. This debate is the rescue story for that weakness: batch norm is what let the saturating activations survive long enough to be replaced.
 
-Debate 001 holds the LSTM, whose sigmoid gates are the gate blur in Round 4. Recurrent batch norm is an LSTM improvement that, by the editor's logic, should not have worked.
+Debate 001 holds the LSTM, whose sigmoid gates are the gate blur in Round 4. Recurrent batch norm improved the LSTM, which it should not have done if the normaliser and the gates were fighting.
 
 Debate 008 asks what made deep learning work at all. Optimisation is one of its three causes, and batch norm, careful initialisation and residual connections are most of that cause.
 
@@ -432,19 +430,19 @@ Touvron et al. *LLaMA: open and efficient foundation language models.* 2023. arX
 
 ## Further down the rabbit hole
 
-Everything below is real, and grouped so you can go as deep as you want.
+Grouped by camp.
 
-**The Batch Normalizers' reading list**
+**The Batch Normalisers' reading list**
 - Ioffe, Szegedy. *Batch normalization.* arXiv:1502.03167.
 - Wu, He. *Group normalization.* arXiv:1803.08494.
 - Ba, Kiros, Hinton. *Layer normalization.* arXiv:1607.06450.
 - Zhang, Sennrich. *Root mean square layer normalization.* arXiv:1910.07467.
 
-**The Self-Normalizers' reading list**
+**The Self-Normalisers' reading list**
 - Klambauer et al. *Self-normalizing neural networks.* arXiv:1706.02515.
 - LeCun et al. *Efficient BackProp.* 1998.
 
-**The Initializers' reading list**
+**The Initialisers' reading list**
 - Glorot, Bengio. *Understanding the difficulty of training deep feedforward neural networks.* AISTATS 2010.
 - He et al. *Delving deep into rectifiers.* arXiv:1502.01852.
 - Zhang, Dauphin, Ma. *Fixup initialization.* arXiv:1901.09321.

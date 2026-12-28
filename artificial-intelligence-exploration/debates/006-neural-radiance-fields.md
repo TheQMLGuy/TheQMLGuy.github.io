@@ -90,13 +90,13 @@ camp: The Grid Builders
 claim: Delete the network and nothing breaks. That tells you what NeRF's real contribution was.
 + Plenoxels: a voxel grid with no neural network, optimised **two orders of magnitude faster** than NeRF with no loss in visual quality
 + Instant-NGP: training in **seconds**, rendering in tens of milliseconds at 1920×1080
-+ The thing that survived was the differentiable renderer and the loss, not the MLP
++ What survived was the differentiable renderer and the loss. The MLP was dropped.
 :::
 
 ::: argue
 side: left
 camp: The Splatters
-claim: A representation you can't look at in real time isn't a representation. It's a research result.
+claim: If you can't look at a scene in real time, nobody outside a lab will use it.
 + First method to reach real-time (**30+ frames per second**) at 1080p on full unbounded scenes (Kerbl, 2023)
 + On the Mip-NeRF 360 scenes: **134 fps** against Mip-NeRF 360's 0.06, at nearly the same quality (27.21 vs 27.69 dB)
 + Training in 41 minutes instead of 48 hours
@@ -222,7 +222,7 @@ side: left
 camp: The Grid Builders
 claim: The Splatters proved our point. The winning move was matching the hardware.
 + Hash lookups are what GPUs do well; rasterisation is what GPUs were built for
-+ Both won by moving fewer bytes and doing simpler work per sample, not by being more elegant
++ Both won by moving fewer bytes and doing simpler work per sample
 :::
 
 ::: argue
@@ -311,9 +311,9 @@ How many photos, and how soon do you need to see it?
 
 ---
 
-## 7. Still confused? Good.
+## 7. What is still open
 
-This is not a verdict. The editor decides what stands.
+None of these has a settled answer yet.
 
 - **If you can delete the network and keep the result, is it still a neural radiance field?**
   - Plenoxels' own title says "without neural networks". Is the name now wrong?
@@ -342,17 +342,15 @@ This is not a verdict. The editor decides what stands.
 
 **F6. Do semantics belong here?** None of the four camps knows what an object is; label-carrying fields are a separate line.
 
-**F7. Deliverable shape.** Keep this argued format, matching Debate 009?
-
 ---
 
 ## Cross-debate notes
 
-Debate 004 found that serving language models is limited by bytes moved, not arithmetic done. The Grid Builders and the Splatters won here for the same reason: hash lookups and rasterisation move fewer bytes per pixel than evaluating an MLP hundreds of times per ray.
+Debate 004 found that serving language models is limited by the bytes moved through memory. The Grid Builders and the Splatters won here for the same reason: hash lookups and rasterisation move fewer bytes per pixel than evaluating an MLP hundreds of times per ray.
 
 Debate 002 asked which functions a network can easily represent. NeRF's positional encoding is that question answered on purpose: a network's reach into high frequencies depends on its inputs before it depends on its depth.
 
-Debate 003 found that a component's power is often a prior, not a capability. The Feed-Forwarders' whole case is that a learned prior over scenes beats any per-scene fit when photos are few.
+Debate 003 found that much of a component's power can come from its built-in prior, before any training. The Feed-Forwarders' whole case is that a learned prior over scenes beats any per-scene fit when photos are few.
 
 ---
 
@@ -398,7 +396,7 @@ Lin et al. *BARF: bundle-adjusting neural radiance fields.* ICCV 2021. arXiv:210
 
 ## Further down the rabbit hole
 
-Everything below is real, and grouped so you can go as deep as you want.
+Grouped by camp.
 
 **The Field Purists' reading list**
 - Mildenhall et al. *NeRF.* arXiv:2003.08934.

@@ -4,7 +4,7 @@
 **Opened:** 2026-10-28
 **Editor:** Divyansh Tripathi
 **Written by:** AI assistant
-**Deck:** The definition fits in one line. The fight is over what makes it work: the depth in the name, the sheer scale behind it, or how long you let it train. Three camps, three sets of proofs, and none of them explains everything.
+**Deck:** The definition fits in one line. The fight is over what makes it work: the depth in the name, the sheer scale behind it, or how long you let it train. Depth proofs, scaling laws and grokking each back one answer, and none of them covers the other two.
 **Category:** Foundations of AI
 **Framing as asked:** "what is deep learning?", argued, not summarised
 
@@ -75,7 +75,7 @@ title: Forty years of the argument
 ::: argue
 side: left
 camp: The Stackers
-claim: Depth isn't more parameters. It's a different kind of function per parameter.
+claim: Stack layers and the same parameters can express functions a shallow network would need exponentially many units for.
 + Telgarsky (2016): a network about k³ layers deep with a constant number of units per layer can't be approximated by one about k layers deep unless it has around 2ᵏ units
 + Eldan and Shamir (2016): a function a small 3-layer network computes needs a 2-layer network exponentially wide in the input dimension
 + Montufar (2014): the number of linear pieces grows exponentially in depth but only polynomially in width
@@ -187,9 +187,9 @@ side: right
 camp: The Scalers
 target: The Clockwatchers
 claim: Grokking is a toy. At scale, loss curves are smooth and predictable.
-+ Grokking was found on small algorithmic datasets, not on the web-scale data that runs modern models
++ Grokking was found on small algorithmic datasets, far from the web-scale data that runs modern models
 + Nanda and colleagues (2023) opened a grokking model and found steady, measurable progress: the circuit built up gradually, then the memorised part was cleaned away
-+ The "sudden" jump was in the accuracy metric, not in the network
++ The "sudden" jump was in the accuracy metric; inside, the network changed steadily
 :::
 
 ---
@@ -202,13 +202,13 @@ camp: The Stackers
 claim: ResNets didn't prove depth useless. They made depth usable.
 + Residual connections took ImageNet winners from 22 layers to 152
 + Feng (2023) shows the escape route for shallow transformers is chain of thought: serial steps that add depth in time
-+ The Scalers' own frontier models are dozens of layers deep, not one wide layer
++ The Scalers' own frontier models are dozens of layers deep
 :::
 
 ::: argue
 side: right
 camp: The Scalers
-claim: The rule that made models smaller is the strongest proof that budget, not shape, decides.
+claim: The rule that made models smaller is the strongest proof that the compute budget decides.
 :::
 
 ::: bars
@@ -234,7 +234,7 @@ camp: The Clockwatchers
 claim: Calling it gradual helps us. It means generalisation is a process along the run, which is our whole claim.
 + Nanda's progress measures track a quantity that changes long before test accuracy does
 + Epoch-wise double descent: the same model at different training lengths can be worse or better
-+ The 56-layer plain network failed through optimisation, not through lack of depth or size
++ The 56-layer plain network had enough depth and size; it failed because it could not be optimised
 :::
 
 ---
@@ -275,8 +275,6 @@ Scale ↔ metric | emergence as mirage || Smooth underneath, sudden on the score
 Depth ↔ scale | layer pruning || Half the layers can go, so neither depth nor size is used fully.
 :::
 
-> Tangent: in the original grokking paper, the network kept training for roughly a thousand times longer after it had memorised the data before validation accuracy began to climb.
-
 ---
 
 ## 6. The scoreboard: every camp wins somewhere
@@ -302,9 +300,9 @@ title: The regime most practitioners actually run
 
 ---
 
-## 7. Still confused? Good.
+## 7. What is still open
 
-This is not a verdict. The editor decides what stands.
+None of these has a settled answer yet.
 
 - **If one wide layer can approximate anything, why does every successful model stack dozens?**
   - The Stackers say cost; the Scalers say it's just a convenient way to spend parameters
@@ -332,8 +330,6 @@ This is not a verdict. The editor decides what stands.
 **F5. How much of the theory gap?** Generalisation, loss landscapes and double descent could each double the length.
 
 **F6. Should "Why chain of thought helps" sit in this debate or in Debate 011?** It blurs depth and time, and both debates want it.
-
-**F7. Deliverable shape.** Same argued format as Debate 009?
 
 ---
 
@@ -403,7 +399,7 @@ Meta. *Introducing Meta Llama 3.* April 2024.
 
 ## Further down the rabbit hole
 
-Everything below is real, and grouped so you can go as deep as you want.
+Grouped by camp.
 
 **The Stackers' reading list**
 - Telgarsky. *Benefits of depth in neural networks.* arXiv:1602.04485.

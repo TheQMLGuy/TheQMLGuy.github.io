@@ -14,7 +14,7 @@
    "year": 1975,
    "url": "https://en.wikipedia.org/wiki/Implicature",
    "inner": "A but B  ⊨  A ∧ B           (what is said)\nA but B  +>  contrast(A, B)  (conventionally implicated, not cancellable)",
-   "says": "Frege, I agree and give your colouring a name: conventional implicature. The word itself carries the contrast, without changing whether the sentence is true, and you cannot cancel it the way you can cancel a hint from context. Nonetheless works the same way with a stronger signal: despite what came before, this still holds. It is like a raised eyebrow built into a word: you cannot take it back by saying you did not mean it."
+   "says": "Frege, your colouring needs a name, and mine for it is conventional implicature. The word itself carries the contrast, without changing whether the sentence is true, and you cannot cancel it the way you can cancel a hint from context. Nonetheless works the same way with a stronger signal: despite what came before, this still holds. Picture a raised eyebrow built into a word: you cannot take it back by saying you did not mean it."
   },
   {
    "work": "Cohesion in English",
@@ -22,7 +22,7 @@
    "year": 1976,
    "url": "https://en.wikipedia.org/wiki/Cohesion_(linguistics)",
    "inner": "additive:    and, also\nadversative: but, however, nonetheless\ncausal:      so, therefore\ntemporal:    then, next",
-   "says": "Grice, you looked at one word at a time; we sorted the whole family by the relation each signals. But, however and nonetheless are all adversative, they mark contrast. They differ in grammar: but joins two clauses and must sit between them, while nonetheless is an adverb that can move around within its sentence. It is like spoons, ladles and spatulas in one kitchen drawer: all of them stir, but each fits a different spot in the pot."
+   "says": "Grice, you looked at one word at a time, but we sorted the whole family by the relation each signals. But, however and nonetheless are all adversative, they mark contrast. They differ in grammar: but joins two clauses and must sit between them, while nonetheless is an adverb that can move around within its sentence. Take spoons, ladles and spatulas in one kitchen drawer: all of them stir, but each fits a different spot in the pot."
   },
   {
    "work": "Discourse Markers",
@@ -30,9 +30,9 @@
    "year": 1987,
    "url": "https://en.wikipedia.org/wiki/Discourse_marker",
    "inner": "whatever (alone, as a reply)  →  marker: dismiss(previous turn)\nwhatever (take whatever you like) → pronoun: any x you choose",
-   "says": "Halliday and Hasan, your list covers written links; I studied how words like oh, well, but and so steer live talk. Whatever on its own, as a shrugging reply, belongs here: it tells the listener how to take what was just said, by brushing it aside. But in take whatever you like it is a pronoun, so the same word can belong to different kinds depending on use. It is like a shrug in conversation: it says nothing about the world, it tells the other person how you took their remark."
+   "says": "Halliday and Hasan, your list covers written links, but live talk is steered by words like oh, well, but and so, and that is what I studied. Whatever on its own, as a shrugging reply, belongs here: it tells the listener how to take what was just said, by brushing it aside. But in take whatever you like it is a pronoun, so the same word can belong to different kinds depending on use. Picture a shrug in conversation: it says nothing about the world, it tells the other person how you took their remark."
   }
  ],
  "ideas": "These words are connectives or discourse markers: they add little to what is true, but they tell the listener how to connect ideas, by contrast, concession or dismissal. But and nonetheless both signal contrast but differ in grammar and strength, while whatever is either a pronoun or a dismissive marker depending on how it is used.",
- "turn": "Frege, Grice, Halliday, Hasan and Schiffrin turn to Divyansh: if these words change nothing about truth yet change everything about how we listen, what does he think they are really for?"
+ "turn": "Frege, Grice, Halliday, Hasan and Schiffrin leave it with me: if these words change nothing about truth yet change everything about how we listen, what are they really for?"
 }

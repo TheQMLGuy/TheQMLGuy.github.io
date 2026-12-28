@@ -41,5 +41,5 @@ for (const v of versions) {
 /** Summary text with [words](https://...) links turned into anchors; everything else escaped. */
 export const summaryHtml = (v: ModelVersion) => {
   const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  return esc(v.summary).replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, (_m, t, u) => `<a href="${u}">${t}</a>`);
+  return esc(v.summary).replace(/\[([^\]]+)\]\((https:\/\/(?:[^()\s]|\([^()\s]*\))+)\)/g, (_m, t, u) => `<a href="${u}">${t}</a>`);
 };

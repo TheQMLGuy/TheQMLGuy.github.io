@@ -160,7 +160,7 @@ The Parallel Writers attack the Typists
 side: left
 camp: The Parallel Writers
 target: The Typists
-claim: Left-to-right is a habit, not a law, and it has a known failure.
+claim: Nothing forces text to be written left to right, and doing so has a known failure.
 + The reversal curse: train on "A is B" and a left-to-right model often can't answer "B is who?"
 + LLaDA beat GPT-4o on a reversal poem completion task
 + Prabhudesai and colleagues (2025): with limited data and plenty of compute, masked diffusion beats autoregression, because random masking trains on many orderings of the same text
@@ -182,7 +182,7 @@ Mercury Coder Mini | 1109 | about 1,109
 side: right
 camp: The Typists
 target: The Parallel Writers
-claim: Speed bought with quality is a discount, not a breakthrough.
+claim: You paid for the speed with quality.
 + Fast-dLLM (2025) traced the quality loss in parallel decoding to broken dependencies: tokens decoded together are assumed independent
 + Diffusion language models lacked a KV cache, which is one reason open ones ran slower than autoregressive models
 + Google's own table shows Gemini Diffusion behind Gemini 2.0 Flash-Lite on GPQA Diamond, 40.4% against 56.5%
@@ -194,12 +194,12 @@ camp: The Parallel Writers
 claim: Every one of those problems is already being engineered away.
 + Fast-dLLM added a block-wise approximate KV cache and confidence-aware parallel decoding: up to **27.6×** throughput with little accuracy loss
 + Gemini Diffusion beat Flash-Lite on LiveCodeBench, MBPP and AIME 2025 in the same table
-+ In June 2026 Google released DiffusionGemma, an open 26B mixture-of-experts diffusion model that writes 256-token blocks in parallel
++ In June 2026 Google released DiffusionGemma, an open mixture-of-experts diffusion model of about 25B total parameters (25.2B in the model card) that writes 256-token blocks in parallel
 :::
 
 ::: stats
 title: DiffusionGemma, as Google described it (June 2026)
-26B | total parameters, mixture of experts
+25B | total parameters, mixture of experts (25.2B in the model card)
 3.8B | parameters active per step
 256 | tokens produced in parallel per block
 1,000+ | tokens per second on one H100
@@ -238,10 +238,10 @@ claim: The best models are both at once, so the motion may have no answer.
 ::: argue
 side: mid
 camp: The coarse-to-fine theory
-claim: Diffusion and VAR may be the same algorithm in two disguises.
+claim: Diffusion and VAR may both build an image from coarse to fine.
 + Dieleman (2024): image diffusion rebuilds low frequencies first, then high ones
 + VAR predicts low resolution first, then higher ones
-+ If both are coarse-to-fine autoregression, the debate is about the ordering, not the method. Dieleman also notes the frequency view does not fit language.
++ If both are coarse-to-fine autoregression, the debate is really about the order in which detail is added. Dieleman also notes the frequency view does not fit language.
 :::
 
 ::: lanes
@@ -283,12 +283,12 @@ What are you generating?
 
 ---
 
-## 7. Still confused? Good.
+## 7. What is still open
 
-This is not a verdict. The editor decides what stands.
+None of these has a settled answer yet.
 
 - **If VAR and diffusion both go coarse to fine, what exactly did VAR beat?**
-  - Maybe only the old pixel-by-pixel ordering, not diffusion itself
+  - Maybe only the old pixel-by-pixel ordering; diffusion itself may be undefeated
 - **If text diffusion is faster but a little worse, will speed or quality decide?**
   - Coding assistants and chat may answer differently
 - **If masked diffusion beats autoregression when data runs out, does it win once the internet is used up?**
@@ -313,8 +313,6 @@ This is not a verdict. The editor decides what stands.
 **F5. Should video and audio join?** Dieleman notes the frequency argument changes for raw audio.
 
 **F6. Do the hybrids deserve a camp of their own?** Round 4 suggests they might already be winning.
-
-**F7. Deliverable shape.** Keep the argued format, or add an animated denoising strip next to a token-by-token strip?
 
 ---
 
@@ -374,7 +372,7 @@ NeurIPS. *Announcing the NeurIPS 2024 best paper awards,* 10 December 2024.
 
 ## Further down the rabbit hole
 
-Everything below is real, and grouped so you can go as deep as you want.
+Grouped by camp.
 
 **The Sculptors' reading list**
 - Ho et al. *DDPM.* arXiv:2006.11239.

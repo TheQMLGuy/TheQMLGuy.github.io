@@ -177,7 +177,8 @@ body::after { content: ''; position: fixed; inset: 0; z-index: 55; pointer-event
 .site-nav .q-nav-verb:not(.is-current):hover { background-size: calc(100% - 20px) var(--stroke-edge); background-color: transparent; }
 
 /* ---------- A page's hero: the arch's three rings, drawn very large behind the door you came in through ---------- */
-.hero:has(> .hero-side) { position: relative; }
+.hero:has(> .hero-side) { position: relative; overflow-x: clip; }
+html { overflow-x: clip; }
 .hero:has(> .hero-side)::before { content: ''; position: absolute; z-index: -1; right: -180px; top: 50%; width: 760px; height: 760px; transform: translateY(-50%); pointer-events: none; border-radius: 50%;
   background: repeating-radial-gradient(circle, transparent 0 94px, var(--line) 94px 95.5px);
   -webkit-mask-image: radial-gradient(circle, #000 18%, transparent 68%); mask-image: radial-gradient(circle, #000 18%, transparent 68%); }
@@ -260,3 +261,8 @@ a.q-portal:hover .q-portal-arch::after { opacity: 1; background-position: -30% 0
 .gate-cover + .hero { position: relative; }
 .gate-credit { grid-column: 1 / -1; margin: var(--space-5) 0 0; padding-top: var(--space-3); border-top: var(--stroke-hair) solid var(--line); color: var(--ink-faint); }
 .gate-credit a { color: var(--ink-muted); }
+
+/* Readers who ask for less motion get the doors still. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-door, .hero-door .q-portal-ring-1, .hero-door .q-portal-ring-2, .hero-door .q-portal-ring-3 { animation: none; }
+}

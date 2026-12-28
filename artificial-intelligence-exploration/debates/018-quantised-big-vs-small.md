@@ -4,7 +4,7 @@
 **Opened:** 2026-12-19
 **Editor:** Divyansh Tripathi
 **Written by:** AI assistant
-**Deck:** You have 16 GB of memory. You can fit an 8-billion-parameter model at full precision, or a 32-billion-parameter model squeezed to 4 bits. Same memory, very different brains. Pick one.
+**Deck:** You have 16 GB of memory. You can fit an 8-billion-parameter model at full precision, or a 32-billion-parameter model squeezed to 4 bits. Same memory either way. The squeezed big model usually knows more; the full-size small one behaves more like the model that was tested.
 **Category:** Efficiency
 **Framing as asked:** "add as many ai debates that you deem worthy", simple yet definitive, argued to confuse
 
@@ -58,7 +58,7 @@ Random init -> *Train with ternary weights* :: every weight is -1, 0 or 1 -> 1.5
 ::: argue
 side: left
 camp: The Squeezers
-claim: For any fixed memory budget, the bigger model at 4 bits wins. That was measured, not guessed.
+claim: Fix the memory budget and the bigger model at 4 bits wins. This has been tested at scale.
 + Dettmers and Zettlemoyer (2022) ran more than 35,000 experiments on models from 19 million to 176 billion parameters
 + Across BLOOM, OPT, Pythia and GPT-2, 4-bit precision was almost universally optimal for accuracy per bit
 + GPTQ quantised a 175B model to 3 or 4 bits in about four GPU hours, with negligible accuracy loss
@@ -187,7 +187,7 @@ caption: Google Developers Blog, 18 April 2025. Weights only. The 27B at 4 bits 
 ::: argue
 side: left
 camp: The Squeezers
-claim: The flips and the Japanese drop are reasons to quantise carefully, not to stay small.
+claim: The flips and the Japanese drop tell you to quantise carefully. Staying small doesn't fix them.
 + The k-bit scaling study varied block size and data type; small blocks and better data types were the levers that moved the curve
 + Across 3 to 8 bits, 4 was the sweet spot for accuracy per bit
 + The fix is to measure the quantised model on your own task, which you'd do for any model
@@ -218,7 +218,7 @@ title: The Natives' numbers, BitNet b1.58 against a 16-bit LLaMA of the same siz
 4.1× | faster at 70B parameters
 :::
 
-> Tangent: the outlier features LLM.int8() found are enormous. In Tim Dettmers' example, most values sat between about -0.1 and -2, while one dimension read -67.
+> Tangent: the outlier features LLM.int8() found are enormous. In Tim Dettmers' example, most values were under 1 in size, one was −2.11, and one read −67.
 
 ---
 
@@ -255,7 +255,7 @@ Chinchilla optimum | 20 | about 20 | Hoffmann et al., 2022
 ::: argue
 side: mid
 camp: The bandwidth twist
-claim: On your laptop, speed is set by how many bytes you read, not how many sums you do.
+claim: On your laptop, speed is set by how many bytes you read from memory.
 + Generating one token at a time means reading every weight once per token
 + So the 32B model at 4 bits reads the same 16 GB per token as the 8B model at 16 bits, and runs at roughly the same speed
 + The Squeezers get a bigger brain for free on speed, and the Purists lose their "small is fast" argument
@@ -297,9 +297,9 @@ Is your memory budget the hard limit?
 
 ---
 
-## 7. Still confused? Good.
+## 7. What is still open
 
-This is not a verdict. The editor decides what stands.
+None of these has a settled answer yet.
 
 - **If more training makes quantisation hurt more, will 4 bits stop being the sweet spot?**
   - The 4-bit verdict came from 2022 models trained on far fewer tokens per parameter
@@ -327,8 +327,6 @@ This is not a verdict. The editor decides what stands.
 **F5. Do we track BitNet-style models over 2026?** The Natives' case rests on scale, and scale is the thing still unproven.
 
 **F6. Is distillation a fourth camp?** Train a small model on the big one's outputs, as Debate 017 argues, instead of squeezing the big one.
-
-**F7. Deliverable shape.** Keep the memory arithmetic as bars, or turn it into an interactive slider page?
 
 ---
 
@@ -376,7 +374,7 @@ Meta. *Introducing Meta Llama 3.* April 2024. Touvron et al. *Llama 2.* 2023. ar
 
 ## Further down the rabbit hole
 
-Everything below is real, and grouped so you can go as deep as you want.
+Grouped by camp.
 
 **The Squeezers' reading list**
 - Dettmers, Zettlemoyer. *The case for 4-bit precision.* arXiv:2212.09720.

@@ -14,7 +14,7 @@ const meta = {
   kanizsa: {
     label: 'Four discs. Press to check whether a square is drawn between them.',
     truth: 'No square is drawn here, only four discs with a slice cut out. The eye joins the slices.',
-    name: 'Kanizsa triangle (Gaetano Kanizsa, 1955)', href: 'https://en.wikipedia.org/wiki/Illusory_contours',
+    name: 'Kanizsa square, after Gaetano Kanizsa (1955)', href: 'https://en.wikipedia.org/wiki/Illusory_contours',
   },
   necker: {
     label: 'A box drawn with twelve lines. Press to see the two boxes it can be.',
@@ -24,7 +24,7 @@ const meta = {
   grid: {
     label: 'A grid of pearl dots. Press to check whether any dot is dark.',
     truth: 'Every dot is the same pearl. The dark ones appear only where you are not looking, and only while the grey bars are there.',
-    name: 'Scintillating grid (Schrauf, Lingelbach and Wist, 1997)', href: 'https://en.wikipedia.org/wiki/Grid_illusion',
+    name: 'Scintillating grid (Lingelbach and Schrauf, 1994)', href: 'https://en.wikipedia.org/wiki/Grid_illusion',
   },
   cafe: {
     label: 'Rows of tiles between lines. Press to check whether the lines are level.',
@@ -92,8 +92,10 @@ const discs = [
   .illusion-necker svg { width: 60px; height: 60px; overflow: visible; }
   .nk-line { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
   .nk-face { fill: var(--gilt); opacity: 0; }
-  .illusion-necker.is-true .nk-face-a { animation: nk-turn 3.2s steps(1) infinite; }
-  .illusion-necker.is-true .nk-face-b { animation: nk-turn 3.2s steps(1) -1.6s infinite; }
+  @media (prefers-reduced-motion: no-preference) {
+    .illusion-necker.is-true .nk-face-a { animation: nk-turn 3.2s steps(1) infinite; }
+    .illusion-necker.is-true .nk-face-b { animation: nk-turn 3.2s steps(1) -1.6s infinite; }
+  }
   @keyframes nk-turn { 0% { opacity: 0.85; } 50%, 100% { opacity: 0; } }
 
   /* The scintillating grid: a dark plate, grey bars, pearl dots where they cross. Checked, the bars go and the dots stay. */

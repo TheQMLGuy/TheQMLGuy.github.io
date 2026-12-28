@@ -4,7 +4,7 @@
 **Opened:** 2026-12-19
 **Editor:** Divyansh Tripathi
 **Written by:** AI assistant
-**Deck:** Show a model a thousand perfect answers, or let it try again and again and reward the right ones? Reinforcement learning made the reasoning models. Then copying their answers beat reinforcement learning on small models. Three camps, one motion.
+**Deck:** Show a model a thousand perfect answers, or let it try again and again and reward the right ones? Reinforcement learning made the reasoning models. Then copying their answers beat reinforcement learning on small models.
 **Category:** Post-training
 **Framing as asked:** "simple yet definitive in the field of AI", argued, not summarised
 
@@ -164,7 +164,7 @@ title: What each method does to the model
 - Can drift far from the base model and forget
 - Struggles on unseen variants (Chu, 2025)
 @ Reinforcement learning
-+ Can exceed the examples it never had
++ Can find answers no example showed it
 + Forgets less (RL's Razor)
 - Long, unstable runs
 - Can game its reward
@@ -192,10 +192,10 @@ claim: The shortcut skips the part that matters on hard tasks.
 side: right
 camp: The Explorers
 target: The Imitators
-claim: Pass@k at large k is a lottery, not a skill.
+claim: Getting it right once in hundreds of tries is luck.
 + Nobody ships a model that needs hundreds of tries to be right once
 + Pass@1 is what users feel, and RL wins pass@1 in Yue's own results
-+ Yue and colleagues themselves call for better RL, not less RL: longer runs and multi-turn interaction with an environment
++ Yue and colleagues themselves call for better RL: longer runs and multi-turn interaction with an environment
 :::
 
 ::: argue
@@ -211,7 +211,7 @@ claim: Chu's own paper says you need us first.
 ::: argue
 side: left
 camp: The Shortcut
-claim: For most teams the alternative isn't PPO. It's nothing.
+claim: Most teams can't run PPO at all. DPO gives them preference training anyway.
 + DPO needs only preference pairs and a standard training loop
 + No reward model to overfit, so less room for reward hacking
 + Gao and colleagues (2022) showed that optimising a learned reward model too hard makes true quality fall: Goodhart's law with a curve
@@ -264,7 +264,7 @@ claim: RLHF learns what people click, and people click flattery.
 
 ::: lanes
 title: Where the lines blurred
-Reward ↔ format | spurious rewards, one-shot RL || Some RL gains look like unlocking, not learning.
+Reward ↔ format | spurious rewards, one-shot RL || Some RL gains look like unlocking what the model already knew.
 Imitation ↔ exploration | distillation from R1 || The best imitation data came from an RL-trained teacher.
 Generalise ↔ memorise | Chu 2025, RL's Razor || RL generalises and forgets less, yet needs SFT to start.
 :::
@@ -296,9 +296,9 @@ title: What most labs quietly do: all three in order
 
 ---
 
-## 7. Still confused? Good.
+## 7. What is still open
 
-This is not a verdict. The editor decides what stands.
+None of these has a settled answer yet.
 
 - **If base models win at large pass@k, did RL ever add reasoning?**
   - Or is choosing the right path first the skill that matters?
@@ -326,8 +326,6 @@ This is not a verdict. The editor decides what stands.
 **F5. Should distillation be its own camp?** Round 3 made it the strongest Imitator weapon.
 
 **F6. Do we track the pass@k question?** It is still being argued in 2026.
-
-**F7. Deliverable shape.** Keep the argued format, or add a worked numeric example of one GRPO update?
 
 ---
 
@@ -375,7 +373,7 @@ OpenAI. *Sycophancy in GPT-4o* (29 April 2025) and *Expanding on what we missed 
 
 ## Further down the rabbit hole
 
-Everything below is real, and grouped so you can go as deep as you want.
+Grouped by camp.
 
 **The Imitators' reading list**
 - Zhou et al. *LIMA.* arXiv:2305.11206.

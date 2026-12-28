@@ -264,7 +264,7 @@ Agentless pipeline | 35
 Orchestrator-workers | 60
 Coding agent, minimal scaffold | 85
 Open-ended research agent | 95
-caption: Positions are illustrative. The line between workflow and agent is a region, not a point.
+caption: Positions are illustrative. There is no sharp line between workflow and agent.
 :::
 
 ::: lanes
@@ -302,18 +302,18 @@ Does one model call with good context solve it?
 
 ---
 
-## 7. Still confused? Good.
+## 7. What is still open
 
-This is not a verdict. The editor decides what stands.
+None of these has a settled answer yet.
 
 - **If agents fix their own mistakes, is the 0.95 to the 20th arithmetic wrong, or just early?**
   - It holds for steps the agent can't check, and those never disappear entirely
 - **If the best agent and the best pipeline both won by removing things, what was the debate about?**
-  - Maybe the real enemy was scaffolding, not autonomy
+  - Maybe the real enemy was scaffolding, and autonomy was never the problem
 - **If token spend explains most of an agent's edge, would a pipeline with the same budget match it?**
   - Nobody publishes that comparison often enough to know
 - **If the horizon doubles every seven months, when does writing a pipeline become a waste of time?**
-  - Or does reliability, not length, stay the limit?
+  - Or does reliability stay the limit however long the tasks get?
 - **If Anthropic and Cognition disagree on multi-agent systems, whose problem shape matches yours?**
   - Research fans out; code has to agree with itself
 
@@ -321,7 +321,7 @@ This is not a verdict. The editor decides what stands.
 
 ## 8. Open forks — your call
 
-**F1. Which camp fits Contexta?** A context-reasoning layer that works out context in code before the model runs is a pipeline by definition, and may be the strongest case for one.
+**F1. Is a context layer written in code a pipeline?** A layer that works out the context before the model runs is a pipeline by definition, and may be the strongest case for one.
 
 **F2. Do we run a cost-matched comparison?** One small task, an agent and a pipeline given the same token budget, scored on pass^k.
 
@@ -331,9 +331,7 @@ This is not a verdict. The editor decides what stands.
 
 **F5. Do we track METR's horizon as a living chart?** The Autonomists' case depends on the trend continuing.
 
-**F6. Is "start simple" a camp or just advice?** The Minimalists might be the referee dressed as a player.
-
-**F7. Deliverable shape.** Keep the ladder as the closing visual, or replace it with a worked example of one task built all three ways?
+**F6. Is "start simple" a camp or just advice?** The Minimalists might be judging the other two rather than competing with them.
 
 ---
 
@@ -375,7 +373,7 @@ Yan (Cognition). *Don't build multi-agents.* 12 June 2025.
 
 ## Further down the rabbit hole
 
-Everything below is real, and grouped so you can go as deep as you want.
+Grouped by camp.
 
 **The Autonomists' reading list**
 - Yao et al. *ReAct.* arXiv:2210.03629.

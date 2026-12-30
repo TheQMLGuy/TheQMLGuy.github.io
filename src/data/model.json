@@ -7231,7 +7231,7 @@
             "it is what the boy leaves out."
           ],
           "x": 1128,
-          "y": 430,
+          "y": 486,
           "w": 260,
           "tone": "entity"
         },
@@ -7461,16 +7461,17 @@
           "tone": "query",
           "label": "Context, a property of the query",
           "example": [
-            "A jigsaw-shaped hole the query cuts:",
-            "slots hunger, boredom, last action.",
-            "Pieces that fit: 4, 4, ate;",
-            "the last comes from memory.",
-            "Drop a slot and the tie stays."
+            "The query cuts a jigsaw-shaped hole; the facts that fit",
+            "it come in from outside. The boy’s hole has three slots."
           ],
           "x": 900,
-          "y": 236,
-          "w": 300,
-          "h": 150
+          "y": 28,
+          "w": 488,
+          "h": 400,
+          "art": {
+            "h": 300,
+            "svg": "<defs><marker id=\"jarr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 Z\" fill=\"currentColor\"/></marker></defs><g style=\"color:var(--ink-muted)\"><rect x=\"8\" y=\"6\" width=\"292\" height=\"138\" rx=\"8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"16\" y=\"24\" fill=\"currentColor\" style=\"font-family:var(--font-sans);font-size:13px\">The hole the query cuts</text><path d=\"M30.0 44.0 L53.6 44.0 C48.6 26.6 73.4 26.6 68.4 44.0 L92.0 44.0 L92.0 67.6 C74.6 62.6 74.6 87.4 92.0 82.4 L92.0 106.0 L68.4 106.0 C73.4 123.4 48.6 123.4 53.6 106.0 L30.0 106.0 L30.0 82.4 C47.4 87.4 47.4 62.6 30.0 67.6 Z\" fill=\"none\" stroke=\"#a875ff\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><text x=\"61.0\" y=\"136\" text-anchor=\"middle\" fill=\"currentColor\" style=\"font-family:var(--font-sans);font-size:13px\">hunger</text><path d=\"M124.0 44.0 L147.6 44.0 C142.6 61.4 167.4 61.4 162.4 44.0 L186.0 44.0 L186.0 67.6 C203.4 62.6 203.4 87.4 186.0 82.4 L186.0 106.0 L162.4 106.0 C167.4 88.6 142.6 88.6 147.6 106.0 L124.0 106.0 L124.0 82.4 C106.6 87.4 106.6 62.6 124.0 67.6 Z\" fill=\"none\" stroke=\"#a875ff\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><text x=\"155.0\" y=\"136\" text-anchor=\"middle\" fill=\"currentColor\" style=\"font-family:var(--font-sans);font-size:13px\">boredom</text><path d=\"M218.0 44.0 L241.6 44.0 C236.6 26.6 261.4 26.6 256.4 44.0 L280.0 44.0 L280.0 67.6 C297.4 62.6 297.4 87.4 280.0 82.4 L280.0 106.0 L256.4 106.0 C261.4 88.6 236.6 88.6 241.6 106.0 L218.0 106.0 L218.0 82.4 C235.4 87.4 235.4 62.6 218.0 67.6 Z\" fill=\"none\" stroke=\"#a875ff\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><text x=\"249.0\" y=\"136\" text-anchor=\"middle\" fill=\"currentColor\" style=\"font-family:var(--font-sans);font-size:13px\">last action</text><path d=\"M61.0 182 L61.0 152\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#jarr)\"/><path d=\"M30.0 204.0 L53.6 204.0 C48.6 186.6 73.4 186.6 68.4 204.0 L92.0 204.0 L92.0 227.6 C74.6 222.6 74.6 247.4 92.0 242.4 L92.0 266.0 L68.4 266.0 C73.4 283.4 48.6 283.4 53.6 266.0 L30.0 266.0 L30.0 242.4 C47.4 247.4 47.4 222.6 30.0 227.6 Z\" style=\"fill:var(--gilt-wash,rgba(212,180,60,.25))\" stroke=\"var(--gilt-ink,#d8c24a)\" stroke-width=\"2\"/><text x=\"61.0\" y=\"241.0\" text-anchor=\"middle\" style=\"fill:var(--ink,#eee);font-family:var(--font-sans);font-size:17px;font-weight:600\">4</text><path d=\"M155.0 182 L155.0 152\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#jarr)\"/><path d=\"M124.0 204.0 L147.6 204.0 C142.6 221.4 167.4 221.4 162.4 204.0 L186.0 204.0 L186.0 227.6 C203.4 222.6 203.4 247.4 186.0 242.4 L186.0 266.0 L162.4 266.0 C167.4 248.6 142.6 248.6 147.6 266.0 L124.0 266.0 L124.0 242.4 C106.6 247.4 106.6 222.6 124.0 227.6 Z\" style=\"fill:var(--gilt-wash,rgba(212,180,60,.25))\" stroke=\"var(--gilt-ink,#d8c24a)\" stroke-width=\"2\"/><text x=\"155.0\" y=\"241.0\" text-anchor=\"middle\" style=\"fill:var(--ink,#eee);font-family:var(--font-sans);font-size:17px;font-weight:600\">4</text><path d=\"M249.0 182 L249.0 152\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#jarr)\"/><path d=\"M218.0 204.0 L241.6 204.0 C236.6 186.6 261.4 186.6 256.4 204.0 L280.0 204.0 L280.0 227.6 C297.4 222.6 297.4 247.4 280.0 242.4 L280.0 266.0 L256.4 266.0 C261.4 248.6 236.6 248.6 241.6 266.0 L218.0 266.0 L218.0 242.4 C235.4 247.4 235.4 222.6 218.0 227.6 Z\" style=\"fill:var(--gilt-wash,rgba(212,180,60,.25))\" stroke=\"var(--gilt-ink,#d8c24a)\" stroke-width=\"2\"/><text x=\"249.0\" y=\"241.0\" text-anchor=\"middle\" style=\"fill:var(--ink,#eee);font-family:var(--font-sans);font-size:17px;font-weight:600\">ate</text><text x=\"30\" y=\"296\" fill=\"currentColor\" style=\"font-family:var(--font-sans);font-size:13px\">pulled in from outside</text><text x=\"218\" y=\"296\" fill=\"currentColor\" style=\"font-family:var(--font-sans);font-size:13px\">from memory</text><rect x=\"316\" y=\"6\" width=\"166\" height=\"118\" rx=\"8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"4 4\"/><text x=\"324\" y=\"24\" fill=\"currentColor\" style=\"font-family:var(--font-sans);font-size:13px\">One piece missing</text><path d=\"M334.0 52.0 L348.4 52.0 C345.4 41.4 360.6 41.4 357.6 52.0 L372.0 52.0 L372.0 66.4 C361.4 63.4 361.4 78.6 372.0 75.6 L372.0 90.0 L357.6 90.0 C360.6 100.6 345.4 100.6 348.4 90.0 L334.0 90.0 L334.0 75.6 C344.6 78.6 344.6 63.4 334.0 66.4 Z\" style=\"fill:var(--gilt-wash,rgba(212,180,60,.25))\" stroke=\"var(--gilt-ink,#d8c24a)\" stroke-width=\"2\"/><text x=\"353.0\" y=\"76.0\" text-anchor=\"middle\" style=\"fill:var(--ink,#eee);font-family:var(--font-sans);font-size:14px;font-weight:600\">4</text><path d=\"M386.0 52.0 L400.4 52.0 C397.4 62.6 412.6 62.6 409.6 52.0 L424.0 52.0 L424.0 66.4 C434.6 63.4 434.6 78.6 424.0 75.6 L424.0 90.0 L409.6 90.0 C412.6 79.4 397.4 79.4 400.4 90.0 L386.0 90.0 L386.0 75.6 C375.4 78.6 375.4 63.4 386.0 66.4 Z\" style=\"fill:var(--gilt-wash,rgba(212,180,60,.25))\" stroke=\"var(--gilt-ink,#d8c24a)\" stroke-width=\"2\"/><text x=\"405.0\" y=\"76.0\" text-anchor=\"middle\" style=\"fill:var(--ink,#eee);font-family:var(--font-sans);font-size:14px;font-weight:600\">4</text><path d=\"M438.0 52.0 L452.4 52.0 C449.4 41.4 464.6 41.4 461.6 52.0 L476.0 52.0 L476.0 66.4 C486.6 63.4 486.6 78.6 476.0 75.6 L476.0 90.0 L461.6 90.0 C464.6 79.4 449.4 79.4 452.4 90.0 L438.0 90.0 L438.0 75.6 C448.6 78.6 448.6 63.4 438.0 66.4 Z\" fill=\"none\" stroke=\"#e5484d\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"457.0\" y=\"77.0\" text-anchor=\"middle\" style=\"fill:#e5484d;font-family:var(--font-sans);font-size:17px;font-weight:600\">?</text><text x=\"324\" y=\"114\" fill=\"currentColor\" style=\"font-family:var(--font-sans);font-size:13px\">4 against 4: a tie</text><text x=\"316\" y=\"160\" fill=\"currentColor\" style=\"font-family:var(--font-sans);font-size:13px\">Only a piece with the</text><text x=\"316\" y=\"178\" fill=\"currentColor\" style=\"font-family:var(--font-sans);font-size:13px\">right tabs and notches</text><text x=\"316\" y=\"196\" fill=\"currentColor\" style=\"font-family:var(--font-sans);font-size:13px\">fits its hole: the shape</text><text x=\"316\" y=\"214\" fill=\"currentColor\" style=\"font-family:var(--font-sans);font-size:13px\">decides what attention</text><text x=\"316\" y=\"232\" fill=\"currentColor\" style=\"font-family:var(--font-sans);font-size:13px\">fetches across the</text><text x=\"316\" y=\"250\" fill=\"currentColor\" style=\"font-family:var(--font-sans);font-size:13px\">boundary.</text></g>"
+          }
         }
       ],
       "edges": [
@@ -7788,8 +7789,8 @@
         ]
       },
       "legend": {
-        "x": 900,
-        "y": 28,
+        "x": 588,
+        "y": 2240,
         "w": 400,
         "cols": 2,
         "items": [

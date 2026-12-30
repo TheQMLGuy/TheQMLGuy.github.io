@@ -29,6 +29,5 @@ export const actions: AvatarAction[] = [
   { verb: 'interpret', world: 'The Interpretability Gate', href: '/interpretability/', line: 'Where did the model come from? People read a model long after its data is put away; here I ask what that data can explain.', tone: 'gilt', main: true, art: 'images/anatomy-lesson-tulp.jpg', focus: '62% 40%' },
   { verb: 'read', world: 'Thoughts', href: '/thoughts/', line: 'A model at its youngest. My raw ideas, each branched out by Claude into papers and links.', tone: 'night' },
   { verb: 'argue', world: 'AI Debates', href: '/debates/', reload: true, line: 'One question, several answers, each with its evidence. Watch where every one of them breaks.', tone: 'pearl' },
-  { verb: 'ask', world: 'Catalogue', href: '/catalogue/', line: 'The map of what I know, only just begun. It will never be finished, and that is the point.', tone: 'pearl' },
   { verb: 'tinker', world: 'Tools', href: '/Tools/', reload: true, line: "Don't take anyone's word for how it behaves. Change one thing and watch.", tone: 'night' },
 ];

@@ -6,7 +6,7 @@
 **Written by:** AI assistant
 **Deck:** Language models now turn plain English into working code. One side says this is where programming was always heading. The other says the strictness of a formal notation is the whole point, and everyday language gives it away.
 **Category:** Programming and language
-**Framing as asked:** Can natural language be turned into code, and does everyday language belong at the top of a programming stack? Raised while telling the origin story of the Model of Reality.
+**Framing as asked:** Can natural language be turned into code, and does everyday language belong at the top of a programming stack?
 
 ---
 
@@ -72,7 +72,7 @@ claim: Both of you are arguing about the surface. The program lives in the head.
 + Peter Naur (1985) argues that programming is theory building: the real product is the programmers' understanding of how the code maps onto the world
 + When that understanding is lost, Naur argues, the code becomes hard to change, however well it is written
 + Donald Knuth (1984) proposed literate programming: write programs as explanations for people, with the code woven into the prose
-+ So the question is not words or symbols, but whether the theory survives the translation
++ So the real question is whether the theory survives the translation from words to symbols
 :::
 
 ## 3. Round 2: the attacks
@@ -124,7 +124,7 @@ claim: The real risk is a program nobody holds a theory of.
 ::: versus
 @ The Formalists
 + Strictness catches errors before they run
-+ A good notation helps thinking, not only recording
++ A good notation is a tool for thinking
 - Shuts out people who never learned the notation
 @ The Natural-Language Programmers
 + Lets anyone describe what they want
@@ -136,7 +136,7 @@ claim: The real risk is a program nobody holds a theory of.
 
 ## 5. Open forks — your call
 
-**F1. Where does everyday language sit in a programming stack?** The origin story of the Model of Reality puts object-oriented programming at the top, with functional programming beside it. Does natural language sit above both, or does it only translate into them?
+**F1. Where does everyday language sit in a programming stack?** Suppose a stack puts object-oriented programming at the top, with functional programming beside it. Does natural language sit above both, or does it only translate into them?
 
 **F2. Answer Dijkstra.** His case is that strictness is the value. Is there a way to keep his strictness while letting people speak in their own words, for example a vocabulary built on earlier philosophical and linguistic work?
 

@@ -157,7 +157,7 @@ The Readers attack the Writers
 side: left
 camp: The Readers
 target: The Writers
-claim: You need 500 times the parameters to do what we do on a laptop.
+claim: With the same data and recipe, our 400M model beats your 1B one.
 + Ettin (Weller, 2025): with the same data and recipe, a **400M** encoder beat a **1B** decoder on MNLI
 + The GPT-3 paper itself listed the lack of bidirectional context as a limitation, with weak results on tasks that compare two passages
 + ModernBERT: state of the art on classification and on single- and multi-vector retrieval, built to run on common GPUs
@@ -211,7 +211,7 @@ camp: The Readers
 claim: The 15% complaint was fixed in 2020, and it was fixed by an encoder.
 + ELECTRA (Clark, 2020) swaps some tokens for plausible fakes and asks which ones were swapped: a loss at every position
 + It beat BERT at the same size, data and compute, and its small model beat GPT with far less compute
-+ So "every token is a lesson" is not a decoder property. It's a choice of objective.
++ So "every token is a lesson" comes from the training objective, and an encoder can have it too
 :::
 
 ::: argue
@@ -292,9 +292,9 @@ Does the system need to write text?
 
 ---
 
-## 7. Still confused? Good.
+## 7. What is still open
 
-This is not a verdict. The editor decides what stands.
+None of these has a settled answer yet.
 
 - **If ELECTRA learns from every token, what was left of the Writers' efficiency argument?**
   - Only generation itself, which may have been the whole point
@@ -303,7 +303,7 @@ This is not a verdict. The editor decides what stands.
 - **If Ettin shows each design wins its own tasks at equal scale, why did the field stop training big encoders?**
   - Because nobody sells a classifier as a chatbot, or because encoders truly stop improving?
 - **Did decoder-only beat BERT, or did in-context learning beat fine-tuning?**
-  - Those are two different debates wearing one costume
+  - Those are two different debates under one name
 - **If the Translators won the 2019 controlled comparison, why did they lose the market?**
   - One model that does everything may simply be cheaper to build, ship and scale
 
@@ -322,8 +322,6 @@ This is not a verdict. The editor decides what stands.
 **F5. Is the KV cache argument decisive?** Debate 004 says generation cost is mostly memory, which only decoders can cache this way.
 
 **F6. Does T5's comeback deserve a section?** Encoder-decoders still power many translation and speech systems.
-
-**F7. Deliverable shape.** Keep it argued, or add a hands-on notebook with masks drawn as matrices?
 
 ---
 
@@ -367,7 +365,7 @@ Weller et al. *Seq vs Seq: an open suite of paired encoders and decoders (Ettin)
 
 ## Further down the rabbit hole
 
-Everything below is real, and grouped so you can go as deep as you want.
+Grouped by camp.
 
 **The Readers' reading list**
 - Devlin et al. *BERT.* arXiv:1810.04805.

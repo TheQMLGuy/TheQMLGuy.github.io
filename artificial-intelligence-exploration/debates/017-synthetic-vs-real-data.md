@@ -212,7 +212,7 @@ title: The Synthesizers' scorecard
 ::: argue
 side: left
 camp: The Accumulators
-claim: The Purists' scarcity argument is a reason to hoard real data, not to fear synthetic data.
+claim: The Purists' scarcity argument says keep your real data. It says nothing against adding synthetic data on top.
 + Their own paper's result held across model sizes, architectures and settings
 + The practical rule is simple: never let synthetic data replace the real base; let it grow on top
 :::
@@ -285,9 +285,9 @@ Can the output be checked automatically?
 
 ---
 
-## 7. Still confused? Good.
+## 7. What is still open
 
-This is not a verdict. The editor decides what stands.
+None of these has a settled answer yet.
 
 - **If reinforcement learning is training on your own outputs, why doesn't it collapse?**
   - Is the reward signal doing the job that fresh human data does?
@@ -315,8 +315,6 @@ This is not a verdict. The editor decides what stands.
 **F5. Do we track the data-exhaustion forecast over time?** Epoch has revised it before; a dated chart would show the clock moving.
 
 **F6. Is "a model judging another model" a verifier?** The debate leaves that open on purpose.
-
-**F7. Deliverable shape.** Keep the decision tree at the end, or replace it with a single worked example?
 
 ---
 
@@ -366,7 +364,7 @@ Meta. *Introducing Meta Llama 3.* April 2024.
 
 ## Further down the rabbit hole
 
-Everything below is real, and grouped so you can go as deep as you want.
+Grouped by camp.
 
 **The Purists' reading list**
 - Shumailov et al. *AI models collapse when trained on recursively generated data.* Nature, 2024.

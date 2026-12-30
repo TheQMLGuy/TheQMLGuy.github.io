@@ -26,7 +26,6 @@ caption: Attention's memory grows with every token read. A state-space model's m
   - A state-space model (SSM) folds the past into a fixed-size state, so each new token costs the same
 - **The rules of this debate**
   - Each camp argues to win, with real results and named sources
-  - Nothing below is invented to make a side look good
   - There is no referee at the end
 
 ---
@@ -170,7 +169,7 @@ The Compressors attack the Hybridists
 side: right
 camp: The Compressors
 target: The Hybridists
-claim: A hybrid still carries a KV cache. You've cut the bill by a constant, not changed its shape.
+claim: A hybrid still carries a KV cache. You've cut the bill by a constant factor, and it still grows with every token.
 + A 3:1 hybrid keeps a cache in a quarter of its layers, and that cache still grows with every token
 + At a million tokens, a quarter of an unbounded bill is still unbounded
 + Kimi Linear's "up to 75% less KV cache" is exactly that constant: three layers in four stopped caching
@@ -249,7 +248,7 @@ camp: The blur between the two families
 claim: A state-space model is a kind of attention, and attention can be a kind of recurrence.
 + Katharopoulos and colleagues titled their 2020 paper "Transformers are RNNs": remove the softmax and attention becomes a recurrent update
 + Mamba-2's "state space duality" showed that a state-space layer and a masked form of linear attention compute the same thing
-+ So the debate may be about the softmax, not about two different species
++ So the real difference may come down to the softmax
 :::
 
 ::: argue
@@ -308,9 +307,9 @@ Does the task need exact lookup of earlier tokens?
 
 ---
 
-## 7. Still confused? Good.
+## 7. What is still open
 
-This is not a verdict. The editor decides what stands. These are the knots the debate leaves tied.
+None of these has a settled answer yet.
 
 - **If a state-space layer and linear attention are the same computation, what is this debate actually about?**
   - The softmax? The size of the state? Or just which kernels are faster?
@@ -338,8 +337,6 @@ This is not a verdict. The editor decides what stands. These are the knots the d
 **F5. Do we track the ratio over time?** A small table of each new hybrid's attention share, updated as models ship.
 
 **F6. Where does Debate 001 fit?** That debate was attention against LSTMs for time series; this is the same fight, nine years later.
-
-**F7. Deliverable shape.** Keep the argued format, or add a worked memory calculation for one model at three context lengths?
 
 ---
 
@@ -397,7 +394,7 @@ Raschka. *LLM architecture gallery,* hybrid attention pages (Qwen3-Next, Kimi Li
 
 ## Further down the rabbit hole
 
-Everything below is real, and grouped so you can go as deep as you want.
+Grouped by camp.
 
 **The Attenders' reading list**
 - Vaswani et al. *Attention is all you need.* arXiv:1706.03762.

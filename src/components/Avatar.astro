@@ -21,15 +21,13 @@ const MARK_SCALE = 0.634;
 const markTransform = `translate(81.88 213.14) scale(${MARK_SCALE})`;
 ---
 <section class="stage">
-  <header class="gates-head">
-    <!-- Four discs, one for each lens. The square between them is not drawn: the eye makes it, as the lenses give depth only together. -->
-    <div class="gates-orn"><Illusion kind="kanizsa" /></div>
-    <h2 class="display-m gates-title">Five gates</h2>
-    <p class="ui-s gates-sub">reality, possibility, projection, ambiguity, interpretability</p>
+  <header class="lenses-head">
+    <h2 class="display-xl lenses-title">Five <em>lenses</em>, five gates.</h2>
+    <p class="lenses-sub">Each gate opens onto a place where I keep working on one question, one dated version at a time.</p>
   </header>
   <nav class="portals portals-main" aria-label="The five main gates">
     {actions.filter((a) => a.main).map((a) => (
-      <Portal world={a.world} verb={a.verb} tone={a.tone} line={a.line} external={a.reload} href={url(a.href)} art={a.art && url(a.art)} focus={a.focus} />
+      <Portal world={a.world} verb={a.verb} tone={a.tone} line={a.line} external={a.reload} href={url(a.href)} art={a.art && url(a.art)} focus={a.focus} accent={({ trace: 'Reality', stretch: 'Possibility', project: 'Projection', resolve: 'Ambiguity', interpret: 'Interpretability' } as Record<string, string>)[a.verb]} />
     ))}
   </nav>
   <div class="between-gates"><Band src="images/durer-draughtsman-lute.jpg" size="s" focus="50% 55%" alt="Albrecht Dürer's woodcut of two men drawing a lute: a string runs from a point on the wall to the lute, through a frame, so each point of the lute lands on the drawing.">Projection: Albrecht Dürer, <i>The Draughtsman of the Lute</i> (woodcut, 1525). Public domain, <a href="https://www.metmuseum.org/art/collection/search/387741">The Metropolitan Museum of Art</a>.</Band></div>
@@ -101,6 +99,21 @@ const markTransform = `translate(81.88 213.14) scale(${MARK_SCALE})`;
     .portals-main :global(.q-portal:hover), .portals-main :global(.q-portal:focus-visible), .portals-main :global(.q-portal.warp-from) { transform: none; }
   }
   .gates-head-s { padding-top: var(--space-7); }
+
+  /* ---------- The four gates, in the hero's hand: big serif, one gold italic word, the old pictures as light lines on the dark ---------- */
+  .lenses-head { grid-column: 1 / -1; display: grid; gap: var(--space-4); padding-top: var(--space-9); padding-bottom: var(--space-3); border-top: var(--stroke-hair) solid var(--line); margin-top: var(--space-7); }
+  .lenses-title { margin: 0; max-width: 12em; color: var(--ink); font-size: clamp(40px, 6.4vw, 92px); line-height: 0.96; letter-spacing: -0.03em; text-wrap: balance; }
+  .lenses-title em { color: var(--gilt-ink); font-style: italic; font-weight: 760; }
+  .lenses-sub { margin: 0; max-width: 34em; color: var(--ink-muted); font-size: 19px; line-height: 1.5; }
+  .portals-main { padding-top: var(--space-8); }
+  .portals-main :global(.q-portal-arch) { background: var(--ground-sunk); color: var(--ink); border: var(--stroke-hair) solid color-mix(in srgb, var(--gilt-ink) 70%, transparent); box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.7); }
+  .portals-main :global(.q-portal-art) { height: 100%; filter: grayscale(1) invert(1) sepia(0.45) brightness(0.92) contrast(1.1); mix-blend-mode: normal; opacity: 0.55; -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 78%); mask-image: linear-gradient(180deg, #000 45%, transparent 78%); }
+  .portals-main :global(.q-portal:last-child .q-portal-art) { filter: none; opacity: 0.7; }
+  /* The picture fades into the ground at the foot, where the name stands, as the engraving does under the title. */
+  .portals-main :global(.q-portal-ring) { color: var(--gilt-ink); opacity: 0.5; z-index: 1; }
+  .portals-main :global(.q-portal-world) { z-index: 2; color: var(--ink); font-size: 30px; line-height: 1; font-weight: 760; }
+  .portals-main :global(.q-portal-accent) { color: var(--gilt-ink); font-style: italic; }
+  .portals-main :global(.q-portal:hover .q-portal-art), .portals-main :global(.q-portal:focus-visible .q-portal-art) { opacity: 0.8; }
   .portals-more { grid-template-columns: repeat(4, 200px); padding-top: var(--space-6); }
   @media (max-width: 1140px) { .portals-more { grid-template-columns: repeat(2, 200px); justify-content: space-evenly; } }
   @media (max-width: 760px) { .portals { grid-template-columns: repeat(2, 200px); } }

@@ -6,7 +6,7 @@
    "year": 1945,
    "url": "https://en.wikipedia.org/wiki/The_Use_of_Knowledge_in_Society",
    "inner": "agent i knows only local kᵢ\nprice p summarises what all the kᵢ imply\ni acts on (kᵢ, p)  ⇒  coordination without a planner",
-   "says": "I saw the market as a way of using knowledge no single mind holds. Each person knows only local facts, and prices pass along just enough signal for everyone to adjust. That picture of an economy as a distributed computer is the ground the note's mapping stands on. It is like the price of tomatoes in a market: it rises after a bad harvest far away, and shoppers cut back without ever hearing about the harvest."
+   "says": "I saw the market as a way of using knowledge no single mind holds. Each person knows only local facts, and prices pass along just enough signal for everyone to adjust. That picture of an economy as a distributed computer is the ground the note's mapping stands on. The price of tomatoes rises after a bad harvest far away, and shoppers cut back without ever hearing about the harvest."
   },
   {
    "work": "More Is Different",
@@ -14,7 +14,7 @@
    "year": 1972,
    "url": "https://doi.org/10.1126/science.177.4047.393",
    "inner": "reduction ⇏ construction\nlaws(level n) ⇏ laws(level n + 1) in practice",
-   "says": "Hayek describes coordination; I speak to the note's last question. The macro level is made of the micro level, yet each larger scale shows new behaviour that needs its own concepts and laws. So macroeconomics need not be just microeconomics seen from farther away. It is like a Mexican wave in a cricket stadium: it is made of people standing up, yet nobody describes it by talking about one person's knees."
+   "says": "Hayek describes coordination; I speak to the note's last question. The macro level is made of the micro level, yet each larger scale shows new behaviour that needs its own concepts and laws. So macroeconomics need not be just microeconomics seen from farther away. A Mexican wave in a cricket stadium is made of people standing up, yet nobody describes it by talking about one person's knees."
   },
   {
    "work": "Micromotives and Macrobehavior",
@@ -30,9 +30,9 @@
    "year": 1986,
    "url": "https://en.wikipedia.org/wiki/Learning_classifier_system",
    "inner": "rule bids b for the right to act\nwinner pays b to the rules that set it up\nreward from outside flows back along the chain",
-   "says": "Schelling's agents have wants; I built a learning system whose rules have budgets. They bid to act and pay the rules that set them up, so credit flows back through an internal economy. That shows the note's mapping has been tried. But an ordinary neural network is different: its nodes have no incentives of their own, and one global training signal sets every weight. It is like a relay team where each runner passes a share of the prize back to whoever handed over the baton, unlike staff paid one salary set by a single boss."
+   "says": "Schelling's agents have wants; I built a learning system whose rules have budgets. They bid to act and pay the rules that set them up, so credit flows back through an internal economy. That shows the note's mapping has been tried. But an ordinary neural network is different: its nodes have no incentives of their own, and one global training signal sets every weight. Picture a relay team where each runner passes a share of the prize back to whoever handed over the baton, unlike staff paid one salary set by a single boss."
   }
  ],
  "ideas": "Economics and complex-systems research both model a market as many local decision-makers whose interactions produce patterns no one chose, much like a network. Schelling and Anderson suggest the macro level shows regularities worth studying on their own terms, even though it is built from the micro level. The mapping strains because standard neural-network nodes have no goals of their own and are tuned together by one central signal, while economic agents pursue separate interests; agent-based and market-style learning systems are closer matches.",
- "turn": "Hayek, Anderson, Schelling and Holland turn to Divyansh: if his nodes have no incentives of their own, what plays the part of self-interest in his network economy?"
+ "turn": "Hayek, Anderson, Schelling and Holland turn to me. If my nodes have no incentives of their own, what plays the part of self-interest in my network economy?"
 }

@@ -4,7 +4,7 @@
 **Opened:** 2026-12-19
 **Editor:** Divyansh Tripathi
 **Written by:** AI assistant
-**Deck:** Should the numbers that make a frontier model be handed to everyone, or kept behind an API? Three camps argue it as a question of safety, power and the meaning of "open". Each one has evidence the others can't wave away.
+**Deck:** Should the numbers that make a frontier model be handed to everyone, or kept behind an API? Three camps argue over safety, power and what "open" should mean, while Epoch puts the gap between open and closed at about four months.
 **Category:** AI ecosystem
 **Framing as asked:** one of the AI debates worth adding, argued hard on every side, with no editorial verdict
 
@@ -16,7 +16,7 @@
 title: The three camps
 The Publishers | Llama, DeepSeek, Qwen, Mistral, gpt-oss || "Once it's out, everyone can study it, fix it, run it and own it."
 The Gatekeepers | GPT, Claude, Gemini behind an API || "A release you can't recall is a decision you can't undo."
-The Purists | OSI, OLMo, Pythia, open data || "Weights without the data and the freedom to use them are a free sample, not open source."
+The Purists | OSI, OLMo, Pythia, open data || "Weights without the data and the freedom to use them are a free sample. Open source means you can rebuild it."
 caption: The Publishers and the Gatekeepers fight over whether to release. The Purists say both have mislabelled what a release even is.
 :::
 
@@ -25,7 +25,7 @@ caption: The Publishers and the Gatekeepers fight over whether to release. The P
   - Closed means you only get answers through someone else's server, on their terms
 - **The rules of this debate**
   - This is a values question as much as a technical one, so every camp gets its strongest real case
-  - Every number below is sourced; nothing is invented to tilt the scoreboard
+  - Every number has a source in the list at the end
   - No referee at the end
 
 ---
@@ -39,7 +39,7 @@ Train the model -> *Publish the weights* :: plus a licence -> Anyone downloads -
 
 ::: flow
 title: The Gatekeepers' weapon
-Train the model -> Keep weights on their servers -> *API with usage policy* :: monitored, revocable -> Users get answers, not the model
+Train the model -> Keep weights on their servers -> *API with usage policy* :: monitored, revocable -> Users get answers only
 :::
 
 ::: flow
@@ -106,7 +106,7 @@ OpenAI o1 | 60 | $60.00
 :::
 
 ::: spectrum
-title: Openness is a dial, not a switch
+title: Openness comes in degrees
 ends: Fully closed | Fully open
 API only, no weights | 6
 Weights, restrictive licence | 40
@@ -186,7 +186,7 @@ The Gatekeepers attack the Purists
 side: right
 camp: The Gatekeepers
 target: The Purists
-claim: Your definition makes the dangerous part more open, not less.
+claim: Your definition opens up the dangerous part even further.
 + Publishing the data and the full recipe hands over everything needed to rebuild the model without any safeguards at all
 + OSI's own list of passing systems is small research models; none is near the frontier
 + A definition no frontier lab meets doesn't change what frontier labs do
@@ -202,7 +202,7 @@ camp: The Publishers
 claim: Tamper-resistance is a research problem, and research needs the weights.
 + Tamirisa and colleagues (ICLR 2025) built safeguards that held through hundreds of steps of adversarial fine-tuning
 + Most uses of open models are ordinary: coding, translation, private documents, research
-+ The gap is closing anyway, so withholding buys months, not safety
++ The gap is closing anyway, so withholding buys a few months at most
 :::
 
 ::: bars
@@ -217,7 +217,7 @@ side: right
 camp: The Gatekeepers
 claim: Four months is exactly the window that matters.
 + Four months is enough time for a lab to test a new capability, find what it enables, and fix it before anyone else has it
-+ The 8-point gap equals the distance between GPT-5 and GPT-5.5 on Epoch's index: one full generation
++ Epoch says the 8-point gap is similar to the gap between GPT-5 and GPT-5.5
 + The marginal-risk test only works while the evidence is thin; release is a bet that it stays thin
 :::
 
@@ -270,11 +270,11 @@ claim: Maybe "open" isn't the variable at all.
 ::: lanes
 title: Where the lines blurred
 Open ↔ closed safety | fine-tuning APIs || A closed model you can fine-tune shares the open model's weak spot.
-Publishers ↔ Gatekeepers | gpt-oss, Meta's caution || Labs now pick per model, not per philosophy.
+Publishers ↔ Gatekeepers | gpt-oss, Meta's caution || Labs now decide model by model.
 Open ↔ open source | OSAID 1.0 || Almost nothing called open meets the definition.
 :::
 
-> Tangent: Meta's first LLaMA was released in February 2023 only to approved researchers. Within about a week the full weights were on a public torrent, which made it the first frontier-scale open model by accident.
+> Tangent: Meta's first LLaMA was released in February 2023 only to approved researchers. Within about a week the full weights were on a public torrent. It was the first time a major lab's model weights leaked.
 
 ---
 
@@ -306,9 +306,9 @@ Can the model meaningfully help someone cause mass harm beyond what's already av
 
 ---
 
-## 7. Still confused? Good.
+## 7. What is still open
 
-This is not a verdict. The editor decides what stands.
+None of these has a settled answer yet.
 
 - **If fine-tuning APIs leak safety too, is the real line "can users change it" rather than "can users download it"?**
   - Then the Gatekeepers would also have to stop selling fine-tuning
@@ -336,8 +336,6 @@ This is not a verdict. The editor decides what stands.
 **F5. Should China's open models get their own thread?** DeepSeek, Qwen and Kimi changed this debate more than any Western release.
 
 **F6. Track the Epoch gap over time?** A chart that updates with each new Epoch data insight would keep the strongest number live.
-
-**F7. Deliverable shape.** Keep this argued format, or add a short "what each camp would ask a lab" checklist at the end?
 
 ---
 
@@ -391,7 +389,7 @@ Bloomberg. *Nvidia's $589 billion DeepSeek rout is largest in market history.* 2
 
 ## Further down the rabbit hole
 
-Everything below is real, and grouped so you can go as deep as you want.
+Grouped by camp.
 
 **The Publishers' reading list**
 - Kapoor et al. *On the societal impact of open foundation models.* arXiv:2403.07918.

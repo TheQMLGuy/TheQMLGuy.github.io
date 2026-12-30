@@ -15,7 +15,7 @@
 ::: lanes
 title: The four camps
 The Dilators | TCN, WaveNet, TimesNet, ModernTCN || "Design the memory. Don't hope for it."
-The Recurrents | LSTM, GRU || "Memory should be unbounded, not a hyperparameter."
+The Recurrents | LSTM, GRU || "Memory should reach as far back as the data needs, with no window to tune."
 The Transformers | PatchTST, attention models || "Why fix a window when you can look everywhere?"
 The Randomisers | ROCKET, MiniRocket, Hydra || "Don't even learn the filters."
 caption: The question asked whether a CNN can do time series. Two of these four camps are convolutional, and they disagree about almost everything.
@@ -238,7 +238,7 @@ claim: The biggest forecasting bake-off still put us first.
 side: left
 camp: The Transformers
 claim: Random features are a classification trick. Forecasting is where the real fight is, and convolution's lead shrinks under audit.
-+ ROCKET and its family were built for classification, not forecasting
++ ROCKET and its family were built for classification; forecasting was never their test
 + In forecasting, convolutional and attention models trade wins, and the margins depend on the protocol (see Round 4)
 :::
 
@@ -268,7 +268,7 @@ side: mid
 camp: The blur between learned and unlearned
 claim: If untrained filters win, the convolution's power was never in its training.
 + ROCKET's random kernels plus a linear head reach the accuracy of deep learned ensembles
-+ What carries the signal is the shape of the operation: local, shared, multi-scale. The prior, not the learning.
++ What carries the signal is the shape of the operation: local, shared, multi-scale. That shape is a prior, and it works without training.
 + That supports the Dilators' structure and undercuts the Dilators' training, at once
 :::
 
@@ -320,14 +320,14 @@ Is the task classification or forecasting?
 
 ---
 
-## 7. Still confused? Good.
+## 7. What is still open
 
-This is not a verdict. The editor decides what stands. These are the knots the debate leaves tied.
+None of these has a settled answer yet.
 
 - **If random kernels match learned ones, what is a CNN actually learning on time series?**
   - Maybe only the classifier at the end, with the convolution supplying a good set of features for free
 - **If a state-space model is both a convolution and a recurrence, which camp does it belong to?**
-  - Both, which may mean the Dilators vs Recurrents fight was about how to compute, not what to compute
+  - Both, which may mean the Dilators vs Recurrents fight was about how to compute the same thing
 - **If attention can imitate any convolution, why do convolutions still win classification?**
   - Being able to express something is different from learning it from small data
 - **If ModernTCN's forecasting lead depends on evaluation details, did convolution win forecasting at all?**
@@ -350,8 +350,6 @@ This is not a verdict. The editor decides what stands. These are the knots the d
 **F5. Should state-space models move here or stay in Debate 012?** They are the bridge between convolution and recurrence.
 
 **F6. How much on TimesNet's fold-into-2D idea?** It turns a sequence problem into an image problem, which is the reverse of what the question assumed.
-
-**F7. Deliverable shape.** Keep this argued format with the receptive-field visuals, or add an interactive slider for kernel size and depth?
 
 ---
 
@@ -407,7 +405,7 @@ Qiu et al. *TFB: towards comprehensive and fair benchmarking of time series fore
 
 ## Further down the rabbit hole
 
-Everything below is real, and grouped so you can go as deep as you want.
+Grouped by camp.
 
 **The Dilators' reading list**
 - van den Oord et al. *WaveNet.* arXiv:1609.03499.

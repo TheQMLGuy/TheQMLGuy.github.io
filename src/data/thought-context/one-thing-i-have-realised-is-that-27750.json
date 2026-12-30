@@ -14,7 +14,7 @@
    "year": 1997,
    "url": "https://en.wikipedia.org/wiki/The_Cathedral_and_the_Bazaar",
    "inner": "good_software = scratch(own_itch)\nthen: release early, release often, treat users as co-developers",
-   "says": "Papert talks of children; I talk of programmers, and I agree. Every good work of software starts by scratching a developer's personal itch. Then comes the part the note calls practising for others: release early, listen to users, and treat them as co-developers."
+   "says": "Papert talks of children, but programmers work the same way. Every good work of software starts by scratching a developer's personal itch. Then comes the part the note calls practising for others: release early, listen to users, and treat them as co-developers."
   },
   {
    "work": "Democratizing Innovation",
@@ -22,7 +22,7 @@
    "year": 2005,
    "url": "https://en.wikipedia.org/wiki/Lead_user",
    "inner": "lead user: needs it at time t, market offers it at t + Δ\nbuilt for self → later adopted by many",
-   "says": "Raymond saw it in software; I found it across industries. Many important products were first built by lead users for their own use, years before any company sold them. So building for yourself is not only the best teacher; it is often where things for everyone begin. It is like a home cook who makes a kitchen gadget for their own use long before any company sells one in shops."
+   "says": "Raymond saw it in software, and I found it across industries. Many important products were first built by lead users for their own use, years before any company sold them. So building for yourself is not only the best teacher; it is often where things for everyone begin. A home cook makes a kitchen gadget for their own use long before any company sells one in shops."
   },
   {
    "work": "How to Get Startup Ideas",
@@ -34,5 +34,5 @@
   }
  ],
  "ideas": "The view that self-directed building teaches the most and should come first is well supported: constructionism ties deep learning to personal meaning, open source starts from a personal itch, and innovation studies find many products began as tools built by their users. The same sources add limits: the thing should be real enough to show, and your own taste guides well only where others share the need, so building for people unlike yourself remains a separate, later skill.",
- "turn": "Papert, Raymond, von Hippel and Graham turn to Divyansh: when is something built for himself ready to be built for others?"
+ "turn": "Papert, Raymond, von Hippel and Graham put it to me: when is something built for myself ready to be built for others?"
 }

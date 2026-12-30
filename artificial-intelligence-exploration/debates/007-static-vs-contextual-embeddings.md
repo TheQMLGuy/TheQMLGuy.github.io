@@ -16,7 +16,7 @@
 title: The four camps
 The Lookup Tables | word2vec, GloVe, FastText || "One word, one row. Fast, stable, and you can inspect the whole space."
 The Contextualists | ELMo, BERT || "A word is a different word in every sentence. Compute it fresh."
-The Skeptics | anisotropy, static reductions, rogue dimensions || "Look inside: much of your contextual vector is a static one in disguise."
+The Skeptics | anisotropy, static reductions, rogue dimensions || "Look inside: much of your contextual vector is the same in every sentence."
 The Sentence Embedders | SBERT, SimCSE, MTEB || "Nobody wanted word vectors. They wanted one vector per meaning."
 caption: The question named two camps. The third audits the winner. The fourth changed what the question was for.
 :::
@@ -79,11 +79,11 @@ title: Twelve years of the argument
 ::: argue
 side: left
 camp: The Lookup Tables
-claim: A word's meaning is a fact about the language, not about one sentence. Store it once.
+claim: A word's meaning belongs to the language as a whole. Store it once.
 + One table, a few hundred megabytes at most, no forward pass, no GPU
 + One fixed space you can project, rotate, align to another language and inspect
 + FastText's character n-grams give a sensible vector to words never seen in training
-+ The jobs most people actually run (search, clustering, deduplication) work at the word or document level, not the occurrence level
++ The jobs most people actually run (search, clustering, deduplication) work on whole words or documents
 :::
 
 ::: argue
@@ -108,7 +108,7 @@ claim: Contextual by construction doesn't mean contextual in content.
 ::: argue
 side: right
 camp: The Sentence Embedders
-claim: You were all solving the wrong problem. Search compares meanings, not words.
+claim: You were all solving the wrong problem. Search compares the meanings of whole sentences.
 + Finding the most similar pair in 10,000 sentences with BERT as a cross-encoder: about 50 million inference passes, about **65 hours**
 + With SBERT's sentence vectors: about **5 seconds** (Reimers and Gurevych, 2019)
 + Every vector database, RAG system and semantic search box runs on this camp's output
@@ -118,10 +118,9 @@ claim: You were all solving the wrong problem. Search compares meanings, not wor
 title: The Contextualists' proof: the Word-in-Context test
 caption: WiC (Pilehvar and Camacho-Collados, 2019): do two sentences use a word in the same sense? Accuracy. A static vector is identical in both sentences, so on its own it has nothing to compare.
 Random baseline | 50 | 50.0%
-ELMo, word-level | 57.7 | 57.7%
+ELMo (threshold) | 57.7 | 57.7%
 Sentence bag-of-words | 58.7 | 58.7%
-BERT-large, word-level | 65.5 | 65.5%
-*BERT-large, sentence-level | 69.6 | 69.6%
+*BERT-large (threshold) | 65.5 | 65.5%
 Human upper bound | 80 | 80.0%
 :::
 
@@ -214,7 +213,7 @@ side: right
 camp: The Contextualists
 claim: The Skeptics quote the cone and skip the headline number.
 + Ethayarajh's own result: in every layer of ELMo, BERT and GPT-2, **less than 5%** of the variance in a word's contextual vectors is explained by a static vector for that word
-+ Upper layers are the most context-specific, not the least: self-similarity of a word across sentences drops as you go up
++ Upper layers are the most context-specific: self-similarity of a word across sentences drops as you go up
 :::
 
 ::: stats
@@ -282,7 +281,7 @@ claim: The fastest modern sentence embedder is a lookup table.
 side: mid
 camp: The blur in the test built to need context
 claim: On the Word-in-Context test, a bag of words beat a contextual model.
-+ ELMo's word-level vectors scored 57.7%; a context-free sentence bag-of-words scored 58.7%
++ ELMo's vectors, compared with a simple threshold, scored 57.7%; a context-free sentence bag-of-words scored 58.7%
 + Only BERT pulled clearly ahead, and still sat 10 points below humans
 + Being contextual by design was not enough to use context well
 :::
@@ -290,7 +289,7 @@ claim: On the Word-in-Context test, a bag of words beat a contextual model.
 ::: lanes
 title: Where the lines blurred
 Static ↔ contextual | pooled BERT tables || The best static vectors are distilled from contextual models.
-Word ↔ sentence | averaging, contrastive training || The unit that matters became the sentence, not the word.
+Word ↔ sentence | averaging, contrastive training || The sentence became the unit that matters.
 Architecture ↔ training | 2025 static models || A lookup table trained the modern way is good enough for much of search.
 :::
 
@@ -327,9 +326,9 @@ Is the unit of your task a word occurrence, or a whole text?
 
 ---
 
-## 7. Still confused? Good.
+## 7. What is still open
 
-This is not a verdict. The editor decides what stands.
+None of these has a settled answer yet.
 
 - **If pooled BERT makes a better static table than word2vec, did static lose or just get a better teacher?**
   - The distributional hypothesis survived; only the estimator changed
@@ -340,7 +339,7 @@ This is not a verdict. The editor decides what stands.
 - **If a 2025 lookup table keeps 87% of a transformer's retrieval quality at 397 times the CPU speed, when is the other 13% worth it?**
   - The answer depends on what a wrong search result costs you
 - **If ELMo lost to a bag of words on a context test, what does "contextual" actually guarantee?**
-  - Only that context is available, not that it is used
+  - Only that context is available; whether the model uses it is another matter
 
 ---
 
@@ -357,8 +356,6 @@ This is not a verdict. The editor decides what stands.
 **F5. How much of the anisotropy literature?** It is the Skeptics' best evidence and it is technical enough to double the chapter.
 
 **F6. Does the 2025 static comeback count as static?** Round 4 left it open on purpose.
-
-**F7. Deliverable shape.** Same argued format as Debate 009?
 
 ---
 
@@ -416,7 +413,7 @@ Firth. *A synopsis of linguistic theory.* 1957.
 
 ## Further down the rabbit hole
 
-Everything below is real, and grouped so you can go as deep as you want.
+Grouped by camp.
 
 **The Lookup Tables' reading list**
 - Mikolov et al. *Efficient estimation of word representations.* arXiv:1301.3781.

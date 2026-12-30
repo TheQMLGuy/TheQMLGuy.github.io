@@ -6,7 +6,7 @@
    "year": 1983,
    "url": "https://en.wikipedia.org/wiki/Clarke_generalized_derivative",
    "inner": "∂f(x) = convex hull of { lim ∇f(xᵢ) : xᵢ → x }\nf(x) = max(0, x):  ∂f(0) = [0, 1]\nany g ∈ ∂f(x) can serve as the slope in a gradient method",
-   "says": "I built gradients for functions with corners, like max(0, x). At the kink, every slope between 0 and 1 counts as a valid generalised gradient, and gradient methods work with any of them. So the note is right that learning needs a slope almost everywhere, not smoothness everywhere. It is like a speed breaker on a road: the slope changes suddenly at its edge, but you can still tell which way is uphill."
+   "says": "I built gradients for functions with corners, like max(0, x). At the kink, every slope between 0 and 1 counts as a valid generalised gradient, and gradient methods work with any of them. So the note is right that learning needs a slope almost everywhere, not smoothness everywhere. Take a speed breaker on a road: the slope changes suddenly at its edge, but you can still tell which way is uphill."
   },
   {
    "work": "Untersuchungen zu dynamischen neuronalen Netzen (vanishing gradient)",
@@ -22,7 +22,7 @@
    "year": 1993,
    "url": "https://en.wikipedia.org/wiki/Universal_approximation_theorem",
    "inner": "σ continuous (or piecewise continuous and locally bounded)\nshallow networks with σ can approximate every continuous function  ⇔  σ is not a polynomial\nReLU is not a polynomial  ⇒  universal",
-   "says": "We settle what smoothness buys in expressive power: nothing essential. A network can approximate any continuous function as long as its activation is not a polynomial, smooth or not. ReLU qualifies, so its kink costs nothing in what it can represent, which leaves Hochreiter's gradient flow as the real difference. It is like Lego bricks with sharp corners: the corners do not stop you building any shape you like."
+   "says": "We settle what smoothness buys in expressive power: nothing essential. A network can approximate any continuous function as long as its activation is not a polynomial, smooth or not. ReLU qualifies, so its kink costs nothing in what it can represent, which leaves Hochreiter's gradient flow as the real difference. Picture Lego bricks with sharp corners: the corners do not stop you building any shape you like."
   },
   {
    "work": "Deep Sparse Rectifier Neural Networks",
@@ -30,9 +30,9 @@
    "year": 2011,
    "url": "https://proceedings.mlr.press/v15/glorot11a.html",
    "inner": "ReLU′(x) = 1 for x > 0,  0 for x < 0\nactive path: the gradient passes through unchanged\nabout half the units exactly 0  ⇒  sparse representations",
-   "says": "We tested rectifiers in deep networks and found they trained well despite the corner at zero. We credited two things: on the active side the slope is exactly 1, so Hochreiter's shrinking product disappears, and many units sit exactly at zero, giving sparse representations. So we agree with the note's conclusion and add sparsity as a second reason. It is like a row of street lights where most are off and the ones that are on shine at full strength, so the road is easy to read and nothing dims along the way."
+   "says": "We tested rectifiers in deep networks and found they trained well despite the corner at zero. We credited two things: on the active side the slope is exactly 1, so Hochreiter's shrinking product disappears, and many units sit exactly at zero, giving sparse representations. So the note's conclusion holds, and sparsity is a second reason. Think of a row of street lights where most are off and the ones that are on shine at full strength, so the road is easy to read and nothing dims along the way."
   }
  ],
  "ideas": "Previous work supports the note: learning needs a usable slope almost everywhere, which nonsmooth analysis provides, and expressive power needs only a non-polynomial activation. Sigmoid's problem was a small slope multiplied down through the layers, while ReLU keeps a slope of 1 where active and makes many units sparse. Smoothness is not irrelevant: later smooth variants such as GELU sometimes edge out ReLU, so it is a secondary factor rather than the main one.",
- "turn": "Clarke, Hochreiter, Leshno's team and Glorot's team turn to Divyansh: if gradient flow is the main thing, what does he think smoothness is still good for?"
+ "turn": "Clarke, Hochreiter, Leshno's team and Glorot's team put it to me: if gradient flow is the main thing, what is smoothness still good for?"
 }

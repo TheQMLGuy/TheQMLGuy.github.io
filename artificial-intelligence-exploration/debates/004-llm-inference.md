@@ -4,7 +4,7 @@
 **Opened:** 2026-10-23
 **Editor:** Divyansh Tripathi
 **Written by:** AI assistant
-**Deck:** vLLM, the KV cache and attention are one story, and four camps fight over its ending. One says the GPU is full, one says it moves too many bytes, one says the model is the wrong shape, one says the GPU is idle. All four have the receipts.
+**Deck:** vLLM, the KV cache and attention are one story, and four camps fight over its ending. One says the GPU is full, one says it moves too many bytes, one says the model is the wrong shape, one says the GPU is idle. Each backs its claim with a measured speedup.
 **Category:** AI systems
 **Framing as asked:** "What is vLLM?" and "What is KV cache and attention?", recast as the fight over where serving speed actually comes from
 
@@ -14,7 +14,7 @@
 
 ::: lanes
 title: The four camps
-The Memory Managers | vLLM, PagedAttention, prefix sharing || "The GPU isn't slow. It's full. Stop wasting the memory."
+The Memory Managers | vLLM, PagedAttention, prefix sharing || "The GPU has speed to spare. Memory runs out first, so stop wasting it."
 The Kernel Writers | FlashAttention, IO-aware kernels || "FLOPs are not time. Bytes moved are."
 The Architects | MQA, GQA, MLA || "Don't manage the cache. Shrink it before it exists."
 The Schedulers | continuous batching, Orca, disaggregation || "An idle GPU is the real waste. Keep it fed every step."
@@ -152,7 +152,7 @@ title: Two ways to free memory
 - Adds a block-table lookup inside attention
 @ Fewer K/V heads (Architects)
 + Shrinks the true cache size itself, 8× or more
-+ Speeds every system, not one engine
++ Speeds up every serving system, whatever the engine
 - Needs training or uptraining
 - MQA costs quality; GQA was invented to buy it back
 :::
@@ -296,9 +296,9 @@ title: What a modern serving stack actually runs: all four at once
 
 ---
 
-## 7. Still confused? Good.
+## 7. What is still open
 
-This is not a verdict. The editor decides what stands.
+None of these has a settled answer yet.
 
 - **If vLLM is all four camps at once, what is vLLM?**
   - A memory manager and scheduler around a model it doesn't change. Is that the whole answer to "what is vLLM"?
@@ -326,8 +326,6 @@ This is not a verdict. The editor decides what stands.
 **F5. Do we compare serving engines?** vLLM, SGLang, TensorRT-LLM and TGI trade throughput, latency and hardware support differently.
 
 **F6. How much attention mathematics?** Multiple heads, masking, positional encoding and the reason for the square-root scaling could each get a card.
-
-**F7. Deliverable shape.** Keep this argued format, matching Debate 009?
 
 ---
 
@@ -383,7 +381,7 @@ Pope et al. *Efficiently scaling transformer inference.* MLSys 2023. arXiv:2211.
 
 ## Further down the rabbit hole
 
-Everything below is real, and grouped so you can go as deep as you want.
+Grouped by camp.
 
 **The Memory Managers' reading list**
 - Kwon et al. *PagedAttention / vLLM.* arXiv:2309.06180.

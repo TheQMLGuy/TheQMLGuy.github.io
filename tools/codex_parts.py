@@ -13,9 +13,9 @@ VERBS = [
     ('trace', 'The Model of Reality', '/model/'),
     ('stretch', 'The Possibility Space', '/possibility/'),
     ('project', 'The Projection Hypothesis', '/projection/'),
+    ('resolve', 'The Ambiguity Gate', '/ambiguity/'),
     ('read', 'Thoughts', '/thoughts/'),
     ('argue', 'AI Debates', '/debates/'),
-    ('ask', 'Catalogue', '/catalogue/'),
     ('tinker', 'Tools', '/Tools/'),
 ]
 

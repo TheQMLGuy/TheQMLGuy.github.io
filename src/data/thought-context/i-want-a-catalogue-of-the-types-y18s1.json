@@ -14,7 +14,7 @@
    "year": 2014,
    "url": "https://doi.org/10.18637/jss.v059.i10",
    "inner": "each variable → a column\neach observation → a row\neach kind of observational unit → its own table",
-   "says": "Stevens types the columns; I look at how a whole table is laid out. In tidy data each variable is a column, each observation a row, and each kind of observational unit its own table. Many messy datasets turn out to be the same few shapes in disguise, so one axis of the catalogue is structure. It is like a school attendance register: one row per student, one column per day, and every messy note can be rewritten into that shape."
+   "says": "Stevens types the columns; I look at how a whole table is laid out. In tidy data each variable is a column, each observation a row, and each kind of observational unit its own table. Many messy datasets turn out to be the same few shapes in disguise, so one axis of the catalogue is structure. A school attendance register has one row per student and one column per day, and every messy note can be rewritten into that shape."
   },
   {
    "work": "Visualization Analysis and Design",
@@ -22,7 +22,7 @@
    "year": 2014,
    "url": null,
    "inner": "dataset types = { tables, networks & trees, fields, geometry, clusters/sets/lists }",
-   "says": "Wickham, you think in tables; I widen the view. My catalogue of dataset types has tables, networks and trees, fields (values over continuous space, like images or weather), geometry (shapes), and clusters, sets and lists. As a top-level list, this is perhaps the closest existing answer to the note. It is like the different things on a phone: contacts are a table, the family group is a network, folders are a tree and the weather map is a field."
+   "says": "Wickham, you think in tables; I widen the view. My catalogue of dataset types has tables, networks and trees, fields (values over continuous space, like images or weather), geometry (shapes), and clusters, sets and lists. As a top-level list, this is perhaps the closest existing answer to the note. Look through a phone: contacts are a table, the family group is a network, folders are a tree and the weather map is a field."
   },
   {
    "work": "Datasheets for Datasets",
@@ -34,5 +34,5 @@
   }
  ],
  "ideas": "Existing work classifies datasets along several separate axes rather than one list: the type of each variable (Stevens), the overall structure (Wickham's tidy tables; Munzner's tables, networks, fields, geometry and sets), and origin and intended use (datasheets). Machine-learning practice adds modality: text, images, audio, time series, graphs. A useful catalogue therefore tends to be a grid of these axes rather than a flat list.",
- "turn": "Stevens, Wickham, Munzner and Gebru turn to Divyansh: should his catalogue be one list, or a grid built from their separate axes?"
+ "turn": "Stevens, Wickham, Munzner and Gebru look to me. Should my catalogue be one list, or a grid built from their separate axes?"
 }

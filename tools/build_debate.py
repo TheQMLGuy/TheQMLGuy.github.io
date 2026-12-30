@@ -29,10 +29,24 @@ def ponder(text):
     out.append('  </div>')
     return '\n'.join(out)
 
+def linkify(t):
+    """Plain-text references with their identifiers turned into links: arXiv IDs, DOIs and web addresses."""
+    t = inline(t)
+    t = re.sub(r'(https?://[^\s<]+[^\s<.,;)])', r'<a href="\1">\1</a>', t)
+    t = re.sub(r'(?<![/\w])arXiv:(\d{4}\.\d{4,5})(v\d+)?', r'<a href="https://arxiv.org/abs/\1">arXiv:\1\2</a>', t)
+    t = re.sub(r'(?<![/\w>])(?:doi:\s*)?(10\.\d{4,9}/[^\s<]+[^\s<.,;)])', r'<a href="https://doi.org/\1">\1</a>', t)
+    return t
+
+def sources(text):
+    items = [p.strip().replace('\n', ' ') for p in text.split('\n\n') if p.strip()]
+    items = [i[2:] if i.startswith('- ') else i for i in items]
+    lis = '\n'.join(f'      <li>{linkify(i)}</li>' for i in items)
+    return f'  <section class="section sources"><div class="section-head"><h2 class="heading-1">Sources</h2><span class="ui-s">every number above comes from one of these</span></div>\n    <ol class="sources-list">\n{lis}\n    </ol>\n  </section>'
+
 def build(md_path, template_path, prev, nxt, out_path):
     src = open(md_path, encoding='utf-8').read()
     tpl = open(template_path, encoding='utf-8').read()
-    head = tpl[:tpl.index('</style>')] + CSS + '</style>' + LAYER + PLAY_LAYER  # tpl is tools/page-head.html; LAYER = the design-system layer
+    head = tpl[:tpl.index('</style>')] + CSS + '.sources-list{margin:0;padding-left:1.4em;display:grid;gap:10px;font-size:15px;line-height:1.55;color:var(--ink-muted)}.sources-list a{overflow-wrap:anywhere}' + '</style>' + LAYER + PLAY_LAYER  # tpl is tools/page-head.html; LAYER = the design-system layer
     lines = src.split('\n')
     m = re.match(r'# Debate (\d+) — (.+)', lines[0])
     num, title = m.group(1), m.group(2).strip()
@@ -63,7 +77,7 @@ def build(md_path, template_path, prev, nxt, out_path):
     body = src.split('\n---\n', 1)[1]
     secs = re.split(r'\n## ', '\n' + body)
     out = []
-    forks_html = cross_html = rabbit_html = ''
+    forks_html = cross_html = rabbit_html = sources_html = ''
     first = True
     for sec in secs:
         sec = sec.strip().strip('-').strip()
@@ -71,6 +85,7 @@ def build(md_path, template_path, prev, nxt, out_path):
         heading, _, rest = sec.partition('\n')
         rest = rest.strip().rstrip('-').strip()
         if heading.startswith('Sources'):
+            sources_html = sources(rest)
             continue
         if heading.startswith('Further down the rabbit hole'):
             groups = re.split(r'\n\*\*([^*]+)\*\*\n', '\n' + rest)
@@ -98,7 +113,7 @@ def build(md_path, template_path, prev, nxt, out_path):
         is_forks = htext.startswith('Open forks')
         block = [f'  <h2 class="dsec"><span class="num">{n:02d}</span><span>{inline(htext).replace("&amp;mdash;", "&mdash;")}</span></h2>']
         if is_forks:
-            block.append(f'  <p class="lead">Nothing below is decided. Each fork has a real trade-off, surfaced rather than guessed.</p>')
+            block.append(f'  <p class="lead">Nothing below is decided yet.</p>')
             block.append('  <ul class="tiles tiles-2 forks">')
             for p in [p.strip() for p in rest.split('\n\n') if p.strip()]:
                 fm = re.match(r'\*\*(F\d+)\. ([^*]+)\*\*\s*(.*)', p, re.S)
@@ -108,7 +123,7 @@ def build(md_path, template_path, prev, nxt, out_path):
             block.append('  </ul>')
             forks_html = '\n'.join(block)
             continue
-        if htext.startswith('Still confused'):
+        if htext.startswith('What is still open'):
             block.insert(0, '  <section class="play-verdict" id="play-verdict" hidden aria-live="polite"></section>')
         blocks = {}
         def stash(m):
@@ -131,7 +146,7 @@ def build(md_path, template_path, prev, nxt, out_path):
                 block.append('  <div class="tablewrap q-wt-scroll">\n    <table>\n      <thead><tr>' + th + '</tr></thead>\n      <tbody>\n' + '\n'.join(trs) + '\n      </tbody>\n    </table>\n  </div>')
             elif p.startswith('> Tangent:'):
                 block.append(f'  <section class="q-callout q-callout-intuition"><div class="q-callout-tab">{glyph("motivation", 14)}<span>Tangent</span></div><div class="q-callout-body"><p>{inline(p[len("> Tangent:"):].strip())}</p></div></section>')
-            elif p.startswith('- ') and htext.startswith('Still confused'):
+            elif p.startswith('- ') and htext.startswith('What is still open'):
                 block.append(ponder(p))
             elif p.startswith('- '):
                 block.append(points(p, inline))
@@ -181,6 +196,8 @@ def build(md_path, template_path, prev, nxt, out_path):
   </article>
 
 {rabbit_html}
+
+{sources_html}
 
   {pager}
 </div>

@@ -15,9 +15,9 @@
 ::: lanes
 title: The four camps
 The Pretrainers | DBNs, RBMs, layer-wise training || "Hinton 2006 unlocked depth. Everything after runs our recipe."
-The Plumbers | ReLU, initialisation, dropout, better optimisers || "It was never the pretraining. It was the plumbing."
+The Plumbers | ReLU, initialisation, dropout, better optimisers || "Better plumbing made deep nets trainable. Pretraining was a detour."
 The Scalers | GPUs, ImageNet, big labelled data || "Give plain backprop enough compute and data and the tricks vanish."
-The Energy Revivalists | Boltzmann machines, score models, Hopfield || "The model wasn't wrong. It was early."
+The Energy Revivalists | Boltzmann machines, score models, Hopfield || "The model was right too early."
 caption: Everyone agrees deep networks did not train well in 2005 and trained very well by 2012. They disagree about what happened in between.
 :::
 
@@ -296,9 +296,9 @@ Someone asks "what is a deep belief network?"
 
 ---
 
-## 7. Still confused? Good.
+## 7. What is still open
 
-This is not a verdict. The editor decides what stands.
+None of these has a settled answer yet.
 
 - **If GPT is "pretrain, then fine-tune", did the Pretrainers win?**
   - Or does a recipe with none of the original parts count as a different recipe?
@@ -324,8 +324,6 @@ This is not a verdict. The editor decides what stands.
 **F4. Do energy-based models get their own debate?** Score models, Hopfield attention and energy-based transformers are a live line.
 
 **F5. Does Erhan's data paradox deserve a deep dive?** It is the one result none of the camps fully owns.
-
-**F6. Deliverable shape.** Keep this argued format, matching Debate 009?
 
 ---
 
@@ -397,7 +395,7 @@ Nobel Prize in Physics 2024, press release, Royal Swedish Academy of Sciences, 8
 
 ## Further down the rabbit hole
 
-Everything below is real, and grouped so you can go as deep as you want.
+Grouped by camp.
 
 **The Pretrainers' reading list**
 - Hinton, Osindero, Teh. *A fast learning algorithm for deep belief nets.* 2006.

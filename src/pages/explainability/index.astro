@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import Glyph from '../../components/Glyph.astro';
+import HeroDoor from '../../components/HeroDoor.astro';
+import GateCover from '../../components/GateCover.astro';
+import { Content as CaseStudy } from '../../data/explainability/case-study.md';
+import { Content as Interpreting } from '../../data/explainability/interpreting.md';
+---
+<Base title="The Explainability Gate · TheQMLGuy" description="Divyansh Tripathi's gate on explaining: what it means to explain something, starting with a rock, and what interpreting an AI model can and cannot explain." reading>
+  <GateCover src="images/anatomy-lesson-tulp.jpg" focus="50% 62%" />
+  <section class="hero">
+    <p class="label"><Glyph name="query" size={16} /> The Explainability Gate</p>
+    <h1 class="display-l">What does it mean to <em class="interp-accent">explain</em> something?</h1>
+    <p class="lede">A gate on explaining: what an explanation is, where it has to stop, and why "interpreting" an AI model is one case of it. A running discussion for now, not a model with versions.</p>
+    <HeroDoor verb="explain" tone="gilt" note="Start with a rock." />
+    <p class="ui-s gate-credit">Explainability: Rembrandt, <i>The Anatomy Lesson of Dr Nicolaes Tulp</i> (1632), a lesson in explaining a body by opening it. Public domain, Mauritshuis, The Hague, via <a href="https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Anatomy_Lesson_of_Dr_Nicolaes_Tulp.jpg">Wikimedia Commons</a>; more at <a href="https://en.wikipedia.org/wiki/The_Anatomy_Lesson_of_Dr._Nicolaes_Tulp">Wikipedia</a>.</p>
+  </section>
+
+  <section class="section">
+    <p class="fold-hint ui-s">Click or tap any sentence to open a thought experiment that shows it, with the full version and its sources underneath.</p>
+    <div class="essay lead"><p class="passage"><span class="seg"><span class="s-short" role="button" tabindex="0" aria-expanded="false">How do you explain a rock? Start with what it is, and the trouble begins straight away: geologists count a glacier as a rock, and a lump of black glass too.</span><span class="s-long" hidden><span class="s-te">Say you are asked to sort a pile of objects into rocks and not-rocks: a pebble, a brick, an ice cube from a glacier, a piece of black volcanic glass, a lump of coal. You thought you knew what a rock was. Which ones made you stop and think?</span><span class="s-src">The usual definition is a naturally occurring solid made of minerals. The <a href="https://www.usgs.gov/faqs/glacier-ice-a-type-rock">United States Geological Survey</a> describes glacier ice as a rock made of a single mineral, ice, and <a href="https://en.wikipedia.org/wiki/Obsidian">obsidian</a> is a rock with no mineral crystals at all, which is why the definition was widened to include mineral-like matter.</span></span></span><span class="seg"><span class="s-short" role="button" tabindex="0" aria-expanded="false">Each test of the definition is also a test of the explanation, and each case that does not fit changes it.</span><span class="s-long" hidden><span class="s-te">Picture a club rule: members must be over eighteen and live in town. A seventeen-year-old who has lived there all their life applies, and so does a forty-year-old who moved away last week. The rule has to decide about both. Did the rule explain who belongs, or did the two applicants explain the rule?</span><span class="s-src">Aristotle's way of defining, by the wider family a thing belongs to (the <a href="https://en.wikipedia.org/wiki/Genus%E2%80%93differentia_definition">genus</a>) and what sets it apart (the differentia), makes the test easy to run: find something that has the genus but should not belong, or belongs but lacks the differentia.</span></span></span><span class="seg"><span class="s-short" role="button" tabindex="0" aria-expanded="false">But a definition is only one kind of answer: why a rock is pink, why it is hard and why it is on this hill are three more questions, and each needs its own answer.</span><span class="s-long" hidden><span class="s-te">A friend asks why you are late. "Traffic" is true. So is "I left late", and so is "the bridge is closed". Each is a real answer, and each is the right one for a different follow-up. Which one did your friend actually want?</span><span class="s-src"><a href="https://en.wikipedia.org/wiki/Four_causes">Aristotle</a> noticed that "why" can ask for what a thing is made of, what form makes it what it is, what set it moving and what it is for. Granite looks pink because potassium feldspar reflects pink light; quartz is hard because of its tight crystal lattice; a boulder on a hill may have been dropped by melting ice.</span></span></span><span class="seg"><span class="s-short" role="button" tabindex="0" aria-expanded="false">Every answer is given in terms of something the asker already accepts, and so every chain of answers stops somewhere.</span><span class="s-long" hidden><span class="s-te">Explain to a friend why the floor is wet: "it rained". Now explain it to someone who has never seen rain. The same answer that ended the conversation a moment ago now starts a much longer one. Where does an explanation stop, at the thing explained, or at the listener?</span><span class="s-src">Richard Feynman made this point in a 1983 BBC interview about magnets, and Hans Albert's <a href="https://en.wikipedia.org/wiki/M%C3%BCnchhausen_trilemma">Münchhausen trilemma</a> (1968) states it as a rule: a chain of reasons goes on forever, goes in a circle, or stops at something accepted without a reason.</span></span></span><span class="seg"><span class="s-short" role="button" tabindex="0" aria-expanded="false">Interpreting an AI model is one case of this wider question, so the discussion of interpretability now lives inside this gate.</span><span class="s-long" hidden><span class="s-te">Imagine opening up a music box to find out why it plays a particular tune. You can point to each pin on the drum and each tooth of the comb. But to know why those pins are there, you would need to know who set them, and for what song. Which part of that is the explanation?</span><span class="s-src">The case study below asks what an explanation is, using a rock and the factorial numbers. The section after it, on interpreting AI models, asks what the training data of a model can explain about the model.</span></span></span></p></div>
+  </section>
+
+  <section class="section" id="case-study">
+    <div class="section-head"><h2 class="heading-1">Case study: how do you explain a rock?</h2></div>
+    <article class="essay ve interp"><CaseStudy /></article>
+  </section>
+
+  <section class="section" id="interpreting">
+    <div class="section-head"><h2 class="heading-1">Interpreting AI models</h2></div>
+    <article class="essay ve interp"><Interpreting /></article>
+  </section>
+</Base>
+
+<style>
+  .interp-accent { color: var(--gilt-ink); font-style: italic; }
+  .lead { max-width: var(--measure-essay); color: var(--ink); font-size: clamp(19px, 1.5vw, 21px); }
+  .fold-hint { color: var(--ink-muted); max-width: var(--measure-essay); }
+  .s-te { display: block; margin: 0.5em 0 0.6em; padding-left: 0.85em; border-left: 2px solid var(--gilt-ink); font-style: italic; color: var(--ink); }
+  .s-src { display: block; margin-bottom: 0.6em; font-size: 0.9em; color: var(--ink-muted); }
+  .ve { color: var(--ink); max-width: var(--measure-essay); }
+  .interp :global(table) { width: 100%; border-collapse: collapse; margin: var(--space-5) 0; font-size: 16px; }
+  .interp :global(th), .interp :global(td) { padding: 8px 12px; border-bottom: var(--stroke-hair) solid var(--line); text-align: left; }
+  .interp :global(th) { color: var(--ink-muted); font-weight: 720; }
+  .interp :global(td:first-child) { color: var(--ink); font-weight: 700; }
+</style>

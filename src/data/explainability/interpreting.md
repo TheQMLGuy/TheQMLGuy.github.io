@@ -1,6 +1,6 @@
 ## The question
 
-A model is trained on a dataset, and then the dataset is put away. Afterwards people open the model up and ask what a part of it means. This gate asks whether that order is backwards. It is a running discussion for now, not a model with versions.
+A model is trained on a dataset, and then the dataset is put away. Afterwards people open the model up and ask what a part of it means. This section asks whether that order is backwards.
 
 ## The rock, as a model
 

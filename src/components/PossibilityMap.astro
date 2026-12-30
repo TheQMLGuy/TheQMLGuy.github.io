@@ -19,12 +19,12 @@ const at = (deg: number, r = R) => [CX + r * Math.cos((deg * Math.PI) / 180), CY
 const [nx1, ny1] = at(0, R + 8), [nx2, ny2] = at(0, R + 130);
 const wedge = (a: number, b: number) => { const [x1, y1] = at(a, RI + 10), [x2, y2] = at(b, RI + 10), [x3, y3] = at(b, R - 6), [x4, y4] = at(a, R - 6); return `M${x1} ${y1} L${x4} ${y4} A${R - 6} ${R - 6} 0 0 0 ${x3} ${y3} L${x2} ${y2} A${RI + 10} ${RI + 10} 0 0 1 ${x1} ${y1} Z`; };
 const gaps = [100, 140, 300];
-const label = `My possibility space, version ${v.version}: ` + [
-  'a map of what I have attended to; novelty stretches it',
-  has('rings') && 'an inner ring of what I can do inside an outer ring of what I have seen done',
+const label = `The possibility space, version ${v.version}: ` + [
+  'a map of what you have attended to; novelty stretches it',
+  has('rings') && 'an inner ring of what you can do inside an outer ring of what you have seen done',
   has('directive') && 'directives can land inside the map or past its edge',
   has('shrink') && 'a part crossed off by bad evidence',
-  has('reality') && 'the map sits inside reality, which I treat as endless',
+  has('reality') && 'the map sits inside reality, treated as endless',
   has('curiosity') && 'curiosity pulls at gaps in the edge',
 ].filter(Boolean).join('; ');
 ---
@@ -38,16 +38,16 @@ const label = `My possibility space, version ${v.version}: ` + [
       <a {...link('reality')}><g class="pm-reality">
         <rect x="8" y="8" width="884" height="764" rx="28" />
         <text x="34" y="46" class="pm-title">Reality</text>
-        <text x="34" y="70" class="pm-small">I treat it as endless</text>
-        <text x="866" y="748" text-anchor="end" class="pm-small">instruments let me see past my body</text>
+        <text x="34" y="70" class="pm-small">treated as endless</text>
+        <text x="866" y="748" text-anchor="end" class="pm-small">instruments see past the body</text>
       </g></a>
     )}
     <a {...link('map')}><circle cx={CX} cy={CY} r={R} class="pm-map" />
-    <text x={CX} y={CY + R + 44} text-anchor="middle" class="pm-title">My map: everything I have attended to</text></a>
+    <text x={CX} y={CY + R + 44} text-anchor="middle" class="pm-title">Your map: everything you have attended to</text></a>
     {has('rings') && (
       <a {...link('rings')}><g>
-        <text x={CX} y={CY - R + 52} text-anchor="middle" class="pm-label-l">I have seen it done</text>
-        <text x={CX} y={CY - R + 76} text-anchor="middle" class="pm-small">outer ring: possible, not yet mine</text>
+        <text x={CX} y={CY - R + 52} text-anchor="middle" class="pm-label-l">You have seen it done</text>
+        <text x={CX} y={CY - R + 76} text-anchor="middle" class="pm-small">outer ring: possible, not yet yours</text>
       </g></a>
     )}
     {has('shrink') && (
@@ -60,7 +60,7 @@ const label = `My possibility space, version ${v.version}: ` + [
     {has('rings') ? (
       <a {...link('rings')}><g>
         <circle cx={CX} cy={CY} r={RI} class="pm-inner" />
-        <text x={CX} y={CY - 4} text-anchor="middle" class="pm-title">I can do</text>
+        <text x={CX} y={CY - 4} text-anchor="middle" class="pm-title">You can do</text>
         <text x={CX} y={CY + 20} text-anchor="middle" class="pm-small">inner ring: familiar</text>
         <line x1={at(155, RI + 6)[0]} y1={at(155, RI + 6)[1]} x2={at(155, R - 34)[0]} y2={at(155, R - 34)[1]} class="pm-line" marker-end={`url(#${id}-a)`} />
         <text x={at(155, (R + RI) / 2)[0] - 4} y={at(155, (R + RI) / 2)[1] - 16} text-anchor="middle" class="pm-label">learning</text>
@@ -68,7 +68,7 @@ const label = `My possibility space, version ${v.version}: ` + [
     ) : (
       <g>
         <text x={CX} y={CY - 8} text-anchor="middle" class="pm-title">familiar</text>
-        <text x={CX} y={CY + 18} text-anchor="middle" class="pm-small">or handed to me as a directive</text>
+        <text x={CX} y={CY + 18} text-anchor="middle" class="pm-small">or handed to you as a directive</text>
       </g>
     )}
     {has('directive') && (
@@ -76,7 +76,7 @@ const label = `My possibility space, version ${v.version}: ` + [
         <circle cx={at(40, RI + 58)[0]} cy={at(40, RI + 58)[1]} r="9" class="pm-dot" />
         <text x={at(40, RI + 58)[0] + 16} y={at(40, RI + 58)[1] + 6} class="pm-label">directive</text>
         <circle cx={at(40, R + 70)[0]} cy={at(40, R + 70)[1]} r="9" class="pm-dot pm-dot-out" />
-        <text x={at(40, R + 70)[0] + 16} y={at(40, R + 70)[1] + 6} class="pm-label">directive past my edge</text>
+        <text x={at(40, R + 70)[0] + 16} y={at(40, R + 70)[1] + 6} class="pm-label">directive past your edge</text>
       </g></a>
     )}
     <g class="pm-novelty">

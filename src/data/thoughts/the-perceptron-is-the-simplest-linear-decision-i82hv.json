@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "The perceptron is the simplest linear decision maker: it takes the sign of w·x + b and changes its weights only after misclassifying a point, rotating or shifting the separating hyperplane toward it. If the data are linearly separable, the convergence theorem guarantees a solution in finitely many steps. The thread I find worth pulling is the margin this creates. How do the number of updates, the feature scale R and the separator's robustness trade off, and can that lead from mistake-driven learning to modern large-margin methods?"
+   "text": "Picture a line on a page that splits red dots from blue ones and moves only when it gets a dot wrong. The perceptron is the simplest linear decision maker: it takes the sign of w·x + b and changes its weights only after misclassifying a point, rotating or shifting the separating hyperplane toward it. If the data are linearly separable, the convergence theorem guarantees a solution in finitely many steps. The thread worth pulling is the margin this creates. How do the number of updates, the feature scale R and the separator's robustness trade off, and can that lead from mistake-driven learning to modern large-margin methods?"
   }
  ]
 }

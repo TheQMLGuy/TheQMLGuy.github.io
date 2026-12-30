@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "What happens when the transpose of one matrix is the inverse of the other?"
+   "text": "Picture two matrices, A and B, where flipping A across its diagonal gives exactly the matrix that undoes B. What happens when the transpose of one matrix is the inverse of the other?"
   }
  ]
 }

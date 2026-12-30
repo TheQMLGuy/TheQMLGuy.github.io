@@ -15,7 +15,7 @@ const VH = model.legend ? Math.max(baseVH, model.legend.y + 56 + Math.ceil(model
 const topOf = (id: string) => model.nodes.find((n) => n.id === id)?.y ?? 0;
 const maxTop = Math.max(...model.nodes.map((n) => n.y));
 const born = (id: string) => [...versions].reverse().find((v) => v.nodes.some((n) => n.id === id)) ?? model;
-const label = `My model of reality, version ${model.version}: ` +
+const label = `The model of reality, version ${model.version}: ` +
   model.nodes.map((n) => `${n.label}${n.example ? ` (${lines(n.example).join(' ')})` : ''}`).join(', ');
 ---
 <figure class="model-fig">
@@ -87,7 +87,7 @@ const label = `My model of reality, version ${model.version}: ` +
       )}
     </div>
   )}
-  {!bare && caption && <figcaption class="ui-s">My current model of reality, version {model.version}. It grows as I study more. <a href={url(`model/#${versionSlug(model)}`)}>Read the essay on it</a>, or <a href={url('model/')}>trace every version</a>.</figcaption>}
+  {!bare && caption && <figcaption class="ui-s">The current model of reality, version {model.version}. It grows each time a new case tests it. <a href={url(`model/#${versionSlug(model)}`)}>Read the essay on it</a>, or <a href={url('model/')}>trace every version</a>.</figcaption>}
 </figure>
 
 <style>

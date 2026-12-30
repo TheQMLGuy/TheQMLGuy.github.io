@@ -14,7 +14,7 @@
    "year": 2017,
    "url": "https://arxiv.org/abs/1612.00796",
    "inner": "L(θ) = L_B(θ) + Σᵢ (λ/2) · Fᵢ · (θᵢ − θ*_A,ᵢ)²\nFᵢ = how much task A depends on weight i",
-   "says": "McCloskey and Cohen, I took your problem and gave the network a way to flag what matters: weights that task A depends on heavily get a spring pulling them back to where they were. It works, but a spring is not a lock, so a strong enough pull from new training still moves them. That matches what the note describes: marking something as important lowers the chance it is lost, it does not make loss impossible. Tie a rubber band to an important bookmark: it pulls the bookmark back into place, but a hard enough tug still moves it."
+   "says": "McCloskey and Cohen, I took your problem and gave the network a way to flag what matters: weights that task A depends on heavily get a spring pulling them back to where they were. It works, but a spring is not a lock, so a strong enough pull from new training still moves them. That matches what the idea describes: marking something as important lowers the chance it is lost, it does not make loss impossible. Tie a rubber band to an important bookmark: it pulls the bookmark back into place, but a hard enough tug still moves it."
   },
   {
    "work": "Lost in the Middle: How Language Models Use Long Contexts",
@@ -22,7 +22,7 @@
    "year": 2023,
    "url": "https://arxiv.org/abs/2307.03172",
    "inner": "accuracy(key fact at start)  high\naccuracy(key fact in middle) lowest\naccuracy(key fact at end)    high",
-   "says": "Both of you talk about weights, but the note's flag most likely lives in the conversation itself. I found that language models use what sits at the start and end of a long input far better than what sits in the middle. An instruction flagged early in a long chat slides into that weak middle zone, or falls off the edge once the chat outgrows the model's window, so it fades however loudly it was flagged. A message posted early in a busy family group chat is gone from view a hundred messages later: nobody scrolls back to see it."
+   "says": "Both of you talk about weights, but the idea's flag most likely lives in the conversation itself. I found that language models use what sits at the start and end of a long input far better than what sits in the middle. An instruction flagged early in a long chat slides into that weak middle zone, or falls off the edge once the chat outgrows the model's window, so it fades however loudly it was flagged. A message posted early in a busy family group chat is gone from view a hundred messages later: nobody scrolls back to see it."
   },
   {
    "work": "MemGPT: Towards LLMs as Operating Systems",
@@ -34,5 +34,5 @@
   }
  ],
  "ideas": "There are two kinds of forgetting here: inside the weights, new training overwrites old knowledge; inside a conversation, a limited window and weak attention to the middle let early instructions fade or drop out. Both lines of work agree that importance has to be enforced by structure, such as protected weights, a separate memory store or restating key facts near the end, rather than by flagging something once.",
- "turn": "McCloskey and Cohen, the DeepMind team, Liu and the MemGPT authors turn to me. What do I make of a mind whose forgetting comes from where a thing sits, not how much it matters?"
+ "turn": "McCloskey and Cohen, the DeepMind team, Liu and the MemGPT authors turn to you. What do you make of a mind whose forgetting comes from where a thing sits, not how much it matters?"
 }

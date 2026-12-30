@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I want to compare laws to a Git changelog. A changelog keeps an immutable history, where each change is recorded along with who made it and why. What if the structure of legal laws worked the same way?"
+   "text": "Open the history of a project in Git and you see a changelog: an immutable record of every change, who made it and why. Now picture a country's laws kept the same way, each amendment a recorded change with its author and its reason beside it. What if the structure of legal laws worked like a Git changelog?"
   }
  ]
 }

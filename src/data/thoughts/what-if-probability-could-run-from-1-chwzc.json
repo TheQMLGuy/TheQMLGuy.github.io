@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "What if probability could run from −1 to 1, as sine does, instead of only from 0 to 1? I would call the extension conjugate probability. In quantum mechanics, a complex number times its x conjugate is always positive and serves as a probability. Multiplying by its y conjugate always gives a negative number, which could serve as conjugate probability. Negative values already appear in quasi-probabilities such as the Wigner function, where they signal interference. nCr with negative n might also help, since it produces series with alternating signs."
+   "text": "Picture a sine wave swinging between −1 and 1, and next to it a probability, stuck between 0 and 1. What if probability could run from −1 to 1, as sine does, instead of only from 0 to 1? Call the extension conjugate probability. In quantum mechanics, a complex number times its x conjugate is always positive and serves as a probability. Multiplying by its y conjugate always gives a negative number, which could serve as conjugate probability. Negative values already appear in quasi-probabilities such as the Wigner function, where they signal interference. nCr with negative n might also help, since it produces series with alternating signs: with n = −1, the values for r = 0, 1, 2, 3 are 1, −1, 1, −1. What would a probability of −0.5 have to mean for the idea to earn its place?"
   }
  ]
 }

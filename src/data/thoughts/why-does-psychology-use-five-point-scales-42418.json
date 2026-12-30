@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Why does psychology use five-point scales when it's hard for people to understand what those five points mean? The distance between a 3 and a 4 isn't a measurable unit, and the middle option is a safe place to avoid committing. Take trust in a stranger: you might give a 4 for holding your bag and a 1 for your house keys, so a single number is an invented average. The defence is that scales only need to show direction, toward 5 or back toward 1."
+   "text": "Picture a survey asking you to rate, from 1 to 5, how much you trust a stranger. Why does psychology use five-point scales when it's hard for people to understand what those five points mean? The distance between a 3 and a 4 isn't a measurable unit, and the middle option is a safe place to avoid committing. Take that trust in a stranger: you might give a 4 for holding your bag and a 1 for your house keys, so a single number is an invented average. The defence is that scales only need to show direction, toward 5 or back toward 1. Is direction enough to call it a measurement?"
   }
  ]
 }

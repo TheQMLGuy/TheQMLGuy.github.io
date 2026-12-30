@@ -34,5 +34,5 @@
   }
  ],
  "ideas": "Mapping an unknown scale onto a known one needs three things: shared anchors or comparable data, knowledge of what type each scale is, and a choice of map shape, whether linear, logarithmic or matched by percentiles. The scale type limits which maps make sense, and the anchors pin the chosen map down.",
- "turn": "Celsius, Fechner, Stevens, Kolen and Brennan turn to me: which unknown scale do I have in mind, and what will I use as my anchors?"
+ "turn": "Celsius, Fechner, Stevens, Kolen and Brennan turn to you: which unknown scale do you have in mind, and what will you use as your anchors?"
 }

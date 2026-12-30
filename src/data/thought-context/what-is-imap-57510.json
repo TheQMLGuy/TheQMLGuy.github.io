@@ -34,5 +34,5 @@
   }
  ],
  "ideas": "Email uses separate protocols for separate jobs: SMTP carries mail between servers, while IMAP lets apps read and organise mail kept on the server, unlike POP3, which downloads it away. IMAP is a text conversation over a usually encrypted connection in which the client asks for message lists, headers or bodies and changes flags or folders, and the server keeps the single true copy. That shared copy is why every device shows the same inbox.",
- "turn": "Postel, Myers and Rose, Crispin, and Melnikov and Leiba turn to me: now that I have seen the van, the collection box and the shared mailroom, which part of the plumbing do I want to open up first?"
+ "turn": "Postel, Myers and Rose, Crispin, and Melnikov and Leiba turn to you: now that you have seen the van, the collection box and the shared mailroom, which part of the plumbing do you want to open up first?"
 }

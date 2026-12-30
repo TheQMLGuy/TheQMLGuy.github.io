@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Say I build an app for both Android and desktop, and the two share a lot of their interface: whatever is in the desktop version is also on mobile, much like Notion, for example. The catch is that they are written differently, one in Kotlin and one in Electron. Is it possible to have something that automatically takes the changes I make in Kotlin and applies them to the Electron version? I don't mean AI. I mean a definite, deterministic system that carries each change across reliably."
+   "text": "Say an app is built for both Android and desktop, and the two share a lot of their interface: whatever is in the desktop version is also on mobile, much like Notion, for example. The catch is that they are written differently, one in Kotlin and one in Electron. Could something automatically take the changes made in Kotlin and apply them to the Electron version? Not AI, but a definite, deterministic system that carries each change across reliably: rename a button on one side, and the same button is renamed on the other, every time, with no guessing. Is that possible?"
   }
  ]
 }

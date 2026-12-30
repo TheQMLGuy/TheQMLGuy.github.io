@@ -30,9 +30,9 @@
    "year": 2024,
    "url": "https://arxiv.org/abs/2401.04088",
    "inner": "y = Σ_{i ∈ Top2(x·W_g)} softmax(Top2(x·W_g))ᵢ · SwiGLUᵢ(x)\n8 experts per layer, 2 active per token",
-   "says": "Fedus and colleagues, I send each token to 2 of my 8 experts at every layer. When we looked at what the experts learned, they did not line up with subjects like maths or biology; routing followed more surface patterns such as syntax and token types. So the note's picture of a specialised sub-network per task is only partly right: the specialisation is real but it is about text patterns, chosen token by token. It is like supermarket billing counters that end up split by basket size, not by what you are buying."
+   "says": "Fedus and colleagues, I send each token to 2 of my 8 experts at every layer. When we looked at what the experts learned, they did not line up with subjects like maths or biology; routing followed more surface patterns such as syntax and token types. So the idea's picture of a specialised sub-network per task is only partly right: the specialisation is real but it is about text patterns, chosen token by token. It is like supermarket billing counters that end up split by basket size, not by what you are buying."
   }
  ],
  "ideas": "The gate is a small learned scoring function: it reads each token's current representation, scores all the experts, and sends the token to the top one or two. It decides per token and per layer, not per task, and balancing losses stop it from overloading favourites. Specialisation emerges from training and tends to follow patterns in the text rather than human subject areas.",
- "turn": "Jacobs, Shazeer, Fedus and the Mixtral team ask me: if experts specialise in patterns rather than tasks, what is a gate really choosing?"
+ "turn": "Jacobs, Shazeer, Fedus and the Mixtral team ask you: if experts specialise in patterns rather than tasks, what is a gate really choosing?"
 }

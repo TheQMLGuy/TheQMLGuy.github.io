@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I want a recreatability test for AI. The explainer can reuse only 20% of the actual source, like taking \"fox\" from \"the fox sat on the wall\", and must explain the rest so that another AI can regenerate the original word by word or pixel for pixel, nothing more and nothing less. It measures whether one model can describe something so exactly that any other model can rebuild it. The two might even evolve their own lossless language, with a third AI translating it back into human terms."
+   "text": "Picture describing something so exactly that a listener rebuilds it without a single error. That is a recreatability test for AI. The explainer can reuse only 20% of the actual source, like taking \"fox\" from \"the fox sat on the wall\", and must explain the rest so that another AI can regenerate the original word by word or pixel for pixel, nothing more and nothing less. It measures whether one model can describe something so exactly that any other model can rebuild it. The two might even evolve their own lossless language, with a third AI translating it back into human terms. Would that still count as explaining?"
   }
  ]
 }

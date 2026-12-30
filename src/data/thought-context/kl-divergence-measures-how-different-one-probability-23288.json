@@ -6,7 +6,7 @@
    "year": 1948,
    "url": "https://en.wikipedia.org/wiki/A_Mathematical_Theory_of_Communication",
    "inner": "H(p) = −Σ p(x)·log₂ p(x)\nH(0.9, 0.1) ≈ 0.469 bits",
-   "says": "I measured information as the average number of bits the best possible code needs. For a city that is sunny 90% of the time, that best code needs only about 0.47 bits per day. Any code built for the wrong odds costs more, and that extra cost is what the note is describing. Text the weather with a one-letter code for sunny, because you send it most often, and a longer code for rain."
+   "says": "I measured information as the average number of bits the best possible code needs. For a city that is sunny 90% of the time, that best code needs only about 0.47 bits per day. Any code built for the wrong odds costs more, and that extra cost is what the idea is describing. Text the weather with a one-letter code for sunny, because you send it most often, and a longer code for rain."
   },
   {
    "work": "On Information and Sufficiency",
@@ -14,7 +14,7 @@
    "year": 1951,
    "url": "https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence",
    "inner": "D(p‖q) = Σ p(x)·log₂(p(x)/q(x))\n       = 0.9·log₂(1.8) + 0.1·log₂(0.2) ≈ 0.531 bits\nD(q‖p) ≈ 0.737 bits  ≠  D(p‖q)",
-   "says": "Shannon counted bits for the right code; we measure the gap. For the note's city, coding with 50/50 when the truth is 90/10 wastes about 0.53 bits per day, so the note's reading holds. So does its point about asymmetry: swap the roles and the answer becomes about 0.74 bits. Pack for a trip with the wrong forecast: the raincoat and umbrella carried through a sunny holiday are the wasted weight."
+   "says": "Shannon counted bits for the right code; we measure the gap. For the idea's city, coding with 50/50 when the truth is 90/10 wastes about 0.53 bits per day, so the idea's reading holds. So does its point about asymmetry: swap the roles and the answer becomes about 0.74 bits. Pack for a trip with the wrong forecast: the raincoat and umbrella carried through a sunny holiday are the wasted weight."
   },
   {
    "work": "Divergence measures based on the Shannon entropy",
@@ -30,9 +30,9 @@
    "year": 2005,
    "url": "https://www.microsoft.com/en-us/research/publication/divergence-measures-and-message-passing/",
    "inner": "min over q of D(p‖q)  →  q spreads over everything p covers\nmin over q of D(q‖p)  →  q settles on one main peak of p",
-   "says": "Lin removes the asymmetry; I show what it does when you keep it. Minimising the divergence one way forces a model to cover every region the truth uses; the other way lets it settle on one main peak and ignore the rest. That is the practical meaning of the note's point that the choice of reference changes what is optimised. Plan a party menu: one way you cook a little of everything so every guest finds something, the other you cook the one dish most people like and ignore the rest."
+   "says": "Lin removes the asymmetry; I show what it does when you keep it. Minimising the divergence one way forces a model to cover every region the truth uses; the other way lets it settle on one main peak and ignore the rest. That is the practical meaning of the idea's point that the choice of reference changes what is optimised. Plan a party menu: one way you cook a little of everything so every guest finds something, the other you cook the one dish most people like and ignore the rest."
   }
  ],
- "ideas": "KL divergence comes from information theory as the extra coding cost of using a wrong model, and the note's 90/10 versus 50/50 example works out to about half a bit per prediction. Its asymmetry matters: one direction punishes missing what the truth does, the other punishes predicting what the truth never does. Because it averages over the true distribution, rare but costly outcomes count for little, which is why a low KL can still hide differences that matter for a task.",
- "turn": "Shannon, Kullback and Leibler, Lin and Minka turn to me. When I pick a reference distribution, which kind of mistake do I most want my model to avoid?"
+ "ideas": "KL divergence comes from information theory as the extra coding cost of using a wrong model, and the idea's 90/10 versus 50/50 example works out to about half a bit per prediction. Its asymmetry matters: one direction punishes missing what the truth does, the other punishes predicting what the truth never does. Because it averages over the true distribution, rare but costly outcomes count for little, which is why a low KL can still hide differences that matter for a task.",
+ "turn": "Shannon, Kullback and Leibler, Lin and Minka turn to you. When you pick a reference distribution, which kind of mistake do you most want the model to avoid?"
 }

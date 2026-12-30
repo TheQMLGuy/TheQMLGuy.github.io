@@ -1,4 +1,4 @@
-In version 0.4 of my model, the rock falls because of gravity, and entropy only enters when it lands and its energy spreads out as heat. That is the standard view. But some physicists argue that gravity and entropy are much more closely tied than that, and one of them claims gravity is an effect of entropy. This thought sets out what is known, what is argued and what is disputed, in plain words.
+In version 0.4 of the model of reality, the rock falls because of gravity, and entropy only enters when it lands and its energy spreads out as heat. That is the standard view. But some physicists argue that gravity and entropy are much more closely tied than that, and one of them claims gravity is an effect of entropy. This thought sets out what is known, what is argued and what is disputed, in plain words.
 
 ## What the previous work says
 
@@ -26,7 +26,7 @@ In 1995 Ted Jacobson took the next step. He showed that if you assume the black-
 
 In 2010 Erik Verlinde went furthest. He argued that gravity is not a fundamental force at all but an entropic force, like the pull of a stretched rubber band. The band pulls back not because of a force between molecules but because its long chains have far more ways to be crumpled than stretched. Verlinde proposed that information about matter is stored on surfaces in space, and that when a mass moves, the amount of information changes. The drift towards more entropy then shows up as an attraction, and with a few assumptions he recovered Newton's law of gravity.
 
-If Verlinde were right, my rock would fall for the same kind of reason the tea cools: because falling is the more probable direction. Gravity and entropy would be one story, not two.
+If Verlinde were right, the rock would fall for the same kind of reason the tea cools: because falling is the more probable direction. Gravity and entropy would be one story, not two.
 
 ### Why most physicists are not convinced
 
@@ -40,7 +40,7 @@ Verlinde's idea is disputed and is not the mainstream view.
 
 Three things sit at different levels of certainty. Clumping under gravity raising entropy: well established. Black hole entropy and Jacobson's derivation: well established; what it means is still debated. Gravity as an entropic force: an interesting proposal, actively criticised.
 
-### What it means for my model
+### What it means for the model
 
 Version 0.4 says the rock's motivation is the drift toward the most probable state of the rock and its surroundings, that the fall itself is gravity, and that entropy grows when it lands and cools. That is the standard view, and it is what the model draws. Whether the fall is also, underneath, the same drift, as Verlinde claims, is the open question this thought leaves.
 

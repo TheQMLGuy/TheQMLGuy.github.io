@@ -14,7 +14,7 @@
    "year": 2003,
    "url": "https://owasp.org/www-project-top-ten/",
    "inner": "sql = \"SELECT * FROM users WHERE name='\" + user_input + \"'\"   # injection\nfix: db.execute(\"... WHERE name = ?\", [user_input])",
-   "says": "Saltzer and Schroeder give principles; I list the mistakes people actually make. Broken access control, injection and misconfiguration top my regularly updated list. I am the practical checklist for the note's gap, because most code that works but breaks under attack fails in one of my ten ways. Think of a list of the ten most common ways houses get burgled, so you check those doors and windows first."
+   "says": "Saltzer and Schroeder give principles; I list the mistakes people actually make. Broken access control, injection and misconfiguration top my regularly updated list. I am the practical checklist for the idea's gap, because most code that works but breaks under attack fails in one of my ten ways. Think of a list of the ten most common ways houses get burgled, so you check those doors and windows first."
   },
   {
    "work": "NIST SP 800-207, Zero Trust Architecture",
@@ -30,9 +30,9 @@
    "year": 2020,
    "url": "https://sre.google/books/",
    "inner": "assume failure and breach\nlimit blast radius;  log everything;  rehearse recovery",
-   "says": "Zero trust assumes the attacker may already be in, and I add that something will always break. I treat security and reliability as one discipline at scale: design for failure, limit the blast radius, keep systems understandable, plan recovery and log everything. That is the note's exact gap between working and resilient. It is like a house wired with a separate fuse for each room, so one fault cuts power to one room and not the whole house."
+   "says": "Zero trust assumes the attacker may already be in, and I add that something will always break. I treat security and reliability as one discipline at scale: design for failure, limit the blast radius, keep systems understandable, plan recovery and log everything. That is the idea's exact gap between working and resilient. It is like a house wired with a separate fuse for each room, so one fault cuts power to one room and not the whole house."
   }
  ],
  "ideas": "Previous work gives a layered answer: lasting design principles (least privilege, fail-safe defaults, simplicity), a list of the common real-world mistakes (OWASP), an architecture that assumes breach and checks every request (zero trust), and the view that security at scale means planning for failure and recovery. Moving from it works to it is resilient mostly means adding identity and access control, defence in depth, monitoring and incident response, and doing them consistently.",
- "turn": "Saltzer, Schroeder, OWASP, NIST and Google's engineers look to me: in one of my own projects, which of these would break first if a stranger tried?"
+ "turn": "Saltzer, Schroeder, OWASP, NIST and Google's engineers look to you: in a project of your own, which of these would break first if a stranger tried?"
 }

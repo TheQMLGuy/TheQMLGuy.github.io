@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "What is IMAP? I want to understand what it is and how it works as the invisible plumbing behind email."
+   "text": "Picture reading an email on your phone and finding it already marked read on your laptop. What is IMAP, and how does it work as the invisible plumbing behind email?"
   }
  ]
 }

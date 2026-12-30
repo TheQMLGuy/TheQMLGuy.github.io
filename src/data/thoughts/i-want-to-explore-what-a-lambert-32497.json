@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I want to explore what a Lambert series is and how it relates to modular forms."
+   "text": "Say you list, for every number, the sum of its divisors: 6 gives 1 + 2 + 3 + 6 = 12. Now pack all those sums into a single series, one term per number. A Lambert series is a series built that way, and modular forms are functions with a deep symmetry. What is a Lambert series, and how does it relate to modular forms?"
   }
  ]
 }

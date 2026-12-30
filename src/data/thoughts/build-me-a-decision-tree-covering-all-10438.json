@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Build me a decision tree covering all 16 possible states of four yes-or-no variables. A smart home is a good test case: is it dark, is someone home, is the alarm armed, is it a weekday? Walking every branch should expose the conflicts before anything gets deployed, such as a dark weekday with someone home and the alarm armed, where the system must decide between a panic alert and recognizing the homeowner. I also want to spot which states can't happen in the real world and what hidden constraints that reveals."
+   "text": "Picture a smart home that asks four yes-or-no questions: is it dark, is someone home, is the alarm armed, is it a weekday? Four switches give 2 × 2 × 2 × 2 = 16 possible states, and a decision tree can cover all of them, one branch each. Walking every branch exposes the conflicts before anything gets deployed. Take a dark weekday with someone home and the alarm armed: the system must decide between a panic alert and recognizing the homeowner. The same walk spots which states can't happen in the real world, and each one reveals a hidden constraint. Which of the 16 can never happen, and what are they saying about the house?"
   }
  ]
 }

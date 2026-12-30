@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Can we train the shape itself? I want a neural network to choose its own shape and activation functions for a problem, then run backpropagation on the form it created. It could add connections, prune redundant paths, or grow deeper and wider as the problem demands. Universal logic gates like the Webb gate could let parts of it perform exact logic. I also need to check that this beats a large fixed network, which may already switch off unused pathways without the overhead of rewiring itself."
+   "text": "Picture a neural network that is not handed its shape but chooses it: its own layers and activation functions for a problem, and then backpropagation runs on the form it created. Can the shape itself be trained? It could add connections, prune redundant paths, or grow deeper and wider as the problem demands. Universal logic gates like the Webb gate could let parts of it perform exact logic. One check stays open: does this beat a large fixed network, which may already switch off unused pathways without the overhead of rewiring itself?"
   }
  ]
 }

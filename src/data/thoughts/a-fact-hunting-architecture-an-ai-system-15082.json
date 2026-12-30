@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "A fact-hunting architecture: an AI system built specifically to find, verify and store facts."
+   "text": "Imagine a student who copies one wrong answer into a notebook: every later exercise built on it goes wrong too. An AI that answers from stored facts runs the same risk. Hence a fact-hunting architecture: an AI system built specifically to find, verify and store facts, in that order, so nothing is stored before it is checked. What should a fact have to pass before it earns its place?"
   }
  ]
 }

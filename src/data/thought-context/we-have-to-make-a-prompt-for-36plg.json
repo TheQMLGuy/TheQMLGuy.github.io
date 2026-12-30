@@ -22,7 +22,7 @@
    "year": 2023,
    "url": "https://arxiv.org/abs/2307.03172",
    "inner": "accuracy(position of the key fact):\nhigh at the start, low in the middle, high at the end   (U-shape)",
-   "says": "Zhou shows rewriting helps, and I show why the wall of text fails. Models use information at the start and end of a long input far better than information in the middle. The note's fear is measured, and it gives the rewriter a rule: put the key points where models attend best, at the top and at the end. Take a long announcement at a railway station: you catch the start and the end and miss the platform number in the middle."
+   "says": "Zhou shows rewriting helps, and I show why the wall of text fails. Models use information at the start and end of a long input far better than information in the middle. The idea's fear is measured, and it gives the rewriter a rule: put the key points where models attend best, at the top and at the end. Take a long announcement at a railway station: you catch the start and the end and miss the platform number in the middle."
   },
   {
    "work": "LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models",
@@ -34,5 +34,5 @@
   }
  ],
  "ideas": "The wall-of-text problem is documented: models attend best to the start and end of long inputs and can miss points buried in the middle. Prior work supplies three tools for the fix: human writing methods that state the main point first and group support under it, automatic prompt rewriting by language models, and compression that keeps only high-information content. A prompt that restructures prompts would combine them: extract the key points, order them by priority, and place them where models attend.",
- "turn": "Minto, Zhou, Liu and LLMLingua turn to me: what should my prompt do first, find the key points, rank them, or move them?"
+ "turn": "Minto, Zhou, Liu and LLMLingua turn to you: what should such a prompt do first, find the key points, rank them, or move them?"
 }

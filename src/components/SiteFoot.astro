@@ -1,5 +1,5 @@
 ---
-// The footer: who I am in a few lines, where each lens stands today, the other doors, and where to find me.
+// The footer: what the site is in two lines, where each lens stands today, the other doors, and the author's name and links, kept small.
 import { actions } from './actions';
 import { url } from '../lib/url';
 import { latest } from '../lib/model';
@@ -12,25 +12,25 @@ const lenses = [
   { name: 'The Possibility Space', v: platest.version, href: url('/possibility/') + '#' + pslug(platest) },
   { name: 'The Projection Hypothesis', v: jlatest.version, href: url('/projection/') + '#' + jslug(jlatest) },
   { name: 'The Ambiguity Gate', v: alatest.version, href: url('/ambiguity/') + '#' + aslug(alatest) },
+  { name: 'The Explainability Gate', v: 'case study', href: url('/explainability/') },
 ];
 const doors = actions.filter((a) => !a.main);
 ---
 <footer class="site-foot foot">
   <div class="page foot-grid">
-    <section class="foot-me" aria-label="About me">
+    <section class="foot-me" aria-label="About this site">
       <div class="foot-sign">
         <img class="foot-seal" src={url('codex/favicon.svg')} alt="" width="48" height="48" />
-        <span class="foot-sig">Divyansh Tripathi</span>
       </div>
-      <p class="foot-line">I study computer science and AI. I look at everything through four lenses: what is real, what is possible, what is being projected, and what is ambiguous.</p>
-      <p class="foot-line">This site is my notebook in pencil. Each idea is dated, and it gets rubbed out and rewritten when the evidence changes.</p>
+      <p class="foot-line">Five questions run through this site: what is real, what is possible, what is being projected, what is ambiguous, and what it means to explain something.</p>
+      <p class="foot-line">Each answer is a dated version. When the evidence changes, a new version is written on top of the old one, and the old one stays.</p>
     </section>
 
     <nav class="foot-col" aria-label="Where each lens stands">
       <h2 class="foot-h">Where each lens stands</h2>
       <ul class="foot-list foot-lenses">
         {lenses.map((l) => (
-          <li><a href={l.href}><span>{l.name}</span><span class="foot-v">v{l.v}</span></a></li>
+          <li><a href={l.href}><span>{l.name}</span><span class="foot-v">{/^[0-9]/.test(String(l.v)) ? 'v' + l.v : l.v}</span></a></li>
         ))}
       </ul>
     </nav>
@@ -44,8 +44,8 @@ const doors = actions.filter((a) => !a.main);
       </ul>
     </nav>
 
-    <nav class="foot-col" aria-label="Find me">
-      <h2 class="foot-h">Find me</h2>
+    <nav class="foot-col" aria-label="Divyansh Tripathi">
+      <h2 class="foot-h">Divyansh Tripathi</h2>
       <ul class="foot-list">
         <li><a href="https://www.linkedin.com/in/divyansh-tripathi-a86375274">LinkedIn</a></li>
         <li><a href="https://github.com/TheQMLGuy">GitHub</a></li>
@@ -53,7 +53,7 @@ const doors = actions.filter((a) => !a.main);
       </ul>
     </nav>
 
-    <p class="foot-small">The debates are written by AI and directed by me.</p>
+    <p class="foot-small">The debates are written by AI under human direction.</p>
   </div>
 </footer>
 

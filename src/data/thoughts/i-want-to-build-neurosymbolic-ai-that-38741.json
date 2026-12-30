@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I want to build neurosymbolic AI that mixes deep learning's pattern intuition with hard logic and rules, to tackle hallucination and weak reasoning. In medical diagnosis, a neural net would spot the visual patterns in an X-ray, then pass what it identified to a logic engine that checks it against textbook knowledge and biological constraints. The rules could even be differentiable, so gradient descent can improve them. The risk is that rigid symbols recreate brittle expert systems and choke the intuition that makes neural networks powerful."
+   "text": "Picture a doctor reading an X-ray. The eye spots a pattern in a flash, then the mind checks it against the textbook: can this shadow really be that, given how the body works? Neurosymbolic AI puts both steps in one machine, mixing deep learning's pattern intuition with hard logic and rules, to tackle hallucination and weak reasoning. In medical diagnosis, a neural net would spot the visual patterns in an X-ray, then pass what it identified to a logic engine that checks it against textbook knowledge and biological constraints. The rules could even be differentiable, so gradient descent can improve them. The risk is that rigid symbols recreate brittle expert systems and choke the intuition that makes neural networks powerful. Where should the guessing stop and the rules begin?"
   }
  ]
 }

@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I want to use AI to find tactical rules that give us an advantage. In chess, having your pawn in the centre is an advantage. We may not know exactly when it will pay off, but it does. Those are the rules I want to fetch, by combining reinforcement learning with an AI that hypothesises fast and a lot. It could also study failures and near-wins, say in Clash Royale matches. The catch is that once a rule becomes common knowledge, its edge fades."
+   "text": "Think of a rule every chess player learns early: having your pawn in the centre is an advantage. Nobody can say exactly when it will pay off, but it does. Tactical rules like that, ones that give an advantage, could be found by AI, combining reinforcement learning with an AI that hypothesises fast and a lot. It could also study failures and near-wins, say in Clash Royale matches. The catch is that once a rule becomes common knowledge, its edge fades. How do you keep finding rules faster than everyone else learns them?"
   }
  ]
 }

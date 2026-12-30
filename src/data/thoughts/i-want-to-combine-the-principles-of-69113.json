@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I want to combine the principles of building architecture with those of AI architecture to decide the shape of AI systems. Buildings have load-bearing walls, circulation paths, a core and a skin. Models have layers, attention and tensors flowing through them. Could ideas like modularity and stability carry over? Adaptive reuse, turning an old factory into lofts, resembles fine-tuning a model for a new purpose on the same foundation. The analogy may break, though, because buildings obey gravity and stay fixed, while a model's weights keep shifting during training."
+   "text": "Walk through any building and notice its parts: load-bearing walls, circulation paths, a core and a skin. A model has parts too: layers, attention, and tensors flowing through them. What if the principles of building architecture helped decide the shape of AI systems? Ideas like modularity and stability might carry over. Adaptive reuse, turning an old factory into lofts, resembles fine-tuning a model for a new purpose on the same foundation. The analogy may break, though, because buildings obey gravity and stay fixed, while a model's weights keep shifting during training. What, in a model, plays the part of gravity, if anything does?"
   }
  ]
 }

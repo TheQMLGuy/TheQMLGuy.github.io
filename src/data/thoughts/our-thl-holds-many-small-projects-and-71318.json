@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Our THL holds many small projects, and I want proper standards for building them. These would cover basics like font type and size, where to place hyperlinks to the project structure, file structure, code writing format and more. I want to map each one to existing global standards and software engineering practice, adapted for this new AI era. The aim is to make working with AI, understanding it and developing it very efficient. Eventually we will have our own AI-first standards comparable to world standards, which we can debate and iterate."
+   "text": "Picture a lab that holds many small projects, each started by different hands on different days. Proper standards for building them would cover basics like font type and size, where to place hyperlinks to the project structure, file structure, code writing format and more. Each rule can be mapped to existing global standards and software engineering practice, adapted for this new AI era. The aim is to make working with AI, understanding it and developing it very efficient. In time, such a lab would hold its own AI-first standards comparable to world standards, open to debate and iteration. Which rule would you write first?"
   }
  ]
 }

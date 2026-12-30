@@ -6,7 +6,7 @@
    "year": 1956,
    "url": "https://en.wikipedia.org/wiki/Satisficing",
    "inner": "maximise: search every option, pick the one with the highest U\nsatisfice: search until U(option) ≥ aspiration level, then stop\nsearch has a cost  ⇒  satisficing can be the rational choice",
-   "says": "I argued that people have limited time and attention, so they satisfice: they take the first option that is good enough instead of searching for the best. Endless options are a problem mainly for someone trying to maximise. Showing three choices makes satisficing easy, which is why the note's idea can get someone moving. It is like choosing a restaurant on a road trip: you stop at the first decent one instead of driving the whole highway to find the best."
+   "says": "I argued that people have limited time and attention, so they satisfice: they take the first option that is good enough instead of searching for the best. Endless options are a problem mainly for someone trying to maximise. Showing three choices makes satisficing easy, which is why the idea's idea can get someone moving. It is like choosing a restaurant on a road trip: you stop at the first decent one instead of driving the whole highway to find the best."
   },
   {
    "work": "Adding Asymmetrically Dominated Alternatives (decoy effect)",
@@ -14,7 +14,7 @@
    "year": 1982,
    "url": "https://en.wikipedia.org/wiki/Decoy_effect",
    "inner": "menu {A, B}:  share(A) = s\nadd decoy A′ (worse than A, not clearly worse than B)\nnew share(A) > s",
-   "says": "Simon makes small menus sound neutral; we showed they are not. Adding a clearly worse option shifts choices toward the option it most resembles, so whoever selects the three can steer what gets picked. The note's system therefore needs to be trustworthy in how it chooses its three. Picture a café selling a small cup, a large cup and a medium priced almost like the large, so everyone suddenly finds the large a bargain."
+   "says": "Simon makes small menus sound neutral; we showed they are not. Adding a clearly worse option shifts choices toward the option it most resembles, so whoever selects the three can steer what gets picked. The idea's system therefore needs to be trustworthy in how it chooses its three. Picture a café selling a small cup, a large cup and a medium priced almost like the large, so everyone suddenly finds the large a bargain."
   },
   {
    "work": "When Choice is Demotivating (the jam study)",
@@ -34,5 +34,5 @@
   }
  ],
  "ideas": "Bounded-rationality research explains why settling for good enough is sensible, and the jam study made choice overload famous. Later meta-analysis shows the effect is real but conditional, strongest when preferences are unclear and options are hard to compare. A three-choice system helps in those conditions, but research on decoys warns that the selection of the three shapes the outcome.",
- "turn": "Simon, Huber's team, Iyengar and Lepper, and Scheibehenne's team leave it with me: who or what would I trust to pick my three?"
+ "turn": "Simon, Huber's team, Iyengar and Lepper, and Scheibehenne's team leave it with you: who or what would you trust to pick your three?"
 }

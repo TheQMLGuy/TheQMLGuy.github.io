@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Is there a parallel between how neural networks train and how our bodies process and digest food? I want to compare the two."
+   "text": "Picture a meal on its way through the body: chewed, broken down, sorted, absorbed. Now picture a neural network in training, taking in data and slowly changing itself. Is there a parallel between how neural networks train and how bodies process and digest food, or only a pretty resemblance? Comparing the two step by step is the way to find out. Which step would you line up first?"
   }
  ]
 }

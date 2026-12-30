@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I am exploring the family of the Collatz conjecture. My question goes beyond the single problem: what does the Collatz conjecture say about the nature of numbers?"
+   "text": "Take any whole number: halve it if it is even, triple it and add one if it is odd, and repeat. The Collatz conjecture says you always reach 1. The question here goes beyond that single problem to the whole family of such rules: what does the Collatz conjecture say about the nature of numbers?"
   }
  ]
 }

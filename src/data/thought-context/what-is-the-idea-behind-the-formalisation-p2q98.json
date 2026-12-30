@@ -34,5 +34,5 @@
   }
  ],
  "ideas": "Formalisation means rewriting ideas in a precise language with explicit rules, so reasoning can be checked step by step and nothing rests on unstated intuition. From Leibniz to Frege and Hilbert the aims were to settle disputes by calculation, expose hidden assumptions, and study a whole theory as an object. Gödel showed the limit: a formal system gains certainty about what it proves but cannot capture every truth. The same idea now drives programming languages and computer proof checkers.",
- "turn": "Leibniz, Frege, Hilbert and Gödel turn to me: what do I want formalisation to give me, certainty, explicitness, or an object to study?"
+ "turn": "Leibniz, Frege, Hilbert and Gödel turn to you: what should formalisation give you, certainty, explicitness, or an object to study?"
 }

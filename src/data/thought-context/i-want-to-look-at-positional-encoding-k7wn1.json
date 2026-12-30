@@ -6,7 +6,7 @@
    "year": 2016,
    "url": "https://arxiv.org/abs/1602.07576",
    "inner": "f(g·x) = ρ(g)·f(x)   for every g in the symmetry group G\nequivariant: transform the input ⇒ output transforms predictably",
-   "says": "I made group theory a design tool: decide which transformations should not change the answer, and build layers that respond to them in a predictable way. That gives the note the language it wants: for any positional encoding, ask which group acts on positions and which representation of it the encoding is. Picture a photo app that should recognise a face whether the phone is held upright or sideways: decide which turns must not change the answer, then build for them."
+   "says": "I made group theory a design tool: decide which transformations should not change the answer, and build layers that respond to them in a predictable way. That gives the idea the language it wants: for any positional encoding, ask which group acts on positions and which representation of it the encoding is. Picture a photo app that should recognise a face whether the phone is held upright or sideways: decide which turns must not change the answer, then build for them."
   },
   {
    "work": "Attention Is All You Need",
@@ -22,7 +22,7 @@
    "year": 2021,
    "url": "https://arxiv.org/abs/2104.13478",
    "inner": "attention without positions:  f(P·X) = P·f(X)   for every permutation P  (group Sₙ)\nadd positions:  Sₙ  →  shifts ℤ   (symmetry deliberately broken)",
-   "says": "Vaswani, step back one level. Without positions your transformer treats its input as an unordered set, symmetric under every reordering. Positional encoding exists to break that big symmetry down to the smaller group of shifts, so the note's question about translation invariance is really about which symmetry is kept after the breaking. Compare a bag of shopping with a shopping list: without positions the items are a bag with no order, and adding positions turns it into a list where only sliding along keeps the meaning."
+   "says": "Vaswani, step back one level. Without positions your transformer treats its input as an unordered set, symmetric under every reordering. Positional encoding exists to break that big symmetry down to the smaller group of shifts, so the idea's question about translation invariance is really about which symmetry is kept after the breaking. Compare a bag of shopping with a shopping list: without positions the items are a bag with no order, and adding positions turns it into a list where only sliding along keeps the meaning."
   },
   {
    "work": "RoFormer: Enhanced Transformer with Rotary Position Embedding (RoPE)",
@@ -30,9 +30,9 @@
    "year": 2021,
    "url": "https://arxiv.org/abs/2104.09864",
    "inner": "q_m = R(mθ)·q,   k_n = R(nθ)·k\n⟨R(mθ)q, R(nθ)k⟩ = ⟨q, R((n − m)θ)k⟩   → depends only on n − m",
-   "says": "Bronstein and colleagues ask which symmetry survives; I chose to keep shifts exactly. I apply Vaswani's rotations to queries and keys instead of adding them to the input, and because rotations combine by subtracting angles, the attention score depends only on how far apart two tokens are. That is translation invariance restored at the level of attention scores, and it answers the note's conversion question: same group, same representation, used in a different place. Imagine two runners on a circular track: what matters is how far apart they are, not where on the track they stand."
+   "says": "Bronstein and colleagues ask which symmetry survives; I chose to keep shifts exactly. I apply Vaswani's rotations to queries and keys instead of adding them to the input, and because rotations combine by subtracting angles, the attention score depends only on how far apart two tokens are. That is translation invariance restored at the level of attention scores, and it answers the idea's conversion question: same group, same representation, used in a different place. Imagine two runners on a circular track: what matters is how far apart they are, not where on the track they stand."
   }
  ],
  "ideas": "The algebraic structure is well understood: positions form the group of shifts (whole numbers under addition), and sinusoidal encodings are a sum of its simplest real representations, 2D rotations at several frequencies, essentially a Fourier basis. Adding them to the input breaks the full reordering symmetry down to shifts but makes positions absolute; rotary encoding uses the same representation inside attention so that scores depend only on relative distance. Converting between schemes amounts to choosing where and how that representation of the shift group is applied.",
- "turn": "Cohen and Welling, Vaswani, Bronstein's group and Su look to me: if positions are a group acting by rotations, what other group would I try?"
+ "turn": "Cohen and Welling, Vaswani, Bronstein's group and Su turn to you: if positions are a group acting by rotations, what other group would you try?"
 }

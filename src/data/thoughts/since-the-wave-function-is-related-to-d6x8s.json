@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Since the wave function is related to probability, is it related to random variables? The wave function itself is not a probability distribution. It is a probability amplitude, and its squared magnitude |ψ(x)|² gives the probability density, so it behaves like a square root of one. In quantum probability, the closer match to a random variable is an observable, represented by a self-adjoint operator. The wave function describes the state, and through the Born rule it assigns probabilities to each possible measurement outcome of that observable."
+   "text": "Since the wave function is related to probability, is it related to random variables? Say a wave function has the value 0.6 at some point: the probability density there is not 0.6 but 0.6² = 0.36. The wave function itself is not a probability distribution. It is a probability amplitude, and its squared magnitude |ψ(x)|² gives the probability density, so it behaves like a square root of one. In quantum probability, the closer match to a random variable is an observable, represented by a self-adjoint operator. The wave function describes the state, and through the Born rule it assigns probabilities to each possible measurement outcome of that observable. So the state supplies the odds and the observable supplies the question. What, then, is a probability?"
   }
  ]
 }

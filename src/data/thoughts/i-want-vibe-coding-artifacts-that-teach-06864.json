@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I want vibe-coding artifacts that teach. While the AI does the vibe coding and generates the artifact, every version should come with a detailed change log that explains all the changes and additions, with code snapshots showing them. The code would use small function workers, which helps teach engineering. The point is that even if we are vibe coding, we can still gain a deeper understanding of the software engineering world by following how each version was built."
+   "text": "Picture an AI building an artifact for you, version after version, while you only describe what you want. That is vibe coding, and it usually teaches little. Now add one thing: every version comes with a detailed change log that explains all the changes and additions, with code snapshots showing them. The code uses small function workers, which helps teach engineering. Then even vibe coding becomes a way to gain a deeper understanding of the software engineering world, by following how each version was built. When should a learner stop reading the log and start writing?"
   }
  ]
 }

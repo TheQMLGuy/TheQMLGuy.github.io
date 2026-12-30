@@ -34,5 +34,5 @@
   }
  ],
  "ideas": "Lambert series turn sums over divisors into power series, and modular forms, functions with strong symmetry under a group of transformations, often have exactly such expansions. The central link is that Eisenstein series, the simplest modular forms, are a constant plus a Lambert series, and theta-function identities like Jacobi's four-square theorem come out the same way. A standard proof method follows: show two expressions are modular forms of the same type, then compare a few coefficients.",
- "turn": "Lambert, Jacobi, Eisenstein and Ramanujan turn to me. Which do I want to see first, the divisor sums becoming a series, or the symmetry that forces them?"
+ "turn": "Lambert, Jacobi, Eisenstein and Ramanujan turn to you: which would you see first, the divisor sums becoming a series, or the symmetry that forces them?"
 }

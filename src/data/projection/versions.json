@@ -1,29 +1,104 @@
 {
-  "about": "The projection hypothesis, version by version. Each version adds one part, and every older version stays.",
-  "versions": [
+ "about": "The projection hypothesis, version by version. Each version adds one part, and every older version stays.",
+ "versions": [
+  {
+   "version": "0.3",
+   "analogy": "A photo of a photo of a painting: each copy is faithful to the one before it, and none of them is the painting. Perhaps everything we meet comes in layers like that, a shadow of a shadow, and no layer is the reality itself.",
+   "date": "2026-12-25",
+   "title": "Layers of projection",
+   "parts": [
+    "shadow",
+    "rules",
+    "layers"
+   ],
+   "summary": "There is an ultimate reality, and then there are layers of projection. One thing can be a projection of another and still not be a reality in itself, as [Plotinus](https://en.wikipedia.org/wiki/Plotinus) had everything flow from the One in steps and [Kant](https://en.wikipedia.org/wiki/Noumenon) kept the thing in itself apart from how it appears.",
+   "talk": [
     {
-      "version": "0.3",
-      "analogy": "A photo of a photo of a painting: each copy is faithful to the one before it, and none of them is the painting. I think what I meet comes in layers like that, a shadow of a shadow, and no layer is the reality itself.",
-      "date": "2026-12-25",
-      "title": "Layers of projection",
-      "parts": ["shadow", "rules", "layers"],
-      "summary": "There is an ultimate reality, and then there are layers of projection. One thing can be a projection of another and still not be a reality in itself, as [Plotinus](https://en.wikipedia.org/wiki/Plotinus) had everything flow from the One in steps and [Kant](https://en.wikipedia.org/wiki/Noumenon) kept the thing in itself apart from how it appears."
+     "short": "A friend tells you about a match they heard about from a cousin who watched it, and every word is true while you still know almost nothing about the match.",
+     "te": "Say you read a summary of a review of a film. The summary is fair to the review, and the review is fair to the film. You walk away with an opinion. Whose film did you just form an opinion about?",
+     "full": "Versions 0.1 and 0.2 had one step between a reality and its projection. This version adds depth: there is an ultimate reality, and then layers of projection under it, as <a href=\"https://en.wikipedia.org/wiki/Plotinus\">Plotinus</a> had everything flow from the One through Intellect and Soul down to matter."
     },
     {
-      "version": "0.2",
-      "analogy": "Watch a dance from a balcony and you can try to work out the steps each dancer is following. Many different sets of steps could make the same pattern on the floor, so working back from the pattern to the steps is a search, not a lookup.",
-      "date": "2026-12-25",
-      "title": "From behaviour back to rules",
-      "parts": ["shadow", "rules"],
-      "summary": "Take an emergent behaviour, which for a rule is its intention, and map out the rules that can achieve it or explain how a phenomenon emerges. The study of what simple rules do is [ruliology](https://writings.stephenwolfram.com/2026/01/what-is-ruliology/); many different rules can give the same behaviour ([multiple realizability](https://en.wikipedia.org/wiki/Multiple_realizability))."
+     "short": "One thing can be a perfect projection of another and still not be the reality, because the thing it projects may be a projection too.",
+     "te": "Picture the prisoners in a cave who finally turn round and see the carved figures that cast the shadows. They are sure they have found the real things. Outside, in sunlight, stand the things the figures were copied from. How would anyone know which layer they had reached?",
+     "full": "In Plato's cave the shadows are cast by carried objects that are themselves copies of what lies outside (<a href=\"https://en.wikipedia.org/wiki/Allegory_of_the_cave\">allegory of the cave</a>), and for Kant every appearance is shaped by the mind, so the thing in itself is never met directly (<a href=\"https://en.wikipedia.org/wiki/Noumenon\">noumenon</a>)."
     },
     {
-      "version": "0.1",
-      "analogy": "Hold a toy in front of a lamp: the shadow on the wall keeps the outline and loses the depth. A rule is the shadow of an intention, so I ask two things: is the intention right, and does the shadow still have its shape?",
-      "date": "2026-12-25",
-      "title": "Everything is a projection",
-      "parts": ["shadow"],
-      "summary": "Everything is a projection of reality. For rules made by someone whose intention we can assess, the intention is the reality and the rule is its projection. So I ask whether the intention is right, and whether the rule projects it without drifting, as in [the letter and the spirit of the law](https://en.wikipedia.org/wiki/Letter_and_spirit_of_the_law)."
+     "short": "Repeating the same flattening loses nothing more, but stacking a different one loses something new, so what matters is how many different kinds of loss lie between you and the source.",
+     "te": "Photocopy a drawing in black and white, then photocopy the copy the same way: almost nothing more is lost. Now shrink the copy to the size of a stamp. The colour went at the first step, the detail at the last. Which step would you undo first?",
+     "full": "A projection satisfies P² = P (<a href=\"https://en.wikipedia.org/wiki/Projection_(linear_algebra)\">projection</a>): (2, 3, 5) becomes (2, 3, 0) and stays there, while a second, different projection takes it to (2, 0, 0), from which neither the 3 nor the 5, nor the number of layers, can be read back."
+    },
+    {
+     "short": "So of anything you hold, two questions open: what is this a projection of, and is that the reality or one more layer?",
+     "te": "Imagine following a rule at work that carries out a manager's intention faithfully. The manager, in turn, was carrying out someone else's aim, half remembered. The rule is perfect, and the result still misses. Which layer would you check first?",
+     "full": "Linking back to 0.1: if an intention is itself a projection of a deeper aim, its rule sits two layers down, and a rule that faithfully carries its intention can still be far from what was really wanted."
     }
-  ]
+   ]
+  },
+  {
+   "version": "0.2",
+   "analogy": "Watch a dance from a balcony and you can try to work out the steps each dancer is following. Many different sets of steps could make the same pattern on the floor, so working back from the pattern to the steps is a search, not a lookup.",
+   "date": "2026-12-25",
+   "title": "From behaviour back to rules",
+   "parts": [
+    "shadow",
+    "rules"
+   ],
+   "summary": "Take an emergent behaviour, which for a rule is its intention, and map out the rules that can achieve it or explain how a phenomenon emerges. The study of what simple rules do is [ruliology](https://writings.stephenwolfram.com/2026/01/what-is-ruliology/); many different rules can give the same behaviour ([multiple realizability](https://en.wikipedia.org/wiki/Multiple_realizability)).",
+   "talk": [
+    {
+     "short": "You copy a friend's dish and it tastes the same at the table, until the next day your leftovers split and theirs do not.",
+     "te": "Say two people hum the same tune perfectly for the first four notes. On the fifth, one goes up and the other goes down. Until then you were sure they knew the same song. What were you really sure of?",
+     "full": "This version walks the road of version 0.1 the other way: it starts from a behaviour, treats it as the intention, and maps out the rules that could produce it or explain how it emerged, the direction of <a href=\"https://writings.stephenwolfram.com/2026/01/what-is-ruliology/\">ruliology</a>."
+    },
+    {
+     "short": "Going forward from a rule to its behaviour is a matter of running it, but going back is hard, because many rules give the same behaviour on every case seen so far.",
+     "te": "Picture a caught mouse on the kitchen floor. A spring trap could have caught it, or a glue trap, or the cat. The mouse looks the same in every case. Could you name the trap from the mouse alone?",
+     "full": "Kripke's plus and quus agree on every sum below 57 (<a href=\"https://en.wikipedia.org/wiki/Wittgenstein_on_Rules_and_Private_Language\">Wittgenstein on Rules and Private Language</a>, 1982), and one function can be carried out by very different mechanisms (<a href=\"https://en.wikipedia.org/wiki/Multiple_realizability\">multiple realizability</a>)."
+    },
+    {
+     "short": "Simple rules can also make behaviour they never mention, so sometimes the only way to know what a rule does is to run it.",
+     "te": "Imagine a traffic jam on a motorway. Every driver follows one plain rule: slow down when the car ahead slows. Yet a wave of stopping drifts backwards along the road, and no driver chose it. Where does the wave come from?",
+     "full": "Wolfram's <a href=\"https://en.wikipedia.org/wiki/Rule_30\">Rule 30</a> makes a random-looking pattern from one line (<a href=\"https://en.wikipedia.org/wiki/A_New_Kind_of_Science\">A New Kind of Science</a>, 2002), and Conway's <a href=\"https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life\">Game of Life</a> (1970) makes gliders move though no rule mentions movement, a case of <a href=\"https://en.wikipedia.org/wiki/Emergence\">emergence</a>."
+    },
+    {
+     "short": "So the walk back ends in a list of candidate rules, and each new case, like the second day for the leftovers, crosses some of them off.",
+     "te": "You see 1 become 2, 2 become 4 and 3 become 6, and you are sure the rule is doubling. Then 4 becomes 14. Every earlier case still fits, and so does a rule you never thought of. How many cases would have been enough?",
+     "full": "On a row of 7 cells, Rule 30 and the rule \"left OR centre OR right\" give the same first step from one black cell; only the second step shows which one draws a solid triangle. Likewise \"double it\" and \"double it, then add (n − 1)(n − 2)(n − 3)\" agree on 1, 2 and 3 and split at 4, giving 8 and 14."
+    }
+   ]
+  },
+  {
+   "version": "0.1",
+   "analogy": "Hold a toy in front of a lamp: the shadow on the wall keeps the outline and loses the depth. A rule is the shadow of an intention, so ask two things: is the intention right, and does the shadow still have its shape?",
+   "date": "2026-12-25",
+   "title": "Everything is a projection",
+   "parts": [
+    "shadow"
+   ],
+   "summary": "Everything is a projection of reality. For rules made by someone whose intention we can assess, the intention is the reality and the rule is its projection. So the questions are whether the intention is right, and whether the rule projects it without drifting, as in [the letter and the spirit of the law](https://en.wikipedia.org/wiki/Letter_and_spirit_of_the_law).",
+   "talk": [
+    {
+     "short": "A child told to be home by 8 can walk in at 7:55 on a winter evening, having obeyed the rule to the minute, after two hours on dark streets.",
+     "te": "Say a shop sign reads \"No dogs allowed\" to keep the floor clean. A customer walks in carrying a muddy goat. Nobody broke the rule, and the floor is ruined anyway. What exactly did the sign forget to say?",
+     "full": "For a rule made by people, or by anything whose intention can be assessed, the intention plays the part of reality and the rule is its projection, the split lawyers call <a href=\"https://en.wikipedia.org/wiki/Letter_and_spirit_of_the_law\">the letter and the spirit of the law</a>."
+    },
+    {
+     "short": "A rule has to be short enough to follow, so it keeps a few sides of the intention and drops the rest, and the dropped sides only show up in a situation nobody pictured.",
+     "te": "Picture a photo of a staircase taken from straight above. Every step looks as if it sits on the same level. Nothing in the photo is false, yet the climb has vanished. What else looks flat only because of where it was seen from?",
+     "full": "In linear algebra a projection keeps an outline and loses a dimension for good: P(x, y, z) = (x, y, 0), and the height cannot be read back (<a href=\"https://en.wikipedia.org/wiki/Projection_(linear_algebra)\">projection</a>). Plato's prisoners take such shadows for the things themselves (<a href=\"https://en.wikipedia.org/wiki/Allegory_of_the_cave\">allegory of the cave</a>)."
+    },
+    {
+     "short": "So before arguing about a rule, two questions come first: is the intention right, and does the rule carry it without drifting toward one nobody wanted?",
+     "te": "Imagine a class where marks are given for long answers, so that students think deeply. Within a week the answers grow long and the thinking does not. The rule is followed perfectly. Was the intention wrong, or did the rule drift from it?",
+     "full": "Goodhart's law warns that \"when a measure becomes a target, it ceases to be a good measure\" (<a href=\"https://en.wikipedia.org/wiki/Goodhart%27s_law\">Goodhart's law</a>), and AI systems trained by reward show the same drift (<a href=\"https://en.wikipedia.org/wiki/Reward_hacking\">reward hacking</a>). Courts argue over where to find the intention, in the purpose (<a href=\"https://en.wikipedia.org/wiki/Purposive_approach\">purposive approach</a>) or in the authors (<a href=\"https://en.wikipedia.org/wiki/Original_intent\">original intent</a>)."
+    },
+    {
+     "short": "Writing the intention down before the rules makes the drift visible, and the box of sweets shows why it matters: two rules agree on 12 sweets and only one stays fair on 10.",
+     "te": "Try sharing 10 sweets among 4 children with the rule \"everyone gets 3\". Three children get 3, the last gets 1. Now try \"split the box equally\": everyone gets 2.5. On a box of 12 you could not have told the rules apart. Which box would you test a rule on?",
+     "full": "The <a href=\"https://en.wikipedia.org/wiki/Constituent_Assembly_of_India\">Constituent Assembly of India</a> adopted the Objectives Resolution on 22 January 1947, before drafting the articles, and it later became the Preamble: the intention stated first, so every rule could be checked against it."
+    }
+   ]
+  }
+ ]
 }

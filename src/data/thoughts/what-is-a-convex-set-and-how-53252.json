@@ -1,7 +1,7 @@
 {
  "id": "ember-idea-1782488553252",
  "slug": "what-is-a-convex-set-and-how-53252",
- "title": "What is a convex set, and how can I tell?",
+ "title": "What is a convex set, and how can you tell?",
  "section": "Maths",
  "date": "2026-06-26T00:00:00.000Z",
  "updated": "2026-06-26T00:00:00.000Z",
@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "What is a convex set, and how can I tell? I pick any two points inside it and draw the straight line between them. If that segment ever dips outside, the set isn't convex, so no dents or holes. A circle or solid cube passes. Convexity matters because for a convex function, any local minimum is also the global one, so I can roll downhill without getting trapped. Scattered points also have a convex hull, the smallest convex set containing them, like a rubber band stretched around nails."
+   "text": "Picture stretching a rubber band around a few nails on a board. What is a convex set, and how can you tell? Pick any two points inside it and draw the straight line between them. If that segment ever dips outside, the set isn't convex, so no dents or holes. A circle or solid cube passes; a crescent moon fails, because the line between its two tips runs through empty sky. Convexity matters because for a convex function, any local minimum is also the global one, so you can roll downhill without getting trapped. Scattered points also have a convex hull, the smallest convex set containing them, which is exactly the rubber band stretched around the nails. Why should a shape with no dents make finding the lowest point so easy?"
   }
  ]
 }

@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Can x + √y be an integer when (x−1)² < y < x²? Taking x and y as integers with x at least 1, the inequality gives x−1 < √y < x. Adding x puts the sum strictly between 2x−1 and 2x, two consecutive integers, so it can never be an integer. If the bounds are inclusive, y = (x−1)² or y = x² gives 2x−1 or 2x. The next variation is to let x be non-integral, so that √y has to make up its fractional part."
+   "text": "Pick x = 3. The condition (x−1)² < y < x² says 4 < y < 9, so y could be 5, 6, 7 or 8. Can x + √y be an integer? Taking x and y as integers with x at least 1, the inequality gives x−1 < √y < x, here 2 < √y < 3. Adding x puts the sum strictly between 2x−1 and 2x, here between 5 and 6, two consecutive integers, so it can never be an integer. If the bounds are inclusive, y = (x−1)² or y = x² gives 2x−1 or 2x: y = 4 gives 5 and y = 9 gives 6. The next variation is to let x be non-integral, so that √y has to make up its fractional part. Can it?"
   }
  ]
 }

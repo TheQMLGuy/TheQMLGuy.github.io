@@ -22,7 +22,7 @@
    "year": 1988,
    "url": "https://en.wikipedia.org/wiki/Bayesian_network",
    "inner": "if C ⊥ A given B:\nP(A, B, C) = P(A) · P(B | A) · P(C | B)\nthree small tables instead of one full cube",
-   "says": "Hitchcock counts terms; I look at who depends on whom. When a variable is independent of another once a third is known, the big joint factors into small conditional tables linked in a graph. That is my answer to the note's closing question: a high-dimensional distribution becomes simple whenever conditional independence lets you multiply small tables instead of storing the whole cube. Picture a family where a child's height depends on the parents, and once you know the parents the grandparents add nothing: small tables replace one giant chart."
+   "says": "Hitchcock counts terms; I look at who depends on whom. When a variable is independent of another once a third is known, the big joint factors into small conditional tables linked in a graph. That is my answer to the idea's closing question: a high-dimensional distribution becomes simple whenever conditional independence lets you multiply small tables instead of storing the whole cube. Picture a family where a child's height depends on the parents, and once you know the parents the grandparents add nothing: small tables replace one giant chart."
   },
   {
    "work": "Tensor Decompositions for Learning Latent Variable Models",
@@ -30,9 +30,9 @@
    "year": 2014,
    "url": "https://arxiv.org/abs/1210.7559",
    "inner": "P(x₁, x₂, x₃) = Σ_h P(h) · P(x₁|h) ⊗ P(x₂|h) ⊗ P(x₃|h)\nrank ≤ number of hidden states",
-   "says": "Pearl and Hitchcock, you describe one thing from two sides. If three observed variables become independent once a hidden variable is known, the joint is exactly a sum of outer products, one per hidden state, so its rank is at most the number of hidden states. We showed the decomposition can be recovered efficiently, which turns the note's tensor picture into a way to discover hidden causes. Guess a city's neighbourhoods from household bills: once you know which area a family lives in, their grocery, clothes and fuel spending stop telling you about each other, and that pattern reveals the areas."
+   "says": "Pearl and Hitchcock, you describe one thing from two sides. If three observed variables become independent once a hidden variable is known, the joint is exactly a sum of outer products, one per hidden state, so its rank is at most the number of hidden states. We showed the decomposition can be recovered efficiently, which turns the idea's tensor picture into a way to discover hidden causes. Guess a city's neighbourhoods from household bills: once you know which area a family lives in, their grocery, clothes and fuel spending stop telling you about each other, and that pattern reveals the areas."
   }
  ],
  "ideas": "The length-times-width picture is a faithful way to see P(A and B) = P(B) × P(A given B), and the linear-algebra extension is standard: marginals as vectors, conditionals as stochastic matrices, joints as multi-way arrays. The closing question has a precise answer: a joint distribution has a low-rank form when a hidden cause makes the variables independent once it is known, with rank at most the number of hidden states, and it has a compact factored form whenever conditional independence holds, as in Bayesian networks.",
- "turn": "Markov, Hitchcock, Pearl and Anandkumar ask me: in my length, breadth and height picture, what would a hidden cause look like?"
+ "turn": "Markov, Hitchcock, Pearl and Anandkumar turn to you: in the length, breadth and height picture, what would a hidden cause look like?"
 }

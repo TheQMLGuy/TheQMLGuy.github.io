@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Mapping an unknown scale to a known scale."
+   "text": "Picture a thermometer with no numbers on it. Mark where ice melts and where water boils, and suddenly every reading means something. That is mapping an unknown scale to a known scale. What would you use as anchors when there is no ice and no boiling water?"
   }
  ]
 }

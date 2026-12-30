@@ -12,7 +12,7 @@ const { t } = Astro.props as { t: Thought };
 const blocks = t.blocks.filter((b) => b.text && b.text.trim());
 const first = blocks.find((b) => b.role === 'user');
 const ctx = contextFor(t.slug);
-const KIND = { wiki: 'Wikipedia', paper: 'Paper', note: 'My note' } as const;
+const KIND = { wiki: 'Wikipedia', paper: 'Paper', note: 'Note on this site' } as const;
 ---
 <Base title={`${t.title} · Thoughts`} description={first?.text.slice(0, 160)} active="read" reading>
   <section class="hero">
@@ -44,7 +44,7 @@ const KIND = { wiki: 'Wikipedia', paper: 'Paper', note: 'My note' } as const;
     ) : <p class="pending">Being written.</p>}
     <h2 class="part">Ideas from the previous work</h2>
     {ctx ? <div class="ideas" set:html={md(ctx.ideas)} /> : <p class="pending">Being written.</p>}
-    <h2 class="part">My thoughts</h2>
+    <h2 class="part">The idea</h2>
     {blocks.map((b, k) => b.role === 'user'
       ? <div class="mine" set:html={md(b.text)} />
       : (

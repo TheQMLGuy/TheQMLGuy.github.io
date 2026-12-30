@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "KL divergence measures how different one probability distribution is from another: the extra information needed to represent the truth using a flawed model. It is not symmetric, so which distribution I treat as the reference changes what I am optimising, and Jensen-Shannon divergence is sometimes used instead. If a city is sunny 90% of the time and my model predicts 50/50, it tells me how many bits I waste per prediction. However, a low value can still hide differences that matter for the task."
+   "text": "Picture a city that is sunny 90% of the time, and a weather model that predicts 50/50 every day. The model is not useless, but it wastes something on every forecast. KL divergence measures how different one probability distribution is from another: the extra information needed to represent the truth using a flawed model. Here it tells you how many bits are wasted per prediction. It is not symmetric, so which distribution you treat as the reference changes what you are optimising, and Jensen-Shannon divergence is sometimes used instead. However, a low value can still hide differences that matter for the task. Which differences would you refuse to let it hide?"
   }
  ]
 }

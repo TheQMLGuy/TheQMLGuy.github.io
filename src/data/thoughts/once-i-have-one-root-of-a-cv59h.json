@@ -1,7 +1,7 @@
 {
  "id": "incubation-idea-mp3cv59h",
  "slug": "once-i-have-one-root-of-a-cv59h",
- "title": "Once I have one root of a cubic, I can get the other two without dividing.",
+ "title": "One root of a cubic gives the other two without dividing.",
  "section": "Maths",
  "date": "2026-05-13T00:00:00.000Z",
  "updated": "2026-05-13T00:00:00.000Z",
@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Once I have one root of a cubic, I can get the other two without dividing. Take x³ − 6x² + 11x − 6, where 1 is a root. Vieta's formulas say the three roots add to 6, so the other two add to 5. All three also multiply to 6, so the other two multiply to 6. That gives x² − 5x + 6 = (x − 2)(x − 3) = 0, so the remaining roots are 2 and 3. Knowing one root similarly lowers the degree for quartics and quintics."
+   "text": "Say you already know one root of a cubic. The other two follow without dividing. Take x³ − 6x² + 11x − 6, where 1 is a root. Vieta's formulas say the three roots add to 6, so the other two add to 5. All three also multiply to 6, so the other two multiply to 6. Two numbers that add to 5 and multiply to 6 solve x² − 5x + 6 = (x − 2)(x − 3) = 0, so the remaining roots are 2 and 3. Knowing one root similarly lowers the degree for quartics and quintics. How far down can a single known root carry you?"
   }
  ]
 }

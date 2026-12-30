@@ -5,7 +5,7 @@
    "by": "Aristotle",
    "url": "https://plato.stanford.edu/entries/aristotle-categories/",
    "inner": "every predicate ∈ {substance, quantity, quality, relation, place, time, position, state, action, affection}\nsubstance is primary; the other nine are said of a substance",
-   "says": "I proposed ten basic kinds under which anything that is can be described, with substance first and quantity, quality, relation and the rest said of it. It was the first attempt at ontological primitives, the fewest categories from which a world can be built. This note's question begins where mine did. It is like sorting a kitchen into a few basic shelves, grains, spices and utensils, so everything has a place."
+   "says": "I proposed ten basic kinds under which anything that is can be described, with substance first and quantity, quality, relation and the rest said of it. It was the first attempt at ontological primitives, the fewest categories from which a world can be built. This idea's question begins where mine did. It is like sorting a kitchen into a few basic shelves, grains, spices and utensils, so everything has a place."
   },
   {
    "work": "The Architecture of Complexity",
@@ -33,5 +33,5 @@
   }
  ],
  "ideas": "The three words meet in one question: what are the smallest building blocks, and how should they combine. Aristotle sought basic categories of being, Simon showed that stable systems are hierarchies of near-independent modules, Parnas said modules should hide what may change, and Gruber made an ontology the explicit list of a system's concepts and relations. All four point to primitives that are few, stable and composable.",
- "turn": "Aristotle, Simon, Parnas and Gruber leave it with me: what would I choose as the primitives of my own world, and where would I cut it into modules?"
+ "turn": "Aristotle, Simon, Parnas and Gruber leave it with you: what would you choose as the primitives of a world, and where would you cut it into modules?"
 }

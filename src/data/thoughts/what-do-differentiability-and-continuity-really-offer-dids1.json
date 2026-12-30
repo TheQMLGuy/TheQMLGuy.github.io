@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "What do differentiability and continuity really offer an activation function? Gradient learning only needs a derivative, or subgradient, almost everywhere. Sigmoid is smooth everywhere and squashes outputs into 0 to 1, so it could be trained, but for large positive or negative inputs its derivative shrinks toward zero and starves the weight updates. ReLU, max(0, x), is continuous with a kink at zero, yet keeps a gradient of 1 on its active side. So the improvement came from better gradient flow, not from greater smoothness."
+   "text": "Picture a network trying to learn, every weight waiting for a signal that says which way to move. What do differentiability and continuity really offer an activation function? Gradient learning only needs a derivative, or subgradient, almost everywhere. Sigmoid is smooth everywhere and squashes outputs into 0 to 1, so it can be trained, but for large positive or negative inputs its derivative shrinks toward zero and starves the weight updates. ReLU, max(0, x), is continuous with a kink at zero, yet keeps a gradient of 1 on its active side. Feed both an input of 10: sigmoid's slope is about 0.00005, ReLU's is exactly 1. So the improvement came from better gradient flow, not from greater smoothness. If smoothness was never the point, which property of an activation quietly matters most?"
   }
  ]
 }

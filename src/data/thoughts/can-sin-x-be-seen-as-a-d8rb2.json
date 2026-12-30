@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Can sin x be seen as a gateway function between a circle and an ellipse? Differential equations help us find functions, and sine solves y'' + y = 0, whose plot of y against y' is a circle. Changing it to y'' + λy = 0 stretches that circle into an ellipse, with λ setting the shape. I want to use this to find more gateway functions, linking other conic sections and the higher-degree curves from equations in two variables. Nonlinear equations, whose solutions include Jacobi elliptic functions, might be one route."
+   "text": "Picture a point going round a circle: its height traces sin x. Can sin x be seen as a gateway function between a circle and an ellipse? Differential equations help us find functions, and sine solves y'' + y = 0, whose plot of y against y' is a circle. Changing it to y'' + λy = 0 stretches that circle into an ellipse, with λ setting the shape. The same move could find more gateway functions, linking other conic sections and the higher-degree curves from equations in two variables. Nonlinear equations, whose solutions include Jacobi elliptic functions, might be one route. What would the gateway to a hyperbola look like?"
   }
  ]
 }

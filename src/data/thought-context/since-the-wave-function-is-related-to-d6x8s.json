@@ -6,7 +6,7 @@
    "year": 1926,
    "url": "https://en.wikipedia.org/wiki/Born_rule",
    "inner": "ψ = 0.6·|up⟩ + 0.8i·|down⟩\nP(up) = |0.6|² = 0.36,   P(down) = |0.8i|² = 0.64",
-   "says": "I proposed that the squared size of the wave function gives the probability, which is the note's point: ψ is an amplitude, a kind of square root of a probability. Amplitudes can be negative or complex and can cancel one another, which probabilities never do, and that cancelling is where interference comes from. Think of two ripples on a pond meeting crest to trough and flattening each other, something two heaps of sand could never do."
+   "says": "I proposed that the squared size of the wave function gives the probability, which is the idea's point: ψ is an amplitude, a kind of square root of a probability. Amplitudes can be negative or complex and can cancel one another, which probabilities never do, and that cancelling is where interference comes from. Think of two ripples on a pond meeting crest to trough and flattening each other, something two heaps of sand could never do."
   },
   {
    "work": "Mathematical Foundations of Quantum Mechanics",
@@ -14,7 +14,7 @@
    "year": 1932,
    "url": "https://en.wikipedia.org/wiki/Mathematical_Foundations_of_Quantum_Mechanics",
    "inner": "observable A = A† = Σₖ aₖ Pₖ\nP(A = aₖ) = ⟨ψ| Pₖ |ψ⟩",
-   "says": "Born gave the rule, and I built the theory around it. Observables are self-adjoint operators, their possible values are eigenvalues, and a state gives each observable a probability distribution over those values. So the note's main claim is right: the observable plays the random variable, and the state supplies the probabilities. Take a loaded die: the die sets the odds, and each question you ask of a throw, its number or whether it is even, is a separate measurement with its own possible answers."
+   "says": "Born gave the rule, and I built the theory around it. Observables are self-adjoint operators, their possible values are eigenvalues, and a state gives each observable a probability distribution over those values. So the idea's main claim is right: the observable plays the random variable, and the state supplies the probabilities. Take a loaded die: the die sets the odds, and each question you ask of a throw, its number or whether it is even, is a separate measurement with its own possible answers."
   },
   {
    "work": "Measures on the Closed Subspaces of a Hilbert Space (Gleason's theorem)",
@@ -30,9 +30,9 @@
    "year": 1967,
    "url": "https://plato.stanford.edu/entries/kochen-specker/",
    "inner": "dim ≥ 3: no assignment v(observable) → value with\nv(f(A)) = f(v(A)) for every commuting family",
-   "says": "Here is where we complicate the note's analogy. Each observable alone behaves like a random variable, but we proved they cannot all be given definite values in advance on one shared probability space. Observables that do not commute have no joint distribution, so quantum probability generalises random variables rather than being a special case of them. It is like a quiz where each question has an answer when asked on its own, yet no single answer sheet can be filled in beforehand that fits every way of asking."
+   "says": "Here is where we complicate the idea's analogy. Each observable alone behaves like a random variable, but we proved they cannot all be given definite values in advance on one shared probability space. Observables that do not commute have no joint distribution, so quantum probability generalises random variables rather than being a special case of them. It is like a quiz where each question has an answer when asked on its own, yet no single answer sheet can be filled in beforehand that fits every way of asking."
   }
  ],
- "ideas": "The note is correct: the wave function is a probability amplitude, its squared magnitude is the density, and the counterpart of a random variable is the observable, with the state giving each observable its distribution. Gleason's theorem shows this rule is essentially the only consistent one. The key break from classical probability is that non-commuting observables cannot share one joint distribution, so quantum probability is a generalisation of random variables, not a special case.",
- "turn": "Born, von Neumann, Gleason, and Kochen and Specker turn to me. If observables are random variables that refuse to share one space, what do I make of probability itself?"
+ "ideas": "The idea is correct: the wave function is a probability amplitude, its squared magnitude is the density, and the counterpart of a random variable is the observable, with the state giving each observable its distribution. Gleason's theorem shows this rule is essentially the only consistent one. The key break from classical probability is that non-commuting observables cannot share one joint distribution, so quantum probability is a generalisation of random variables, not a special case.",
+ "turn": "Born, von Neumann, Gleason, and Kochen and Specker turn to you. If observables are random variables that refuse to share one space, what do you make of probability itself?"
 }

@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "The summation function has a very cute property: S(x+1) = S(x) + f(x+1), and S(x−1) = S(x) − f(x). Going forward adds the next term, while going backward removes the current one. So once I fix a starting value, say S(0) = 0, I can peel off terms and define sums for negative numbers. This is the discrete version of the fundamental theorem of calculus, with S as an antiderivative of f, and the starting value acting like a constant of integration. Could S also be extended to non-integers?"
+   "text": "Picture a running total, like a balance that grows by one deposit each day. The summation function has a very cute property: S(x+1) = S(x) + f(x+1), and S(x−1) = S(x) − f(x). Going forward adds the next term, while going backward removes the current one. So once a starting value is fixed, say S(0) = 0, terms can be peeled off to define sums for negative numbers: S(−1) = S(0) − f(0) = −f(0). This is the discrete version of the fundamental theorem of calculus, with S as an antiderivative of f, and the starting value acting like a constant of integration. Could S also be extended to non-integers?"
   }
  ]
 }

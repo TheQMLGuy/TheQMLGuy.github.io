@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "How does the gating mechanism in Mixture of Experts models decide which specialised sub-network should handle each task?"
+   "text": "Picture a front desk that sends each visitor to one of many specialists. How does the gating mechanism in Mixture of Experts models decide which specialised sub-network should handle each task? And is it choosing by task at all?"
   }
  ]
 }

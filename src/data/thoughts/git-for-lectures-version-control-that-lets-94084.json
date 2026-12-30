@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Git for lectures: version control that lets lectures be branched, compared and merged."
+   "text": "Picture two teachers improving the same lecture in different directions. Git for lectures: version control that lets lectures be branched, compared and merged. What would merging their two versions look like?"
   }
  ]
 }

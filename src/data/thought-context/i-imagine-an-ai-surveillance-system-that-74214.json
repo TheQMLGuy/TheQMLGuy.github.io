@@ -6,7 +6,7 @@
    "year": 2017,
    "url": "https://arxiv.org/abs/1705.00754",
    "inner": "video  →  { (t_start, t_end, sentence) }ₖ\nevents may overlap in time",
-   "says": "We made the first half of the note into a research task. Our model finds many events in a video and describes each one in a sentence, with its start and end time, even when events overlap. That is describing actions as they happen, in words that can later be searched. Imagine a cricket commentator calling out every event as it happens, so you could later search for every boundary in the match."
+   "says": "We made the first half of the idea into a research task. Our model finds many events in a video and describes each one in a sentence, with its start and end time, even when events overlap. That is describing actions as they happen, in words that can later be searched. Imagine a cricket commentator calling out every event as it happens, so you could later search for every boundary in the match."
   },
   {
    "work": "Real-world Anomaly Detection in Surveillance Videos",
@@ -14,7 +14,7 @@
    "year": 2018,
    "url": "https://arxiv.org/abs/1801.04264",
    "inner": "bag = video split into segments;  label only per video\nmax_{i ∈ abnormal bag} f(vᵢ)  >  max_{j ∈ normal bag} f(vⱼ)   (ranking loss)",
-   "says": "Krishna's team describes everything; we only flag the strange. Given just a label saying whether a whole video contains something abnormal, our model learned to score which moments hold fights, accidents or theft. That is the note's tagging half, and we warn that false alarms are a real problem an owner will feel. A car alarm is useful because it shouts only at the strange, and annoying because it also shouts at a passing cat."
+   "says": "Krishna's team describes everything; we only flag the strange. Given just a label saying whether a whole video contains something abnormal, our model learned to score which moments hold fights, accidents or theft. That is the idea's tagging half, and we warn that false alarms are a real problem an owner will feel. A car alarm is useful because it shouts only at the strange, and annoying because it also shouts at a passing cat."
   },
   {
    "work": "CLIP4Clip: An Empirical Study of CLIP for End to End Video Clip Retrieval",
@@ -33,5 +33,5 @@
   }
  ],
  "ideas": "Each part of the idea already exists in research: describing events in video, flagging unusual moments, and searching footage by text. Running them together live is mainly an engineering problem of speed, cost and false alarms. Privacy, consent and how long descriptions are kept are the other half of the design, especially when the camera sees people other than the owner.",
- "turn": "Krishna, Sultani, Luo and the EU's lawmakers leave it with me. How should my watcher balance seeing everything against the people it sees?"
+ "turn": "Krishna, Sultani, Luo and the EU's lawmakers turn to you: how should a watcher balance seeing everything against the people it sees?"
 }

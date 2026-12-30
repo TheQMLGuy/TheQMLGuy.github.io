@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "We should create prompts for \"build your own X\", such as building my own browser in the age of AI. The specifics of what gets built don't matter much to me. What matters is all the problems that arose along the way, how each was solved, and the art of designing software. A good prompt of this kind should bring out that journey of problems and solutions, so the browser is really a way into learning how software gets designed."
+   "text": "Imagine building your own browser in the age of AI, when a finished one already sits on every computer. The specifics of what gets built hardly matter. What matters is all the problems that arise along the way, how each one is solved, and the art of designing software. That calls for prompts for \"build your own X\" that bring out the journey of problems and solutions. Say the browser first has to turn a page of text into something it can draw: a good prompt asks what goes wrong, which options exist and why one wins. Seen this way, the browser is really a way into learning how software gets designed. Which X would teach the most design for every problem it throws at you?"
   }
  ]
 }

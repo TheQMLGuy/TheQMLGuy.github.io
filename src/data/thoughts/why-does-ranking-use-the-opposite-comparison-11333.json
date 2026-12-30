@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Why does ranking use the opposite comparison to counting? In ranking, 1 is higher than 2. In counting, it is completely the opposite, and 2 is higher than 1. The numbers are the same, so why does the direction of \"higher\" flip?"
+   "text": "Picture a race. The winner is number 1, and number 2 came in after. In ranking, 1 is higher than 2. In counting, it is completely the opposite, and 2 is higher than 1. The numbers are the same, so why does the direction of \"higher\" flip?"
   }
  ]
 }

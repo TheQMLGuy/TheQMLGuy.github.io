@@ -34,5 +34,5 @@
   }
  ],
  "ideas": "Russell removed self-reference by grammar: in a typed language a thing and the classes it belongs to live on different levels, so the paradoxical questions cannot be asked at all. The price was complexity and the awkward axiom of reducibility, later simplified away. Gödel then showed that a quieter, arithmetical self-reference survives inside any such system, so types remove the paradoxes but not incompleteness.",
- "turn": "Russell old and young, Whitehead and Gödel turn to me. Is forbidding a sentence from being written the same as solving the problem it posed?"
+ "turn": "Russell old and young, Whitehead and Gödel turn to you. Is forbidding a sentence from being written the same as solving the problem it posed?"
 }

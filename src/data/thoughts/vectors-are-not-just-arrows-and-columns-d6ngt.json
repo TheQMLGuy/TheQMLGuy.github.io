@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Vectors are not just arrows and columns. They are anything that follows the rules: addition is commutative, scaling distributes, a zero vector exists, 1·u = u, and both a·u and v + u are still vectors. Polynomials qualify. I can treat x⁰ as the x direction, x¹ as the y direction, x² as z, and continue to infinitely many powers, which leads toward Taylor series. How does this relate to complex numbers, where 1 and i act as two directions, and can polynomials be pictured as vectors in the complex plane?"
+   "text": "Picture the vectors from school: arrows on paper, or columns of numbers. Those are only two examples. Vectors are anything that follows the rules: addition is commutative, scaling distributes, a zero vector exists, 1·u = u, and both a·u and v + u are still vectors. Polynomials qualify. Treat x⁰ as the x direction, x¹ as the y direction, x² as z, and continue to infinitely many powers; then 3 + 2x + 5x² is simply the point (3, 2, 5), and the road leads toward Taylor series. Complex numbers have the same feel, with 1 and i acting as two directions. So how do the two pictures relate, and can polynomials be pictured as vectors in the complex plane?"
   }
  ]
 }

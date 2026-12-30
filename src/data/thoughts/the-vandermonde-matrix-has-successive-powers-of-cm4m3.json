@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "The Vandermonde matrix has successive powers of the input (1, x, x², x³) as columns and is used in polynomial interpolation. A Jacobian instead holds partial derivatives of several output functions with respect to several inputs. Surprisingly, the two meet: if I map polynomial coefficients to the polynomial's values at fixed nodes, the Jacobian of that map is exactly the Vandermonde matrix. So interpolation means inverting this map, and the matrix's condition number tells me how strongly a small change in the data can disturb the coefficients."
+   "text": "Picture fitting a curve through a few fixed points. The Vandermonde matrix has successive powers of the input (1, x, x², x³) as columns and is used in polynomial interpolation. A Jacobian instead holds partial derivatives of several output functions with respect to several inputs. Surprisingly, the two meet: map polynomial coefficients to the polynomial's values at fixed nodes, and the Jacobian of that map is exactly the Vandermonde matrix. For c₀ + c₁x + c₂x² at the node x = 2, the value is c₀ + 2c₁ + 4c₂, so its row of partial derivatives is (1, 2, 4), a Vandermonde row. So interpolation means inverting this map, and the matrix's condition number tells how strongly a small change in the data can disturb the coefficients. If that number grows as nodes are added, where does the trouble live?"
   }
  ]
 }

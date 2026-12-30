@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Most LLMs don't put much effort into the user's time and place. I think this should be given as context before every response. It would make the model feel more welcoming, and it would mean less work for users, who otherwise have to explain their own situation."
+   "text": "Say you ask an assistant for somewhere to eat tonight, and it suggests a café in a city you have never visited, without knowing that tonight is a Sunday. Most LLMs don't put much effort into the user's time and place. That context could be given before every response. It would make the model feel more welcoming, and it would mean less work for users, who otherwise have to explain their own situation. Which matters more to get right, the when or the where?"
   }
  ]
 }

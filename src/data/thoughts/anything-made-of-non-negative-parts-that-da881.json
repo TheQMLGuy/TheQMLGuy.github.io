@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Anything made of non-negative parts that add to one can be related to random variables. The mole fractions of solute and solvent, m/(m+n) and n/(m+n), are the same weights used in the section formula to locate a point dividing a segment. Both are convex combinations living on a simplex, read either as probabilities or as geometric coefficients. With more components this leads to barycentric coordinates, mixture models and colour blending. I could go further into information geometry, asking how entropy, curvature and the Fisher-Rao distance connect to these weighted points."
+   "text": "Picture stirring m parts salt into n parts water. Anything made of non-negative parts that add to one, like this mixture, can be related to random variables. The mole fractions of solute and solvent, m/(m+n) and n/(m+n), are the same weights used in the section formula to locate a point dividing a segment. With 1 part salt to 3 parts water they are 1/4 and 3/4: the point a quarter of the way from A to B, and a coin that lands heads one time in four. Both are convex combinations living on a simplex, read either as probabilities or as geometric coefficients. With more components this leads to barycentric coordinates, mixture models and colour blending. Further on lies information geometry: how do entropy, curvature and the Fisher-Rao distance connect to these weighted points?"
   }
  ]
 }

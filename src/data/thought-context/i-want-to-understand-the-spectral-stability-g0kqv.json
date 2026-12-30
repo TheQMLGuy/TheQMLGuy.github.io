@@ -6,7 +6,7 @@
    "year": 1968,
    "url": "https://en.wikipedia.org/wiki/Strang_splitting",
    "inner": "e^{h(A+B)} ≈ e^{hA/2} · e^{hB} · e^{hA/2}   (error O(h³) per step)\nsame scheme run backwards undoes itself",
-   "says": "I split a hard evolution into two easy parts, half a step of one, a full step of the other, then the other half, which gives a second-order method that runs the same forwards and backwards. My step-size limits come from the stability of each part and how the two interact. When the parts do not commute, their product can behave in ways neither part's eigenvalues predict, and that is where the note's worry can creep in. Get dressed: socks then shoes works, shoes then socks does not, so the order of two simple moves changes the result."
+   "says": "I split a hard evolution into two easy parts, half a step of one, a full step of the other, then the other half, which gives a second-order method that runs the same forwards and backwards. My step-size limits come from the stability of each part and how the two interact. When the parts do not commute, their product can behave in ways neither part's eigenvalues predict, and that is where the idea's worry can creep in. Get dressed: socks then shoes works, shoes then socks does not, so the order of two simple moves changes the result."
   },
   {
    "work": "Spectra and Pseudospectra",
@@ -33,6 +33,6 @@
    "says": "I turn Pascanu's diagnosis into a design. Keep every singular value of the whole input-output Jacobian near one, using orthogonal weights, and even very deep sigmoid networks train fast. That is reading the singular-value spectrum, as Trefethen and Embree advise, to make backpropagation stable. Tying pseudospectral bounds to step sizes in reversible networks built like Strang's scheme is a thread none of us has closed. Train a line of people to repeat a message at exactly the volume they heard it, and it survives a line of any length."
   }
  ],
- "ideas": "The note's instinct is well supported: eigenvalues can hide transient growth in non-normal operators, and pseudospectra and singular values reveal it. In deep learning, stable training has come from keeping Jacobian singular values near one through orthogonal or isometric designs, and reversible networks have borrowed ideas from symmetric integrators like Strang splitting. Linking pseudospectral bounds to step-size limits in reversible networks is a reasonable open thread rather than a settled result.",
- "turn": "Strang, Trefethen and Embree, Pascanu and Pennington turn to me. If eigenvalues can smile while the norm explodes, which number do I want to trust when I train?"
+ "ideas": "The idea's instinct is well supported: eigenvalues can hide transient growth in non-normal operators, and pseudospectra and singular values reveal it. In deep learning, stable training has come from keeping Jacobian singular values near one through orthogonal or isometric designs, and reversible networks have borrowed ideas from symmetric integrators like Strang splitting. Linking pseudospectral bounds to step-size limits in reversible networks is a reasonable open thread rather than a settled result.",
+ "turn": "Strang, Trefethen and Embree, Pascanu and Pennington turn to you: if eigenvalues can smile while the norm explodes, which number would you trust when you train?"
 }

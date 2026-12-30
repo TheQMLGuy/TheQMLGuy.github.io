@@ -14,7 +14,7 @@
    "year": 2007,
    "url": "https://www.cis.upenn.edu/~bcpierce/papers/lenses-toplas-final.pdf",
    "inner": "get : Code → View\nput : View × Code → Code\nlaws:  get(put(v, c)) = v,   put(get(c), c) = c",
-   "says": "Kruchten's views are pictures to read; the note wants to edit them. Lenses are the theory of that two-way link: get turns code into a view, put pushes a view edit back into the code, and two laws make the round trip consistent. If each layer's editor obeys these laws, an edit never gets lost or scrambled on the way back. Think of a contact card on a phone and the contact saved behind it: edit the card on screen and the saved contact must change to match, with nothing lost either way."
+   "says": "Kruchten's views are pictures to read; the idea wants to edit them. Lenses are the theory of that two-way link: get turns code into a view, put pushes a view edit back into the code, and two laws make the round trip consistent. If each layer's editor obeys these laws, an edit never gets lost or scrambled on the way back. Think of a contact card on a phone and the contact saved behind it: edit the card on screen and the saved contact must change to match, with nothing lost either way."
   },
   {
    "work": "Inventing on Principle",
@@ -34,5 +34,5 @@
   }
  ],
  "ideas": "Architecture writing has long held that one system needs several views, which supports a separate interface per layer. The two-way part has a formal theory in lenses and a celebrated demonstration in Victor's editors, but round trips stay reliable only when each view maps cleanly onto the code. For completeness, standard references point to these layers: user interface, API and gateway, application services, cache, primary database, search, message queues and streams, file storage and CDN, authentication and security, deployment infrastructure, and monitoring.",
- "turn": "Kruchten, Foster's team, Victor and Kleppmann ask me: which layer would I build first, and can every one of them keep the lens laws?"
+ "turn": "Kruchten, Foster's team, Victor and Kleppmann turn to you: which layer would you build first, and can every one of them keep the lens laws?"
 }

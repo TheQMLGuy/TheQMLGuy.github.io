@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "What is the essence of taking the prime numbers as a base? I can write 1700 using powers of 2, 3, 5, 7, 11, 13 and 17, then keep only the exponents and rewrite it as (2020001). Each position stands for a prime, and each digit says how many times that prime appears. I want to explore how this connects to Gödel numbers, and what Gödel had to say about this way of writing things as numbers."
+   "text": "Picture writing a number not in tens but in primes. Take 1700 and break it into powers of 2, 3, 5, 7, 11, 13 and 17: it is 2 × 2 × 5 × 5 × 17. Keep only the exponents and it becomes (2020001). Each position stands for a prime, and each digit says how many times that prime appears: two 2s, no 3s, two 5s, no 7s, 11s or 13s, and one 17. So what is the essence of taking the primes as a base? And how does it connect to Gödel numbers, and to what Gödel had to say about this way of writing things as numbers?"
   }
  ]
 }

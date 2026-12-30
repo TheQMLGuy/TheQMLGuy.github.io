@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I imagine AI as a project's maintainer and rule enforcer: an impartial check on style, tests and architecture that never tires of pedantry and spares humans the friction of rejecting pull requests. It could even refactor a contribution to meet the standards before anyone reviews it, leaving the human maintainer to judge intent and logic. My concern would be that rules are often fossils of old problems. A contributor can argue with a person for an exception, but a rigid AI enforcer might kill the unusual ideas that drive progress."
+   "text": "Nobody enjoys rejecting a pull request over a missing space. Imagine AI as a project's maintainer and rule enforcer instead: an impartial check on style, tests and architecture that never tires of pedantry and spares humans the friction of rejecting pull requests. It could even refactor a contribution to meet the standards before anyone reviews it, leaving the human maintainer to judge intent and logic. The worry is that rules are often fossils of old problems. A contributor can argue with a person for an exception, but a rigid AI enforcer might kill the unusual ideas that drive progress. How would it know when a case needs a human?"
   }
  ]
 }

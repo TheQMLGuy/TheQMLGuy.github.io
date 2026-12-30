@@ -1,4 +1,4 @@
-A child watches a rock fall off a wall and asks why. Because you let go of it. Why did it fall when I let go? Because the Earth pulls it. Why does the Earth pull it? Because everything with mass pulls everything else. Why? Every parent knows where this ends: not with an answer, but with "that is just how it is". This case study asks what happened in that conversation. Each answer explained something, and none of them explained everything. So what does it mean to explain a thing, and could anything ever be explained completely?
+A child watches a rock fall off a wall and asks why. "Because you let go of it." "Why did it fall when I let go?" "Because the Earth pulls it." "Why does the Earth pull it?" "Because everything with mass pulls everything else." "Why?" Every parent knows where this ends: not with an answer, but with "that is just how it is". This case study asks what happened in that conversation. Each answer explained something, and none of them explained everything. So what does it mean to explain a thing, and could anything ever be explained completely?
 
 ## Trying to explain a rock
 
@@ -10,7 +10,7 @@ Next, obsidian, the black volcanic glass. It is a rock, yet it has no mineral cr
 
 The definition still leaves most questions open. Why is this granite pink? Because one of its minerals, potassium feldspar, absorbs some colours of light and reflects the pink ones back to the eye. That is a different kind of answer: not what the rock is, but what makes it look the way it does. Why is it hard? Because the atoms in quartz are held in a tight, repeating lattice. Why is it here, on this hill? Because a glacier carried it and dropped it when the ice melted. Each answer is true, each answers a different question, and none of them answers the others.
 
-So the attempt produced three kinds of answer: what is common to all rocks and what sets them apart (a definition), what makes this rock have its properties (a cause), and how it came to be where it is (a history). When we say we have explained something, which of these do we mean? That is the question the rest of this case study follows.
+So the attempt produced three kinds of answer: what is common to all rocks and what sets them apart (a definition), what makes this rock have its properties (a cause), and how it came to be where it is (a history). When someone says a thing has been explained, which of these do they mean? That is the question the rest of this case study follows.
 
 ## What the previous work says
 
@@ -66,6 +66,18 @@ Draw the factorials as dots and join them with a smooth curve. The trouble is th
 The answer comes from one extra demand. Take the logarithm of each factorial: log 1 = 0, log 2 ≈ 0.69, log 6 ≈ 1.79, log 24 ≈ 3.18. The jumps between them are 0.69, 1.10 and 1.39, and they keep growing. In words, the logarithm of the factorials bends upward, and never back down; a curve that does this is called log-convex. Demand that the curve keep doing it between the dots too, and in 1922 Harald Bohr and Johannes Mollerup proved that exactly one curve is left: the gamma function, shifted by one, since gamma of n is (n − 1)! for whole numbers. Its value at one and a half gives half factorial: about 0.886, which is the square root of pi divided by two. [Bohr–Mollerup theorem](https://en.wikipedia.org/wiki/Bohr%E2%80%93Mollerup_theorem), [Gamma function](https://en.wikipedia.org/wiki/Gamma_function).
 
 So what explains half factorial? Not the factorials alone, since they allow infinitely many answers. The explanation is the extra demand that leaves only one. That demand is a choice, but not an arbitrary one: it asks the curve to carry on a pattern the factorials already show at every whole number. Log-convexity widened what the factorials can explain, from whole numbers to every number in between, and it shows the same thing the rock did: an explanation is complete only relative to what has been demanded of it. The [Ambiguity Gate](/ambiguity/) tells the same story from the other side, as a case of a word that can be extended in more than one way.
+
+## How this connects to the other gates
+
+Explaining and the [Ambiguity Gate](/ambiguity/) sit closest. A why-question without its contrast is an ambiguous request: "why did it fall?" leaves open "rather than float" or "rather than the vase", and only the asker can supply which. Say a friend texts "why is it so late?" at midnight: the train, the party or the essay? Each reading needs its own answer, two readings make one bit of openness, and an explanation can only begin once that bit is closed. The factorial shows the same move with numbers: infinitely many curves stay open until log-convexity closes them down to one.
+
+The [Model of Reality](/model/) gives Woodward's test a place to stand. Its hungry boy has an eating guard that checks whether his hunger is 4 or more. At hunger 6 the guard passes, the policy lets eating in, and his hunger falls from 6 to 2. Why did he eat then, rather than wait? Because 6 passed the guard. Raise the guard to 7, and he waits; the evening changes. To explain a state in the model is to name the action, guard or policy that, if changed, would have changed it, and to ask a query is, from version 0.16, to hand attention a shape to fill.
+
+The [Possibility Space](/possibility/) says where an explanation stops: at the edge of what the asker has attended to, which is Feynman's point in the model's words. It also says what a good explanation does next. Picture the child at the wall, told that the Earth pulls everything. A new place lights up on the child's map: then why does the Moon not fall? The answer filled one gap and raised a question at the next, and a question, in that gate, marks the spot where an answer is expected. Explaining narrows what was open, and the best explanations open something new.
+
+The [Projection Hypothesis](/projection/) meets Bromberger's flagpole. From a behaviour you can list the rules that produce it but cannot pick the one that did; from a shadow you can work out the pole, but working it out does not say which one caused the other. Imagine a wet street at dawn: rain, a street cleaner and a burst pipe all derive the same wet street. Explaining needs more than the street. The glacier dispute is a projection case too: the geologist's definition projects one intention, sorting by what a thing is made of and how it formed, and everyday speech projects another, sorting by how it looks and feels. Each definition is judged by whether it expresses its own intention, and both can be right.
+
+Further down this page, interpreting an AI model is the same question turned on a machine: the query is "why did the model say this?", and Woodward's test is run on the training data.
 
 ## Application
 

@@ -6,7 +6,7 @@
    "year": 1815,
    "url": "https://doi.org/10.1098/rstl.1815.0024",
    "inner": "find every ψ with ψ(ψ(x)) = x\nψ(x) = −x:  −(−x) = x ✓     ψ(x) = 1/x:  1/(1/x) = x ✓\nif ω works, so does φ⁻¹∘ω∘φ for any invertible φ",
-   "says": "I studied functional equations as a calculus of their own, and one of my questions was the note's: which functions undo themselves when applied twice? Examples like −x and 1/x are easy, and once you have one, disguising it with any invertible change of variable gives many more. These self-undoing functions are what are now called involutions. Take a light switch: press it once for on, press it again for off, and you are back where you started."
+   "says": "I studied functional equations as a calculus of their own, and one of my questions was the idea's: which functions undo themselves when applied twice? Examples like −x and 1/x are easy, and once you have one, disguising it with any invertible change of variable gives many more. These self-undoing functions are what are now called involutions. Take a light switch: press it once for on, press it again for off, and you are back where you started."
   },
   {
    "work": "Linear Associative Algebra (idempotence)",
@@ -22,7 +22,7 @@
    "year": 1870,
    "url": "https://en.wikipedia.org/wiki/Schr%C3%B6der%27s_equation",
    "inner": "Ψ(f(x)) = s·Ψ(x)\n⇒ fⁿ(x) = Ψ⁻¹(sⁿ·Ψ(x)) for any real n\nn = 1/2:  g(x) = Ψ⁻¹(√s·Ψ(x)) gives g(g(x)) = f(x)",
-   "says": "Babbage and Peirce describe the simplest patterns, and I give a machine for all iterates. If my equation can be solved for a change of variable Ψ, applying f becomes multiplying by a constant s, and applying f n times becomes multiplying by sⁿ. Then n can be one half, which answers the note's question of which g gives g(g(x)) = f(x). It is like a fixed deposit growing by the same factor each year: once growth is one multiplier, half a year's growth is just its square root."
+   "says": "Babbage and Peirce describe the simplest patterns, and I give a machine for all iterates. If my equation can be solved for a change of variable Ψ, applying f becomes multiplying by a constant s, and applying f n times becomes multiplying by sⁿ. Then n can be one half, which answers the idea's question of which g gives g(g(x)) = f(x). It is like a fixed deposit growing by the same factor each year: once growth is one multiplier, half a year's growth is just its square root."
   },
   {
    "work": "Reelle analytische Lösungen der Gleichung φ(φ(x)) = e^x",
@@ -34,5 +34,5 @@
   }
  ],
  "ideas": "Composing a function with itself has two centuries of history: involutions and idempotents are the two simplest fixed patterns, and functional square roots exist even for eˣ, though they are not unique. Iteration theory turns these questions into solving equations like Schröder's. An equation like f′(x) = f(f(x)), mixing a derivative with self-composition, is a functional differential equation, a harder class where the classical tools give no general closed form; even the natural guess f(x) = c·xʳ fails, because matching powers demands r² = r − 1, which has no real root.",
- "turn": "Babbage, Peirce, Schröder and Kneser ask me: what do I make of a function whose slope is found by feeding the function into itself?"
+ "turn": "Babbage, Peirce, Schröder and Kneser ask you: what do you make of a function whose slope is found by feeding the function into itself?"
 }

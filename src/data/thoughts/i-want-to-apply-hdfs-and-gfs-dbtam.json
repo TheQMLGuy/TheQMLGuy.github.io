@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I want to apply HDFS and GFS principles to RAG and context engineering. Apache Spark's big move suggests how. With MapReduce on HDFS, every step wrote to disk and read it back, which was safe but agonisingly slow. Spark's RDDs kept data in RAM across the cluster, and if a node crashed it reran the recipe, its lineage. Context could likewise stay hot across operations and remember how each window was built, so a lost piece of a prompt could be re-synthesised without re-fetching the entire vector database."
+   "text": "Picture a cook who, after every step of a recipe, puts the dish in the freezer and takes it out again. That was MapReduce on HDFS: every step wrote to disk and read it back, which was safe but agonisingly slow. Apache Spark's big move was to keep data in RAM across the cluster with RDDs, and if a node crashed, it reran the recipe, its lineage. The same move suggests how HDFS and GFS principles could carry over to RAG and context engineering. Context could likewise stay hot across operations and remember how each window was built, so a lost piece of a prompt could be re-synthesised without re-fetching the entire vector database. What would the recipe for a single prompt look like?"
   }
  ]
 }

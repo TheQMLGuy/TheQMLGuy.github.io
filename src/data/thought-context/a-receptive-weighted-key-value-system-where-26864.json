@@ -6,7 +6,7 @@
    "year": 1973,
    "url": "https://en.wikipedia.org/wiki/Encoding_specificity_principle",
    "inner": "P(recall | cue) is high  ⇔  cue ≈ context at storage\nstate at test = state at learning  ⇒  recall ↑",
-   "says": "I study human memory, and I found that a cue only works to the extent that it matches how the memory was stored. Later diving experiments showed it vividly: words learned underwater came back better underwater. What you retrieve depends on the state you are in when you ask; your note describes the mind I measured. You walk into the kitchen, forget why, and remember the moment you are back at your desk."
+   "says": "I study human memory, and I found that a cue only works to the extent that it matches how the memory was stored. Later diving experiments showed it vividly: words learned underwater came back better underwater. What you retrieve depends on the state you are in when you ask; this idea describes the mind I measured. You walk into the kitchen, forget why, and remember the moment you are back at your desk."
   },
   {
    "work": "Neural networks and physical systems with emergent collective computational abilities (Hopfield network)",
@@ -30,9 +30,9 @@
    "year": 2020,
    "url": "https://arxiv.org/abs/2008.02217",
    "inner": "ξ_new = X · softmax(β · Xᵀ · ξ)\n≡ attention with Q = ξ, K = V = X",
-   "says": "I came to settle the argument between the last two speakers: they are the same mechanism. A modern, continuous Hopfield network has an update rule identical to transformer attention. So the note's system is one idea seen from psychology, physics and deep learning at once. The family's nickname for an uncle and the name on his office door turn out to point to the same man."
+   "says": "I came to settle the argument between the last two speakers: they are the same mechanism. A modern, continuous Hopfield network has an update rule identical to transformer attention. So this system is one idea seen from psychology, physics and deep learning at once. The family's nickname for an uncle and the name on his office door turn out to point to the same man."
   }
  ],
- "ideas": "Psychology found that recall depends on the match between cue and stored context, Hopfield built a memory whose answer depends on its starting state, and attention turned that into a weighted key-value lookup driven by a query from the current state; Ramsauer and colleagues showed the last two are mathematically one. The mechanism the note describes therefore exists. The open ground is what counts as the observer's state (only the current text, or also goals, mood and long history) and how the stored keys should change as the observer changes.",
- "turn": "Tulving, Hopfield, Vaswani and Ramsauer look to me: if the lookup already exists, what should the observer's state really contain?"
+ "ideas": "Psychology found that recall depends on the match between cue and stored context, Hopfield built a memory whose answer depends on its starting state, and attention turned that into a weighted key-value lookup driven by a query from the current state; Ramsauer and colleagues showed the last two are mathematically one. The mechanism the idea describes therefore exists. The open ground is what counts as the observer's state (only the current text, or also goals, mood and long history) and how the stored keys should change as the observer changes.",
+ "turn": "Tulving, Hopfield, Vaswani and Ramsauer look to you: if the lookup already exists, what should the observer's state really contain?"
 }

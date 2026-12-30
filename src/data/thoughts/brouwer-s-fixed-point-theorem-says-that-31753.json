@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Brouwer's fixed-point theorem says that a continuous function f from a non-empty, compact, convex set to itself has some point x with f(x) = x. I want to understand why compactness and convexity make this true. Compactness, meaning closed and bounded in Euclidean space, stops things from running off to infinity or towards an edge the set doesn't include, like 0 or 1 for the open interval (0, 1). Convexity means the straight line between any two points stays inside. This isn't the Extreme Value Theorem, which guarantees maxima and minima."
+   "text": "Picture stirring a cup of coffee and letting it settle: some point of the liquid ends up exactly where it started. Brouwer's fixed-point theorem says that a continuous function f from a non-empty, compact, convex set to itself has some point x with f(x) = x. Why do compactness and convexity make this true? Compactness, meaning closed and bounded in Euclidean space, stops things from running off to infinity or towards an edge the set doesn't include, like 0 or 1 for the open interval (0, 1): there, f(x) = x/2 slides every point toward 0, and 0 is not there to be fixed. Convexity means the straight line between any two points stays inside. This isn't the Extreme Value Theorem, which guarantees maxima and minima. So what is each condition really protecting?"
   }
  ]
 }

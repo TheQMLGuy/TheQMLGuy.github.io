@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "A wall of text in a prompt is a big problem for me. The AI ignores the key points I wanted to make, often overrules them, or maybe never reads them at all. I want to fight this by stripping out filler words, which would increase the signal the AI receives and give my important points a better chance of being followed."
+   "text": "Imagine handing someone a page-long request with three points that really matter buried inside it. A wall of text in a prompt does exactly this to an AI. It ignores the key points the writer wanted to make, often overrules them, or maybe never reads them at all. One way to fight this is stripping out filler words, which increases the signal the AI receives and gives the important points a better chance of being followed. \"Could you please maybe try to summarise this\" asks for the same thing as \"Summarise this\". But once you start cutting, how do you tell filler from the words that hold a prompt together?"
   }
  ]
 }

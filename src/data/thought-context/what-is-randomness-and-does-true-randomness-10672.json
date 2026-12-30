@@ -6,7 +6,7 @@
    "year": 1814,
    "url": "https://en.wikipedia.org/wiki/Laplace%27s_demon",
    "inner": "state now (all positions, all forces) + laws  ⇒  state at any time\nprobability = measure of our ignorance, not of nature",
-   "says": "Imagine an intellect that knew every position and every force: for it nothing would be uncertain, past or future. So for me probability measures our ignorance, not chance in nature. The student's coin flip and lava lamp fit me perfectly: physics all the way down, random only to us. It is like a dice throw that only looks random because nobody watched the hand and the table closely enough."
+   "says": "Imagine an intellect that knew every position and every force: for it nothing would be uncertain, past or future. So for me probability measures our ignorance, not chance in nature. The coin flip and lava lamp fit me perfectly: physics all the way down, random only to us. It is like a dice throw that only looks random because nobody watched the hand and the table closely enough."
   },
   {
    "work": "Bell's theorem (On the Einstein Podolsky Rosen paradox)",
@@ -22,7 +22,7 @@
    "year": 1965,
    "url": "https://en.wikipedia.org/wiki/Kolmogorov_complexity",
    "inner": "x random  ⇔  K(x) ≥ |x| − c   (no much shorter program prints x)\nprograms shorter than n − c bits: fewer than 2^(n−c)  ⇒  fraction of n-bit strings compressible by c bits < 2^(−c)",
-   "says": "Laplace and Bell argue about where randomness comes from, while I define it in the object itself. A sequence is random if no program much shorter than it can produce it, and simple counting shows almost every long sequence is like that. That gives the note's feeling an exact sense: patterned, compressible sequences are a tiny fenced-off minority, and disorder is the default. Take phone numbers: 99999 99999 is easy to say in a few words, while most numbers can only be read out digit by digit."
+   "says": "Laplace and Bell argue about where randomness comes from, while I define it in the object itself. A sequence is random if no program much shorter than it can produce it, and simple counting shows almost every long sequence is like that. That gives the idea's intuition an exact sense: patterned, compressible sequences are a tiny fenced-off minority, and disorder is the default. Take phone numbers: 99999 99999 is easy to say in a few words, while most numbers can only be read out digit by digit."
   },
   {
    "work": "Dynamical Bias in the Coin Toss",
@@ -30,9 +30,9 @@
    "year": 2007,
    "url": "https://doi.org/10.1137/S0036144504446436",
    "inner": "P(lands on the side it started) ≈ 0.51\nmechanical flipper with fixed initial conditions → same side every time",
-   "says": "Kolmogorov speaks of sequences, so we went back to the note's coin. Modelling the physics of a real flip, we found a coin lands on its starting side about 51% of the time, and a machine can make it land the same way every time. That confirms Laplace for coins: a flip is physics, and its randomness lives in our imprecise thumbs."
+   "says": "Kolmogorov speaks of sequences, so we went back to the coin. Modelling the physics of a real flip, we found a coin lands on its starting side about 51% of the time, and a machine can make it land the same way every time. That confirms Laplace for coins: a flip is physics, and its randomness lives in our imprecise thumbs."
   }
  ],
- "ideas": "Previous work separates three kinds of randomness: ignorance of a deterministic system (Laplace, coin flips, chaotic fluids like the lava lamp), incompressibility of a sequence (Kolmogorov), and quantum outcomes, which Bell's theorem shows cannot come from hidden local details. Whether quantum randomness is truly fundamental still depends on how quantum mechanics is interpreted. Algorithmic randomness supports the note's intuition in one exact sense: orderly, compressible sequences are a vanishing minority.",
- "turn": "Laplace, Bell, Kolmogorov and Diaconis's team turn to me. If order is a fence around randomness, who or what builds the fence?"
+ "ideas": "Previous work separates three kinds of randomness: ignorance of a deterministic system (Laplace, coin flips, chaotic fluids like the lava lamp), incompressibility of a sequence (Kolmogorov), and quantum outcomes, which Bell's theorem shows cannot come from hidden local details. Whether quantum randomness is truly fundamental still depends on how quantum mechanics is interpreted. Algorithmic randomness supports the idea's intuition in one exact sense: orderly, compressible sequences are a vanishing minority.",
+ "turn": "Laplace, Bell, Kolmogorov and Diaconis's team turn to you. If order is a fence around randomness, who or what builds the fence?"
 }

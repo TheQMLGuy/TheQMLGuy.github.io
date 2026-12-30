@@ -1,16 +1,16 @@
 ---
-// A long thought in the story format: earlier works as characters, then the ideas, then mine.
+// A long thought in the story format: earlier works as characters, then the ideas, then the idea itself.
 import Base from '../../../layouts/Base.astro';
 import Glyph from '../../../components/Glyph.astro';
 import { url } from '../../../lib/url';
 import { md } from '../../../lib/thoughts';
 import data from '../../../data/long/map-of-possibility.json';
 ---
-<Base title="The Map of Possibility · Thoughts · TheQMLGuy" description="Novelty as what stretches the map of what I count as possible, through attention, the adjacent possible, creativity and exploration versus exploitation, with the earlier work told as characters." active="read">
+<Base title="The Map of Possibility · Thoughts · TheQMLGuy" description="Novelty as what stretches the map of what counts as possible, through attention, the adjacent possible, creativity and exploration versus exploitation, with the earlier work told as characters." active="read">
   <section class="hero">
     <p class="label"><Glyph name="motivation" size={16} /> <a href={url('thoughts/')}>Thoughts</a></p>
     <h1 class="display-l">The map of possibility</h1>
-    <p class="lede">Each of us carries a map of what is possible. Is novelty a surprise inside that map, or the map itself getting bigger?</p>
+    <p class="lede">A child is sure nobody can ride a bicycle without side wheels, until a cousin rides past without them. The bicycle is the same bicycle, yet something new is possible. Each of us carries a map of what is possible. Is novelty a surprise inside that map, or the map itself getting bigger?</p>
   </section>
   <article class="section story">
     {data.highlight && <p class="highlight">{data.highlight}</p>}
@@ -28,8 +28,16 @@ import data from '../../../data/long/map-of-possibility.json';
     <p class="turn">{data.turn}</p>
     <h2 class="part">Ideas from the previous work</h2>
     <div class="ideas" set:html={md(data.ideas)} />
-    <h2 class="part">My thoughts</h2>
+    <h2 class="part">The idea</h2>
     {data.mine.map((p) => <p class="mine">{p}</p>)}
+    <h2 class="part">How this connects to the other gates</h2>
+    <div class="ideas gates">
+      <p>This thought is where the <a href={url('possibility/')}>Possibility Space</a> began, and that gate follows the map version by version: attention first, then the two rings, the directive on either side of the edge, the shrinking, the map inside reality, and curiosity at its edge, where a question marks the spot an answer is expected. A jigsaw with one hole left already tells you the shape of the missing piece. Is a good question any different?</p>
+      <p>The <a href={url('model/')}>Model of Reality</a> draws the same line from the other side. Its version 0.14 separates everything that could happen from the sample a person has actually lived. Judge a city by the three streets you walk every day, and everything you know is true, yet most of the city is missing. The map of possibility is drawn from that sample, which is why it is always smaller than reality.</p>
+      <p>The <a href={url('projection/')}>Projection Hypothesis</a> says a copy of a copy is no closer to reality, and Plato's cave stands in both places for that reason. A map of possibility drawn from someone else's account of what can be done is a projection of a projection. Hear that a trail is impassable from someone who heard it from someone else, and ask: who actually stood at the trail?</p>
+      <p>The <a href={url('ambiguity/')}>Ambiguity Gate</a> asks, before acting on a request, what it leaves unspecified and who can supply it. A directive outside the map is the extreme case: it leaves the whole "how" open, because the person asked has never done it. The one who can supply the missing part is often someone in the outer ring, who has.</p>
+      <p>The <a href={url('explainability/')}>Explainability Gate</a> asks what an explanation does, and Peirce's abduction is one answer: it invents a hypothesis that makes a surprising fact expected. That adds a room to the map rather than lighting a corner. A wet floor in a dry week makes you guess at a leaking pipe you had never thought about. Explaining narrows what a question leaves open, and here it also opens new places to look.</p>
+    </div>
   </article>
 </Base>
 

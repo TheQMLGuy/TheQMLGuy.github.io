@@ -5,7 +5,7 @@
    "by": "Programming languages research",
    "url": "https://en.wikipedia.org/wiki/Source-to-source_compiler",
    "inner": "translate(whole program in TypeScript) → JavaScript      # deterministic, routine\ncarry(edit Δ in Kotlin) → Electron needs map(place in Kotlin) = place in Electron\n# no such map exists for two hand-written codebases",
-   "says": "I translate whole programs from one language to another deterministically, every day. But the note asks for something else: carrying single edits between two codebases written separately by hand. Those two drift apart in structure, so an edit in one has no fixed place in the other, and without that map no deterministic tool knows where the change belongs. Take two cooks who wrote the same dish in their own notebooks: a pinch more salt in one has no fixed line in the other."
+   "says": "I translate whole programs from one language to another deterministically, every day. But the idea asks for something else: carrying single edits between two codebases written separately by hand. Those two drift apart in structure, so an edit in one has no fixed place in the other, and without that map no deterministic tool knows where the change belongs. Take two cooks who wrote the same dish in their own notebooks: a pinch more salt in one has no fixed line in the other."
   },
   {
    "work": "Model-Driven Architecture",
@@ -21,7 +21,7 @@
    "year": 2007,
    "url": "https://doi.org/10.1145/1232420.1232424",
    "inner": "get : S → V      put : V × S → S\nget(put(v, s)) = v      (PutGet)\nput(get(s), s) = s      (GetPut)",
-   "says": "I am the rigorous version of what the note asks for: an edit on one side propagated to the other, deterministically, with proven guarantees. But I work only when the correspondence between the two sides is written down in advance. Two Kotlin and Electron apps grown separately lack that correspondence, so, like the Object Management Group, I would design the link first. Picture a two-language dictionary: it can carry each change across only once the pairs of words are written down."
+   "says": "I am the rigorous version of what the idea asks for: an edit on one side propagated to the other, deterministically, with proven guarantees. But I work only when the correspondence between the two sides is written down in advance. Two Kotlin and Electron apps grown separately lack that correspondence, so, like the Object Management Group, I would design the link first. Picture a two-language dictionary: it can carry each change across only once the pairs of words are written down."
   },
   {
    "work": "Kotlin Multiplatform and Compose Multiplatform",
@@ -32,5 +32,5 @@
   }
  ],
  "ideas": "Deterministic syncing between two hand-written codebases in different languages is not practical in general, because nothing tells a tool where each change belongs. What works deterministically is a single source of truth, such as a shared model or shared Kotlin code, from which each platform is generated or compiled. Two-way sync with guarantees exists, but only when the correspondence is designed up front.",
- "turn": "The transpiler, the Object Management Group, the lens builders and JetBrains put it to me: would I rather keep two codebases and build the map between them, or give up one of them for a single source?"
+ "turn": "The transpiler, the Object Management Group, the lens builders and JetBrains put it to you: would you rather keep two codebases and build the map between them, or give up one of them for a single source?"
 }

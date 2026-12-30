@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I want games as loading screens, like Snake running while something loads. Waiting is dead time that often feels longer than it is, and a micro-game turns it into something I actively do. It could even warm me up for what comes next, like a quick logic puzzle before a strategy game, or balancing a scale while a banking app authenticates. The risk is that the game reminds people the system is slow, or yanks them out of it just as they get absorbed."
+   "text": "Picture a progress bar crawling while you stare at it. Waiting is dead time, and it often feels longer than it is. Now put Snake on that screen while something loads, and the wait becomes something you actively do. The game could even warm you up for what comes next: a quick logic puzzle before a strategy game, or balancing a scale while a banking app authenticates. Two risks come with it. The game may remind people that the system is slow, and it may yank them out just as they get absorbed. How would you build a waiting game that avoids both?"
   }
  ]
 }

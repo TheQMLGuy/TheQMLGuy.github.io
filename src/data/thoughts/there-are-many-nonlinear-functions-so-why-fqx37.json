@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "There are many nonlinear functions, so why ReLU and sigmoid rather than sin, cos or eˣ? A useful activation must break linearity, keep gradients usable and be cheap to compute. Oscillating or explosive derivatives can cancel or blow up signals across layers. The classics are imperfect too: sigmoid squashes values and causes vanishing gradients, while ReLU acts like a mask that preserves variance. I want to view activation design as controlling the singular values of the forward-backward Jacobian, which might also suggest new hybrids such as smoother gates like GELU."
+   "text": "Picture a signal passing through a hundred layers: shrink it by 0.9 at each one and it ends at about 0.00003 of its size. There are many nonlinear functions, so why ReLU and sigmoid rather than sin, cos or eˣ? A useful activation must break linearity, keep gradients usable and be cheap to compute. Oscillating or explosive derivatives can cancel or blow up signals across layers. The classics are imperfect too: sigmoid squashes values and causes vanishing gradients, while ReLU acts like a mask that preserves variance. One lens holds all of this: activation design as controlling the singular values of the forward-backward Jacobian, which might also suggest new hybrids such as smoother gates like GELU. If those singular values were the target, what would you design?"
   }
  ]
 }

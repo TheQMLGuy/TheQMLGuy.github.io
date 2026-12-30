@@ -29,9 +29,9 @@
    "year": 2014,
    "url": "https://www.linuxjournal.com/content/docker-lightweight-linux-containers-consistent-development-and-deployment",
    "inner": "FROM python:3.12\nCOPY requirements.txt .\nRUN pip install -r requirements.txt\n# same image on laptop and server; shares the host's kernel",
-   "says": "Wiggins listed the pains; I explained how Docker answers several of them. An application and its libraries are packed into an image that runs the same everywhere, lighter than a virtual machine because it shares the host's kernel. One honest point for the note's questions: Docker does not abolish configuration, it moves it into a written, repeatable recipe, and a shared kernel means containers are not fully separate machines. A tiffin packed with the whole meal and its own spices tastes the same in any office, but everyone still eats in the same building."
+   "says": "Wiggins listed the pains; I explained how Docker answers several of them. An application and its libraries are packed into an image that runs the same everywhere, lighter than a virtual machine because it shares the host's kernel. One honest point for the idea's questions: Docker does not abolish configuration, it moves it into a written, repeatable recipe, and a shared kernel means containers are not fully separate machines. A tiffin packed with the whole meal and its own spices tastes the same in any office, but everyone still eats in the same building."
   }
  ],
  "ideas": "A Socratic exploration of Docker can follow the history as a chain of questions: why did software break when moved between machines, what did chroot and namespaces isolate, what does an image freeze, and what does it still leave outside. The honest answer to configuration hell is that Docker writes configuration down as a repeatable recipe rather than removing it, and that containers share the host's kernel.",
- "turn": "Plato, the Unix developers, Wiggins and Merkel turn to me. What is the first question I would ask myself about why software breaks when it moves?"
+ "turn": "Plato, the Unix developers, Wiggins and Merkel turn to you: what is the first question you would ask about why software breaks when it moves?"
 }

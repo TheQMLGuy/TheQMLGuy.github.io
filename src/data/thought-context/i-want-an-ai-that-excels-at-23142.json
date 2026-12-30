@@ -30,9 +30,9 @@
    "year": 2018,
    "url": "https://arxiv.org/abs/1804.03209",
    "inner": "dataset = one-second clips of about 35 words from thousands of speakers\nbenchmark: accuracy(model) under a fixed size budget",
-   "says": "My predecessors' small models could not be compared fairly without a shared test, so I released one: many short recordings of spoken command words, made for training and comparing tiny on-device models. It made small-footprint keyword spotting a standard benchmark, which is where the note's AI could be measured. Picture a common exam paper for all schools: only with the same paper can you compare who taught best."
+   "says": "My predecessors' small models could not be compared fairly without a shared test, so I released one: many short recordings of spoken command words, made for training and comparing tiny on-device models. It made small-footprint keyword spotting a standard benchmark, which is where the idea's AI could be measured. Picture a common exam paper for all schools: only with the same paper can you compare who taught best."
   }
  ],
  "ideas": "Recognising key words cheaply is a well-studied problem in two forms. In text, frequency statistics like TF-IDF already find key words with almost no resources. In speech, small convolutional networks trained on benchmarks like Speech Commands listen continuously on microcontrollers, so the real design question is how much accuracy each extra kilobyte buys.",
- "turn": "Spärck Jones, Chen's team, the Hello Edge team and Warden turn to me. Do I mean key words on a page or in a voice, and how small a budget am I aiming for?"
+ "turn": "Spärck Jones, Chen's team, the Hello Edge team and Warden turn to you: key words on a page or in a voice, and how small a budget?"
 }

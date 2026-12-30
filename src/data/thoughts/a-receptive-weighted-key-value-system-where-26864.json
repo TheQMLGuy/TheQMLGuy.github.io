@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "A receptive weighted key-value system, where retrieval depends on the observer's current state."
+   "text": "Say you walk into the kitchen, forget why, and remember the moment you are back at your desk. The memory never left; what changed was the state you asked from. Now picture a store built that way on purpose: a receptive weighted key-value system, where retrieval depends on the observer's current state. Every item has a key, the current state is matched against all of them, and the closer matches weigh more in what comes back. So what belongs in that state?"
   }
  ]
 }

@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "What if attention were trained in two stages? First, a binary stage decides whether each connection is needed at all. Then gradient training runs only where a connection was established, learning how much weight it gets. This separates learning where to look from learning how to weigh. The risk I have to handle is that a wrong early cut is permanent: if the first stage masks a relevant token, say in a legal document I am summarizing, the second stage can never recover it, however much signal it carries."
+   "text": "Picture reading a long legal document by first deciding which sentences to look at at all, and only then deciding how much each one matters. What if attention were trained in two stages? First, a binary stage decides whether each connection is needed at all. Then gradient training runs only where a connection was established, learning how much weight it gets. This separates learning where to look from learning how to weigh. The risk is that a wrong early cut is permanent: if the first stage masks a relevant token, say in a legal document being summarized, the second stage can never recover it, however much signal it carries. How could the second stage ever tell the first that it cut too much?"
   }
  ]
 }

@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I want modular LLMs: train one model on a large task, then extract the parts that do specific things. A face recognition system might have parts that draw lines and others that recognise a nose, and I'd lift those out and reuse them elsewhere, like transplanting an organ into a new body. Modules could then be updated or swapped without retraining everything, which might avoid catastrophic forgetting. The catch is that cross-domain insight may come from dense connections, so cutting a model apart could leave isolated silos."
+   "text": "Imagine a surgeon who lifts an organ out of one body and gives it to another. Modular LLMs would do the same with a trained model: train one model on a large task, then extract the parts that do specific things. A face recognition system might have parts that draw lines and others that recognise a nose, and those parts could be lifted out and reused elsewhere, like transplanting an organ into a new body. Modules could then be updated or swapped without retraining everything, which might avoid catastrophic forgetting. The catch is that cross-domain insight may come from dense connections, so cutting a model apart could leave isolated silos. Does the insight live in the organs, or in the wiring between them?"
   }
  ]
 }

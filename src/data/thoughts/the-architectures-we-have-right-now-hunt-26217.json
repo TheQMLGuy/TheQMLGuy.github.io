@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "The architectures we have right now hunt for general patterns, but they fail miserably at rule-based work. I want such a model to coordinate with a second, fact-based architecture. That second one would use logic and similar methods to find the correct fact and store it inside itself as a triplet of key, relation and value. For example, India, capital, Delhi, or Uttar Pradesh, capital, Lucknow. The pattern learner would handle the general side, while this partner keeps exact facts that can be looked up directly."
+   "text": "Ask a pattern-hunting model for a capital city and it may answer fluently and wrongly. The architectures we have right now hunt for general patterns, but they fail miserably at rule-based work. Such a model could coordinate with a second, fact-based architecture. That second one would use logic and similar methods to find the correct fact and store it inside itself as a triplet of key, relation and value: for example, India, capital, Delhi, or Uttar Pradesh, capital, Lucknow. The pattern learner would handle the general side, while this partner keeps exact facts that can be looked up directly. How would such a partner know a new triple is true before storing it?"
   }
  ]
 }

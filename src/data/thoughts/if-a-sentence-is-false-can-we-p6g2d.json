@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "If a sentence is false, can we calculate how far it is from the truth? I want to know whether falsehood can be measured as a distance, so that a statement is not only marked wrong but also placed some amount away from being true."
+   "text": "Say two friends guess how many sweets are in a jar that holds 100. One says 99, the other says 20. Both are wrong, yet one is clearly closer. So if a sentence is false, can we calculate how far it is from the truth? The idea is to measure falsehood as a distance, so that a statement is not only marked wrong but also placed some amount away from being true. What would that distance be measured in?"
   }
  ]
 }

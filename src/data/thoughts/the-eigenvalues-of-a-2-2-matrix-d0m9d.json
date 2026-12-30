@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "The eigenvalues of a 2×2 matrix can be calculated directly as λ = (T ± √((a−d)² + 4bc))/2, where T = a + d is the trace. These are the roots of λ² − Tλ + (ad − bc) = 0. The quantity under the square root, D, decides their nature. If D is positive and the entries are real, they are real and distinct. If D is zero they coincide, giving a multiple of the identity or a Jordan block. If D is negative they form a complex conjugate pair, meaning rotation with scaling."
+   "text": "Picture a 2×2 matrix acting on the plane: it may stretch arrows along fixed directions, or spin them. The eigenvalues of a 2×2 matrix can be calculated directly as λ = (T ± √((a−d)² + 4bc))/2, where T = a + d is the trace. These are the roots of λ² − Tλ + (ad − bc) = 0. The quantity under the square root, D, decides their nature. If D is positive and the entries are real, they are real and distinct. If D is zero they coincide, giving a multiple of the identity or a Jordan block. If D is negative they form a complex conjugate pair, meaning rotation with scaling. Take a = d = 0, b = −1, c = 1: D = 0 + 4(−1)(1) = −4, so the eigenvalues are ±i, a pure quarter turn. Why should one number under a square root decide between stretch and spin?"
   }
  ]
 }

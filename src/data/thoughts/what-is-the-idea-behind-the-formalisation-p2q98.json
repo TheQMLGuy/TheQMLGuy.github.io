@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "What is the idea behind the formalisation of something?"
+   "text": "Say two people disagree about whether an argument holds. One way out is to rewrite it in a language so strict that nobody has to trust anybody's intuition. What is the idea behind the formalisation of something?"
   }
  ]
 }

@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "What is the difference between an anomaly and an outlier? I think of an outlier as extreme but still following the same rules, like a car doing 100 mph where the limit is 65. A car doing 100 mph against traffic is an anomaly because it contradicts the system's logic. We usually discard outliers, yet anomaly detection hunts for exactly the unusual points. So if I dismiss a spike as noise, I might be erasing the first evidence that my model of normal is too small."
+   "text": "Picture a highway where the limit is 65 mph. What is the difference between an anomaly and an outlier? An outlier is extreme but still follows the same rules, like a car doing 100 mph on that highway. A car doing 100 mph against traffic is an anomaly, because it contradicts the system's logic. We usually discard outliers, yet anomaly detection hunts for exactly the unusual points. So dismissing a spike as noise might erase the first evidence that a model of normal is too small. What would change if every strange point were treated as a question instead of a mistake?"
   }
  ]
 }

@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Probability can be related to unit vectors. A distribution is a list of non-negative numbers summing to 1, so taking the square root of each gives a vector of length 1, a point on a unit sphere. Angles then measure how distinguishable two distributions are, and their inner product is the Bhattacharyya coefficient. It parallels quantum mechanics, where squared components of a unit state vector give probabilities. I want to ask what rotating such a vector would mean, and whether Bayesian updating could be written as an orthogonal transformation."
+   "text": "Take a coin that lands heads with probability 0.64 and tails with 0.36. Probability can be related to unit vectors. A distribution is a list of non-negative numbers summing to 1, so taking the square root of each gives a vector of length 1: here (0.8, 0.6), a point on a unit sphere. Angles then measure how distinguishable two distributions are, and their inner product is the Bhattacharyya coefficient. It parallels quantum mechanics, where squared components of a unit state vector give probabilities. Two questions stay open. What would rotating such a vector mean? And could Bayesian updating be written as an orthogonal transformation?"
   }
  ]
 }

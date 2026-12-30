@@ -2,21 +2,29 @@
 title: "The projection hypothesis"
 ---
 
-I look at things through two lenses already: is it reality or a model of reality, and what does my map of possibility hold. This page is about a third lens, a sister of the first. Everything is a projection of reality. When the rules come from a human, or from anything whose intention we can assess, the intention plays the part of reality and the rule is its projection. So when I meet a rule, I ask two questions before I argue about the rule itself: is the intention right, and does the rule carry that intention faithfully, without drifting toward one we would not want.
+Most people were told as children to be home by a certain hour. Say the rule was "Be home by 8." In summer it worked perfectly. Then winter came, dark by 6, and a child could walk in at 7:55, having obeyed the rule to the minute, after two hours on dark streets. Nobody broke anything, and yet something went wrong.
+
+The site already looks at things through two lenses: is this reality or a model of reality, and what does the map of possibility hold. This page is about a third, a sister of the first. Everything is a projection of reality. When a rule comes from a person, or from anything whose intention can be assessed, the intention plays the part of reality and the rule is its projection. So before arguing about a rule itself, two questions come first: is the intention right, and does the rule carry that intention faithfully, without drifting toward one nobody would want? A country's constitution, and the long debates over what its articles mean, are this pair of questions at full scale.
 
 ## The rule and its shadow
 
-First without an analogy. An intention has many sides. A rule has to be short enough to write down, read and follow, so it keeps a few of those sides and drops the rest. In the situations the rule-maker had in mind, what was dropped does not matter, and the rule behaves just like the intention. In a situation nobody pictured, the dropped part comes back, and the rule does something the intention never asked for. The rule was a projection all along. The new situation only made the loss visible.
+First without an analogy. An intention has many sides. A rule has to be short enough to write down, read and follow, so it keeps a few of those sides and drops the rest. In the situations the rule-maker had in mind, what was dropped does not matter, and the rule behaves just like the intention. In a situation nobody pictured, the dropped part comes back, and the rule does something the intention never asked for. The rule was a projection all along. The new situation only made the loss visible. So the main work sits with the intention: deciding how to project it through rules, making sure the rules carry only what was intended, and checking whether the intention was right in the first place.
 
-Now with an analogy. A parent tells a child, "Be home by 8." The intention is that the child is safe and not out after dark. In summer, 8 o'clock is still light, so the rule and the intention agree. In winter it is dark by 6. A child who walks in at 7:55 has obeyed the rule perfectly and walked home in the dark for two hours. Nobody broke anything. The rule simply kept the clock and dropped the daylight, and winter showed what had been dropped.
+Now with the analogy from the opening. The parent's intention is that the child is safe and not out after dark. In summer the rule and the intention agree; in winter they split, because the rule kept the clock and dropped the daylight.
+
+## Two more turns of the same idea
+
+The road can also be walked the other way. Start from a behaviour that has already appeared, treat it as the intention, and map out the rules that could achieve it, or that could explain how the phenomenon emerged. That is the direction of ruliology, the study of rules and what they do when they run. The difficulty is that many rules can give the same behaviour on every case seen so far, so the walk back ends in a list of candidates, not one rule.
+
+And the question "is this reality, or a model of it?" turns out not to be complete. If a thing is reality, how is it projected? If it is not, what is it a projection of? There is an ultimate reality, and then there are layers of projection under it. One thing can be a projection of another and still not be a reality in itself. The versions on this page take up both turns: version 0.2 the walk back, version 0.3 the layers.
 
 ## What the previous work says
 
 **Plato, on shadows.** In the *Republic*, Book VII, Socrates describes prisoners chained facing a wall since childhood, a fire behind them and people carrying objects between the fire and the prisoners. Their internal thoughts: *object, lit by fire, falls on wall as shadow; shadow is all we see; therefore shadow = real.* In plain words, Plato says: what we take for the thing may be only its outline thrown on a flat surface. It is like judging a person only by their silhouette on a curtain.
 
-**Plotinus, on layers flowing from one source.** In the third century Plotinus taught that everything flows from the One: Intellect comes first from it, Soul from Intellect, and matter lies lowest, still coming from the One through the levels above. His internal thoughts: *One → Intellect → Soul → matter; each level from the one above; the source is not lessened by what flows from it.* In plain words, Plotinus says: what I meet is several steps removed from the source, and each step is an image of the one before it. It is like a photo of a photo of a painting.
+**Plotinus, on layers flowing from one source.** In the third century Plotinus taught that everything flows from the One: Intellect comes first from it, Soul from Intellect, and matter lies lowest, still coming from the One through the levels above. His internal thoughts: *One → Intellect → Soul → matter; each level from the one above; the source is not lessened by what flows from it.* In plain words, Plotinus says: what we meet is several steps removed from the source, and each step is an image of the one before it. It is like a photo of a photo of a painting.
 
-**Immanuel Kant, on the thing in itself.** Kant split the thing as it is in itself from the thing as it appears to us. His internal thoughts: *thing in itself → shaped by the forms of my senses and understanding → appearance; I know the appearance, never the thing behind it.* In plain words, Kant says: I only ever meet a thing through the shape my mind gives it. It is like seeing the world through glasses I can never take off.
+**Immanuel Kant, on the thing in itself.** Kant split the thing as it is in itself from the thing as it appears to us. His internal thoughts: *thing in itself → shaped by the forms of my senses and understanding → appearance; I know the appearance, never the thing behind it.* In plain words, Kant says: we only ever meet a thing through the shape our minds give it. It is like seeing the world through glasses that can never be taken off.
 
 **The mathematicians, on projection.** In linear algebra a projection is a map that, applied twice, does nothing more than applied once. Their internal thoughts: *P² = P; P(x, y, z) = (x, y, 0); the kernel {(0, 0, z)} is sent to zero and cannot be recovered.* In plain words, they say: flatten a three-dimensional point onto the floor and the height is gone for good. Two points at different heights land on the same spot. It is like a photo of a staircase taken from straight above: every step looks like it is on the same level.
 
@@ -42,11 +50,11 @@ Now with an analogy. A parent tells a child, "Be home by 8." The intention is th
 
 ## They look at each other
 
-Plato and the mathematicians agree that a projection keeps an outline and loses a dimension, and Plotinus and Kant add that between the source and what I see there may be more than one layer. The lawyers name the two sides of a rule, letter and spirit, and the purposivists and the originalists argue over where to look for the spirit: in the purpose, or in the authors. The Constituent Assembly answers by writing the purpose down before the rules. Goodhart and the AI researchers show what happens when the letter is chased and the spirit is forgotten. Kripke warns that past cases never pin down one rule, and Putnam that one result can come from many mechanisms. Wolfram and Conway go the other way, from rules to the behaviour they make. Then they turn to me: if the behaviour is the intention, can we walk back from it to the rules, and check both?
+Plato and the mathematicians agree that a projection keeps an outline and loses a dimension, and Plotinus and Kant add that between the source and what is seen there may be more than one layer. The lawyers name the two sides of a rule, letter and spirit, and the purposivists and the originalists argue over where to look for the spirit: in the purpose, or in the authors. The Constituent Assembly answers by writing the purpose down before the rules. Goodhart and the AI researchers show what happens when the letter is chased and the spirit is forgotten. Kripke warns that past cases never pin down one rule, and Putnam that one result can come from many mechanisms. Wolfram and Conway go the other way, from rules to the behaviour they make. Then they turn to the reader: if the behaviour is the intention, can we walk back from it to the rules, and check both?
 
 ## Ideas from the previous work
 
-A worked example, offered as an idea to think with, not as my view.
+A worked example, offered as an idea to think with.
 
 - **The intention:** every child gets a fair share of the sweets.
 - **A rule that projects it:** everyone gets 3.
@@ -59,21 +67,15 @@ A worked example, offered as an idea to think with, not as my view.
 
 On the box of 12 the two rules cannot be told apart, which is Kripke's plus and quus and Putnam's two mousetraps. Only the box of 10 shows which rule carried the intention.
 
-Open questions that came up and that I have not taken as my own: if many rules can produce the same behaviour, which one should be chosen; who checks whether an intention is right, and against what; and whether the walk back from an emergent behaviour to its rules can ever be finished, given that some rules can only be known by running them.
+Open questions that came up: if many rules can produce the same behaviour, which one should be chosen; who checks whether an intention is right, and against what; and whether the walk back from an emergent behaviour to its rules can ever be finished, given that some rules can only be known by running them.
 
-## My thoughts
+## How this connects to the other gates
 
-I have one more fundamental way of thinking: the projection hypothesis. It's a sister concept of reality: everything is a projection of reality.
+In the [Model of Reality](/model/), a running rule is a guard, a condition checked before an action. The parent's guard reads the clock where the intention wanted the light. On the [Possibility Space](/possibility/), a rule made in June could not picture December, and the dropped side came back exactly where the map ended.
 
-Why do I tie it to intention? If the rules are formed by a human, or by anything whose intention we can assess, then for those rules the intention is the reality, and the rule is its projection.
+The [Ambiguity Gate](/ambiguity/) asks what a request leaves open and who can supply it: "share fairly" leaves open equal or by need. The [Explainability Gate](/explainability/) asks what makes an answer to "why" good. Why did the obedient child walk home in the dark? Because the rule kept the clock and dropped the daylight, and changing the rule to "home before dark" would change winter. The answer narrows one question and opens the next: what is an intention itself checked against?
 
-So rather than just arguing about the rule, there are two things: whether the intention is right, and whether the rule properly projects the intention, so that it doesn't get deviated to an intention we wouldn't want. Like the constitution, and the debates we have about it.
-
-The main thing is the intention: how we decide to project our intentions through rules, make sure those rules only represent what our intention was, and also check whether our intention was right or not.
-
-A field that inspired me a lot is ruliology: studying rules and their emergent behaviour. Taking an emergent behaviour, which is intention in this case, and then mapping out the rules that can achieve that intention, or explain the emergence of a phenomenon.
-
-I don't think "is this reality, or a model of it?" is the complete thing. If this is reality, how do we project it? And if it is not reality, what is it a projection of? There is an ultimate reality, and then there are layers of projection. One thing can be a projection of another, and it still wouldn't be a reality in itself.
+That is what went wrong on the winter evening. Nobody broke the rule; the rule was a projection of an intention, and winter was the first situation that showed what the projection had left out.
 
 ## Sources
 

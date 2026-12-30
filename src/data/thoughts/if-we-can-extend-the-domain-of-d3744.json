@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "If we can extend the domain of factorial, which is analytic continuation through the Gamma function, then we can also extend nCr and nPr and treat them as multivariable functions. Both are just ratios of factorials, so nCr becomes Γ(z+1) divided by Γ(w+1)Γ(z−w+1), and nPr becomes Γ(z+1) divided by Γ(z−w+1), defined for complex z and w away from the poles. The open question is what choosing a fractional number of things means, and whether identities like the binomial theorem or Vandermonde's convolution carry over."
+   "text": "Say you have 5 friends and want to choose 2 of them. There are 10 ways, because 5! divided by 2! times 3! is 120 divided by 12. Now ask for 2.5 friends, and counting has no answer. But the domain of factorial can be extended, by analytic continuation through the Gamma function, and then nCr and nPr extend too and can be treated as multivariable functions. Both are just ratios of factorials, so nCr becomes Γ(z+1) divided by Γ(w+1)Γ(z−w+1), and nPr becomes Γ(z+1) divided by Γ(z−w+1), defined for complex z and w away from the poles. The open question is what choosing a fractional number of things means, and whether identities like the binomial theorem or Vandermonde's convolution carry over. What would it mean to choose half of one thing?"
   }
  ]
 }

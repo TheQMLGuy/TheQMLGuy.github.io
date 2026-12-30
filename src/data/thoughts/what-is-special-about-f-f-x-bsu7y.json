@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "What is special about f(f(x))? I want to understand how composing functions changes their behaviour, especially when the inner function is the derivative of the outer one, or when both are the same. With identical copies, f∘f can return the input (an involution) or equal f itself (idempotence), and we can ask which g satisfies g(g(x)) = f(x). With the derivative inside, e^x gives e^(e^x), while the equation f′(x) = f(f(x)) makes a function's rate of change refer back to itself."
+   "text": "Picture a light switch: press it twice and you are back where you started. What is special about f(f(x))? The question is how composing functions changes their behaviour, especially when the inner function is the derivative of the outer one, or when both are the same. With identical copies, f∘f can return the input (an involution) or equal f itself (idempotence): f(x) = −x gives −(−x) = x, while rounding 2.7 gives 3 and rounding 3 gives 3 again. We can also ask which g satisfies g(g(x)) = f(x). With the derivative inside, e^x gives e^(e^x), while the equation f′(x) = f(f(x)) makes a function's rate of change refer back to itself. What kind of function could live by that rule?"
   }
  ]
 }

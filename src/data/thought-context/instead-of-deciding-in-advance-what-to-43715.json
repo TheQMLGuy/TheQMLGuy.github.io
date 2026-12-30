@@ -6,7 +6,7 @@
    "year": 1920,
    "url": "https://en.wikipedia.org/wiki/Price_discrimination",
    "inner": "first degree:  pᵢ = WTPᵢ  (each buyer's maximum)\nconsumer surplus = Σ (WTPᵢ − pᵢ) = 0",
-   "says": "I classified price discrimination. Charging each buyer close to the most they would pay is what I called first degree, and behaviour-based offers are an attempt at it. It can raise profit, but in its pure form it moves all the value from the buyer to the seller, which is not quite the note's reasonable for them. A street vendor who looks at your shoes and your phone before naming the price is doing it by eye."
+   "says": "I classified price discrimination. Charging each buyer close to the most they would pay is what I called first degree, and behaviour-based offers are an attempt at it. It can raise profit, but in its pure form it moves all the value from the buyer to the seller, which is not quite the idea's reasonable for them. A street vendor who looks at your shoes and your phone before naming the price is doing it by eye."
   },
   {
    "work": "Fairness as a Constraint on Profit Seeking",
@@ -22,7 +22,7 @@
    "year": 1998,
    "url": "https://en.wikipedia.org/wiki/Information_Rules",
    "inner": "menu = { basic: p₁, pro: p₂ },  same for everyone\nbuyer i picks argmax_v ( valueᵢ(v) − p_v )",
-   "says": "We offer a way around Kahneman's trap. Instead of guessing each person's price, publish a menu of versions at different prices and let buyers sort themselves. You get much of the gain of personalisation while everyone sees the same menu, which keeps it fair in the sense the note cares about. It is like a cinema selling recliner, regular and front-row seats at different prices: everyone sees the same price board and picks for themselves."
+   "says": "We offer a way around Kahneman's trap. Instead of guessing each person's price, publish a menu of versions at different prices and let buyers sort themselves. You get much of the gain of personalisation while everyone sees the same menu, which keeps it fair in the sense the idea cares about. It is like a cinema selling recliner, regular and front-row seats at different prices: everyone sees the same price board and picks for themselves."
   },
   {
    "work": "Star Wars Battlefront II loot box controversy",
@@ -30,9 +30,9 @@
    "year": 2017,
    "url": "https://en.wikipedia.org/wiki/Star_Wars_Battlefront_II_(2017_video_game)",
    "inner": "paid items → gameplay power  ⇒  P(win) depends on spend\n⇒ backlash, regulators look at loot boxes, purchases pulled before launch",
-   "says": "I am the cautionary tale. I sold items that gave gameplay power, and the backlash from players was so large that governments examined loot boxes and the paid items were pulled before launch. The note's cap is the right instinct, and my story says to go further: selling advantage at all, even capped, can damage trust across the whole player base. Think of a cricket league that sells a slightly longer bat to whoever pays: even a small edge makes everyone stop trusting the scores."
+   "says": "I am the cautionary tale. I sold items that gave gameplay power, and the backlash from players was so large that governments examined loot boxes and the paid items were pulled before launch. The idea's cap is the right instinct, and my story says to go further: selling advantage at all, even capped, can damage trust across the whole player base. Think of a cricket league that sells a slightly longer bat to whoever pays: even a small edge makes everyone stop trusting the scores."
   }
  ],
- "ideas": "Behaviour-based offers are personalised price discrimination, which economics says can raise sales but is often judged unfair once people compare prices. Game history adds that selling gameplay advantage, rather than cosmetics or convenience, is what angers other players most. Previous work points to transparent menus, personalising which items are shown rather than their price, and keeping purchases away from competitive power, which fits the note's fairness cap; some regions also regulate personalised pricing.",
- "turn": "Pigou, Kahneman, Knetsch, Thaler, Shapiro, Varian and EA's story turn to me. Should my personalisation change the price, or only which items each player sees?"
+ "ideas": "Behaviour-based offers are personalised price discrimination, which economics says can raise sales but is often judged unfair once people compare prices. Game history adds that selling gameplay advantage, rather than cosmetics or convenience, is what angers other players most. Previous work points to transparent menus, personalising which items are shown rather than their price, and keeping purchases away from competitive power, which fits the idea's fairness cap; some regions also regulate personalised pricing.",
+ "turn": "Pigou, Kahneman, Knetsch, Thaler, Shapiro, Varian and EA's story turn to you. Should personalisation change the price, or only which items each player sees?"
 }

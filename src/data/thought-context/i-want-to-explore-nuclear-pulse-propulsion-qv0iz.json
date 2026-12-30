@@ -6,7 +6,7 @@
    "year": 1955,
    "url": "https://en.wikipedia.org/wiki/Nuclear_pulse_propulsion",
    "inner": "kick per pulse:  Δv = η · m_d · v_d / M\n(m_d, v_d: mass and speed of debris hitting the vehicle;  M: vehicle mass)\nN pulses:  Δv_total ≈ Σ Δvᵢ",
-   "says": "We worked out, in a classified Los Alamos report, the note's idea: push a vehicle with explosions set off behind it. Each blast throws debris against the vehicle and hands over a kick of momentum, and many kicks add up. The point is that this debris moves far faster than any chemical rocket's exhaust. A swing pushed again and again from behind gets only brief pushes, yet they add up to a big ride."
+   "says": "We worked out, in a classified Los Alamos report, the idea: push a vehicle with explosions set off behind it. Each blast throws debris against the vehicle and hands over a kick of momentum, and many kicks add up. The point is that this debris moves far faster than any chemical rocket's exhaust. A swing pushed again and again from behind gets only brief pushes, yet they add up to a big ride."
   },
   {
    "work": "Project Orion",
@@ -34,5 +34,5 @@
   }
  ],
  "ideas": "Nuclear pulse propulsion is one of the most thoroughly studied advanced propulsion ideas and, on paper, one of the few able to move large masses quickly across the solar system. Its central engineering problem, surviving repeated blasts, was handled in Orion with a pusher plate and shock absorbers. What stopped it was the 1963 treaty, fallout risk and politics, and later work moved toward small fusion pulses to keep the idea while dropping the bombs.",
- "turn": "Ulam and Everett, Taylor and Dyson, the treaty's signers and the Daedalus team look to me: if the physics works and the law forbids it, which wall do I want to explore first?"
+ "turn": "Ulam and Everett, Taylor and Dyson, the treaty's signers and the Daedalus team turn to you: if the physics works and the law forbids it, which wall would you explore first?"
 }

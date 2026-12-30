@@ -13,19 +13,19 @@ import { Content as Three } from '../../../data/triangle/three.md';
   <section class="hero">
     <p class="label"><Glyph name="motivation" size={16} /> <a href={url('thoughts/')}>Thoughts</a></p>
     <h1 class="display-l">Rules, types and arrows</h1>
-    <p class="lede">Wittgenstein, type theory and category theory, side by side. What each pair shares, where each pair breaks, and what the three say together, in plain words first. It grew out of my <a href={url('model/')}>model of reality</a>.</p>
+    <p class="lede">Make a mark in a diary each time a certain feeling comes. A month later, ask whether every mark was the same feeling. Nobody else can check, and it is not clear that you can either. Is a rule only one person could check a rule at all? Wittgenstein, type theory and category theory, side by side: what each pair shares, where each pair breaks, and what the three say together, in plain words first. It grew out of the <a href={url('model/')}>Model of Reality</a>.</p>
   </section>
 
   <section class="section"><div class="tri essay"><Intro /></div></section>
 
-  <section class="section"><h2 class="part">What the previous work says</h2><p class="tri">Parts 1 to 4 set out what earlier work says, one pair at a time.</p></section>
+  <section class="section"><h2 class="part">What the previous work says</h2><p class="tri">Parts 1 to 4 set out what earlier work says, one pair at a time, starting from the rule that every claim needs an example.</p></section>
 
   <section class="section proof" id="evidence">
     <div class="section-head">
       <h2 class="heading-1">1. Type theory: why every claim needs an example</h2>
     </div>
     <div class="proof-body essay">
-      <p>The rule of this model is simple: you can claim something only by producing an example of it. That rule is not mine alone. It is how Martin-Löf type theory treats every claim, and here is how the theory says it in its own language, with the rock.</p>
+      <p>The rule of this model is simple: you can claim something only by producing an example of it. The rule did not start here. It is how Martin-Löf type theory treats every claim, and here is how the theory says it in its own language, with the rock.</p>
 
       <h3 class="heading-2">1. A claim is a type, and evidence is a term</h3>
       <p>The basic statement of the theory is a judgment, written <code>a : A</code>. Read it as "a is a proof of A", or "a is an example of A". A proposition is the type of its proofs, and to say "A is true" is to say that some term of type A has been built.</p>
@@ -63,7 +63,7 @@ import { Content as Three } from '../../../data/triangle/three.md';
       <h3 class="heading-2">5. Two limits</h3>
       <ul>
         <li><b>Constructive, not classical:</b> classical logic can prove "something exists" by showing that "nothing exists" leads to a contradiction, without ever naming the thing. Martin-Löf type theory does not take the law of excluded middle as a rule, so every proof of a Σ claim carries its witness. Adding excluded middle as an axiom would give up that guarantee.</li>
-        <li><b>A model, not reality:</b> this shows what the theory demands of a claim inside my model. It is not a proof that reality works this way. Is this reality, or a model of reality? This page is the model.</li>
+        <li><b>A model, not reality:</b> this shows what the theory demands of a claim inside this model. It is not a proof that reality works this way. Is this reality, or a model of reality? This page is the model.</li>
       </ul>
       <p>Does this rule echo Wittgenstein's private language argument, and does his argument have something to teach type theory? The next part questions both directions.</p>
       <p class="ui-s sources">Sources: <a href="https://plato.stanford.edu/entries/type-theory-intuitionistic/">Intuitionistic Type Theory, Stanford Encyclopedia of Philosophy</a> (propositions as types, judgments, canonical pairs of Σ, excluded middle); the Univalent Foundations Program, <i>Homotopy Type Theory</i>, sections 1.6, 1.7 and 1.11 (pairing, projections, the empty type, propositions as types).</p>
@@ -87,6 +87,17 @@ import { Content as Three } from '../../../data/triangle/three.md';
     <div class="section-head"><h2 class="heading-1">5. All three together</h2></div>
     <div class="tri essay"><Three /></div>
     <p class="ui-s sources tri">More sources for parts 3 to 5: Samuel Eilenberg and Saunders Mac Lane, "General Theory of Natural Equivalences" (1945); Joachim Lambek and Philip Scott, <i>Introduction to Higher Order Categorical Logic</i> (1986); R. A. G. Seely, "Locally cartesian closed categories and type theory" (1984); Martin Hofmann, "On the interpretation of type theory in locally cartesian closed categories" (1994); the Univalent Foundations Program, <i>Homotopy Type Theory</i> (2013); Wittgenstein, <i>Philosophical Investigations</i>, §§43, 66–67, 258, 293; <a href="https://plato.stanford.edu/entries/category-theory/">Category Theory, Stanford Encyclopedia of Philosophy</a>.</p>
+  </section>
+
+  <section class="section" id="other-gates">
+    <h2 class="part">How this connects to the other gates</h2>
+    <div class="tri essay">
+      <p>Go back to the diary. The <a href={url('model/')}>Model of Reality</a> takes its evidence rule from part 1: a claim about the rock comes with the rock and its reading, handed over together. The diary mark is the opposite case, a claim whose evidence nobody else can hold. Every part of the model comes with a small concrete example for exactly this reason: an example is evidence anyone can pick up and check.</p>
+      <p>The <a href={url('ambiguity/')}>Ambiguity Gate</a> meets Kripke's plus and quus in its own case study of the factorial. Finitely many checked cases fit many functions: the gamma curve and the gamma curve plus sin(πx) agree at every whole number and part ways in between. Only extra conditions, as in the Bohr–Mollerup theorem, pick one. Picture a friend who has added correctly every day you have known them. What, in all those days, shows which rule they were following?</p>
+      <p>The <a href={url('projection/')}>Projection Hypothesis</a> says that from a behaviour you can list the rules that produce it, but cannot pick which one did. Plus and quus are that claim at its smallest. Inside a type theory they are different terms and never confused; the doubt moves to the person who wrote the program, and to which term they meant. The rule is a projection of an intention, and the intention is not in the checked cases.</p>
+      <p>The <a href={url('explainability/')}>Explainability Gate</a> says every chain of whys stops somewhere the asker accepts, and the Münchhausen trilemma says there are only three ways for it to end: going on forever, going round in a circle, or stopping at something taken on trust. "Who checks the checker?" is the same chain. Type theory stops at a stronger theory taken on trust, Gödel shows that a system cannot close the chain from inside, and Wittgenstein stops at practice: "my spade is turned". Explaining narrows what a question leaves open, and here it also leaves one question that no explanation inside the system can close.</p>
+      <p>The <a href={url('possibility/')}>Possibility Space</a> counts as possible only what has been attended to, and part 1 gives the logic of that caution. There was no term of Action(rock), so the model made no claim that the rock acts, without proving that it never acts. A place missing from a map of possibility is in the same position: not yet shown, which is not the same as ruled out.</p>
+    </div>
   </section>
 
 </Base>

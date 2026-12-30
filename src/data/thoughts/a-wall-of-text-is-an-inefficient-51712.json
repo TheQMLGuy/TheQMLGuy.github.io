@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "A wall of text is an inefficient way to talk to AI. If I want an accurate response, I need to give it clear points instead of one unbroken block."
+   "text": "Picture asking for directions and getting one breathless paragraph instead of three clear turns. A wall of text is an inefficient way to talk to AI for the same reason. For an accurate response, give it clear points instead of one unbroken block: the goal on one line, each condition on its own. What, then, makes a prompt well shaped?"
   }
  ]
 }

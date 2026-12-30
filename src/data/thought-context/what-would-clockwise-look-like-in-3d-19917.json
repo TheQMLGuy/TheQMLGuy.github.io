@@ -6,7 +6,7 @@
    "year": 1768,
    "url": "https://en.wikipedia.org/wiki/Immanuel_Kant",
    "inner": "P1: a left hand L and a right hand R have identical internal relations\nP2: no motion makes L coincide with R\n∴ handedness is not fixed by internal relations alone; it needs space as a whole",
-   "says": "A left and a right hand match in every internal measurement, yet no motion makes one fit where the other was. So handedness is real but cannot be read off the object alone; it needs a relation to space as a whole. That is the deep form of the note's discovery that clockwise depends on where you stand."
+   "says": "A left and a right hand match in every internal measurement, yet no motion makes one fit where the other was. So handedness is real but cannot be read off the object alone; it needs a relation to space as a whole. That is the deep form of the idea's discovery that clockwise depends on where you stand."
   },
   {
    "work": "Molecular chirality in tartaric acid",
@@ -14,7 +14,7 @@
    "year": 1848,
    "url": "https://en.wikipedia.org/wiki/Chirality_(chemistry)",
    "inner": "molecule M, mirror image M*\nno rotation R with R(M) = M*\nM and M* turn polarised light in opposite directions",
-   "says": "Kant spoke of hands; I found them in molecules. Crystals of tartaric acid came in mirror-image forms, and their solutions turned polarised light in opposite directions. Like the note's right-handed screw, a handed molecule stays itself under every rotation and flips only in a mirror. A right-hand glove stays a right-hand glove however you turn it and becomes a left one only in the mirror."
+   "says": "Kant spoke of hands; I found them in molecules. Crystals of tartaric acid came in mirror-image forms, and their solutions turned polarised light in opposite directions. Like the idea's right-handed screw, a handed molecule stays itself under every rotation and flips only in a mirror. A right-hand glove stays a right-hand glove however you turn it and becomes a left one only in the mirror."
   },
   {
    "work": "Wu experiment",
@@ -34,5 +34,5 @@
   }
  ],
  "ideas": "Clockwise is meaningful only with an axis and a viewing side; the viewpoint-free notion is handedness, such as a right-handed screw or helix, which no rotation changes and only a mirror reverses. Physics encodes this by treating angular velocity as an arrow along the axis fixed by the right-hand rule. Kant saw that handedness cannot come from internal measurements alone, and the Wu experiment showed nature itself prefers one hand, which gives an absolute reference.",
- "turn": "Kant, Pasteur, Wu and Gardner put it to me: now that handedness can be told without a viewpoint, what is clockwise in my 3D picture?"
+ "turn": "Kant, Pasteur, Wu and Gardner put it to you: now that handedness can be told without a viewpoint, what is clockwise in 3D?"
 }

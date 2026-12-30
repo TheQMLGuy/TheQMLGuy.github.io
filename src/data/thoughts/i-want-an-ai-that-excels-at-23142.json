@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I want an AI that excels at recognising key words while using minimal resources."
+   "text": "Picture a tiny device that must catch a few key words while barely using any power or memory. The aim is an AI that excels at recognising key words while using minimal resources. How small can it get?"
   }
  ]
 }

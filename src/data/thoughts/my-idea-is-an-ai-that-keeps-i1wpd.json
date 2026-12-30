@@ -1,7 +1,7 @@
 {
  "id": "my025d3i1wpd",
  "slug": "my-idea-is-an-ai-that-keeps-i1wpd",
- "title": "An AI that answers before I ask",
+ "title": "An AI that answers before you ask",
  "section": "Thoughts",
  "date": "2026-12-23T11:36:59.024Z",
  "updated": "2026-12-23T11:36:59.024Z",
@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "My idea is an AI that keeps producing answers 24/7 and stores them in a cache file, much like answers to frequently asked questions. A cached answer isn't sent to me directly. When I ask something, the AI first looks at the cache and decides whether what's there is good enough. Only if it isn't does it generate a new response. I expect the cache would cover it most of the time, because the AI would be simulating me, the user, and preparing for what I might ask."
+   "text": "Picture a friend who knows you so well that when you ask a question, the answer is already written on a card in their pocket. Now imagine an AI that keeps producing answers 24/7 and stores them in a cache file, much like answers to frequently asked questions. A cached answer isn't sent to the user directly. When a question arrives, the AI first looks at the cache and decides whether what's there is good enough. Only if it isn't does it generate a new response. The bet is that the cache would cover it most of the time, because the AI would be simulating the user and preparing for what they might ask. How well can anything predict your next question?"
   }
  ]
 }

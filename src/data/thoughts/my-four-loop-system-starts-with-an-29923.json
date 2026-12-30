@@ -1,7 +1,7 @@
 {
  "id": "ember-idea-1787172729923",
  "slug": "my-four-loop-system-starts-with-an-29923",
- "title": "My four-loop system starts with an original photo.",
+ "title": "A four-loop system that starts with an original photo",
  "section": "Neural Intelligence",
  "date": "2026-08-19T00:00:00.000Z",
  "updated": "2026-08-19T00:00:00.000Z",
@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "My four-loop system starts with an original photo. An explainer AI works in a loop with a generator AI: the explainer has to describe the photo so well that the generator can create a copy of it from that description. Once the explainer is trained, I train a classifier to tell which image is real and which is fake, comparing the generated one with the original. Then everything runs as one loop, so describing, recreating and spotting differences keep pushing each other to improve."
+   "text": "Picture describing a photo over the phone to a friend who must paint it from your words alone. If the painting comes out wrong, the description was missing something. A four-loop system starts there, with an original photo. An explainer AI works in a loop with a generator AI: the explainer has to describe the photo so well that the generator can create a copy of it from that description. Once the explainer is trained, a classifier is trained to tell which image is real and which is fake, comparing the generated one with the original. Then everything runs as one loop, so describing, recreating and spotting differences keep pushing each other to improve. What would keep the description an honest description?"
   }
  ]
 }

@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "If microeconomics is the individual node and macroeconomics the whole neural network, could a crash be a phase transition? In physics, a substance changes state once energy or density crosses a threshold. Similarly, a market might not decline gradually, node by node. Small local shifts could build until every node suddenly starts acting in unison and the market freezes. A sudden frost at a farmers' market shows how one shared signal can move every vendor at once. The interesting moment is when the whole network's geometry changes."
+   "text": "Picture water cooling one degree at a time. For a long while nothing much happens, and then it turns to ice. In physics, a substance changes state once energy or density crosses a threshold. Now treat microeconomics as the individual node and macroeconomics as the whole neural network. Could a crash be a phase transition? A market might not decline gradually, node by node. Small local shifts could build until every node suddenly starts acting in unison and the market freezes. A sudden frost at a farmers' market shows how one shared signal can move every vendor at once. The interesting moment is when the whole network's geometry changes. Is a crash a slide or a freeze?"
   }
  ]
 }

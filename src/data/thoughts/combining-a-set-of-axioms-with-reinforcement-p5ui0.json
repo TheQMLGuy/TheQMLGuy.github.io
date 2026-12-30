@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Combining a set of axioms with reinforcement learning."
+   "text": "Picture a learner handed a set of axioms and left to improve by trial and reward. Combining a set of axioms with reinforcement learning raises one question first: are the axioms the goal it plays toward, or the fence it plays inside?"
   }
  ]
 }

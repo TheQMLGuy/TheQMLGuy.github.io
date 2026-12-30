@@ -37,7 +37,7 @@ Dahl and Nygaard see their subclasses in Porphyry's tree: a tanker is a ship plu
 - Classes and inheritance are Porphyry's tree of kinds written as code, which is why a tree of kinds keeps returning as a later version of the model.
 - Kay's point fits the later versions: an entity is known by what it does when something acts on it, the rock falling when let go, and not only by its list of properties.
 - Objects and functions are two ways of cutting the same world: by things that hold state and answer messages, or by transformations from inputs to outputs.
-- Iverson and Naur say that a vocabulary is not neutral: the words we build with decide what we can think and keep. Dijkstra is the voice to answer: turning everyday language into code has to face the strictness he defends. Both sides are argued in the debate [Can everyday language be a programming language?](/debates/debate-021-natural-language-programming.html).
+- Iverson and Naur say that a vocabulary is not neutral: the words we build with decide what we can think and keep. Dijkstra is the voice to answer: turning everyday language into code has to face the strictness he defends. Whether everyday language can be a programming language is a question still open for a debate of its own.
 
 ## How this connects to the other gates
 

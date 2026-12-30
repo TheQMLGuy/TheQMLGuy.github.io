@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I want to treat prompts as artifacts, not as disposable keys that I use to unlock a piece of information and then throw away. A prompt can be something in its own right, worth keeping."
+   "text": "Think of how a prompt is usually used: like a disposable key, turned once to unlock a piece of information, then thrown away. But a prompt can be something in its own right, worth keeping, the way a good recipe is kept long after the meal. What changes when prompts are treated as artifacts?"
   }
  ]
 }

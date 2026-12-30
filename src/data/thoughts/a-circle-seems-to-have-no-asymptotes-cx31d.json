@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "A circle seems to have no asymptotes, since in the real plane it never leans toward a line. Once I allow complex coordinates, that changes. Every circle, closed up projectively, meets the line at infinity at two isotropic points, (1:i:0) and (1:−i:0). These give the directions in which a line would touch the circle at infinity, so the circle does have asymptotes, only imaginary ones. The same pair is tied to the form x²+y², which links circles to the null cone of special relativity."
+   "text": "Picture a hyperbola: far out, its arms lean ever closer to two straight lines, its asymptotes. A circle seems to have none, since in the real plane it never leans toward a line. Allow complex coordinates, and that changes. Close the plane up projectively, with a line at infinity, and every circle meets that line at the same two isotropic points, (1:i:0) and (1:−i:0). These give the directions in which a line would touch the circle at infinity, so the circle does have asymptotes, only imaginary ones. The same pair is tied to the form x²+y², which links circles to the null cone of special relativity. What else might a familiar shape be hiding just off the real page?"
   }
  ]
 }

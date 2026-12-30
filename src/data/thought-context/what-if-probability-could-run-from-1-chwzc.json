@@ -6,7 +6,7 @@
    "year": 1665,
    "url": "https://en.wikipedia.org/wiki/Binomial_theorem#Newton's_generalized_binomial_theorem",
    "inner": "C(n, k) = n(n−1)…(n−k+1)/k!   for any n\nC(−1, k) = (−1)ᵏ  ⇒  1/(1+x) = 1 − x + x² − x³ + …",
-   "says": "I let the n in n choose r be any number, including negative ones, and the note is right that negative n makes the signs alternate. But those are coefficients of a series, not probabilities. Where my negative coefficients do enter probability, in the negative binomial distribution, the alternating sign is cancelled by another factor of minus one, and every probability comes out positive. Take a shop bill with discounts written as minus signs: the lines alternate, but the total you pay is still positive."
+   "says": "I let the n in n choose r be any number, including negative ones, and the idea is right that negative n makes the signs alternate. But those are coefficients of a series, not probabilities. Where my negative coefficients do enter probability, in the negative binomial distribution, the alternating sign is cancelled by another factor of minus one, and every probability comes out positive. Take a shop bill with discounts written as minus signs: the lines alternate, but the total you pay is still positive."
   },
   {
    "work": "Born rule",
@@ -22,7 +22,7 @@
    "year": 1932,
    "url": "https://en.wikipedia.org/wiki/Wigner_quasiprobability_distribution",
    "inner": "W(x, p) = (1/πħ) ∫ ψ*(x+y) ψ(x−y) e^(2ipy/ħ) dy\n∫ W(x, p) dp = |ψ(x)|² ≥ 0,  yet W(x, p) < 0 is allowed",
-   "says": "Born, I made a probability-like map over position and momentum together, and it can dip below zero in places. Those negative patches are a recognised sign of genuinely quantum behaviour such as interference, which supports the note's mention of me. But when you ask about anything you can actually measure, the negatives always wash out and the answer is non-negative. Picture a heat map of a crowd with a few odd patches marked below zero, patches that vanish whenever you count the people in any room you can actually walk into."
+   "says": "Born, I made a probability-like map over position and momentum together, and it can dip below zero in places. Those negative patches are a recognised sign of genuinely quantum behaviour such as interference, which supports bringing me in. But when you ask about anything you can actually measure, the negatives always wash out and the answer is non-negative. Picture a heat map of a crowd with a few odd patches marked below zero, patches that vanish whenever you count the people in any room you can actually walk into."
   },
   {
    "work": "Foundations of the Theory of Probability",
@@ -38,9 +38,9 @@
    "year": 1987,
    "url": "https://en.wikipedia.org/wiki/Negative_probability",
    "inner": "intermediate: p(a, b) < 0 allowed\nobservable:   Σₐ p(a, b) ≥ 0 for every outcome b that can be measured",
-   "says": "Kolmogorov, I accept your axioms for anything observed, yet I argued negative probabilities are fine as intermediate steps, the way a bank balance can dip negative during bookkeeping, so long as every final answer about something observable comes out non-negative. That is the strongest established case for the note's conjugate probability: worth having if it makes calculations simpler, as long as it never shows up as a prediction on its own."
+   "says": "Kolmogorov, I accept your axioms for anything observed, yet I argued negative probabilities are fine as intermediate steps, the way a bank balance can dip negative during bookkeeping, so long as every final answer about something observable comes out non-negative. That is the strongest established case for the idea's conjugate probability: worth having if it makes calculations simpler, as long as it never shows up as a prediction on its own."
   }
  ],
  "ideas": "Values below zero can be useful in probability-like calculations, but only as intermediate quantities; whatever predicts how often an observed event happens must stay between 0 and 1. Quantum theory already puts its signs in amplitudes and interference terms, and quasi-probabilities like Wigner's go negative to flag interference. A product that is always negative is just the ordinary probability with its sign flipped, so a new concept would need to carry information the ordinary probability does not.",
- "turn": "Newton, Born, Wigner, Kolmogorov and Feynman turn to me: what could my conjugate probability tell us that a flipped sign cannot?"
+ "turn": "Newton, Born, Wigner, Kolmogorov and Feynman turn to you: what could conjugate probability tell us that a flipped sign cannot?"
 }

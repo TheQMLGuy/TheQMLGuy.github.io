@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I want to use a Socratic prompt to explore Docker, working through questions to understand how it liberates developers from configuration hell."
+   "text": "Picture code that runs perfectly on one laptop and breaks the moment it moves to another. That is configuration hell. Now explore Docker with a Socratic prompt: a chain of questions, each answer raising the next, until it is clear how Docker liberates developers from that hell. What would the first question be?"
   }
  ]
 }

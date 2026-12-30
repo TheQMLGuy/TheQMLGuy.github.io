@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Supermarket guards check hundreds of customers, and by the 50th or 100th bag the brain starts auto-approving. So I would weigh each item when it arrives and paste on a weight tag. The bill adds those real weights to the known weight of our own bag and prints the expected total. At the exit, a scale reads the bill's QR code and compares. Green, within a small tolerance, means walk through. Red means the guard checks with full attention. No RFID, no cameras, just a scale, scanner and light."
+   "text": "Picture a supermarket guard checking hundreds of customers: by the 50th or 100th bag, the brain starts auto-approving. Now hand the first look to a scale. Each item is weighed when it arrives and gets a weight tag pasted on. The bill adds those real weights to the known weight of the store's own bag and prints the expected total. At the exit, a scale reads the bill's QR code and compares. Green, within a small tolerance, means walk through. Red means the guard checks with full attention. No RFID, no cameras, just a scale, scanner and light. A bag billed at 2,400 g that weighs 2,410 g goes green; one that weighs 3,100 g goes red. How tight should that tolerance be?"
   }
  ]
 }

@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I am thinking about a Claude UI where the model is not just a backend engine but the front end itself. Imagine a canvas where widgets, dashboards and code snippets appear, disappear and rearrange as Claude infers my intent, skill level and emotional state. It would show just enough controls to keep me in flow, then offer higher-level actions, like a one-click button to summarise a data set. My corrections would teach it over time, mixing the predictability of buttons and menus with the freedom of natural language."
+   "text": "Imagine opening a chat and finding not a text box but a canvas. The idea is a Claude UI where the model is not just a backend engine but the front end itself. Widgets, dashboards and code snippets appear, disappear and rearrange as Claude infers your intent, skill level and emotional state. It shows just enough controls to keep you in flow, then offers higher-level actions, like a one-click button to summarise a data set. Your corrections teach it over time, mixing the predictability of buttons and menus with the freedom of natural language. When it guesses wrong, how do you take the wheel back?"
   }
  ]
 }

@@ -14,7 +14,7 @@
    "year": 1932,
    "url": "https://en.wikipedia.org/wiki/Mathematical_Foundations_of_Quantum_Mechanics",
    "inner": "|ψ⟩ = Σ cᵢ|i⟩  →[measure]  |i⟩ with probability |cᵢ|²\nsystem | apparatus | eye | brain …  (cut anywhere: same predictions)",
-   "says": "Einstein's observer only reads clocks; mine changes the state. I made measurement a formal step of quantum theory, a jump unlike the smooth evolution in between, and showed that the line between what is measured and who measures can be moved along the chain without changing any prediction. That is where the note's question became sharp: where does the observer begin? Weigh vegetables at a market: you can call the scale, the shopkeeper's eye or the printed slip the point of measurement, and the bill comes out the same."
+   "says": "Einstein's observer only reads clocks; mine changes the state. I made measurement a formal step of quantum theory, a jump unlike the smooth evolution in between, and showed that the line between what is measured and who measures can be moved along the chain without changing any prediction. That is where the idea's question became sharp: where does the observer begin? Weigh vegetables at a market: you can call the scale, the shopkeeper's eye or the printed slip the point of measurement, and the bill comes out the same."
   },
   {
    "work": "Relational Quantum Mechanics",
@@ -22,7 +22,7 @@
    "year": 1996,
    "url": "https://arxiv.org/abs/quant-ph/9609002",
    "inner": "value(q of S) is defined relative to O, not absolutely\nO = any physical system that interacts with S",
-   "says": "Von Neumann leaves us asking where the cut goes; I say there is no special place. A system's properties exist only relative to another system it interacts with, and any physical system can play observer. That strongly backs the note's active actor, but without giving minds any special role. A person is a parent to one relative and a child to another: there is no relation-free fact about which one they are."
+   "says": "Von Neumann leaves us asking where the cut goes; I say there is no special place. A system's properties exist only relative to another system it interacts with, and any physical system can play observer. That strongly backs the idea's active actor, but without giving minds any special role. A person is a parent to one relative and a child to another: there is no relation-free fact about which one they are."
   },
   {
    "work": "Decoherence, einselection, and the quantum origins of the classical",
@@ -30,9 +30,9 @@
    "year": 2003,
    "url": "https://arxiv.org/abs/quant-ph/0105127",
    "inner": "ρ = Σᵢⱼ cᵢcⱼ*|i⟩⟨j|  →[environment]  Σᵢ |cᵢ|²|i⟩⟨i|\n(off-diagonal terms decay)",
-   "says": "Rovelli makes every interaction an observation; I add a counterweight. Much of what looks like the observer's influence is ordinary contact with the environment, which quickly washes out quantum interference and leaves a classical-looking world, with no conscious observer needed. So the note should ask which role the observer plays, not assume a mind is doing the work. It is like ripples in a crowded pool: they fade not because someone watched them but because they bump into everything else."
+   "says": "Rovelli makes every interaction an observation; I add a counterweight. Much of what looks like the observer's influence is ordinary contact with the environment, which quickly washes out quantum interference and leaves a classical-looking world, with no conscious observer needed. So the idea should ask which role the observer plays, not assume a mind is doing the work. It is like ripples in a crowded pool: they fade not because someone watched them but because they bump into everything else."
   }
  ],
  "ideas": "The observer is already central in modern physics: in relativity as the reference frame, in quantum theory as the act of measurement. Physicists disagree about how much weight it carries; some interpretations treat every interaction as an observation, while decoherence explains many observer effects as plain contact with the environment. In most physics an observer means any system that interacts and records, not necessarily a mind, so the open question is which role it plays rather than whether it matters.",
- "turn": "Einstein, von Neumann, Rovelli and Zurek look to me: in my picture, is the observer a frame, a measuring act, any interacting system, or something more?"
+ "turn": "Einstein, von Neumann, Rovelli and Zurek turn to you: is the observer a frame, a measuring act, any interacting system, or something more?"
 }

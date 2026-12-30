@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "A convex set contains the whole line segment between any two of its points. Algebraically, for x and y in the set, (1-t)x + ty is also inside for every t from 0 to 1. A circle, square or cube qualifies; a crescent or star doesn't. At a round table, the line of sight between two friends stays over the table, but between the ends of a C-shaped banquet table it crosses empty air. This helps optimisation: for a convex function on a convex set, any local minimum is global."
+   "text": "Picture two friends at a round table: the line of sight between them stays over the table. Seat them at the two ends of a C-shaped banquet table instead, and that line crosses empty air. That is the test for a convex set: it contains the whole line segment between any two of its points. Algebraically, for x and y in the set, (1-t)x + ty is also inside for every t from 0 to 1; t = 0 gives x, t = 1 gives y, and t = 1/2 gives the midpoint. A circle, square or cube qualifies; a crescent or star doesn't. This helps optimisation: for a convex function on a convex set, any local minimum is global. Where else could one straight line be enough to see the whole picture?"
   }
  ]
 }

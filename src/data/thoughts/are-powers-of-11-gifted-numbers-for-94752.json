@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Are powers of 11 gifted numbers for designing neural architectures? Their digits form Pascal's triangle, so I could read 1-3-3-1 as one input, two hidden layers of three neurons, and one output. I wonder whether a 1-2-1 network could trace a sine wave perfectly. The bigger hope is combinatorics: if we can connect network structure to it, we could use its full power to study AI architecture in detail and maybe build strong AI. I still need to test whether these shapes offer any real advantage or only a pretty pattern."
+   "text": "Write out the powers of 11: 1, 11, 121, 1331, 14641. Their digits form Pascal's triangle. Now read a row as the layer widths of a neural network: 1-3-3-1 becomes one input, two hidden layers of three neurons, and one output. Are powers of 11 gifted numbers for designing neural architectures? A smaller test: could a 1-2-1 network trace a sine wave perfectly? The bigger hope is combinatorics: if network structure can be connected to it, its full power could be used to study AI architecture in detail and maybe build strong AI. The test still decides it: do these shapes offer any real advantage, or only a pretty pattern?"
   }
  ]
 }

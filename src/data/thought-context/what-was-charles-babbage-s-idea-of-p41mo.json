@@ -34,5 +34,5 @@
   }
  ],
  "ideas": "The path runs from Babbage's mechanical general-purpose design, through Lovelace's insight that such a machine processes any symbols, to Shannon's logic built from electric switches and von Neumann's stored-program electronic computer. The logical architecture, a processor, a memory and a program that can branch, stayed remarkably similar while the technology changed from gears to relays, vacuum tubes and transistors.",
- "turn": "Babbage, Lovelace, Shannon and von Neumann look to me: if the plan barely changed while the material changed completely, what is a computer really?"
+ "turn": "Babbage, Lovelace, Shannon and von Neumann turn to you: if the plan barely changed while the material changed completely, what is a computer really?"
 }

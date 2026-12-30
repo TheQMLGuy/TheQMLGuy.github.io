@@ -22,12 +22,12 @@ export interface AvatarAction {
 
 // The avatar's actions, in the order it offers them. Every world here is about AI.
 export const actions: AvatarAction[] = [
-  { verb: 'trace', world: 'The Model of Reality', href: '/model/', line: 'My model of reality, version by version. Watch it grow as I study more.', tone: 'gilt', main: true, art: 'images/flammarion-engraving.jpg', focus: '22% 62%' },
-  { verb: 'stretch', world: 'The Possibility Space', href: '/possibility/', line: 'My map of what is possible, and what stretches it. Always a subset of reality.', tone: 'gilt', main: true, art: 'images/cantino-planisphere.jpg', focus: '58% 45%' },
+  { verb: 'trace', world: 'The Model of Reality', href: '/model/', line: 'A model of reality, version by version. Watch it grow as each new case tests it.', tone: 'gilt', main: true, art: 'images/flammarion-engraving.jpg', focus: '22% 62%' },
+  { verb: 'stretch', world: 'The Possibility Space', href: '/possibility/', line: 'The map of what seems possible, and what stretches it. Always a subset of reality.', tone: 'gilt', main: true, art: 'images/cantino-planisphere.jpg', focus: '58% 45%' },
   { verb: 'project', world: 'The Projection Hypothesis', href: '/projection/', line: 'Everything is a projection of reality. For a rule, the intention is the reality: is the intention right, and does the rule project it?', tone: 'gilt', main: true, art: 'images/durer-draughtsman-lute.jpg', focus: '50% 50%' },
-  { verb: 'resolve', world: 'The Ambiguity Gate', href: '/ambiguity/', line: 'Where I model ambiguity: how is it done, and what is meant? Settled by the system, a book, or the person asking.', tone: 'gilt', main: true, art: 'images/holbein-ambassadors.jpg', focus: '50% 125%' },
+  { verb: 'resolve', world: 'The Ambiguity Gate', href: '/ambiguity/', line: 'Where ambiguity gets modelled: how is it done, and what is meant? Settled by the system, a book, or the person asking.', tone: 'gilt', main: true, art: 'images/holbein-ambassadors.jpg', focus: '50% 125%' },
   { verb: 'explain', world: 'The Explainability Gate', href: '/explainability/', line: 'What does it mean to explain something? Start with a rock, and find where every explanation has to stop.', tone: 'gilt', main: true, art: 'images/anatomy-lesson-tulp.jpg', focus: '62% 40%' },
-  { verb: 'read', world: 'Thoughts', href: '/thoughts/', line: 'A model at its youngest. My raw ideas, each branched out by Claude into papers and links.', tone: 'night' },
+  { verb: 'read', world: 'Thoughts', href: '/thoughts/', line: 'A model at its youngest. Raw ideas, each branched out by Claude into papers and links.', tone: 'night' },
   { verb: 'argue', world: 'AI Debates', href: '/debates/', reload: true, line: 'One question, several answers, each with its evidence. Watch where every one of them breaks.', tone: 'pearl' },
   { verb: 'ask', world: 'Ask this site', href: '/assistant/', reload: true, line: 'Ask this site anything; a small model answers on your device from its own pages.', tone: 'night' },
   { verb: 'tinker', world: 'Tools', href: '/Tools/', reload: true, line: "Don't take anyone's word for how it behaves. Change one thing and watch.", tone: 'night' },

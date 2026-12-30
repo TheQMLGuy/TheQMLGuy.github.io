@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I think base e is the most economical number base. The idea is a balance: a larger base needs fewer digits to write a number, but each digit must distinguish more symbols. The best trade-off falls at e, which is also the value of b that maximizes b^(1/b). That is why base 3 is slightly more efficient than base 2. One way to test this is to convert large integers into base e, compare digit counts with bases 2 and 10, and look for hidden costs such as round-off."
+   "text": "Picture paying for every digit you write, and paying more for a digit the more symbols it must tell apart. A larger base needs fewer digits to write a number, but each digit must distinguish more symbols. The best trade-off falls at e, which is also the value of b that maximizes b^(1/b), so base e is the most economical number base. That is why base 3 is slightly more efficient than base 2. One way to test this is to convert large integers into base e, compare digit counts with bases 2 and 10, and look for hidden costs such as round-off. What would that test turn up?"
   }
  ]
 }

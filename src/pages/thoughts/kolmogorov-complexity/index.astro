@@ -1,5 +1,5 @@
 ---
-// A long thought in the story format: earlier works as characters, then the ideas, then mine.
+// A long thought in the story format: earlier works as characters, then the ideas, then the idea itself.
 import Base from '../../../layouts/Base.astro';
 import Glyph from '../../../components/Glyph.astro';
 import { url } from '../../../lib/url';
@@ -10,7 +10,7 @@ import data from '../../../data/long/kolmogorov-complexity.json';
   <section class="hero">
     <p class="label"><Glyph name="motivation" size={16} /> <a href={url('thoughts/')}>Thoughts</a></p>
     <h1 class="display-l">Kolmogorov complexity</h1>
-    <p class="lede">How little can you say and still let someone rebuild what you saw? Degrees of freedom count what is left once the rules are shared; Kolmogorov complexity counts the rules too.</p>
+    <p class="lede">You are on the phone, telling a friend how to set up a board game they cannot see. If they already know chess, one sentence does it; if they have never seen a board, you are still talking an hour later. How little can you say and still let someone rebuild what you saw? Degrees of freedom count what is left once the rules are shared; Kolmogorov complexity counts the rules too.</p>
   </section>
   <article class="section story">
     {data.highlight && <p class="highlight">{data.highlight}</p>}
@@ -28,8 +28,15 @@ import data from '../../../data/long/kolmogorov-complexity.json';
     <p class="turn">{data.turn}</p>
     <h2 class="part">Ideas from the previous work</h2>
     <div class="ideas" set:html={md(data.ideas)} />
-    <h2 class="part">My thoughts</h2>
+    <h2 class="part">The idea</h2>
     {data.mine.map((p) => <p class="mine">{p}</p>)}
+    <h2 class="part">How this connects to the other gates</h2>
+    <div class="ideas gates">
+      <p>The <a href={url('model/')}>Model of Reality</a> says, from version 0.6, that degrees of freedom belong to attention: how many quantities are free to change depends on what attention picks out. That is the scale question above. From an aeroplane a beach is one strip of sand with one number, its length; kneeling on it, every grain wants its own position. Which of the two descriptions is the beach?</p>
+      <p>The <a href={url('ambiguity/')}>Ambiguity Gate</a> measures how open a request is in bits, with the same Shannon measure the voices above use, and finds that ambiguity is relative to the machine. Kolmogorov found the same about description: the length of the shortest program depends on the language, up to the size of a translator. Ask a machine with sorting built in to sort, and one word is enough; ask a machine of two stacks, and the word opens a whole procedure. The binary search puzzle is that finding in another form.</p>
+      <p>The <a href={url('projection/')}>Projection Hypothesis</a> says that from a behaviour you can list the rules that produce it but cannot pick which one did. Solomonoff turns that into arithmetic: every program that prints 2, 4, 6, 8 gets a weight, and the short rule "add two" gets the most. Weight is not proof. A longer rule that also prints 2, 4, 6, 8 could still be the one that made the sequence, and the next number is the only thing that would tell them apart.</p>
+      <p>The <a href={url('explainability/')}>Explainability Gate</a> asks what it means to explain something, and minimum description length gives one answer: a good explanation makes the total shorter, model plus data. Chaitin adds the limit: no one can prove a description is the shortest possible, so every explanation stops at one the asker accepts, not at one proved final. Explaining narrows what a question leaves open, and here, in Chaitin's limit, it also opens a question that can never fully close.</p>
+    </div>
   </article>
 </Base>
 

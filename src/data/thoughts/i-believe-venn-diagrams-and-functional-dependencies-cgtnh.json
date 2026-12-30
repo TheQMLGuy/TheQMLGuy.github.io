@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I believe Venn diagrams and functional dependencies both point to one abstract concept in combinatorics. A Venn diagram pictures how sets overlap, while a functional dependency is a rule saying when one set of attributes determines another. The shared structure seems to be the lattice of all subsets, joined by unions and intersections: each Venn region sits in it, and each dependency defines a closure on it, meaning which things must go together. Formal concept analysis and matroids, which abstract independence, could be ways to make this connection precise."
+   "text": "Draw three overlapping circles and you see every way three sets can share members. Now take a database rule: a roll number determines a student's name. One looks like a picture, the other like a law, yet both may point to one abstract concept in combinatorics. A Venn diagram pictures how sets overlap; a functional dependency says when one set of attributes determines another. The shared structure seems to be the lattice of all subsets, joined by unions and intersections: each Venn region sits in it, and each dependency defines a closure on it, meaning which things must go together. Formal concept analysis, and matroids, which abstract independence, could make the link precise. Which of the two fits?"
   }
  ]
 }

@@ -1,61 +1,265 @@
 {
-  "about": "My map of possibility, version by version. Each version adds one part to the map, and every older version stays.",
-  "versions": [
+ "about": "The map of possibility, version by version. Each version adds one part to the map, and every older version stays.",
+ "versions": [
+  {
+   "version": "0.7",
+   "analogy": "A crowd waiting for the players gathers toward the tunnel they expect. The sure crowd packs tight into one corner; the unsure one drifts over a whole side. The number of people never changes.",
+   "date": "2026-12-27",
+   "title": "A query raises a bump",
+   "parts": [
+    "map",
+    "rings",
+    "directive",
+    "shrink",
+    "reality",
+    "curiosity",
+    "bump"
+   ],
+   "summary": "The map of possibility lies in 3D, not 2D. Whatever query is given, a bump rises on it, and the sharper the bump, the more confident the answer. The flat map is the sample space, the states that could happen; the bump is a [probability density](https://en.wikipedia.org/wiki/Probability_density_function) over them. Flat means not knowing, as [Shannon's entropy](https://en.wikipedia.org/wiki/Entropy_(information_theory)) says, and [Bayes and Laplace](https://en.wikipedia.org/wiki/Bayes%27_theorem) say how evidence reshapes the bump. Everything from version 0.6 stays.",
+   "talk": [
     {
-      "version": "0.7",
-      "analogy": "A crowd waiting for the players gathers toward the tunnel they expect. The sure crowd packs tight into one corner; the unsure one drifts over a whole side. The number of people never changes.",
-      "date": "2026-12-27",
-      "title": "A query raises a bump",
-      "parts": ["map", "rings", "directive", "shrink", "reality", "curiosity", "bump"],
-      "summary": "The map of possibility lies in 3D, not 2D. Whatever query is given, a bump rises on it, and the sharper the bump, the more confident the answer. The flat map is the sample space, the states that could happen; the bump is a [probability density](https://en.wikipedia.org/wiki/Probability_density_function) over them. Flat means not knowing, as [Shannon's entropy](https://en.wikipedia.org/wiki/Entropy_(information_theory)) says, and [Bayes and Laplace](https://en.wikipedia.org/wiki/Bayes%27_theorem) say how evidence reshapes the bump. Everything from version 0.6 stays."
+     "short": "Asked when dinner is you say \"eight\" at once, asked when the plumber comes you say \"sometime in the afternoon\", and this version asks where that difference in sureness lives.",
+     "te": "Say two friends both ask you a question in the same minute. To one you answer without thinking; to the other you hedge and spread your hands. The same head answered both. What was different inside it?",
+     "full": "The map of possibility lies in three dimensions, not two: whatever query is given raises a bump on it, and the sharper the bump, the more confident the answer. It joins version 0.14 of the <a href=\"/model/#v0-14\">Model of Reality</a>, which named the meta reality and the grand reality in the words of statistics."
     },
     {
-      "version": "0.6",
-      "analogy": "A half-done jigsaw pulls my eye only to its gaps, and each gap wants the one piece that fits. That is how I picture curiosity for now: the edge of the map wanting to stretch itself.",
-      "date": "2026-12-25",
-      "title": "Curiosity at the edge",
-      "parts": ["map", "rings", "directive", "shrink", "reality", "curiosity"],
-      "summary": "The next step is [curiosity](https://en.wikipedia.org/wiki/Curiosity), which I want to define in my own terms. For now, I say the edge has a motivation to stretch itself. A half-done jigsaw pulls only at its gaps, and each gap pulls in the piece that fits."
+     "short": "The flat map is the list of states that could happen, and a query raises a surface over it with a fixed total, so height in one place must be taken from somewhere else.",
+     "te": "Picture a stadium crowd waiting for the players. Word goes round that they will come out of the north tunnel, and people drift toward it. If the word is sure they pack into one corner; if it is vague they spread along a side. The crowd never grows or shrinks. What exactly changed?",
+     "full": "The flat map is the sample space, and the bump is a <a href=\"https://en.wikipedia.org/wiki/Probability_density_function\">probability density</a>: never negative, total exactly one. For the hungry boy, 8 of his last 10 dinners at 8 pm raise the highest point over 8."
     },
     {
-      "version": "0.5",
-      "analogy": "However big my city map grows, it is always a map of a land much larger than it. I treat that land as endless so I never stop drawing, and binoculars let me see past where I can walk.",
-      "date": "2026-12-25",
-      "title": "Inside reality",
-      "parts": ["map", "rings", "directive", "shrink", "reality"],
-      "summary": "My map of possibility is always a subset of reality. I treat reality as endless; it may not be, but treating it so keeps me stretching the map. The map is not the territory ([map and territory](https://en.wikipedia.org/wiki/Map%E2%80%93territory_relation)), and instruments are how I reach past what my body can sense."
+     "short": "Flat means not knowing and a sharp peak means knowing, and each new piece of evidence reshapes the surface without changing its total.",
+     "te": "Imagine guessing a card from a shuffled deck, then guessing again after a glimpse of its corner. The deck has not changed, but your guess has narrowed from fifty-two to a handful. Then the card is shown, and the guess becomes one. How much did each glimpse take away?",
+     "full": "<a href=\"https://en.wikipedia.org/wiki/Entropy_(information_theory)\">Shannon</a> (1948) showed entropy is largest for the flat distribution; <a href=\"https://en.wikipedia.org/wiki/Bayes%27_theorem\">Bayes</a> (1763) and Laplace (1774) gave the rule that multiplies the old surface by how well each state explains the evidence and rescales it. For the boy, three equal times are about 1.58 bits open, the sharp bump about 0.92."
     },
     {
-      "version": "0.4",
-      "analogy": "If I check a street at night, see nothing and cross it off, I never go back, even if what I wanted was there. New clues can change which streets I favour, but they cannot add a street I never drew; only something new can.",
-      "date": "2026-12-25",
-      "title": "Bad evidence shrinks the map",
-      "parts": ["map", "rings", "directive", "shrink"],
-      "summary": "Inside the map, [Bayesian updating](https://en.wikipedia.org/wiki/Bayes%27_theorem) moves the weights and can cross places off, but it cannot stretch the map. Bad evidence, taken too early or read wrongly, rules a place out, and I stop looking there. What reopens it often comes from outside."
+     "short": "Turned over, the same kind of surface steers: valleys are where things settle, the way a cell rolls into its fate or a network slides to its nearest memory.",
+     "te": "You hear the first four notes of a tune you half know, and your mind plays the rest before you can stop it. Nobody gave you the ending. The notes rolled downhill to the closest song you have stored. Was that remembering, or falling?",
+     "full": "<a href=\"https://en.wikipedia.org/wiki/Epigenetic_landscape\">Waddington</a> pictured a cell as a marble rolling into a valley, and <a href=\"https://en.wikipedia.org/wiki/Hopfield_network\">Hopfield</a> (1982) gave each network state an energy that each update keeps or lowers, so stored patterns become minima."
     },
     {
-      "version": "0.3",
-      "analogy": "Someone can send me down a street I already know, or ask me to find one I do not think exists. The second kind of request points past the edge of my map, and borrowing their map can grow mine.",
-      "date": "2026-12-25",
-      "title": "A directive on either side of the edge",
-      "parts": ["map", "rings", "directive"],
-      "summary": "A directive can sit inside my map or outside it. Someone can ask me for something I think is possible, or for something I think is not. Outside the map, a directive points past the edge on purpose, and I can borrow someone else's outer ring to grow my inner one."
-    },
-    {
-      "version": "0.2",
-      "analogy": "In that city there are streets I can walk myself, and streets I know exist only because I have watched someone else walk them. Learning is walking those second streets until they become mine.",
-      "date": "2026-12-25",
-      "title": "Two rings",
-      "parts": ["map", "rings"],
-      "summary": "The map has two rings. The inner ring is what I can do. The outer ring is what I know is possible because I have seen someone else do it ([vicarious experience](https://en.wikipedia.org/wiki/Self-efficacy)). Learning is the inner ring catching up with the outer."
-    },
-    {
-      "version": "0.1",
-      "analogy": "Picture a city map in my head: every street on it is one I have heard of or seen. Walking a known street is familiar, and being sent down one is a directive. Finding a street that was never on my map stretches the map.",
-      "date": "2026-12-25",
-      "title": "The map of possibility",
-      "parts": ["map"],
-      "summary": "Everyone has a map of possibility: these things are possible. My map is everything I have given my [attention](https://psychclassics.yorku.ca/James/Principles/prin11.htm) to. Inside it, an input is familiar, or handed to me as a directive. Novelty is whatever stretches the map."
+     "short": "But a sharp bump is not a right one, since its height says how much it was fed and not whether what fed it stood for reality, so the plumber's vague answer may be as honest as the dinner's sure one.",
+     "te": "Try asking a friend who has eaten at only one restaurant in town where the best food is. They answer instantly and warmly, ten happy dinners behind them. They have never set foot in the other twenty places. How sure should their sureness make you?",
+     "full": "<a href=\"https://en.wikipedia.org/wiki/The_Literary_Digest\">The Literary Digest</a>'s 1936 poll raised a sharp bump over Landon and was wrong. Open threads remain: what raises a bump past the edge, where the map has no states yet, and how a sharp wrong bump ever comes down."
     }
-  ]
+   ]
+  },
+  {
+   "version": "0.6",
+   "analogy": "A half-done jigsaw pulls your eye only to its gaps, and each gap wants the one piece that fits. That is one picture of curiosity for now: the edge of the map wanting to stretch itself.",
+   "date": "2026-12-25",
+   "title": "Curiosity at the edge",
+   "parts": [
+    "map",
+    "rings",
+    "directive",
+    "shrink",
+    "reality",
+    "curiosity"
+   ],
+   "summary": "The next step is [curiosity](https://en.wikipedia.org/wiki/Curiosity), which still needs a definition in this map's own terms. For now, the edge has a motivation to stretch itself. A half-done jigsaw pulls only at its gaps, and each gap pulls in the piece that fits.",
+   "talk": [
+    {
+     "short": "A song hummed halfway and stopped stays with you all afternoon, and that pull is the question this version asks: what draws the map of possibility outward at its edge?",
+     "te": "Say a series ends an episode with a door just about to open. An hour ago you did not care about the show; now you think of nothing but that door. A friend who never watched it feels nothing at all. What did you have that they did not?",
+     "full": "Even under a directive, little happens without curiosity or an analogy to something familiar, so <a href=\"https://en.wikipedia.org/wiki/Curiosity\">curiosity</a> has to be modelled with the map's own parts. The working definition: the edge has a motivation to stretch itself."
+    },
+    {
+     "short": "There is a restless kind of exploring that spreads everywhere and an aimed kind that points at one gap, and the aimed kind needs a gap you can already see.",
+     "te": "Picture a crossword with every square filled but one. That single empty square itches in a way a blank grid never does. You know three letters around it and still cannot name it. Why does knowing more make the gap pull harder?",
+     "full": "Berlyne split diversive from specific exploring (<a href=\"https://en.wikipedia.org/wiki/Curiosity\">1954, 1960</a>); <a href=\"https://doi.org/10.1037/0033-2909.116.1.75\">Loewenstein</a> (1994) read curiosity as a gap in knowledge one can perceive, and <a href=\"https://en.wikipedia.org/wiki/Zeigarnik_effect\">Zeigarnik</a> found the unfinished keeps tugging, though later replications are mixed."
+    },
+    {
+     "short": "So curiosity looks less like a gas spreading into every corner and more like a half-done jigsaw, pulling only at its edge, where each hole wants the one piece that fits.",
+     "te": "You have 60 pieces of a jigsaw placed and 40 loose on the table. Your eye never wanders to the empty middle rows; it goes straight to the ten spots under the finished part. One side of each hole is already fixed by its neighbour. Is your search blind, or already half answered?",
+     "full": "With 40 empty spots, a gas would give each 2.5% of the pull; a jigsaw gives the 10 edge spots 10% each and the rest nothing, which unites Loewenstein's gap, <a href=\"https://en.wikipedia.org/wiki/Piaget%27s_theory_of_cognitive_development\">Piaget</a>'s mismatch and <a href=\"https://en.wikipedia.org/wiki/Abductive_reasoning\">Peirce</a>'s surprising fact in one picture."
+    },
+    {
+     "short": "The pull is strongest between the known and the noise, and placing a piece moves the edge instead of ending it, which is why every answer opens the next question.",
+     "te": "Try a puzzle game on its easiest level and you are bored in a minute. Try the level of pure chaos and you give up just as fast. Somewhere in between, you lose an evening. What made that middle level feel worth it?",
+     "full": "<a href=\"https://people.idsia.ch/~juergen/interest.html\">Schmidhuber</a> made curiosity a reward for learning progress: the fully known and pure noise are both boring. In the jigsaw, filling a spot in row 7 puts a spot in row 8 on the edge, so the pull moves down rather than stopping."
+    },
+    {
+     "short": "A behaviour that does not fit leaves a hole of a known shape, and the urge to explain it is that hole pulling, just as the half-hummed song pulls at the missing line.",
+     "te": "Imagine walking into your kitchen in a dry week and finding the floor wet. You were thinking about lunch; now you are on your knees looking under the sink. Nothing told you to search. Where did the search come from?",
+     "full": "For <a href=\"https://en.wikipedia.org/wiki/Abductive_reasoning\">Peirce</a>, a surprising fact C sets off the search for an A under which C would be ordinary. Aiming at the 10 edge spots instead of all 40 empty ones removes exactly 2 bits of openness, so a visible gap is already a narrower question."
+    }
+   ]
+  },
+  {
+   "version": "0.5",
+   "analogy": "However big your city map grows, it is always a map of a land much larger than it. Treat that land as endless and you never stop drawing, and binoculars let you see past where you can walk.",
+   "date": "2026-12-25",
+   "title": "Inside reality",
+   "parts": [
+    "map",
+    "rings",
+    "directive",
+    "shrink",
+    "reality"
+   ],
+   "summary": "A map of possibility is always a subset of reality. Reality is treated as endless; it may not be, but treating it so keeps the map stretching. The map is not the territory ([map and territory](https://en.wikipedia.org/wiki/Map%E2%80%93territory_relation)), and instruments are how anyone reaches past what their body can sense.",
+   "talk": [
+    {
+     "short": "On a clear night you count a few thousand stars and it feels like the whole sky, yet every map of what is possible sits inside a reality far larger than it.",
+     "te": "Say you sit by a train window for an hour and watch fields, a river and a station go past. Someone sticks a photo of a mountain on the glass. It is now on your window, but no ticket will take you there. Is everything you can see out there something you can reach?",
+     "full": "A map of possibility is always a subset of reality: something counted as possible that reality does not allow is not a possibility at all. The map is not the territory, as <a href=\"https://en.wikipedia.org/wiki/Map%E2%80%93territory_relation\">Korzybski</a> put it, and <a href=\"https://en.wikipedia.org/wiki/Allegory_of_the_cave\">Plato</a> and <a href=\"https://en.wikipedia.org/wiki/Noumenon\">Kant</a> each said we meet only appearances of it."
+    },
+    {
+     "short": "The common mistake is to take the map for the land, until a model feels more real than the world it came from, and even a firm impossibility turns out to be a statement made under conditions.",
+     "te": "Picture a student who has learnt that prices fall when supply rises. They watch a market where prices rose anyway, and decide the market must be wrong. Their notebook is calm and certain; the market does what it does. Which of the two was supposed to answer to the other?",
+     "full": "<a href=\"https://en.wikipedia.org/wiki/Reification_(fallacy)\">Whitehead</a> called this misplaced concreteness, and <a href=\"https://en.wikipedia.org/wiki/All_models_are_wrong\">George Box</a> answered that all models are wrong but some are useful. Laws hold under named conditions: Euclid's angles add to 180 only on a flat sheet (<a href=\"https://en.wikipedia.org/wiki/Non-Euclidean_geometry\">non-Euclidean geometry</a>), and the physicists show why removing friction still gives no <a href=\"https://en.wikipedia.org/wiki/Perpetual_motion\">perpetual motion</a>."
+    },
+    {
+     "short": "The body reaches only a narrow band of reality, so instruments become the interface that stretches the map past what the senses can catch.",
+     "te": "Imagine a dog asleep in a quiet room who lifts its head at a whistle you never heard. A bat in the corner squeaks at a pitch the dog misses. Each of you is sure the room is nearly silent. Whose silence is the real one?",
+     "full": "Human eyes catch light from about 380 to 750 nanometres, the world <a href=\"https://en.wikipedia.org/wiki/Umwelt\">Uexküll</a> called the umwelt. <a href=\"https://en.wikipedia.org/wiki/Sidereus_Nuncius\">Galileo's telescope</a>, the <a href=\"https://en.wikipedia.org/wiki/Event_Horizon_Telescope\">Event Horizon Telescope</a> and <a href=\"https://plato.stanford.edu/entries/scientific-realism/\">Hacking</a>'s test of pushing on the unseen show how instruments widen the band."
+    },
+    {
+     "short": "A model can stay dark even when its data is fully known, and some of the darkness people blame on a model may be the darkness of the world it learned from.",
+     "te": "You hand a friend every page of a cookbook and ask them to cook. The meals come out well, but when you ask how they decide the salt, they cannot say. You knew every recipe they read. So where is the part you do not understand?",
+     "full": "<a href=\"https://arxiv.org/abs/2301.05217\">Nanda and colleagues</a> (2023) knew every example of their data and still had to take the network apart to find it adding by rotation around a circle; the data itself was drawn from a reality that was never fully known either."
+    },
+    {
+     "short": "And if the body and the mind are both interfaces, someone is still looking through them, and who that is remains the open question under the night sky.",
+     "te": "Try to catch yourself in the act of seeing. You notice the page, then notice yourself noticing it, then notice that. Each time you turn round, the one doing the looking has stepped back. Where does it stop?",
+     "full": "<a href=\"https://en.wikipedia.org/wiki/Cogito,_ergo_sum\">Descartes</a> stops at the doubter, <a href=\"https://en.wikipedia.org/wiki/Cartesian_theater\">Dennett</a> warns of an endless regress of watchers, <a href=\"https://en.wikipedia.org/wiki/Bundle_theory\">Hume</a> and <a href=\"https://en.wikipedia.org/wiki/Anatta\">the Buddha</a> find no self apart from perceptions, <a href=\"https://en.wikipedia.org/wiki/Sakshi_(Witness)\">Advaita</a> names an unseen witness, and <a href=\"https://en.wikipedia.org/wiki/I_Am_a_Strange_Loop\">Hofstadter</a> a strange loop; the three endings match the <a href=\"https://en.wikipedia.org/wiki/M%C3%BCnchhausen_trilemma\">Münchhausen trilemma</a>."
+    }
+   ]
+  },
+  {
+   "version": "0.4",
+   "analogy": "If you check a street at night, see nothing and cross it off, you never go back, even if what you wanted was there. New clues can change which streets you favour, but they cannot add a street you never drew; only something new can.",
+   "date": "2026-12-25",
+   "title": "Bad evidence shrinks the map",
+   "parts": [
+    "map",
+    "rings",
+    "directive",
+    "shrink"
+   ],
+   "summary": "Inside the map, [Bayesian updating](https://en.wikipedia.org/wiki/Bayes%27_theorem) moves the weights and can cross places off, but it cannot stretch the map. Bad evidence, taken too early or read wrongly, rules a place out, and the search stops looking there. What reopens it often comes from outside.",
+   "talk": [
+    {
+     "short": "You search your bag in a dark room, feel nothing, cross it off, and never look there again, though the keys were in the inner pocket all along.",
+     "te": "Say you check a shop late one evening and find the shutter down. You decide it has closed and stop going. Months later you learn it was only a holiday that night. How many other places have you crossed off after one look?",
+     "full": "<a href=\"https://en.wikipedia.org/wiki/Duhem%E2%80%93Quine_thesis\">Duhem and Quine</a> say a failed test may be the fault of an assumption, here that every pocket could be felt in the dark, and <a href=\"https://en.wikipedia.org/wiki/Confirmation_bias\">Wason</a>'s 2-4-6 task (1960) shows people testing only what they already believe."
+    },
+    {
+     "short": "Evidence can move the weights between places already on the map, or take a place to zero, and a zero never comes back.",
+     "te": "Picture choosing between three routes to college after hearing about road works on one of them. Your trust shifts toward the other two, but you still have three routes. Now picture deciding one of them is simply gone. What would it take to bring it back?",
+     "full": "By <a href=\"https://en.wikipedia.org/wiki/Bayes%27_theorem\">Bayes' theorem</a>, weights 0.5, 0.3, 0.2 become 0.25, 0.45, 0.30 after the news, and the list stays the same. <a href=\"https://en.wikipedia.org/wiki/Cromwell%27s_rule\">Cromwell's rule</a>, named by Dennis Lindley, says zero stays zero for every later piece of evidence, so never give zero to something that could happen."
+    },
+    {
+     "short": "What updating can never do is stretch the map, because a place that was never on the list has no weight to multiply.",
+     "te": "You know four chemists nearby and weigh them carefully every night you need medicine. A friend mentions a fifth that opened two lanes away last month. All your careful weighing never came close to it. Where did it come from?",
+     "full": "Open-minded Bayesianism (<a href=\"https://plato.stanford.edu/entries/epistemology-bayesian/\">Earman; Wenmackers and Romeijn</a>) lets the set of possibilities grow, and <a href=\"https://www.aeaweb.org/articles?id=10.1257/aer.103.7.2790\">Karni and Vierø</a>'s reverse Bayesianism (2013) shrinks rain 60% and sun 40% to 48% and 32% to make room for hail at 20%. <a href=\"https://en.wikipedia.org/wiki/Abductive_reasoning\">Peirce</a>'s abduction writes the new line."
+    },
+    {
+     "short": "So what reopens a crossed-off place usually comes from outside, someone who saw the keys go in or a reason to look again in the light.",
+     "te": "Imagine someone tells you they watched you drop your keys into your bag this morning. You already searched the bag. You are sure. But now there is a reason to look again, with the light on. What changed, the bag or your map?",
+     "full": "<a href=\"https://en.wikipedia.org/wiki/Information_content\">Shannon</a>'s surprise is infinite for what was held impossible, yet a crossed-off place never gets the chance to surprise; the <a href=\"https://en.wikipedia.org/wiki/Chinese_restaurant_process\">Chinese restaurant process</a> keeps one seat open for the unseen. Reopening comes from the outer ring of version 0.2 or a directive of version 0.3."
+    }
+   ]
+  },
+  {
+   "version": "0.3",
+   "analogy": "Someone can send you down a street you already know, or ask you to find one you do not think exists. The second kind of request points past the edge of your map, and borrowing their map can grow yours.",
+   "date": "2026-12-25",
+   "title": "A directive on either side of the edge",
+   "parts": [
+    "map",
+    "rings",
+    "directive"
+   ],
+   "summary": "A directive can sit inside a person's map or outside it. Someone can ask for something the person thinks is possible, or for something they think is not. Outside the map, a directive points past the edge on purpose, and the person can borrow someone else's outer ring to grow their inner one.",
+   "talk": [
+    {
+     "short": "A friend who cooks in a hotel asks you to make a soufflé you did not think a home kitchen could manage, so a directive can land outside your map as well as inside it.",
+     "te": "Say someone you trust asks you, quite casually, to do a thing you believe cannot be done. You almost laugh. Then you notice they are not joking; they have done it many times. Whose sense of possible should you follow?",
+     "full": "Version 0.1 placed the directive inside the map, next to the familiar; version 0.3 lets it land in the inner ring, in the outer ring of version 0.2, or past both."
+    },
+    {
+     "short": "Inside the inner ring a directive asks for nothing new, in the outer ring it asks you to learn, and past both rings it asks you to walk on someone else's map for a while.",
+     "te": "Picture a coach who says run well, and another who says run 5 kilometres in 30 minutes. You usually take 32 and a half; a friend takes 28. Only one coach gave you something to aim at. Which target sits between what you can do and what you have seen done?",
+     "full": "<a href=\"https://en.wikipedia.org/wiki/Goal_setting\">Locke and Latham</a> (from 1968) found specific, difficult goals lift performance when the person has the ability and accepts the goal. At 6.5 minutes a kilometre you take 32.5 minutes, so 30 minutes lands in the outer ring and 15 minutes past both."
+    },
+    {
+     "short": "A directive can even reach past what anyone receiving it believes, and someone else's confidence may lift a person a little, though that evidence is weaker and disputed.",
+     "te": "Imagine a teacher hands a class a project bigger than anything they have tried, and says the class can do it. Some of them believe it. Some do better than they would have. How much of that was the teacher's belief, and how much was the size of the task?",
+     "full": "<a href=\"https://en.wikipedia.org/wiki/We_choose_to_go_to_the_Moon\">Kennedy</a> set the Moon landing in May 1961 with about 8 years and 7 months to go, when most Americans opposed it. Rosenthal and Jacobson's <a href=\"https://en.wikipedia.org/wiki/Pygmalion_effect\">Pygmalion effect</a> (1968) is real but usually small and short-lived, according to later reviews."
+    },
+    {
+     "short": "So the soufflé was never simply impossible: it sat past the edge of one map and inside another, and following the directive is how one map borrows from the other.",
+     "te": "You follow a recipe step by step for a dish you have never seen made. You are not sure it will work until the very end. Then it does, in your own oven. Whose map were you walking on, and whose is it now?",
+     "full": "<a href=\"https://en.wikipedia.org/wiki/Self-efficacy\">Bandura</a> counts being told among the sources of belief, and <a href=\"https://en.wikipedia.org/wiki/Zone_of_proximal_development\">Vygotsky</a>'s helper carries a learner past what they manage alone. What happens when the giver has never seen it done either stays open."
+    }
+   ]
+  },
+  {
+   "version": "0.2",
+   "analogy": "In that city there are streets you can walk yourself, and streets you know exist only because you have watched someone else walk them. Learning is walking those second streets until they become yours.",
+   "date": "2026-12-25",
+   "title": "Two rings",
+   "parts": [
+    "map",
+    "rings"
+   ],
+   "summary": "The map has two rings. The inner ring is what a person can do. The outer ring is what they know is possible because they have seen someone else do it ([vicarious experience](https://en.wikipedia.org/wiki/Self-efficacy)). Learning is the inner ring catching up with the outer.",
+   "talk": [
+    {
+     "short": "You know round rotis are possible because you have watched them rolled every day, yet yours still come out lopsided, and attention alone cannot show that difference.",
+     "te": "Watch a friend keep three balls in the air. You cannot do it yet, and you know you cannot. But you also walk away certain that it can be done. Is juggling possible for you, or not?",
+     "full": "Version 0.1 built the map from attention, following <a href=\"https://psychclassics.yorku.ca/James/Principles/prin11.htm\">William James</a>; both what one does and what one only watches were attended to, so attention alone puts them on the same map."
+    },
+    {
+     "short": "So the map gets two rings: an inner ring of what you can do yourself, and an outer ring of what you know is possible only because someone else did it.",
+     "te": "Say a classmate from your own small town passes an exam everyone said was only for big-city schools. You have not passed it, and nothing about the exam changed. Yet the next morning it feels different to open the book. What moved?",
+     "full": "<a href=\"https://en.wikipedia.org/wiki/Self-efficacy\">Albert Bandura</a> (1977) calls the outer kind vicarious experience: watching someone like you succeed convinces you that you could, less strongly than doing it yourself. <a href=\"https://en.wikipedia.org/wiki/Affordance\">James J. Gibson</a> (1979) adds that possibility is always possibility for someone."
+    },
+    {
+     "short": "Learning is the inner ring catching up with the outer, one task moving inward while the edge of the map stays exactly where it was.",
+     "te": "Picture learning to swim with a hand under your back. You are swimming, really moving through the water, but not alone. One day the hand slips away and you keep going. When did swimming become yours?",
+     "full": "<a href=\"https://en.wikipedia.org/wiki/Zone_of_proximal_development\">Lev Vygotsky</a>'s zone of proximal development is the band between what a learner can do alone and with help. In a count of ten kitchen tasks, 3 are inner, 5 can be done with help and 9 have been seen; after a month dal moves inside, and the 9 seen do not change."
+    },
+    {
+     "short": "Whether watching is what pulls the inner ring forward is the story everyone tells, but the record shows only the dates, so that question, like whether being told can do what seeing does, stays open.",
+     "te": "Suppose the first family on your street buys a scooter, and a month later a second family does. It is tempting to say the first one showed the way. Maybe it did. What would you need to know before you could say so?",
+     "full": "Roger Bannister ran 3:59.4 on 6 May 1954 and John Landy 3:57.9 46 days later (<a href=\"https://en.wikipedia.org/wiki/Four-minute_mile\">four-minute mile</a>). The numbers give two dates and two times, not what Landy believed before 6 May."
+    }
+   ]
+  },
+  {
+   "version": "0.1",
+   "analogy": "Picture a city map in your head: every street on it is one you have heard of or seen. Walking a known street is familiar, and being sent down one is a directive. Finding a street that was never on your map stretches the map.",
+   "date": "2026-12-25",
+   "title": "The map of possibility",
+   "parts": [
+    "map"
+   ],
+   "summary": "Everyone has a map of possibility: these things are possible. Each person's map is everything they have given their [attention](https://psychclassics.yorku.ca/James/Principles/prin11.htm) to. Inside it, an input is familiar, or handed to them as a directive. Novelty is whatever stretches the map.",
+   "talk": [
+    {
+     "short": "The first time you taste something sweet and salty at once, your list of what food can do seems to grow, and that list is a map of possibility: everything you have ever given your attention to.",
+     "te": "Say you have eaten the same few dinners all your life, and you could name every one of them. Then at a friend's house a dessert arrives that is salty and sweet at the same time. Nobody taught you food could not do that; it simply was not on the list. Where was that dessert before you tasted it?",
+     "full": "The map starts from <a href=\"https://psychclassics.yorku.ca/James/Principles/prin11.htm\">William James</a>'s claim in <i>The Principles of Psychology</i> (1890) that experience is what we agree to attend to: what is never attended to never becomes part of it."
+    },
+    {
+     "short": "An input that lands on the map is either familiar or handed over as a directive, while an input that falls off every mark is novel, because the map has to grow to hold it.",
+     "te": "Picture a ceiling fan humming in your room. After a minute you stop hearing it. Then it stops, and the silence makes you look up at once. Nothing new appeared; something you expected went missing. What exactly did your head turn toward?",
+     "full": "Sechenov, Pavlov and Sokolov describe the <a href=\"https://en.wikipedia.org/wiki/Orienting_response\">orienting response</a>: the brain keeps a model of its surroundings, a repeated input fades, and a mismatch turns the head. Boden's <i>The Creative Mind</i> (1990) separates exploring a space from changing it (<a href=\"https://en.wikipedia.org/wiki/Computational_creativity\">computational creativity</a>), and Piaget separates assimilating from accommodating."
+    },
+    {
+     "short": "Choosing well among the options on the map is a different thing from adding a new one, since every rule for exploring picks from a list that is already written.",
+     "te": "You pass two tea stalls on the way to college, and you have tried one far more than the other. A clever rule tells you to give the less-tried one another go. Then a third stall opens around the corner. However clever the rule, can it pick a stall it has never heard of?",
+     "full": "In the <a href=\"https://en.wikipedia.org/wiki/Multi-armed_bandit\">multi-armed bandit</a> problem (Robbins, 1952), UCB1 scores stall A at 0.7 + 0.96 = 1.66 and stall B at 0.5 + 1.66 = 2.16, so optimism picks B. Neither UCB1 nor epsilon-greedy (<a href=\"http://incompleteideas.net/book/the-book.html\">Sutton and Barto</a>) can pick a stall that is not on the list, and the <a href=\"https://arxiv.org/abs/1810.12894\">noisy television</a> shows that randomness alone stretches nothing."
+    },
+    {
+     "short": "So novelty is the list itself growing, the way the world grows each time something new opens doors one step further on.",
+     "te": "Imagine a house where every door you open leads to a room with more doors in it. Yesterday's last room was the edge of the house. Today it is the hallway to three new rooms. Did the house get bigger, or did you?",
+     "full": "<a href=\"https://en.wikipedia.org/wiki/Stuart_Kauffman\">Stuart Kauffman</a>'s adjacent possible says each new thing that becomes actual enlarges what is one step away, and <a href=\"https://en.wikipedia.org/wiki/The_Structure_of_Scientific_Revolutions\">Thomas Kuhn</a> (1962) shows whole sciences redrawing their maps when anomalies pile up."
+    }
+   ]
+  }
+ ]
 }

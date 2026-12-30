@@ -40,6 +40,7 @@ jobs:
           curl -fsSL --retry 3 -A "theqmlguy-site-build (github actions)" -o public/images/anatomy-lesson-tulp.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt_-_The_Anatomy_Lesson_of_Dr_Nicolaes_Tulp.jpg?width=2000"
           curl -fsSL --retry 3 -A "theqmlguy-site-build (github actions)" -o public/images/holbein-ambassadors.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg?width=2000"
           curl -fsSL --retry 3 -o public/images/hokusai-great-wave.jpg "https://collectionapi.metmuseum.org/api/collection/v1/iiif/45434/134438/main-image"
+          curl -fsSL --retry 3 -o public/images/durer-melencolia.jpg "https://images.metmuseum.org/CRDImages/dp/original/DP820348.jpg"
       - uses: withastro/action@15aa0a5a1e067940253e3b259413ab2ae882a740 # v5.2.0
         with:
           node-version: 22

@@ -1,14 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
-import Avatar from '../components/Avatar.astro';
-import Band from '../components/Band.astro';
+import ProjectionDrawing from '../components/ProjectionDrawing.astro';
+import AmbiguityDrawing from '../components/AmbiguityDrawing.astro';
+import { jversions } from '../lib/projection';
+import { aversions } from '../lib/ambiguity';
 import Illusion from '../components/Illusion.astro';
 import PossibilityMap from '../components/PossibilityMap.astro';
 import { platest } from '../lib/possibility';
 import { url } from '../lib/url';
 import ModelDiagram from '../components/ModelDiagram.astro';
 import { latest, versions, versionSlug, summaryHtml } from '../lib/model';
-const chrono = [...versions].reverse();
+// Only the newest version is drawn on the home page; /model/ turns through all of them.
+const chrono = [latest];
+const jlatest = jversions[0];
+const alatest = aversions[0];
 import { srcsetFor } from '../lib/pictures';
 ---
 <Base title="TheQMLGuy" description="Divyansh Tripathi (TheQMLGuy): what is real, what is possible, what is being projected, and what is ambiguous?">
@@ -16,7 +21,7 @@ import { srcsetFor } from '../lib/pictures';
        question stands on it. The four words of the question are the four gates, so each one is a door. -->
   <section class="home-stage">
     <div class="stage-art">
-      <img src={url('images/flammarion-engraving.jpg')} srcset={srcsetFor(url('images/flammarion-engraving.jpg'))} sizes="100vw" alt="The Flammarion engraving: a traveller at the edge of the world puts his head through the sky and looks at the workings beyond it." fetchpriority="high" decoding="async" />
+      <img src={url('images/durer-melencolia.jpg')} srcset={srcsetFor(url('images/durer-melencolia.jpg'))} sizes="100vw" alt="Albrecht Dürer's engraving Melencolia I: a winged figure sits with her chin on her hand among tools of measurement, a sphere, a many-sided stone, scales, an hourglass and a square of numbers, while a comet lights the sea behind her." fetchpriority="high" decoding="async" />
       <span class="stage-stars stage-stars-a" aria-hidden="true"></span>
       <span class="stage-stars stage-stars-b" aria-hidden="true"></span>
     </div>
@@ -33,7 +38,7 @@ import { srcsetFor } from '../lib/pictures';
       </p>
       <h1 class="display-xl home-h1">What is <a class="lens" href={url('model/')} data-portal={url('model/')} data-tone="gilt" data-verb="trace">real</a>, what is <a class="lens" href={url('possibility/')} data-portal={url('possibility/')} data-tone="gilt" data-verb="stretch">possible</a>, what is being <a class="lens" href={url('projection/')} data-portal={url('projection/')} data-tone="gilt" data-verb="project">projected</a>, and what is <a class="lens" href={url('ambiguity/')} data-portal={url('ambiguity/')} data-tone="gilt" data-verb="resolve">ambiguous</a>?</h1>
     </div>
-    <p class="stage-credit ui-s">Reality: the Flammarion engraving, from Camille Flammarion's <i>L'atmosphère</i> (1888). Public domain, via <a href="https://publicdomainreview.org/collection/flammarion-engraving/">The Public Domain Review</a>; more at <a href="https://en.wikipedia.org/wiki/Flammarion_engraving">Wikipedia</a>.</p>
+    <p class="stage-credit ui-s">Albrecht Dürer, <i>Melencolia I</i> (engraving, 1514). Public domain, <a href="https://www.metmuseum.org/art/collection/search/336228">The Metropolitan Museum of Art</a>; more at <a href="https://en.wikipedia.org/wiki/Melencolia_I">Wikipedia</a>.</p>
   </section>
   <section class="hero home-hero">
     <div class="home-body">
@@ -45,7 +50,7 @@ import { srcsetFor } from '../lib/pictures';
     </article>
       <div class="home-pmap"><PossibilityMap v={platest} compact /><p class="ui-s home-pmap-cap">My possibility space, version {platest.version}, drawn as a map: click a part, or <a href={url('possibility/')}>turn through every version</a>.</p></div>
     </div>
-    <aside class="home-model" aria-label="My model of reality, every version in turn">
+    <aside class="home-model" aria-label="My model of reality, its newest version">
       <div class="mp" data-count={chrono.length}>
         <div class="mp-stage">
           {chrono.map((v, i) => (
@@ -54,15 +59,21 @@ import { srcsetFor } from '../lib/pictures';
             </div>
           ))}
         </div>
-        <p class="ui-s mp-cap"><span class="mp-v">My model of reality, version {latest.version}: {latest.title}.</span> It grows as I study more, here from the first version to the newest. <a href={url('model/')}>Trace every version</a>.</p>
+        <p class="ui-s mp-cap"><span class="mp-v">My model of reality, version {latest.version}: {latest.title}.</span> Click a part to see where it was born, or <a href={url('model/')}>turn through every version</a>.</p>
       </div>
     </aside>
     </div>
-    <!-- A plain HTML page outside the router (it hosts a model worker), so it loads normally. -->
-    <p class="home-ask"><a class="q-btn q-btn-plain" href={url('assistant/')} data-astro-reload>ask this site anything, answered on your device <svg class="q-btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a></p>
   </section>
-  <Band src="images/cantino-planisphere.jpg" size="l" focus="50% 45%" alt="The Cantino planisphere of 1502: the coasts of the known world, drawn as far as the mapmakers had seen, with blank sea beyond.">Possibility: the Cantino planisphere (1502), the known world drawn as far as its makers had seen. Public domain, Biblioteca Estense Universitaria, Modena, via <a href="https://commons.wikimedia.org/wiki/File:Cantino_planisphere_(1502).jpg">Wikimedia Commons</a>; more at <a href="https://en.wikipedia.org/wiki/Cantino_planisphere">Wikipedia</a>.</Band>
-  <Avatar />
+  <section class="home-drawings" aria-label="The newest drawing from each gate">
+    <figure class="home-drawing">
+      <ProjectionDrawing v={jlatest} />
+      <figcaption class="ui-s">The Projection Hypothesis, version {jlatest.version}: {jlatest.title}. <a href={url('projection/')}>Turn through every version</a>.</figcaption>
+    </figure>
+    <figure class="home-drawing">
+      <AmbiguityDrawing v={alatest} />
+      <figcaption class="ui-s">The Ambiguity Gate, version {alatest.version}: {alatest.title}. <a href={url('ambiguity/')}>Turn through every version</a>.</figcaption>
+    </figure>
+  </section>
 </Base>
 
 <script>
@@ -285,6 +296,10 @@ import { srcsetFor } from '../lib/pictures';
     .stage-by .hero-photo { width: 52px; height: 52px; }
   }
   .home-hero { padding-top: var(--space-6); }
+  .home-drawings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-7); align-items: start; margin: var(--space-8, 64px) 0 var(--space-7); }
+  .home-drawing { margin: 0; min-width: 0; }
+  .home-drawing figcaption { color: var(--ink-muted); margin-top: var(--space-3); text-align: center; }
+  @media (max-width: 900px) { .home-drawings { grid-template-columns: 1fr; } }
   .home-ask { margin: var(--space-7) 0 0; display: flex; justify-content: center; }
   /* The first letter of the passage is set as a manuscript's initial. */
   .passage::first-letter { float: left; font-family: var(--font-display); font-size: 3.5em; line-height: 0.76; font-weight: 820; font-variation-settings: 'opsz' 144; color: var(--gilt-ink); padding: 0.07em 0.08em 0 0; }

@@ -9,7 +9,7 @@ import { existsSync, statSync, copyFileSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
 
 const DIR = 'public/images';
-const NAMES = ['flammarion-engraving', 'cantino-planisphere', 'durer-draughtsman-lute', 'hokusai-great-wave', 'anatomy-lesson-tulp', 'holbein-ambassadors'];
+const NAMES = ['flammarion-engraving', 'cantino-planisphere', 'durer-draughtsman-lute', 'hokusai-great-wave', 'anatomy-lesson-tulp', 'holbein-ambassadors', 'durer-melencolia'];
 const WIDTHS = [480, 960];
 const FULL = 1600;
 const kb = (f) => Math.round(statSync(f).size / 1024);

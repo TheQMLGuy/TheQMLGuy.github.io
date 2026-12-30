@@ -8,12 +8,12 @@ import { url } from '../lib/url';
 interface Props { v: AVersion }
 const { v } = Astro.props;
 const id = `ad-${v.version.replace('.', '-')}`;
-const NAMES: Record<string, string> = { split: 'Two kinds of ambiguity, three layers', machine: 'Ambiguity is relative to the machine', dictionary: 'The dictionary has two jobs', swap: 'Genus, differentia, and the swap test' };
+const NAMES: Record<string, string> = { split: 'Two kinds of ambiguity, three layers', machine: 'Ambiguity is relative to the machine', dictionary: 'The dictionary has two jobs', swap: 'Genus, differentia, and the swap test', case: 'A case study: the factorial between the steps', entropy: 'Entropy: measuring how open a request is' };
 const has = (p: string) => v.parts.includes(p as any);
-const H = has('swap') ? 2140 : has('dictionary') ? 1500 : has('machine') ? 1080 : 620;
+const H = has('entropy') ? 2900 : has('case') ? 2520 : has('swap') ? 2140 : has('dictionary') ? 1500 : has('machine') ? 1080 : 620;
 const bornIn = (p: string) => [...aversions].reverse().find((x) => x.parts.includes(p as any)) ?? v;
 const link = (p: string) => ({ class: 'ad-link', href: url(`ambiguity/#${aslug(bornIn(p))}`), 'aria-label': `${NAMES[p]}: born in version ${bornIn(p).version}` });
-const label = `The ambiguity gate, version ${v.version}: a request such as "sort these by size" is open in two ways, procedural (how is it done?) and contextual (what is meant?); it is settled at one of three layers: the system's own primitives, a book when the primitives are missing, or the user when it is their decision.` + (has('machine') ? ' Ambiguity is relative to the machine: for a machine of two stacks, "2 + 3" must be encoded by a dictionary (2 is two marks, plus is pop it, 3 is three marks), run on the stacks to five marks, and decoded back as 5; the dictionary is contextual ambiguity resolved, as a compiler does.' : '') + (has('dictionary') ? ' Procedural ambiguity is about the machine. Contextual ambiguity is held by the dictionary, which has two jobs: the recipe for a named procedure, such as sorting, so procedural ambiguity shows up inside contextual ambiguity; and representation, such as 2 being two marks.' : '') + (has('swap') ? ' The swap test: Asha likes Ben, Ben likes Asha, Chen likes nobody. Swapping Asha and Ben leaves the world the same, so no question built from likes can split them and the gate asks the user for a name; swapping Asha and Chen breaks the world, so the one who likes nobody picks out Chen from inside.' : '');
+const label = `The ambiguity gate, version ${v.version}: a request such as "sort these by size" is open in two ways, procedural (how is it done?) and contextual (what is meant?); it is settled at one of three layers: the system's own primitives, a book when the primitives are missing, or the user when it is their decision.` + (has('machine') ? ' Ambiguity is relative to the machine: for a machine of two stacks, "2 + 3" must be encoded by a dictionary (2 is two marks, plus is pop it, 3 is three marks), run on the stacks to five marks, and decoded back as 5; the dictionary is contextual ambiguity resolved, as a compiler does.' : '') + (has('dictionary') ? ' Procedural ambiguity is about the machine. Contextual ambiguity is held by the dictionary, which has two jobs: the recipe for a named procedure, such as sorting, so procedural ambiguity shows up inside contextual ambiguity; and representation, such as 2 being two marks.' : '') + (has('swap') ? ' The swap test: Asha likes Ben, Ben likes Asha, Chen likes nobody. Swapping Asha and Ben leaves the world the same, so no question built from likes can split them and the gate asks the user for a name; swapping Asha and Chen breaks the world, so the one who likes nobody picks out Chen from inside.' : '') + (has('case') ? ' A case study: the factorials 1, 1, 2, 6 allow many smooth curves, so 0.5 factorial could be 0.886 or 1.886; adding the step rule and log-convexity leaves one curve, the gamma function, by the Bohr-Mollerup theorem. Second rung, settled by a book.' : '') + (has('entropy') ? ' Entropy: openness counted in bits. English carries about one bit per letter; ambiguity is the uncertainty about the meaning left once the words are known: bank alone leaves 1 bit, fishing from the bank 0.29.' : '');
 const layers = [
   { n: '1', t: 'The system', s: 'its own primitives do it,', s2: 'nothing from outside' },
   { n: '2', t: 'A book', s: 'no primitive for it, so it', s2: 'looks it up: sorting' },
@@ -153,6 +153,58 @@ const layers = [
         <text x="450" y="2024" text-anchor="middle" class="ad-small">It sorts "which one is meant?". It cannot settle a decision,</text>
         <text x="450" y="2048" text-anchor="middle" class="ad-small">a representation, a sentence's structure, vagueness or intent.</text>
         <text x="450" y="2098" text-anchor="middle" class="ad-small">Rung 4 of four: formulas, theories, languages, then things inside one world.</text>
+      </g></a>
+    )}
+    {has('case') && (
+      <a {...link('case')}><g>
+        <line x1="40" y1="2140" x2="860" y2="2140" class="ad-rule" />
+        <text x="450" y="2180" text-anchor="middle" class="ad-title">Case: the factorial between the steps</text>
+        <rect x="40" y="2210" width="250" height="130" rx="14" class="ad-thing" />
+        <text x="165" y="2244" text-anchor="middle" class="ad-label">The facts</text>
+        <text x="165" y="2274" text-anchor="middle" class="ad-small">0! = 1, 1! = 1,</text>
+        <text x="165" y="2298" text-anchor="middle" class="ad-small">2! = 2, 3! = 6</text>
+        <text x="165" y="2322" text-anchor="middle" class="ad-small">What is 0.5! ?</text>
+        <line x1="292" y1="2275" x2="326" y2="2275" class="ad-line" marker-end={`url(#${id}-a)`} />
+        <rect x="330" y="2210" width="250" height="130" rx="14" class="ad-box" />
+        <text x="455" y="2244" text-anchor="middle" class="ad-label">Many curves</text>
+        <text x="455" y="2274" text-anchor="middle" class="ad-small">gamma: 0.886</text>
+        <text x="455" y="2298" text-anchor="middle" class="ad-small">gamma + sin(πx): 1.886</text>
+        <text x="455" y="2322" text-anchor="middle" class="ad-small">both hit every dot</text>
+        <line x1="582" y1="2275" x2="616" y2="2275" class="ad-line" marker-end={`url(#${id}-a)`} />
+        <rect x="620" y="2210" width="240" height="130" rx="14" class="ad-layer ad-layer-0" />
+        <text x="740" y="2244" text-anchor="middle" class="ad-label">Add the rules</text>
+        <text x="740" y="2274" text-anchor="middle" class="ad-small">step rule + log-convex</text>
+        <text x="740" y="2298" text-anchor="middle" class="ad-small">leave one curve:</text>
+        <text x="740" y="2322" text-anchor="middle" class="ad-small">0.5! = 0.886</text>
+        <text x="450" y="2390" text-anchor="middle" class="ad-label">Second rung: the facts are an incomplete theory.</text>
+        <text x="450" y="2418" text-anchor="middle" class="ad-small">Settled by a book, the Bohr–Mollerup theorem (1922), by adding demands.</text>
+        <text x="450" y="2468" text-anchor="middle" class="ad-small">The ambiguity moves to which demands to choose.</text>
+      </g></a>
+    )}
+    {has('entropy') && (
+      <a {...link('entropy')}><g>
+        <line x1="40" y1="2520" x2="860" y2="2520" class="ad-rule" />
+        <text x="450" y="2560" text-anchor="middle" class="ad-title">Entropy: how open a request is</text>
+        <rect x="40" y="2590" width="250" height="130" rx="14" class="ad-thing" />
+        <text x="165" y="2624" text-anchor="middle" class="ad-label">The words</text>
+        <text x="165" y="2654" text-anchor="middle" class="ad-small">English: about 1 bit</text>
+        <text x="165" y="2678" text-anchor="middle" class="ad-small">per letter, not 4.75</text>
+        <text x="165" y="2702" text-anchor="middle" class="ad-small">(Shannon, 1951)</text>
+        <line x1="292" y1="2655" x2="326" y2="2655" class="ad-line" marker-end={`url(#${id}-a)`} />
+        <rect x="330" y="2590" width="250" height="130" rx="14" class="ad-box" />
+        <text x="455" y="2624" text-anchor="middle" class="ad-label">The meaning left</text>
+        <text x="455" y="2654" text-anchor="middle" class="ad-small">"bank" alone: 1 bit</text>
+        <text x="455" y="2678" text-anchor="middle" class="ad-small">"fishing from the</text>
+        <text x="455" y="2702" text-anchor="middle" class="ad-small">bank": 0.29 bits</text>
+        <line x1="582" y1="2655" x2="616" y2="2655" class="ad-line" marker-end={`url(#${id}-a)`} />
+        <rect x="620" y="2590" width="240" height="130" rx="14" class="ad-layer ad-layer-0" />
+        <text x="740" y="2624" text-anchor="middle" class="ad-label">Each layer</text>
+        <text x="740" y="2654" text-anchor="middle" class="ad-small">removes bits;</text>
+        <text x="740" y="2678" text-anchor="middle" class="ad-small">the user removes</text>
+        <text x="740" y="2702" text-anchor="middle" class="ad-small">what context cannot</text>
+        <text x="450" y="2770" text-anchor="middle" class="ad-label">Ambiguity = uncertainty about the meaning, given the words.</text>
+        <text x="450" y="2798" text-anchor="middle" class="ad-small">Reusing short words is efficient while context pays (Piantadosi, Tily, Gibson, 2012).</text>
+        <text x="450" y="2848" text-anchor="middle" class="ad-small">Topological entropy, pieces doubling with each fold, is kept apart: an analogy.</text>
       </g></a>
     )}
   </svg>

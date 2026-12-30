@@ -248,6 +248,8 @@ a.q-portal:hover .q-portal-arch::after { opacity: 1; background-position: -30% 0
 .essay th { color: var(--ink-muted); font-weight: 720; }
 .essay td:first-child { color: var(--ink); font-weight: 700; }
 
+.essay-fig { margin: var(--space-5) 0; max-width: var(--measure-essay); }
+.essay-fig svg { display: block; }
 /* A gate's cover picture behind its title (src/components/GateCover.astro), and the credit line under the title. */
 .gate-cover { position: relative; height: 0; }
 .gate-cover-art { position: absolute; z-index: -1; top: calc(-1 * var(--space-6)); left: 50%; width: 100vw; height: clamp(460px, 70vh, 760px); transform: translateX(-50%); overflow: hidden; pointer-events: none; background: var(--ground-sunk); }

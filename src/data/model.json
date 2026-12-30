@@ -5982,6 +5982,911 @@
           }
         ]
       }
+    },
+    {
+      "version": "0.15",
+      "analogy": "A shop counter is where the shop meets the street: orders come in across it and parcels go out. Move the counter and the shop changes size. Every sale also goes into the shop’s ledger, and the owner can look back at it tomorrow. Only sales made at the counter are written down.",
+      "date": "2026-12-30",
+      "title": "Boundary and memory: where attention meets the environment, and what each tick keeps",
+      "summary": "Version 0.14 named the meta reality. This version adds the two things that let it be gathered. The boundary is where the system attention has picked meets its environment: events come in across it and operations go out. It moves with attention: attend to the boy, and the fridge and Mum lie outside; attend to his stomach, and his legs lie outside too. Each tick now keeps a memory, and later ticks can read it. A tick remembers only what crossed the boundary, what was attended to, and the memories of all ticks together are the meta reality of version 0.14. Memory also settles a case the state alone cannot: at hunger 4 and boredom 4 both guards say yes, and the record that the last action was eating sends the boy to play. [Herbert Simon](https://en.wikipedia.org/wiki/The_Sciences_of_the_Artificial) described a made thing as an interface between an inner and an outer environment (1969); [Judea Pearl](https://en.wikipedia.org/wiki/Markov_blanket) named the Markov blanket (1988), the nodes that make the inside independent of everything beyond them; memory steps past the [Markov property](https://en.wikipedia.org/wiki/Markov_property), under which only the present state matters; and [Neville Moray](https://www.tutor2u.net/psychology/reference/moray-1959) found in 1959 that words repeated 35 times to an unattended ear left no trace. Everything from version 0.14 stays.",
+      "nodes": [
+        {
+          "id": "event",
+          "kind": "event",
+          "label": "Event",
+          "example": [
+            "Something happens:",
+            "dinner is cooking."
+          ],
+          "x": 28,
+          "y": 28,
+          "w": 180,
+          "h": 88,
+          "tone": "event"
+        },
+        {
+          "id": "query",
+          "kind": "query",
+          "label": "Query",
+          "example": [
+            "4 pm. The question in his mind, from inside or from outside:"
+          ],
+          "x": 268,
+          "y": 28,
+          "w": 590,
+          "h": 544,
+          "tone": "query"
+        },
+        {
+          "id": "internal",
+          "kind": "query",
+          "label": "Internal query",
+          "example": [
+            "He knows it, or asks himself:"
+          ],
+          "x": 280,
+          "y": 100,
+          "w": 566,
+          "h": 160,
+          "tone": "query"
+        },
+        {
+          "id": "familiarity",
+          "kind": "query",
+          "label": "Familiarity",
+          "example": [
+            "pang: what to eat?"
+          ],
+          "x": 292,
+          "y": 160,
+          "w": 176,
+          "h": 88,
+          "tone": "query"
+        },
+        {
+          "id": "system1",
+          "kind": "query",
+          "label": "System 1",
+          "example": [
+            "fast: the fridge,",
+            "before he thinks"
+          ],
+          "x": 480,
+          "y": 160,
+          "w": 176,
+          "h": 88,
+          "tone": "query"
+        },
+        {
+          "id": "system2",
+          "kind": "query",
+          "label": "System 2",
+          "example": [
+            "slow: food first,",
+            "or homework?"
+          ],
+          "x": 668,
+          "y": 160,
+          "w": 176,
+          "h": 88,
+          "tone": "query"
+        },
+        {
+          "id": "external",
+          "kind": "query",
+          "label": "External query",
+          "example": [
+            "It reaches him from outside:"
+          ],
+          "x": 280,
+          "y": 272,
+          "w": 566,
+          "h": 144,
+          "tone": "query"
+        },
+        {
+          "id": "addressed",
+          "kind": "query",
+          "label": "Addressed",
+          "example": [
+            "Mum's call, for him"
+          ],
+          "x": 292,
+          "y": 332,
+          "w": 270,
+          "h": 72,
+          "tone": "query"
+        },
+        {
+          "id": "novelty",
+          "kind": "query",
+          "label": "Novelty",
+          "example": [
+            "the new smell"
+          ],
+          "x": 574,
+          "y": 332,
+          "w": 260,
+          "h": 72,
+          "tone": "query"
+        },
+        {
+          "id": "directive",
+          "kind": "procedure",
+          "label": "Directive, a procedure",
+          "example": [
+            "Two steps, one per tick:"
+          ],
+          "x": 280,
+          "y": 428,
+          "w": 566,
+          "h": 132,
+          "tone": "procedure"
+        },
+        {
+          "id": "dtick1",
+          "kind": "query",
+          "label": "Tick 1: addressed",
+          "example": [
+            "Mum calls: come and eat."
+          ],
+          "x": 292,
+          "y": 472,
+          "w": 236,
+          "h": 76,
+          "tone": "query"
+        },
+        {
+          "id": "dtick2",
+          "kind": "query",
+          "label": "Tick 2: familiarity",
+          "example": [
+            "He asks: where's the food?"
+          ],
+          "x": 598,
+          "y": 472,
+          "w": 236,
+          "h": 76,
+          "tone": "query"
+        },
+        {
+          "id": "attention",
+          "kind": "attention",
+          "label": "Attention",
+          "example": [
+            "So the boy turns to his hunger.",
+            "He picks the tick: one meal.",
+            "Zoom out: the boy is hungry. Zoom in: his stomach is empty."
+          ],
+          "x": 318,
+          "y": 614,
+          "w": 440,
+          "h": 112
+        },
+        {
+          "id": "entity",
+          "kind": "entity",
+          "label": "Entity",
+          "example": [
+            "The boy,",
+            "seen as one."
+          ],
+          "x": 318,
+          "y": 766,
+          "tone": "entity"
+        },
+        {
+          "id": "system",
+          "kind": "system",
+          "label": "System",
+          "example": [
+            "The boy as a body,",
+            "parts held together."
+          ],
+          "x": 578,
+          "y": 766,
+          "tone": "entity"
+        },
+        {
+          "id": "property",
+          "kind": "property",
+          "label": "Property",
+          "example": [
+            "The boy has a hunger",
+            "and a boredom."
+          ],
+          "x": 318,
+          "y": 1178,
+          "tone": "property"
+        },
+        {
+          "id": "coupled",
+          "kind": "field",
+          "label": "Field",
+          "example": [
+            "The coupled loop is a field: where the boy sits",
+            "in it is his state, and its shape pulls him.",
+            "An agent shapes the field back: once he eats,",
+            "the fridge stops pulling. A ball cannot."
+          ],
+          "x": 568,
+          "y": 974,
+          "w": 790,
+          "h": 470,
+          "group": true
+        },
+        {
+          "id": "structure",
+          "kind": "structure",
+          "label": "Data structure",
+          "example": [
+            "Stomach, legs and brain,",
+            "each wired to the others."
+          ],
+          "x": 588,
+          "y": 994,
+          "w": 230,
+          "h": 96,
+          "tone": "structure"
+        },
+        {
+          "id": "operation",
+          "kind": "operation",
+          "label": "Operation",
+          "example": [
+            "A map from action to effect: eat ↦ (−4, 0), play ↦ (+2, −4)."
+          ],
+          "x": 848,
+          "y": 994,
+          "w": 490,
+          "h": 154
+        },
+        {
+          "id": "action",
+          "kind": "action",
+          "label": "Action",
+          "example": [
+            "the set: eat, play"
+          ],
+          "x": 860,
+          "y": 1064,
+          "w": 225,
+          "h": 72,
+          "tone": "action"
+        },
+        {
+          "id": "effect",
+          "kind": "effect",
+          "label": "Effect",
+          "example": [
+            "(−4, 0), (+2, −4)"
+          ],
+          "x": 1101,
+          "y": 1064,
+          "w": 225,
+          "h": 72,
+          "tone": "state"
+        },
+        {
+          "id": "state",
+          "kind": "state",
+          "label": "State",
+          "example": [
+            "Right now: hunger 6,",
+            "boredom 5."
+          ],
+          "x": 848,
+          "y": 1178,
+          "w": 200,
+          "tone": "state"
+        },
+        {
+          "id": "tick",
+          "kind": "tick",
+          "label": "Tick",
+          "example": [
+            "That meal is one tick, picked",
+            "by attention: hunger −4: (−4, 0)."
+          ],
+          "x": 28,
+          "y": 1528,
+          "w": 250
+        },
+        {
+          "id": "space",
+          "kind": "space",
+          "label": "Tick space",
+          "example": [
+            "Every tick is a point:",
+            "one axis per freedom."
+          ],
+          "x": 28,
+          "y": 1672
+        },
+        {
+          "id": "dof",
+          "kind": "dof",
+          "label": "Degrees of freedom",
+          "example": [
+            "As one boy: hunger, boredom.",
+            "As a body: far more numbers."
+          ],
+          "x": 838,
+          "y": 614,
+          "w": 260,
+          "h": 96
+        },
+        {
+          "id": "environment",
+          "kind": "environment",
+          "label": "Environment",
+          "example": [
+            "The rest of the house fades:",
+            "it is what the boy leaves out."
+          ],
+          "x": 1128,
+          "y": 430,
+          "w": 260,
+          "tone": "entity"
+        },
+        {
+          "id": "policy",
+          "kind": "policy",
+          "label": "Policy",
+          "example": [
+            "Both guards ask. Hunger 6 is",
+            "higher, so eating goes first."
+          ],
+          "x": 1108,
+          "y": 1178,
+          "w": 230,
+          "h": 106
+        },
+        {
+          "id": "t1h",
+          "kind": "state",
+          "label": "Tick 1: hunger",
+          "example": [
+            "Tick 1, the boy eats:",
+            "hunger 6 → 2"
+          ],
+          "x": 588,
+          "y": 1528,
+          "w": 200,
+          "tone": "state"
+        },
+        {
+          "id": "t1b",
+          "kind": "state",
+          "label": "Tick 1: boredom",
+          "example": [
+            "boredom waits",
+            "at 5"
+          ],
+          "x": 588,
+          "y": 1672,
+          "faint": true,
+          "w": 200,
+          "tone": "state"
+        },
+        {
+          "id": "t2h",
+          "kind": "state",
+          "label": "Tick 2: hunger",
+          "example": [
+            "Tick 2, the boy plays:",
+            "hunger 2 → 4"
+          ],
+          "x": 848,
+          "y": 1528,
+          "w": 200,
+          "tone": "state"
+        },
+        {
+          "id": "t2b",
+          "kind": "state",
+          "label": "Tick 2: boredom",
+          "example": [
+            "boredom 5 → 1;",
+            "and round it goes"
+          ],
+          "x": 848,
+          "y": 1672,
+          "w": 200,
+          "tone": "state"
+        },
+        {
+          "id": "guard",
+          "kind": "guard",
+          "label": "Guard",
+          "example": [
+            "Eat: hunger 4 or more? Yes.",
+            "Play: boredom 4 or more? Yes."
+          ],
+          "x": 1108,
+          "y": 1308,
+          "w": 230
+        },
+        {
+          "id": "procedure",
+          "kind": "procedure",
+          "label": "Procedure",
+          "example": [
+            "Eat, then play, in that order: that whole run",
+            "is a procedure, a sequence of actions."
+          ],
+          "x": 588,
+          "y": 1816,
+          "w": 460,
+          "h": 88,
+          "tone": "procedure"
+        },
+        {
+          "id": "relationship",
+          "kind": "relationship",
+          "label": "Relationship",
+          "example": [
+            "Two entities, an arrow, and a name for the link:"
+          ],
+          "x": 28,
+          "y": 1816,
+          "w": 520,
+          "h": 240,
+          "tone": "relationship"
+        },
+        {
+          "id": "rmum",
+          "kind": "entity",
+          "label": "Mum",
+          "example": [
+            "calls him to eat"
+          ],
+          "x": 40,
+          "y": 1888,
+          "w": 160,
+          "h": 72,
+          "tone": "entity"
+        },
+        {
+          "id": "rboy",
+          "kind": "entity",
+          "label": "The boy",
+          "example": [
+            "hungry at 4 pm"
+          ],
+          "x": 376,
+          "y": 1888,
+          "w": 160,
+          "h": 72,
+          "tone": "entity"
+        },
+        {
+          "id": "spectrum",
+          "kind": "relationship",
+          "label": "Spectrum, a lens on the graph",
+          "example": [
+            "Mum, boy, food in a line: 0, 1, 3. Cut a link: the 1 falls to 0."
+          ],
+          "x": 40,
+          "y": 1972,
+          "w": 496,
+          "h": 72,
+          "tone": "relationship"
+        },
+        {
+          "id": "smallest",
+          "kind": "tick",
+          "label": "Smallest tick",
+          "example": [
+            "Given the query, he decides how",
+            "much should matter: one bite."
+          ],
+          "x": 838,
+          "y": 762,
+          "w": 300,
+          "h": 88
+        },
+        {
+          "id": "grand",
+          "kind": "reality",
+          "label": "Grand reality: the true distribution",
+          "example": [
+            "Every evening the boy could have,",
+            "with dinner at any time."
+          ],
+          "x": 28,
+          "y": 2112,
+          "w": 520,
+          "h": 96,
+          "tone": "entity"
+        },
+        {
+          "id": "meta",
+          "kind": "sample",
+          "label": "Meta reality: the empirical distribution",
+          "example": [
+            "The 10 evenings he has lived:",
+            "dinner at 8 on 8 of them, 8 in 10."
+          ],
+          "x": 688,
+          "y": 2112,
+          "w": 520,
+          "h": 96,
+          "tone": "state"
+        },
+        {
+          "id": "boundary",
+          "kind": "boundary",
+          "tone": "entity",
+          "label": "Boundary",
+          "example": [
+            "Where the boy meets",
+            "the house: Mum’s",
+            "call in, eating out.",
+            "It moves with",
+            "attention."
+          ],
+          "x": 900,
+          "y": 462,
+          "w": 180,
+          "h": 128
+        },
+        {
+          "id": "memory",
+          "kind": "memory",
+          "tone": "state",
+          "label": "Memory, kept by each tick",
+          "example": [
+            "Tick 1 keeps: ate.",
+            "Tick 2 keeps: ate, played.",
+            "Only what he attended to.",
+            "At (4, 4) both guards say yes;",
+            "memory: last was eat, so play."
+          ],
+          "x": 1108,
+          "y": 1528,
+          "w": 250,
+          "h": 136
+        }
+      ],
+      "edges": [
+        {
+          "from": "event",
+          "to": "query",
+          "label": "meets"
+        },
+        {
+          "from": "query",
+          "to": "attention",
+          "label": "directs"
+        },
+        {
+          "from": "attention",
+          "to": "entity",
+          "label": "zoom out"
+        },
+        {
+          "from": "attention",
+          "to": "system",
+          "label": "zoom in"
+        },
+        {
+          "from": "entity",
+          "to": "system",
+          "label": "same boy",
+          "kind": "relationship"
+        },
+        {
+          "from": "entity",
+          "to": "property",
+          "label": "has"
+        },
+        {
+          "from": "entity",
+          "to": "operation",
+          "label": "does",
+          "labelAt": 0.8
+        },
+        {
+          "from": "property",
+          "to": "state",
+          "label": "reads"
+        },
+        {
+          "from": "event",
+          "to": "tick",
+          "label": "counted in"
+        },
+        {
+          "from": "tick",
+          "to": "space",
+          "label": "a point in"
+        },
+        {
+          "from": "attention",
+          "to": "dof",
+          "label": "counts"
+        },
+        {
+          "from": "structure",
+          "to": "system",
+          "label": "arranges"
+        },
+        {
+          "from": "state",
+          "to": "guard",
+          "label": "checked by"
+        },
+        {
+          "from": "operation",
+          "to": "state",
+          "label": "changes"
+        },
+        {
+          "from": "policy",
+          "to": "operation",
+          "label": "lets in"
+        },
+        {
+          "from": "tick",
+          "to": "t1h",
+          "label": "tick by tick"
+        },
+        {
+          "from": "t1h",
+          "to": "t2h",
+          "label": "next tick"
+        },
+        {
+          "from": "t1b",
+          "to": "t2b",
+          "label": "next tick"
+        },
+        {
+          "from": "guard",
+          "to": "policy",
+          "label": "asks"
+        },
+        {
+          "from": "procedure",
+          "to": "t1b",
+          "label": "puts the ticks in order"
+        },
+        {
+          "from": "rmum",
+          "to": "rboy",
+          "label": "parent of",
+          "over": true
+        },
+        {
+          "from": "dtick1",
+          "to": "dtick2",
+          "label": "next tick",
+          "over": true
+        },
+        {
+          "from": "attention",
+          "to": "smallest",
+          "label": "decides",
+          "labelAt": 0.6
+        },
+        {
+          "from": "grand",
+          "to": "meta",
+          "label": "sampled by attention"
+        },
+        {
+          "from": "attention",
+          "to": "boundary",
+          "label": "draws",
+          "labelAt": 0.6
+        },
+        {
+          "from": "boundary",
+          "to": "environment",
+          "label": "beyond"
+        },
+        {
+          "from": "t2h",
+          "to": "memory",
+          "label": "kept in"
+        },
+        {
+          "from": "memory",
+          "to": "guard",
+          "label": "breaks a tie"
+        },
+        {
+          "from": "memory",
+          "to": "meta",
+          "label": "piles up into"
+        }
+      ],
+      "notes": [
+        {
+          "x": 28,
+          "y": 776,
+          "lines": [
+            "we assign the 45 °C,",
+            "then measure it"
+          ]
+        },
+        {
+          "x": 28,
+          "y": 990,
+          "lines": [
+            "an event before anyone",
+            "notices? still open"
+          ]
+        },
+        {
+          "x": 28,
+          "y": 884,
+          "lines": [
+            "the fall is gravity;",
+            "entropy grows as heat",
+            "spreads on landing",
+            "and as it cools"
+          ]
+        },
+        {
+          "x": 28,
+          "y": 1136,
+          "lines": [
+            "an AI, too, can be",
+            "seen as a tick"
+          ]
+        },
+        {
+          "x": 548,
+          "y": 300,
+          "lines": [
+            "genus: attention;",
+            "differentia: entity",
+            "or system"
+          ]
+        }
+      ],
+      "evidence": {
+        "rule": "You can claim something only by producing an example of it.",
+        "intro": "In type theory's own language, a claim is a judgment term : Type, and the term is its evidence.",
+        "judgments": [
+          {
+            "part": "query",
+            "judgment": "directive : Query",
+            "reading": "a geologist asks you how warm the rock is: a directive, the query you are handed"
+          },
+          {
+            "part": "query",
+            "judgment": "familiarity : Query",
+            "reading": "you know what granite looks like, so you ask yourself whether this rock is granite: familiarity driving the internal query"
+          },
+          {
+            "part": "query",
+            "judgment": "novelty : Query",
+            "reading": "the rock splits with a sharp crack and your eyes go to it: novelty, the external query"
+          },
+          {
+            "part": "attention",
+            "judgment": "look : Attention",
+            "reading": "looking at the rock is an example of attention"
+          },
+          {
+            "part": "entity",
+            "judgment": "rock : Entity",
+            "reading": "the rock is an example of an entity"
+          },
+          {
+            "part": "system",
+            "judgment": "grains : System",
+            "reading": "the rock's grains, held together, are an example of a system"
+          },
+          {
+            "part": "property",
+            "judgment": "temperature : Property(rock)",
+            "reading": "its temperature is an example of a property of the rock"
+          },
+          {
+            "part": "state",
+            "judgment": "45 °C : State(temperature)",
+            "reading": "45 °C, in air at 30 °C, is an example of a state of that property"
+          },
+          {
+            "part": "action",
+            "judgment": "falling : Action(rock)",
+            "reading": "falling when let go is an example of an action of the rock"
+          },
+          {
+            "part": "motivation",
+            "judgment": "mostProbable : Motivation(rock)",
+            "reading": "the rock and its surroundings drift toward their most probable state: the rock at rest on the ground, its heat shared with the air. An example of motivation"
+          },
+          {
+            "part": "event",
+            "judgment": "cooling : Event(rock)",
+            "reading": "cooling from 45 to 30 °C is an example of an event"
+          },
+          {
+            "part": "tick",
+            "judgment": "(1, 1) : Tick(volume, temperature)",
+            "reading": "left in the sun, the rock grows by one unit of volume and warms by one degree in the same step: one tick, pointing to (1, 1)"
+          },
+          {
+            "part": "tick",
+            "judgment": "−5 °C : Tick(temperature)",
+            "reading": "each reading of the cooling rock, 45, 40, 35, 30 °C, is one tick of −5, whether the readings are a second or an hour apart"
+          },
+          {
+            "part": "space",
+            "judgment": "volume × temperature : TickSpace(rock)",
+            "reading": "every pair of changes the rock's volume and temperature could make together: two degrees of freedom, so a space of two dimensions"
+          },
+          {
+            "part": "dof",
+            "judgment": "(temperature, volume) : DegreesOfFreedom(attention on the rock as one thing)",
+            "reading": "seen as one thing, the rock has two numbers left free, its temperature and its volume; seen as a heap of grains, it has one temperature for every grain: the count belongs to where attention lands"
+          },
+          {
+            "part": "meta",
+            "judgment": "tenEvenings : MetaReality(boy)",
+            "reading": "the 10 evenings the boy has lived, dinner at 8 on 8 of them, are an example of a meta reality: the empirical distribution of his dinner times"
+          },
+          {
+            "part": "boundary",
+            "judgment": "surface : Boundary(rock)",
+            "reading": "the rock’s surface, where its heat passes into the air, is an example of a boundary; attend to one grain instead, and the other grains move outside it"
+          },
+          {
+            "part": "memory",
+            "judgment": "[45, 40, 35, 30] : Memory(temperature)",
+            "reading": "the four readings of the cooling rock, each kept by its tick, are an example of memory: a fifth tick can read that the rock fell by 5 °C each time and expect 25 °C"
+          }
+        ]
+      },
+      "legend": {
+        "x": 900,
+        "y": 28,
+        "w": 400,
+        "cols": 2,
+        "items": [
+          {
+            "tone": "event",
+            "label": "event"
+          },
+          {
+            "tone": "entity",
+            "label": "entity"
+          },
+          {
+            "tone": "property",
+            "label": "property"
+          },
+          {
+            "tone": "structure",
+            "label": "data structure"
+          },
+          {
+            "tone": "state",
+            "label": "state"
+          },
+          {
+            "tone": "action",
+            "label": "action"
+          },
+          {
+            "tone": "procedure",
+            "label": "procedure"
+          },
+          {
+            "tone": "query",
+            "label": "query"
+          },
+          {
+            "tone": "relationship",
+            "label": "relationship, its lens"
+          }
+        ]
+      }
     }
   ]
 }

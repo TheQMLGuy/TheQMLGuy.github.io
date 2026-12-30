@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "How do we decide that one quantity depends on another, and not the other way round? First I have to choose a model, such as a function, a differential equation or a stochastic process, and a test of fit. Then I can check whether swapping the two roles still fits. Correlation alone cannot settle direction, and mutual information is symmetric: I(X;Y) = I(Y;X). Causal tools help. Pearl's do-calculus asks what happens under intervention, and Granger causality asks whether X's past improves predictions of Y beyond what Y's own past gives."
+   "text": "Two quantities rise together. Which one depends on the other, and not the other way round? First you have to choose a model, such as a function, a differential equation or a stochastic process, and a test of fit. Then you can check whether swapping the two roles still fits. Correlation alone cannot settle direction, and mutual information is symmetric: I(X;Y) = I(Y;X). Causal tools help. Pearl's do-calculus asks what happens under intervention, and Granger causality asks whether X's past improves predictions of Y beyond what Y's own past gives. So what draws the arrow: time, intervention, or the model you chose first?"
   }
  ]
 }

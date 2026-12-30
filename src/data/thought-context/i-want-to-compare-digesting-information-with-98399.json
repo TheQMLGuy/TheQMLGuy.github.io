@@ -22,7 +22,7 @@
    "year": 1980,
    "url": "https://en.wikipedia.org/wiki/Metaphors_We_Live_By",
    "inner": "IDEAS ARE FOOD\ndigest ↦ understand;  half-baked ↦ unfinished;  food for thought ↦ material to think about",
-   "says": "Craik and Lockhart, ordinary language already agrees with you. We documented that people talk about ideas as food all the time: we digest a claim, call an idea half-baked, offer food for thought. The note is building on a mapping our minds already use, which is why it feels natural."
+   "says": "Craik and Lockhart, ordinary language already agrees with you. We documented that people talk about ideas as food all the time: we digest a claim, call an idea half-baked, offer food for thought. The idea is building on a mapping our minds already use, which is why it feels natural."
   },
   {
    "work": "Structure-mapping theory of analogy",
@@ -30,9 +30,9 @@
    "year": 1983,
    "url": "https://en.wikipedia.org/wiki/Structure-mapping_theory",
    "inner": "keep relations:  breaks_down(enzyme, protein → amino acids)  ↦  breaks_down(?, text → ideas)\ndrop attributes: wet(stomach), acidic(stomach)",
-   "says": "Lakoff and Johnson, a natural metaphor is not yet a useful one. I found that good analogies carry over relations between parts, not surface features. So the note's real question is which relations transfer, such as breaking large things into small usable units, absorbing only what is needed and discarding the rest, not whether information has acids or enzymes. Say a school is a family: helpful if you mean the teacher guides like a parent, useless if you mean the canteen is a home kitchen."
+   "says": "Lakoff and Johnson, a natural metaphor is not yet a useful one. I found that good analogies carry over relations between parts, not surface features. So the idea's real question is which relations transfer, such as breaking large things into small usable units, absorbing only what is needed and discarding the rest, not whether information has acids or enzymes. Say a school is a family: helpful if you mean the teacher guides like a parent, useless if you mean the canteen is a home kitchen."
   }
  ],
  "ideas": "The comparison is old and partly supported. Memory research backs the idea of chewing, since deeper processing leads to better retention, and everyday language already treats ideas as food. Analogy research warns that the comparison helps only when relations carry over, so the best candidates for cognitive enzymes are processes that break material into parts, connect it to what is known, and discard what is not needed.",
- "turn": "Bacon, Craik, Lockhart, Lakoff, Johnson and Gentner ask me: which steps of digestion truly carry over, and what would my first cognitive enzyme do?"
+ "turn": "Bacon, Craik, Lockhart, Lakoff, Johnson and Gentner turn to you: which steps of digestion truly carry over, and what would your first cognitive enzyme do?"
 }

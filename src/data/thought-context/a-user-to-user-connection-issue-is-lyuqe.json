@@ -14,7 +14,7 @@
    "year": 1988,
    "url": "https://en.wikipedia.org/wiki/Network_congestion",
    "inner": "on loss:  cwnd ← cwnd / 2         (back off)\non ack:   cwnd ← cwnd + 1/cwnd   (probe gently)\nafter each timeout: RTO ← 2·RTO",
-   "says": "Shannon speaks of a channel with a fixed capacity, but I watched a shared channel collapse in 1986 because its users kept resending whenever packets went missing. Every retransmission added load, more packets were lost, and throughput fell to a tiny fraction of what the links could carry. The cure was to make senders slow down when loss appears and speed up only cautiously, which is the back-off this note proposes, and it worked for machines long before anyone tried it on people. Everyone honking and edging forward makes a traffic jam worse: easing off is what clears the road."
+   "says": "Shannon speaks of a channel with a fixed capacity, but I watched a shared channel collapse in 1986 because its users kept resending whenever packets went missing. Every retransmission added load, more packets were lost, and throughput fell to a tiny fraction of what the links could carry. The cure was to make senders slow down when loss appears and speed up only cautiously, which is the back-off this idea proposes, and it worked for machines long before anyone tried it on people. Everyone honking and edging forward makes a traffic jam worse: easing off is what clears the road."
   },
   {
    "work": "The Design of Everyday Things (gulfs of execution and evaluation)",
@@ -22,7 +22,7 @@
    "year": 1988,
    "url": "https://en.wikipedia.org/wiki/The_Design_of_Everyday_Things",
    "inner": "gulf of execution  = distance(what I want, what the interface lets me do)\ngulf of evaluation = distance(what happened, what the interface shows me)\ninvisible state ⇒ guess ⇒ repeat the action",
-   "says": "Jacobson's senders could at least detect a lost packet; human users often cannot even see whether their message left. When a system hides its state, people bridge the gulf of evaluation by guessing, and a common guess is to press send again. Clear feedback such as sent, delivered or reconnecting closes that gulf, so I would put the note's status cues at the centre, not treat them as decoration. People press the lift button again and again when no light comes on to say it heard them."
+   "says": "Jacobson's senders could at least detect a lost packet; human users often cannot even see whether their message left. When a system hides its state, people bridge the gulf of evaluation by guessing, and a common guess is to press send again. Clear feedback such as sent, delivered or reconnecting closes that gulf, so I would put the idea's status cues at the centre, not treat them as decoration. People press the lift button again and again when no light comes on to say it heard them."
   },
   {
    "work": "Grounding in communication",
@@ -34,5 +34,5 @@
   }
  ],
  "ideas": "A failed conversation splits into layers: bits can arrive while meaning, grounding or trust fails. Networking learned in 1986 that well-meant retries turn small losses into collapse, and the cure was back-off guided by signals about the network's state. The human half is the same loop: people re-send because they cannot see what happened, so visible status cues act as congestion control for humans.",
- "turn": "Shannon and Weaver, Jacobson, Norman, Clark and Brennan ask me: can the meaning layer be repaired with the same back-off and feedback that saved the network?"
+ "turn": "Shannon and Weaver, Jacobson, Norman, Clark and Brennan ask you: can the meaning layer be repaired with the same back-off and feedback that saved the network?"
 }

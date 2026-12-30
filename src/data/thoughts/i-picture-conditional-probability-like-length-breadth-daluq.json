@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I picture conditional probability like length, breadth and height. The length is the probability of getting what we want within a segment, the width is the probability of choosing that segment, and their product is an area, the joint probability. A third variable adds height, turning areas into volumes, and marginalising projects them onto a face. Because this involves dimensions, I can bring in linear algebra: marginals as vectors, conditionals as stochastic matrices and joints as tensor products. When does such a high-dimensional distribution have a simpler low-rank form?"
+   "text": "Picture conditional probability as a rectangle. Its length is the probability of getting what we want within a segment, its width is the probability of choosing that segment, and their product, the area, is the joint probability. Choose a bag with chance 1/2, draw a red ball from it with chance 1/3, and the area, 1/6, is the chance of both. A third variable adds height, turning areas into volumes, and marginalising projects them onto a face. Once dimensions are involved, linear algebra comes in: marginals as vectors, conditionals as stochastic matrices and joints as tensor products. When does such a high-dimensional distribution have a simpler low-rank form?"
   }
  ]
 }

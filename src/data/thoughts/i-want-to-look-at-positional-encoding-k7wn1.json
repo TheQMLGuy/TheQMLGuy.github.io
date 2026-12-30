@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I want to look at positional encoding through group theory and representation theory. What algebraic structure does it have, can we convert it, and how does the translation invariance property fit in?"
+   "text": "Picture the words of a sentence as beads on a string. Slide every bead along by one place and the words keep their order; only the positions changed. Shifts like that form a group, which suggests looking at positional encoding through group theory and representation theory. What algebraic structure does positional encoding have, can it be converted, and how does the translation invariance property fit in?"
   }
  ]
 }

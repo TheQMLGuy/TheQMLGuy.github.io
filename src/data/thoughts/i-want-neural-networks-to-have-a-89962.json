@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I want neural networks to have a dedicated section for facts and rules, inside the architecture itself. Think of it as a partner that excels at remembering: a 'Clerk' holding facts while an 'Orator' does the reasoning, and the two converse. The Orator proposes a direction and the Clerk pushes back: 'You're suggesting X, but Rule Y forbids that here.' In a shared latent space they could develop a high-bandwidth shorthand. The open problem is updates: when a rule changes, can the Orator convince the Clerk, or must a third supervisory process audit them?"
+   "text": "Picture two partners working one case. The Orator reasons and proposes a direction. The Clerk excels at remembering and holds the facts and rules. Now build that pair into a neural network, with a dedicated section for facts and rules inside the architecture itself, conversing with the part that reasons. The Orator proposes, and the Clerk pushes back: 'You're suggesting X, but Rule Y forbids that here.' Sharing one latent space, the two could develop a high-bandwidth shorthand. The open problem is updates. When a rule changes, can the Orator convince the Clerk, or must a third supervisory process audit them both?"
   }
  ]
 }

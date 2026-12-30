@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Can we merge LLMs? I imagine creating three different models that each excel at a different thing and then simply merging them into one. That also makes me ask how Mixture of Experts actually works."
+   "text": "Imagine three models, each excellent at one thing: one at maths, one at code, one at writing. Can LLMs be merged, folding the three into a single model that keeps all three skills? The question leads straight to another: how does Mixture of Experts actually work, and is it the same thing?"
   }
  ]
 }

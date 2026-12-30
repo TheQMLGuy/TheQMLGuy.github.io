@@ -6,7 +6,7 @@
    "year": 1960,
    "url": "https://en.wikipedia.org/wiki/Daniel_Berlyne",
    "inner": "interest(complexity) = inverted U\ntoo simple → boredom;   middle → peak interest;   too complex → aversion",
-   "says": "I found that interest rises with novelty and complexity up to a point, then falls as things become too much. So there are two roads to boredom: too predictable on one side, too overwhelming on the other. The note's two suspected causes are both ends of my curve. Take a TV serial: the same plot every day bores you, and fifty new characters a day loses you too."
+   "says": "I found that interest rises with novelty and complexity up to a point, then falls as things become too much. So there are two roads to boredom: too predictable on one side, too overwhelming on the other. The idea's two suspected causes are both ends of my curve. Take a TV serial: the same plot every day bores you, and fifty new characters a day loses you too."
   },
   {
    "work": "The Eyes Have It (visual information-seeking mantra)",
@@ -14,7 +14,7 @@
    "year": 1996,
    "url": "https://en.wikipedia.org/wiki/Ben_Shneiderman",
    "inner": "overview first → zoom and filter → details on demand",
-   "says": "Berlyne, for the too-complex end of your curve I have a recipe: show the whole at a glance first, let people zoom and filter, and give details only when asked. A long, dull chat history is the kind of list that can collapse into a high-level view this way, as the note suggests. In a map app you see the city first, pinch to zoom into your street, and tap a shop only when you want its hours."
+   "says": "Berlyne, for the too-complex end of your curve I have a recipe: show the whole at a glance first, let people zoom and filter, and give details only when asked. A long, dull chat history is the kind of list that can collapse into a high-level view this way, as the idea suggests. In a map app you see the city first, pinch to zoom into your street, and tap a shop only when you want its hours."
   },
   {
    "work": "Affective Computing",
@@ -22,7 +22,7 @@
    "year": 1997,
    "url": "https://en.wikipedia.org/wiki/Affective_computing",
    "inner": "signals (face, voice, clicks) → estimate emotion → adapt the interface\nrisk: same pipeline can manipulate",
-   "says": "Shneiderman designs the view; I asked whether machines could sense the viewer, founding the study of computers that detect and respond to emotion. From the start I warned that such sensing raises privacy and manipulation risks, which is the note's fear of software that feels predatory. That is a good reason for the note's design: let the person press boring themselves rather than have the software read it off their face. Imagine a shopkeeper who watches your face and raises the price when you look keen: useful sensing quickly starts to feel like a trap."
+   "says": "Shneiderman designs the view; I asked whether machines could sense the viewer, founding the study of computers that detect and respond to emotion. From the start I warned that such sensing raises privacy and manipulation risks, which is the idea's fear of software that feels predatory. That is a good reason for the idea's design: let the person press boring themselves rather than have the software read it off their face. Imagine a shopkeeper who watches your face and raises the price when you look keen: useful sensing quickly starts to feel like a trap."
   },
   {
    "work": "Banner blindness",
@@ -33,6 +33,6 @@
    "says": "Picard, a machine need not read faces to spot this kind of boredom; behaviour already shows it. Users learned to ignore page elements that looked like ads or always sat in the same place, even when those held what they needed. That is the predictable end of Berlyne's curve, and the fix there is freshness, not summarising. After a week of the same bus route, your eyes skip the posters along it, even the one that announces your exam date."
   }
  ],
- "ideas": "Previous work supports the note's split: boredom can come from too little novelty (habituation, banner blindness) or too much complexity (the far side of Berlyne's curve), and the fixes differ, freshening on one side and summarising on the other, where Shneiderman's overview-first pattern is the standard tool. Affective-computing ethics suggests an explicit, user-chosen boring flag is far less intrusive than automatic emotion sensing.",
- "turn": "Berlyne, Shneiderman, Picard, and Benway and Lane ask me: when I flag something boring, how should the software ask which kind of boring I mean?"
+ "ideas": "Previous work supports the idea's split: boredom can come from too little novelty (habituation, banner blindness) or too much complexity (the far side of Berlyne's curve), and the fixes differ, freshening on one side and summarising on the other, where Shneiderman's overview-first pattern is the standard tool. Affective-computing ethics suggests an explicit, user-chosen boring flag is far less intrusive than automatic emotion sensing.",
+ "turn": "Berlyne, Shneiderman, Picard, and Benway and Lane turn to you: when you flag something boring, how should the software ask which kind of boring you mean?"
 }

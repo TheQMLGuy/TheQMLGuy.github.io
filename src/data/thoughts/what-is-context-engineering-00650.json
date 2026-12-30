@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "What is context engineering? I want to look at context engineering and prompt engineering through the lens of the software engineering principles they are missing."
+   "text": "Picture a program written as one giant function, where changing a single line can break everything else. What is context engineering? One way in is to look at context engineering and prompt engineering through the lens of the software engineering principles they are missing. What would a prompt look like if it were built the way good software is?"
   }
  ]
 }

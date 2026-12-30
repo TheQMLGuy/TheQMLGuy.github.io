@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "DeepMind treats delegating to AI as a chain of decisions: whether to hand a task over, how to explain it and how to check the result. Trust depends on task difficulty and past performance, which guards against both over-delegating and under-delegating. Outputs are accepted based on confidence, with backup plans for failure. When agents hire other agents, accountability and authority pass down the line. The researchers also propose a market where agents bid through smart contracts and prove skills with verifiable digital certificates, replacing rigid rules and simple ratings."
+   "text": "Say you hand a task to an assistant. Before the work even starts, three decisions have been made: whether to hand it over, how to explain it and how to check the result. DeepMind treats delegating to AI as exactly this chain of decisions. Trust depends on task difficulty and past performance, which guards against both over-delegating and under-delegating. Outputs are accepted based on confidence, with backup plans for failure. When agents hire other agents, accountability and authority pass down the line. The researchers also propose a market where agents bid through smart contracts and prove skills with verifiable digital certificates, replacing rigid rules and simple ratings. When the chain grows long, who answers for the last link?"
   }
  ]
 }

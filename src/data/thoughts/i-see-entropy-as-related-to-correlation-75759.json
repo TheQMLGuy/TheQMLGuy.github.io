@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I see entropy as related to correlation. Entropy measures my uncertainty about a variable, and when two things are correlated, knowing one reduces my uncertainty about the other. Mutual information says by exactly how many bits. It also goes further than ordinary correlation, which mostly captures linear relationships, because it picks up any kind of dependence, however non-linear. Picture two fair dice glued to always show the same face: each one is still just as unpredictable on its own, yet seeing one tells me the other completely."
+   "text": "Picture two fair dice glued together so they always show the same face. Each one on its own is still just as unpredictable, yet seeing one tells you the other completely. That is the link between entropy and correlation. Entropy measures uncertainty about a variable, and when two things are correlated, knowing one reduces the uncertainty about the other. Mutual information says by exactly how many bits. It also goes further than ordinary correlation, which mostly captures linear relationships, because it picks up any kind of dependence, however non-linear. So what is correlation still for?"
   }
  ]
 }

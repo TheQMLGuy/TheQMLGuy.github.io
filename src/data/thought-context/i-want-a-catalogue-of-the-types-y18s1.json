@@ -22,7 +22,7 @@
    "year": 2014,
    "url": null,
    "inner": "dataset types = { tables, networks & trees, fields, geometry, clusters/sets/lists }",
-   "says": "Wickham, you think in tables; I widen the view. My catalogue of dataset types has tables, networks and trees, fields (values over continuous space, like images or weather), geometry (shapes), and clusters, sets and lists. As a top-level list, this is perhaps the closest existing answer to the note. Look through a phone: contacts are a table, the family group is a network, folders are a tree and the weather map is a field."
+   "says": "Wickham, you think in tables; I widen the view. My catalogue of dataset types has tables, networks and trees, fields (values over continuous space, like images or weather), geometry (shapes), and clusters, sets and lists. As a top-level list, this is perhaps the closest existing answer to the idea. Look through a phone: contacts are a table, the family group is a network, folders are a tree and the weather map is a field."
   },
   {
    "work": "Datasheets for Datasets",
@@ -34,5 +34,5 @@
   }
  ],
  "ideas": "Existing work classifies datasets along several separate axes rather than one list: the type of each variable (Stevens), the overall structure (Wickham's tidy tables; Munzner's tables, networks, fields, geometry and sets), and origin and intended use (datasheets). Machine-learning practice adds modality: text, images, audio, time series, graphs. A useful catalogue therefore tends to be a grid of these axes rather than a flat list.",
- "turn": "Stevens, Wickham, Munzner and Gebru look to me. Should my catalogue be one list, or a grid built from their separate axes?"
+ "turn": "Stevens, Wickham, Munzner and Gebru turn to you: should the catalogue be one list, or a grid built from their separate axes?"
 }

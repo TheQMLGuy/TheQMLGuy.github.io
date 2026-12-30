@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "If I treat the primes as a base, writing a number like 1700 as the exponents of 2, 3, 5, 7, 11, 13 and 17, what does the Riemann hypothesis have to say about it? I want to know what it tells us about the primes that serve as the positions in this representation."
+   "text": "Picture a row of dials labelled 2, 3, 5, 7, 11, 13 and 17, each of which can be turned up any number of notches. The number 1700 is 2 × 2 × 5 × 5 × 17, so it sets the dials to 2, 0, 2, 0, 0, 0, 1. Treat the primes as a base like this, and every number becomes a list of exponents. Now bring in the Riemann hypothesis. What does it have to say about this way of writing numbers, and what does it tell us about the primes that serve as the positions?"
   }
  ]
 }

@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "How did Russell remove self-reference from mathematics in Principia Mathematica in order to eliminate paradoxes?"
+   "text": "Ask whether the class of all classes that do not contain themselves contains itself, and mathematics breaks. How did Russell remove self-reference from mathematics in Principia Mathematica in order to eliminate paradoxes? And is forbidding a question the same as answering it?"
   }
  ]
 }

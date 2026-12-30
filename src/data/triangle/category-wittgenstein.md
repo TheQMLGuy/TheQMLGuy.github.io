@@ -1,6 +1,6 @@
 In plain words: Wittgenstein said a word's meaning is its use, what it does in the game of language, not a picture in someone's head. Category theory says an object is nothing but its arrows, how it connects to everything else, not what it is made of. Both refuse to look inside. That is the meeting point. The parting point is that Wittgenstein's games keep changing, while a category is fixed once you write it down.
 
-This pair has much less established writing behind it than the other two. I have not found a standard treatment of category theory and the private language argument together, though there may be one. So read this part as exploration.
+This pair has much less established writing behind it than the other two. No standard treatment of category theory and the private language argument together has turned up so far, though there may be one. So read this part as exploration.
 
 ### Meaning as use, objects as arrows
 

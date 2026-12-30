@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I want to understand the theory of notations."
+   "text": "Try multiplying 48 by 37 in Roman numerals, XLVIII times XXXVII, and then in ordinary digits. The numbers are the same; only the notation changed, and one notation makes the work almost easy. What would a theory of notations say about why?"
   }
  ]
 }

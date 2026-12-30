@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I want to understand the spectral stability of the forward-backward Jacobian, which combines how small perturbations are pushed forward and how sensitivities are pulled back. Eigenvalues alone can mislead: even when all lie inside the unit circle, a non-normal operator with badly misaligned singular vectors can show large transient growth and upset training or numerical solvers. Pseudospectra could expose these hidden modes. One thread to pull is how this limits step size in reversible integrators such as Strang splitting, and whether it suggests more stable backpropagation in deep networks."
+   "text": "Take the matrix with rows (0.5, 10) and (0, 0.5). Both eigenvalues are 0.5, so it should shrink everything, yet one step turns the vector (0, 1) into (10, 0.5), ten times longer. That is transient growth, and it matters for the spectral stability of the forward-backward Jacobian, which combines how small perturbations are pushed forward and how sensitivities are pulled back. Eigenvalues alone can mislead: even when all lie inside the unit circle, a non-normal operator with badly misaligned singular vectors can show large transient growth and upset training or numerical solvers. Pseudospectra could expose these hidden modes. One thread to pull is how this limits step size in reversible integrators such as Strang splitting, and whether it suggests more stable backpropagation in deep networks. When the eigenvalues say calm, which number should you trust?"
   }
  ]
 }

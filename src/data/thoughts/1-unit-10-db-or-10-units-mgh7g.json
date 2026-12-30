@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "1 unit = +10 dB, or *10 units: adding 10 dB on one scale corresponds to multiplying the units by 10."
+   "text": "Picture a volume knob marked in decibels. Turn it up by 10 dB and the power does not grow by 10; it is multiplied by 10. So 1 unit = +10 dB, or ×10 units: adding 10 dB on one scale corresponds to multiplying the units by 10. Turn it up another 10 dB and the power is multiplied by 10 again, ×100 in all. Why should adding on one ruler mean multiplying on the other?"
   }
  ]
 }

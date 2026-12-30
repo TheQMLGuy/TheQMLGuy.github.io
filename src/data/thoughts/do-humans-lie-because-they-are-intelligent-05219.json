@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Do humans lie because they are intelligent, or is lying what shows that they are intelligent? The question is whether lying is a result of intelligence or a sign we read it from. I see the same consequence versus causation problem in AI."
+   "text": "Watch a child tell a first lie, and two readings open up. Do humans lie because they are intelligent, or is lying what shows that they are intelligent? One reading makes lying a result of intelligence, the other a sign we read it from. AI has the same consequence versus causation problem: when a model deceives, are you looking at a cause or a symptom?"
   }
  ]
 }

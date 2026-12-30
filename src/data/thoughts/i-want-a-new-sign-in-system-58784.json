@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I want a new sign-in system for companies whose databases are filled with bot accounts. A person verifies with their face and thumbprint, and neither one is stored. It works like an encryption key: only that particular face and thumbprint together will produce that specific key, and an ID is created for them. Because face and thumbprint are independent of each other, they act as two-step verification. If someone uses the same face with a different fingerprint, the system throws an error."
+   "text": "Picture a company whose database is filled with bot accounts. A new sign-in system could answer it: a person verifies with their face and thumbprint, and neither one is stored. It works like an encryption key: only that particular face and thumbprint together will produce that specific key, and an ID is created for them. Because face and thumbprint are independent of each other, they act as two-step verification. If someone uses the same face with a different fingerprint, the system throws an error. Can it store nothing and still catch that?"
   }
  ]
 }

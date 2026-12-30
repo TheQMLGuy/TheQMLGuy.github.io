@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "We have to make a prompt for making prompts semantic. It comes from the wall of text problem: when a prompt is one long block, the AI ignores or overrules the key points I wanted to make, or maybe never reads them. So I want a prompt that rewrites a prompt semantically, giving it structure and priority so that the important points cannot be skimmed past."
+   "text": "Picture writing a careful request as one long block of text, with the point that matters most buried in the middle. This is the wall of text problem: when a prompt is one long block, the AI ignores or overrules the key points, or maybe never reads them. The answer is a prompt for making prompts semantic: a prompt that rewrites any prompt, giving it structure and priority so that the important points cannot be skimmed past. Say a request hides \"never delete user data\" in its fifth sentence; the rewritten version lifts that line to the top and marks it as a rule. How should a rewriter know what is important when the wall itself never says?"
   }
  ]
 }

@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "What is a perceptron? It is a binary linear classifier that predicts with the sign of w·x + b. Its surface is only a hyperplane, so the interesting part is Rosenblatt's 1958 learning rule, which updates the weights after each mistake, decades before stochastic gradient descent became standard. The mistake bound, of order R²/γ², ties the effort needed to the margin γ. Replacing the dot product with a kernel gives the kernel perceptron, which may separate data in a higher-dimensional space and points toward today's neural tangent kernel."
+   "text": "Picture a straight line drawn across a page, with dots marked yes on one side and dots marked no on the other. What is a perceptron? It is a binary linear classifier that predicts with the sign of w·x + b. Its surface is only a hyperplane, so the interesting part is Rosenblatt's 1958 learning rule, which updates the weights after each mistake, decades before stochastic gradient descent became standard. The mistake bound, of order R²/γ², ties the effort needed to the margin γ: if every point sits within radius 10 and the gap between the classes is 1, at most 100 mistakes are needed, and doubling the gap cuts that to 25. Replacing the dot product with a kernel gives the kernel perceptron, which may separate data in a higher-dimensional space and points toward today's neural tangent kernel. How far can one straight line, bent by a kernel, really reach?"
   }
  ]
 }

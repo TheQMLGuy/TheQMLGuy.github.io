@@ -14,7 +14,7 @@
    "year": 1692,
    "url": "https://en.wikipedia.org/wiki/Logarithmic_spiral",
    "inner": "r = a·e^(kθ)   ⇔   ln r = ln a + k·θ\n(a straight line in the (θ, ln r) plane)",
-   "says": "Napier, your logarithm already hides my favourite curve. My spiral keeps the same shape as it grows, because its radius multiplies by the same factor for each turn of angle, so log of radius against angle is a straight line. The note's straight line, read with an angle in it, is my spiral. It is like the spiral on a snail shell, which keeps its shape as it grows."
+   "says": "Napier, your logarithm already hides my favourite curve. My spiral keeps the same shape as it grows, because its radius multiplies by the same factor for each turn of angle, so log of radius against angle is a straight line. The idea's straight line, read with an angle in it, is my spiral. It is like the spiral on a snail shell, which keeps its shape as it grows."
   },
   {
    "work": "Introductio in analysin infinitorum (Euler's formula)",
@@ -22,7 +22,7 @@
    "year": 1748,
    "url": "https://en.wikipedia.org/wiki/Euler%27s_formula",
    "inner": "e^(iθ) = cos θ + i·sin θ\ne^((b + iω)t) = e^(bt)·e^(iωt)   → Bernoulli's spiral\nvertical line in the log plane → circle;   horizontal line → ray",
-   "says": "Napier works with real numbers; the note wants to complexify, and I show what appears. An imaginary exponent means rotation, so a complex growth rate b + iω grows at rate b while turning at rate ω, and a straight line of the complex log plane is sent to Bernoulli's spiral; a vertical line becomes a circle and a horizontal line a ray, its extreme cases. The extra thing the complex line holds is spin. Take a bicycle wheel rolling forward while it spins: one number says how fast it moves ahead, another how fast it turns."
+   "says": "Napier works with real numbers; the idea wants to complexify, and I show what appears. An imaginary exponent means rotation, so a complex growth rate b + iω grows at rate b while turning at rate ω, and a straight line of the complex log plane is sent to Bernoulli's spiral; a vertical line becomes a circle and a horizontal line a ray, its extreme cases. The extra thing the complex line holds is spin. Take a bicycle wheel rolling forward while it spins: one number says how fast it moves ahead, another how fast it turns."
   },
   {
    "work": "Riemann surfaces (doctoral thesis)",
@@ -30,9 +30,9 @@
    "year": 1851,
    "url": "https://en.wikipedia.org/wiki/Riemann_surface",
    "inner": "e^(w + 2πi) = e^w\nlog z = ln|z| + i·(arg z + 2πk),   k ∈ ℤ",
-   "says": "Bernoulli's spirals hide a problem: the exponential repeats every 2πi, so each point has infinitely many logarithms. I gave the picture that tames this, a surface like an endless spiral staircase above the plane, on which the logarithm is single-valued again. Studying the exponential in depth, as the note wants, leads straight to such surfaces."
+   "says": "Bernoulli's spirals hide a problem: the exponential repeats every 2πi, so each point has infinitely many logarithms. I gave the picture that tames this, a surface like an endless spiral staircase above the plane, on which the logarithm is single-valued again. Studying the exponential in depth, as the idea wants, leads straight to such surfaces."
   }
  ],
- "ideas": "Complexifying the log-linear picture is a well-trodden and rewarding path. Euler's formula makes a complex growth rate add rotation to growth, so straight lines in the complex log plane become logarithmic spirals, with circles and rays as the extreme cases. The exponential repeats every 2πi, which makes the logarithm many-valued, and Riemann surfaces were invented to handle that. The detailed study the note imagines exists in complex analysis, where the exponential's mapping of lines plays the role that focus and directrix play for conics.",
- "turn": "Napier, Euler, Bernoulli and Riemann ask me: what conic-like family do I expect among the curves the complex exponential draws?"
+ "ideas": "Complexifying the log-linear picture is a well-trodden and rewarding path. Euler's formula makes a complex growth rate add rotation to growth, so straight lines in the complex log plane become logarithmic spirals, with circles and rays as the extreme cases. The exponential repeats every 2πi, which makes the logarithm many-valued, and Riemann surfaces were invented to handle that. The detailed study the idea imagines exists in complex analysis, where the exponential's mapping of lines plays the role that focus and directrix play for conics.",
+ "turn": "Napier, Euler, Bernoulli and Riemann ask you: what conic-like family do you expect among the curves the complex exponential draws?"
 }

@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Modular arithmetic works with discrete remainders and trigonometry with continuous circles, yet both are about periodicity. The statement a ≡ b (mod n) means a and b line up after cycles of n steps, just as sin(θ + 2πk) = sin θ because angles repeat every 2π. The link becomes exact with roots of unity. The complex numbers e^(2πik/n) sit on the unit circle, and multiplying them behaves like adding k modulo n. This suggests reading ideas such as primitive roots or the Chinese remainder theorem geometrically, perhaps with visual proofs."
+   "text": "Picture a wall clock: 3 hours after 11 is 2, and a hand turned 370 degrees points the same way as one turned 10 degrees. Modular arithmetic works with discrete remainders and trigonometry with continuous circles, yet both are about periodicity. The statement a ≡ b (mod n) means a and b line up after cycles of n steps, just as sin(θ + 2πk) = sin θ because angles repeat every 2π. The link becomes exact with roots of unity. The complex numbers e^(2πik/n) sit on the unit circle, and multiplying them behaves like adding k modulo n: with n = 12, multiplying the points for 11 and 3 lands on the point for 2. This suggests reading ideas such as primitive roots or the Chinese remainder theorem geometrically, perhaps with visual proofs. What else might a circle prove?"
   }
  ]
 }

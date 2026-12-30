@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I propose a behind-the-scenes counterpart for any formal document, such as a constitution. It's fine to have rules written down, but where they miss the mark is intention, which I believe is a key part missing from the law. The behind-the-scenes record would carry it: all the debates, all the intentions, everything that happened to make that law alive. It would evolve through a ledger, so the story of why a rule exists stays with the rule itself."
+   "text": "Picture reading a rule in a constitution and wondering why anyone wrote it that way. Written rules are fine, but where they miss the mark is intention, a key part missing from the law. So give any formal document, such as a constitution, a behind-the-scenes counterpart. It would carry all the debates, all the intentions, everything that happened to make that law alive. It would evolve through a ledger, so the story of why a rule exists stays with the rule itself. Should such a ledger only explain the law, or shape what it means?"
   }
  ]
 }

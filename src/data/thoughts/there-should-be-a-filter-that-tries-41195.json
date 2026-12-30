@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "There should be a filter that tries to understand what a prompt is really asking for, then goes through it piece by piece and prunes whatever is unnecessary. It shouldn't cut things silently: it would consult the user before removing them, so nothing that matters is lost to a wrong guess. What comes out is a highly focused prompt. That could be especially useful with a small LLM, helping it concentrate on the actual intent instead of spending its limited ability sorting through clutter."
+   "text": "Picture handing a long, rambling request to a helper who has very little attention to spare. A prompt filter would first work out what the request is really asking for, then go through it piece by piece and prune whatever is unnecessary. It would not cut silently: before removing anything, it would consult the user, so nothing that matters is lost to a wrong guess. Say a request mixes one real question with three paragraphs of background; the filter flags the background, asks, and keeps only what the user confirms. What comes out is a highly focused prompt. That could be especially useful with a small LLM, helping it concentrate on the actual intent instead of spending its limited ability sorting through clutter. Which cuts deserve a question, and which can a filter safely make on its own?"
   }
  ]
 }

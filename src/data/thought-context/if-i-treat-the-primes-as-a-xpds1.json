@@ -6,7 +6,7 @@
    "year": 1737,
    "url": "https://en.wikipedia.org/wiki/Euler_product",
    "inner": "ζ(s) = Σₙ 1/nˢ = Πₚ 1/(1 − p⁻ˢ)\nexpand Πₚ (1 + p⁻ˢ + p⁻²ˢ + …): pick one exponent per prime ⇒ every n appears once",
-   "says": "My product is the note's representation in disguise. Expanding the product over primes means choosing one exponent for each prime, and every whole number appears exactly once, built from its exponent list. That is how the coordinates of 1700 connect to the zeta function Riemann later studied. Order from a menu by choosing how many plates of each dish you want: every possible order appears exactly once in the list of all choices."
+   "says": "My product is the idea's representation in disguise. Expanding the product over primes means choosing one exponent for each prime, and every whole number appears exactly once, built from its exponent list. That is how the coordinates of 1700 connect to the zeta function Riemann later studied. Order from a menu by choosing how many plates of each dish you want: every possible order appears exactly once in the list of all choices."
   },
   {
    "work": "Fundamental theorem of arithmetic",
@@ -33,5 +33,5 @@
   }
  ],
  "ideas": "Writing numbers by prime exponents is unique factorisation, and Euler's product turns that fact into the zeta function. The Riemann hypothesis then speaks about the positions themselves, how regularly the primes are spaced. It also has a form about the exponent lists: across all numbers, whether the total exponent is even or odd behaves as randomly as a fair coin.",
- "turn": "Euler, Gauss, Riemann and Liouville turn to me. In my prime coordinates, is the hypothesis a fact about the axes or about the points?"
+ "turn": "Euler, Gauss, Riemann and Liouville turn to you. In these prime coordinates, is the hypothesis a fact about the axes or about the points?"
 }

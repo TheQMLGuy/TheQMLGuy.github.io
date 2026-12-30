@@ -14,7 +14,7 @@
    "year": 2023,
    "url": "https://arxiv.org/abs/2302.00093",
    "inner": "acc(problem) > acc(problem + one irrelevant sentence)",
-   "says": "Shannon talks about noise on a wire; I measured noise inside the prompt. When we added a single irrelevant sentence to grade-school math problems, models got many of them wrong. So the worry in the note is real: off-topic text does not sit there harmlessly, it pulls the model away from the point. Try a maths homework question while someone at the table reads out cricket scores: the extra words drag you off course."
+   "says": "Shannon talks about noise on a wire; I measured noise inside the prompt. When we added a single irrelevant sentence to grade-school math problems, models got many of them wrong. So the worry in the idea is real: off-topic text does not sit there harmlessly, it pulls the model away from the point. Try a maths homework question while someone at the table reads out cricket scores: the extra words drag you off course."
   },
   {
    "work": "Lost in the Middle: How Language Models Use Long Contexts",
@@ -30,9 +30,9 @@
    "year": 2023,
    "url": "https://arxiv.org/abs/2310.05736",
    "inner": "for token in prompt:\n    if small_lm.surprise(token) < threshold: drop(token)\n# up to ~20× shorter, little loss",
-   "says": "I am the note's idea built as a tool. A small language model scores how surprising each token is, I drop the predictable ones, and prompts can shrink many times over with little loss in results. But I side with Shannon on one point: I judge cuts by measured performance, not by which words look like filler, because some small words carry the structure. A newspaper headline drops small words yet keeps the word not, because losing that one word flips the story."
+   "says": "I am this idea built as a tool. A small language model scores how surprising each token is, I drop the predictable ones, and prompts can shrink many times over with little loss in results. But I side with Shannon on one point: I judge cuts by measured performance, not by which words look like filler, because some small words carry the structure. A newspaper headline drops small words yet keeps the word not, because losing that one word flips the story."
   }
  ],
  "ideas": "Research backs the core worry: irrelevant text distracts language models, and points buried in the middle of long inputs are used less. Prompt-compression work shows that dropping low-information words can keep results nearly intact. Information theory adds a caution: some filler carries structure that prevents misreading, so placement and clear marking of key points matter alongside sheer length.",
- "turn": "Shannon, Shi, Liu and the LLMLingua team turn to me. When I strip a prompt down, how will I tell filler from the words that hold it together?"
+ "turn": "Shannon, Shi, Liu and the LLMLingua team turn to you. When you strip a prompt down, how will you tell filler from the words that hold it together?"
 }

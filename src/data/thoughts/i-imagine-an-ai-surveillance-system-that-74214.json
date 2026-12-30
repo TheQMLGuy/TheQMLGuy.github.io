@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I imagine an AI surveillance system that actively watches and describes actions as they happen. It would summarise what it sees in real time, tag anything unusual and inform the owner about it. Because every action gets described and tagged in words, the footage becomes searchable, so I could find a moment by saying what happened instead of scrubbing through hours of video. The two jobs work together: alerting me to unusual activity right away, and keeping a record I can easily search while things are still unfolding."
+   "text": "Picture scrubbing through hours of video to find the one minute something happened. Now imagine an AI surveillance system that actively watches and describes actions as they happen. It summarises what it sees in real time, tags anything unusual and informs the owner about it. Because every action gets described and tagged in words, the footage becomes searchable: you find a moment by saying what happened. The two jobs work together, alerting the owner to unusual activity right away and keeping a record that is easy to search while things are still unfolding. What does such a watcher owe the people it sees?"
   }
  ]
 }

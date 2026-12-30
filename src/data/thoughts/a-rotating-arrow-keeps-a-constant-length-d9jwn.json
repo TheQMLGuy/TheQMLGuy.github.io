@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "A rotating arrow keeps a constant length inside a circle, but any other shape acts as a constraint and forces it to stretch and shrink. Since a circle is like a polygon with infinite sides, I suspect more sides means less restriction. One way to measure this is a restriction factor, the longest radius divided by the shortest from a fixed centre. A circle gives 1 and a square gives √2. Which triangle is most restrictive, scalene, isosceles or equilateral, and what could this factor help us do?"
+   "text": "Picture an arrow pinned at a fixed centre, sweeping round and always reaching the edge of the shape around it. A rotating arrow keeps a constant length inside a circle, but any other shape acts as a constraint and forces it to stretch and shrink. Since a circle is like a polygon with infinite sides, more sides should mean less restriction. One way to measure this is a restriction factor, the longest radius divided by the shortest from a fixed centre. A circle gives 1 and a square gives √2: in a square of side 2, the arrow reaches 1 to the middle of a side and √2 to a corner. Which triangle is most restrictive, scalene, isosceles or equilateral, and what could this factor help you do?"
   }
  ]
 }

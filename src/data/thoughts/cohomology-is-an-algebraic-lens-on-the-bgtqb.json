@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Cohomology is an algebraic lens on the shape of a space. It assigns a graded collection of groups to the space, and the cup product lets classes multiply, so they form a ring. For complex projective space, that ring is just Z[x]/(x^(n+1)), which encodes how its subspaces intersect. The same idea connects fields: de Rham's theorem links topology to differential forms, étale cohomology helped formulate the Weil conjectures, and Galois cohomology handles arithmetic questions. Spectral sequences, like Serre's for fibrations, are a thread I could pull next."
+   "text": "Picture trying to tell a doughnut from a ball without looking at either, only by doing arithmetic. Cohomology is that trick: an algebraic lens on the shape of a space. It assigns a graded collection of groups to the space, one group for each dimension, and the cup product lets classes multiply, so together they form a ring. For complex projective space, that ring is just Z[x]/(x^(n+1)): a single class x whose powers stand for subspaces, so multiplying them encodes how those subspaces intersect. The same idea keeps reappearing in other fields: de Rham's theorem links topology to differential forms, étale cohomology helped formulate the Weil conjectures, and Galois cohomology handles arithmetic questions. Spectral sequences, like Serre's for fibrations, are the next thread to pull. Which one would you pull first?"
   }
  ]
 }

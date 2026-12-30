@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I believe the length of an AI response should be proportional to the complexity of the topic. Over-long answers tax my attention: I have to sift through polite filler to find the one insight I needed. The longer a response runs, the more it can drift from what I asked, adding plausible but irrelevant noise. If I ask for a critique of a sentence, a corrected sentence and a one-line reason are enough. The catch is that very short answers can give a conclusion without showing the reasoning."
+   "text": "Picture asking for one insight and having to dig it out from under paragraphs of polite filler. That digging is a tax on attention, and it suggests a rule: the length of an AI response should be proportional to the complexity of the topic. The longer a response runs, the more it can drift from what was asked, adding plausible but irrelevant noise. Ask for a critique of a sentence, and a corrected sentence with a one-line reason is enough. The catch sits on the other side: very short answers can give a conclusion without showing the reasoning. How short can an answer get before you can no longer trust it?"
   }
  ]
 }

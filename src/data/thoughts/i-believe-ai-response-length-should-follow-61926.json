@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I believe AI response length should follow the complexity of the question instead of defaulting to a wall of text. An answer should start with the shortest complete version and let me expand into deeper layers only where something is still unclear, like zooming into a map instead of skimming a document for the gold. For cognitive dissonance, that means a few sentences of definition first, then examples if I want them. The risk is that brevity teaches me to value the snippet over the argument."
+   "text": "Ask a simple question and get back a wall of text. AI response length should follow the complexity of the question instead of defaulting to that wall. An answer should start with the shortest complete version and let you expand into deeper layers only where something is still unclear, like zooming into a map instead of skimming a document for the gold. For cognitive dissonance, that means a few sentences of definition first, then examples if you want them. The risk is that brevity teaches readers to value the snippet over the argument. How do you keep the zoom from becoming a habit of never zooming in?"
   }
  ]
 }

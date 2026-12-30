@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Fermat's Last Theorem says xⁿ + yⁿ = zⁿ has no non-zero whole-number solutions when n > 2. The statement is simple, but the centuries-long struggle to prove it forced number theorists to invent or sharpen tools such as modular forms, elliptic curves and Galois representations. Wiles settled it by proving a special case of the Taniyama-Shimura-Weil conjecture, now the modularity theorem. The full result, that every rational elliptic curve is modular, reaches into the Langlands program and cryptography. A concrete equation ended up joining fields that had spoken different languages."
+   "text": "Write down xⁿ + yⁿ = zⁿ. Fermat's Last Theorem says it has no non-zero whole-number solutions when n > 2. A school student can read that statement, yet the centuries-long struggle to prove it forced number theorists to invent or sharpen tools such as modular forms, elliptic curves and Galois representations. Wiles settled it by proving a special case of the Taniyama-Shimura-Weil conjecture, now the modularity theorem. The full result, that every rational elliptic curve is modular, reaches into the Langlands program and cryptography. A concrete equation ended up joining fields that had spoken different languages. Was the answer the point, or the bridges?"
   }
  ]
 }

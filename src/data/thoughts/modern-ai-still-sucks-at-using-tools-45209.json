@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Modern AI still sucks at using tools. It can't grasp something as basic as fetching the current time before it responds, or checking what is true right now before giving an answer."
+   "text": "Say you ask a chatbot what today's date is, and it answers confidently with a day long past. Modern AI still sucks at using tools. It can't grasp something as basic as fetching the current time before it responds, or checking what is true right now before giving an answer. Is the missing piece the tool, or the habit of reaching for it?"
   }
  ]
 }

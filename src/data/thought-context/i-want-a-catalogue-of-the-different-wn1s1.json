@@ -34,5 +34,5 @@
   }
  ],
  "ideas": "A catalogue of spaces works best as a family tree crossed with a grid. Klein classifies geometries by what they preserve; Fréchet and Hausdorff give the ladder from topological to metric to normed to inner-product spaces; Bourbaki shows most named spaces combine algebraic, order and topological ingredients. Each entry could record what structure it adds to its parent and what that structure lets one do.",
- "turn": "Klein, Fréchet, Hausdorff and Bourbaki turn to me: should my catalogue be sorted by what each space keeps, or by what each space is built from?"
+ "turn": "Klein, Fréchet, Hausdorff and Bourbaki turn to you: should the catalogue be sorted by what each space keeps, or by what each space is built from?"
 }

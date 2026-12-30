@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Why does a perceptron need nonlinearity? A single linear unit can only cut space with a flat hyperplane, however many inputs it gets. Stacking linear layers does not help, because the composition collapses back into one linear transform, essentially linear regression. A nonlinear activation between layers prevents this collapse and lets each layer reshape the data before the next one sees it. That is what gives a deep enough or wide enough network universal approximation power, a result associated with Cybenko and Hornik around 1990."
+   "text": "Picture cutting a sheet of paper with one straight stroke. A single linear unit can only cut space like that, with a flat hyperplane, however many inputs it gets. Stacking linear layers does not help, because the composition collapses back into one linear transform, essentially linear regression. Take y = 2x followed by z = 3y: the two layers are just z = 6x. A nonlinear activation between layers prevents this collapse and lets each layer reshape the data before the next one sees it. That is what gives a deep enough or wide enough network universal approximation power, a result associated with Cybenko and Hornik around 1990. So why does a perceptron need nonlinearity, and what exactly is the bend doing?"
   }
  ]
 }

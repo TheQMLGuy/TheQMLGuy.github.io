@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "The linear inverse of a function, as I have it, is an operator that takes any nonlinear function and turns it into a linear one. Next comes the theorem."
+   "text": "Imagine an operator that takes any nonlinear function and turns it into a linear one. Call it the linear inverse of a function. Next comes the theorem: in which space would that operator live, and what would its linearity cost?"
   }
  ]
 }

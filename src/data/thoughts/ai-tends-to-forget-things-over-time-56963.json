@@ -1,7 +1,7 @@
 {
  "id": "ember-idea-1780582956963",
  "slug": "ai-tends-to-forget-things-over-time-56963",
- "title": "Why AI forgets what I flagged as important",
+ "title": "Why AI forgets what was flagged as important",
  "section": "Neural Intelligence",
  "date": "2026-06-04T00:00:00.000Z",
  "updated": "2026-06-04T00:00:00.000Z",
@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "AI tends to forget things over time, even the ones I specifically flagged as important."
+   "text": "Say you tell an AI at the start of a long conversation that one rule matters above all, and fifty messages later it breaks that rule. AI tends to forget things over time, even the ones specifically flagged as important. The flag was there; it simply did not protect the rule. What would make importance stick?"
   }
  ]
 }

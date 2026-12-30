@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "What was Charles Babbage's idea of a computer, and how did it evolve over time? In particular, how did we go from mechanical computers to electronic ones?"
+   "text": "Picture a computer made of gears instead of chips. That was where Charles Babbage began. What was his idea of a computer, and how did it evolve over time? In particular, how did the world go from mechanical computers to electronic ones?"
   }
  ]
 }

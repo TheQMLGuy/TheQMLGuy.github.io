@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I have an app idea, starting with hotels. When you book, different websites show different prices, and the hotel can post its own price too. At the moment you book, whichever company has posted the lowest price receives three times the amount of money you paid. That gives every company, including the hotel itself, a reason to keep lowering its price, because being the cheapest at booking time is what earns the reward. The incentive to compete on price is built directly into how the app pays out."
+   "text": "Picture booking a hotel: different websites show different prices, and the hotel posts its own price too. Now imagine an app, starting with hotels, that changes one rule. At the moment you book, whichever company has posted the lowest price receives three times the amount of money you paid. That gives every company, the hotel included, a reason to keep lowering its price, because being the cheapest at booking time is what earns the reward. The incentive to compete on price is built directly into how the app pays out. Where would that money come from?"
   }
  ]
 }

@@ -6,7 +6,7 @@
    "year": 1931,
    "url": "https://en.wikipedia.org/wiki/Composition_operator",
    "inner": "(K g)(x) = g(f(x))\nK(a·g + b·h) = a·K g + b·K h   (linear, even if f is not)",
-   "says": "I found an operator that is always linear, however nonlinear the map f is: it acts not on points but on functions of the points, sending each observable g to g after f. That is the closest established result to the note's idea. The price is that my operator lives on an infinite-dimensional space of functions, not on the original space. Think of following a crowd through the numbers on a turnstile counter instead of following each person: the people wander in tangles, but the counts follow simple rules."
+   "says": "I found an operator that is always linear, however nonlinear the map f is: it acts not on points but on functions of the points, sending each observable g to g after f. That is the closest established result to the idea's idea. The price is that my operator lives on an infinite-dimensional space of functions, not on the original space. Think of following a crowd through the numbers on a turnstile counter instead of following each person: the people wander in tangles, but the counts follow simple rules."
   },
   {
    "work": "Carleman linearization",
@@ -33,6 +33,6 @@
    "says": "Cole and Hopf, machine learning took Koopman's road, not yours. I lift data into a bigger feature space where a curved boundary becomes flat, so linear tools can solve a nonlinear problem. Like Koopman and Carleman, I buy linearity by moving to a larger space, never by finding a linear operator inside the original one. Take red and blue marbles mixed on a flat table: toss them in the air and, at the right height, a flat sheet can slide between them."
   }
  ],
- "ideas": "Nonlinear functions can be handled linearly, but almost always by lifting to a larger space: functions of the state, all powers of the variable, or a feature space. Exact linearisation within the original finite space exists only for special cases like Cole–Hopf. A theorem along the note's lines would need to say which space the linear operator acts on and whether it is exact or approximate; linear inverse is not a standard term, and Koopman or composition operator is the established name for the closest idea.",
- "turn": "Koopman, Carleman, Cole and Hopf, and the kernel builders turn to me. In my theorem, which space will the linear operator live in, and what price will it pay for its linearity?"
+ "ideas": "Nonlinear functions can be handled linearly, but almost always by lifting to a larger space: functions of the state, all powers of the variable, or a feature space. Exact linearisation within the original finite space exists only for special cases like Cole–Hopf. A theorem along the idea's lines would need to say which space the linear operator acts on and whether it is exact or approximate; linear inverse is not a standard term, and Koopman or composition operator is the established name for the closest idea.",
+ "turn": "Koopman, Carleman, Cole and Hopf, and the kernel builders turn to you. In such a theorem, which space would the linear operator live in, and what price would it pay for its linearity?"
 }

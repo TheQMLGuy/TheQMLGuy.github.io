@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Given a particular position vector, how would we determine all the points it could take, like the circle it forms? If we keep its length fixed and anchor it at the origin, we get a circle in 2D and a sphere in 3D. Find the radius, then the equation, and we have every possible value. The shape depends on how length is measured: under the ℓ₁ norm the circle becomes a diamond. If the tail can also move along a path, the tips sweep out tubes or cylinders."
+   "text": "Pin one end of a stick and swing the other end around. Given a particular position vector, how do you find all the points it could take, like the circle it forms? Keep its length fixed and anchor it at the origin, and you get a circle in 2D and a sphere in 3D. Find the radius, then the equation, and you have every possible value. The shape depends on how length is measured: under the ℓ₁ norm the circle becomes a diamond. If the tail can also move along a path, the tips sweep out tubes or cylinders. What happens when the norm and the path both change?"
   }
  ]
 }

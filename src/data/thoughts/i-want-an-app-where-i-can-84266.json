@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I want an app where I can generate datasets using pretrained AI and then train small models on them, with everything happening inside the same app. The goal is to build a naturalist's intuition for how this works instead of mugging it up. Generating the data and training on it in one place is the core of the idea."
+   "text": "Picture learning how AI learns the way a naturalist learns about birds: by watching, not by mugging it up. That is the goal of an app where you generate datasets using pretrained AI and then train small models on them, with everything happening inside the same app. Generating the data and training on it in one place is the core of the idea. What would you watch first?"
   }
  ]
 }

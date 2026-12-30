@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "What are enterprise-grade security principles? Behind that question is a gap I want to bridge: the difference between making something work and making it resilient at scale."
+   "text": "Picture an app that works perfectly for ten friends, then meets ten thousand strangers, some of them hostile. What are enterprise-grade security principles? Behind that question is a gap: the difference between making something work and making it resilient at scale. What has to change to cross it?"
   }
  ]
 }

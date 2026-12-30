@@ -19,14 +19,14 @@ const longThoughts = Object.keys(import.meta.glob('../thoughts/*/index.astro')).
 // The banner: the arch with its three rings breathing, the title, and the question the whole site asks.
 function banner(t: Theme) {
   const c = INK[t];
-  const qs = ['Is it reality, or a model of reality?', 'Reality is the territory. Every model is a map.', 'For a rule, the intention is the reality.', 'Novelty stretches the map. Bad evidence shrinks it.', 'To think outside the box, I first build the box.'];
+  const qs = ['Is it reality, or a model of reality?', 'Reality is the territory. Every model is a map.', 'For a rule, the intention is the reality.', 'Novelty stretches the map. Bad evidence shrinks it.', 'To think outside the box, you first have to build the box.'];
   const n = qs.length, per = 4;
   const lines = qs.map((q, i) => `<text class="q q${i}" x="300" y="256">${esc(q)}</text>`).join('');
   const kf = qs.map((_, i) => {
     const a = (i / n) * 100, b = a + 100 / n;
     return `.q${i}{animation:q${i} ${n * per}s infinite}@keyframes q${i}{0%,${a.toFixed(2)}%{opacity:0}${(a + 3).toFixed(2)}%,${(b - 3).toFixed(2)}%{opacity:1}${b.toFixed(2)}%,100%{opacity:0}}`;
   }).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-label="What is real, what is possible, and what is being projected? Divyansh Tripathi.">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-label="What is real, what is possible, and what is being projected?">
 <style>
 .ring{fill:none;stroke:${c.gilt};stroke-width:3;transform-origin:150px 250px;animation:breathe 6s ease-in-out infinite}
 .r2{animation-delay:-2s}.r3{animation-delay:-4s}
@@ -43,7 +43,7 @@ ${kf}
 <path class="ring r2" d="M100 250 V150 A50 50 0 0 1 200 150 V250"/>
 <path class="ring r3" d="M128 250 V160 A22 22 0 0 1 172 160 V250"/>
 <line x1="40" y1="250" x2="260" y2="250" stroke="${c.edge}" stroke-width="3"/>
-<text class="by" x="300" y="100">DIVYANSH TRIPATHI · THEQMLGUY</text>
+<text class="by" x="300" y="100">THEQMLGUY</text>
 <text class="title" x="296" y="160">What is real, what is possible,</text><text class="title" x="296" y="204">and what is being projected?</text>
 ${lines}
 </svg>`;
@@ -66,7 +66,7 @@ function model(t: Theme) {
     const lab = e.label ? `<text class="el" style="animation-delay:${(t0 + 0.6).toFixed(2)}s" x="${e.vertical ? e.mx + 8 : e.mx}" y="${e.vertical ? e.my + 4 : e.my - 10}" text-anchor="${e.vertical ? 'start' : 'middle'}">${esc(e.label)}</text>` : '';
     return `<line class="edge" x1="${e.x1}" y1="${e.y1}" x2="${e.x2}" y2="${e.y2}" stroke="${col}" stroke-width="1.6" marker-end="url(#a)"${e.kind === 'relationship' ? ' marker-start="url(#a)"' : ''} style="stroke-dasharray:${len};stroke-dashoffset:${len};animation-delay:${(t0 + i * 0.08).toFixed(2)}s"${e.faint ? ' opacity=".55"' : ''}/>${lab}`;
   }).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${-top} ${VW} ${H}" width="${VW}" height="${H}" role="img" aria-label="My model of reality, version ${m.version}: ${esc(m.title)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${-top} ${VW} ${H}" width="${VW}" height="${H}" role="img" aria-label="The model of reality, version ${m.version}: ${esc(m.title)}">
 <style>
 .node{opacity:0;animation:rise .5s ease-out forwards}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -82,7 +82,7 @@ function model(t: Theme) {
 </style>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="${c.ink}"/></marker></defs>
 <rect x="0" y="${-top}" width="${VW}" height="${H}" rx="18" fill="${c.ground}"/>
-<text class="sub" x="24" y="${-top + 24}">MY MODEL OF REALITY · VERSION ${esc(m.version)} · ${esc(fmtDate(m.date).toUpperCase())}</text>
+<text class="sub" x="24" y="${-top + 24}">THE MODEL OF REALITY · VERSION ${esc(m.version)} · ${esc(fmtDate(m.date).toUpperCase())}</text>
 <text class="hd" x="24" y="${-top + 48}">${esc(m.title)}</text>
 ${es}${nodes}
 </svg>`;
@@ -92,7 +92,7 @@ ${es}${nodes}
 function stats(t: Theme) {
   const c = INK[t];
   const cells: [string, string][] = [
-    [String(versions.length), 'versions of my model'],
+    [String(versions.length), 'versions of the model'],
     [latest.version, 'newest version'],
     [String(thoughts.length), 'short thoughts'],
     [String(longThoughts), 'long thoughts'],

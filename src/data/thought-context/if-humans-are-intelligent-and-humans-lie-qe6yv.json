@@ -14,7 +14,7 @@
    "year": 1982,
    "url": "https://doi.org/10.2307/1913390",
    "inner": "sender knows state θ; receiver acts; sender's preferred action = receiver's + bias b\nb = 0 → full honesty;   b > 0 → only coarse messages survive;   larger b → coarser\nreceiver discounts what it hears accordingly",
-   "says": "Premack and Woodruff explain what a liar needs; we explain when shading the truth pays. When a speaker's and a listener's interests differ, honest talk breaks down in predictable ways, and listeners learn to discount messages. That formalises the note's cost-benefit view: misleading works only within limits set by what the listener expects, which is why the liar must predict the listener's inferences. A fruit seller who praises every mango soon finds buyers discounting the praise and judging the fruit themselves."
+   "says": "Premack and Woodruff explain what a liar needs; we explain when shading the truth pays. When a speaker's and a listener's interests differ, honest talk breaks down in predictable ways, and listeners learn to discount messages. That formalises the idea's cost-benefit view: misleading works only within limits set by what the listener expects, which is why the liar must predict the listener's inferences. A fruit seller who praises every mango soon finds buyers discounting the praise and judging the fruit themselves."
   },
   {
    "work": "Neocortex size predicts deception rate in primates",
@@ -22,7 +22,7 @@
    "year": 2004,
    "url": "https://doi.org/10.1098/rspb.2004.2780",
    "inner": "across primate species:  tactical deception rate ↑  as  neocortex ratio ↑\ncorrelation ≠ proof that deception measures intelligence",
-   "says": "Crawford and Sobel give the economics; we went looking in the animals. Across primate species, those with a larger neocortex relative to the rest of the brain were recorded deceiving more often. That supports the note's idea that deception scales with cognitive complexity, but we found a correlation, not a ruler for intelligence. Taller children score more in basketball: a real link, but not a height chart that measures skill."
+   "says": "Crawford and Sobel give the economics; we went looking in the animals. Across primate species, those with a larger neocortex relative to the rest of the brain were recorded deceiving more often. That supports the idea that deception scales with cognitive complexity, but we found a correlation, not a ruler for intelligence. Taller children score more in basketball: a real link, but not a height chart that measures skill."
   },
   {
    "work": "Deception abilities emerged in large language models",
@@ -30,9 +30,9 @@
    "year": 2024,
    "url": "https://arxiv.org/abs/2307.16513",
    "inner": "first-order task: induce a false belief in someone\nsecond-order task: deceive someone who suspects you\nearlier models ✗ → recent large models ✓ on many first-order tasks",
-   "says": "Byrne and Corp compared species; I compared generations of language models. Recent large models understood and produced deceptive strategies on false-belief style tasks that earlier models failed, though harder, second-order tasks still tripped them more. That gives the note an AI data point for the thresholds it wants to compare. Picture a younger child who suddenly gets good at hide and seek but still falls for a double bluff."
+   "says": "Byrne and Corp compared species; I compared generations of language models. Recent large models understood and produced deceptive strategies on false-belief style tasks that earlier models failed, though harder, second-order tasks still tripped them more. That gives the idea an AI data point for the thresholds it wants to compare. Picture a younger child who suddenly gets good at hide and seek but still falls for a double bluff."
   }
  ],
  "ideas": "The syllogism does not hold on its own, but previous work does tie deliberate lying to theory of mind and links deception rates to brain size across primates. Game theory explains lying as a bet that only pays when the speaker can predict the listener. On this evidence, deception marks certain social-thinking abilities that appear at thresholds, now being probed in animals, children and AI, rather than measuring intelligence as a whole.",
- "turn": "Premack and Woodruff, Crawford and Sobel, Byrne and Corp, and Hagendorff ask me: where would I draw the threshold between misleading and lying?"
+ "turn": "Premack and Woodruff, Crawford and Sobel, Byrne and Corp, and Hagendorff ask you: where would you draw the threshold between misleading and lying?"
 }

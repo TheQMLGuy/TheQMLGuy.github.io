@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "A user-to-user connection issue is not always just a broken link or a flaky chat session. It can come from mismatched expectations, different mental models, interface choices or cognitive load, so what gets lost may be meaning or trust as much as data. There is also a feedback loop: when people see lag or lost messages, they re-send, over-communicate or switch platforms, which adds traffic and server load and makes things worse. Small degradations could cascade into outages. Adaptive back-off and clearer status cues might break the loop."
+   "text": "Picture a message that seems stuck: you press send again, then again, then switch apps. A user-to-user connection issue is not always just a broken link or a flaky chat session. It can come from mismatched expectations, different mental models, interface choices or cognitive load, so what gets lost may be meaning or trust as much as data. There is also a feedback loop: when people see lag or lost messages, they re-send, over-communicate or switch platforms, which adds traffic and server load and makes things worse. Small degradations could cascade into outages. Adaptive back-off and clearer status cues might break the loop. If machines learned to ease off when they saw loss, can people be helped to do the same?"
   }
  ]
 }

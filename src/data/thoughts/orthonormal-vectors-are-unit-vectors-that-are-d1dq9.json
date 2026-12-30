@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Orthonormal vectors are unit vectors that are orthogonal to each other. If I multiply all of them by the same non-zero constant k, every inner product between different vectors stays zero, so they remain orthogonal, but each now has length |k| instead of 1. So k times an orthonormal set gives an orthogonal set. In matrix terms, QᵀQ = I becomes (kQ)ᵀ(kQ) = k²I. This uniform scaling keeps angles but changes distances, while using a different scalar for each vector still keeps them orthogonal with different lengths."
+   "text": "Picture three arrows at right angles to one another, each exactly 1 long. Orthonormal vectors are unit vectors that are orthogonal to each other. Multiply all of them by the same non-zero constant k, and every inner product between different vectors stays zero, so they remain orthogonal, but each now has length |k| instead of 1. So k times an orthonormal set gives an orthogonal set. In matrix terms, QᵀQ = I becomes (kQ)ᵀ(kQ) = k²I; with k = 2, the identity becomes 4I. This uniform scaling keeps angles but changes distances, while using a different scalar for each vector still keeps them orthogonal, with different lengths. Directions and lengths come apart cleanly. Which of the two does a basis really care about?"
   }
  ]
 }

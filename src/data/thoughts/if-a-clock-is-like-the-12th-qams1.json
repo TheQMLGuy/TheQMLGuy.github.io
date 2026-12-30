@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "If a clock is like the 12th roots of unity, does this connect to Earth's rotation about its axis, and can revolution also be understood with complex numbers? Time could be treated as the angle of a complex exponential, so that each full turn brings us back around the unit circle. I also wonder whether this could help prove something about circles divided into n parts, where n is prime, by extending the restricted domain into the complex plane. How would I integrate values over a particular range of angles?"
+   "text": "Look at a clock face: twelve marks evenly spaced around a circle, like the 12th roots of unity. Each hour is a turn of 30 degrees, and twelve of them bring the hand home, just as a 12th root of unity multiplied by itself twelve times gives 1. Does this connect to Earth's rotation about its axis, and can revolution also be understood with complex numbers? Time could be treated as the angle of a complex exponential, so that each full turn brings us back around the unit circle. The same picture might help prove something about circles divided into n parts, where n is prime, by extending the restricted domain into the complex plane. And how would you integrate values over a particular range of angles?"
   }
  ]
 }

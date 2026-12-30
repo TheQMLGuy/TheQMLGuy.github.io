@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "The log of an exponential is a straight line: for y = a·e^(bx), ln y = ln a + bx, where the slope b is the growth rate and the intercept carries the starting size. This is why radioactive decay, compound interest and population booms become easy to compare on log scales. What if we complexify that line too? By letting it be complex, we could see what more it holds and study the exponential function in extreme detail, the way we study parabolas, hyperbolas and other conic sections."
+   "text": "Plot a population that doubles every year and the curve shoots upward; plot its logarithm and it becomes a straight line. The log of an exponential is a straight line: for y = a·e^(bx), ln y = ln a + bx, where the slope b is the growth rate and the intercept carries the starting size. This is why radioactive decay, compound interest and population booms become easy to compare on log scales. What if that line were complexified too? Letting it be complex could show what more it holds, and open the exponential function to study in extreme detail, the way parabolas, hyperbolas and other conic sections are studied. What family of curves would that complex line draw?"
   }
  ]
 }

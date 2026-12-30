@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "In huge meetings with a thousand people, what if every voice passed through a delay of one or two seconds? In that gap, NLP would decide whether to let the speech in, filtering out anything harmful. Everyone could speak and feel included, without the meeting being spoiled. It stays a live meeting with a short buffer, not recorded messages that people watch later. I would still need to check that the delay doesn't flatten the sudden pivots and collective energy that make live discussion work."
+   "text": "Picture a call with a thousand people where anyone can unmute. Most voices add something, but one shouted insult can spoil it for everyone. What if every voice passed through a delay of one or two seconds? In that gap, natural language processing (NLP) would decide whether to let the speech in, filtering out anything harmful. Everyone could speak and feel included, without the meeting being spoiled. It stays a live meeting with a short buffer, not recorded messages that people watch later. What still needs checking is whether the delay flattens the sudden pivots and collective energy that make live discussion work. Does a meeting that size run on quick back-and-forth at all?"
   }
  ]
 }

@@ -6,7 +6,7 @@
    "year": 1960,
    "url": "https://en.wikipedia.org/wiki/Project_Xanadu",
    "inner": "v2 = edit(v1); keep(v1, v2)\nshow_side_by_side(v1, v2)\npassage = transclude(doc_A, span)   # reuse by reference, not copy",
-   "says": "I designed documents that never lose a version, can be laid side by side for comparison, and reuse passages by pointing at them instead of copying. That is the heart of the note's idea, long before Git. Branching and comparing teaching material is, for me, simply what documents should always have done. Picture a family photo album that keeps every version of each photo and lets you lay any two side by side."
+   "says": "I designed documents that never lose a version, can be laid side by side for comparison, and reuse passages by pointing at them instead of copying. That is the heart of this idea, long before Git. Branching and comparing teaching material is, for me, simply what documents should always have done. Picture a family photo album that keeps every version of each photo and lets you lay any two side by side."
   },
   {
    "work": "Connexions (later OpenStax CNX)",
@@ -30,9 +30,9 @@
    "year": 2013,
    "url": "https://arxiv.org/abs/1307.5448",
    "inner": "fork lesson repo → edit lesson.md → pull request → review → merge",
-   "says": "Git, I am your proof in practice. Software Carpentry keeps its lessons in public repositories, instructors around the world propose changes through pull requests, and maintainers review and merge them. Version-controlled lectures already exist and have run for years; the note's idea works today as long as the lecture lives as text. Imagine a shared school notice board where anyone can pin a suggested correction and a teacher decides which ones stay."
+   "says": "Git, I am your proof in practice. Software Carpentry keeps its lessons in public repositories, instructors around the world propose changes through pull requests, and maintainers review and merge them. Version-controlled lectures already exist and have run for years; the idea works today as long as the lecture lives as text. Imagine a shared school notice board where anyone can pin a suggested correction and a teacher decides which ones stay."
   }
  ],
  "ideas": "The idea is feasible and partly in use: lesson material kept as text can already be branched, compared and merged, and open textbook projects showed that teaching content can be forked and remixed. The obstacle is format, since the tools only understand text, and comparing two teachers' versions at the level of ideas rather than lines is still an open problem.",
- "turn": "Nelson, the Connexions team, Torvalds and Wilson leave it with me. What would it mean to merge two lectures at the level of ideas, not lines?"
+ "turn": "Nelson, the Connexions team, Torvalds and Wilson leave it with you. What would it mean to merge two lectures at the level of ideas, not lines?"
 }

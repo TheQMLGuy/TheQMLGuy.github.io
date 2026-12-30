@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Why is cold generally more valuable and costly than heat, from data centres to qubits? Put another way, why is creating cold so much harder than creating heat?"
+   "text": "Picture a kettle and a freezer side by side. The kettle only has to make heat; the freezer has to keep pushing heat out. Why is cold generally more valuable and costly than heat, from data centres to qubits? Put another way, why is creating cold so much harder than creating heat?"
   }
  ]
 }

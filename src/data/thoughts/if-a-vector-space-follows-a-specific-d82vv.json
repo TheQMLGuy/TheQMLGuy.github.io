@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "If a vector space follows a specific set of rules, what really defines those rules? They describe how to add elements and scale them by numbers, including closure, a zero, inverses and distributivity. Anything obeying them counts, however strange its \"vectors\" look. Changing an ingredient leads elsewhere: swap real scalars for complex, rational or finite ones, or use a ring and get a module. I want to create my own list of spaces by choosing scalars and an addition rule, then checking which axioms survive, for example with componentwise maximum as addition."
+   "text": "Picture a club with an entry test instead of a dress code: anyone who passes gets in, whatever they look like. A vector space follows a specific set of rules in the same way, so what really defines those rules? They describe how to add elements and scale them by numbers, including closure, a zero, inverses and distributivity. Anything obeying them counts, however strange its \"vectors\" look. Changing an ingredient leads elsewhere: swap real scalars for complex, rational or finite ones, or use a ring and get a module. That opens a game: build a list of spaces by choosing scalars and an addition rule, then check which axioms survive. Try componentwise maximum as addition, so that (1, 5) plus (3, 2) gives (3, 5). What survives, and what breaks?"
   }
  ]
 }

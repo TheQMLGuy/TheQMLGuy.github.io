@@ -6,7 +6,7 @@
    "year": 1975,
    "url": "https://en.wikipedia.org/wiki/Goodhart%27s_law",
    "inner": "pick measure M as a stand-in for goal G\npush hard on M  ⇒  the link between M and G breaks",
-   "says": "I speak first because I am the note's worry. Once a measure becomes a target, it stops being a good measure. A fixed set of tests will be beaten by code that passes every one and is still unreadable or solves the wrong problem. Think of a school that ranks teachers by pass rates: soon the teaching aims at the test, not at learning."
+   "says": "I speak first because I am the idea's worry. Once a measure becomes a target, it stops being a good measure. A fixed set of tests will be beaten by code that passes every one and is still unreadable or solves the wrong problem. Think of a school that ranks teachers by pass rates: soon the teaching aims at the test, not at learning."
   },
   {
    "work": "Introspective sorting and selection algorithms (introsort)",
@@ -14,7 +14,7 @@
    "year": 1997,
    "url": "https://en.wikipedia.org/wiki/Introsort",
    "inner": "introsort(A, depth = 2·⌊log₂ n⌋):\n    if depth == 0: heapsort(A)\n    else: partition(A); recurse on each side with depth − 1",
-   "says": "Let me show the note's exchange happening in real history. Quicksort's worst case is real; my reply was to watch how deep the recursion goes and switch to heapsort when it gets too deep, keeping quicksort's speed while capping the damage at n·log n. That is the standard defence in libraries, more than Timsort, which shines on data that is already partly sorted. Picture a delivery rider who takes the short lane but switches to the main road the moment the lane gets jammed."
+   "says": "Let me show the idea's exchange happening in real history. Quicksort's worst case is real; my reply was to watch how deep the recursion goes and switch to heapsort when it gets too deep, keeping quicksort's speed while capping the damage at n·log n. That is the standard defence in libraries, more than Timsort, which shines on data that is already partly sorted. Picture a delivery rider who takes the short lane but switches to the main road the moment the lane gets jammed."
   },
   {
    "work": "A killer adversary for quicksort",
@@ -30,9 +30,9 @@
    "year": 2018,
    "url": "https://arxiv.org/abs/1805.00899",
    "inner": "agents A and B argue in turns;  judge J picks a winner\nbet: pointing out a flaw is easier than checking a whole argument",
-   "says": "I give the note a formal frame: two agents argue and a judge decides, on the bet that spotting a flaw is easier than producing or checking a full proof. The note swaps my judge for compilers and tests, which removes rhetoric. But in my setup the judge is what everything hangs on, and Goodhart is right that a fixed judge gets gamed, so a code debate is only as good as its tests and whoever can add new ones. In a class debate judged by the teacher, everything depends on how good the teacher is at spotting the flaw."
+   "says": "I give the idea a formal frame: two agents argue and a judge decides, on the bet that spotting a flaw is easier than producing or checking a full proof. The idea swaps my judge for compilers and tests, which removes rhetoric. But in my setup the judge is what everything hangs on, and Goodhart is right that a fixed judge gets gamed, so a code debate is only as good as its tests and whoever can add new ones. In a class debate judged by the teacher, everything depends on how good the teacher is at spotting the flaw."
   }
  ],
- "ideas": "The attack-and-defend loop in the note has a real history in algorithms, where adversarial inputs led to sturdier hybrid sorts, and AI debate research gives it a formal frame. The persistent weakness is the judge: automated tests reward whatever they measure. A debate in code therefore still needs a way to judge intent, readability and fit to the real problem, for instance by letting the challenger add new tests and keeping a human or a rubric for what tests cannot capture.",
- "turn": "Goodhart, Musser, McIlroy and the debate researchers ask me: if every judge made of tests can be gamed, who or what should sit in the judge's chair?"
+ "ideas": "The attack-and-defend loop in the idea has a real history in algorithms, where adversarial inputs led to sturdier hybrid sorts, and AI debate research gives it a formal frame. The persistent weakness is the judge: automated tests reward whatever they measure. A debate in code therefore still needs a way to judge intent, readability and fit to the real problem, for instance by letting the challenger add new tests and keeping a human or a rubric for what tests cannot capture.",
+ "turn": "Goodhart, Musser, McIlroy and the debate researchers turn to you: if every judge made of tests can be gamed, who or what should sit in the judge's chair?"
 }

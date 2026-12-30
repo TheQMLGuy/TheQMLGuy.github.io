@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I want a debate held in code. One agent writes code to put up its point, and another tries to defeat it by finding flaws or writing its own. A compiler, tests or benchmarks can judge, so rhetoric counts for nothing. For example, one writes Quicksort, the other feeds it data that triggers its worst case, the first answers with a hybrid Timsort, then the challenger adds memory limits. My concern is that the winner could be fast but unreadable, or solve the wrong problem, so intent and trade-offs need checking too."
+   "text": "Picture a debate where rhetoric counts for nothing and only code can win. One agent writes code to put up its point, and another tries to defeat it by finding flaws or writing its own. A compiler, tests or benchmarks judge. One writes Quicksort, the other feeds it data that triggers its worst case, the first answers with a hybrid Timsort, then the challenger adds memory limits. The worry is that the winner could be fast but unreadable, or solve the wrong problem, so intent and trade-offs need checking too. Who checks those?"
   }
  ]
 }

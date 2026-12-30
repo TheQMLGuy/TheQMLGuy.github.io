@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "What would a perceptron look like in a chemical neural network? The activation could be a catalytic reaction rate following Michaelis-Menten kinetics, which is smooth and saturating, essentially like a sigmoid. To get a sharper, more ReLU-like or step-like switch, I could introduce cooperativity with a Hill coefficient above 1, or use all-or-none binding. That makes the design a trade-off: smooth saturating responses tolerate noise and are robust, while sharp, non-saturating responses keep downstream reactions sensitive and carry information further through the network."
+   "text": "Picture a perceptron built not from code but from molecules in a test tube. Its activation could be a catalytic reaction rate following Michaelis-Menten kinetics, which is smooth and saturating, essentially like a sigmoid. To get a sharper, more ReLU-like or step-like switch, the design could introduce cooperativity with a Hill coefficient above 1, or use all-or-none binding. That makes the design a trade-off. Smooth saturating responses tolerate noise and are robust, while sharp, non-saturating responses keep downstream reactions sensitive and carry information further through the network. So what would a perceptron look like in a chemical neural network, and which should win, the gentle curve or the sharp switch?"
   }
  ]
 }

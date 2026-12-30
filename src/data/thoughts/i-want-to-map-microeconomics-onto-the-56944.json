@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I want to map microeconomics onto the individual nodes of a neural network and macroeconomics onto the network as a whole. A node would be a single agent making a local decision from its own incentives. The whole network would show what emerges when many of them interact, such as flows of money and feedback loops that create inflation or recession. What I need to examine is where the mapping fails, and whether the macro level has its own laws or is just the micro level seen from farther away."
+   "text": "Picture one node in a neural network as a single shopkeeper, making a local decision from its own incentives. That is microeconomics mapped onto a node. Now step back and look at the network as a whole, where many such agents interact. Flows of money and feedback loops appear, the kind that create inflation or recession. That is macroeconomics mapped onto the network. The test is where the mapping fails, and one deeper question: does the macro level have its own laws, or is it just the micro level seen from farther away?"
   }
  ]
 }

@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "A log-normal distribution is one that turns normal when you take its logarithm, and that shows how powerful the log is. It turns multiplication into addition, so a product of many small random factors becomes a sum, which the central limit theorem pulls into a bell curve. That is why things that grow multiplicatively, like wealth, city sizes or stock prices, end up skewed with a heavy right tail. Does taking the log lose information about the original multiplicative process, or only restate it in additive language?"
+   "text": "Picture a salary that rises by a random percentage each year instead of a fixed amount. Every year multiplies it by a small factor, so after many years it is a product of many factors. A log-normal distribution is one that turns normal when you take its logarithm, and that shows how powerful the log is. It turns multiplication into addition, so a product of many small random factors becomes a sum, which the central limit theorem pulls into a bell curve. That is why things that grow multiplicatively, like wealth, city sizes or stock prices, end up skewed with a heavy right tail. Does taking the log lose information about the original multiplicative process, or only restate it in additive language?"
   }
  ]
 }

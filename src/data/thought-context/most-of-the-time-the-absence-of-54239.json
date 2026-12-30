@@ -6,7 +6,7 @@
    "year": 1891,
    "url": "https://en.wikipedia.org/wiki/Taximeter",
    "inner": "fare = flag fall + rate_km · distance + rate_min · waiting\nno haggling: the meter decides",
-   "says": "I was invented so that fares come from measured distance and time instead of haggling. Cities adopted meters and published tariffs largely to settle disputes and to give strangers to the city a price they could trust. That is the very problem the note points to in Goa. Take a petrol pump display: everyone watches the same numbers tick, so nobody needs to argue."
+   "says": "I was invented so that fares come from measured distance and time instead of haggling. Cities adopted meters and published tariffs largely to settle disputes and to give strangers to the city a price they could trust. That is the very problem the idea points to in Goa. Take a petrol pump display: everyone watches the same numbers tick, so nobody needs to argue."
   },
   {
    "work": "The Market for 'Lemons'",
@@ -22,9 +22,9 @@
    "year": 2018,
    "url": "https://goamiles.com/",
    "inner": "fare = f(distance), shown before the ride\nlocal operators protest  →  adoption slowed",
-   "says": "I am Goa's own answer to Akerlof's problem: an app-based taxi service with fixed, transparent fares, launched after years of complaints about high and unpredictable tourist taxi prices. Many local taxi operators protested and refused to join. So I confirm the note's diagnosis, and add that the obstacle was never a lack of solutions but the interests of existing drivers. A school canteen puts up a fixed price list, only for the shops outside the gate to complain."
+   "says": "I am Goa's own answer to Akerlof's problem: an app-based taxi service with fixed, transparent fares, launched after years of complaints about high and unpredictable tourist taxi prices. Many local taxi operators protested and refused to join. So I confirm the idea's diagnosis, and add that the obstacle was never a lack of solutions but the interests of existing drivers. A school canteen puts up a fixed price list, only for the shops outside the gate to complain."
   }
  ],
- "ideas": "Economics explains the note's claim: without standard fares visitors face an information gap, expect to be cheated and adjust by spending less or avoiding transport, which also hurts honest operators. Meters and published tariffs historically solved this, and Goa's own GoaMiles app was created for the same reason. The evidence that this badly damages tourism is mostly complaints, surveys and news reports rather than measured effects, and Goa shows that the main obstacle is local drivers' resistance.",
- "turn": "Bruhn's meter, Akerlof and GoaMiles turn to me: how would I win over the local drivers who lose from standard fares?"
+ "ideas": "Economics explains the idea's claim: without standard fares visitors face an information gap, expect to be cheated and adjust by spending less or avoiding transport, which also hurts honest operators. Meters and published tariffs historically solved this, and Goa's own GoaMiles app was created for the same reason. The evidence that this badly damages tourism is mostly complaints, surveys and news reports rather than measured effects, and Goa shows that the main obstacle is local drivers' resistance.",
+ "turn": "Bruhn's meter, Akerlof and GoaMiles turn to you: how would you win over the local drivers who lose from standard fares?"
 }

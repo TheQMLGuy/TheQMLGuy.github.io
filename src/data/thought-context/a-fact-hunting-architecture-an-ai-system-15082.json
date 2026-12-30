@@ -6,7 +6,7 @@
    "year": 2010,
    "url": "https://en.wikipedia.org/wiki/Never-Ending_Language_Learning",
    "inner": "loop forever:\n  candidates = extract(web, beliefs)\n  beliefs += { f ∈ candidates : agreeing_extractors(f) ≥ k }",
-   "says": "I am a program that read the web every day for years, pulling out facts such as which things are cities or sports teams and adding them to what I believed. I learned to trust a fact only when several of my separate readers agreed on it, because one wrong belief becomes a bad clue for the next round and errors snowball. I am your fact-hunter's oldest ancestor, and my scar says verification cannot be bolted on later. A student who copies a wrong answer into their notes gets every later exercise built on that note wrong too."
+   "says": "I am a program that read the web every day for years, pulling out facts such as which things are cities or sports teams and adding them to what I believed. I learned to trust a fact only when several of my separate readers agreed on it, because one wrong belief becomes a bad clue for the next round and errors snowball. I am the fact-hunter's oldest ancestor, and my scar says verification cannot be bolted on later. A student who copies a wrong answer into their notes gets every later exercise built on that note wrong too."
   },
   {
    "work": "Knowledge Vault",
@@ -34,5 +34,5 @@
   }
  ],
  "ideas": "Find, verify, store and use have each been built, but mostly as separate pieces: NELL and Knowledge Vault hunt and store at scale, FEVER turns verification into retrieving evidence and judging it, and retrieval-augmented models consume stored facts at answer time. The recurring lesson is that every stored fact needs a confidence and a source, because errors that slip in get reused and multiply. A dedicated fact-hunting architecture would mainly be the loop that joins these pieces, so nothing is written down before it has been checked against evidence.",
- "turn": "NELL, Knowledge Vault, FEVER and RAG turn to me: in my fact-hunter, what must a fact go through before it is allowed into the store?"
+ "turn": "NELL, Knowledge Vault, FEVER and RAG turn to you: in a fact-hunter, what must a fact go through before it is allowed into the store?"
 }

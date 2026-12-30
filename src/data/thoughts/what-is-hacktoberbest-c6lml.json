@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "What is Hacktoberbest? I picture it as an evolution of Hacktoberfest that rewards the best contributions instead of padding pull request counts. It would keep the badges and fun of a month-long sprint, but add a peer-reviewed, data-backed leaderboard. The score could combine technical merit and community value, using measures like issue resolution time, better documentation and test coverage gained. The strongest submissions could become case studies for maintainers, showing which onboarding and mentorship practices work and where the bottlenecks are, so the gains last beyond October."
+   "text": "Picture a month-long coding festival where people race to open as many pull requests as they can, and maintainers drown in tiny, useless changes. What is Hacktoberbest? It is an evolution of Hacktoberfest that rewards the best contributions instead of padding pull request counts. It would keep the badges and fun of a month-long sprint, but add a peer-reviewed, data-backed leaderboard. The score could combine technical merit and community value, using measures like issue resolution time, better documentation and test coverage gained. The strongest submissions could become case studies for maintainers, showing which onboarding and mentorship practices work and where the bottlenecks are, so the gains last beyond October. What would it take for the best work of October to still matter in March?"
   }
  ]
 }

@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Are there other ways of representing an arithmetic progression, apart from the mean and variance pair or the first term and common difference pair?"
+   "text": "Picture the sequence 2, 5, 8, 11 and so on. The usual description is its first term and common difference: start at 2, add 3. A statistician might describe a run of it by its mean and variance instead. Two numbers seem enough every time. Are there other ways of representing an arithmetic progression, apart from the mean and variance pair or the first term and common difference pair?"
   }
  ]
 }

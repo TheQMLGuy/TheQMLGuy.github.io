@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Can we build a binary neural network, where each connection either exists or doesn't, instead of carrying a continuous weight? In other words, an edge is either there or it's not."
+   "text": "Picture a circuit board where every wire is either soldered in or missing, with no dials to turn. Can a binary neural network be built, where each connection either exists or doesn't, instead of carrying a continuous weight? In other words, an edge is either there or it's not, and learning means choosing which edges to keep. Where would such a network get its power?"
   },
   {
    "role": "ai",

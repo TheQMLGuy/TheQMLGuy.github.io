@@ -1,80 +1,212 @@
 {
-  "about": "The ambiguity gate, version by version. Each version adds to the model of ambiguity, and every older version stays.",
-  "versions": [
+ "about": "The ambiguity gate, version by version. Each version adds to the model of ambiguity, and every older version stays.",
+ "versions": [
+  {
+   "version": "0.6",
+   "analogy": "A good player of twenty questions splits what is left in half with every question. The number of questions still needed is how open the game is. A request works the same way: what matters is how many yes-or-no questions remain about what was meant once the words are heard.",
+   "date": "2026-12-28",
+   "title": "Entropy: measuring how open a request is",
+   "parts": [
+    "split",
+    "machine",
+    "dictionary",
+    "swap",
+    "case",
+    "entropy"
+   ],
+   "summary": "Openness is measured in bits: n equal options need log₂ n yes-or-no questions. English carries about 0.6 to 1.3 bits per letter ([Shannon 1951](https://www.nokia.com/bell-labs/publications-and-media/publications/prediction-and-entropy-of-printed-english/)), far below the 4.75 of 27 equal symbols. Ambiguity is a different number, the [conditional entropy](https://en.wikipedia.org/wiki/Entropy_(information_theory)) of the meaning given the words: \"bank\" alone leaves 1 bit, \"fishing from the bank\" 0.29. [Piantadosi, Tily and Gibson (2012)](https://dspace.mit.edu/handle/1721.1/102465) showed that ambiguity is efficient while context resolves it. Topological entropy, the growth rate of a curve's rising and falling pieces when it is applied again and again, is kept apart from it, and its link to the gate is marked as an analogy.",
+   "talk": [
     {
-      "version": "0.6",
-      "analogy": "A good player of twenty questions splits what is left in half with every question. The number of questions still needed is how open the game is. A request works the same way: what matters is how many yes-or-no questions remain about what was meant once the words are heard.",
-      "date": "2026-12-28",
-      "title": "Entropy: measuring how open a request is",
-      "parts": [
-        "split",
-        "machine",
-        "dictionary",
-        "swap",
-        "case",
-        "entropy"
-      ],
-      "summary": "Openness is measured in bits: n equal options need log₂ n yes-or-no questions. English carries about 0.6 to 1.3 bits per letter ([Shannon 1951](https://www.nokia.com/bell-labs/publications-and-media/publications/prediction-and-entropy-of-printed-english/)), far below the 4.75 of 27 equal symbols. Ambiguity is a different number, the [conditional entropy](https://en.wikipedia.org/wiki/Entropy_(information_theory)) of the meaning given the words: \"bank\" alone leaves 1 bit, \"fishing from the bank\" 0.29. [Piantadosi, Tily and Gibson (2012)](https://dspace.mit.edu/handle/1721.1/102465) showed that ambiguity is efficient while context resolves it. Topological entropy, the growth rate of a curve's rising and falling pieces when it is applied again and again, is kept apart from it, and its link to the gate is marked as an analogy."
+     "short": "A friend says \"meet me at the bank\", and the pause before you answer has a size: about one bit, two equal readings that one yes-or-no question would settle.",
+     "te": "Say a friend is thinking of a number from 1 to 8. Ask \"is it bigger than 4?\" and half the numbers are gone; two more questions like it and you have the number. Three questions, every time. So how much was your friend's number hiding?",
+     "full": "Openness is counted in bits: n equal options need log₂ n yes-or-no questions, and unequal odds carry less, with entropy the average surprise −log₂ p (<a href=\"https://en.wikipedia.org/wiki/Entropy_(information_theory)\">Entropy (information theory)</a>; <a href=\"https://en.wikipedia.org/wiki/Twenty_questions\">Twenty questions</a>)."
     },
     {
-      "version": "0.5",
-      "analogy": "Seurat painted a lawn in separate dots, and the eye fills in the green between them. Many fillings are possible; the one the eye makes follows rules about how colour blends. The factorial is a row of dots too, and mathematics fills it in by stating its rules first.",
-      "date": "2026-12-28",
-      "title": "A case study: the factorial between the steps",
-      "parts": [
-        "split",
-        "machine",
-        "dictionary",
-        "swap",
-        "case"
-      ],
-      "summary": "The factorial is defined only at whole numbers, so \"x!\" in between is ambiguous: the gamma curve and the gamma curve plus sin(πx) both hit every factorial but give 0.886 and 1.886 at 0.5. This is contextual ambiguity on the second rung, an incomplete theory. It was settled at the book layer by adding demands: the step rule and log-convexity leave exactly one curve, the gamma function, by the [Bohr–Mollerup theorem](https://en.wikipedia.org/wiki/Bohr%E2%80%93Mollerup_theorem), proved in full. The ambiguity moves to which demands to choose: [Hadamard's gamma function](https://en.wikipedia.org/wiki/Hadamard%27s_gamma_function) keeps different ones."
+     "short": "Most letters of English can be guessed before they arrive, so the text carries far fewer bits than its alphabet allows, and that predictability is a different number from ambiguity.",
+     "te": "Picture a friend reading a sentence aloud and stopping after \"th\". You say \"e\" before they can. The letter arrives and tells you nothing you did not already know. If most letters are like that, what is the rest of the sentence for?",
+     "full": "With a guessing game, <a href=\"https://www.nokia.com/bell-labs/publications-and-media/publications/prediction-and-entropy-of-printed-english/\">Shannon (1951)</a> estimated 0.6 to 1.3 bits per letter, against 4.75 for 27 equal symbols. Ambiguity is instead a conditional entropy, the uncertainty of the meaning given the words: \"bank\" alone leaves 1 bit, \"fishing from the bank\" 0.29."
     },
     {
-      "version": "0.4",
-      "analogy": "Two identical twins stand in an empty room in the same grey shirt, each looking at the other. Describe one without pointing and without a name, and whatever you say of one, you can say of the other. The moment one picks up a cup, \"the one holding the cup\" splits them. Asking by name works too, but a name is a word you bring into the room, not something the twin already has.",
-      "date": "2026-12-28",
-      "title": "Genus, differentia, and the swap test",
-      "parts": [
-        "split",
-        "machine",
-        "dictionary",
-        "swap"
-      ],
-      "summary": "\"The one who is liked\" is a genus; picking one thing out needs a differentia, as [Aristotle](https://en.wikipedia.org/wiki/Genus%E2%80%93differentia_definition) defined things. In a world where Asha likes Ben, Ben likes Asha and Chen likes nobody, swapping Asha and Ben leaves every relation true, an [automorphism](https://en.wikipedia.org/wiki/Automorphism), so no question built from \"likes\" can split them; swapping Asha and Chen breaks the world, so \"the one who likes nobody\" picks Chen. The swap test sorts contextual ambiguity of the kind \"which one is meant?\": a broken swap means the machine can settle it from inside, an unbroken one sends it to the user for a name. It cannot settle a decision, a representation, a sentence's structure or vagueness. At the third layer, the user, the request is a signal in a [Lewis signalling game](https://en.wikipedia.org/wiki/Lewis_signaling_game): ambiguity is a pair that has not converged yet, and the machine asks when a wrong guess costs more than a question."
+     "short": "Languages keep their ambiguity on purpose, because a short word can carry several meanings for free as long as the context separates them.",
+     "te": "Imagine a family that calls three different things \"the box\": the toy chest, the fuse box and the television. Nobody is ever confused, because each lives in its own room. Then two of them end up in the same room. What does the word cost now?",
+     "full": "<a href=\"https://dspace.mit.edu/handle/1721.1/102465\">Piantadosi, Tily and Gibson (2012)</a> showed across English, German and Dutch that shorter, more frequent words carry more meanings, because context resolves them. An ambiguity reaches the gate only when context has failed, and the swap test's Asha and Ben are exactly 1 bit."
     },
     {
-      "version": "0.3",
-      "analogy": "A cookbook does two different jobs. It tells you what \"make a béchamel\" means, step by step, and it tells you what \"a pinch\" or \"one cup\" means as an amount. The kitchen is the machine; the book fills in what the kitchen cannot do in one move. I think a machine's dictionary works the same way: it holds the recipes, and it holds what the symbols stand for.",
-      "date": "2026-12-26",
-      "title": "The dictionary has two jobs",
-      "parts": [
-        "split",
-        "machine",
-        "dictionary"
-      ],
-      "summary": "The machine is two stacks. Procedural ambiguity is about the machine: what its primitives cannot do in one move. Contextual ambiguity comes back to the machine too, through a dictionary with two jobs. It holds the recipe for a named procedure, such as sorting, so procedural ambiguity shows up inside contextual ambiguity. And it holds representation, such as 2 being two marks: representational ambiguity is real, and it sits under contextual ambiguity. [David Marr](https://en.wikipedia.org/wiki/David_Marr_(neuroscientist)) put representation and algorithm on one level."
-    },
-    {
-      "version": "0.2",
-      "analogy": "An abacus does not know any numbers. You decide that one bead means one, slide two beads and then three, and read five off the wire. The beads did the work; the meaning of \"two\", \"plus\" and \"five\" lived in your head the whole time. I think every machine is like that abacus, and what is ambiguous depends on which machine we are talking about.",
-      "date": "2026-12-26",
-      "title": "Ambiguity is relative to the machine",
-      "parts": [
-        "split",
-        "machine"
-      ],
-      "summary": "What a machine's primitives cannot do in one move is ambiguous for that machine. My basic machine is [two stacks](https://en.wikipedia.org/wiki/Pushdown_automaton), which can do whatever a Turing machine can. For it, \"2 + 3\" has to be encoded (2 is two marks, plus is pop it, 3 is three marks) and the five marks decoded back as 5. That dictionary is contextual ambiguity, resolved the way a compiler resolves names. Meaning comes from use, as [Wittgenstein](https://en.wikipedia.org/wiki/Philosophical_Investigations) said of words."
-    },
-    {
-      "version": "0.1",
-      "analogy": "Tell a taxi driver, \"Take me to the station.\" How to drive is in the driver's own hands. The way to a station they have never been to is in the map book. Which station you mean, only you can say. I think every request is open in these places, and the work is knowing who can close each one.",
-      "date": "2026-12-26",
-      "title": "Two kinds of ambiguity, three layers",
-      "parts": [
-        "split"
-      ],
-      "summary": "Ambiguity comes in two kinds: procedural (how is it done?) and contextual (what is meant?). It is settled at one of three layers: by the system's own [primitives](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-10.html), with nothing from outside; by a book, when the primitives are not there, as with sorting; or by the user, when it is their decision. [Dijkstra](https://www.cs.utexas.edu/~EWD/transcriptions/EWD06xx/EWD667.html) saw ambiguity as the whole problem with programming in a natural language; I take that as the problem to work on."
+     "short": "Each layer of the gate removes bits, and the word entropy for a curve's growing pieces is kept apart, its link to the gate marked as an analogy.",
+     "te": "Fold a strip of pastry in half, then again, and again. Two layers, four, eight, sixteen. A crumb that started on the left could now be anywhere, and each fold costs one more yes-or-no question to find it. Is a sentence with more and more two-way ambiguities folding the same way?",
+     "full": "<a href=\"https://en.wikipedia.org/wiki/Topological_entropy\">Topological entropy</a>, defined by <a href=\"https://doi.org/10.2307%2f1994177\">Adler, Konheim and McAndrew</a> (1965), equals the growth rate of a curve's laps for piecewise monotone maps, as <a href=\"https://eudml.org/doc/218304\">Misiurewicz and Szlenk</a> (1980) proved; the <a href=\"https://en.wikipedia.org/wiki/Tent_map\">tent map</a> doubles its pieces, one bit per fold. Three independent two-way ambiguities give 8 readings, 3 bits; calling that the same kind of entropy is the analogy."
     }
-  ]
+   ]
+  },
+  {
+   "version": "0.5",
+   "analogy": "Seurat painted a lawn in separate dots, and the eye fills in the green between them. Many fillings are possible; the one the eye makes follows rules about how colour blends. The factorial is a row of dots too, and mathematics fills it in by stating its rules first.",
+   "date": "2026-12-28",
+   "title": "A case study: the factorial between the steps",
+   "parts": [
+    "split",
+    "machine",
+    "dictionary",
+    "swap",
+    "case"
+   ],
+   "summary": "The factorial is defined only at whole numbers, so \"x!\" in between is ambiguous: the gamma curve and the gamma curve plus sin(πx) both hit every factorial but give 0.886 and 1.886 at 0.5. This is contextual ambiguity on the second rung, an incomplete theory. It was settled at the book layer by adding demands: the step rule and log-convexity leave exactly one curve, the gamma function, by the [Bohr–Mollerup theorem](https://en.wikipedia.org/wiki/Bohr%E2%80%93Mollerup_theorem), proved in full. The ambiguity moves to which demands to choose: [Hadamard's gamma function](https://en.wikipedia.org/wiki/Hadamard%27s_gamma_function) keeps different ones.",
+   "talk": [
+    {
+     "short": "Three books stand on a shelf in six orders, and yet mathematics gives an exact answer to how many orders half a book has: 0.886.",
+     "te": "Say you line up four friends for a photo and try every order. You count twenty-four. Then a child asks how many orders there are for four and a half friends. You laugh, and then you stop: is it really nonsense, or just a question nobody has given rules for yet?",
+     "full": "The count n! of orders is ancient, from the Sefer Yetzirah to Bhāskara II's <i><a href=\"https://en.wikipedia.org/wiki/Lilavati\">Līlāvatī</a></i> (1150), and the shelf forces its rule n! = n × (n − 1)!, with 0! = 1 for the empty shelf (<a href=\"https://en.wikipedia.org/wiki/Factorial\">Factorial</a>)."
+    },
+    {
+     "short": "Joining the factorial dots with a curve is ambiguous, because the gamma curve and the gamma curve plus sin(πx) pass through every dot and give 0.886 and 1.886 at one half.",
+     "te": "Picture a connect-the-dots drawing with the dots far apart. One child draws straight lines, another draws loops, a third draws waves, and every drawing touches every dot. The page said nothing about what goes between. Who drew it wrong?",
+     "full": "Euler's product and integral of 1729 and 1730, named gamma by Legendre (<a href=\"https://en.wikipedia.org/wiki/Gamma_function\">Gamma function</a>), is one filling. Even keeping the step rule leaves rivals such as gamma × (1 + 0.1 sin 2πx), which gives 0.997 at x = 0.25 where gamma gives 0.906: contextual ambiguity on the second rung, an incomplete theory."
+    },
+    {
+     "short": "Asking the curve to keep the step rule and to bend upward like a cup on the logarithmic scale leaves exactly one curve, the gamma function, and that is what makes it the continuous factorial.",
+     "te": "Imagine walking up a staircase in the dark where each step is a little taller than the one before. Someone asks where your foot was halfway between two steps. If you know the steps only ever grow, and your stride keeps that rhythm, how many places could it really have been?",
+     "full": "The rises of ln(n!) are ln 2, ln 3, ln 4, ln 5, each taller than the last. Demanding that this <a href=\"https://en.wikipedia.org/wiki/Logarithmically_convex_function\">log-convexity</a> hold between the dots squeezes F(0.5) between 0.754 and 0.924, then onto 0.886 = √π ÷ 2, and Euler's integral meets all three demands: the <a href=\"https://en.wikipedia.org/wiki/Bohr%E2%80%93Mollerup_theorem\">Bohr–Mollerup theorem</a> (1922)."
+    },
+    {
+     "short": "The ambiguity did not vanish but moved from which curve to which demands, so 0.886 is not a count of anything, only the one number that keeps everything the shelf taught the word.",
+     "te": "Try explaining to a friend what a \"computer\" is, then tell them the word once meant a person who did sums by hand. The word kept the sums and dropped the person. Who decided which part to keep, and could they have kept the other?",
+     "full": "<a href=\"https://en.wikipedia.org/wiki/Hadamard%27s_gamma_function\">Hadamard's gamma function</a> (1894) also matches every factorial but drops the step rule, so the theorem says nothing about it. The word kept the step rule and 0! = 1 and lost the shelf: at −0.5 it gives √π, and for <a href=\"https://en.wikipedia.org/wiki/Tetration\">tetration</a> no extension is yet agreed."
+    }
+   ]
+  },
+  {
+   "version": "0.4",
+   "analogy": "Two identical twins stand in an empty room in the same grey shirt, each looking at the other. Describe one without pointing and without a name, and whatever you say of one, you can say of the other. The moment one picks up a cup, \"the one holding the cup\" splits them. Asking by name works too, but a name is a word you bring into the room, not something the twin already has.",
+   "date": "2026-12-28",
+   "title": "Genus, differentia, and the swap test",
+   "parts": [
+    "split",
+    "machine",
+    "dictionary",
+    "swap"
+   ],
+   "summary": "\"The one who is liked\" is a genus; picking one thing out needs a differentia, as [Aristotle](https://en.wikipedia.org/wiki/Genus%E2%80%93differentia_definition) defined things. In a world where Asha likes Ben, Ben likes Asha and Chen likes nobody, swapping Asha and Ben leaves every relation true, an [automorphism](https://en.wikipedia.org/wiki/Automorphism), so no question built from \"likes\" can split them; swapping Asha and Chen breaks the world, so \"the one who likes nobody\" picks Chen. The swap test sorts contextual ambiguity of the kind \"which one is meant?\": a broken swap means the machine can settle it from inside, an unbroken one sends it to the user for a name. It cannot settle a decision, a representation, a sentence's structure or vagueness. At the third layer, the user, the request is a signal in a [Lewis signalling game](https://en.wikipedia.org/wiki/Lewis_signaling_game): ambiguity is a pair that has not converged yet, and the machine asks when a wrong guess costs more than a question.",
+   "talk": [
+    {
+     "short": "Someone hands you a parcel for the one in the grey shirt, two people are wearing grey shirts, and every question you think of fits both of them.",
+     "te": "Say a teacher asks you to fetch the book on the desk, and two identical copies lie there side by side. You could describe one in more detail, but every detail you find is true of the other too. Then you notice a coffee ring on one cover. What did that ring give you that no amount of looking had?",
+     "full": "To define a thing, <a href=\"https://en.wikipedia.org/wiki/Genus%E2%80%93differentia_definition\">Aristotle</a> said in the <i><a href=\"https://en.wikipedia.org/wiki/Topics_(Aristotle)\">Topics</a></i>, name its genus, the family it belongs to, and its differentia, what sets it apart. \"The one who is liked\" is a genus; picking one thing out needs a differentia."
+    },
+    {
+     "short": "In a world where Asha likes Ben, Ben likes Asha and Chen likes nobody, swapping Asha and Ben leaves every sentence true, so no question built from \"likes\" can ever split them.",
+     "te": "Picture a perfect square of card on a table. Someone turns it a quarter turn while you look away. You study it as long as you like, and nothing about it gives the turn away. If nothing changed that you can see, did anything change at all?",
+     "full": "A swap that keeps every relation true is an <a href=\"https://en.wikipedia.org/wiki/Automorphism\">automorphism</a>, and things it carries onto each other share the same <a href=\"https://en.wikipedia.org/wiki/Type_(model_theory)\">type</a>. Swapping Asha and Chen breaks the world instead, so \"the one who likes nobody\" picks Chen; the swap test sends the first case to the user and lets the machine settle the second."
+    },
+    {
+     "short": "Where no differentia exists inside the world, the only way out is a name, a word brought in from outside and stuck to one thing like a baptism.",
+     "te": "Imagine two newborn kittens from the same litter, identical down to the whiskers. For a week you call them \"the grey one\" and get them mixed up every day. Then someone names them Pepper and Salt, and ties a ribbon on one. The kittens did not change. So where did the difference come from?",
+     "full": "<a href=\"https://en.wikipedia.org/wiki/Naming_and_Necessity\">Saul Kripke</a> argued in <i>Naming and Necessity</i> (1970) that a name is fixed at a first baptism and handed on, not a short description. <a href=\"https://en.wikipedia.org/wiki/Identity_of_indiscernibles\">Leibniz and Max Black</a> disagree on whether two things with every property in common are really two."
+    },
+    {
+     "short": "At the user layer the request is a signal in a game whose meaning settles over many rounds, and asking is a move that pays off whenever a wrong guess costs more than a question.",
+     "te": "You start a new job, and on day one your manager says \"send it the usual way\". You could guess email, or the shared folder, or print it. A wrong guess means redoing an hour of work; asking takes ten seconds. Which would you choose, and would you still ask after a month?",
+     "full": "In a <a href=\"https://en.wikipedia.org/wiki/Lewis_signaling_game\">Lewis signalling game</a>, from <i>Convention</i> (1969), meaning settles from two players wanting the same outcome; pooling, one signal for two states, is ambiguity, and <a href=\"https://ndpr.nd.edu/reviews/signals-evolution-learning-and-information\">Brian Skyrms</a> (2010) showed learners can get stuck there. With a wrong act costing 10 and a question 1, the machine should ask whenever it is less than 90% sure."
+    }
+   ]
+  },
+  {
+   "version": "0.3",
+   "analogy": "A cookbook does two different jobs. It tells you what \"make a béchamel\" means, step by step, and it tells you what \"a pinch\" or \"one cup\" means as an amount. The kitchen is the machine; the book fills in what the kitchen cannot do in one move. A machine's dictionary works the same way: it holds the recipes, and it holds what the symbols stand for.",
+   "date": "2026-12-26",
+   "title": "The dictionary has two jobs",
+   "parts": [
+    "split",
+    "machine",
+    "dictionary"
+   ],
+   "summary": "The machine is two stacks. Procedural ambiguity is about the machine: what its primitives cannot do in one move. Contextual ambiguity comes back to the machine too, through a dictionary with two jobs. It holds the recipe for a named procedure, such as sorting, so procedural ambiguity shows up inside contextual ambiguity. And it holds representation, such as 2 being two marks: representational ambiguity is real, and it sits under contextual ambiguity. [David Marr](https://en.wikipedia.org/wiki/David_Marr_(neuroscientist)) put representation and algorithm on one level.",
+   "talk": [
+    {
+     "short": "A cookbook tells you how to make a béchamel and also how much a pinch is, and a machine's dictionary does the same two jobs.",
+     "te": "Say a friend texts you a family recipe. One line reads \"make the usual masala\", another reads \"one glass of water\". The first needs a whole page you do not have; the second needs only to know which glass. Both are gaps. Are they the same kind of gap?",
+     "full": "The machine stays two stacks, as in version 0.2 (<a href=\"https://en.wikipedia.org/wiki/Pushdown_automaton\">two stacks</a> equal a Turing machine). Procedural ambiguity is about the machine's primitives, and contextual ambiguity comes back to the machine through the dictionary it reads."
+    },
+    {
+     "short": "The first job is the recipe: once a long procedure such as sorting has a name, asking \"how is it done?\" becomes looking up a word, so procedural ambiguity shows up inside contextual ambiguity.",
+     "te": "Picture a family that always says \"make Grandma's dal\". Nobody reads out the steps any more; the name carries all of them. A guest who hears the name has no idea what to do. Is the guest missing a skill, or missing a page?",
+     "full": "<a href=\"https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-10.html\">Abelson and Sussman</a> list \"means of abstraction, by which compound elements can be named and manipulated as units\" as one of the three mechanisms of every powerful language."
+    },
+    {
+     "short": "The second job is representation, such as 2 being two marks, a real ambiguity that sits under contextual ambiguity, and the recipe has to change whenever the representation does.",
+     "te": "You add 2 and 3 with tally marks, and the plus means only \"put the piles together\". Now write the same numbers in binary, 10 and 11, and suddenly you must carry a digit. The sum is the same five. Why did the instructions have to change?",
+     "full": "<a href=\"https://en.wikipedia.org/wiki/David_Marr_(neuroscientist)\">David Marr</a> put representation and the process acting on it on one level, the algorithmic. With marks, + is \"pop it\"; in binary, 10 + 11 carries to give 101."
+    },
+    {
+     "short": "A dictionary is a translator paid for once, whatever is later asked, which leaves the question whether recipe and representation can ever be written apart.",
+     "te": "Imagine carrying a phrasebook on a trip abroad. It weighs the same whether you order one meal or a hundred. But every phrase in it was written for one language. Could you keep the phrases and swap the language underneath?",
+     "full": "<a href=\"https://en.wikipedia.org/wiki/Kolmogorov_complexity\">Kolmogorov's invariance theorem</a> bounds the change in shortest description length between two languages by a constant that depends only on the languages, roughly the size of a translator between them."
+    }
+   ]
+  },
+  {
+   "version": "0.2",
+   "analogy": "An abacus does not know any numbers. You decide that one bead means one, slide two beads and then three, and read five off the wire. The beads did the work; the meaning of \"two\", \"plus\" and \"five\" lived in your head the whole time. Every machine is like that abacus, and what is ambiguous depends on which machine we are talking about.",
+   "date": "2026-12-26",
+   "title": "Ambiguity is relative to the machine",
+   "parts": [
+    "split",
+    "machine"
+   ],
+   "summary": "What a machine's primitives cannot do in one move is ambiguous for that machine. The basic machine here is [two stacks](https://en.wikipedia.org/wiki/Pushdown_automaton), which can do whatever a Turing machine can. For it, \"2 + 3\" has to be encoded (2 is two marks, plus is pop it, 3 is three marks) and the five marks decoded back as 5. That dictionary is contextual ambiguity, resolved the way a compiler resolves names. Meaning comes from use, as [Wittgenstein](https://en.wikipedia.org/wiki/Philosophical_Investigations) said of words.",
+   "talk": [
+    {
+     "short": "You type 2 + 3 into a calculator and a 5 lights up, yet inside it nothing was ever two, three or five, so what is ambiguous depends on which machine is doing the work.",
+     "te": "Say you hand a recipe in French to two friends, one who reads French and one who does not. For the first, every line is clear; for the second, every line is open. The recipe did not change between them. So was it ambiguous or not?",
+     "full": "Whatever a machine's primitives cannot do in one move is open for that machine. \"Add\" is one move for Python but not for two stacks, which <a href=\"https://en.wikipedia.org/wiki/Pushdown_automaton\">Hopcroft and Ullman</a> (1979) showed are as strong as a <a href=\"https://en.wikipedia.org/wiki/Turing_machine\">Turing machine</a>."
+    },
+    {
+     "short": "For two stacks, 2 + 3 becomes two marks, a plus that means \"pop it\", and three marks, and after a few moves five marks sit on the stack with no counter anywhere.",
+     "te": "Picture two piles of plates where you may only touch the top of each. Put two plates, a cup, then three plates on the left pile. Move the three plates across, lift off the cup, move them back. Five plates stand in one pile, and you never counted to five. Where did the answer come from?",
+     "full": "On a <a href=\"https://en.wikipedia.org/wiki/Turing_machine\">tape</a> the same sum is done differently: the + becomes a 1 and the last mark is erased, so the right procedure depends on the machine. The five marks are the answer; reading them as 5 is a decoding done by whoever looks."
+    },
+    {
+     "short": "The marks mean nothing by themselves: their meaning comes from how they are used and from a convention someone chose, so the encoding and decoding live in a dictionary outside the machine.",
+     "te": "Imagine two hikers who, over many trips, start to read one whistle as \"come back\". Nobody ever agreed on it out loud. A stranger hearing the same whistle hears only a whistle. Where does the meaning of that whistle actually live?",
+     "full": "Meaning is use (<a href=\"https://en.wikipedia.org/wiki/Philosophical_Investigations\">Wittgenstein</a>, 1953), the sign is set by convention (<a href=\"https://en.wikipedia.org/wiki/Arbitrariness\">Saussure</a>), rules on symbols alone do not give understanding (<a href=\"https://en.wikipedia.org/wiki/Chinese_room\">Searle</a>, 1980), and conventions can arise from repeated use (<a href=\"https://en.wikipedia.org/wiki/Signaling_game\">Lewis</a> 1969, Skyrms 2010)."
+    },
+    {
+     "short": "That dictionary is contextual ambiguity, resolved the way a compiler resolves names, and it leaves one question open on purpose: who writes its first entry?",
+     "te": "Try looking up a word in a dictionary of a language you do not know. Each definition sends you to other words you cannot read, and those send you to more. You can turn pages forever. At what point would any of it start to mean something?",
+     "full": "A compiler's symbol table maps 2 to two marks, + to \"pop it\" and 3 to three marks; swap + to \"push a mark\" and the same stacks compute 2 + 3 + 1. <a href=\"https://en.wikipedia.org/wiki/Symbol_grounding_problem\">Harnad</a> (1990) asked how symbols defined only by symbols ever get meaning, which is why the first entry stays open."
+    }
+   ]
+  },
+  {
+   "version": "0.1",
+   "analogy": "Tell a taxi driver, \"Take me to the station.\" How to drive is in the driver's own hands. The way to a station they have never been to is in the map book. Which station you mean, only you can say. Every request is open in these places, and the work is knowing who can close each one.",
+   "date": "2026-12-26",
+   "title": "Two kinds of ambiguity, three layers",
+   "parts": [
+    "split"
+   ],
+   "summary": "Ambiguity comes in two kinds: procedural (how is it done?) and contextual (what is meant?). It is settled at one of three layers: by the system's own [primitives](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-10.html), with nothing from outside; by a book, when the primitives are not there, as with sorting; or by the user, when it is their decision. [Dijkstra](https://www.cs.utexas.edu/~EWD/transcriptions/EWD06xx/EWD667.html) saw ambiguity as the whole problem with programming in a natural language; this gate takes that as the problem to work on.",
+   "talk": [
+    {
+     "short": "You tell a taxi driver \"Take me to the station\", and the one thing the driver asks back is \"Trains or buses?\", because a request can be open in two ways: how the thing is done, and what is meant.",
+     "te": "Say you ask a friend to sort the photos from a trip. They know how to drag files around, so that part needs nothing from you. Then they stop: by date, or by who is in them? The request felt complete when you said it. Which part of it was still yours?",
+     "full": "Unclear how is procedural ambiguity; unclear what is meant is contextual ambiguity, the gap <a href=\"https://en.wikipedia.org/wiki/Cooperative_principle\">Paul Grice</a> (1975) described between what is said and what is meant, and that the linguists split into <a href=\"https://en.wikipedia.org/wiki/Syntactic_ambiguity\">structural and lexical</a> ambiguity."
+    },
+    {
+     "short": "Whatever is open gets settled at one of three layers: by the system's own primitives, by a book when the primitives are not there, or by the user when it is a decision.",
+     "te": "Picture a new cook in a restaurant told to make the house curry. Chopping and frying are in their hands already. The house recipe is pinned to the wall. How hot this table wants it, only the table can say. Which of those three would you want the cook to ask you about?",
+     "full": "Every powerful language has primitives, means of combination and means of abstraction (<a href=\"https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-10.html\">Abelson and Sussman</a>, section 1.1), and a machine can still ask outside itself for an answer, as in Turing's <a href=\"https://en.wikipedia.org/wiki/Oracle_machine\">oracle machine</a> (<a href=\"https://en.wikipedia.org/wiki/Systems_of_Logic_Based_on_Ordinals\">1938</a>)."
+    },
+    {
+     "short": "Plain English hides its gaps, which is exactly why turning it into code is hard, and also why the gaps are worth mapping rather than avoiding.",
+     "te": "Imagine filling in a form with boxes for date, time and place, then writing the same plan as a chatty message. The form refuses to be vague; the message can promise everything and pin down nothing. Yet people still write messages. What would it take for a message to be as hard to misread as a form?",
+     "full": "<a href=\"https://www.cs.utexas.edu/~EWD/transcriptions/EWD06xx/EWD667.html\">Dijkstra</a> warned in EWD 667 that natural language makes it easy to write statements \"the nonsense of which is not obvious\". <a href=\"https://en.wikipedia.org/wiki/Montague_grammar\">Montague</a> (1970) and <a href=\"https://en.wikipedia.org/wiki/Grammatical_Framework_(programming_language)\">Grammatical Framework</a> (1998) answered from the other side by giving English types."
+    },
+    {
+     "short": "Types rule out readings that cannot fit, but when two readings both fit, like a file's size in bytes or the length of its name, something more is needed to pick the one that was meant.",
+     "te": "You ask for the files sorted by size, and get them sorted by how long their names are. Nothing was broken: every step made sense, and the list is perfectly in order. It is just not the order you wanted. What rule could have caught a mistake that broke no rule?",
+     "full": "In \"sort these files by size\", sorting is procedural, \"size\" is contextual, and smallest-or-largest-first is a decision. Meaning lives in use as much as in words, as <a href=\"https://en.wikipedia.org/wiki/Philosophical_Investigations\">Wittgenstein</a> (1953, §43) said, so which well-typed reading is intended stays the open thread of this version."
+    }
+   ]
+  }
+ ]
 }

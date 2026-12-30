@@ -34,5 +34,5 @@
   }
  ],
  "ideas": "Both processes share the general shape of feedback control that cybernetics describes. Digestion's closest match is the data pipeline that turns raw input into usable units, while training is adaptation driven by an error signal sent backward. The gut's own nervous system is a real point of contact, but with no backward error pass the comparison holds as an analogy of stages and feedback, not of mechanism.",
- "turn": "Cannon, Wiener, Rumelhart's team and Gershon ask me: which part of digestion plays the role of the loss?"
+ "turn": "Cannon, Wiener, Rumelhart's team and Gershon ask you: which part of digestion plays the role of the loss?"
 }

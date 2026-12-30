@@ -1,37 +1,17 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Glyph from '../../components/Glyph.astro';
-import HeroDoor from '../../components/HeroDoor.astro';
-import GateCover from '../../components/GateCover.astro';
-import { Content } from '../../data/interpretability/discussion.md';
+import { url } from '../../lib/url';
+const target = url('explainability/#interpreting');
 ---
-<Base title="The Interpretability Gate · TheQMLGuy" description="Divyansh Tripathi's gate on interpreting AI models: why a model is read without the data it was born on, and what the data can explain." reading>
-  <GateCover src="images/anatomy-lesson-tulp.jpg" focus="50% 62%" />
-  <section class="hero">
-    <p class="label"><Glyph name="query" size={16} /> The Interpretability Gate</p>
-    <h1 class="display-l">Where did the model <em class="interp-accent">come from</em>?</h1>
-    <p class="lede">My gate on interpreting AI models. People open a model up and ask what its parts mean, long after the data it was trained on has been put away. Here I ask what that data can explain. A running discussion for now, not a model with versions.</p>
-    <HeroDoor verb="interpret" tone="gilt" note="Read the birth, then the body." />
-    <p class="ui-s gate-credit">Interpretability: Rembrandt, <i>The Anatomy Lesson of Dr Nicolaes Tulp</i> (1632), a lesson in reading a body by opening it. Public domain, Mauritshuis, The Hague, via <a href="https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Anatomy_Lesson_of_Dr_Nicolaes_Tulp.jpg">Wikimedia Commons</a>; more at <a href="https://en.wikipedia.org/wiki/The_Anatomy_Lesson_of_Dr._Nicolaes_Tulp">Wikipedia</a>.</p>
-  </section>
-
-  <section class="section">
-    <article class="essay ve interp"><Content /></article>
-  </section>
-</Base>
-
-<style>
-  /* The painting edge to edge behind the title, sinking into the ground at its foot, as the engraving does on the home page. */
-  .interp-stage { position: relative; height: 0; }
-  .interp-art { position: absolute; z-index: -1; top: calc(-1 * var(--space-6)); left: 50%; width: 100vw; height: clamp(460px, 70vh, 760px); transform: translateX(-50%); overflow: hidden; pointer-events: none; background: var(--ground-sunk); }
-  .interp-art img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 62%; filter: sepia(0.35) saturate(0.75) brightness(0.85) contrast(1.05); opacity: 0.55; }
-  .interp-art::after { content: ''; position: absolute; inset: 0; background:
-    linear-gradient(180deg, var(--ground) 0%, transparent 14%, transparent 40%, color-mix(in srgb, var(--ground) 75%, transparent) 70%, var(--ground) 96%),
-    linear-gradient(90deg, color-mix(in srgb, var(--ground) 80%, transparent) 0%, transparent 55%); }
-  .interp-hero { position: relative; }
-  .interp-accent { color: var(--gilt-ink); font-style: italic; }
-  .interp :global(table) { width: 100%; border-collapse: collapse; margin: var(--space-5) 0; font-size: 16px; }
-  .interp :global(th), .interp :global(td) { padding: 8px 12px; border-bottom: var(--stroke-hair) solid var(--line); text-align: left; }
-  .interp :global(th) { color: var(--ink-muted); font-weight: 720; }
-  .interp :global(td:first-child) { color: var(--ink); font-weight: 700; }
-</style>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>The Explainability Gate · TheQMLGuy</title>
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <p>The Interpretability Gate is now part of the <a href={target}>Explainability Gate</a>.</p>
+  </body>
+</html>

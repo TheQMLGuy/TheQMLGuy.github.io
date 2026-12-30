@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "What is Kullback-Leibler (KL) divergence? It measures how much information is lost when I use a model distribution to approximate the true one. In compression terms, it is the extra bits I pay for assuming the wrong statistics. It is not a true distance, because using P to approximate Q differs from using Q to approximate P. For example, if it rains 10% of the time in my city but a weather app predicts 30%, the divergence captures the cost of that mismatch."
+   "text": "Picture a weather app you check every morning before deciding on an umbrella. What is Kullback-Leibler (KL) divergence? It measures how much information is lost when a model distribution is used to approximate the true one. In compression terms, it is the extra bits paid for assuming the wrong statistics. It is not a true distance, because using P to approximate Q differs from using Q to approximate P. For example, if it rains 10% of the time in a city but the weather app predicts 30%, the divergence captures the cost of that mismatch. So what does a wrong forecast really cost, and who pays for it?"
   }
  ]
 }

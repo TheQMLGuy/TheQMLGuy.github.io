@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I want to analyse a special matrix where each row is a value of x and each column is a function evaluated there, so F_ij = f_j(x_i). What do its eigenvalues and eigenvectors reveal about how functions and sample points relate? Multiplying F by its transpose compares sample points, while the reverse order compares functions, and both share the same non-zero eigenvalues. With monomials as functions this becomes a Vandermonde matrix, and the point-by-point product is a kernel matrix, the kind used in kernel PCA."
+   "text": "Say you evaluate a few functions at a few points and write the results in a grid. Each row is a value of x and each column is a function evaluated there, so F_ij = f_j(x_i). Take the functions 1, x and x² at the points 0, 1 and 2, and the rows are (1, 0, 0), (1, 1, 1) and (1, 2, 4). What do the eigenvalues and eigenvectors of such a matrix reveal about how functions and sample points relate? Multiplying F by its transpose compares sample points, while the reverse order compares functions, and both share the same non-zero eigenvalues. With monomials as the functions, as in the example, F is a Vandermonde matrix, and the point-by-point product is a kernel matrix, the kind used in kernel PCA. If the points and the functions share one set of eigenvalues, which side is telling the story?"
   }
  ]
 }

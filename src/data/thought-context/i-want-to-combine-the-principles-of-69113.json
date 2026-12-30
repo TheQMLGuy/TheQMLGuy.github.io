@@ -6,7 +6,7 @@
    "year": 1962,
    "url": null,
    "inner": "Tempus: 1000 parts in one piece; interrupted → start over\nHora: subassemblies of 10; interrupted → lose at most 10 steps\n⇒ nearly decomposable hierarchies survive",
-   "says": "My parable of two watchmakers answers part of the note. Complex systems that last, natural or designed, are built from nearly independent modules nested in a hierarchy, because such systems are stable and can grow. That principle belongs to buildings and AI systems alike, so modularity really does carry over."
+   "says": "My parable of two watchmakers answers part of the idea. Complex systems that last, natural or designed, are built from nearly independent modules nested in a hierarchy, because such systems are stable and can grow. That principle belongs to buildings and AI systems alike, so modularity really does carry over."
   },
   {
    "work": "A Pattern Language",
@@ -22,7 +22,7 @@
    "year": 1994,
    "url": "https://en.wikipedia.org/wiki/How_Buildings_Learn",
    "inner": "site > structure > skin > services > space plan > stuff\n(slowest → fastest to change)",
-   "says": "The note worries that buildings stay fixed while weights keep shifting. I say buildings learn too: after construction they change in layers at different speeds, from site and structure, which barely move, to space plan and stuff, which change all the time. Adaptive reuse keeps the slow layers and reworks the fast ones, much like fine-tuning."
+   "says": "The idea worries that buildings stay fixed while weights keep shifting. I say buildings learn too: after construction they change in layers at different speeds, from site and structure, which barely move, to space plan and stuff, which change all the time. Adaptive reuse keeps the slow layers and reworks the fast ones, much like fine-tuning."
   },
   {
    "work": "How transferable are features in deep neural networks?",
@@ -34,5 +34,5 @@
   }
  ],
  "ideas": "Architecture has already lent ideas to computing, most famously design patterns, and theories of complex systems treat modular, layered structure as what makes any designed system stable and adaptable. Brand's layers show buildings are less fixed than they seem, and transfer-learning research shows networks also have slow, general layers and fast, specific ones. The analogy fits best at the level of modules and rates of change, and weakest where buildings carry physical loads that networks do not.",
- "turn": "Simon, Alexander, Brand and Yosinski's team turn to me. Which of a building's layers would I map onto which parts of an AI system, and where does gravity have no twin?"
+ "turn": "Simon, Alexander, Brand and Yosinski's team turn to you: which of a building's layers would you map onto which parts of an AI system, and where does gravity have no twin?"
 }

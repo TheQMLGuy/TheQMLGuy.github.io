@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I can represent the quadratic x² + bx + c with the matrix [x 1; −c x+b], and its eigenvalues give the factors of the polynomial. Their product is the determinant, which is exactly x² + bx + c, and their sum is the trace, 2x + b. Factorising then becomes a question about a two-dimensional linear transformation, closely related to the companion matrix. What does this transformation mean geometrically: a shear, rotation or scaling? And do larger n×n matrices reveal similar structure for higher-degree polynomials?"
+   "text": "Picture a quadratic not as a formula to factor but as something that moves the plane. Write x² + bx + c as the matrix [x 1; −c x+b], and its eigenvalues give the factors of the polynomial. Their product is the determinant, which is exactly x² + bx + c, and their sum is the trace, 2x + b. Factorising becomes a question about a two-dimensional linear transformation, closely related to the companion matrix. So what does this transformation do to the plane: a shear, a rotation or a scaling? And do larger n×n matrices reveal similar structure for higher-degree polynomials?"
   }
  ]
 }

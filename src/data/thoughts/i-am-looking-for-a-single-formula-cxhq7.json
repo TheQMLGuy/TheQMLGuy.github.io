@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I am looking for a single formula that takes three numbers and says whether they can form a triangle, and if so whether it is equilateral, isosceles, right-angled or scalene. My closest attempt is the mean deviation formula, but dividing by the mean instead of by 3. One lead is the product (a+b−c)(a+c−b)(b+c−a), which is positive exactly when the triangle inequality holds. The types could then come from expressions that vanish in special cases, such as (a−b)² for equal sides and a²+b²−c² for a right angle."
+   "text": "Hand someone three numbers. Can they form a triangle, and if so, is it equilateral, isosceles, right-angled or scalene? Could a single formula say all of that? A close attempt is the mean deviation formula, but divided by the mean instead of by 3. One lead is the product (a+b−c)(a+c−b)(b+c−a), which is positive exactly when the triangle inequality holds. Try 3, 4, 5: the brackets give 2, 4 and 6, so the product is 48 and the triangle exists. The types could then come from expressions that vanish in special cases, such as (a−b)² for equal sides and a²+b²−c² for a right angle, where 9 + 16 − 25 = 0. One number, or a few read together?"
   }
  ]
 }

@@ -8,13 +8,14 @@ import type { ModelVersion, ModelNode } from '../lib/model';
 interface Props { model: ModelVersion; caption?: boolean; judgments?: boolean; bare?: boolean }
 const { model, caption = true, judgments = false, bare = false } = Astro.props;
 
-const { box, edges, VW: baseVW, VH } = layout(model);
+const { box, edges, VW: baseVW, VH: baseVH } = layout(model);
 const VW = model.legend ? Math.max(baseVW, model.legend.x + model.legend.w + 28) : baseVW;
+const VH = model.legend ? Math.max(baseVH, model.legend.y + 56 + Math.ceil(model.legend.items.length / (model.legend.cols ?? 1)) * 24 + 28) : baseVH;
 // Each part links to the version where it was born: the oldest version that has it.
 const topOf = (id: string) => model.nodes.find((n) => n.id === id)?.y ?? 0;
 const maxTop = Math.max(...model.nodes.map((n) => n.y));
 const born = (id: string) => [...versions].reverse().find((v) => v.nodes.some((n) => n.id === id)) ?? model;
-const label = `My model of reality, version ${model.version}: ` +
+const label = `The model of reality, version ${model.version}: ` +
   model.nodes.map((n) => `${n.label}${n.example ? ` (${lines(n.example).join(' ')})` : ''}`).join(', ');
 ---
 <figure class="model-fig">
@@ -44,6 +45,7 @@ const label = `My model of reality, version ${model.version}: ` +
           <svg x={b.x + 12} y={(n.group ? b.y + b.h - 128 : b.y) + 12} width="22" height="22" viewBox="0 0 256 256" class="m-glyph" set:html={glyph(n.kind)} />
           <text x={b.x + 42} y={(n.group ? b.y + b.h - 128 : b.y) + 29} class="m-node-label">{n.label}</text>
           {lines(n.example).map((l, i) => <text x={b.x + 12} y={(n.group ? b.y + b.h - 128 : b.y) + 56 + i * 17} class:list={['m-node-example', n.lineTones?.[i] ? `tone-text-${n.lineTones[i]}` : '']}>{l}</text>)}
+          {n.art && <svg x={b.x} y={b.y + b.h - n.art.h - 8} width={b.w} height={n.art.h} viewBox={`0 0 ${b.w} ${n.art.h}`} class="m-art" set:html={n.art.svg} />}
         </g></a>
       );
     })}
@@ -85,7 +87,7 @@ const label = `My model of reality, version ${model.version}: ` +
       )}
     </div>
   )}
-  {!bare && caption && <figcaption class="ui-s">My current model of reality, version {model.version}. It grows as I study more. <a href={url(`model/#${versionSlug(model)}`)}>Read the essay on it</a>, or <a href={url('model/')}>trace every version</a>.</figcaption>}
+  {!bare && caption && <figcaption class="ui-s">The current model of reality, version {model.version}. It grows each time a new case tests it. <a href={url(`model/#${versionSlug(model)}`)}>Read the essay on it</a>, or <a href={url('model/')}>trace every version</a>.</figcaption>}
 </figure>
 
 <style>

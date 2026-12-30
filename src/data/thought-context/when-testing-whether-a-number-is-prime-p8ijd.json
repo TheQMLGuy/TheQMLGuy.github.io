@@ -6,7 +6,7 @@
    "year": null,
    "url": "https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes",
    "inner": "for p = 2, 3, 5, 7, … while p² ≤ N:\n    cross out p², p² + p, p² + 2p, … up to N\nN = 100: stop after p = 7, since 11² = 121 > 100",
-   "says": "To list the primes up to N, I cross out multiples of each prime, starting from its square, and I stop once that square passes N. Why start at p²? Every smaller multiple of p has a smaller factor and was already crossed out. The same square-root stop the note asks about is built into me. Sifting flour works the same way: the big lumps are caught in the first passes, and after a point further passes find nothing new."
+   "says": "To list the primes up to N, I cross out multiples of each prime, starting from its square, and I stop once that square passes N. Why start at p²? Every smaller multiple of p has a smaller factor and was already crossed out. The same square-root stop the idea asks about is built into me. Sifting flour works the same way: the big lumps are caught in the first passes, and after a point further passes find nothing new."
   },
   {
    "work": "Liber Abaci (trial division)",
@@ -26,5 +26,5 @@
   }
  ],
  "ideas": "Divisors come in pairs that multiply to n, such as 3 and 12 for 36, and in each pair one member is at most √n while the other is at least √n; the square root is where the pair meets. So if no divisor turns up up to √n, none exists above it either. Because every divisor contains a prime factor at least as small, checking only the primes up to √n is enough.",
- "turn": "Eratosthenes, Fibonacci and Gauss turn to me. Now that every divisor has a partner on the other side of the square root, what else could be halved by the same pairing?"
+ "turn": "Eratosthenes, Fibonacci and Gauss turn to you. Now that every divisor has a partner on the other side of the square root, what else could be halved by the same pairing?"
 }

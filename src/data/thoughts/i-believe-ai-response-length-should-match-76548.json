@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I believe AI response length should match the complexity of the topic, as a very strict rule. A yes-or-no factual question deserves a short answer, because a paragraph is waste. A request to architect a system deserves detail, because a few bullet points would be an insult. Models that aim for a comfortable middle length miss both. One objection I should weigh is that strict proportionality can fail: a single sharp sentence contradicting a complex theory can be worth more than ten pages of analysis."
+   "text": "Ask whether it will rain today and get three paragraphs back, and you feel the waste. Ask for a whole system design and get three bullet points, and it feels like an insult. So here is a very strict rule: an AI's answer length should match the complexity of the topic. A yes-or-no factual question gets a short answer, because a paragraph is waste. A request to architect a system gets detail. Models that aim for a comfortable middle length miss both. But strict proportionality can fail: one sharp sentence contradicting a complex theory can be worth more than ten pages of analysis. Is complexity really what length should follow?"
   }
  ]
 }

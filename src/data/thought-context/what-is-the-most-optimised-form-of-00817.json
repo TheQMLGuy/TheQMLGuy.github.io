@@ -22,7 +22,7 @@
    "year": 2016,
    "url": "https://arxiv.org/abs/1605.06676",
    "inner": "agents share one reward\nmessage m learned end to end;  gradients pass through the channel during training",
-   "says": "We watched Lewis's conventions form in neural agents. Given a shared task, our agents invented their own message codes, often far more compact than human language. The catch for the note: those codes worked for the agents and were hard for people to read. Picture siblings with a private shorthand that works perfectly between them and baffles everyone else at the dinner table."
+   "says": "We watched Lewis's conventions form in neural agents. Given a shared task, our agents invented their own message codes, often far more compact than human language. The catch for the idea: those codes worked for the agents and were hard for people to read. Picture siblings with a private shorthand that works perfectly between them and baffles everyone else at the dinner table."
   },
   {
    "work": "Let Models Speak Ciphers: multiagent debate through embeddings",
@@ -34,5 +34,5 @@
   }
  ],
  "ideas": "There is no single optimal form: Shannon's theory says the best code depends on the task and on what both sides already know, so the ideal is to send only the surprising part relative to shared knowledge. Research shows AIs can invent compact codes or exchange internal vectors instead of words, both more efficient than English. The trade-off is that the more efficient the code, the harder it is for humans to inspect, which matters for safety and debugging.",
- "turn": "Shannon, Lewis, Foerster and Pham put it to me: how much efficiency would I trade to keep a human able to read along?"
+ "turn": "Shannon, Lewis, Foerster and Pham put it to you: how much efficiency would you trade to keep a human able to read along?"
 }

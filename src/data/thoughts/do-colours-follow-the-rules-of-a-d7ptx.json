@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Do colours follow the rules of a vector space? It depends on what I mean by colour. Physical light spectra are functions of wavelength that can be added and scaled, forming an infinite-dimensional space. Our L, M and S cones project each spectrum down to three numbers, and additive mixing in linear RGB or CIE XYZ behaves like vector addition. The colour spaces we usually work with, such as sRGB or Lab, are not purely linear. Gamma curves, gamut limits and the absence of negative light break the rules."
+   "text": "Shine a red light and a green light on the same wall and you see yellow. That looks like addition, so do colours follow the rules of a vector space? It depends on what colour means. Physical light spectra are functions of wavelength that can be added and scaled, forming an infinite-dimensional space. The eye's L, M and S cones project each spectrum down to three numbers, and additive mixing in linear RGB or CIE XYZ behaves like vector addition. The colour spaces in everyday use, such as sRGB or Lab, are not purely linear: gamma curves, gamut limits and the absence of negative light break the rules. So which colour do you mean: the light, the three numbers, or what you see?"
   }
  ]
 }

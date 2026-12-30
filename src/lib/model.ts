@@ -1,7 +1,7 @@
 // The model of reality: one data file, drawn on the home page (newest version) and traced on /model/ (every version).
 import data from '../data/model.json';
 
-export interface ModelNode { id: string; kind: string; label: string; example: string | string[]; x: number; y: number; w?: number; h?: number; faint?: boolean; group?: boolean; tone?: string; lineTones?: string[] }
+export interface ModelNode { id: string; kind: string; label: string; example: string | string[]; x: number; y: number; w?: number; h?: number; faint?: boolean; group?: boolean; tone?: string; lineTones?: string[]; art?: { h: number; svg: string } }
 export interface ModelEdge { from: string; to: string; label?: string; kind?: string; faint?: boolean; group?: boolean }
 export interface ModelNote { x: number; y: number; lines: string[] }
 export interface ModelVersion {

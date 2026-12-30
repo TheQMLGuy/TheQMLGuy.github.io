@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Interpolation, recursive relations and generating functions can help me understand arithmetic progressions, Taylor and Maclaurin series, and continued fractions, since technically we are dealing with approximations. An arithmetic progression has a rational generating function, a/(1−x) + dx/(1−x)², and its terms follow a simple recurrence. A Taylor series is a generating function for a function's derivatives. Padé approximants, rational functions matching the first terms of a series, connect to continued fractions, whose truncations give successive approximations. I want to trace that link with Catalan numbers or sin x."
+   "text": "Picture working out √2 with only a pencil: each step gives a better fraction, and the answer arrives as a chain of approximations rather than one number. Interpolation, recursive relations and generating functions live in that world, so they can help explain arithmetic progressions, Taylor and Maclaurin series, and continued fractions, since technically all of them deal with approximations. Take the arithmetic progression 3, 5, 7, 9: each term is the last plus 2, a simple recurrence, and the whole sequence packs into the rational generating function a/(1−x) + dx/(1−x)², here with a = 3 and d = 2. A Taylor series is a generating function for a function's derivatives. Padé approximants, rational functions matching the first terms of a series, connect to continued fractions, whose truncations give successive approximations. Catalan numbers or sin x are good places to trace that link. How far can one chain of approximations reach?"
   }
  ]
 }

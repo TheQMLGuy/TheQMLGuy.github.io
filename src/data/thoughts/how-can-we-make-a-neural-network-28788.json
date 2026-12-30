@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "How can we make a neural network unlearn a specific topic, such as a copyrighted book or sensitive personal data, without collapsing the whole model? Networks are made of matrices, so perhaps knowledge could be undone by multiplying with something like an inverse. But what would the inverse of a piece of information even be? Knowledge isn't filed in one folder; it is smeared across millions of weights. Merely training the model to suppress an answer leaves it latent, where a clever jailbreak can still reveal it."
+   "text": "Say a model has read a copyrighted book, or someone's sensitive personal data, and now has to forget it. How can a neural network unlearn a specific topic without collapsing the whole model? Networks are made of matrices, so perhaps knowledge could be undone by multiplying with something like an inverse. But what would the inverse of a piece of information even be? Knowledge isn't filed in one folder; it is smeared across millions of weights. Merely training the model to suppress an answer leaves it latent, where a clever jailbreak can still reveal it. What would count as proof that it is really gone?"
   }
  ]
 }

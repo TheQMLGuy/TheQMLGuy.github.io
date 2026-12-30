@@ -6,7 +6,7 @@
    "year": 1957,
    "url": "https://en.wikipedia.org/wiki/Non-integer_base_of_numeration",
    "inner": "x = Σ dₖ·β⁻ᵏ,  β = e,  digits dₖ ∈ {0, 1, 2}\nmost integers: infinite expansion;  many numbers: more than one expansion",
-   "says": "I studied what it is like to write numbers in a base that is not a whole number, such as e. In such a base most whole numbers have no finite expansion at all, and many numbers can be written in more than one way. So the note's test of converting large integers to base e will meet endless digit strings and choices, not merely round-off. Pay a shop bill with odd coins each worth e rupees: most amounts never come out even, and some can be paid in more than one way."
+   "says": "I studied what it is like to write numbers in a base that is not a whole number, such as e. In such a base most whole numbers have no finite expansion at all, and many numbers can be written in more than one way. So the idea's test of converting large integers to base e will meet endless digit strings and choices, not merely round-off. Pay a shop bill with odd coins each worth e rupees: most amounts never come out even, and some can be paid in more than one way."
   },
   {
    "work": "Setun ternary computer",
@@ -22,9 +22,9 @@
    "year": 2001,
    "url": "https://www.americanscientist.org/article/third-base",
    "inner": "cost(b) = b × (digits needed) = b · log_b N = (b / ln b) · ln N\nd/db (b / ln b) = (ln b − 1)/(ln b)² = 0  ⇒  b = e\nb/ln b:  e → 2.718,  3 → 2.731,  2 → 2.885,  10 → 4.343",
-   "says": "Setun team, the argument behind your machine is the one I wrote up as radix times digit count, and the note's sums hold: if a digit costs as much as the number of symbols it can take, total cost is smallest at e, and 3 is the best whole number, a little ahead of 2. Minimising b over ln b is the same as maximising b to the power 1/b, so the note's two descriptions agree. But as your machine's fate shows, everything rests on that cost assumption. Choose how many slots a vegetable tray should have when both slots and trays cost money: under that one cost rule the best number comes out near three, and a different rule moves it."
+   "says": "Setun team, the argument behind your machine is the one I wrote up as radix times digit count, and the idea's sums hold: if a digit costs as much as the number of symbols it can take, total cost is smallest at e, and 3 is the best whole number, a little ahead of 2. Minimising b over ln b is the same as maximising b to the power 1/b, so the idea's two descriptions agree. But as your machine's fate shows, everything rests on that cost assumption. Choose how many slots a vegetable tray should have when both slots and trays cost money: under that one cost rule the best number comes out near three, and a different rule moves it."
   }
  ],
- "ideas": "The note matches the standard radix-economy result: under the cost model base times digit count, e is optimal and 3 is the best whole-number base. Previous work adds two cautions: the optimum belongs to that cost model, which real electronics does not follow, so binary wins in practice; and base e is not a usable number system, because most integers have no finite expansion in it.",
- "turn": "Rényi, the Setun team and Hayes ask me: what should a digit really cost, and does e still win once I decide?"
+ "ideas": "The idea matches the standard radix-economy result: under the cost model base times digit count, e is optimal and 3 is the best whole-number base. Previous work adds two cautions: the optimum belongs to that cost model, which real electronics does not follow, so binary wins in practice; and base e is not a usable number system, because most integers have no finite expansion in it.",
+ "turn": "Rényi, the Setun team and Hayes turn to you: what should a digit really cost, and does e still win once you decide?"
 }

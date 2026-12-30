@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "All my sparks could have two states, active and archived. The interesting part is that an archived idea would come back to active after a week and show up again in today's sparks. I would cap these returns at ten per day, so a large batch does not flood me at once. For example, if I archived 11 sparks, ten would reappear when the week is up and the 11th would show up the next day. Archiving then means setting an idea aside for a while, not losing it."
+   "text": "Picture a pile of half-formed ideas, call them sparks. Each spark could have two states, active and archived. The interesting part is that an archived idea would come back to active after a week and show up again in today's sparks. These returns are capped at ten per day, so a large batch does not flood the day at once. Archive 11 sparks, and ten reappear when the week is up while the 11th shows up the next day. Archiving then means setting an idea aside for a while, not losing it. Should a spark that keeps getting archived wait a week every time, or longer each time?"
   }
  ]
 }

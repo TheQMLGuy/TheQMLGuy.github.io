@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "What would clockwise look like in 3D if all possible directions were covered? On a wall clock it seems fixed, but seen from behind the wall, the same hands turn counter-clockwise. On a sphere, rotation that looks clockwise from above the North Pole looks counter-clockwise from below the South Pole. So I first need an axis and a viewing direction. The closest viewpoint-free idea may be handedness: a right-handed screw moves forward as it turns, tracing a helix, and stays right-handed however I rotate it."
+   "text": "Picture a wall clock. Clockwise seems fixed, but seen from behind the wall, the same hands turn counter-clockwise. On a sphere, rotation that looks clockwise from above the North Pole looks counter-clockwise from below the South Pole. So before saying clockwise, you first need an axis and a viewing direction. What would clockwise look like in 3D if all possible directions were covered? The closest viewpoint-free idea may be handedness: a right-handed screw moves forward as it turns, tracing a helix, and stays right-handed however you rotate it. Is handedness what clockwise becomes once nobody stands anywhere in particular?"
   }
  ]
 }

@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "When testing whether a number is prime, why is it enough to check for divisors only up to its square root? I want to understand the reason we can stop there and not try every prime below the number."
+   "text": "Say you want to know whether 97 is prime. Its square root is just under 10, and it is enough to try 2, 3, 5 and 7, the primes up to that root. When testing whether a number is prime, why is it enough to check for divisors only up to its square root? Why can the search stop there, instead of trying every prime below the number?"
   }
  ]
 }

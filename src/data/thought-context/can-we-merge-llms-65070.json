@@ -6,7 +6,7 @@
    "year": 1991,
    "url": "https://en.wikipedia.org/wiki/Mixture_of_experts",
    "inner": "y(x) = Σᵢ gᵢ(x) · Eᵢ(x),   g(x) = softmax(W·x)\ntrain gate and experts together",
-   "says": "I invented the mixture of experts: several small networks plus a gate that learns, for each input, how much to trust each one. The key detail for this note is that the experts and the gate are trained together, so specialisation grows during training. I do not glue finished models together. Take a hospital where the doctors and the front desk learn together, so the desk learns whom to send each patient to as the doctors grow into their specialties."
+   "says": "I invented the mixture of experts: several small networks plus a gate that learns, for each input, how much to trust each one. The key detail for this idea is that the experts and the gate are trained together, so specialisation grows during training. I do not glue finished models together. Take a hospital where the doctors and the front desk learn together, so the desk learns whom to send each patient to as the doctors grow into their specialties."
   },
   {
    "work": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer",
@@ -30,9 +30,9 @@
    "year": 2022,
    "url": "https://arxiv.org/abs/2212.04089",
    "inner": "τ_task = θ_finetuned − θ_base\nθ_merged = θ_base + λ · (τ_A + τ_B + τ_C)",
-   "says": "I sharpen the soup into something closer to the note's dream. Each fine-tune leaves a task vector, the change it made to the base weights, and adding several task vectors to the base combines skills. Three specialists from one base can be merged this way, though their skills sometimes interfere and need tuning. Write down only the changes each cousin made to grandmother's recipe: you can add several cousins' changes to the base, though sometimes two changes clash."
+   "says": "I sharpen the soup into something closer to the idea's dream. Each fine-tune leaves a task vector, the change it made to the base weights, and adding several task vectors to the base combines skills. Three specialists from one base can be merged this way, though their skills sometimes interfere and need tuning. Write down only the changes each cousin made to grandmother's recipe: you can add several cousins' changes to the base, though sometimes two changes clash."
   }
  ],
  "ideas": "LLMs can be merged, mostly when they are fine-tuned copies of the same base model: averaging weights or adding task vectors combines skills, with some interference. Mixture of experts is a different thing: experts are sub-networks inside one model, trained together, with a router picking a few per token at each layer. So three specialists merged into one is closer to task arithmetic, or to routing between whole models, than to how MoE models actually work.",
- "turn": "Jacobs, Shazeer, Wortsman and Ilharco ask me: do I want my three specialists merged into one set of weights, or kept whole with a router choosing between them?"
+ "turn": "Jacobs, Shazeer, Wortsman and Ilharco ask you: do you want the three specialists merged into one set of weights, or kept whole with a router choosing between them?"
 }

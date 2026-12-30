@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Instead of deciding in advance what to sell, suggest in-app purchases based on each user's behaviour. These customised offers would give the user exactly what they want, at a price that is both reasonable for them and profitable. The catch is that personalisation needs a limit. What one player can buy should be capped in a way that does not underwhelm other players, so that everyone still has a fair chance. The goal is tailored purchases that satisfy the buyer without tilting the game against the rest."
+   "text": "Picture a game shop that shows every player the same shelf, most of it useless to most of them. Instead of deciding in advance what to sell, the game could suggest in-app purchases based on each user's behaviour. These customised offers would give the user exactly what they want, at a price that is both reasonable for them and profitable. The catch is that personalisation needs a limit. What one player can buy should be capped in a way that does not underwhelm other players, so that everyone still has a fair chance. The goal is tailored purchases that satisfy the buyer without tilting the game against the rest. Where would you set the cap?"
   }
  ]
 }

@@ -34,5 +34,5 @@
   }
  ],
  "ideas": "Thermodynamics explains the asymmetry: heat is where energy ends up by itself, while cold requires moving heat against its natural flow, paying with work and releasing extra heat. The cost per watt removed grows steeply as the target temperature drops, and absolute zero is unreachable, so the extreme cold that qubits need is especially expensive. Because every computation sheds heat, cooling is a built-in running cost from data centres to quantum chips.",
- "turn": "Carnot, Clausius, Nernst and Landauer look to me: what do I make of a universe where heat comes free and cold must always be paid for?"
+ "turn": "Carnot, Clausius, Nernst and Landauer turn to you: what do you make of a universe where heat comes free and cold must always be paid for?"
 }

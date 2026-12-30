@@ -22,7 +22,7 @@
    "year": 1900,
    "url": "https://en.wikipedia.org/wiki/Covariance_and_contravariance_of_vectors",
    "inner": "v' = M·v            (contravariant)\nw' = (M⁻¹)ᵀ·w        (covariant)\nw'ᵀv' = wᵀM⁻¹M·v = wᵀv   (unchanged)",
-   "says": "Gibbs pairs two sets of vectors; we pair two kinds of quantities. When coordinates change by a matrix, some quantities change with it and others change by its inverse transpose, and pairing one of each gives a number every coordinate system agrees on. The note's relation is the handshake between these two kinds. Take a price per kilo and a weight: switch from kilos to grams and one number grows while the other shrinks, so the bill stays the same."
+   "says": "Gibbs pairs two sets of vectors; we pair two kinds of quantities. When coordinates change by a matrix, some quantities change with it and others change by its inverse transpose, and pairing one of each gives a number every coordinate system agrees on. The idea's relation is the handshake between these two kinds. Take a price per kilo and a weight: switch from kilos to grams and one number grows while the other shrinks, so the bill stays the same."
   },
   {
    "work": "Properties of Surface-Normal Transformations (Graphics Gems)",
@@ -34,5 +34,5 @@
   }
  ],
  "ideas": "If the transpose of A is the inverse of B, each column of A has dot product 1 with the matching column of B and 0 with all the others: the two matrices hold dual, or reciprocal, bases. When the two matrices are the same, this is the definition of an orthogonal matrix, which rotates or reflects without stretching. The relation appears across fields, as reciprocal lattices in crystals, covariant and contravariant quantities in tensor calculus, and surface normals in 3D graphics.",
- "turn": "Cayley, Gibbs, Ricci and Levi-Civita, and Turkowski turn to me. What do I make of two matrices that act as each other's mirror, and where else might I see that handshake?"
+ "turn": "Cayley, Gibbs, Ricci and Levi-Civita, and Turkowski turn to you. What do you make of two matrices that act as each other's mirror, and where else might you see that handshake?"
 }

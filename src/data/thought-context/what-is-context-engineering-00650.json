@@ -6,7 +6,7 @@
    "year": 1972,
    "url": "https://doi.org/10.1145/361598.361623",
    "inner": "module = one hidden design decision + a stable interface\nchange(decision)  ⇒  change(that one module only)",
-   "says": "I argued that a system should be split so each module hides one design decision behind an interface that rarely changes; then a change touches one place. Most prompts and contexts are a single undivided block, so changing one instruction can ripple through everything. That is the kind of missing principle the note is after. It is like a well-labelled kitchen where each drawer holds one kind of tool, so replacing the knives does not disturb the spoons."
+   "says": "I argued that a system should be split so each module hides one design decision behind an interface that rarely changes; then a change touches one place. Most prompts and contexts are a single undivided block, so changing one instruction can ripple through everything. That is the kind of missing principle the idea is after. It is like a well-labelled kitchen where each drawer holds one kind of tool, so replacing the knives does not disturb the spoons."
   },
   {
    "work": "On the role of scientific thought (separation of concerns)",
@@ -30,9 +30,9 @@
    "year": 2023,
    "url": "https://arxiv.org/abs/2310.03714",
    "inner": "qa = dspy.ChainOfThought(question -> answer)\ncompiled = optimizer.compile(qa, metric, trainset)\n# prompts are written and tuned by the optimiser",
-   "says": "Lewis assembles context with a retriever, and we bring in more of software engineering. In DSPy you declare modules by their inputs and outputs, and an optimiser writes and tunes the prompts against a metric. Modularity, abstraction and testing, which the note finds missing, are what we try to put back. Think of an assembly line where each station is defined by what it takes in and what it hands on, and a supervisor tunes every station against the finished product."
+   "says": "Lewis assembles context with a retriever, and we bring in more of software engineering. In DSPy you declare modules by their inputs and outputs, and an optimiser writes and tunes the prompts against a metric. Modularity, abstraction and testing, which the idea finds missing, are what we try to put back. Think of an assembly line where each station is defined by what it takes in and what it hands on, and a supervisor tunes every station against the finished product."
   }
  ],
  "ideas": "Context engineering, a term popular since 2025, generally means designing the whole input a model sees: instructions, retrieved documents, tools, memory and history, beyond the wording of one prompt. Classic software principles such as modularity, information hiding and separation of concerns are largely absent from hand-written prompts. Retrieval systems and frameworks like DSPy are early attempts to bring those principles in, treating context as an engineered, testable pipeline.",
- "turn": "Parnas, Dijkstra, Lewis's team and Khattab's team ask me: which software principle is context engineering missing most, and what would it look like inside a context window?"
+ "turn": "Parnas, Dijkstra, Lewis's team and Khattab's team ask you: which software principle is context engineering missing most, and what would it look like inside a context window?"
 }

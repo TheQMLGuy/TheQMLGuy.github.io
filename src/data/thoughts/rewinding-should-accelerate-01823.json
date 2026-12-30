@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Rewinding should accelerate. When I hold the back button, the rewind should not move at one steady pace. The longer I keep holding it continuously, the more time it should rewind, so that reaching the start becomes much faster. The idea of acceleration should apply to going backwards too: a short hold moves back a little, while a long hold builds up speed and covers more and more of the timeline."
+   "text": "Picture holding the back button to return to the opening scene of a two-hour film. The rewind should not move at one steady pace. The longer the button is held continuously, the more time it should rewind, so that reaching the start becomes much faster. The idea of acceleration should apply to going backwards too: a short hold moves back a little, while a long hold builds up speed and covers more and more of the timeline. Rewinding should accelerate. But at full speed, how do you still land where you meant to?"
   }
  ]
 }

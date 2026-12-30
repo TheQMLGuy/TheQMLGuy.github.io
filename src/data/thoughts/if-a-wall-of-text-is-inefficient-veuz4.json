@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "If a wall of text is inefficient for AI, then I need to rethink how input is structured and how it shapes behaviour. That could include priority, the connections between points and other factors. The aim is to work on the input so I get a rich response from the AI. The tension I want to balance is between emergent answers and rules for task specificity: leaving enough room for a response to develop, while still being precise about what the particular task requires."
+   "text": "Picture handing a new helper one long paragraph that mixes the urgent job, the background and a stray remark about lunch, all in the same tone. They will do something, but probably not the thing that mattered most. If a wall of text is inefficient for AI, then how input is structured deserves rethinking, because the structure shapes behaviour. That could include priority, the connections between points and other factors, all worked on so the input earns a rich response. The tension to balance is between emergent answers and rules for task specificity: leaving enough room for a response to develop, while still being precise about what the particular task requires. Where would you draw the line between the rules and the room?"
   }
  ]
 }

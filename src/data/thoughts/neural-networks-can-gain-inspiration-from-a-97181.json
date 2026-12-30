@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Neural networks can gain inspiration from a whole lot of fields, such as physics, chemistry and biology. Which other fields could inspire them, and how should I approach making these connections?"
+   "text": "Picture a ball settling at the bottom of a bowl, or a drop of ink spreading through water, and then picture a neural network borrowing that very behaviour. Neural networks can gain inspiration from a whole lot of fields, such as physics, chemistry and biology. Which other fields could inspire them, and how should anyone approach making these connections?"
   }
  ]
 }

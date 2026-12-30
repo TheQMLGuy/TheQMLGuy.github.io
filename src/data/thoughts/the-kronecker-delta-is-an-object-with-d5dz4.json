@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "The Kronecker delta is an object with two indices: it equals 1 when they match and 0 when they don't. It states something simple about unit vectors. The dot product of i with itself is 1, while its dot product with j or k is 0, so δ captures orthogonality in a discrete basis. Inside a summation, it picks out the matching index and discards the rest. Its continuous counterpart is the Dirac delta δ(x − y), which turns an integral into an evaluation at a point."
+   "text": "Picture three arrows i, j and k at right angles, each of length 1. The Kronecker delta is an object with two indices: it equals 1 when they match and 0 when they don't. It states something simple about those unit vectors. The dot product of i with itself is 1, while its dot product with j or k is 0, so δ captures orthogonality in a discrete basis. Inside a summation, it picks out the matching index and discards the rest: summing δ₂ⱼ·aⱼ over j = 1, 2, 3 leaves only a₂. Its continuous counterpart is the Dirac delta δ(x − y), which turns an integral into an evaluation at a point. Is that one idea wearing two costumes?"
   }
  ]
 }

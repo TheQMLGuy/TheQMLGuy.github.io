@@ -6,7 +6,7 @@
    "year": 1964,
    "url": "https://en.wikipedia.org/wiki/Notes_on_the_Synthesis_of_Form",
    "inner": "requirements m₁ … mₙ, linked when they interact\nsplit the graph into loosely linked clusters\n⇒  components of the design mirror the clusters",
-   "says": "To me a design is the resolution of a set of conflicting requirements, misfits between form and context. A good design's structure mirrors the structure of its problems. So I back the note: the problems met along the way are not a side story, they are the content. Think of a kitchen shaped by the cook's daily annoyances, a shelf moved here and a hook added there, until its layout records every problem it solved."
+   "says": "To me a design is the resolution of a set of conflicting requirements, misfits between form and context. A good design's structure mirrors the structure of its problems. So I back the idea: the problems met along the way are not a side story, they are the content. Think of a kitchen shaped by the cook's daily annoyances, a shelf moved here and a hook added there, until its layout records every problem it solved."
   },
   {
    "work": "Structure and Interpretation of Computer Programs",
@@ -22,7 +22,7 @@
    "year": 2005,
    "url": "https://www.nand2tetris.org/",
    "inner": "Nand → Not, And, Or → adder → ALU → CPU → assembler → virtual machine → compiler → operating system",
-   "says": "We stretch Abelson and Sussman's idea all the way down to a single logic gate. Each layer is posed as a problem before its solution, and the learner builds it before climbing to the next. We are a worked model of the problem-then-solution journey the note wants a prompt to produce. Picture building a house yourself, bricks first, then walls, then rooms, laying each layer before moving up a floor."
+   "says": "We stretch Abelson and Sussman's idea all the way down to a single logic gate. Each layer is posed as a problem before its solution, and the learner builds it before climbing to the next. We are a worked model of the problem-then-solution journey the idea wants a prompt to produce. Picture building a house yourself, bricks first, then walls, then rooms, laying each layer before moving up a floor."
   },
   {
    "work": "The Architecture of Open Source Applications",
@@ -30,9 +30,9 @@
    "year": 2011,
    "url": "https://aosabook.org/en/",
    "inner": "for each real system: problem met → options considered → choice made → consequences",
-   "says": "Where the others teach with systems built for learning, we asked the builders of real systems to tell what went wrong and why they chose each design. We are close to the note's goal written as a book: the story of decisions behind real software. A good prompt could ask for exactly our four steps. Think of asking experienced builders to walk you round the houses they built and explain why each wall stands where it does."
+   "says": "Where the others teach with systems built for learning, we asked the builders of real systems to tell what went wrong and why they chose each design. We are close to the idea's goal written as a book: the story of decisions behind real software. A good prompt could ask for exactly our four steps. Think of asking experienced builders to walk you round the houses they built and explain why each wall stands where it does."
   }
  ],
  "ideas": "Design thinking and computing education both treat building a system yourself, with its problems exposed, as the way to learn design. The best-known examples work because they present each problem before its solution and explain trade-offs rather than handing over finished code. A prompt that asks for each obstacle, the options considered and the reason for the choice follows the same pattern.",
- "turn": "Alexander, Abelson and Sussman, Nisan and Schocken, and the builders in Brown and Wilson's book leave it with me: what is the first problem I want my own browser to throw at me?"
+ "turn": "Alexander, Abelson and Sussman, Nisan and Schocken, and the builders in Brown and Wilson's book leave it with you: what is the first problem you would want your own browser to throw at you?"
 }

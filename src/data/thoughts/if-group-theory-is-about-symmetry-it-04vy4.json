@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "If group theory is about symmetry, it might be very closely related to combinatorics and dynamic programming. When a group acts on colourings, tilings or words, equivalent configurations collapse into orbits, and Burnside's lemma counts them by averaging the fixed points of each group element. Dynamic programming reuses sub-solutions, so if states are symmetric, I could keep one representative per orbit and shrink a table of size 2^n. A thread worth pulling is combining Polya's cycle index with DP to count necklaces, bracelets or chemical isomers."
+   "text": "Picture a necklace of four beads, each red or blue. Spin it, and many of the 16 colourings turn out to be the same necklace seen from a different side, leaving only 6 truly different ones. Symmetry did the counting. If group theory is about symmetry, it might be very closely related to combinatorics and dynamic programming. When a group acts on colourings, tilings or words, equivalent configurations collapse into orbits, and Burnside's lemma counts them by averaging the fixed points of each group element. Dynamic programming (DP) reuses sub-solutions, so if states are symmetric, it could keep one representative per orbit and shrink a table of size 2^n. A thread worth pulling is combining Pólya's cycle index with DP to count necklaces, bracelets or chemical isomers. How small could the table get?"
   }
  ]
 }

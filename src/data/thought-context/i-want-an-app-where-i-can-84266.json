@@ -22,7 +22,7 @@
    "year": 2023,
    "url": "https://arxiv.org/abs/2305.07759",
    "inner": "stories = GPT.generate(words a young child knows)\nfor size in [~1M … ~33M parameters]:\n    model = train(size, stories); study(model)",
-   "says": "Hinton distils one model into another; we used that loop to understand learning itself. We had GPT models write simple stories with words a young child knows, then trained tiny models on them, some with only a few million parameters, and found they could write coherent English. It is close to a published version of the note's app, used for its very goal: insight. Teach a child to read with simple picture books before novels: small, clean material is enough to get real sentences going."
+   "says": "Hinton distils one model into another; we used that loop to understand learning itself. We had GPT models write simple stories with words a young child knows, then trained tiny models on them, some with only a few million parameters, and found they could write coherent English. It is close to a published version of the idea's app, used for its very goal: insight. Teach a child to read with simple picture books before novels: small, clean material is enough to get real sentences going."
   },
   {
    "work": "The Curse of Recursion: Training on Generated Data Makes Models Forget",
@@ -30,9 +30,9 @@
    "year": 2023,
    "url": "https://arxiv.org/abs/2305.17493",
    "inner": "D₀ = real data\nfor g in 1..n:  M_g = train(D_{g−1});  D_g = sample(M_g)\n⇒ the rare tails of D₀ vanish  (model collapse)",
-   "says": "TinyStories shows the loop working once; I show what happens when it runs again and again. Train on generated data, generate from the new model, train again, and the rare tail of the original data disappears. The note's app should let this collapse happen in front of the learner, because seeing it teaches more than any warning. Photocopy a photocopy again and again: each copy loses the faint details, until only the bold lines remain."
+   "says": "TinyStories shows the loop working once; I show what happens when it runs again and again. Train on generated data, generate from the new model, train again, and the rare tail of the original data disappears. The idea's app should let this collapse happen in front of the learner, because seeing it teaches more than any warning. Photocopy a photocopy again and again: each copy loses the faint details, until only the bold lines remain."
   }
  ],
  "ideas": "Generating data with a large model and training a small one on it is an established technique, distillation and synthetic data, and work like TinyStories uses it to understand how small models learn. Constructionist education supports the idea that watching a whole loop run builds intuition better than memorising. The same research warns that generated data narrows over repeated rounds, so an app built on this loop can also teach where it fails.",
- "turn": "Papert, Hinton's team, Eldan and Li, and Shumailov's team look to me: what would I want to watch first when my own small model learns from a big one?"
+ "turn": "Papert, Hinton's team, Eldan and Li, and Shumailov's team turn to you: what would you want to watch first when a small model learns from a big one?"
 }

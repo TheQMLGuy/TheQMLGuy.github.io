@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "On a clock, take numbers mirrored across the vertical axis, like 1 and 11 or 2 and 10. Their difference in minutes is 5 times the absolute difference between the numbers, and this seems true whichever mirror axis I choose. I can view the clock as a unit circle in the Cartesian or Argand plane, with the twelve numbers as the 12th roots of unity. Mirroring across the horizontal axis, for instance, is complex conjugation. What would an arbitrary clock look like, with its numbers placed at the nth roots of unity?"
+   "text": "Picture a wall clock and pick two numbers that mirror each other across the vertical axis, like 1 and 11 or 2 and 10. Their difference in minutes is 5 times the absolute difference between the numbers: 1 and 11 differ by 10, and their minute marks, at 5 and 55, sit 50 minutes apart. The rule seems to hold whichever mirror axis you choose. Now redraw the clock as a unit circle in the Cartesian or Argand plane, with the twelve numbers as the 12th roots of unity. Mirroring across the horizontal axis, for instance, becomes complex conjugation. That opens a question: what would an arbitrary clock look like, with its numbers placed at the nth roots of unity?"
   }
  ]
 }

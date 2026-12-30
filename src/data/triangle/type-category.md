@@ -20,7 +20,7 @@ So in type theory, "the granite is non-living" is something you build. In catego
 
 In the early 1970s Joachim Lambek showed that the plainest type theory, the simply typed lambda calculus, matches a particular sort of category, called cartesian closed. Types become objects. A term of type B built from a variable of type A becomes an arrow from A to B. Pairs become products, and functions become what category theory calls exponentials. Together with the Curry–Howard correspondence between proofs and programs, this is often called the Curry–Howard–Lambek correspondence: logic, computation and category theory saying the same thing three ways.
 
-For the dependent type theory my model uses, the matching structure is a locally cartesian closed category, set out by Robert Seely in 1984. Seely's version had a technical gap in how substitution lines up, which Martin Hofmann and Pierre-Louis Curien later repaired. Homotopy type theory, built around Vladimir Voevodsky's univalence axiom and written up in the 2013 book *Homotopy Type Theory*, goes further and reads types as spaces and equalities as paths between points, with higher category theory as its natural home.
+For the dependent type theory the model uses, the matching structure is a locally cartesian closed category, set out by Robert Seely in 1984. Seely's version had a technical gap in how substitution lines up, which Martin Hofmann and Pierre-Louis Curien later repaired. Homotopy type theory, built around Vladimir Voevodsky's univalence axiom and written up in the 2013 book *Homotopy Type Theory*, goes further and reads types as spaces and equalities as paths between points, with higher category theory as its natural home.
 
 ### What category theory says about type theory
 

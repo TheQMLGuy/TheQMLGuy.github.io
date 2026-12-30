@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Could neural networks train by survival of the fittest, keeping strong nodes and discarding weak ones? Something close exists: neuroevolution. For a maze, I could spawn 100 agents with random weights, keep the 10 that get furthest, delete the other 90, and refill the population with slightly mutated copies of the survivors. Over a thousand generations, a navigation strategy evolves without backpropagation. The risk is premature convergence, where killing weak candidates loses a quirk needed later. That example selects whole networks, though, while I asked about nodes."
+   "text": "Imagine training a neural network the way nature shapes a species: keep the strong nodes, discard the weak ones. Something close already exists, called neuroevolution. Take a maze. Spawn 100 agents with random weights, keep the 10 that get furthest, delete the other 90, and refill the population with slightly mutated copies of the survivors. Over a thousand generations, a navigation strategy evolves without backpropagation. The risk is premature convergence, where killing weak candidates loses a quirk needed later. And notice what that example selects: whole networks, not nodes. Could survival of the fittest work one node at a time?"
   }
  ]
 }

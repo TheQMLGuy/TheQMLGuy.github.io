@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I want to treat the context window as modules. At certain milestones, the context would be split into key-value chunks, and the prompt, acting as a query, would kick in only the chunks it needs. The rest get paged out to SSD, so a small LLM only has to manage a limited window while handling a long context. One catch I need to handle: language has order, so fetching facts by key might keep the what but lose how the argument flowed, say across the clauses of a legal contract."
+   "text": "Picture a long legal contract, far longer than a small LLM can hold at once. Now treat the context window as modules. At certain milestones, the context is split into key-value chunks, and the prompt, acting as a query, kicks in only the chunks it needs. The rest get paged out to SSD, so the small LLM only has to manage a limited window while handling a long context. There is one catch. Language has order, so fetching facts by key might keep the what but lose how the argument flowed, say across the clauses of that contract. How would the modules keep the flow?"
   }
  ]
 }

@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I think we should have one model for the general cases and a separate one for outliers, then combine their results. A single model serving both gets pulled away from the dense centre by the extremes. Outliers are not always noise; they can be a different regime of behaviour. In predicting courier delivery times, a general model can handle usual traffic and distance, but a massive blizzard needs its own logic. The danger is the hand-off, where a point is too weird for one model yet misses the other."
+   "text": "Picture predicting courier delivery times. A general model can handle usual traffic and distance, but a massive blizzard needs its own logic. So use one model for the general cases and a separate one for outliers, then combine their results. A single model serving both gets pulled away from the dense centre by the extremes, and outliers are not always noise; they can be a different regime of behaviour. The danger is the hand-off, where a point is too weird for one model yet misses the other. How should that hand-off work?"
   }
  ]
 }

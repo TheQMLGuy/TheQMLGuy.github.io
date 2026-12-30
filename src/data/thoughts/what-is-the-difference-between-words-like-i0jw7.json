@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "What is the difference between words like whatever, but and nonetheless, and other words of this kind?"
+   "text": "Picture two sentences: \"It rained, and we played\" and \"It rained, but we played.\" The facts are the same, yet they sound different. What is the difference between words like whatever, but and nonetheless, and other words of this kind?"
   }
  ]
 }

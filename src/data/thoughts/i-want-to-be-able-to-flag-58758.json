@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I want to be able to flag a UI element as \"boring\", signalling that we're tired of it and it needs a redesign, like the history bar in AI conversations that shows past chats. Boredom may be a sign of friction: the element is too predictable, or so complex that the brain shuts down. Telling those apart matters, since a long, dull list could collapse into a high-level visualization. The risk is software that detects my boredom too precisely and starts to feel predatory."
+   "text": "Think of the history bar in an AI conversation, the list of past chats you scroll past every day. Now imagine a button on it marked \"boring\", a flag that says we're tired of this element and it needs a redesign. Boredom may be a sign of friction: the element is too predictable, or so complex that the brain shuts down. Telling those apart matters, since the fixes differ, and a long, dull list could collapse into a high-level visualization. The risk runs the other way too: software that detects your boredom too precisely starts to feel predatory. How could a boring flag learn which kind you mean without watching you too closely?"
   }
  ]
 }

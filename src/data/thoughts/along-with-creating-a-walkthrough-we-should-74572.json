@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "Along with creating a walkthrough, we should give each UI element a special gesture, such as a triple tap, that plays a baked-in video tutorial on how to use it. A walkthrough shows people around, but the gesture stays with the element itself. Whenever someone is unsure what something does, they can perform the gesture right there and understand the functionality, at any time they like."
+   "text": "Picture sitting through a new app's welcome tour, then forgetting a week later what one button does. The tour is long gone. Along with a walkthrough, each UI element could carry a special gesture, such as a triple tap, that plays a baked-in video tutorial on how to use it. A walkthrough shows people around, but the gesture stays with the element itself. Whenever someone is unsure what something does, they can perform the gesture right there and understand the functionality, at any time they like. What signal could tell people the gesture is there at all?"
   }
  ]
 }

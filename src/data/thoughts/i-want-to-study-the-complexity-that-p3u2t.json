@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I want to study the complexity that emerges from axioms. The idea is to take random axioms, then use logic to build a world on top of them and observe what comes out of it. I want to play this out with Claude."
+   "text": "Imagine picking a few axioms at random, rules nobody chose for a reason, and letting logic build a world on top of them. Then watch what comes out. That is a way to study the complexity that emerges from axioms, and it can be played out with Claude, step by step. Which axioms would you start with, and what would you look for in the world they grow?"
   }
  ]
 }

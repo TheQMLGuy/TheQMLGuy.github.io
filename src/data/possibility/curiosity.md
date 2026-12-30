@@ -2,7 +2,9 @@
 title: "Curiosity: the next step"
 ---
 
-Most of the time my attention is turned by a directive. But even under a directive, if I am not curious about the thing, or cannot map it to something by analogy, little happens. So the next step for this model is to understand curiosity and to model it with the parts I already have. "Curiosity" on its own does not satisfy me as an answer yet. This page holds the earlier work, and my definition so far, which is still in progress.
+You are watching a film and an actor's face appears. You know the face. The name is right there, almost, and for the next ten minutes you barely follow the story, because the missing name keeps pulling at you. Nobody asked you to find it. So what is doing the pulling?
+
+Most of the time attention is turned by a directive. But even under a directive, if a person is not curious about the thing, or cannot map it to something familiar by analogy, little happens. So the next step for the map of possibility is to understand curiosity and to model it with the parts the map already has. The word "curiosity" on its own does not count as an answer yet. This page holds the earlier work, and a working definition that is still in progress.
 
 ## What the previous work says
 
@@ -20,26 +22,32 @@ Most of the time my attention is turned by a directive. But even under a directi
 
 ## They look at each other
 
-Berlyne splits the restless kind of exploring from the aimed kind. Loewenstein says the aimed kind needs a gap you can see, which means you must already know something. Zeigarnik says an open gap keeps tugging, though the evidence on memory is mixed. Peirce says the gap often opens with a surprise, and Piaget that the mismatch pushes until the structure changes. Schmidhuber says the pull is strongest where learning is fastest, between the known and the noise. Then they turn to me and ask what curiosity is, in my own parts.
+Berlyne splits the restless kind of exploring from the aimed kind. Loewenstein says the aimed kind needs a gap you can see, which means you must already know something. Zeigarnik says an open gap keeps tugging, though the evidence on memory is mixed. Peirce says the gap often opens with a surprise, and Piaget that the mismatch pushes until the structure changes. Schmidhuber says the pull is strongest where learning is fastest, between the known and the noise. Then they turn to the map and ask what curiosity is, in its own parts.
 
 ## Ideas from the previous work
 
-Two pictures, offered here to think with, not as my answer.
+Two pictures, offered to think with, not as an answer.
 
-- **A gas:** gas spreads into every empty corner equally. In my model of reality that is motivation, the drift toward the most probable state. If curiosity were like this, it would pull in every direction at once, with no aim.
+- **A gas:** gas spreads into every empty corner equally. In the [Model of Reality](/model/) that is motivation, the drift toward the most probable state. If curiosity were like this, it would pull in every direction at once, with no aim.
 - **A jigsaw:** a half-done jigsaw pulls only where its edges are, and each hole pulls in only the piece that fits its shape. If curiosity is like this, it is aimed by what has already been placed, which is Loewenstein's gap, Piaget's mismatch and Peirce's surprising fact in one picture.
 
 The difference between the two is where the pull points. A gas pulls everywhere; a jigsaw pulls at its edges.
 
-## My thoughts, in progress
+## A working definition, still in progress
 
-I would say curiosity, but I want to define curiosity in my own terms, and I am not satisfied with curiosity as an answer yet.
+The definition so far is an unusual one: the edge of the map has a motivation to stretch itself. One way to picture it is an invisible environment, made of all experience, that fits together exactly like a jigsaw, so that its holes get pulled in. On this reading the push comes from what is being experienced. When a behaviour is met that the map does not account for, an urge follows to explain it: why is it happening this way? That urge, aimed at one hole and not at every corner, is the candidate for curiosity.
 
-Most of the time attention comes from a directive. But even with a directive, if I am not curious about it, or cannot map it analogically, it does not take. Curiosity is a very interesting thing, and that is what the next step might be: to understand curiosity and model it using the axioms I have.
+## How this connects to the other gates
 
-I have a very strange definition of it right now: the edge has a motivation to stretch itself.
+The urge to explain a behaviour is where the [Explainability Gate](/explainability/) begins: curiosity asks, an explanation answers, and the pull stops where the asker accepts the answer. A child asks why the sky is blue, hears about light scattering, and asks why light scatters. A good explanation narrowed the first gap and opened the next one.
 
-Maybe there is an invisible environment, made of all experience, that fits exactly like a jigsaw, and its holes get pulled in. It is a push based on what we are experiencing. When we encounter a behaviour, we have an urge to explain it: why is the behaviour happening this way?
+A jigsaw hole has a shape before the piece arrives, and in the [Model of Reality](/model/), version 0.16 calls context the shape a query asks attention to fill. The actor's face is a hole of a definite shape, a name heard before, which is why a list of random names does not help.
+
+The [Ambiguity Gate](/ambiguity/) measures openness in bits, and Loewenstein's crossword shows curiosity is not simply the most openness. One missing letter leaves 26 choices, about 4.7 bits, and it itches; a blank grid leaves far more open and hardly itches at all.
+
+The [Projection Hypothesis](/projection/) shows where curiosity can stall. A light flickers in a neighbour's window every evening: a loose wire, a timer and a child with a switch all fit. Watching narrows the list of stories; it cannot choose one.
+
+So the missing name was doing the pulling: a hole with a definite shape at the edge of what you knew, and the moment the name arrives, the pull stops.
 
 ## Sources
 

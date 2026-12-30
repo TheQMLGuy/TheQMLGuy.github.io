@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "I want to make a specific IDE for each layer of software engineering while building a whole app. The database would have its own interface, Redis and the other parts would have different ones, and each would work two ways: changing the UI changes the code, and changing the code changes the UI. The goal is to build and understand the whole system design stack. Which layers do I need to take into consideration for that to be complete?"
+   "text": "Picture building a whole app where every layer of software engineering has its own IDE. The database has its own interface, Redis and the other parts have different ones, and each works two ways: change the UI and the code changes, change the code and the UI changes. Built that way, the whole system design stack becomes something you can both build and understand. Which layers would it need to take into consideration to be complete?"
   }
  ]
 }

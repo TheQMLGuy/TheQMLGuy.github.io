@@ -30,9 +30,9 @@
    "year": 2006,
    "url": "https://en.wikipedia.org/wiki/Anki_(software)",
    "inner": "due = archived_on + 7 days\nshow(due[:10]);  due[10:] → wait for tomorrow",
-   "says": "I put Leitner's growing gaps and Allen's dates into software, and I already have the piece the note invented on its own: a daily limit. You set how many new cards and reviews may appear each day, and whatever goes over waits for a later day. Eleven sparks returning under a cap of ten is my everyday case: ten today, one tomorrow. A clinic that sees ten patients a day does not turn the eleventh away; it gives them tomorrow's slot."
+   "says": "I put Leitner's growing gaps and Allen's dates into software, and I already have the piece the idea invented on its own: a daily limit. You set how many new cards and reviews may appear each day, and whatever goes over waits for a later day. Eleven sparks returning under a cap of ten is my everyday case: ten today, one tomorrow. A clinic that sees ten patients a day does not turn the eleventh away; it gives them tomorrow's slot."
   }
  ],
  "ideas": "The design matches well-tested practice: a tickler file for resurfacing items on a date, and daily caps from spaced-repetition apps to stop a flood. Memory research adds one refinement: returns work best when the gap grows each time an item comes back and is set aside again, instead of always being one week. A daily cap with overflow to the next day is standard and keeps the queue predictable.",
- "turn": "Ebbinghaus, Leitner, Allen and Anki ask me: should a spark that keeps getting archived wait longer each time, or always just a week?"
+ "turn": "Ebbinghaus, Leitner, Allen and Anki ask you: should a spark that keeps getting archived wait longer each time, or always just a week?"
 }

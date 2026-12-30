@@ -34,5 +34,5 @@
   }
  ],
  "ideas": "Previous work suggests several distinct kinds of playground: microworlds where every part is visible and changeable (Papert, TensorFlow Playground), explorable explanations where one parameter is dragged and its effect watched (Victor), and environments where agents act and learn (Gym). Natural additions are from-scratch builds where the whole training loop is written by hand, and interpretability sandboxes on tiny models. The shared principle is immediate feedback on a system small enough to see whole.",
- "turn": "Papert, Victor, the Gym team and the TensorFlow Playground authors turn to me: which of my blind spots in AI would I turn into a microworld first?"
+ "turn": "Papert, Victor, the Gym team and the TensorFlow Playground authors turn to you: which of your blind spots in AI would you turn into a microworld first?"
 }

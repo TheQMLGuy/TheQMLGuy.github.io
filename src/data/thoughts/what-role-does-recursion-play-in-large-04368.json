@@ -9,7 +9,7 @@
  "blocks": [
   {
    "role": "user",
-   "text": "What role does recursion play in large language models, and where does it actually appear? A standard transformer is feed-forward, yet generation is autoregressive: it predicts one token, appends it, and feeds the whole sequence back in. Thinking step by step does something similar, since step N becomes the input for step N+1, and recursive summarization uses the move deliberately. But is this real recursion? A program calls itself on smaller subproblems until a base case. An LLM keeps no such stack of deferred work."
+   "text": "Picture a language model writing a sentence. It predicts one token, appends it, and feeds the whole sequence back in to predict the next. A standard transformer is feed-forward, yet generation is autoregressive, so a loop appears around it. Thinking step by step does something similar, since step N becomes the input for step N+1, and recursive summarization uses the move deliberately. So what role does recursion play in large language models, and where does it actually appear? Is this real recursion? A program calls itself on smaller subproblems until it reaches a base case, while an LLM keeps no such stack of deferred work. Does a loop that feeds on its own output count?"
   }
  ]
 }

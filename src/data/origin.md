@@ -1,8 +1,16 @@
+Picture opening the guide to a new software library. The first page asks you to learn what it calls a pipeline. The next library you open calls almost the same thing a chain, and a third calls it a graph. Each one comes with its own picture of how the work is organised, its own words and its own way of writing them down, and none of what you learned in one carries over to the next. After the third, a fair question comes up: what if the words themselves were worth learning, so that every term taught something true beyond the library it came from?
+
+## Where it started
+
+That question is where the model of reality began, and it began in programming. Among the ways of writing programs, object-oriented programming sits at the top, as the layer most other things are built on: describe each kind of thing once, with what it has and what it can do, and let many particular things be made from that description. Functional programming runs beside it, a little below, describing the world as transformations from inputs to outputs. Libraries are built on these two, and yet each library invents its own mental model, its own vocabulary and its own syntax.
+
+The work that grew into this model started as a system, still in development, that turns natural language into code. Building it forced a plain question: what would such a system need, from the ground up? Object-oriented programming came out on top of that list. The larger aim followed from it: a programming language, or at least a library for AI engineering, in which every word rests on earlier philosophical and linguistic work, so that learning the tool also teaches something worth knowing and leads further into the ideas behind it. The entities, properties, states and actions of the model of reality are that vocabulary, traced back to where it came from.
+
 ## What the previous work says
 
 **Ole-Johan Dahl and Kristen Nygaard, Simula 67 (1967).** Working at the Norwegian Computing Center in Oslo to simulate things like queues and ships, they built the language now counted as the first object-oriented one. Their internal thoughts read like code: *class Ship; attributes: speed, cargo; procedures: load, sail. Tanker is a subclass of Ship: it inherits all of that and adds tanks.* In plain words, they say: describe each kind of thing once, as a class, with what it has and what it can do, then make as many objects of it as you need, and make a more particular kind inherit everything from a more general one. It is like a cookie cutter: the cutter is the class, every cookie is an object, and a star cutter with sprinkles is a star cutter plus one thing more. [Simula](https://en.wikipedia.org/wiki/Simula), [Inheritance](https://en.wikipedia.org/wiki/Inheritance_(object-oriented_programming)).
 
-**Tony Hoare, record classes (1966).** A year before Simula 67, Hoare proposed record subclasses, the seed of that inheritance. His internal thoughts: *record Vehicle(wheels); subclass Car of Vehicle(seats).* In plain words: a more particular record keeps the fields of the general one and adds its own. It is like a school form with a general section every student fills in and an extra page only for the hostel students.
+**Tony Hoare, record classes (1966).** A year before Simula 67, Hoare proposed record subclasses, the seed of that inheritance. His internal thoughts: *record Vehicle(wheels); subclass Car of Vehicle(seats).* In plain words: a more particular record keeps the fields of the general one and adds its own. It is like a school form with a general section every student fills in and an extra page only for the hostel students. [Inheritance](https://en.wikipedia.org/wiki/Inheritance_(object-oriented_programming)).
 
 **Alan Kay and the Smalltalk group at Xerox PARC (from 1969).** Kay's internal thoughts are about messages: *object = private state + the messages it answers; nobody reaches inside; ask, and it replies.* In plain words, he says: the big idea is not the classes but the messaging; each object keeps its own state and the objects work by sending each other messages. It is like people in an office who never open each other's drawers, only send each other notes. [Smalltalk](https://en.wikipedia.org/wiki/Smalltalk).
 
@@ -18,22 +26,32 @@
 
 **Edsger Dijkstra, On the foolishness of natural language programming (EWD 667).** Dijkstra speaks against where this is heading. His internal thoughts: *formal notation: strict rules filter out nonsense; natural language: makes nonsense easy to say → more burden on the machine, no less on the person.* In plain words, he says: programming in everyday language would not make our work easier. The strictness of a formal notation is its value, because it stops us from saying things that do not make sense. It is like a legal contract: written in loose everyday speech it is easier to write and far harder to rely on. [EWD 667](https://www.cs.utexas.edu/~EWD/transcriptions/EWD06xx/EWD667.html).
 
-**They look at each other.** Dahl and Nygaard see their subclasses in Porphyry's tree: a tanker is a ship plus tanks, as a human is an animal plus reason. Kay reminds them that a thing is also what it does when asked, not only what it has. Church and Backus answer that a thing can also be described by what goes in and what comes out. Iverson and Naur agree that the words and notation we choose shape what we can think and keep in our heads. Dijkstra warns all of them that everyday language is the wrong place to look for that strictness. Then they turn to me.
+## They look at each other
+
+Dahl and Nygaard see their subclasses in Porphyry's tree: a tanker is a ship plus tanks, as a human is an animal plus reason. Kay reminds them that a thing is also what it does when asked, not only what it has. Church and Backus answer that a thing can also be described by what goes in and what comes out. Iverson and Naur agree that the words and notation we choose shape what we can think and keep in our heads. Dijkstra warns all of them that everyday language is the wrong place to look for that strictness. Then they turn to the model.
 
 ## Ideas from the previous work
 
-- My entity is an object, my property is an attribute, my state is the value an attribute holds now, and my action is a method. The rock is one object of the class Rock.
+- In the model, an entity is an object, a property is an attribute, a state is the value an attribute holds now, and an action is a method. The rock is one object of the class Rock.
 - A system of entities with relationships is what a running program is: many objects, holding references to each other, sending messages.
-- Classes and inheritance are Porphyry's tree of kinds written as code, which is why a tree of kinds keeps coming up as a later version of my model.
-- Kay's point fits my later versions: an entity is known by what it does when something acts on it, the rock falling when let go, and not only by its list of properties.
+- Classes and inheritance are Porphyry's tree of kinds written as code, which is why a tree of kinds keeps returning as a later version of the model.
+- Kay's point fits the later versions: an entity is known by what it does when something acts on it, the rock falling when let go, and not only by its list of properties.
 - Objects and functions are two ways of cutting the same world: by things that hold state and answer messages, or by transformations from inputs to outputs.
-- Iverson and Naur say that a vocabulary is not neutral: the words we build with decide what we can think and keep. Dijkstra is the voice to answer: turning everyday language into code has to face the strictness he defends. Both sides are argued in the debate [Can everyday language be a programming language?](/debates/debate-021-natural-language-programming.html).
+- Iverson and Naur say that a vocabulary is not neutral: the words we build with decide what we can think and keep. Dijkstra is the voice to answer: turning everyday language into code has to face the strictness he defends. Whether everyday language can be a programming language is a question still open for a debate of its own.
 
-## My thoughts
+## How this connects to the other gates
 
-My model of reality started from programming, particularly object-oriented programming. Why there? I see object-oriented programming as the top layer above which everything is built, with functional programming beside it, a little below. Libraries, to me, are a mess: each has its own mental model, its own vocabulary and its own syntax.
+**The Ambiguity Gate.** Dijkstra's warning is the question [the Ambiguity Gate](/ambiguity/) answers. Say someone asks a natural-language compiler to "sort these files": by name, date or size, and in which direction? A formal notation would refuse to run until each was stated; a system that takes everyday language has to find what the request leaves open and ask who can supply it. Porphyry's genus and differentia, the tree under every class, is the gate's tool for saying which kind of thing a word picks out.
 
-So I started building something, still in development, that converts natural language into code, and I asked what everything it would need is. Object-oriented programming was at the top. I want my own programming language, or at least my own library for AI engineering, where every word is built on earlier philosophical and linguistic work, so that learning it teaches something worth knowing and leads further down the rabbit hole. That is where it all started.
+**The Projection Hypothesis.** A class is a rule made by people, so [the Projection Hypothesis](/projection/) applies to it. Picture a game whose class Ship has speed and cargo but no rust, because rust did not matter to the game. The subclass Tanker adds tanks and still has no rust: inheritance stacks one projection on another, and the copy of a copy comes no closer to a real ship.
+
+**The Explainability Gate.** Naur's claim says what it takes to explain a program, the question [the Explainability Gate](/explainability/) asks. Imagine a new teammate handed perfectly written code: they can read every line and still cannot change it safely until someone explains why each part is there. The explanation stops where they can make the next change on their own.
+
+**The Possibility Space.** Iverson's point is about [the Possibility Space](/possibility/). Multiply 23 by 14 in digits, then XXIII by XIV in Roman numerals: the numbers are the same, but only the first notation puts the method in view. A notation decides which operations a person attends to, and so which feel possible.
+
+## Where it leads
+
+Back to the library guides with their pipelines, chains and graphs. The model of reality tries to replace a new vocabulary for every tool with one vocabulary for everything, entity, property, state, action, each word carrying the earlier work it came from, so that what is learned in one place carries over to the next.
 
 ## Sources
 

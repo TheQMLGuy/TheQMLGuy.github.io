@@ -2,14 +2,13 @@
 import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import { url } from '../lib/url';
-import Mark from '../components/Mark.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFoot from '../components/SiteFoot.astro';
 interface Props { title: string; description?: string; active?: string; reading?: boolean }
 const { title, description = 'TheQMLGuy: a world, not a portfolio.', active, reading = false } = Astro.props;
 ---
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" transition:animate="none">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -45,14 +44,11 @@ const { title, description = 'TheQMLGuy: a world, not a portfolio.', active, rea
     </div>
     <SiteFoot />
 
-    <div class="portal" id="portal" aria-hidden="true"><Mark class="portal-mark" /></div>
     <script>
-      import { wirePortals } from '../scripts/portal';
-      import { clearWarp, arrive, comeBack, preload3d } from '../scripts/warp';
       import { wireTheme, apply } from '../scripts/theme';
       import '../scripts/fold';
       document.addEventListener('astro:after-swap', () => apply());
-      document.addEventListener('astro:page-load', () => { clearWarp(); arrive(); comeBack(); wirePortals(); wireTheme(); preload3d(); });
+      document.addEventListener('astro:page-load', () => { wireTheme(); });
     </script>
   </body>
 </html>

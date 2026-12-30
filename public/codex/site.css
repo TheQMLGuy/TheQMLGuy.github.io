@@ -242,6 +242,12 @@ a.q-portal:hover .q-portal-arch::after { opacity: 1; background-position: -30% 0
   *, .portal.opening { animation: none !important; transition: none !important; }
 }
 
+/* Tables inside an essay (the gates' essays and discussions). */
+.essay table { width: 100%; border-collapse: collapse; margin: var(--space-5) 0; font-size: 16px; }
+.essay th, .essay td { padding: 8px 12px; border-bottom: var(--stroke-hair) solid var(--line); text-align: left; }
+.essay th { color: var(--ink-muted); font-weight: 720; }
+.essay td:first-child { color: var(--ink); font-weight: 700; }
+
 /* A gate's cover picture behind its title (src/components/GateCover.astro), and the credit line under the title. */
 .gate-cover { position: relative; height: 0; }
 .gate-cover-art { position: absolute; z-index: -1; top: calc(-1 * var(--space-6)); left: 50%; width: 100vw; height: clamp(460px, 70vh, 760px); transform: translateX(-50%); overflow: hidden; pointer-events: none; background: var(--ground-sunk); }

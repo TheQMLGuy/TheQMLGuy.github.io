@@ -8,12 +8,12 @@ import { url } from '../lib/url';
 interface Props { v: AVersion }
 const { v } = Astro.props;
 const id = `ad-${v.version.replace('.', '-')}`;
-const NAMES: Record<string, string> = { split: 'Two kinds of ambiguity, three layers', machine: 'Ambiguity is relative to the machine', dictionary: 'The dictionary has two jobs' };
+const NAMES: Record<string, string> = { split: 'Two kinds of ambiguity, three layers', machine: 'Ambiguity is relative to the machine', dictionary: 'The dictionary has two jobs', swap: 'Genus, differentia, and the swap test' };
 const has = (p: string) => v.parts.includes(p as any);
-const H = has('dictionary') ? 1500 : has('machine') ? 1080 : 620;
+const H = has('swap') ? 2140 : has('dictionary') ? 1500 : has('machine') ? 1080 : 620;
 const bornIn = (p: string) => [...aversions].reverse().find((x) => x.parts.includes(p as any)) ?? v;
 const link = (p: string) => ({ class: 'ad-link', href: url(`ambiguity/#${aslug(bornIn(p))}`), 'aria-label': `${NAMES[p]}: born in version ${bornIn(p).version}` });
-const label = `The ambiguity gate, version ${v.version}: a request such as "sort these by size" is open in two ways, procedural (how is it done?) and contextual (what is meant?); it is settled at one of three layers: the system's own primitives, a book when the primitives are missing, or the user when it is their decision.` + (has('machine') ? ' Ambiguity is relative to the machine: for a machine of two stacks, "2 + 3" must be encoded by a dictionary (2 is two marks, plus is pop it, 3 is three marks), run on the stacks to five marks, and decoded back as 5; the dictionary is contextual ambiguity resolved, as a compiler does.' : '') + (has('dictionary') ? ' Procedural ambiguity is about the machine. Contextual ambiguity is held by the dictionary, which has two jobs: the recipe for a named procedure, such as sorting, so procedural ambiguity shows up inside contextual ambiguity; and representation, such as 2 being two marks.' : '');
+const label = `The ambiguity gate, version ${v.version}: a request such as "sort these by size" is open in two ways, procedural (how is it done?) and contextual (what is meant?); it is settled at one of three layers: the system's own primitives, a book when the primitives are missing, or the user when it is their decision.` + (has('machine') ? ' Ambiguity is relative to the machine: for a machine of two stacks, "2 + 3" must be encoded by a dictionary (2 is two marks, plus is pop it, 3 is three marks), run on the stacks to five marks, and decoded back as 5; the dictionary is contextual ambiguity resolved, as a compiler does.' : '') + (has('dictionary') ? ' Procedural ambiguity is about the machine. Contextual ambiguity is held by the dictionary, which has two jobs: the recipe for a named procedure, such as sorting, so procedural ambiguity shows up inside contextual ambiguity; and representation, such as 2 being two marks.' : '') + (has('swap') ? ' The swap test: Asha likes Ben, Ben likes Asha, Chen likes nobody. Swapping Asha and Ben leaves the world the same, so no question built from likes can split them and the gate asks the user for a name; swapping Asha and Chen breaks the world, so the one who likes nobody picks out Chen from inside.' : '');
 const layers = [
   { n: '1', t: 'The system', s: 'its own primitives do it,', s2: 'nothing from outside' },
   { n: '2', t: 'A book', s: 'no primitive for it, so it', s2: 'looks it up: sorting' },
@@ -118,6 +118,41 @@ const layers = [
         <text x="150" y="1352" text-anchor="middle" class="ad-small">ambiguity shows</text>
         <text x="150" y="1374" text-anchor="middle" class="ad-small">up inside it</text>
         <text x="450" y="1472" text-anchor="middle" class="ad-small">Representational ambiguity is real, and it sits under contextual ambiguity.</text>
+      </g></a>
+    )}
+    {has('swap') && (
+      <a {...link('swap')}><g>
+        <line x1="40" y1="1512" x2="860" y2="1512" class="ad-rule" />
+        <text x="450" y="1552" text-anchor="middle" class="ad-title">The swap test</text>
+        <text x="450" y="1580" text-anchor="middle" class="ad-small">"Give the note to the one who is liked." The genus fits two people.</text>
+        {[['Asha', 170], ['Ben', 370], ['Chen', 650]].map(([n, x]) => (
+          <g>
+            <circle cx={x} cy="1650" r="40" class={n === 'Chen' ? 'ad-box' : 'ad-thing'} />
+            <text x={x} y="1656" text-anchor="middle" class="ad-label">{n}</text>
+          </g>
+        ))}
+        <path d="M210 1636 C 250 1610, 290 1610, 328 1634" class="ad-line" marker-end={`url(#${id}-a)`} />
+        <path d="M330 1666 C 290 1692, 250 1692, 212 1668" class="ad-line" marker-end={`url(#${id}-a)`} />
+        <text x="270" y="1604" text-anchor="middle" class="ad-small">likes</text>
+        <text x="270" y="1716" text-anchor="middle" class="ad-small">likes</text>
+        <text x="650" y="1716" text-anchor="middle" class="ad-small">likes nobody</text>
+        <rect x="40" y="1752" width="400" height="150" rx="14" class="ad-layer ad-layer-0" />
+        <text x="240" y="1786" text-anchor="middle" class="ad-label">Swap Asha and Ben</text>
+        <text x="240" y="1814" text-anchor="middle" class="ad-small">Ben likes Asha, Asha likes Ben:</text>
+        <text x="240" y="1838" text-anchor="middle" class="ad-small">the same world. No question in</text>
+        <text x="240" y="1862" text-anchor="middle" class="ad-small">"likes" can split them.</text>
+        <text x="240" y="1886" text-anchor="middle" class="ad-small">Ask the user for a name: layer 3.</text>
+        <rect x="460" y="1752" width="400" height="150" rx="14" class="ad-layer" />
+        <text x="660" y="1786" text-anchor="middle" class="ad-label">Swap Asha and Chen</text>
+        <text x="660" y="1814" text-anchor="middle" class="ad-small">Chen likes Ben: false.</text>
+        <text x="660" y="1838" text-anchor="middle" class="ad-small">The world breaks, so a differentia</text>
+        <text x="660" y="1862" text-anchor="middle" class="ad-small">exists inside: "the one who</text>
+        <text x="660" y="1886" text-anchor="middle" class="ad-small">likes nobody". Settled from inside.</text>
+        <text x="450" y="1946" text-anchor="middle" class="ad-label">Aristotle: genus "the one who is liked", differentia none inside.</text>
+        <text x="450" y="1974" text-anchor="middle" class="ad-small">A name is a new word from outside, like a baptism.</text>
+        <text x="450" y="2024" text-anchor="middle" class="ad-small">It sorts "which one is meant?". It cannot settle a decision,</text>
+        <text x="450" y="2048" text-anchor="middle" class="ad-small">a representation, a sentence's structure, vagueness or intent.</text>
+        <text x="450" y="2098" text-anchor="middle" class="ad-small">Rung 4 of four: formulas, theories, languages, then things inside one world.</text>
       </g></a>
     )}
   </svg>

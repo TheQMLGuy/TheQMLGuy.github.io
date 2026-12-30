@@ -60,7 +60,7 @@ Narla and Winkler found their shortcuts by looking at the photos, not at the neu
 
 ## How this connects to the other gates
 
-The [Model of Reality](/model/) separates everything that could happen from the part that has actually been lived, the sample that statistics calls an empirical distribution. A training set is exactly that sample. Say a child learns what a dog is from the three dogs on their street, all of them small. The first great dane they meet is still a dog, but nothing in their sample says so. Is the child's mistake in the child, or in the street?
+The [Model of Reality](/model/) separates everything that could happen from the part that has actually been lived, the sample that statistics calls an empirical distribution. A training set is exactly that sample. Say a child learns what a dog is from the three dogs on their street, all of them small. The first Great Dane they meet is still a dog, but nothing in their sample says so. Is the child's mistake in the child, or in the street?
 
 The [Possibility Space](/possibility/) says that only what has been attended to counts as possible for someone. The five things are the whole of what the rock learner has attended to, so the glacier lies outside its map, and whatever it says there is a guess its birth never tested. Picture a cook who has only ever cooked on gas, handed an induction hob: the recipes still apply, but which habits survive the change? The glacier is where the edge of the map becomes visible.
 

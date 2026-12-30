@@ -34,5 +34,5 @@
   }
  ],
  "ideas": "The idea's definition and test are the standard ones, with the small fix that a filled disc, not the circle line, is convex. The theory adds that the convex hull is the set of all weighted averages of the points, that it can be computed efficiently, and that convexity is what makes optimisation reliable: rolling downhill always reaches a global best, though possibly one of many equally good points.",
- "turn": "Minkowski, Carathéodory, Graham and Boyd and Vandenberghe look to you: once every dent and hole is gone, what is left of a shape?"
+ "turn": "Minkowski, Carathéodory, Graham, and Boyd and Vandenberghe look to you: once every dent and hole is gone, what is left of a shape?"
 }

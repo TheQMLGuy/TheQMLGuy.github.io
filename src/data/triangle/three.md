@@ -23,5 +23,5 @@ On where the checking stops. Type theory hands the final check to a program, who
 
 ### For the model of reality
 
-The model of reality takes its evidence rule from type theory, and its worry about private checking from Wittgenstein. A tree of kinds, which category theory reads as arrows, may come next. Version 0.2 says attention picks out the rock, and version 0.4 says a query directs attention. Whether the arrows that make up a thing in category theory are there before any attention, or only once a query cuts them out, is the question this triangle leaves me with.
+The model of reality takes its evidence rule from type theory, and its worry about private checking from Wittgenstein. A tree of kinds, which category theory reads as arrows, may come next. Version 0.2 says attention picks out the rock, and version 0.4 says a query directs attention. Whether the arrows that make up a thing in category theory are there before any attention, or only once a query cuts them out, is the question this triangle leaves open.
 

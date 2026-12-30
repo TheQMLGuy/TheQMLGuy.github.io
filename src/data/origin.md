@@ -28,7 +28,7 @@ The work that grew into this model started as a system, still in development, th
 
 ## They look at each other
 
-Dahl and Nygaard see their subclasses in Porphyry's tree: a tanker is a ship plus tanks, as a human is an animal plus reason. Kay reminds them that a thing is also what it does when asked, not only what it has. Church and Backus answer that a thing can also be described by what goes in and what comes out. Iverson and Naur agree that the words and notation we choose shape what we can think and keep in our heads. Dijkstra warns all of them that everyday language is the wrong place to look for that strictness. Then they turn to me.
+Dahl and Nygaard see their subclasses in Porphyry's tree: a tanker is a ship plus tanks, as a human is an animal plus reason. Kay reminds them that a thing is also what it does when asked, not only what it has. Church and Backus answer that a thing can also be described by what goes in and what comes out. Iverson and Naur agree that the words and notation we choose shape what we can think and keep in our heads. Dijkstra warns all of them that everyday language is the wrong place to look for that strictness. Then they turn to the model.
 
 ## Ideas from the previous work
 

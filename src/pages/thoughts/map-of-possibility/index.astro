@@ -19,7 +19,7 @@ import data from '../../../data/long/map-of-possibility.json';
     <ul class="prev">
       {data.previous.map((w) => (
         <li>
-          <p class="prev-head"><b>{w.by}</b><span class="year"> · {w.url ? <a href={w.url} rel="noopener">{w.work}</a> : w.work}, {w.year}</span></p>
+          <p class="prev-head"><b>{w.by}</b><span class="year"> · {w.url ? <a href={w.url} rel="noopener">{w.work}</a> : w.work}{w.year ? `, ${w.year}` : ''}</span></p>
           <div class="inner"><p class="inner-label">Internal thoughts</p><pre>{w.inner}</pre></div>
           <div class="says" set:html={md(w.says)} />
         </li>

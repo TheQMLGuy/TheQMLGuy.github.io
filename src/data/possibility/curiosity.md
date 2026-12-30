@@ -41,7 +41,7 @@ The definition so far is an unusual one: the edge of the map has a motivation to
 
 The urge to explain a behaviour is where the [Explainability Gate](/explainability/) begins: curiosity asks, an explanation answers, and the pull stops where the asker accepts the answer. A child asks why the sky is blue, hears about light scattering, and asks why light scatters. A good explanation narrowed the first gap and opened the next one.
 
-A jigsaw hole has a shape before the piece arrives, and in the [Model of Reality](/model/) version 0.16 calls context the shape a query asks attention to fill. The actor's face is a hole of a definite shape, a name heard before, which is why a list of random names does not help.
+A jigsaw hole has a shape before the piece arrives, and in the [Model of Reality](/model/), version 0.16 calls context the shape a query asks attention to fill. The actor's face is a hole of a definite shape, a name heard before, which is why a list of random names does not help.
 
 The [Ambiguity Gate](/ambiguity/) measures openness in bits, and Loewenstein's crossword shows curiosity is not simply the most openness. One missing letter leaves 26 choices, about 4.7 bits, and it itches; a blank grid leaves far more open and hardly itches at all.
 

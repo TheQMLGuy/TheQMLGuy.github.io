@@ -34,5 +34,5 @@
   }
  ],
  "ideas": "Extending nCr and nPr through Gamma is standard, and Bohr–Mollerup shows it is the natural extension. Identities that are polynomial in the upper number, like Vandermonde's and Newton's binomial series, carry over exactly to complex values. A fractional lower number has no counting meaning: its meaning comes from how the function behaves algebraically and analytically, not from choosing objects.",
- "turn": "Newton, Euler, Vandermonde, Bohr and Mollerup turn to you. What does it mean to choose 4/π ways, half of one thing, and does a number need to count to mean something?"
+ "turn": "Newton, Euler, Vandermonde, Bohr and Mollerup turn to you. What does it mean that there are 4/π ways to choose half of one thing, and does a number need to count to mean something?"
 }

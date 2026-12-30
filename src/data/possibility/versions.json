@@ -18,7 +18,7 @@
    "summary": "The map of possibility lies in 3D, not 2D. Whatever query is given, a bump rises on it, and the sharper the bump, the more confident the answer. The flat map is the sample space, the states that could happen; the bump is a [probability density](https://en.wikipedia.org/wiki/Probability_density_function) over them. Flat means not knowing, as [Shannon's entropy](https://en.wikipedia.org/wiki/Entropy_(information_theory)) says, and [Bayes and Laplace](https://en.wikipedia.org/wiki/Bayes%27_theorem) say how evidence reshapes the bump. Everything from version 0.6 stays.",
    "talk": [
     {
-     "short": "Asked when dinner is you say \"eight\" at once, asked when the plumber comes you say \"sometime in the afternoon\", and this version asks where that difference in sureness lives.",
+     "short": "Asked when dinner is, you say \"eight\" at once, asked when the plumber comes, you say \"sometime in the afternoon\", and this version asks where that difference in sureness lives.",
      "te": "Say two friends both ask you a question in the same minute. To one you answer without thinking; to the other you hedge and spread your hands. The same head answered both. What was different inside it?",
      "full": "The map of possibility lies in three dimensions, not two: whatever query is given raises a bump on it, and the sharper the bump, the more confident the answer. It joins version 0.14 of the <a href=\"/model/#v0-14\">Model of Reality</a>, which named the meta reality and the grand reality in the words of statistics."
     },
@@ -223,7 +223,7 @@
      "full": "<a href=\"https://en.wikipedia.org/wiki/Zone_of_proximal_development\">Lev Vygotsky</a>'s zone of proximal development is the band between what a learner can do alone and with help. In a count of ten kitchen tasks, 3 are inner, 5 can be done with help and 9 have been seen; after a month dal moves inside, and the 9 seen do not change."
     },
     {
-     "short": "Whether watching is what pulls the inner ring forward is the story everyone tells, but the record shows only the dates, so that question, like whether being told can do what seeing does, stays open.",
+     "short": "That watching is what pulls the inner ring forward is the story everyone tells, but the record shows only the dates, so that question, like whether being told can do what seeing does, stays open.",
      "te": "Suppose the first family on your street buys a scooter, and a month later a second family does. It is tempting to say the first one showed the way. Maybe it did. What would you need to know before you could say so?",
      "full": "Roger Bannister ran 3:59.4 on 6 May 1954 and John Landy 3:57.9 46 days later (<a href=\"https://en.wikipedia.org/wiki/Four-minute_mile\">four-minute mile</a>). The numbers give two dates and two times, not what Landy believed before 6 May."
     }

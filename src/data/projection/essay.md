@@ -73,7 +73,7 @@ Open questions that came up: if many rules can produce the same behaviour, which
 
 In the [Model of Reality](/model/), a running rule is a guard, a condition checked before an action. The parent's guard reads the clock where the intention wanted the light. On the [Possibility Space](/possibility/), a rule made in June could not picture December, and the dropped side came back exactly where the map ended.
 
-The [Ambiguity Gate](/ambiguity/) asks what a request leaves open and who can supply it: "share fairly" leaves open equal or by need. The [Explainability Gate](/explainability/) asks what makes an answer to "why" good. Why did the obedient child walk home in the dark? Because the rule kept the clock and dropped the daylight, and changing the rule to "home before dark" would change winter. The answer narrows one question and opens the next: what is an intention itself checked against?
+The [Ambiguity Gate](/ambiguity/) asks what a request leaves open and who can supply it: "share fairly" leaves open equal or by need. The [Explainability Gate](/explainability/) asks what makes an answer to "why" good. Why did the obedient child walk home in the dark? Because the rule kept the clock and dropped the daylight, and changing the rule to "home before dark" would change how winter turns out. The answer narrows one question and opens the next: what is an intention itself checked against?
 
 That is what went wrong on the winter evening. Nobody broke the rule; the rule was a projection of an intention, and winter was the first situation that showed what the projection had left out.
 

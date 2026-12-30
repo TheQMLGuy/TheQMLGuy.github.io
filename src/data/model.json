@@ -2282,7 +2282,7 @@
    "talk": [
     {
      "short": "A holiday afternoon never settles: a child eats, runs out to play, comes back starving and eats again, and one loop cannot hold that swing.",
-     "te": "Say a child has eaten so much they cannot move. Give it an hour of running around the garden, and they are at the kitchen door asking for food. The full stomach was supposed to end the story. What started it again?",
+     "te": "Say a child has eaten so much they cannot move. Give them an hour of running around the garden, and they are at the kitchen door asking for food. The full stomach was supposed to end the story. What started it again?",
      "full": "Version 0.8 gave one loop: the state sets the drive, the drive picks the action, and the action changes the state. The rock fits it; hunger and play do not, so this version comes from an example the earlier one could not hold, as <a href=\"https://en.wikipedia.org/wiki/Proofs_and_Refutations\">Lakatos</a> (1976) and <a href=\"https://en.wikipedia.org/wiki/The_Structure_of_Scientific_Revolutions\">Kuhn</a> (1962) describe."
     },
     {
@@ -4299,7 +4299,7 @@
      "full": "Aristotle's final cause is the \"that for the sake of which\"; Newton's first law threw purpose out; Spinoza held that each thing \"strives to persevere in its being\" (<a href=\"https://plato.stanford.edu/entries/spinoza-psychological/\">Stanford Encyclopedia of Philosophy</a>); Pittendrigh and Mayr named goal-directedness without a mind teleonomy; Maupertuis read least action as purpose, and later physicists did not."
     },
     {
-     "short": "So is the motivation in the rock or in us, and this version places it in the rock's situation, held firmly and open to new evidence.",
+     "short": "So the question is whether the motivation is in the rock or in us, and this version places it in the rock's situation, held firmly and open to new evidence.",
      "te": "Try explaining a falling stone three ways: it seeks its place, a force pulls it down, it takes the path of least action. All three predict the same fall to the millimetre. If they never disagree, what decides between them?",
      "full": "Newton's side says the word adds nothing beyond forces and energy; Aristotle's and Spinoza's side says something in a thing points beyond where it is; modern equilibrium physics sits between, a rock that wants nothing yet has a state it will end up in. Whether a cooling in an empty room is an event, since version 0.2 says an event needs an observer, stays open."
     }

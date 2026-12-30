@@ -17,7 +17,7 @@ const upTo = (v: string) => explains.items.filter((e) => e.since.localeCompare(v
   <section class="hero">
     <p class="label"><Glyph name="state" size={16} /> The Model of Reality</p>
     <h1 class="display-l">A model that keeps growing.</h1>
-    <p class="lede">What I think lies under every subject, drawn as it stands and dated each time it changes. {versions.length} {versions.length === 1 ? 'version' : 'versions'} so far, newest first. Each version is one page: its short version, then the full essay that explains it. Turn the pages with the arrows or the tabs.</p>
+    <p class="lede">What lies under every subject, drawn as a model and dated each time it changes. Click or tap any sentence for a thought experiment that shows it, with the full version and its sources underneath. {versions.length} {versions.length === 1 ? 'version' : 'versions'} so far, newest first. Each version is one page: its short version, then the full essay that explains it. Turn the pages with the arrows or the tabs.</p>
     <HeroDoor verb="trace" tone="gilt" note="Every version stays." />
     <p class="ui-s gate-credit">Reality: the Flammarion engraving, from Camille Flammarion's <i>L'atmosphère</i> (1888), a traveller putting his head through the sky to see what is behind it. Public domain, via <a href="https://publicdomainreview.org/collection/flammarion-engraving/">The Public Domain Review</a>; more at <a href="https://en.wikipedia.org/wiki/Flammarion_engraving">Wikipedia</a>.</p>
   </section>
@@ -41,7 +41,7 @@ const upTo = (v: string) => explains.items.filter((e) => e.since.localeCompare(v
       </div>
       <div class="model-row">
         <div class="model-text">
-          {v.analogy ? (<div class="essay model-summary"><Fold block><Fragment set:html={escHtml(v.analogy)} /><Fragment slot="formal" set:html={summaryHtml(v)} /></Fold></div>) : <p class="essay model-summary" set:html={summaryHtml(v)} />}
+          {v.talk ? (<div class="essay model-summary"><p class="passage">{v.talk.map((t) => (<span class="seg"><span class="s-short" role="button" tabindex="0" aria-expanded="false">{t.short}</span><span class="s-long" hidden><span class="s-te">{t.te}</span><span class="s-src" set:html={t.full} /></span></span>))}</p><p class="ui-s model-brief" set:html={summaryHtml(v)} /></div>) : <p class="essay model-summary" set:html={summaryHtml(v)} />}
           <div class="explains">
             <p class="ui-s explains-head">What version {v.version} can explain: {upTo(v.version).length} examples</p>
             <ol class="explains-list ui-s">
@@ -68,7 +68,7 @@ const upTo = (v: string) => explains.items.filter((e) => e.since.localeCompare(v
       <h2 class="heading-1">Why every part needs an example</h2>
     </div>
     <div class="essay model-note">
-      <p>Each version also keeps a running list of the examples it can explain, so the progression shows. A newer version does not make an older one wrong. Newton's mechanics still explains what happens on Earth very well; it covers a smaller part of reality. Einstein's general relativity explains all of that and more. Physics has a name for this demand: the <a href="https://en.wikipedia.org/wiki/Correspondence_principle">correspondence principle</a>, named by Niels Bohr in 1920, says a new theory must explain the things where the older theory was valid. So each version of my model has to explain every example from the versions before it, plus its own new ones, and the list on each page shows both.</p>
+      <p>Each version also keeps a running list of the examples it can explain, so the progression shows. A newer version does not make an older one wrong. Newton's mechanics still explains what happens on Earth very well; it covers a smaller part of reality. Einstein's general relativity explains all of that and more. Physics has a name for this demand: the <a href="https://en.wikipedia.org/wiki/Correspondence_principle">correspondence principle</a>, named by Niels Bohr in 1920, says a new theory must explain the things where the older theory was valid. So each version of the model has to explain every example from the versions before it, plus its own new ones, and the list on each page shows both.</p>
       <p>Every part of every version comes with an example, the rock, because of one rule: you can claim something only by producing an example of it. The rule comes from type theory. How type theory says it in its own language, with the rock written out as a full proof, and how it meets Wittgenstein's private language argument and category theory, is in a thought of its own: <a href={url('thoughts/rules-types-and-arrows/')}>Rules, types and arrows</a>.</p>
     </div>
   </section>
@@ -167,6 +167,9 @@ const upTo = (v: string) => explains.items.filter((e) => e.since.localeCompare(v
 </script>
 
 <style>
+  .s-te { display: block; margin: 0.5em 0 0.6em; padding-left: 0.85em; border-left: 2px solid var(--gilt-ink); font-style: italic; color: var(--ink); }
+  .s-src { display: block; margin-bottom: 0.6em; font-size: 0.9em; color: var(--ink-muted); }
+  .model-brief { color: var(--ink-muted); margin-top: var(--space-4); }
   .sources { color: var(--ink-muted); }
   @media (max-width: 1100px) {
   }

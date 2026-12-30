@@ -2,6 +2,48 @@
   "about": "The ambiguity gate, version by version. Each version adds to the model of ambiguity, and every older version stays.",
   "versions": [
     {
+      "version": "0.6",
+      "analogy": "A good player of twenty questions splits what is left in half with every question. The number of questions still needed is how open the game is. A request works the same way: what matters is how many yes-or-no questions remain about what was meant once the words are heard.",
+      "date": "2026-12-28",
+      "title": "Entropy: measuring how open a request is",
+      "parts": [
+        "split",
+        "machine",
+        "dictionary",
+        "swap",
+        "case",
+        "entropy"
+      ],
+      "summary": "Openness is measured in bits: n equal options need log₂ n yes-or-no questions. English carries about 0.6 to 1.3 bits per letter ([Shannon 1951](https://www.nokia.com/bell-labs/publications-and-media/publications/prediction-and-entropy-of-printed-english/)), far below the 4.75 of 27 equal symbols. Ambiguity is a different number, the [conditional entropy](https://en.wikipedia.org/wiki/Entropy_(information_theory)) of the meaning given the words: \"bank\" alone leaves 1 bit, \"fishing from the bank\" 0.29. [Piantadosi, Tily and Gibson (2012)](https://dspace.mit.edu/handle/1721.1/102465) showed that ambiguity is efficient while context resolves it. Topological entropy, the growth rate of a curve's rising and falling pieces when it is applied again and again, is kept apart from it, and its link to the gate is marked as an analogy."
+    },
+    {
+      "version": "0.5",
+      "analogy": "Seurat painted a lawn in separate dots, and the eye fills in the green between them. Many fillings are possible; the one the eye makes follows rules about how colour blends. The factorial is a row of dots too, and mathematics fills it in by stating its rules first.",
+      "date": "2026-12-28",
+      "title": "A case study: the factorial between the steps",
+      "parts": [
+        "split",
+        "machine",
+        "dictionary",
+        "swap",
+        "case"
+      ],
+      "summary": "The factorial is defined only at whole numbers, so \"x!\" in between is ambiguous: the gamma curve and the gamma curve plus sin(πx) both hit every factorial but give 0.886 and 1.886 at 0.5. This is contextual ambiguity on the second rung, an incomplete theory. It was settled at the book layer by adding demands: the step rule and log-convexity leave exactly one curve, the gamma function, by the [Bohr–Mollerup theorem](https://en.wikipedia.org/wiki/Bohr%E2%80%93Mollerup_theorem), proved in full. The ambiguity moves to which demands to choose: [Hadamard's gamma function](https://en.wikipedia.org/wiki/Hadamard%27s_gamma_function) keeps different ones."
+    },
+    {
+      "version": "0.4",
+      "analogy": "Two identical twins stand in an empty room in the same grey shirt, each looking at the other. Describe one without pointing and without a name, and whatever you say of one, you can say of the other. The moment one picks up a cup, \"the one holding the cup\" splits them. Asking by name works too, but a name is a word you bring into the room, not something the twin already has.",
+      "date": "2026-12-28",
+      "title": "Genus, differentia, and the swap test",
+      "parts": [
+        "split",
+        "machine",
+        "dictionary",
+        "swap"
+      ],
+      "summary": "\"The one who is liked\" is a genus; picking one thing out needs a differentia, as [Aristotle](https://en.wikipedia.org/wiki/Genus%E2%80%93differentia_definition) defined things. In a world where Asha likes Ben, Ben likes Asha and Chen likes nobody, swapping Asha and Ben leaves every relation true, an [automorphism](https://en.wikipedia.org/wiki/Automorphism), so no question built from \"likes\" can split them; swapping Asha and Chen breaks the world, so \"the one who likes nobody\" picks Chen. The swap test sorts contextual ambiguity of the kind \"which one is meant?\": a broken swap means the machine can settle it from inside, an unbroken one sends it to the user for a name. It cannot settle a decision, a representation, a sentence's structure or vagueness. At the third layer, the user, the request is a signal in a [Lewis signalling game](https://en.wikipedia.org/wiki/Lewis_signaling_game): ambiguity is a pair that has not converged yet, and the machine asks when a wrong guess costs more than a question."
+    },
+    {
       "version": "0.3",
       "analogy": "A cookbook does two different jobs. It tells you what \"make a béchamel\" means, step by step, and it tells you what \"a pinch\" or \"one cup\" means as an amount. The kitchen is the machine; the book fills in what the kitchen cannot do in one move. I think a machine's dictionary works the same way: it holds the recipes, and it holds what the symbols stand for.",
       "date": "2026-12-26",

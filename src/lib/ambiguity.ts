@@ -3,7 +3,7 @@
 import data from '../data/ambiguity/versions.json';
 import { ESSAY_MIN_WORDS } from './model';
 
-export type APart = 'split' | 'machine' | 'dictionary' | 'swap';
+export type APart = 'split' | 'machine' | 'dictionary' | 'swap' | 'case';
 export interface AVersion { version: string; analogy?: string; date: string; title: string; parts: APart[]; summary: string }
 export const aversions: AVersion[] = [...(data.versions as AVersion[])].sort((a, b) => b.version.localeCompare(a.version, undefined, { numeric: true }));
 export const alatest = aversions[0];

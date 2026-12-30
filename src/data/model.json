@@ -6529,7 +6529,7 @@
           "x": 900,
           "y": 462,
           "w": 180,
-          "h": 128
+          "h": 146
         },
         {
           "id": "memory",
@@ -6538,15 +6538,16 @@
           "label": "Memory, kept by each tick",
           "example": [
             "Tick 1 keeps: ate.",
-            "Tick 2 keeps: ate, played.",
+            "Tick 2: ate, played.",
+            "Tick 3: ate, played, ate.",
             "Only what he attended to.",
-            "At (4, 4) both guards say yes;",
-            "memory: last was eat, so play."
+            "Later, at (4, 4), both guards",
+            "say yes; last was eat, so play."
           ],
           "x": 1108,
           "y": 1528,
           "w": 250,
-          "h": 136
+          "h": 164
         }
       ],
       "edges": [
